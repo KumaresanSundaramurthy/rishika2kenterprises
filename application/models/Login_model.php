@@ -87,15 +87,12 @@ class Login_model extends CI_Model {
                 ? $transSettingsResult->Data[0]
                 : new stdClass();
 
-            // Build flat permissions map: ControllerName => {CanView,CanCreate,CanEdit,CanDelete}
+            // Build flat permissions map: ControllerName => {CanView}
             $Permissions = [];
             foreach ($SubModule as $sm) {
                 if (!empty($sm->ControllerName)) {
                     $Permissions[$sm->ControllerName] = [
-                        'CanView'   => (int)$sm->CanView,
-                        'CanCreate' => (int)$sm->CanCreate,
-                        'CanEdit'   => (int)$sm->CanEdit,
-                        'CanDelete' => (int)$sm->CanDelete,
+                        'CanView' => (int)$sm->CanView,
                     ];
                 }
             }
@@ -212,7 +209,7 @@ class Login_model extends CI_Model {
                 return $this->EndReturnData;
             }
 
-            $this->ReadDb->select('RMM.RoleMainMenuUID, RMM.MainMenuUID, MainMenu.Name as MainMenuName, MainMenu.Icon as MainMenuIcons, MainMenu.IsDirectLink, MainMenu.DirectUrl, RMM.Sorting, RMM.CanView, RMM.CanCreate, RMM.CanEdit, RMM.CanDelete');
+            $this->ReadDb->select('RMM.RoleMainMenuUID, RMM.MainMenuUID, MainMenu.Name as MainMenuName, MainMenu.Icon as MainMenuIcons, MainMenu.IsDirectLink, MainMenu.DirectUrl, RMM.Sorting, RMM.CanView');
             $this->ReadDb->from('UserRole.RoleMainMenusTbl as RMM');
             $this->ReadDb->join('Modules.MainMenusTbl as MainMenu', 'MainMenu.MainMenuUID = RMM.MainMenuUID', 'left');
             $this->ReadDb->where('RMM.RoleUID', $RoleUID);
@@ -259,7 +256,7 @@ class Login_model extends CI_Model {
                 return $this->EndReturnData;
             }
 
-            $this->ReadDb->select("RSM.RoleSubMenuUID, Sub.MainMenuUID, RSM.SubMenuUID, Sub.Name as SubMenuName, Sub.UrlPath, Sub.ParentSubMenuUID, Sub.IsParent, Sub.Icon as SubMenuIcon, COALESCE(Mod.ControllerName, '') as ControllerName, RSM.Sorting, RSM.CanView, RSM.CanCreate, RSM.CanEdit, RSM.CanDelete");
+            $this->ReadDb->select("RSM.RoleSubMenuUID, Sub.MainMenuUID, RSM.SubMenuUID, Sub.Name as SubMenuName, Sub.UrlPath, Sub.ParentSubMenuUID, Sub.IsParent, Sub.Icon as SubMenuIcon, COALESCE(Mod.ControllerName, '') as ControllerName, RSM.Sorting, RSM.CanView");
             $this->ReadDb->from('UserRole.RoleSubMenusTbl as RSM');
             $this->ReadDb->join('Modules.SubMenusTbl Sub', 'Sub.SubMenuUID = RSM.SubMenuUID AND Sub.IsDeleted = 0');
             $this->ReadDb->join('Modules.ModuleTbl Mod', 'Mod.ModuleUID = Sub.ModuleUID AND Mod.IsDeleted = 0', 'left');

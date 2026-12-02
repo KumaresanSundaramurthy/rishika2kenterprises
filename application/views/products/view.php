@@ -117,6 +117,7 @@
                             <a href="javascript:void(0);" class="apex-filter-btn <?php echo $ActiveTabData == 'pricelist' ? '' : 'd-none'; ?>" id="btnSyncPriceListCache" title="Sync Price List Cache"><i class="bx bx-planet"></i></a>
                             <a href="javascript:void(0);" class="apex-filter-btn <?php echo $ActiveTabData == 'brand' ? '' : 'd-none'; ?>" id="btnSyncBrandsCache" title="Sync Brands Cache"><i class="bx bx-planet"></i></a>
                             <a href="javascript:void(0);" class="apex-filter-btn <?php echo $ActiveTabData == 'size' ? '' : 'd-none'; ?>" id="btnSyncSizesCache" title="Sync Sizes Cache"><i class="bx bx-planet"></i></a>
+                            <?php if (($RoleModuleActions['delete'] ?? 1) != 0): ?>
                             <div class="btn-group d-none" id="ActionsDD-Div">
                                 <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="actionsDropdown" data-bs-toggle="dropdown" aria-expanded="false" title="<?php echo t('lbl_actions', 'Actions'); ?>">
                                     <i class="bx bx-menu"></i>
@@ -127,8 +128,13 @@
                                     </li>
                                 </ul>
                             </div>
+                            <?php endif; ?>
+                            <?php if (($RoleModuleActions['export'] ?? 1) != 0): ?>
                             <?php $this->load->view('common/partials/export_btn'); ?>
+                            <?php endif; ?>
+                            <?php if (($RoleModuleActions['create'] ?? 1) != 0): ?>
                             <a href="javascript:void(0);" class="btn btn-primary btn-sm addItem <?php echo $ActiveTabData == 'item' ? '' : 'd-none'; ?>" id="NewItem" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_item', 'Create Item'); ?>"><i class="bx bx-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
+                            <?php endif; ?>
                             <a href="javascript:void(0);" class="btn btn-primary btn-sm <?php echo $ActiveTabData == 'group' ? '' : 'd-none'; ?>" id="NewComboItem" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_item_group', 'Create Group'); ?>"><i class="bx bx-git-merge me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
                             <a href="javascript:void(0);" class="btn btn-primary btn-sm <?php echo $ActiveTabData == 'pricelist' ? '' : 'd-none'; ?>" id="NewPriceList" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_price_list', 'Create Price List'); ?>"><i class="bx bx-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
                             <a href="javascript:void(0);" class="btn btn-primary btn-sm addCategory <?php echo $ActiveTabData == 'category' ? '' : 'd-none'; ?>" id="NewCategory" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_category', 'Create Category'); ?>"><i class="bx bx-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
@@ -577,6 +583,7 @@
 
 <script>
 
+var _pageActions = <?php echo json_encode($RoleModuleActions ?? (object)[]); ?>;
 let ItemModuleId = 4;
 const ProdTable = '#ProductsTable';
 const ProdPag = '.ProductsPagination';
@@ -630,6 +637,16 @@ $(function() {
         var el = document.getElementById('DeleteOption');
         if (el) new MutationObserver(syncDD).observe(el, { attributes: true, attributeFilter: ['class'] });
     })();
+
+    // TODO: replace with Redis cache read once role-module-actions cache is implemented
+    if (_pageActions && _pageActions.create === 0) {
+        var _prodTbody = document.querySelector('#ProductsTable tbody');
+        if (_prodTbody) {
+            new MutationObserver(function () {
+                $('.addItem').hide();
+            }).observe(_prodTbody, { childList: true });
+        }
+    }
 
     $('#SearchDetails').val(_prodInitSearch || '');
     $(ProdHeader + ',' + ProdRow).prop('checked', false).trigger('change');

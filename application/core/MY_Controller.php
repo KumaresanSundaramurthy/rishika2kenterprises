@@ -128,6 +128,35 @@ class MY_Controller extends CI_Controller {
         return null;
     }
 
+    // ── Role module actions ───────────────────────────────────────────────────
+
+    /**
+     * Reads role module actions for $this->pageModuleUID from the Redis cache
+     * populated at login. Returns [actionCode => isEnabled] or [] when no UID set.
+     *
+     * @return array<string, int>
+     */
+    protected function _loadRoleModuleActions(): array {
+        if (!$this->pageModuleUID) return [];
+        $roleUID = (int)($this->pageData['JwtData']->User->RoleUID ?? 0);
+        if (!$roleUID) return [];
+
+        $key     = $this->redisservice->orgKey("role-module-actions-{$roleUID}");
+        $allMods = $this->redisservice->getCache($key)->Value;
+        if (empty($allMods)) return [];
+
+        $modKey  = (string)$this->pageModuleUID;
+        $section = is_array($allMods) ? ($allMods[$modKey] ?? null) : ($allMods->{$modKey} ?? null);
+        if (empty($section)) return [];
+
+        $map = [];
+        foreach ((array)$section as $action) {
+            $a = (object)$action;
+            if (!empty($a->code)) $map[$a->code] = (int)($a->enabled ?? 0);
+        }
+        return $map;
+    }
+
     // ── Attachment config loader ──────────────────────────────────────────────
 
     /**

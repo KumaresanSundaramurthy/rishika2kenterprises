@@ -3,7 +3,7 @@
 class Quotations extends MY_Controller {
 
     public $pageData = array();
-    protected $pageModuleUID;
+    protected $pageModuleUID = 101;
 
     public function __construct() {
         parent::__construct();
@@ -25,6 +25,7 @@ class Quotations extends MY_Controller {
         $this->pageData['CommEmailTemplate'] = null;
         $this->pageData['ModAllCount']       = 0;
         $this->getDateFilterPreference('quotations');
+        $this->pageData['RoleModuleActions'] = $this->_loadRoleModuleActions();
         $this->load->view('transactions/quotations/view', $this->pageData);
     }
 

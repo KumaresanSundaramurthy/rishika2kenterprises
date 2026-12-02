@@ -32,6 +32,8 @@ class Indirectincome extends MY_Controller {
             $rawCats = $pageResp?->Data;
             $this->pageData['Categories'] = is_array($rawCats) ? $rawCats : [];
 
+            $this->pageData['RoleModuleActions'] = $this->_loadRoleModuleActions();
+
             $this->load->view('transactions/indirectincome/view', $this->pageData);
 
         } catch (ValidationException $e) {

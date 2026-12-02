@@ -2,7 +2,8 @@
 
 class Vendors extends MY_Controller {
 
-    public $pageData = array();
+    public    $pageData      = array();
+    protected $pageModuleUID = 3;
 
     public function __construct() {
         parent::__construct();
@@ -35,6 +36,9 @@ class Vendors extends MY_Controller {
 
 
             $this->_loadUpstashConfig();
+
+            $this->pageData['RoleModuleActions'] = $this->_loadRoleModuleActions();
+
             $this->load->view('vendors/view', $this->pageData);
 
         } catch (Exception $e) {

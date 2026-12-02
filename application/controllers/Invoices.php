@@ -3,7 +3,7 @@
 class Invoices extends MY_Controller {
 
     public $pageData = array();
-    protected $pageModuleUID;
+    protected $pageModuleUID = 103;
 
     public function __construct() {
         parent::__construct();
@@ -23,6 +23,7 @@ class Invoices extends MY_Controller {
         $this->getDateFilterPreference('invoices');
         $orgUsersResp = services_get('api/users/getOrgUsers?orgId=' . $this->_orgUID(), withJwt: true);
         $this->pageData['OrgUsers'] = ($orgUsersResp && !$orgUsersResp->Error) ? (array)($orgUsersResp->Data->Users ?? []) : [];
+        $this->pageData['RoleModuleActions'] = $this->_loadRoleModuleActions();
         $this->load->view('transactions/invoices/view', $this->pageData);
     }
 

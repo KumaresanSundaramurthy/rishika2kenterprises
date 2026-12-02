@@ -1264,6 +1264,33 @@
 }
 .pos-pay-amt-inp:focus { border-color: var(--pos-accent); box-shadow: 0 0 0 2px rgba(105,108,255,.12); }
 .pos-pay-amt-inp[readonly] { background: #f4f5f7; color: var(--pos-muted); cursor: default; }
+.pos-pay-bank-sel {
+    flex           : 1;
+    height         : 32px;
+    padding        : 0 7px;
+    border         : 1px solid var(--pos-border);
+    border-radius  : 6px;
+    font-size      : .82rem;
+    background     : #fff;
+    color          : #566a7f;
+    transition     : border-color .15s;
+    min-width      : 0;
+}
+.pos-pay-bank-sel:focus { border-color: var(--pos-accent); }
+.pos-pay-ref-inp {
+    width          : 110px;
+    height         : 32px;
+    padding        : 0 8px;
+    border         : 1px solid var(--pos-border);
+    border-radius  : 6px;
+    font-size      : .82rem;
+    background     : #fff;
+    color          : #333;
+    flex-shrink    : 0;
+    transition     : border-color .15s;
+}
+.pos-pay-ref-inp:focus { border-color: var(--pos-accent); box-shadow: 0 0 0 2px rgba(105,108,255,.12); }
+.pos-pay-ref-inp::placeholder { color: var(--pos-muted); }
 .pos-pay-row-del {
     width          : 24px;
     height         : 24px;

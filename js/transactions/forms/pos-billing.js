@@ -7,12 +7,13 @@
  * Config object: window._posCfg (injected by pos.php)
  * ─────────────────────────────────────────────────────────────────────────── */
 
-var _posCfg         = window._posCfg || {};
-var _posProducts    = [];   // full product list from ProductAppend
-var _posCustomers      = null;  // null = not loaded, Array = ready
-var _posCustQueue      = [];    // callbacks waiting for first customer load
-var _posCustAttempts   = 0;     // retry counter — stop caching empty after 3 misses
-var _posCart        = [];   // [{id, name, partNumber, unitPrice, sellingPrice, taxPercent, taxAmount, taxDetailsUID, primaryUnit, discPercent, qty, lineTotal}]
+var _posCfg          = window._posCfg || {};
+var _posProducts     = [];   // full product list from ProductAppend
+var _posCustomers    = null;  // null = not loaded, Array = ready
+var _posCustQueue    = [];    // callbacks waiting for first customer load
+var _posCustAttempts = 0;     // retry counter — stop caching empty after 3 misses
+var _posBankAccounts = [];   // bank accounts loaded from posBankAccountsData JSON
+var _posCart         = [];   // [{id, name, partNumber, unitPrice, sellingPrice, taxPercent, taxAmount, taxDetailsUID, primaryUnit, discPercent, qty, lineTotal}]
 var _posDecimal     = parseInt(genSettings.DecimalPoints ?? 2, 10);
 var _posCurrency    = genSettings.CurrenySymbol ?? '₹';
 var _posSelectedRow = -1;  // index of highlighted table row
@@ -438,14 +439,35 @@ $(function () {
         _posUpdatePaySummary();
     });
 
+    $(document).on('focus', '.pos-pay-amt-inp', function () {
+        $(this).data('lastValid', $(this).val());
+    });
+
     $(document).on('input', '.pos-pay-amt-inp', function () {
-        if (!$(this).prop('readonly')) {
-            $('#posIsFullyPaid').prop('checked', false);
-            _posUpdatePaySummary();
+        if ($(this).prop('readonly')) return;
+        $('#posIsFullyPaid').prop('checked', false);
+        var grand     = _posGetGrandTotal();
+        var totalPaid = 0;
+        $('#posPaymentRows .pos-pay-amt-inp').each(function () {
+            totalPaid += parseFloat($(this).val()) || 0;
+        });
+        if (totalPaid > grand + 0.001) {
+            $(this).val($(this).data('lastValid') || '0.00');
+            showToastNotification('Payment amount cannot exceed the bill total of ' + _posCurrency + ' ' + _posFmt(grand) + '.', 'error');
         }
+        _posUpdatePaySummary();
     });
 
     $(document).on('change', '.pos-pay-type-sel', function () {
+        var $row   = $(this).closest('.pos-pay-row');
+        var isCash = parseInt($(this).find(':selected').data('is-cash'), 10) === 1;
+        $row.find('.pos-pay-bank-sel, .pos-pay-ref-inp').remove();
+        if (!isCash) {
+            var $del = $row.find('.pos-pay-row-del');
+            var bankRefHtml = '<select class="pos-pay-bank-sel">' + _posBuildBankOptions(null) + '</select>'
+                            + '<input type="text" class="pos-pay-ref-inp" placeholder="Ref No.">';
+            if ($del.length) { $del.before(bankRefHtml); } else { $row.append(bankRefHtml); }
+        }
         _posUpdatePaySummary();
     });
 
@@ -453,7 +475,11 @@ $(function () {
         var s      = _posScreens[_posActiveIdx];
         s.payments = _posGetPaymentRows();
         if (s.payments.length < 3) {
-            s.payments.push({payTypeUID: 0, amount: 0});
+            var grand     = _posGetGrandTotal();
+            var totalPaid = 0;
+            $.each(s.payments, function (_, r) { totalPaid += parseFloat(r.amount) || 0; });
+            var balance = parseFloat(Math.max(0, grand - totalPaid).toFixed(_posDecimal));
+            s.payments.push({payTypeUID: 0, amount: balance, bankAccountUID: null, referenceNo: null});
             _posRenderPayRows();
             _posUpdatePaySummary();
         }
@@ -495,6 +521,7 @@ $(function () {
             _posAddScreen();
         });
 
+    _posBankAccounts = JSON.parse($('#posBankAccountsData').text() || '[]');
     _posInitScreens();
     _posRenderCart();
 
@@ -592,6 +619,20 @@ function _posAddToCart(p) {
         lineTotal     : selPrice,
     });
     _posSelectedRow = _posCart.length - 1;
+
+    /* Auto-select default payment type when first item is added */
+    if (_posCart.length === 1) {
+        var s = _posScreens[_posActiveIdx];
+        if (s && s.payments && s.payments.length === 1 && s.payments[0].payTypeUID === 0) {
+            var defaultUID = parseInt($('#posPayTypeTemplate option[value!="0"]').first().val(), 10) || 0;
+            if (defaultUID > 0) {
+                s.payments[0].payTypeUID = defaultUID;
+                _posRenderPayRows();
+                _posUpdatePaySummary();
+            }
+        }
+    }
+
     _posRenderCart();
 }
 
@@ -1201,8 +1242,8 @@ function _posSubmit(action) {
             paymentTypeUID : r.payTypeUID,
             amount         : r.amount,
             notes          : null,
-            bankAccountUID : null,
-            referenceNo    : null,
+            bankAccountUID : r.bankAccountUID || null,
+            referenceNo    : r.referenceNo    || null,
             paymentDate    : transDate,
         };
     });
@@ -1276,20 +1317,22 @@ function _posSubmit(action) {
         contentType : false,
         cache       : false,
         success: function (resp) {
-            _posSetLoading(false);
             if (resp && resp.Error) {
+                _posSetLoading(false);
                 showToastNotification(resp.Message || 'Could not save invoice.', 'error');
                 return;
             }
             var msg = action === 'draft' ? 'Draft saved.' : 'Invoice saved successfully.';
             if (_posScreens.length > 1) {
                 /* More bills waiting — close this screen and stay in POS */
+                _posSetLoading(false);
                 if (typeof showToastNotification === 'function') showToastNotification(msg, 'success');
                 _posCloseScreen(_posActiveIdx);
             } else {
-                if (typeof showToastNotification === 'function') showToastNotification(msg, 'success');
+                /* Single bill done — show overlay and redirect; toast fires on the invoice list page */
+                ajaxLoading(1);
                 if (typeof _setPendingToast === 'function') _setPendingToast('_invPendingToast', msg, 'success');
-                setTimeout(function () { window.location.href = '/invoices'; }, 400);
+                window.location.href = '/invoices';
             }
         },
         error: function () {
@@ -1338,7 +1381,7 @@ function _posMakeScreen() {
         customerText: '',
         discValue   : 0,
         discType    : 'Percentage',
-        payments    : [{payTypeUID: 0, amount: 0}],
+        payments    : [{payTypeUID: 0, amount: 0, bankAccountUID: null, referenceNo: null}],
         isFullyPaid : true,
     };
 }
@@ -1412,18 +1455,54 @@ function _posCloseScreen(idx) {
 /* ── Payment rows ────────────────────────────────────────────────────────── */
 
 /**
+ * Returns true when the given payment type UID is a Cash type.
+ * @param {number} payTypeUID
+ * @returns {boolean}
+ */
+function _posTypeIsCash(payTypeUID) {
+    if (!payTypeUID) return true;
+    var $opt = $('#posPayTypeTemplate option[value="' + payTypeUID + '"]');
+    return $opt.length ? parseInt($opt.data('is-cash'), 10) === 1 : true;
+}
+
+/**
+ * Builds <option> HTML for the bank account dropdown (non-cash accounts only).
+ * When selectedUID is null/0, auto-selects the default bank account.
+ * @param {number|null} selectedUID
+ * @returns {string}
+ */
+function _posBuildBankOptions(selectedUID) {
+    var nonCash = _posBankAccounts.filter(function (ba) { return parseInt(ba.IsCash) !== 1; });
+    var effectiveUID = parseInt(selectedUID) || 0;
+    if (!effectiveUID) {
+        $.each(nonCash, function (_, ba) {
+            if (parseInt(ba.IsDefault) === 1) { effectiveUID = parseInt(ba.BankAccountUID); return false; }
+        });
+    }
+    var opts = '<option value="">— Bank Account —</option>';
+    $.each(nonCash, function (_, ba) {
+        var sel = effectiveUID === parseInt(ba.BankAccountUID) ? ' selected' : '';
+        opts += '<option value="' + ba.BankAccountUID + '"' + sel + '>'
+              + _posEsc(ba.AccountName + ' — ' + ba.BankName) + '</option>';
+    });
+    return opts;
+}
+
+/**
  * Read current payment rows from DOM.
- * @returns {Array<{payTypeUID:number, amount:number}>}
+ * @returns {Array<{payTypeUID:number, amount:number, bankAccountUID:number|null, referenceNo:string|null}>}
  */
 function _posGetPaymentRows() {
     var rows = [];
     $('#posPaymentRows .pos-pay-row').each(function () {
         rows.push({
-            payTypeUID: parseInt($(this).find('.pos-pay-type-sel').val(), 10) || 0,
-            amount    : parseFloat($(this).find('.pos-pay-amt-inp').val())    || 0,
+            payTypeUID     : parseInt($(this).find('.pos-pay-type-sel').val(), 10)  || 0,
+            amount         : parseFloat($(this).find('.pos-pay-amt-inp').val())     || 0,
+            bankAccountUID : parseInt($(this).find('.pos-pay-bank-sel').val(), 10)  || null,
+            referenceNo    : $(this).find('.pos-pay-ref-inp').val().trim()          || null,
         });
     });
-    return rows.length ? rows : [{payTypeUID: 0, amount: 0}];
+    return rows.length ? rows : [{payTypeUID: 0, amount: 0, bankAccountUID: null, referenceNo: null}];
 }
 
 /**
@@ -1437,22 +1516,26 @@ function _posRenderPayRows() {
     var html        = '';
 
     payments.forEach(function (row, i) {
-        var canDelete = payments.length > 1;
-        var opts      = '';
+        var canDelete  = payments.length > 1;
+        var opts       = '';
         $('#posPayTypeTemplate option').each(function () {
             var v   = $(this).val();
             var sel = parseInt(v, 10) === row.payTypeUID ? ' selected' : '';
-            opts   += '<option value="' + v + '"' + sel + '>' + _posEsc($(this).text()) + '</option>';
+            opts   += '<option value="' + v + '" data-is-cash="' + ($(this).data('is-cash') || 0) + '"' + sel + '>' + _posEsc($(this).text()) + '</option>';
         });
-        var ro  = (isFullyPaid && i === 0 && payments.length === 1) ? ' readonly' : '';
-        html   += '<div class="pos-pay-row" data-idx="' + i + '">' +
-            '<select class="pos-pay-type-sel">' + opts + '</select>' +
-            '<input type="number" class="pos-pay-amt-inp" min="0" step="0.01" value="' +
-                _posFmt(row.amount) + '" placeholder="0.00"' + ro + '>' +
-            (canDelete
-                ? '<button type="button" class="pos-pay-row-del" data-idx="' + i + '" title="Remove">&times;</button>'
-                : '') +
-        '</div>';
+        var ro         = (isFullyPaid && i === 0 && payments.length === 1) ? ' readonly' : '';
+        var isCash     = _posTypeIsCash(row.payTypeUID);
+        var bankRefHtml = '';
+        if (!isCash) {
+            bankRefHtml = '<select class="pos-pay-bank-sel">' + _posBuildBankOptions(row.bankAccountUID || null) + '</select>'
+                        + '<input type="text" class="pos-pay-ref-inp" value="' + _posEsc(row.referenceNo || '') + '" placeholder="Ref No.">';
+        }
+        html += '<div class="pos-pay-row" data-idx="' + i + '">'
+             + '<select class="pos-pay-type-sel">' + opts + '</select>'
+             + '<input type="number" class="pos-pay-amt-inp" min="0" step="0.01" value="' + _posFmt(row.amount) + '" placeholder="0.00"' + ro + '>'
+             + bankRefHtml
+             + (canDelete ? '<button type="button" class="pos-pay-row-del" data-idx="' + i + '" title="Remove">&times;</button>' : '')
+             + '</div>';
     });
 
     $('#posPaymentRows').html(html);

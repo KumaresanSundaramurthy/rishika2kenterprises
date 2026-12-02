@@ -219,11 +219,12 @@ $_posCur          = $JwtData->GenSettings->CurrenySymbol ?? '₹';
                 <select id="posPayTypeTemplate" style="display:none">
                     <option value="0">— Type —</option>
                     <?php foreach ($PaymentTypes as $pt): ?>
-                    <option value="<?php echo (int)$pt->PaymentTypeUID; ?>">
+                    <option value="<?php echo (int)$pt->PaymentTypeUID; ?>" data-is-cash="<?php echo (int)($pt->IsCash ?? 0); ?>">
                         <?php echo htmlspecialchars($pt->Name ?? ''); ?>
                     </option>
                     <?php endforeach; ?>
                 </select>
+                <script id="posBankAccountsData" type="application/json"><?php echo json_encode(array_values($BankAccounts ?? [])); ?></script>
                 <!-- Payment rows built by JS -->
                 <div id="posPaymentRows"></div>
                 <!-- Add split payment -->

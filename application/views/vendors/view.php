@@ -112,18 +112,24 @@
                                     <i class="bx bx-slider-alt"></i>
                                 </button>
                                 <ul class="dropdown-menu dropdown-menu-end r2k-export-menu r2k-actions-menu" aria-labelledby="actionsDropdown">
+                                    <?php if (($RoleModuleActions['delete'] ?? 1) != 0): ?>
                                     <li class="d-none" id="DeleteOption"><a class="dropdown-item text-danger" href="javascript:void(0);" id="btnDelete"><i class="bx bx-trash me-2"></i><?php echo t('delete', 'Delete'); ?></a></li>
+                                    <?php endif; ?>
                                     <li class="d-none" id="BulkSmsOption"><a class="dropdown-item" href="javascript:void(0);" id="btnBulkSms"><i class="bx bx-message-rounded me-2 text-info"></i><?php echo t('act_send_sms', 'Send SMS'); ?></a></li>
                                     <li class="d-none" id="BulkEmailOption"><a class="dropdown-item" href="javascript:void(0);" id="btnBulkEmail"><i class="bx bx-envelope me-2 text-primary"></i><?php echo t('act_send_email', 'Send Email'); ?></a></li>
                                 </ul>
                             </div>
+                            <?php if (($RoleModuleActions['export'] ?? 1) != 0): ?>
                             <div class="vend-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>">
                                 <?php $this->load->view('common/partials/export_btn'); ?>
                             </div>
+                            <?php endif; ?>
+                            <?php if (($RoleModuleActions['create'] ?? 1) != 0): ?>
                             <a href="javascript:void(0);" class="btn btn-primary vend-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>" id="btnCreateVendorHeader"
                                data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_vendor', 'Create Vendor'); ?>">
                                 <i class="bx bx-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
                             </a>
+                            <?php endif; ?>
                             <!-- Group-only button -->
                             <button type="button" id="btnNewVendorGroup" class="btn btn-primary vgrp-only-ctrl<?php echo $initIsGroups ? '' : ' d-none'; ?>"
                                     data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_item_group', 'Create Group'); ?>">
@@ -554,6 +560,8 @@ var VendShowUserFilter = <?php echo $showUserBtn ? 'true' : 'false'; ?>;
 var _vendInitTab    = <?php echo json_encode($InitTab    ?? 'All'); ?>;
 var _vendInitSearch = <?php echo json_encode($InitSearch ?? ''); ?>;
 var _vendShowStats  = <?php echo (int)(($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)); ?>;
+// TODO: replace with Redis cache read once role-module-actions cache is implemented
+var _pageActions = <?php echo json_encode($RoleModuleActions ?? (object)[]); ?>;
 
 $(function() {
     'use strict'
@@ -1799,6 +1807,18 @@ $(function() {
         _vpCurrentUID = 0;
         $('#vpTabContent .vp-tab-pane').empty();
     });
+
+    // ── Role-based action gating ──────────────────────────────────────────────
+    // TODO: replace with Redis cache read once role-module-actions cache is implemented
+    /* create: header button is PHP-gated; suppress the dynamically-rendered empty-state button too */
+    if (_pageActions && _pageActions.create === 0) {
+        var _vendTbody = document.querySelector('#VendorsTable tbody');
+        if (_vendTbody) {
+            new MutationObserver(function () {
+                $('#btnCreateVendorEmpty').hide();
+            }).observe(_vendTbody, { childList: true });
+        }
+    }
 
 });
 </script>

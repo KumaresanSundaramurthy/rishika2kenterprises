@@ -3,7 +3,7 @@
 class Payments extends MY_Controller {
 
     public $pageData = array();
-    protected $pageModuleUID;
+    protected $pageModuleUID = 110;
 
     public function __construct() {
         parent::__construct();

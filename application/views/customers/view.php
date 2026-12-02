@@ -116,6 +116,7 @@
                             <!-- Group-only sync -->
                             <a href="javascript:void(0);" class="apex-filter-btn grp-only-ctrl<?php echo $initIsGroups ? '' : ' d-none'; ?>" id="btnSyncCustomerGroupsCache" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('sync_groups_cache', 'Sync Groups Cache'); ?>"><i class="bx bx-planet"></i></a>
                             <a href="javascript:void(0);" class="apex-filter-btn PageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('page_refresh', 'Page Refresh'); ?>"><i class="bx bx-refresh"></i></a>
+                            <?php if (($RoleModuleActions['delete'] ?? 1) != 0): ?>
                             <div class="btn-group d-none cust-only-ctrl" id="ActionsDD-Div">
                                 <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="actionsDropdown" data-bs-toggle="dropdown" aria-expanded="false" title="<?php echo t('lbl_actions', 'Actions'); ?>">
                                     <i class="bx bx-menu"></i>
@@ -124,16 +125,21 @@
                                     <li class="d-none" id="DeleteOption"><a class="dropdown-item text-danger" href="javascript:void(0);" id="btnDelete"><i class="bx bx-trash me-2"></i><?php echo t('delete', 'Delete'); ?></a></li>
                                 </ul>
                             </div>
-                            <div class="cust-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>">
+                            <?php endif; ?>
+                            <?php if (($RoleModuleActions['export'] ?? 1) != 0): ?>
+                            <div id="custExportBtnCust" class="cust-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>">
                                 <?php $this->load->view('common/partials/export_btn'); ?>
                             </div>
-                            <div class="grp-only-ctrl<?php echo $initIsGroups ? '' : ' d-none'; ?>">
+                            <div id="custExportBtnGrp" class="grp-only-ctrl<?php echo $initIsGroups ? '' : ' d-none'; ?>">
                                 <?php $this->load->view('common/partials/export_btn'); ?>
                             </div>
+                            <?php endif; ?>
+                            <?php if (($RoleModuleActions['create'] ?? 1) != 0): ?>
                             <a href="javascript:void(0);" class="btn btn-primary cust-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>" id="btnCreateCustomerHeader"
                                data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_customer', 'Create Customer'); ?>">
                                 <i class="bx bx-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
                             </a>
+                            <?php endif; ?>
                             <!-- Group-only button -->
                             <button type="button" id="btnNewGroup" class="btn btn-primary grp-only-ctrl<?php echo $initIsGroups ? '' : ' d-none'; ?>"
                                     data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_item_group', 'Create Group'); ?>">
@@ -580,6 +586,8 @@ var CustShowUserFilter = <?php echo $showUserBtn ? 'true' : 'false'; ?>;
 var _custInitTab    = <?php echo json_encode($InitTab    ?? 'All'); ?>;
 var _custInitSearch = <?php echo json_encode($InitSearch ?? ''); ?>;
 var _custShowStats  = <?php echo (int)(($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)); ?>;
+// TODO: replace with Redis cache read once role-module-actions cache is implemented
+var _pageActions = <?php echo json_encode($RoleModuleActions ?? (object)[]); ?>;
 
 $(function () {
     'use strict';
@@ -1559,9 +1567,10 @@ $(function () {
     };
 
     // ── Customer Profile Modal ──────────────────────────────────────────────
-    var _cpCurrentUID  = 0;
-    var _cpTabLoaded   = {};
-    var _cpOrgInfo     = null; // lazily fetched from Upstash org-info key
+    var _cpCurrentUID   = 0;
+    var _cpTabLoaded    = {};
+    var _cpOrgInfo      = null; // lazily fetched from Upstash org-info key
+    var _cpCurrentStmtData = null; // cached for CSV / Excel / PDF export
 
     /* ── Tab render helpers ─────────────────────────────────────────────────── */
 
@@ -1858,7 +1867,8 @@ $(function () {
         var moduleCreate  = {103:'/invoices/create',102:'/salesorders/create',101:'/quotations/create',112:'/deliverychallans/create',106:'/salesreturns/create',113:'/proformainvoices/create'};
         var statusColors  = {Draft:'secondary',Confirmed:'primary',Completed:'success',Cancelled:'danger',Rejected:'danger',Paid:'success',Partial:'warning'};
 
-        var html = '<div class="p-3 p-md-4"><div class="accordion" id="cpTxAccordion">';
+        var html = '<style>.accordion-button:not(.collapsed) .cp-tx-status-text{display:none}</style>'
+                 + '<div class="p-3 p-md-4"><div class="accordion" id="cpTxAccordion">';
         txData.forEach(function(section) {
             var mod  = section.module || section.Module || {};
             var rows = section.rows   || section.Rows   || [];
@@ -1872,9 +1882,11 @@ $(function () {
                  +  ' data-bs-toggle="collapse" data-bs-target="#' + cId + '"'
                  +  ' style="font-size:var(--r2k-text-85);font-weight:600;">'
                  +  '<i class="bx ' + _cpEsc(mod.icon || mod.Icon || '') + ' me-2 text-primary"></i>'
+                 +  '<span class="flex-grow-1 d-flex align-items-center">'
                  +  _cpEsc(mod.label || mod.Label || '')
                  +  (rows.length ? '<span class="badge bg-label-primary ms-2">' + rows.length + '</span>' : '')
-                 +  '<span class="ms-auto me-2 text-muted fw-normal" style="font-size:var(--r2k-text-sm);">'
+                 +  '</span>'
+                 +  '<span class="cp-tx-status-text me-2 text-muted fw-normal" style="font-size:var(--r2k-text-sm);white-space:nowrap;">'
                  +  (rows.length ? 'Recent ' + rows.length : 'No records') + '</span>'
                  +  '</button></h2>';
             if (createUrl) {
@@ -1928,7 +1940,15 @@ $(function () {
                  + '<div><label class="form-label mb-1 cp-stmt-label">To Date</label>'
                  + '<input type="text" id="cpStmtTo" class="form-control form-control-sm cp-stmt-input" placeholder="Select date" readonly></div>'
                  + '<button type="button" class="btn btn-sm btn-primary cp-stmt-btn" id="cpStmtApplyBtn"><i class="bx bx-filter-alt me-1"></i>Apply</button>'
-                 + '<button type="button" class="btn btn-sm btn-outline-secondary ms-auto cp-stmt-btn" id="cpStmtPrintBtn"><i class="bx bx-printer me-1"></i>Print</button>'
+                 + '<div class="dropdown ms-auto">'
+                 + '<button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle cp-stmt-btn" data-bs-toggle="dropdown" data-bs-auto-close="true" aria-expanded="false" title="Export"><i class="bx bx-export me-1"></i>Export</button>'
+                 + '<ul class="dropdown-menu dropdown-menu-end r2k-export-menu" style="min-width:260px;font-size:.83rem;">'
+                 + '<li><a class="dropdown-item" id="cpStmtPrintBtn" href="javascript:void(0);"><i class="bx bx-printer me-2 text-secondary"></i>Print Preview<small class="text-muted ms-1">(Preview before printing)</small></a></li>'
+                 + '<li><hr class="dropdown-divider my-1"></li>'
+                 + '<li><a class="dropdown-item" id="cpStmtCsvBtn" href="javascript:void(0);"><i class="bx bx-file me-2 text-success"></i>CSV<small class="text-muted ms-1">(Comma Separated, opens in any spreadsheet)</small></a></li>'
+                 + '<li><a class="dropdown-item" id="cpStmtExcelBtn" href="javascript:void(0);"><i class="bx bxs-file-export me-2 text-success"></i>Excel<small class="text-muted ms-1">(Microsoft Excel .xlsx format)</small></a></li>'
+                 + '<li><a class="dropdown-item" id="cpStmtPdfBtn" href="javascript:void(0);"><i class="bx bxs-file-pdf me-2 text-danger"></i>PDF<small class="text-muted ms-1">(Fixed layout, best for sharing)</small></a></li>'
+                 + '</ul></div>'
                  + '</div>';
         html += '<div class="p-3" id="cpStmtPrintArea">' + _renderCPStatementBody(d, cur, d.OrgInfo || d.orgInfo || null) + '</div>';
         return html;
@@ -1962,6 +1982,8 @@ $(function () {
             return { debit:debit, credit:credit, balance:running, txDate:row.TxDate||row.txDate, txType:row.TxType||row.txType||'—', refNo:row.RefNo||row.refNo||'—' };
         });
         var closing = running;
+
+        _cpCurrentStmtData = { rows: rows, obSigned: obSigned, closing: closing, fromDate: fromDate, toDate: toDate, custName: (cust.Name || cust.name || ''), cur: cur };
 
         var orgName = _cpEsc(org.BrandName || org.brandName || org.Name || org.name || '');
         var orgAddr = [org.Line1||org.line1, org.Line2||org.line2, org.CityText||org.cityText,
@@ -2271,6 +2293,7 @@ $(function () {
             });
         });
 
+        /* Print Preview */
         $(document).off('click.cpStmtPrint', '#cpStmtPrintBtn').on('click.cpStmtPrint', '#cpStmtPrintBtn', function () {
             var area = document.getElementById('cpStmtPrintArea');
             if (!area) return;
@@ -2278,11 +2301,76 @@ $(function () {
             win.document.write('<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Statement</title>'
                 + '<link rel="stylesheet" href="/assets/vendor/css/core.css">'
                 + '<link rel="stylesheet" href="/css/apex-theme.css">'
-                + '<style>body{padding:20px;font-family:sans-serif;}</style></head><body>'
+                + '<style>body{padding:20px;font-family:sans-serif;}@media print{@page{margin:15mm;}}</style></head><body>'
                 + area.innerHTML + '</body></html>');
             win.document.close();
             win.onload = function () { win.print(); };
         });
+
+        /* CSV Download */
+        $(document).off('click.cpStmtCsv', '#cpStmtCsvBtn').on('click.cpStmtCsv', '#cpStmtCsvBtn', function () {
+            if (!_cpCurrentStmtData) return;
+            var sd    = _cpCurrentStmtData;
+            var lines = [['Date', 'Type', 'Ref No', 'Debit (' + sd.cur + ')', 'Credit (' + sd.cur + ')', 'Balance (' + sd.cur + ')']];
+            lines.push(['Opening Balance', '', '', '', '', sd.obSigned >= 0 ? sd.obSigned : -sd.obSigned]);
+            $.each(sd.rows, function (_, r) {
+                lines.push([r.txDate || '', r.txType || '', r.refNo || '', r.debit > 0 ? r.debit : '', r.credit > 0 ? r.credit : '', Math.abs(r.balance)]);
+            });
+            lines.push(['Closing Balance', '', '', '', '', Math.abs(sd.closing)]);
+            var csv = $.map(lines, function (row) {
+                return $.map(row, function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(',');
+            }).join('\n');
+            var blob  = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' });
+            var url   = URL.createObjectURL(blob);
+            var fname = 'Statement_' + String(sd.custName || 'Customer').replace(/[^a-zA-Z0-9]/g, '_') + '_' + (sd.fromDate || '') + '.csv';
+            $('<a>').attr({ href: url, download: fname }).appendTo('body')[0].click();
+            URL.revokeObjectURL(url);
+        });
+
+        /* Excel Download (lazy-load SheetJS from cdnjs) */
+        $(document).off('click.cpStmtExcel', '#cpStmtExcelBtn').on('click.cpStmtExcel', '#cpStmtExcelBtn', function () {
+            if (!_cpCurrentStmtData) return;
+            var sd = _cpCurrentStmtData;
+            _cpLoadXlsx(function () {
+                var aoa = [['Date', 'Type', 'Ref No', 'Debit (' + sd.cur + ')', 'Credit (' + sd.cur + ')', 'Balance (' + sd.cur + ')']];
+                aoa.push(['Opening Balance', '', '', '', '', sd.obSigned >= 0 ? sd.obSigned : -sd.obSigned]);
+                $.each(sd.rows, function (_, r) {
+                    aoa.push([r.txDate || '', r.txType || '', r.refNo || '', r.debit > 0 ? r.debit : 0, r.credit > 0 ? r.credit : 0, Math.abs(r.balance)]);
+                });
+                aoa.push(['Closing Balance', '', '', '', '', Math.abs(sd.closing)]);
+                var wb    = XLSX.utils.book_new();
+                var ws    = XLSX.utils.aoa_to_sheet(aoa);
+                XLSX.utils.book_append_sheet(wb, ws, 'Statement');
+                var fname = 'Statement_' + String(sd.custName || 'Customer').replace(/[^a-zA-Z0-9]/g, '_') + '_' + (sd.fromDate || '') + '.xlsx';
+                XLSX.writeFile(wb, fname);
+            });
+        });
+
+        /* PDF Download (opens print window → browser "Save as PDF") */
+        $(document).off('click.cpStmtPdf', '#cpStmtPdfBtn').on('click.cpStmtPdf', '#cpStmtPdfBtn', function () {
+            var area = document.getElementById('cpStmtPrintArea');
+            if (!area) return;
+            var win = window.open('', '_blank', 'width=900,height=700');
+            win.document.write('<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Statement</title>'
+                + '<link rel="stylesheet" href="/assets/vendor/css/core.css">'
+                + '<link rel="stylesheet" href="/css/apex-theme.css">'
+                + '<style>body{padding:20px;font-family:sans-serif;}@media print{@page{margin:15mm;size:A4;}}</style></head><body>'
+                + area.innerHTML + '</body></html>');
+            win.document.close();
+            win.onload = function () { win.print(); };
+        });
+    }
+
+    /**
+     * Lazy-loads SheetJS (XLSX) from cdnjs and fires callback when ready.
+     * @param {function(): void} callback
+     * @returns {void}
+     */
+    function _cpLoadXlsx(callback) {
+        if (window.XLSX) { callback(); return; }
+        var $s = $('<script>').attr('src', 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
+        $s.on('load', callback);
+        $('head').append($s);
     }
 
     // ── Notes tab helpers ───────────────────────────────────────────────────
@@ -2326,6 +2414,18 @@ $(function () {
                 complete: function () { ajaxLoading(1); }
             });
         });
+    }
+
+    // ── Role-based action gating ──────────────────────────────────────────────
+    // TODO: replace with Redis cache read once role-module-actions cache is implemented
+    /* create: header button is PHP-gated; suppress the dynamically-rendered empty-state button too */
+    if (_pageActions && _pageActions.create === 0) {
+        var _custTbody = document.querySelector('#CustomersTable tbody');
+        if (_custTbody) {
+            new MutationObserver(function () {
+                $('#btnCreateCustomerEmpty').hide();
+            }).observe(_custTbody, { childList: true });
+        }
     }
 
 });

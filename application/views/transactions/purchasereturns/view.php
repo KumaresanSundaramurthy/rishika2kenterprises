@@ -91,14 +91,20 @@ $this->load->view('common/transactions/header'); ?>
                             <?php $this->load->view('common/transactions/date_filter_btn'); ?>
                             <div class="apex-filter-spacer"></div>
                             <a href="javascript:void(0);" class="apex-filter-btn pageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('page_refresh', 'Page Refresh'); ?>"><i class="bx bx-refresh"></i></a>
+                            <?php if (($RoleModuleActions['delete'] ?? 1) != 0): ?>
                             <div class="btn-group d-none" id="ActionsDD-Div">
                                 <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bx bx-slider-alt"></i></button>
                                 <ul class="dropdown-menu dropdown-menu-end r2k-export-menu r2k-actions-menu">
                                     <li class="d-none" id="DeleteOption"><a class="dropdown-item text-danger" href="javascript:void(0);" id="btnDelete"><i class="bx bx-trash me-2"></i><?php echo t('delete', 'Delete'); ?></a></li>
                                 </ul>
                             </div>
+                            <?php endif; ?>
+                            <?php if (($RoleModuleActions['export'] ?? 1) != 0): ?>
                             <?php $this->load->view('common/partials/export_btn'); ?>
+                            <?php endif; ?>
+                            <?php if (($RoleModuleActions['create'] ?? 1) != 0): ?>
                             <a href="<?= site_url('purchasereturns/create') ?>" class="btn btn-sm btn-primary" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_purchase_return', 'Create Purchase Return'); ?>"><i class="bx bx-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
+                            <?php endif; ?>
                         </div>
 
                         <!-- ── Tabs Row ──────────────────────────────────── -->
@@ -326,6 +332,7 @@ const ModuleRow    = '.prCheck';
 var _prInitTab    = <?php echo json_encode($InitTab    ?? 'All'); ?>;
 var _prInitSearch = <?php echo json_encode($InitSearch ?? ''); ?>;
 var _initPage     = <?php echo (int)($InitPage ?? 1); ?>;
+var _pageActions  = <?php echo json_encode($RoleModuleActions ?? (object)[]); ?>;
 
 $(function () {
     'use strict';

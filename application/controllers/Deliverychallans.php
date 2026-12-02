@@ -3,7 +3,7 @@
 class Deliverychallans extends MY_Controller {
 
     public  $pageData     = [];
-    protected $pageModuleUID;
+    protected $pageModuleUID = 112;
 
     public function __construct() {
         parent::__construct();
@@ -19,6 +19,7 @@ class Deliverychallans extends MY_Controller {
         $this->pageData['JwtData']->ModuleUID = $this->pageModuleUID;
         $this->_loadUpstashConfig();
         $this->getDateFilterPreference('deliverychallans');
+        $this->pageData['RoleModuleActions'] = $this->_loadRoleModuleActions();
         $this->load->view('transactions/deliverychallans/view', $this->pageData);
     }
 

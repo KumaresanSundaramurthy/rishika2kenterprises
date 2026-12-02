@@ -3,7 +3,7 @@
 class Proformainvoices extends MY_Controller {
 
     public $pageData = array();
-    protected $pageModuleUID;
+    protected $pageModuleUID = 113;
 
     public function __construct() {
         parent::__construct();
@@ -21,6 +21,7 @@ class Proformainvoices extends MY_Controller {
         $this->pageData['ModAllCount']        = 0;
         $this->_loadUpstashConfig();
         $this->getDateFilterPreference('proformainvoices');
+        $this->pageData['RoleModuleActions'] = $this->_loadRoleModuleActions();
         $this->load->view('transactions/proformainvoices/view', $this->pageData);
     }
 

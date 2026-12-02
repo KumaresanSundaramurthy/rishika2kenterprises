@@ -28,6 +28,8 @@ class Expenses extends MY_Controller {
             );
             $this->pageData['Categories'] = is_array($pageResp?->Data) ? $pageResp->Data : [];
 
+            $this->pageData['RoleModuleActions'] = $this->_loadRoleModuleActions();
+
             $this->load->view('transactions/expenses/view', $this->pageData);
 
         } catch (ValidationException $e) {

@@ -3,7 +3,7 @@
 class Products extends MY_Controller {
 
     public $pageData = array();
-    protected $pageModuleUID;
+    protected $pageModuleUID = 4;
 
     public function __construct() {
         parent::__construct();
@@ -36,6 +36,8 @@ class Products extends MY_Controller {
 
             $resp = services_get('api/users/getOrgUsers?orgId=' . $OrgUID, withJwt: true);
             $this->pageData['OrgUsers'] = ($resp && !$resp->Error) ? ($resp->Users ?? []) : [];
+
+            $this->pageData['RoleModuleActions'] = $this->_loadRoleModuleActions();
 
             $this->load->view('products/view', $this->pageData);
 

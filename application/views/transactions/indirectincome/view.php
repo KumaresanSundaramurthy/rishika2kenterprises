@@ -91,18 +91,22 @@ $this->load->view('common/transactions/header'); ?>
                             <?php $this->load->view('common/transactions/date_filter_btn'); ?>
                             <div class="apex-filter-spacer"></div>
                             <a href="javascript:void(0);" class="apex-icon-btn pageRefresh" title="Refresh"><i class="bx bx-refresh"></i></a>
+                            <?php if (($RoleModuleActions['delete'] ?? 1) != 0): ?>
                             <div class="btn-group d-none" id="ActionsDD-Div">
                                 <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bx bx-slider-alt"></i></button>
                                 <ul class="dropdown-menu dropdown-menu-end r2k-export-menu r2k-actions-menu">
                                     <li class="d-none" id="DeleteOption"><a class="dropdown-item text-danger" href="javascript:void(0);" id="btnDelete"><i class="bx bx-trash me-2"></i>Delete</a></li>
                                 </ul>
                             </div>
+                            <?php endif; ?>
                             <button type="button" class="btn btn-sm btn-outline-secondary" id="incManageCatBtn">
                                 <i class="bx bx-category me-1"></i>Categories
                             </button>
+                            <?php if (($RoleModuleActions['create'] ?? 1) != 0): ?>
                             <button type="button" class="btn btn-primary" id="addIncomeBtn">
                                 <i class="bx bx-plus me-1"></i>Add Income
                             </button>
+                            <?php endif; ?>
                         </div>
 
                         <!-- Tabs Row -->
@@ -506,6 +510,7 @@ $this->load->view('common/transactions/payment_modal');
 <script src="/js/transactions/indirectincome.js"></script>
 
 <script>
+var _pageActions = <?php echo json_encode($RoleModuleActions ?? (object)[]); ?>;
 const ModuleId     = 115;
 const ModuleTable  = '#incTable';
 const ModulePag    = '.incPagination';
@@ -518,6 +523,16 @@ $(function () {
     Filter['Status']   = 'All';
     Filter['DateFrom'] = '<?php echo $InitDateFrom ?? date('Y-m-01'); ?>';
     Filter['DateTo']   = '<?php echo $InitDateTo   ?? date('Y-m-t');  ?>';
+
+    // TODO: replace with Redis cache read once role-module-actions cache is implemented
+    if (_pageActions && _pageActions.create === 0) {
+        var _incTbody = document.querySelector('#incTable tbody');
+        if (_incTbody) {
+            new MutationObserver(function () {
+                $('#addIncomeBtn').hide();
+            }).observe(_incTbody, { childList: true });
+        }
+    }
 
     var incCurSymbol    = '<?php echo addslashes($cur); ?>';
     var incDecPoints    = <?php echo (int)$dec; ?>;
@@ -1447,7 +1462,7 @@ $(function () {
         });
     });
 
-    if (window.location.search.indexOf('action=create') !== -1) {
+    if (window.location.search.indexOf('action=create') !== -1 && (!_pageActions || _pageActions.create !== 0)) {
         $('#addIncomeBtn').trigger('click');
     }
 

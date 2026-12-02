@@ -49,10 +49,12 @@
                                     <i class="bx bx-undo me-2 text-danger"></i>Sales Return</a></li>
                             </ul>
                         </div>
+                        <?php if (($RoleModuleActions['edit'] ?? 1) != 0): ?>
                         <div class="cp-qa-sep"></div>
                         <button type="button" class="vtm-edit-btn" id="cpBtnEdit">
                             <i class="bx bx-edit"></i>Edit
                         </button>
+                        <?php endif; ?>
                         <button type="button" class="vtm-close-btn" data-bs-dismiss="modal" aria-label="Close">
                             <i class="bx bx-x"></i>
                         </button>

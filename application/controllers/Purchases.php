@@ -3,7 +3,7 @@
 class Purchases extends MY_Controller {
 
     public $pageData = array();
-    protected $pageModuleUID;
+    protected $pageModuleUID = 105;
 
     public function __construct() {
         parent::__construct();
@@ -22,6 +22,7 @@ class Purchases extends MY_Controller {
         $this->pageData['ModAllCount']        = 0;
         $this->_loadUpstashConfig();
         $this->getDateFilterPreference('purchases');
+        $this->pageData['RoleModuleActions'] = $this->_loadRoleModuleActions();
         $this->load->view('transactions/purchases/view', $this->pageData);
     }
 

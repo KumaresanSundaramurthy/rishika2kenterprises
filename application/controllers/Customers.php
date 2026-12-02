@@ -2,7 +2,8 @@
 
 class Customers extends MY_Controller {
 
-    public $pageData = array();
+    public    $pageData      = array();
+    protected $pageModuleUID = 2;
 
     public function __construct() {
         parent::__construct();
@@ -33,6 +34,8 @@ class Customers extends MY_Controller {
             $this->pageData['ShowUserFilter'] = count($orgUsers) > 1;
 
             $this->_loadUpstashConfig();
+
+            $this->pageData['RoleModuleActions'] = $this->_loadRoleModuleActions();
 
             $this->load->view('customers/view', $this->pageData);
 

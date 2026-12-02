@@ -3,7 +3,7 @@
 class Salesreturns extends MY_Controller {
 
     public $pageData = array();
-    protected $pageModuleUID;
+    protected $pageModuleUID = 106;
 
     public function __construct() {
         parent::__construct();
@@ -20,6 +20,7 @@ class Salesreturns extends MY_Controller {
         $this->pageData['ModAllCount']        = 0;
         $this->_loadUpstashConfig();
         $this->getDateFilterPreference('salesreturns');
+        $this->pageData['RoleModuleActions'] = $this->_loadRoleModuleActions();
         $this->load->view('transactions/salesreturns/view', $this->pageData);
     }
 

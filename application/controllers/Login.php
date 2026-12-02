@@ -333,6 +333,7 @@ class Login extends CI_Controller {
         }
         delete_cookie(getenv('JWT_COOKIE_NAME'));
         delete_cookie(getenv('JWT_REFRESH_COOKIE_NAME') ?: 'r2k_refresh');
+        $this->session->sess_destroy();
         redirect('login', 'refresh');
     }
 

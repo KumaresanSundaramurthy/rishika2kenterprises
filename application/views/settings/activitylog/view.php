@@ -391,7 +391,7 @@ $this->load->view('common/transactions/header'); ?>
 
     // ── Pagination ───────────────────────────────────────────────────────────
 
-    $(document).on('click', '#alPagination .page-link', function (e) {
+    $(document).on('click', '#alPagination .r2k-pag-btn:not(.disabled):not(.active)', function (e) {
         e.preventDefault();
         var pg = parseInt($(this).data('page'), 10);
         if (pg && pg !== PageNo) { PageNo = pg; getActivityLog(); }

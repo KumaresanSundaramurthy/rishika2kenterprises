@@ -403,7 +403,7 @@ $this->load->view('common/header'); ?>
     $('#coaRefresh').on('click', function () { _load(_currentPage); });
 
     // Pagination
-    $(document).on('click', '.coaPagination .page-link', function (e) {
+    $(document).on('click', '.coaPagination .r2k-pag-btn:not(.disabled):not(.active)', function (e) {
         e.preventDefault();
         var pg = parseInt($(this).data('page')); if (pg) _load(pg);
     });

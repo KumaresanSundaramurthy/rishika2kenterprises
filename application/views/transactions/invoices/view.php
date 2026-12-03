@@ -576,10 +576,10 @@ $(function () {
     });
 
     // Pagination
-    $(document).on('click', '.invPagination .page-link', function (e) {
+    $(document).on('click', '.invPagination .r2k-pag-btn:not(.disabled):not(.active)', function (e) {
         e.preventDefault();
-        var match = ($(this).attr('href') || '').match(/\/(\d+)$/);
-        if (match) { PageNo = parseInt(match[1]); _invClearSelectAll(); getInvoicesDetails(); }
+        var page = parseInt($(this).data('page'), 10);
+        if (page) { PageNo = page; _invClearSelectAll(); getInvoicesDetails(); }
     });
 
     // ── Delete ──────────────────────────────────────────────
@@ -1309,7 +1309,7 @@ $(document).on('click', '.cn-status-panel-opt', function (e) {
 });
 
 // CN pagination
-$(document).on('click', '.cnPagination .page-link', function (e) {
+$(document).on('click', '.cnPagination .r2k-pag-btn:not(.disabled):not(.active)', function (e) {
     e.preventDefault();
     var pg = $(this).data('page');
     if (pg) { _cnPageNo = parseInt(pg, 10); loadCreditNotes(_cnPageNo); }

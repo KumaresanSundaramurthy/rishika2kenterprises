@@ -306,10 +306,10 @@ $(function () {
         getProFormaInvoicesDetails();
     });
 
-    $(document).on('click', '.pfPagination .page-link', function (e) {
+    $(document).on('click', '.pfPagination .r2k-pag-btn:not(.disabled):not(.active)', function (e) {
         e.preventDefault();
-        var match = ($(this).attr('href') || '').match(/\/(\d+)$/);
-        if (match) { PageNo = parseInt(match[1]); _pfClearSelectAll(); getProFormaInvoicesDetails(); }
+        var page = parseInt($(this).data('page'), 10);
+        if (page) { PageNo = page; _pfClearSelectAll(); getProFormaInvoicesDetails(); }
     });
 
     function _actionPostData(extra) {

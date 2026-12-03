@@ -1014,7 +1014,7 @@ $(function() {
     }
 
     // ── Groups pagination ──
-    $(document).on('click', '#VendorGroupsPagination .pagination .page-link', function (e) {
+    $(document).on('click', '#VendorGroupsPagination .r2k-pag-btn:not(.disabled):not(.active)', function (e) {
         e.preventDefault();
         SelectedUIDs = [];
         $('.vgrpHeaderCheck').prop('checked', false).prop('indeterminate', false);

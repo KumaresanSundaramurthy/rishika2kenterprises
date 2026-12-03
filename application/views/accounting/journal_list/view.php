@@ -384,7 +384,7 @@ $this->load->view('common/header'); ?>
     });
 
     // Pagination
-    $(document).on('click', '.jlPagination .page-link', function (e) {
+    $(document).on('click', '.jlPagination .r2k-pag-btn:not(.disabled):not(.active)', function (e) {
         e.preventDefault();
         var pg = parseInt($(this).data('page'), 10); if (pg) _load(pg);
     });

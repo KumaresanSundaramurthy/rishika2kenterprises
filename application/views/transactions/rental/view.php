@@ -228,7 +228,7 @@ $(function () {
     });
 
     // Pagination
-    $(document).on('click', '.rntPagination .page-link', function (e) {
+    $(document).on('click', '.rntPagination .r2k-pag-btn:not(.disabled):not(.active)', function (e) {
         e.preventDefault();
         var pg = $(this).data('page');
         if (pg) rntLoadPage(pg);

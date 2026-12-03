@@ -474,15 +474,21 @@ $(function () {
     $('#posAddSplitBtn').on('click', function () {
         var s      = _posScreens[_posActiveIdx];
         s.payments = _posGetPaymentRows();
-        if (s.payments.length < 3) {
-            var grand     = _posGetGrandTotal();
-            var totalPaid = 0;
-            $.each(s.payments, function (_, r) { totalPaid += parseFloat(r.amount) || 0; });
-            var balance = parseFloat(Math.max(0, grand - totalPaid).toFixed(_posDecimal));
-            s.payments.push({payTypeUID: 0, amount: balance, bankAccountUID: null, referenceNo: null});
-            _posRenderPayRows();
-            _posUpdatePaySummary();
+        if (s.payments.length >= 3) {
+            showToastNotification('Maximum of 3 split payments allowed.', 'warning');
+            return;
         }
+        var grand     = _posGetGrandTotal();
+        var totalPaid = 0;
+        $.each(s.payments, function (_, r) { totalPaid += parseFloat(r.amount) || 0; });
+        var balance = parseFloat(Math.max(0, grand - totalPaid).toFixed(_posDecimal));
+        if (balance <= 0) {
+            showToastNotification('Full amount is already covered. No remaining balance to split.', 'warning');
+            return;
+        }
+        s.payments.push({payTypeUID: 0, amount: balance, bankAccountUID: null, referenceNo: null});
+        _posRenderPayRows();
+        _posUpdatePaySummary();
     });
 
     /* Tax breakup modal */
@@ -1169,6 +1175,10 @@ function _posSubmit(action) {
     var branchId = parseInt(JwtData.Org.BranchUID, 10) || 1;
 
     var customerUID = parseInt($('#posCustomerUID').val(), 10) || 0;
+    if (!customerUID) {
+        showToastNotification('Please select a customer before saving the bill.', 'error');
+        return;
+    }
     var transDate   = $('#posDate').val() || new Date().toISOString().split('T')[0];
 
     /* ── Totals via TransCalc ── */
@@ -1499,7 +1509,7 @@ function _posGetPaymentRows() {
             payTypeUID     : parseInt($(this).find('.pos-pay-type-sel').val(), 10)  || 0,
             amount         : parseFloat($(this).find('.pos-pay-amt-inp').val())     || 0,
             bankAccountUID : parseInt($(this).find('.pos-pay-bank-sel').val(), 10)  || null,
-            referenceNo    : $(this).find('.pos-pay-ref-inp').val().trim()          || null,
+            referenceNo    : ($(this).find('.pos-pay-ref-inp').val() || '').trim()   || null,
         });
     });
     return rows.length ? rows : [{payTypeUID: 0, amount: 0, bankAccountUID: null, referenceNo: null}];

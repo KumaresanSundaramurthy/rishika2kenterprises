@@ -218,7 +218,7 @@ class Login_model extends CI_Model {
             $this->ReadDb->where('RMM.CanView', 1);
             /* Scope to this org so shared global roles don't leak other orgs' menus */
             if ($OrgUID > 0) {
-                $this->ReadDb->where('MainMenu.OrgUID', $OrgUID);
+                $this->ReadDb->where('RMM.OrgUID', $OrgUID);
             }
             $this->ReadDb->order_by('RMM.Sorting', 'ASC');
             $result = $this->ReadDb->get()->result();
@@ -266,7 +266,7 @@ class Login_model extends CI_Model {
             $this->ReadDb->where('RSM.CanView', 1);
             /* Scope to this org so shared global roles don't leak other orgs' sub-menus */
             if ($OrgUID > 0) {
-                $this->ReadDb->where('Sub.OrgUID', $OrgUID);
+                $this->ReadDb->where('RSM.OrgUID', $OrgUID);
             }
             $this->ReadDb->order_by('RSM.Sorting', 'ASC');
             $result = $this->ReadDb->get()->result();

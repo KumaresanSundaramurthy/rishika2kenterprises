@@ -24,24 +24,26 @@ $_posCur          = $JwtData->GenSettings->CurrenySymbol ?? '₹';
 
         <div class="pos-hdr-sep"></div>
 
-        <!-- Invoice Prefix + Number -->
-        <div class="pos-hdr-field">
-            <label>Prefix</label>
-            <select id="posPrefixSelect">
-                <?php foreach ($PrefixData as $px): ?>
-                <option value="<?php echo (int)$px->PrefixUID; ?>"
-                    <?php echo ($px->IsDefault ?? 0) ? 'selected' : ''; ?>>
-                    <?php echo htmlspecialchars($px->Name ?? ''); ?>
-                </option>
-                <?php endforeach; ?>
-            </select>
-        </div>
+        <!-- Invoice Prefix + Number (hidden from POS UI; code kept for future use) -->
+        <div style="display:none;">
+            <div class="pos-hdr-field">
+                <label>Prefix</label>
+                <select id="posPrefixSelect">
+                    <?php foreach ($PrefixData as $px): ?>
+                    <option value="<?php echo (int)$px->PrefixUID; ?>"
+                        <?php echo ($px->IsDefault ?? 0) ? 'selected' : ''; ?>>
+                        <?php echo htmlspecialchars($px->Name ?? ''); ?>
+                    </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
 
-        <div class="pos-hdr-field">
-            <label>#</label>
-            <input type="text" id="posTransNumber"
-                   value="<?php echo htmlspecialchars($NextInvNumber ?? ''); ?>"
-                   placeholder="Auto">
+            <div class="pos-hdr-field">
+                <label>#</label>
+                <input type="text" id="posTransNumber"
+                       value="<?php echo htmlspecialchars($NextInvNumber ?? ''); ?>"
+                       placeholder="Auto">
+            </div>
         </div>
 
         <div class="pos-hdr-sep"></div>

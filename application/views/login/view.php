@@ -244,7 +244,7 @@
                 </div>
             </div>
 
-            <!-- Step 2: Password (hidden until step 1 succeeds) -->
+            <!-- Step 2: OTP / Password (hidden until step 1 succeeds) -->
             <div id="lrStep2Panel">
 
                 <div id="lrStep2AlertWrap" class="lr-alerts">
@@ -262,35 +262,83 @@
                     </div>
                 </div>
 
-                <?php $FormAttribute2 = array('id' => 'doLoginForm', 'name' => 'doLoginForm', 'autocomplete' => 'on');
-                echo form_open('login/doLoginForm', $FormAttribute2); ?>
+                <!-- Tab switcher -->
+                <div class="lr-step2-tabs" id="lrStep2Tabs">
+                    <button type="button" class="lr-step2-tab lr-step2-tab--active" id="tabOtp" data-panel="lrOtpPanel">
+                        <i class="bx bx-envelope"></i> Sign in with OTP
+                    </button>
+                    <button type="button" class="lr-step2-tab" id="tabPw" data-panel="lrPwPanel">
+                        <i class="bx bx-lock-alt"></i> Password
+                    </button>
+                </div>
 
-                <input type="hidden" id="step2UserName" name="UserName" value="">
+                <!-- Hidden loginToken (kept in JS; this is a convenience ref) -->
+                <input type="hidden" id="step2LoginToken" value="">
 
-                <div class="lr-field">
-                    <label for="UserPassword">Password</label>
-                    <div class="lr-input-wrap">
-                        <input type="password" id="UserPassword" name="UserPassword"
-                               placeholder="Enter your password" autocomplete="current-password" required />
-                        <i class="bx bx-lock-alt lr-input-icon"></i>
-                        <button type="button" class="lr-pw-toggle" id="pwToggle" aria-label="Toggle password visibility">
-                            <i class="bx bx-hide" id="pwIcon"></i>
+                <!-- OTP Panel -->
+                <div id="lrOtpPanel">
+                    <div id="lrOtpSendWrap">
+                        <p class="lr-otp-desc">We'll send a 6-digit OTP to your registered email address. Valid for 5&nbsp;minutes.</p>
+                        <button type="button" class="lr-btn" id="lrSendOtpBtn">
+                            <span><i class="bx bx-send"></i> Send OTP</span>
+                        </button>
+                    </div>
+                    <div id="lrOtpVerifyWrap" style="display:none;">
+                        <p class="lr-otp-desc lr-otp-desc--sent">OTP sent! Check your registered email.</p>
+                        <div class="lr-field">
+                            <label for="OtpInput">Enter OTP</label>
+                            <div class="lr-input-wrap">
+                                <input type="text" id="OtpInput" placeholder="6-digit code"
+                                       maxlength="6" inputmode="numeric" autocomplete="one-time-code" />
+                                <i class="bx bx-key lr-input-icon"></i>
+                            </div>
+                        </div>
+                        <div id="lrOtpError" class="lr-alerts" style="display:none;">
+                            <div class="alert alert-danger"><span id="lrOtpErrorMsg"></span></div>
+                        </div>
+                        <div class="lr-otp-footer">
+                            <span id="lrOtpCountdown" class="lr-otp-countdown"></span>
+                            <button type="button" class="lr-link-btn" id="lrResendOtpBtn" disabled>Resend OTP</button>
+                        </div>
+                        <button type="button" class="lr-btn" id="lrVerifyOtpBtn">
+                            <span><i class="bx bx-check-circle"></i> Verify OTP</span>
                         </button>
                     </div>
                 </div>
 
-                <div class="lr-bottom-row lr-bottom-row--end">
-                    <a href="<?= site_url('forgot-password') ?>" class="lr-forgot">Forgot password?</a>
+                <!-- Password Panel -->
+                <div id="lrPwPanel" style="display:none;">
+                    <?php $FormAttribute2 = array('id' => 'doLoginForm', 'name' => 'doLoginForm', 'autocomplete' => 'on');
+                    echo form_open('login/doLoginForm', $FormAttribute2); ?>
+
+                    <input type="hidden" id="step2UserName" name="UserName" value="">
+
+                    <div class="lr-field">
+                        <label for="UserPassword">Password</label>
+                        <div class="lr-input-wrap">
+                            <input type="password" id="UserPassword" name="UserPassword"
+                                   placeholder="Enter your password" autocomplete="current-password" required />
+                            <i class="bx bx-lock-alt lr-input-icon"></i>
+                            <button type="button" class="lr-pw-toggle" id="pwToggle" aria-label="Toggle password visibility">
+                                <i class="bx bx-hide" id="pwIcon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lr-bottom-row lr-bottom-row--end">
+                        <a href="<?= site_url('forgot-password') ?>" class="lr-forgot">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="lr-btn" id="lrSubmit">
+                        <span>
+                            <i class="bx bx-log-in-circle"></i>
+                            Sign In
+                        </span>
+                    </button>
+
+                    <?php echo form_close(); ?>
                 </div>
 
-                <button type="submit" class="lr-btn" id="lrSubmit">
-                    <span>
-                        <i class="bx bx-log-in-circle"></i>
-                        Sign In
-                    </span>
-                </button>
-
-                <?php echo form_close(); ?>
             </div>
 
             <?php else: ?>
@@ -456,9 +504,14 @@
      * @returns {void}
      */
     function setSocialDisabled(disabled) {
-        $('.lr-social-btn').css({'pointer-events': disabled ? 'none' : '', 'opacity': disabled ? '0.4' : ''});
-        $('.lr-signup-note a').css({'pointer-events': disabled ? 'none' : '', 'opacity': disabled ? '0.4' : ''});
-        $('.lr-forgot').css({'pointer-events': disabled ? 'none' : '', 'opacity': disabled ? '0.4' : ''});
+        var props = {'pointer-events': disabled ? 'none' : '', 'opacity': disabled ? '0.4' : ''};
+        $('.lr-social-btn').css(props);
+        $('.lr-gacct-card, .lr-gacct-continue').css(props);
+        $('.lr-signup-note a').css(props);
+        $('.lr-forgot').css(props);
+        $('.lr-step2-tab').css(props);
+        $('#lrNotYou').css(props);
+        $('#lrResendOtpBtn').css(props);
     }
 
     if (twoStep) {
@@ -483,6 +536,9 @@
         var $resendBtn     = $('#lrResendBtn');
         var $step1ErrorMsg = $('#lrStep1ErrorMsg');
         var $step1ErrorSub = $('#lrStep1ErrorSub');
+
+        var _loginToken        = '';
+        var _otpCountdownTimer = null;
 
         /* ── Toast
          * @param {string} msg  @param {boolean} isError  @returns {void}
@@ -609,10 +665,181 @@
             }
         }
 
-        /* @param {string} displayName  @param {string} username  @param {string} imageUrl  @param {string} avatarLetter  @returns {void} */
-        function goToStep2(displayName, username, imageUrl, avatarLetter) {
+        /* ── Step 2 tab switching ───────────────────────────────────────────── */
+
+        /**
+         * Switches the visible Step 2 tab panel.
+         * @param {string} tabId - 'tabOtp' or 'tabPw'
+         * @returns {void}
+         */
+        function switchStep2Tab(tabId) {
+            $('.lr-step2-tab').each(function () {
+                var $tab = $(this);
+                var panelId = $tab.data('panel');
+                if ($tab.attr('id') === tabId) {
+                    $tab.addClass('lr-step2-tab--active');
+                    $('#' + panelId).show();
+                } else {
+                    $tab.removeClass('lr-step2-tab--active');
+                    $('#' + panelId).hide();
+                }
+            });
+        }
+
+        $('.lr-step2-tab').on('click', function () {
+            switchStep2Tab($(this).attr('id'));
+        });
+
+        /* ── OTP send / verify / countdown ─────────────────────────────────── */
+
+        /**
+         * Starts the 60-second resend cooldown countdown.
+         * @returns {void}
+         */
+        function startOtpCountdown() {
+            var secs = 60;
+            var $countdown = $('#lrOtpCountdown');
+            var $resendOtp = $('#lrResendOtpBtn');
+            $resendOtp.prop('disabled', true);
+            clearInterval(_otpCountdownTimer);
+            $countdown.text('Resend in ' + secs + 's');
+            _otpCountdownTimer = setInterval(function () {
+                secs--;
+                if (secs <= 0) {
+                    clearInterval(_otpCountdownTimer);
+                    $countdown.text('');
+                    $resendOtp.prop('disabled', false);
+                } else {
+                    $countdown.text('Resend in ' + secs + 's');
+                }
+            }, 1000);
+        }
+
+        /**
+         * Shows an inline error in the OTP panel.
+         * @param {string} msg
+         * @returns {void}
+         */
+        function showOtpError(msg) {
+            $('#lrOtpErrorMsg').text(msg);
+            $('#lrOtpError').show();
+        }
+
+        /**
+         * Calls CI3 login/send-otp proxy; on success shows the entry section and starts countdown.
+         * @returns {void}
+         */
+        function doSendOtp() {
+            if (!_loginToken) { lrToast('Session expired. Please start over.', true); return; }
+            spinBtn($('#lrSendOtpBtn'), 'Sending...');
+            setSocialDisabled(true);
+            var data = { loginToken: _loginToken };
+            if (csrfName) data[csrfName] = csrfVal;
+            $.ajax({
+                url     : '/login/send-otp',
+                method  : 'POST',
+                data    : data,
+                dataType: 'json'
+            }).done(function () {
+                resetBtn($('#lrSendOtpBtn'), 'bx-send', 'Send OTP');
+                setSocialDisabled(false);
+                $('#lrOtpSendWrap').hide();
+                $('#lrOtpVerifyWrap').show();
+                startOtpCountdown();
+                setTimeout(function () { $('#OtpInput').trigger('focus'); }, 100);
+            }).fail(function (xhr) {
+                resetBtn($('#lrSendOtpBtn'), 'bx-send', 'Send OTP');
+                setSocialDisabled(false);
+                var err = xhr.responseJSON;
+                var msg = err && err.message ? (Array.isArray(err.message) ? err.message.join(', ') : err.message) : 'Failed to send OTP. Please try again.';
+                lrToast(msg, true);
+            });
+        }
+
+        /**
+         * Calls CI3 login/send-otp to resend an OTP after the cooldown expires.
+         * @returns {void}
+         */
+        function doResendOtp() {
+            if (!_loginToken) return;
+            var $btn = $('#lrResendOtpBtn');
+            $btn.prop('disabled', true).text('Sending...');
+            setSocialDisabled(true);
+            var data = { loginToken: _loginToken };
+            if (csrfName) data[csrfName] = csrfVal;
+            $.ajax({
+                url     : '/login/send-otp',
+                method  : 'POST',
+                data    : data,
+                dataType: 'json'
+            }).done(function () {
+                $btn.text('Resend OTP');
+                setSocialDisabled(false);
+                $('#lrOtpError').hide();
+                startOtpCountdown();
+                lrToast('OTP resent to your email.', false);
+            }).fail(function (xhr) {
+                $btn.prop('disabled', false).text('Resend OTP');
+                setSocialDisabled(false);
+                var err = xhr.responseJSON;
+                var msg = err && err.message ? (Array.isArray(err.message) ? err.message.join(', ') : err.message) : 'Failed to send OTP.';
+                lrToast(msg, true);
+            });
+        }
+
+        /**
+         * Calls CI3 login/do-otp-login; on success sets cookies (via CI3) and redirects.
+         * @returns {void}
+         */
+        function doVerifyOtp() {
+            var otp = $('#OtpInput').val().trim();
+            if (!otp || otp.length !== 6 || !/^\d{6}$/.test(otp)) {
+                showOtpError('Please enter the 6-digit OTP.');
+                return;
+            }
+            if (!_loginToken) { showOtpError('Session expired. Please start over.'); return; }
+            spinBtn($('#lrVerifyOtpBtn'), 'Verifying...');
+            setSocialDisabled(true);
+            $('#lrOtpError').hide();
+            var data = { loginToken: _loginToken, otp: otp };
+            if (csrfName) data[csrfName] = csrfVal;
+            $.ajax({
+                url     : '/login/do-otp-login',
+                method  : 'POST',
+                data    : data,
+                dataType: 'json'
+            }).done(function (resp) {
+                if (resp.ok) {
+                    /* Keep disabled until redirect completes */
+                    spinBtn($('#lrVerifyOtpBtn'), 'Signing in...');
+                    window.location.href = resp.redirectUrl || '/dashboard';
+                } else {
+                    resetBtn($('#lrVerifyOtpBtn'), 'bx-check-circle', 'Verify OTP');
+                    setSocialDisabled(false);
+                    showOtpError(resp.message || 'Verification failed. Please try again.');
+                }
+            }).fail(function (xhr) {
+                resetBtn($('#lrVerifyOtpBtn'), 'bx-check-circle', 'Verify OTP');
+                setSocialDisabled(false);
+                var err = xhr.responseJSON;
+                var msg = err && err.message ? (Array.isArray(err.message) ? err.message.join(', ') : err.message) : 'Verification failed. Please try again.';
+                showOtpError(msg);
+            });
+        }
+
+        $('#lrSendOtpBtn').on('click', doSendOtp);
+        $('#lrResendOtpBtn').on('click', doResendOtp);
+        $('#lrVerifyOtpBtn').on('click', doVerifyOtp);
+        $('#OtpInput').on('keydown', function (e) {
+            if (e.key === 'Enter') { e.preventDefault(); doVerifyOtp(); }
+        });
+
+        /* @param {string} displayName  @param {string} username  @param {string} imageUrl  @param {string} avatarLetter  @param {string} loginToken  @returns {void} */
+        function goToStep2(displayName, username, imageUrl, avatarLetter, loginToken) {
+            _loginToken = loginToken || '';
             $welcomeName.text(displayName);
             $step2Name.val(username);
+            $('#step2LoginToken').val(_loginToken);
 
             /* Persist so wrong-password page reload can restore step 2 */
             try {
@@ -627,15 +854,24 @@
                 setAvatar($avatar, avatarLetter || displayName.charAt(0).toUpperCase(), imageUrl);
             }
 
+            /* Reset OTP panel to initial state each time step 2 opens */
+            clearInterval(_otpCountdownTimer);
+            $('#lrOtpSendWrap').show();
+            $('#lrOtpVerifyWrap').hide();
+            $('#OtpInput').val('');
+            $('#lrOtpError').hide();
+            switchStep2Tab('tabOtp');
+
             $step1Panel.css('animation', 'none').hide();
             $step2Panel.css('animation', '').show();
-            setTimeout(function () { $('#UserPassword').trigger('focus'); }, 100);
         }
 
         /* @returns {void} */
         function goToStep1() {
             $.post('/login/clear-pending');
             try { sessionStorage.removeItem('lr_step2_user'); sessionStorage.removeItem('lr_step2_name'); sessionStorage.removeItem('lr_step2_image'); sessionStorage.removeItem('lr_step2_letter'); } catch (_) {}
+            clearInterval(_otpCountdownTimer);
+            _loginToken = '';
             $step2Panel.hide();
             $step1Panel.show();
             clearStep1Error();
@@ -662,7 +898,7 @@
             }).done(function (resp) {
                 resetBtn($continueBtn, 'bx-right-arrow-circle', 'Continue');
                 setSocialDisabled(false);
-                goToStep2(resp.displayName || resp.username, resp.username || username, resp.imageUrl || '', resp.avatarLetter || '');
+                goToStep2(resp.displayName || resp.username, resp.username || username, resp.imageUrl || '', resp.avatarLetter || '', resp.loginToken || '');
             }).fail(function (xhr) {
                 resetBtn($continueBtn, 'bx-right-arrow-circle', 'Continue');
                 setSocialDisabled(false);
@@ -713,6 +949,7 @@
             setAvatar($('#lrUserCard .lr-user-avatar'), pendLetter || (pendName || pendUser).charAt(0).toUpperCase(), pendImage);
             $step1Panel.css('animation', 'none').hide();
             $step2Panel.css('animation', '').show();
+            switchStep2Tab('tabPw');
             setTimeout(function () { $('#UserPassword').trigger('focus'); }, 150);
         }());
 
@@ -765,6 +1002,112 @@
 
         initPwToggle();
     }
+
+    // ── Google account picker ────────────────────────────────────────────────
+    (function () {
+        /**
+         * Reads a document cookie by name.
+         * @param {string} name
+         * @returns {string|null}
+         */
+        function readCookie(name) {
+            var match = document.cookie.match(
+                new RegExp('(?:^|; )' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '=([^;]*)')
+            );
+            return match ? decodeURIComponent(match[1]) : null;
+        }
+
+        var raw = readCookie('r2k_gacct');
+        if (!raw) return;
+
+        var acct;
+        try { acct = JSON.parse(raw); } catch (_) { return; }
+        if (!acct || !acct.email) return;
+
+        var googleHintUrl  = _servicesUrl + 'api/auth/google?hint=' + encodeURIComponent(acct.email);
+        var googlePlainUrl = _servicesUrl + 'api/auth/google';
+
+        /* Google icon SVG */
+        var googleSvg =
+            '<svg class="lr-social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">' +
+            '<path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>' +
+            '<path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>' +
+            '<path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/>' +
+            '<path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>' +
+            '</svg>';
+
+        /**
+         * Builds the avatar element — picture with letter fallback.
+         * @param {Object} account
+         * @returns {jQuery}
+         */
+        function buildAvatar(account) {
+            var $el     = $('<div>').addClass('lr-gacct-avatar');
+            var letter  = (account.name || account.email).charAt(0).toUpperCase();
+            var $letter = $('<span>').addClass('lr-gacct-letter').text(letter);
+            if (account.picture) {
+                var $img = $('<img>').attr({ src: account.picture, alt: '' });
+                $img.on('error', function () { $el.empty().append($letter); });
+                $el.append($img);
+            } else {
+                $el.append($letter);
+            }
+            return $el;
+        }
+
+        /**
+         * Injects the account card + generic Google button into a .lr-social-btns container.
+         * @param {jQuery} $container
+         * @param {Object} account
+         * @returns {void}
+         */
+        function injectAccountPicker($container, account) {
+            /* Google G icon for the right end of the card */
+            var $gIcon = $(
+                '<svg class="lr-gacct-gicon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">' +
+                '<path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>' +
+                '<path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>' +
+                '<path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/>' +
+                '<path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>' +
+                '</svg>'
+            );
+
+            /* Entire card is a clickable link — Google icon on right as account-type indicator */
+            var $card = $('<a>').addClass('lr-gacct-card').attr('href', googleHintUrl).append(
+                buildAvatar(account),
+                $('<div>').addClass('lr-gacct-info').append(
+                    $('<div>').addClass('lr-gacct-name').text(account.name || account.email),
+                    $('<div>').addClass('lr-gacct-email').text(account.email)
+                ),
+                $gIcon
+            );
+
+            /* X button — removes the saved Google account */
+            var $removeBtn = $('<button>').attr('type', 'button').addClass('lr-gacct-remove')
+                .html('<i class="bx bx-x"></i>');
+            $removeBtn.on('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                document.cookie = 'r2k_gacct=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+                $container.empty().append(
+                    $('<a>').addClass('lr-social-btn lr-social-google')
+                            .attr('href', googlePlainUrl)
+                            .html(googleSvg + ' Continue with Google ')
+                );
+            });
+            $card.append($removeBtn);
+
+            var $generic = $('<a>').addClass('lr-social-btn lr-social-google')
+                                   .attr('href', googlePlainUrl)
+                                   .html(googleSvg + ' Continue with Google ');
+
+            $container.empty().append($card, $generic);
+        }
+
+        $('.lr-social-btns').each(function () {
+            injectAccountPicker($(this), acct);
+        });
+    }());
 
     // ── i18n translation strings ─────────────────────────────────────────────
     var _lrStrings = {

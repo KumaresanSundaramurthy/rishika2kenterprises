@@ -174,6 +174,20 @@ class Login extends CI_Controller {
             'secure'   => $isHttps,
         ]);
 
+        /* Persist Google account info so the login page can show the account picker after logout. */
+        $gn = trim((string)($this->input->get('gn', true) ?: ''));
+        $ge = trim((string)($this->input->get('ge', true) ?: ''));
+        $gp = trim((string)($this->input->get('gp', true) ?: ''));
+        if ($gn !== '' && $ge !== '') {
+            setcookie('r2k_gacct', json_encode(['name' => $gn, 'email' => $ge, 'picture' => $gp]), [
+                'expires'  => time() + 365 * 24 * 3600,
+                'path'     => '/',
+                'httponly' => false,
+                'samesite' => 'Lax',
+                'secure'   => $isHttps,
+            ]);
+        }
+
         // Populate role menu/permissions cache in Redis (same as normal login)
         services_post('api/auth/refresh', [], ['Authorization: Bearer ' . $token], 10);
 
@@ -309,6 +323,132 @@ class Login extends CI_Controller {
         $this->load->view('login/header', ['pageTitle' => 'Change Password']);
         $this->load->view('login/forced_pw_change', $this->PageData);
         $this->load->view('login/footer');
+    }
+
+    /* Send a login OTP — proxies to NestJS and returns JSON. */
+    public function sendOtp(): void {
+        try {
+            $loginToken = trim((string)($this->input->post('loginToken') ?: ''));
+            if (empty($loginToken)) {
+                $this->_jsonResponse(false, 'Session expired. Please start over.');
+                return;
+            }
+            $httpCode = null;
+            $resp     = services_post('api/auth/login/send-otp', [
+                'loginToken' => $loginToken,
+            ], services_server_headers(), 10, false, $httpCode);
+
+            if ($httpCode !== 200) {
+                $msg = !empty($resp->message)
+                    ? (is_array($resp->message) ? implode(', ', $resp->message) : $resp->message)
+                    : 'Failed to send OTP. Please try again.';
+                $this->_jsonResponse(false, $msg, $httpCode === 429 ? 429 : 400);
+                return;
+            }
+            $this->_jsonResponse(true, (string)($resp->message ?? 'OTP sent.'), 200, [
+                'cooldown' => (int)($resp->cooldown ?? 60),
+            ]);
+        } catch (Exception $e) {
+            notifyError('Login::sendOtp', $e);
+            $this->_jsonResponse(false, 'Something went wrong. Please try again.');
+        }
+    }
+
+    /* Verify a login OTP — proxies to NestJS, sets JWT cookie, returns JSON redirect instruction. */
+    public function doOtpLogin(): void {
+        try {
+            $loginToken = trim((string)($this->input->post('loginToken') ?: ''));
+            $otp        = trim((string)($this->input->post('otp') ?: ''));
+            if (empty($loginToken) || empty($otp)) {
+                $this->_jsonResponse(false, 'Missing OTP or session token.');
+                return;
+            }
+
+            $httpCode = null;
+            $rawBody  = null;
+            $resp     = services_post('api/auth/login/verify-otp', [
+                'loginToken' => $loginToken,
+                'otp'        => $otp,
+            ], services_server_headers(), 10, false, $httpCode, $rawBody);
+
+            if (!$rawBody) {
+                $this->_jsonResponse(false, 'Authentication service is unavailable. Please try again.');
+                return;
+            }
+
+            if ($httpCode !== 200) {
+                $msg = !empty($resp->message)
+                    ? (is_array($resp->message) ? implode(', ', $resp->message) : $resp->message)
+                    : 'Invalid or expired OTP.';
+                $this->_jsonResponse(false, $msg);
+                return;
+            }
+
+            $isHttps     = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+            $refreshName = getenv('JWT_REFRESH_COOKIE_NAME') ?: 'r2k_refresh';
+            $sessionTtl  = (int)(getenv('LOGIN_EXPIRE_SECS') ?: 43200);
+
+            if (!empty($resp->token)) {
+                setcookie(getenv('JWT_COOKIE_NAME'), $resp->token, [
+                    'expires'  => time() + (int)(getenv('LOGIN_EXPIRE_SECS') ?: 43200),
+                    'path'     => '/',
+                    'httponly' => true,
+                    'samesite' => 'Lax',
+                    'secure'   => $isHttps,
+                ]);
+            }
+
+            $headerSection = explode("\r\n\r\n", $rawBody, 2)[0] ?? '';
+            foreach (explode("\r\n", $headerSection) as $hdr) {
+                if (stripos($hdr, 'Set-Cookie:') !== 0) continue;
+                $parts = array_map('trim', explode(';', trim(substr($hdr, strlen('Set-Cookie:')))));
+                if (empty($parts[0])) continue;
+                $eqPos = strpos($parts[0], '=');
+                if ($eqPos === false) continue;
+                if (trim(substr($parts[0], 0, $eqPos)) !== $refreshName) continue;
+                setcookie($refreshName, substr($parts[0], $eqPos + 1), [
+                    'expires'  => time() + $sessionTtl,
+                    'path'     => '/',
+                    'httponly' => true,
+                    'samesite' => 'Lax',
+                    'secure'   => $isHttps,
+                ]);
+                break;
+            }
+
+            if (!empty($resp->token)) {
+                services_post('api/auth/refresh', [], ['Authorization: Bearer ' . $resp->token], 10);
+            }
+
+            $nextStep    = $resp->nextStep ?? 'DASHBOARD';
+            $redirectUrl = site_url('dashboard');
+            $intendedUrl = $this->session->userdata('intended_url') ?? '';
+            $this->session->unset_userdata('intended_url');
+            $_paymentPages = ['subscribe', 'signuppayment'];
+
+            if (in_array($nextStep, ['SUBSCRIBE', 'ONBOARDING'])) {
+                $redirectUrl = site_url('subscribe');
+            } elseif ($nextStep === 'RENEW') {
+                $redirectUrl = site_url('subscription/renew?sid=' . ($resp->renewToken ?? ''));
+            } elseif (!empty($intendedUrl) && !in_array(explode('/', $intendedUrl)[0], $_paymentPages)) {
+                $redirectUrl = site_url($intendedUrl);
+            }
+
+            $this->_jsonResponse(true, 'Signed in.', 200, ['redirectUrl' => $redirectUrl]);
+        } catch (Exception $e) {
+            notifyError('Login::doOtpLogin', $e);
+            $this->_jsonResponse(false, 'Something went wrong. Please try again.');
+        }
+    }
+
+    /* @param bool   $ok  @param string $message  @param int    $status  @param array  $extra */
+    private function _jsonResponse(bool $ok, string $message = '', int $status = 400, array $extra = []): void {
+        $payload = array_merge(['ok' => $ok, 'message' => $message], $extra);
+        $this->output->set_status_header($ok ? ($status === 200 ? 200 : $status) : $status)
+            ->set_content_type('application/json', 'utf-8')
+            ->set_output(json_encode($payload))
+            ->_display();
+        exit;
     }
 
     /**

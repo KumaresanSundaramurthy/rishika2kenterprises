@@ -21,7 +21,7 @@
     display         : flex;
     align-items     : center;
     gap             : 6px;
-    padding         : 8px 14px;
+    padding         : 5px 14px;
     background      : #eef0f8;
     border-bottom   : 1px solid var(--pos-border);
     flex-shrink     : 0;
@@ -34,8 +34,8 @@
     display         : flex;
     align-items     : center;
     gap             : 8px;
-    padding         : 7px 16px;
-    border-radius   : 8px;
+    padding         : 5px 14px;
+    border-radius   : 7px;
     background      : #fff;
     color           : var(--pos-muted);
     cursor          : pointer;
@@ -101,8 +101,8 @@
     display         : flex;
     align-items     : center;
     gap             : 5px;
-    padding         : 7px 14px;
-    border-radius   : 8px;
+    padding         : 5px 12px;
+    border-radius   : 7px;
     color           : var(--pos-accent);
     font-size       : .8rem;
     font-weight     : 600;
@@ -695,7 +695,7 @@
 }
 .pos-rta-btn {
     flex           : 1;
-    height         : 32px;
+    height         : 38px;
     border         : 1.5px solid #d8dce8;
     border-radius  : 7px;
     background     : #fff;
@@ -898,6 +898,7 @@
     display        : flex;
     gap            : 8px;
     border-top     : 1px solid #eceef4;
+    margin-top     : auto;
     flex-shrink    : 0;
     margin-top     : auto;
     background     : #fafbff;

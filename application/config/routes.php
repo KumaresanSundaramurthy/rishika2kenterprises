@@ -112,6 +112,8 @@ $route['onboarding'] = 'onboarding/index';
 
 // Forgot / Reset password (public)
 $route['login/clear-pending']       = 'login/clearPendingSession';
+$route['login/send-otp']            = 'login/sendOtp';
+$route['login/do-otp-login']        = 'login/doOtpLogin';
 $route['forgot-password']          = 'login/forgotPassword';
 $route['reset-password/update']    = 'login/doForgotReset';
 $route['reset-password/(:any)']    = 'login/showResetForm/$1';

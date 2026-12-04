@@ -619,6 +619,7 @@
      * @returns {void}
      */
     window.subActivateFree = function () {
+        var _redirecting = false;
         subHideAlert();
         showUIBlock('Activating your plan…');
         $.ajax({
@@ -630,21 +631,22 @@
             dataType:    'json',
             success:  function (data) {
                 if (data.Error) {
-                    hideUIBlock();
                     subShowAlert(data.Message || 'Could not activate plan. Please try again.');
                     return;
                 }
+                /* Tell the global ajaxStop handler (default.js) not to hide the overlay. */
+                window._r2kRedirecting = true;
                 showUIBlock('Plan activated! Taking you to your dashboard…');
-                setTimeout(function () {
-                    window.location.href = data.Redirect || '<?= site_url("dashboard") ?>';
-                }, 500);
+                window.location.href = data.Redirect || '<?= site_url("dashboard") ?>';
             },
             error: function (jqXHR) {
-                hideUIBlock();
                 var msg = (jqXHR.responseJSON && jqXHR.responseJSON.Message)
                     ? jqXHR.responseJSON.Message
                     : 'A network error occurred. Please try again.';
                 subShowAlert(msg);
+            },
+            complete: function () {
+                if (!window._r2kRedirecting) hideUIBlock();
             }
         });
     };

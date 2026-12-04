@@ -10,6 +10,7 @@
 class Accounting extends MY_Controller {
 
     public  $pageData  = [];
+    protected $pageModuleUID = 48;
     /** @var object|null */
     protected $EndReturnData;
 
@@ -50,28 +51,28 @@ class Accounting extends MY_Controller {
     // ── Chart of Accounts ─────────────────────────────────────────────────────
 
     public function chartofaccounts(): void {
-        if (!$this->_loadPageTitle()) { $this->load->view('common/module_error', $this->pageData); return; }
+        if (!$this->_loadPageTitle($this->pageModuleUID)) { $this->load->view('common/module_error', $this->pageData); return; }
         $this->load->view('accounting/chart_of_accounts/view', $this->pageData);
     }
 
     // ── Trial Balance ─────────────────────────────────────────────────────────
 
     public function trialbalance(): void {
-        if (!$this->_loadPageTitle()) { $this->load->view('common/module_error', $this->pageData); return; }
+        if (!$this->_loadPageTitle($this->pageModuleUID)) { $this->load->view('common/module_error', $this->pageData); return; }
         $this->load->view('accounting/trial_balance/view', $this->pageData);
     }
 
     // ── Journal Listing ───────────────────────────────────────────────────────
 
     public function journallist(): void {
-        if (!$this->_loadPageTitle()) { $this->load->view('common/module_error', $this->pageData); return; }
+        if (!$this->_loadPageTitle($this->pageModuleUID)) { $this->load->view('common/module_error', $this->pageData); return; }
         $this->load->view('accounting/journal_list/view', $this->pageData);
     }
 
     // ── General Ledger ────────────────────────────────────────────────────────
 
     public function generalledger(): void {
-        if (!$this->_loadPageTitle()) { $this->load->view('common/module_error', $this->pageData); return; }
+        if (!$this->_loadPageTitle($this->pageModuleUID)) { $this->load->view('common/module_error', $this->pageData); return; }
         $this->load->view('accounting/general_ledger/view', $this->pageData);
     }
 
@@ -80,70 +81,70 @@ class Accounting extends MY_Controller {
     // ── Bank Reconciliation ───────────────────────────────────────────────────
 
     public function bankreconciliation(): void {
-        if (!$this->_loadPageTitle()) { $this->load->view('common/module_error', $this->pageData); return; }
+        if (!$this->_loadPageTitle($this->pageModuleUID)) { $this->load->view('common/module_error', $this->pageData); return; }
         $this->load->view('accounting/bank_reconciliation/view', $this->pageData);
     }
 
     // ── Profit & Loss ─────────────────────────────────────────────────────────
 
     public function profitloss(): void {
-        if (!$this->_loadPageTitle()) { $this->load->view('common/module_error', $this->pageData); return; }
+        if (!$this->_loadPageTitle($this->pageModuleUID)) { $this->load->view('common/module_error', $this->pageData); return; }
         $this->load->view('accounting/profit_loss/view', $this->pageData);
     }
 
     // ── Balance Sheet ─────────────────────────────────────────────────────────
 
     public function balancesheet(): void {
-        if (!$this->_loadPageTitle()) { $this->load->view('common/module_error', $this->pageData); return; }
+        if (!$this->_loadPageTitle($this->pageModuleUID)) { $this->load->view('common/module_error', $this->pageData); return; }
         $this->load->view('accounting/balance_sheet/view', $this->pageData);
     }
 
     // ── Recurring Journals ────────────────────────────────────────────────────
 
     public function recurringjournals(): void {
-        if (!$this->_loadPageTitle()) { $this->load->view('common/module_error', $this->pageData); return; }
+        if (!$this->_loadPageTitle($this->pageModuleUID)) { $this->load->view('common/module_error', $this->pageData); return; }
         $this->load->view('accounting/recurring_journals/view', $this->pageData);
     }
 
     // ── Period Lock ───────────────────────────────────────────────────────────
 
     public function periodlock(): void {
-        if (!$this->_loadPageTitle()) { $this->load->view('common/module_error', $this->pageData); return; }
+        if (!$this->_loadPageTitle($this->pageModuleUID)) { $this->load->view('common/module_error', $this->pageData); return; }
         $this->load->view('accounting/period_lock/view', $this->pageData);
     }
 
     // ── Comparative P&L ───────────────────────────────────────────────────────
 
     public function comparativepnl(): void {
-        if (!$this->_loadPageTitle()) { $this->load->view('common/module_error', $this->pageData); return; }
+        if (!$this->_loadPageTitle($this->pageModuleUID)) { $this->load->view('common/module_error', $this->pageData); return; }
         $this->load->view('accounting/comparative_pnl/view', $this->pageData);
     }
 
     // ── Financial Ratios ──────────────────────────────────────────────────────
 
     public function ratios(): void {
-        if (!$this->_loadPageTitle()) { $this->load->view('common/module_error', $this->pageData); return; }
+        if (!$this->_loadPageTitle($this->pageModuleUID)) { $this->load->view('common/module_error', $this->pageData); return; }
         $this->load->view('accounting/ratios/view', $this->pageData);
     }
 
     // ── Cash Flow ─────────────────────────────────────────────────────────────
 
     public function cashflow(): void {
-        if (!$this->_loadPageTitle()) { $this->load->view('common/module_error', $this->pageData); return; }
+        if (!$this->_loadPageTitle($this->pageModuleUID)) { $this->load->view('common/module_error', $this->pageData); return; }
         $this->load->view('accounting/cash_flow/view', $this->pageData);
     }
 
     // ── Budget vs Actual ──────────────────────────────────────────────────────
 
     public function budgetvactual(): void {
-        if (!$this->_loadPageTitle()) { $this->load->view('common/module_error', $this->pageData); return; }
+        if (!$this->_loadPageTitle($this->pageModuleUID)) { $this->load->view('common/module_error', $this->pageData); return; }
         $this->load->view('accounting/budget_vs_actual/view', $this->pageData);
     }
 
     // ── Aged Receivables / Payables ───────────────────────────────────────────
 
     public function agedreceivables(): void {
-        if (!$this->_loadPageTitle()) { $this->load->view('common/module_error', $this->pageData); return; }
+        if (!$this->_loadPageTitle($this->pageModuleUID)) { $this->load->view('common/module_error', $this->pageData); return; }
         $this->load->view('accounting/aged_receivables/view', $this->pageData);
     }
 
@@ -152,7 +153,7 @@ class Accounting extends MY_Controller {
     }
 
     public function agedpayables(): void {
-        if (!$this->_loadPageTitle()) { $this->load->view('common/module_error', $this->pageData); return; }
+        if (!$this->_loadPageTitle($this->pageModuleUID)) { $this->load->view('common/module_error', $this->pageData); return; }
         $this->load->view('accounting/aged_payables/view', $this->pageData);
     }
 
@@ -181,7 +182,7 @@ class Accounting extends MY_Controller {
     // ── Day Book ──────────────────────────────────────────────────────────────
 
     public function daybook(): void {
-        if (!$this->_loadPageTitle()) { $this->load->view('common/module_error', $this->pageData); return; }
+        if (!$this->_loadPageTitle($this->pageModuleUID)) { $this->load->view('common/module_error', $this->pageData); return; }
         $this->load->view('accounting/day_book/view', $this->pageData);
     }
 

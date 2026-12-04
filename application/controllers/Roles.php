@@ -3,6 +3,7 @@
 class Roles extends MY_Controller {
 
     public $pageData = array();
+    protected $pageModuleUID = 10;
 
     public function __construct() {
         parent::__construct();
@@ -11,7 +12,7 @@ class Roles extends MY_Controller {
     // ── Page ─────────────────────────────────────────────────────────
 
     public function index(): void {
-        if (!$this->_loadPageTitle()) {
+        if (!$this->_loadPageTitle($this->pageModuleUID)) {
             $this->load->view('common/module_error', $this->pageData);
             return;
         }

@@ -11,7 +11,7 @@ class Customers extends MY_Controller {
 
     // ── Page routes ───────────────────────────────────────────────────────────
     public function index() {
-        if (!$this->_loadPageTitle()) {
+        if (!$this->_loadPageTitle($this->pageModuleUID)) {
             $this->load->view('common/module_error', $this->pageData);
             return;
         }

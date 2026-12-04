@@ -3,11 +3,12 @@
 class Salaryadvances extends MY_Controller {
 
     public  $pageData     = [];
+    protected $pageModuleUID = 78;
 
     public function __construct() { parent::__construct(); }
 
     public function index(): void {
-        if (!$this->_loadPageTitle()) { $this->load->view('common/module_error', $this->pageData); return; }
+        if (!$this->_loadPageTitle($this->pageModuleUID)) { $this->load->view('common/module_error', $this->pageData); return; }
         try {
             $this->load->view('hrms/salaryadvances/view', $this->pageData);
         } catch (Exception $e) {

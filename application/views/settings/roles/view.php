@@ -9,7 +9,7 @@
 
         <div class="layout-page">
 
-            <div class="content-wrapper apex-content">
+            <div class="content-wrapper apex-content r2k-form-body">
                 <?php $this->load->view('common/apex/page_header', [
                     'pageTitle'       => $PageTitle       ?? 'Roles &amp; Permissions',
                     'pageDescription' => $PageDescription ?? '',
@@ -159,6 +159,57 @@
 
 <?php $this->load->view('common/footer'); ?>
 
+<!-- ── Tab Visibility Modal ───────────────────────────────────────────── -->
+<div class="modal fade" id="moduleTabsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width:440px;">
+        <div class="modal-content" style="border:none;border-radius:12px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.18);">
+            <!-- Coloured header band -->
+            <div style="background:linear-gradient(135deg,#0277bd,#0288d1);padding:16px 20px 14px;">
+                <div class="d-flex align-items-center gap-3">
+                    <div style="width:40px;height:40px;background:rgba(255,255,255,.18);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                        <i class="bx bx-columns" style="font-size:1.3rem;color:#fff;"></i>
+                    </div>
+                    <div class="flex-grow-1" style="min-width:0;">
+                        <div style="font-size:.7rem;color:rgba(255,255,255,.7);letter-spacing:.04em;text-transform:uppercase;font-weight:600;">Tab Visibility</div>
+                        <div id="tabModalModuleName" style="font-size:1rem;font-weight:700;color:#fff;line-height:1.3;"></div>
+                    </div>
+                    <button type="button" data-bs-dismiss="modal" aria-label="Close"
+                        style="background:rgba(255,255,255,.18);border:none;border-radius:8px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;color:#fff;font-size:1.1rem;line-height:1;transition:background .15s;"
+                        onmouseenter="this.style.background='rgba(255,255,255,.32)'" onmouseleave="this.style.background='rgba(255,255,255,.18)'">
+                        &#x2715;
+                    </button>
+                </div>
+                <!-- Enabled count pill -->
+                <div id="tabModalCountWrap" style="margin-top:10px;display:none;">
+                    <span id="tabModalCountPill" style="font-size:.72rem;background:rgba(255,255,255,.18);color:#fff;border-radius:20px;padding:3px 10px;font-weight:600;"></span>
+                </div>
+            </div>
+            <!-- Enable-all row -->
+            <div id="tabModalAllRow" class="d-none d-flex align-items-center justify-content-between px-4 py-2"
+                style="background:#e1f5fe;border-bottom:1px solid #b3e5fc;">
+                <span style="font-size:.8rem;font-weight:600;color:#0277bd;">Enable All Tabs</span>
+                <div class="form-check form-switch m-0">
+                    <input class="form-check-input" type="checkbox" role="switch" id="tabModalAllToggle" style="width:2.4rem;height:1.2rem;cursor:pointer;accent-color:#0277bd;">
+                </div>
+            </div>
+            <!-- Tab list -->
+            <div class="modal-body p-0" id="tabModalBody">
+                <div class="text-center py-5">
+                    <span class="spinner-border text-primary"></span>
+                </div>
+            </div>
+            <div class="modal-footer py-2 px-3" style="border-top:1px solid #e1f5fe;">
+                <button type="button" class="btn btn-light btn-sm px-3" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-sm px-4 fw-semibold" id="btnSaveModuleTabs"
+                    style="background:#0277bd;color:#fff;border:none;">
+                    <span class="spinner-border spinner-border-sm me-1 d-none" id="saveTabModalSpinner"></span>
+                    <i class="bx bx-save me-1"></i>Save Tabs
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script>
 /* ── Menu data populated by loadMenuData() on DOM ready ─────────────── */
 let _allMainMenus = [];
@@ -169,22 +220,6 @@ let _activeRoleUID = 0;
 let _permData      = { main: [], sub: [] };
 
 /* ── Helpers ────────────────────────────────────────────────────────── */
-function _chk(uid, field, checked, disabled) {
-    return `<input type="checkbox" class="form-check-input sm-perm-chk" style="width:.9rem;height:.9rem;cursor:pointer;"
-                data-uid="${uid}" data-field="${field}" ${checked ? 'checked' : ''} ${disabled ? 'disabled' : ''}>`;
-}
-
-function _mmChk(mmUID, field, checked, disabled) {
-    return `<input type="checkbox" class="form-check-input mm-perm-chk" style="width:.9rem;height:.9rem;cursor:pointer;"
-                data-mmuid="${mmUID}" data-field="${field}" ${checked ? 'checked' : ''} ${disabled ? 'disabled' : ''}>`;
-}
-
-function _colHdrChk(field) {
-    return `<div class="d-flex flex-column align-items-center gap-1">
-                <input type="checkbox" class="form-check-input col-hdr-chk" style="width:.9rem;height:.9rem;cursor:pointer;"
-                    data-field="${field}" title="Select all ${field.replace('Can','')}">
-            </div>`;
-}
 
 /* ── Build permission matrix HTML ──────────────────────────────────── */
 function _buildMatrix(mainPerms, subPerms) {
@@ -204,8 +239,7 @@ function _buildMatrix(mainPerms, subPerms) {
 
         items.forEach(sm => {
             const sp        = smMap[sm.SubMenuUID] || {};
-            const smOn  = mmOn && !!sp.CanView;
-            const spdis = smOn ? '' : 'perm-disabled';
+            const smOn      = mmOn && !!sp.CanView;
             const smEnabled = smOn ? 'sm-enabled' : '';
             const nameHtml  = sm.IsParent
                 ? `<strong style="color:#3a3b6e;">${sm.Name}</strong>`
@@ -225,7 +259,11 @@ function _buildMatrix(mainPerms, subPerms) {
                             data-smuid="${sm.SubMenuUID}" data-mmuid="${mmUID}" ${smOn ? 'checked' : ''}>
                     </div>
                 </td>
-                <td class="text-center ${spdis}" style="${rowBg}">${_chk(sm.SubMenuUID, 'CanView', sp.CanView, !smOn)}</td>
+                <td class="text-center td-tabs" style="${rowBg}">
+                    ${sm.HasTabs > 0
+                        ? `<button class="btn-module-tabs" data-moduleuid="${sm.ModuleUID}" data-modulename="${$('<span>').text(sm.ModuleName).html()}" title="Configure tabs"><i class="bx bx-columns" style="font-size:.95rem;"></i></button>`
+                        : ''}
+                </td>
                 <td class="text-center td-actions" style="${rowBg}">
                     ${sm.ModuleUID > 0
                         ? `<button class="btn-module-actions" data-moduleuid="${sm.ModuleUID}" data-modulename="${$('<span>').text(sm.ModuleName).html()}" title="Configure actions"><i class="bx bx-list-check" style="font-size:.95rem;"></i></button>`
@@ -267,13 +305,15 @@ function _buildMatrix(mainPerms, subPerms) {
     .perm-table .sm-row .td-sm-enable { background:#f1f8f5; }
     .sm-enable-toggle { accent-color:#26a69a; width:1.8rem !important; height:.95rem !important; cursor:pointer; }
 
-    /* ── Disabled perm cells ── */
-    .perm-table td.perm-disabled { opacity:.35; pointer-events:none; }
-
     /* ── Actions icon column ── */
     .perm-table .td-actions { background:#fdf6ff; }
     .btn-module-actions { background:none; border:none; padding:2px 5px; color:#9c27b0; opacity:.75; border-radius:4px; cursor:pointer; }
     .btn-module-actions:hover { opacity:1; background:#f3e5f5; }
+
+    /* ── Tabs icon column ── */
+    .perm-table .td-tabs { background:#f0f7ff; }
+    .btn-module-tabs { background:none; border:none; padding:2px 5px; color:#0277bd; opacity:.75; border-radius:4px; cursor:pointer; }
+    .btn-module-tabs:hover { opacity:1; background:#e3f2fd; }
     </style>
     <div class="table-responsive">
     <table class="perm-table">
@@ -286,7 +326,7 @@ function _buildMatrix(mainPerms, subPerms) {
             <th class="th-enable-sm" style="width:68px;">
                 <i class="bx bx-toggle-right me-1" style="font-size:var(--r2k-text-85);"></i>Page
             </th>
-            <th style="width:68px;">${_colHdrChk('CanView')}<span>View</span></th>
+            <th style="width:60px; text-align:center; background:#e3f2fd; color:#0277bd;">Tabs</th>
             <th style="width:60px; text-align:center; background:#f5eeff; color:#7b1fa2;">Actions</th>
         </tr>
     </thead>
@@ -299,8 +339,6 @@ function _buildMatrix(mainPerms, subPerms) {
         const isDirect = mm.IsDirectLink == 1;
 
         if (isDirect) {
-            // No submenus: show inline permission checkboxes directly on the main menu row
-            const mmdis = mmOn ? '' : 'perm-disabled';
 
             html += `
             <tr class="mm-row mm-direct-row" data-mmuid="${mm.MainMenuUID}">
@@ -322,7 +360,11 @@ function _buildMatrix(mainPerms, subPerms) {
                         <i class="bx bx-link me-1"></i>Direct
                     </span>
                 </td>
-                <td class="text-center ${mmdis}">${_mmChk(mm.MainMenuUID, 'CanView', mp.CanView, !mmOn)}</td>
+                <td class="text-center td-tabs">
+                    ${mm.HasTabs > 0
+                        ? `<button class="btn-module-tabs" data-moduleuid="${mm.ModuleUID}" data-modulename="${$('<span>').text(mm.ModuleName).html()}" title="Configure tabs"><i class="bx bx-columns" style="font-size:.95rem;"></i></button>`
+                        : ''}
+                </td>
                 <td class="text-center td-actions">
                     ${mm.ModuleUID > 0
                         ? `<button class="btn-module-actions" data-moduleuid="${mm.ModuleUID}" data-modulename="${$('<span>').text(mm.ModuleName).html()}" title="Configure actions"><i class="bx bx-list-check" style="font-size:.95rem;"></i></button>`
@@ -358,6 +400,80 @@ function _buildMatrix(mainPerms, subPerms) {
 
     html += '</tbody></table></div>';
     return html;
+}
+
+/* ── Sync the enabled-count pill in the tabs modal ──────────────────── */
+/**
+ * @returns {void}
+ */
+function _syncTabModalCount() {
+    var total = $('.tab-modal-toggle').length;
+    var on    = $('.tab-modal-toggle:checked').length;
+    $('#tabModalCountPill').text(on + ' of ' + total + ' visible');
+    $('#tabModalAllToggle')
+        .prop('checked', total > 0 && on === total)
+        .prop('indeterminate', on > 0 && on < total);
+}
+
+/* ── Open Tab Visibility modal for a specific module ─────────────────── */
+/**
+ * @param {number} moduleUID
+ * @param {string} moduleName
+ * @returns {void}
+ */
+function _openTabsModal(moduleUID, moduleName) {
+    var safeName = $('<span>').text(moduleName).html();
+    $('#tabModalModuleName').html(safeName);
+    $('#tabModalCountWrap').hide();
+    $('#tabModalAllRow').addClass('d-none');
+    $('#tabModalBody').html('<div class="text-center py-5"><span class="spinner-border text-primary"></span></div>');
+    $('#moduleTabsModal').data('moduleuid', moduleUID).modal('show');
+
+    $.ajax({
+        url    : global_services_url + 'api/roles/getRoleTabs',
+        method : 'GET',
+        headers: { Authorization: 'Bearer ' + JwtToken },
+        data   : { RoleUID: _activeRoleUID, ModuleUID: moduleUID, orgId: parseInt(JwtData.Org.OrgUID, 10), userId: parseInt(JwtData.User.UserUID, 10) },
+        success: function(res) {
+            if (res.Error !== false) {
+                $('#tabModalBody').html('<div class="alert alert-danger m-3">' + (res.Message || 'Failed to load.') + '</div>');
+                return;
+            }
+            var tabs = res.Data || [];
+            if (!tabs.length) {
+                $('#tabModalBody').html(
+                    '<div class="text-center text-muted py-5">'
+                    + '<i class="bx bx-info-circle" style="font-size:2rem;opacity:.3;display:block;"></i>'
+                    + '<span style="font-size:var(--r2k-text-82);">No tabs configured for this module.</span>'
+                    + '</div>'
+                );
+                return;
+            }
+
+            var html = '<div style="max-height:300px;overflow-y:auto;">';
+            $.each(tabs, function(i, t) {
+                var on   = parseInt(t.CanView, 10) === 1;
+                var name = $('<span>').text(t.TabName).html();
+                var border = i === tabs.length - 1 ? 'none' : '1px solid #e1f5fe';
+                html += '<div class="tab-modal-row d-flex align-items-center justify-content-between px-4 py-3" style="border-bottom:' + border + ';transition:background .15s;">'
+                      + '<div style="font-size:.84rem;font-weight:500;color:#2c2c3e;">' + name + '</div>'
+                      + '<div class="form-check form-switch m-0">'
+                      + '<input class="form-check-input tab-modal-toggle" type="checkbox" role="switch"'
+                      + ' data-moduleuid="' + t.ModuleUID + '"'
+                      + (on ? ' checked' : '') + ' style="width:2.4rem;height:1.2rem;cursor:pointer;accent-color:#0277bd;">'
+                      + '</div>'
+                      + '</div>';
+            });
+            html += '</div>';
+            $('#tabModalBody').html(html);
+            $('#tabModalAllRow').removeClass('d-none');
+            $('#tabModalCountWrap').show();
+            _syncTabModalCount();
+        },
+        error: function() {
+            $('#tabModalBody').html('<div class="alert alert-danger m-3">Failed to load tabs.</div>');
+        }
+    });
 }
 
 /* ── Sync the enabled-count pill in the actions modal ───────────────── */
@@ -461,8 +577,6 @@ function loadRolePermissions(roleUID) {
             if (res.Error === false) {
                 _permData = res.Data;
                 $('#permMatrixBody').html(_buildMatrix(_permData.main || [], _permData.sub || []));
-                _syncHeaderCheckboxes();
-                _syncAllRowCheckboxes();
                 $('#btnSavePermissions').removeClass('d-none');
             } else {
                 $('#permMatrixEmpty').removeClass('d-none');
@@ -481,33 +595,14 @@ function loadRolePermissions(roleUID) {
 /* ── Matrix event bindings (all delegated — called once on ready) ────── */
 function _bindMatrixEvents() {
 
-    // 1. Column header "Select all column" checkbox — applies to both sub rows and direct-link main rows
-    $(document).off('change', '.col-hdr-chk').on('change', '.col-hdr-chk', function() {
-        const field   = $(this).data('field');
-        const checked = $(this).is(':checked');
-        $(`.sm-perm-chk[data-field="${field}"]`).each(function() {
-            const $tr = $(this).closest('tr');
-            if (!$tr.hasClass('sm-hidden') && !$(this).prop('disabled')) {
-                $(this).prop('checked', checked);
-            }
-        });
-        $(`.mm-perm-chk[data-field="${field}"]`).not(':disabled').prop('checked', checked);
-    });
-
-    // 3. Main-menu Enable toggle — direct-link: enable/disable inline checkboxes; normal: show/hide sub rows
+    // Main-menu Enable toggle — direct-link: CanView = toggle state; normal: show/hide sub rows
     $(document).off('change', '.mm-enable-toggle').on('change', '.mm-enable-toggle', function() {
         const mmUID    = $(this).data('mmuid');
         const enabled  = $(this).is(':checked');
         const isDirect = $(this).data('isdirect') == 1;
         const $mmRow   = $(`.mm-row[data-mmuid="${mmUID}"]`);
 
-        if (isDirect) {
-            if (enabled) {
-                $mmRow.find('.mm-perm-chk').prop('disabled', false).closest('td').removeClass('perm-disabled');
-            } else {
-                $mmRow.find('.mm-perm-chk').prop('checked', false).prop('disabled', true).closest('td').addClass('perm-disabled');
-            }
-        } else {
+        if (!isDirect) {
             const $subRows    = $(`.sm-row[data-mmuid="${mmUID}"]`);
             const $accessNote = $mmRow.find('.mm-access-note');
             if (enabled) {
@@ -516,64 +611,20 @@ function _bindMatrixEvents() {
             } else {
                 $accessNote.html('<span class="text-muted" style="font-size:var(--r2k-text-70);">Enable menu to configure pages</span>');
                 $subRows.addClass('sm-hidden');
-                $subRows.find('.sm-perm-chk').prop('checked', false).prop('disabled', true).closest('td').addClass('perm-disabled');
                 $subRows.find('.sm-enable-toggle').prop('checked', false);
                 $subRows.removeClass('sm-enabled');
             }
         }
-
-        _syncHeaderCheckboxes();
     });
 
-    // 4. Page Enable toggle — enable/disable perm cells for that page row only
+    // Page Enable toggle — CanView is derived from the toggle state; just update visual class
     $(document).off('change', '.sm-enable-toggle').on('change', '.sm-enable-toggle', function() {
-        const smUID   = $(this).data('smuid');
-        const enabled = $(this).is(':checked');
-        const $smRow  = $(`.sm-row[data-smuid="${smUID}"]`);
-
-        if (enabled) {
+        const $smRow = $(`.sm-row[data-smuid="${$(this).data('smuid')}"]`);
+        if ($(this).is(':checked')) {
             $smRow.addClass('sm-enabled');
-            $smRow.find('.sm-perm-chk').prop('disabled', false).closest('td').removeClass('perm-disabled');
-            $smRow.find(`.sm-perm-chk[data-field="CanView"]`).prop('checked', true);
         } else {
             $smRow.removeClass('sm-enabled');
-            $smRow.find('.sm-perm-chk').prop('checked', false).prop('disabled', true).closest('td').addClass('perm-disabled');
         }
-
-        _syncHeaderCheckboxes();
-    });
-
-    // 5. Any individual perm checkbox change → sync column header
-    $(document).off('change', '.sm-perm-chk').on('change', '.sm-perm-chk', function() {
-        _syncHeaderCheckboxes();
-    });
-
-    // 5b. Direct-link main menu individual checkbox change
-    $(document).off('change', '.mm-perm-chk').on('change', '.mm-perm-chk', function() {
-        _syncHeaderCheckboxes();
-    });
-}
-
-/* ── Sync column header checkboxes ──────────────────────────────────── */
-function _syncHeaderCheckboxes() {
-    ['CanView'].forEach(function(field) {
-        let total = 0, checked = 0;
-        $(`.sm-perm-chk[data-field="${field}"]`).each(function() {
-            const $tr = $(this).closest('tr');
-            if (!$tr.hasClass('sm-hidden') && !$(this).prop('disabled')) {
-                total++;
-                if ($(this).is(':checked')) checked++;
-            }
-        });
-        $(`.mm-perm-chk[data-field="${field}"]`).each(function() {
-            if (!$(this).prop('disabled')) {
-                total++;
-                if ($(this).is(':checked')) checked++;
-            }
-        });
-        const $hdr = $(`.col-hdr-chk[data-field="${field}"]`);
-        $hdr.prop('checked', total > 0 && checked === total);
-        $hdr.prop('indeterminate', checked > 0 && checked < total);
     });
 }
 
@@ -587,19 +638,11 @@ function _collectPermissions() {
     _allMainMenus.forEach(mm => {
         const uid      = mm.MainMenuUID;
         const enabled  = $(`.mm-enable-toggle[data-mmuid="${uid}"]`).is(':checked') ? 1 : 0;
-        if (mm.IsDirectLink == 1) {
-            mainMenus.push({
-                MainMenuUID: uid,
-                CanView:    enabled && $(`.mm-perm-chk[data-mmuid="${uid}"][data-field="CanView"]`).is(':checked') ? 1 : 0,
-                Sorting:    mm.Sorting || 0,
-            });
-        } else {
-            mainMenus.push({
-                MainMenuUID: uid,
-                CanView:    enabled,
-                Sorting:    mm.Sorting || 0,
-            });
-        }
+        mainMenus.push({
+            MainMenuUID: uid,
+            CanView:    enabled ? 1 : 0,
+            Sorting:    mm.Sorting || 0,
+        });
     });
 
     _allSubMenus.forEach(sm => {
@@ -607,7 +650,7 @@ function _collectPermissions() {
         const smOn = $(`.sm-enable-toggle[data-smuid="${uid}"]`).is(':checked');
         subMenus.push({
             SubMenuUID: uid,
-            CanView:   smOn && $(`.sm-perm-chk[data-uid="${uid}"][data-field="CanView"]`).is(':checked') ? 1 : 0,
+            CanView:   smOn ? 1 : 0,
             Sorting:   sm.Sorting || 0,
         });
     });
@@ -704,10 +747,76 @@ $(function() {
     // Bind all delegated matrix events once
     _bindMatrixEvents();
 
-    // Actions icon click — open modal for that module
+    // Actions icon click — open module actions modal
     $(document).on('click', '.btn-module-actions', function() {
         if (!_activeRoleUID) return;
         _openActionsModal($(this).data('moduleuid'), $(this).data('modulename'));
+    });
+
+    // Tabs icon click — open tab visibility modal
+    $(document).on('click', '.btn-module-tabs', function() {
+        if (!_activeRoleUID) return;
+        _openTabsModal($(this).data('moduleuid'), $(this).data('modulename'));
+    });
+
+    // Enable-All toggle inside the tabs modal
+    $(document).on('change', '#tabModalAllToggle', function() {
+        var checked = $(this).is(':checked');
+        $('.tab-modal-toggle').prop('checked', checked);
+        _syncTabModalCount();
+    });
+
+    // Individual tab toggle — sync count + all-toggle
+    $(document).on('change', '.tab-modal-toggle', function() {
+        _syncTabModalCount();
+    });
+
+    // Row hover highlight for tabs modal
+    $(document).on('mouseenter', '.tab-modal-row', function() { $(this).css('background', '#e3f2fd'); });
+    $(document).on('mouseleave', '.tab-modal-row', function() { $(this).css('background', ''); });
+
+    // Save tab visibility from modal
+    $('#btnSaveModuleTabs').on('click', function() {
+        if (!_activeRoleUID) return;
+        var tabs = [];
+        $('.tab-modal-toggle').each(function() {
+            tabs.push({
+                ModuleUID: $(this).data('moduleuid'),
+                CanView  : $(this).is(':checked') ? 1 : 0,
+            });
+        });
+
+        $('#saveTabModalSpinner').removeClass('d-none');
+        $(this).prop('disabled', true);
+        ajaxLoading(1);
+
+        $.ajax({
+            url    : global_services_url + 'api/roles/saveRoleTabs',
+            method : 'POST',
+            headers: { Authorization: 'Bearer ' + JwtToken },
+            data   : {
+                RoleUID: _activeRoleUID,
+                Tabs   : JSON.stringify(tabs),
+                orgId  : parseInt(JwtData.Org.OrgUID, 10),
+                userId : parseInt(JwtData.User.UserUID, 10),
+            },
+            success: function(res) {
+                if (res.Error === false) {
+                    showToastNotification(res.Message, 'success');
+                    $('#moduleTabsModal').modal('hide');
+                } else {
+                    showToastNotification(res.Message, 'error');
+                }
+            },
+            error: function() {
+                showToastNotification('Request failed.', 'error');
+            },
+            complete: function() {
+                $('#saveTabModalSpinner').addClass('d-none');
+                $('#btnSaveModuleTabs').prop('disabled', false);
+                ajaxLoading(1);
+            }
+        });
     });
 
     // Enable-All toggle inside the modal

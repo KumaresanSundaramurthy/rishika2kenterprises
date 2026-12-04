@@ -74,9 +74,6 @@ class MY_Controller extends CI_Controller {
         $this->pageData['PageIconColor']   = $found->IconColor   ?? '';
         $this->pageData['PageDescription'] = $found->Description ?? '';
 
-        // Load attachment config for all slots — 1-year Upstash cache, negligible overhead
-        $this->pageData['AttachCfg'] = $this->_loadAttachCfg();
-
         return true;
 
     }
@@ -157,20 +154,26 @@ class MY_Controller extends CI_Controller {
         return $map;
     }
 
-    // ── Attachment config loader ──────────────────────────────────────────────
+    /* Returns tab visibility map for the given parent page module.
+     * Keys are TabKey strings (items, groups, pricelists …) → 1 (visible) or 0 (hidden).
+     * Falls back to all-visible if the Redis key is missing (safe default). */
+    protected function _loadRoleTabs(int $parentModuleUID): array {
+        $roleUID = (int)($this->pageData['JwtData']->User->RoleUID ?? 0);
+        if (!$roleUID) return [];
 
-    /**
-     * Loads attachment config for all slots from Modules.AttachmentSlotConfigTbl.
-     * Result is cached in Upstash under 'global:attach_cfg' with a 1-year TTL.
-     * To force reload after a DB change: DEL the key from Upstash.
-     * Returns array keyed by SlotKey.
-     */
-    protected function _loadAttachCfg(): array {
-        // AttachCfg is loaded at login and stored in the JWT/Redis session.
-        // It's already in JwtData — no extra DB or cache query needed.
-        $cfg = $this->pageData['JwtData']->AttachCfg ?? null;
-        if (!empty($cfg)) return (array)$cfg;
-        return [];
+        $key     = $this->redisservice->orgKey("role-tabs-{$roleUID}");
+        $allTabs = $this->redisservice->getCache($key)->Value;
+        if (empty($allTabs)) return [];
+
+        $pageKey = (string)$parentModuleUID;
+        $section = is_array($allTabs) ? ($allTabs[$pageKey] ?? null) : ($allTabs->{$pageKey} ?? null);
+        if (empty($section)) return [];
+
+        $map = [];
+        foreach ((array)$section as $tabKey => $visible) {
+            $map[(string)$tabKey] = (int)$visible;
+        }
+        return $map;
     }
 
     // ── Date filter preference helper ─────────────────────────────────────────

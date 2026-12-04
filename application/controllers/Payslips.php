@@ -3,11 +3,12 @@
 class Payslips extends MY_Controller {
 
     public $pageData = [];
+    protected $pageModuleUID = 74;
 
     public function __construct() { parent::__construct(); }
 
     public function index(): void {
-        if (!$this->_loadPageTitle()) { $this->load->view('common/module_error', $this->pageData); return; }
+        if (!$this->_loadPageTitle($this->pageModuleUID)) { $this->load->view('common/module_error', $this->pageData); return; }
         try {
             $this->load->view('hrms/payslips/view', $this->pageData);
         } catch (Exception $e) {
@@ -17,7 +18,7 @@ class Payslips extends MY_Controller {
     }
 
     public function viewPayslip(int $uid = 0): void {
-        if (!$this->_loadPageTitle()) { $this->load->view('common/module_error', $this->pageData); return; }
+        if (!$this->_loadPageTitle($this->pageModuleUID)) { $this->load->view('common/module_error', $this->pageData); return; }
         try {
             $resp     = services_get(
                 'api/payslips/viewPayslip/' . $uid . '?orgId=' . $this->_orgUID(),
@@ -34,7 +35,7 @@ class Payslips extends MY_Controller {
     }
 
     public function printPayslip(int $uid = 0): void {
-        if (!$this->_loadPageTitle()) { echo 'Not found'; return; }
+        if (!$this->_loadPageTitle($this->pageModuleUID)) { echo 'Not found'; return; }
         try {
             $resp     = services_get(
                 'api/payslips/viewPayslip/' . $uid . '?orgId=' . $this->_orgUID(),

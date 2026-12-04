@@ -3,6 +3,7 @@
 class Users extends MY_Controller {
 
     public  $pageData = [];
+    protected $pageModuleUID = 9;
 
     public function __construct() {
         parent::__construct();
@@ -10,7 +11,7 @@ class Users extends MY_Controller {
 
     // ── List page ─────────────────────────────────────────────────────────────
     public function index(): void {
-        if (!$this->_loadPageTitle()) {
+        if (!$this->_loadPageTitle($this->pageModuleUID)) {
             $this->load->view('common/module_error', $this->pageData);
             return;
         }

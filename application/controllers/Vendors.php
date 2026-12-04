@@ -10,7 +10,7 @@ class Vendors extends MY_Controller {
     }
     
     public function index() {
-        if (!$this->_loadPageTitle()) {
+        if (!$this->_loadPageTitle($this->pageModuleUID)) {
             $this->load->view('common/module_error', $this->pageData);
             return;
         }

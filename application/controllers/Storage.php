@@ -7,6 +7,7 @@
 class Storage extends MY_Controller {
 
     public $pageData = array();
+    protected $pageModuleUID = 8;
 
     public function __construct() {
         parent::__construct();
@@ -14,7 +15,7 @@ class Storage extends MY_Controller {
 
     public function index(): void {
 
-        if (!$this->_loadPageTitle()) {
+        if (!$this->_loadPageTitle($this->pageModuleUID)) {
             $this->load->view('common/module_error', $this->pageData);
             return;
         }

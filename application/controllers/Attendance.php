@@ -3,20 +3,21 @@
 class Attendance extends MY_Controller {
 
     public  $pageData = [];
+    protected $pageModuleUID = 72;
 
     public function __construct() { parent::__construct(); }
 
     // ── Daily attendance list page ────────────────────────────────────────────
 
     public function index(): void {
-        if (!$this->_loadPageTitle()) { $this->load->view('common/module_error', $this->pageData); return; }
+        if (!$this->_loadPageTitle($this->pageModuleUID)) { $this->load->view('common/module_error', $this->pageData); return; }
         $this->load->view('hrms/attendance/view', $this->pageData);
     }
 
     // ── Monthly grid view ─────────────────────────────────────────────────────
 
     public function monthly() {
-        if (!$this->_loadPageTitle()) { $this->load->view('common/module_error', $this->pageData); return; }
+        if (!$this->_loadPageTitle($this->pageModuleUID)) { $this->load->view('common/module_error', $this->pageData); return; }
         try {
             $month = (int)($this->input->get('month') ?: date('m'));
             $year  = (int)($this->input->get('year')  ?: date('Y'));

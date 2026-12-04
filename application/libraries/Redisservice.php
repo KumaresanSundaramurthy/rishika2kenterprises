@@ -12,7 +12,6 @@ use Predis\Client;
  *   menus:{uid}           — role main menus          (was Redis_UserMainModule)
  *   submenus:{uid}        — role sub menus           (was Redis_UserSubModule)
  *   modules:{uid}         — org module info          (was Redis_UserModuleInfo)
- *   permissions:{uid}     — role permissions         (was Redis_UserPermissions)
  *   settings:{uid}        — org general settings     (was Redis_UserGenSettings)
  *   userinfo:{uid}        — user row                 (was Redis_UserInfo)
  *   <anything else>       — stored as-is (model/org-level keys)
@@ -29,7 +28,6 @@ class RedisService {
         'Redis_UserMainModule'  => 'menus',
         'Redis_UserSubModule'   => 'submenus',
         'Redis_UserModuleInfo'  => 'modules',
-        'Redis_UserPermissions' => 'permissions',
         'Redis_UserGenSettings' => 'settings',
         'Redis_UserInfo'        => 'userinfo',
     ];

@@ -87,16 +87,6 @@ class Login_model extends CI_Model {
                 ? $transSettingsResult->Data[0]
                 : new stdClass();
 
-            // Build flat permissions map: ControllerName => {CanView}
-            $Permissions = [];
-            foreach ($SubModule as $sm) {
-                if (!empty($sm->ControllerName)) {
-                    $Permissions[$sm->ControllerName] = [
-                        'CanView' => (int)$sm->CanView,
-                    ];
-                }
-            }
-
             // Attachment config — loaded once at login, lives in JWT/Redis for session lifetime
             $AttachCfg = $this->getAttachCfg();
 
@@ -105,7 +95,7 @@ class Login_model extends CI_Model {
 
             $Subscription = $this->_loadOrgSubscription((int)$UserData->UserOrgUID);
 
-            $jwtPayload = array('User' => $JwtUserData, 'Org' => $JwtOrgData, 'UserMainModule' => $MainModule, 'UserSubModule' => $SubModule, 'Permissions' => $Permissions, 'GenSettings' => $GeneralSettings, 'ProdSettings' => $ProductSettings, 'TransSettings' => $TransSettings, 'ModuleInfo' => $ModuleInfo, 'AttachCfg' => $AttachCfg, 'Subscription' => $Subscription);
+            $jwtPayload = array('User' => $JwtUserData, 'Org' => $JwtOrgData, 'UserMainModule' => $MainModule, 'UserSubModule' => $SubModule, 'GenSettings' => $GeneralSettings, 'ProdSettings' => $ProductSettings, 'TransSettings' => $TransSettings, 'ModuleInfo' => $ModuleInfo, 'AttachCfg' => $AttachCfg, 'Subscription' => $Subscription);
 
             try {
                 $plResult  = $this->ReadDb->query('SELECT COUNT(*) AS cnt FROM Products.PriceListTbl WHERE OrgUID = ? AND Status = 1 AND IsDeleted = 0', [(int)$UserData->UserOrgUID]);

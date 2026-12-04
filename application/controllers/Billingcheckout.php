@@ -68,7 +68,7 @@ class Billingcheckout extends CI_Controller {
            Renewal and upgrade create a fresh order inside confirmPayment itself. */
         if ($flow === 'signup') {
             services_post('api/billing/createPendingOrder',
-                ['orgUID' => $orgUID, 'sectorPlanUID' => $sectorPlanUID], services_server_headers());
+                ['orgUID' => $orgUID, 'sectorPlanUID' => $sectorPlanUID, 'userUID' => (int)($jwtData->User->UserUID ?? 0)], services_server_headers());
         }
 
         $pageTitle = match($flow) {

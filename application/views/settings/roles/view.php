@@ -239,7 +239,7 @@ function _buildMatrix(mainPerms, subPerms) {
 
         items.forEach(sm => {
             const sp        = smMap[sm.SubMenuUID] || {};
-            const smOn      = mmOn && !!sp.CanView;
+            const smOn      = mmOn && parseInt(sp.CanView, 10) === 1;
             const smEnabled = smOn ? 'sm-enabled' : '';
             const nameHtml  = sm.IsParent
                 ? `<strong style="color:#3a3b6e;">${sm.Name}</strong>`
@@ -334,7 +334,7 @@ function _buildMatrix(mainPerms, subPerms) {
 
     _allMainMenus.forEach(mm => {
         const mp       = mmMap[mm.MainMenuUID] || {};
-        const mmOn     = !!mp.CanView;
+        const mmOn     = parseInt(mp.CanView, 10) === 1;
         const topSubs  = _allSubMenus.filter(s => s.MainMenuUID == mm.MainMenuUID && !s.ParentSubMenuUID);
         const isDirect = mm.IsDirectLink == 1;
 

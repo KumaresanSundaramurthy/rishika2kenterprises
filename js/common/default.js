@@ -2312,6 +2312,15 @@ function loadCachedFilterData(cacheKey, fallbackUrl, useOrgKey) {
     return loadFromApi();
 }
 
+/* ── Unsaved-changes flag — read by the perms-update banner before auto-reload ─ */
+window._hasUnsavedChanges = false;
+$(document).on('input change', 'form input, form select, form textarea', function () {
+    window._hasUnsavedChanges = true;
+});
+$(document).on('submit', 'form', function () {
+    window._hasUnsavedChanges = false;
+});
+
 /* ── Tab Idle Reload ─────────────────────────────────────────────────────────
  * When the user returns to this tab after being away for more than 30 minutes,
  * reload the page so the server can redirect to /login if the session expired.

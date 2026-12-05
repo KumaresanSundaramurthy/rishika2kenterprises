@@ -21,8 +21,22 @@ class Vendors extends MY_Controller {
             $initTab    = $tabSlugMap[$tabSlug] ?? 'All';
             $initSearch = trim($this->input->get('search') ?: '');
 
+            $roleTabs       = $this->_loadRoleTabs($this->pageModuleUID);
+            $tabKeyToActive = ['all' => 'All', 'groups' => 'Groups'];
+
+            /* If the requested tab is not in plan, fall back to first visible tab */
+            if (!empty($roleTabs)) {
+                $activeTabKey = array_search($initTab, $tabKeyToActive) ?: 'all';
+                if (($roleTabs[$activeTabKey] ?? 0) !== 1) {
+                    foreach ($tabKeyToActive as $key => $val) {
+                        if (($roleTabs[$key] ?? 0) === 1) { $initTab = $val; break; }
+                    }
+                }
+            }
+
             $this->pageData['InitTab']    = $initTab;
             $this->pageData['InitSearch'] = $initSearch;
+            $this->pageData['RoleTabs']   = $roleTabs;
 
             $this->pageData['VendShowStats'] = (int)(
                 ($this->pageData['JwtData']->GenSettings->ShowStats ?? 1) &&

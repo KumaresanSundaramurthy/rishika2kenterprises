@@ -145,7 +145,7 @@
                         <!-- Tabs Row -->
                         <div class="apex-tabs-row">
                             <ul class="nav trans-status-tabs" role="tablist" data-trans-path="/products">
-                                <?php if (($RoleTabs['items'] ?? 1) == 1): ?>
+                                <?php if (empty($RoleTabs) || ($RoleTabs['items'] ?? 0) == 1): ?>
                                 <li class="nav-item">
                                     <a class="nav-link <?php echo $ActiveTabData == 'item' ? 'active' : ''; ?> TabPane" data-id="Item" data-status="Item" data-url-tab="items" role="tab" data-bs-toggle="tab" data-bs-target="#NavItemPage" href="javascript:void(0);">
                                         <i class="bx bx-package me-1"></i> Items
@@ -153,7 +153,7 @@
                                     </a>
                                 </li>
                                 <?php endif; ?>
-                                <?php if (($RoleTabs['groups'] ?? 1) == 1): ?>
+                                <?php if (empty($RoleTabs) || ($RoleTabs['groups'] ?? 0) == 1): ?>
                                 <li class="nav-item">
                                     <a class="nav-link <?php echo $ActiveTabData == 'group' ? 'active' : ''; ?> TabPane" data-id="Groups" data-status="Groups" data-url-tab="groups" role="tab" data-bs-toggle="tab" data-bs-target="#NavGroupsPage" href="javascript:void(0);">
                                         <i class="bx bx-git-merge me-1"></i> Groups
@@ -161,7 +161,7 @@
                                     </a>
                                 </li>
                                 <?php endif; ?>
-                                <?php if (($RoleTabs['pricelists'] ?? 1) == 1): ?>
+                                <?php if (empty($RoleTabs) || ($RoleTabs['pricelists'] ?? 0) == 1): ?>
                                 <li class="nav-item">
                                     <a class="nav-link <?php echo $ActiveTabData == 'pricelist' ? 'active' : ''; ?> TabPane" data-id="PriceLists" data-status="PriceLists" data-url-tab="pricelists" role="tab" data-bs-toggle="tab" data-bs-target="#NavPriceListPage" href="javascript:void(0);">
                                         <i class="bx bx-purchase-tag me-1"></i> Price Lists
@@ -169,7 +169,7 @@
                                     </a>
                                 </li>
                                 <?php endif; ?>
-                                <?php if (($RoleTabs['categories'] ?? 1) == 1): ?>
+                                <?php if (empty($RoleTabs) || ($RoleTabs['categories'] ?? 0) == 1): ?>
                                 <li class="nav-item">
                                     <a class="nav-link <?php echo $ActiveTabData == 'category' ? 'active' : ''; ?> TabPane" data-id="Categories" data-status="Categories" data-url-tab="categories" role="tab" data-bs-toggle="tab" data-bs-target="#NavCategoriesPage" href="javascript:void(0);">
                                         <i class="bx bx-layer me-1"></i> Categories
@@ -177,7 +177,7 @@
                                     </a>
                                 </li>
                                 <?php endif; ?>
-                                <?php if (($RoleTabs['brands'] ?? 1) == 1): ?>
+                                <?php if (empty($RoleTabs) || ($RoleTabs['brands'] ?? 0) == 1): ?>
                                 <li class="nav-item">
                                     <a class="nav-link <?php echo $ActiveTabData == 'brand' ? 'active' : ''; ?> TabPane" data-id="Brands" data-status="Brands" data-url-tab="brands" role="tab" data-bs-toggle="tab" data-bs-target="#NavBrandsPage" href="javascript:void(0);">
                                         <i class="bx bx-purchase-tag me-1"></i> Brands
@@ -185,7 +185,7 @@
                                     </a>
                                 </li>
                                 <?php endif; ?>
-                                <?php if (($RoleTabs['sizes'] ?? 1) == 1): ?>
+                                <?php if (empty($RoleTabs) || ($RoleTabs['sizes'] ?? 0) == 1): ?>
                                 <li class="nav-item">
                                     <a class="nav-link <?php echo $ActiveTabData == 'size' ? 'active' : ''; ?> TabPane" data-id="Sizes" data-status="Sizes" data-url-tab="sizes" role="tab" data-bs-toggle="tab" data-bs-target="#NavSizesPage" href="javascript:void(0);">
                                         <i class="bx bx-ruler me-1"></i> Sizes

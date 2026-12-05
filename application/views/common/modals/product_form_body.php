@@ -165,6 +165,8 @@ if (!empty($_JwtData->GenSettings->EnableStorage)) {
                                 <button class="btn btn-outline-secondary w-25" type="button" data-field="PartNumber" id="AutoGeneratePartNoBtn"><i class="icon-base bx bx-bxs-magic-wand me-1"></i> Auto Generate</button>
                             </div>
                         </div>
+                        <?php $_pfRoleTabs = $RoleTabs ?? []; ?>
+                        <?php if (empty($_pfRoleTabs) || ($_pfRoleTabs['sizes'] ?? 0) == 1): ?>
                         <div class="mb-3 col-md-4">
                             <label for="IsSizeApplicable" class="form-label d-block">Is Size Applicable</label>
                             <label class="switch switch-primary switch-lg">
@@ -175,6 +177,8 @@ if (!empty($_JwtData->GenSettings->EnableStorage)) {
                                 </span>
                             </label>
                         </div>
+                        <?php endif; ?>
+                        <?php if (empty($_pfRoleTabs) || ($_pfRoleTabs['brands'] ?? 0) == 1): ?>
                         <div class="mb-3 col-md-4">
                             <label for="IsBrandApplicable" class="form-label d-block">Brand Applicable</label>
                             <label class="switch switch-primary switch-lg">
@@ -185,6 +189,7 @@ if (!empty($_JwtData->GenSettings->EnableStorage)) {
                                 </span>
                             </label>
                         </div>
+                        <?php endif; ?>
                         <div class="mb-3 col-md-4">
                             <label for="IsSerialTracked" class="form-label d-block">Serial Tracked</label>
                             <label class="switch switch-primary switch-lg">

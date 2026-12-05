@@ -22,6 +22,21 @@ class InternetMonitor {
         this._offlineSince        = null; // timestamp when offline started
         this._offlineTimerInterval = null; // interval updating duration counter
         this._offlineDebounceTimer = null; // debounce timer for the 'offline' browser event
+        this._permsUpdateBannerShown = false;
+        this._permsIdleTimer  = null; // interval checking for idle auto-reload
+        this._lastActivity    = Date.now();
+        this._lastPermsDirtyAt = 0;   // last perms_dirty_at value seen from ping
+        this._permsBeforeUnload = null; // bound beforeunload handler (attached while banner is showing)
+
+        /* If the user clicked "Refresh Now" on a previous page load, sessionStorage
+           holds the timestamp they already acted on — use it so the banner does not
+           reappear immediately after the reload, even if the server session update
+           hasn't propagated into _permsSeen yet. */
+        try {
+            var _ss = parseInt(sessionStorage.getItem('_permsSeenAt') || '0', 10);
+            if (_ss > (window._permsSeen || 0)) { window._permsSeen = _ss; }
+            sessionStorage.removeItem('_permsSeenAt');
+        } catch (e) {}
 
         this.init();
     }
@@ -49,6 +64,13 @@ class InternetMonitor {
         // but NOT for the fetch()-based ping below — so the counter is clean.
         $(document).on('ajaxSend',     () => { this.activeRequests++; });
         $(document).on('ajaxComplete', () => { this.activeRequests = Math.max(0, this.activeRequests - 1); });
+
+        // Track user activity — used by the idle auto-reload when the perms banner is showing
+        const _markActive = () => { this._lastActivity = Date.now(); };
+        document.addEventListener('mousemove', _markActive, { passive: true });
+        document.addEventListener('keydown',   _markActive, { passive: true });
+        document.addEventListener('click',     _markActive, { passive: true });
+        document.addEventListener('scroll',    _markActive, { passive: true });
 
         if (!navigator.onLine) {
             this.handleOffline();
@@ -90,7 +112,7 @@ class InternetMonitor {
         })
         .then(response => {
             clearTimeout(timeoutId);
-            if (timedOut) return; // already handled above
+            if (timedOut) return Promise.resolve(null); // already handled above
 
             if (response.ok) {
                 if (!this.isOnline) this.handleOnline();
@@ -100,10 +122,21 @@ class InternetMonitor {
                 } else {
                     this.onSlowPing();
                 }
+                return response.json();
             }
             /* Any non-ok response (401, 403, 404, 5xx) means the server IS
                reachable — the connection is fine. Do not trigger offline mode.
                401 specifically can appear when the JWT session expires. */
+            return Promise.resolve(null);
+        })
+        .then(data => {
+            if (!data) return;
+            /* Layer 2: perms-dirty check — show banner if admin changed this role's permissions */
+            const permsDirtyAt = data.perms_dirty_at || 0;
+            this._lastPermsDirtyAt = permsDirtyAt; // keep for refreshPermsNow()
+            if (permsDirtyAt > 0 && permsDirtyAt !== (window._permsSeen || 0)) {
+                if (!this._permsUpdateBannerShown) this.showPermsUpdateBanner();
+            }
         })
         .catch(() => {
             clearTimeout(timeoutId);
@@ -158,6 +191,108 @@ class InternetMonitor {
         setTimeout(() => {
             $btn.prop('disabled', false).html('<i class="bx bx-refresh me-1"></i> Try Again');
         }, 4000);
+    }
+
+    /**
+     * Shows a persistent top banner telling the user their role permissions have changed.
+     * Also starts a 30-minute idle timer — if the user hasn't interacted by then, auto-reloads.
+     * @returns {void}
+     */
+    showPermsUpdateBanner() {
+        if ($('#perms-update-banner').length) return;
+        this._permsUpdateBannerShown = true;
+
+        const banner = `
+            <div id="perms-update-banner">
+            <style>
+            #perms-update-banner{
+                position:fixed;top:0;left:0;width:100%;
+                background:linear-gradient(135deg,#4f46e5 0%,#7c3aed 100%);
+                color:#fff;padding:10px 20px;z-index:99998;
+                box-shadow:0 2px 12px rgba(0,0,0,.25);
+                display:flex;align-items:center;justify-content:space-between;
+                animation:puBannerDown .3s ease;gap:12px;
+            }
+            @keyframes puBannerDown{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+            .pu-left{display:flex;align-items:center;gap:12px;}
+            .pu-left i{font-size:1.3rem;flex-shrink:0;}
+            .pu-text strong{font-size:var(--r2k-text-90);}
+            .pu-text p{margin:0;font-size:var(--r2k-text-78);opacity:.88;}
+            #pu-refresh-btn{
+                background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);
+                color:#fff;padding:5px 16px;border-radius:6px;
+                cursor:pointer;font-size:var(--r2k-text-80);font-weight:600;flex-shrink:0;
+                transition:background .2s;white-space:nowrap;
+            }
+            #pu-refresh-btn:hover{background:rgba(255,255,255,.32);}
+            </style>
+                <div class="pu-left">
+                    <i class="bx bx-shield-quarter"></i>
+                    <div class="pu-text">
+                        <strong>Permissions Updated</strong>
+                        <p>Your role permissions have been changed. Refresh to apply the latest access.</p>
+                    </div>
+                </div>
+                <button id="pu-refresh-btn" onclick="internetMonitor.refreshPermsNow()">
+                    <i class="bx bx-refresh me-1"></i>Refresh Now
+                </button>
+            </div>`;
+
+        $('body').prepend(banner);
+
+        /* Layer 3: idle auto-reload — if banner is showing and user is idle 30 min, reload */
+        const IDLE_MS = 30 * 60 * 1000;
+        this._permsIdleTimer = setInterval(() => {
+            if (!this._permsUpdateBannerShown) return;
+            if (Date.now() - this._lastActivity >= IDLE_MS) {
+                this._safeReload();
+            }
+        }, 60000); // check every 60 s
+
+        /* Persist the dirty timestamp on ANY navigation/reload while the banner is showing
+           (F5, link click, browser back, idle reload — not just the "Refresh Now" button).
+           This prevents the banner from reappearing on the next page when the user has
+           already seen the notification but chose to navigate away instead of clicking the button. */
+        this._permsBeforeUnload = () => {
+            try { sessionStorage.setItem('_permsSeenAt', String(this._lastPermsDirtyAt || 0)); } catch (e) {}
+        };
+        window.addEventListener('beforeunload', this._permsBeforeUnload);
+    }
+
+    /** @returns {void} */
+    hidePermsUpdateBanner() {
+        this._permsUpdateBannerShown = false;
+        if (this._permsIdleTimer) {
+            clearInterval(this._permsIdleTimer);
+            this._permsIdleTimer = null;
+        }
+        if (this._permsBeforeUnload) {
+            window.removeEventListener('beforeunload', this._permsBeforeUnload);
+            this._permsBeforeUnload = null;
+        }
+        $('#perms-update-banner').fadeOut(300, function () { $(this).remove(); });
+    }
+
+    /**
+     * Called by the "Refresh Now" button in the perms banner.
+     * Warns about unsaved changes before reloading.
+     * @returns {void}
+     */
+    refreshPermsNow() {
+        if (window._hasUnsavedChanges) {
+            if (!confirm('You have unsaved changes. Reload anyway to apply the new permissions?')) return;
+        }
+        /* Persist the dirty timestamp in sessionStorage so the new page knows what the
+           user has already acted on — prevents the banner from reappearing immediately
+           after reload if the server session update hasn't propagated yet. */
+        try { sessionStorage.setItem('_permsSeenAt', String(this._lastPermsDirtyAt || 0)); } catch (e) {}
+        this._safeReload();
+    }
+
+    /** @returns {void} */
+    _safeReload() {
+        window._hasUnsavedChanges = false;
+        window.location.reload();
     }
 
     _formatOfflineDuration(ms) {

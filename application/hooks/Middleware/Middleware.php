@@ -86,6 +86,41 @@ class Middleware {
 					$CI->pageData['JwtToken'] = $JwtEncoded;
 					$CI->pageData['JwtUserKey'] = $JwtData->key;
 
+					// ── Layer 1: permissions dirty check — rebuild menus on navigation ──
+					/* On every non-AJAX page load: compare the role-perms-dirty-{roleUID} Redis
+					   timestamp against PermsSeenAt in this user's session. If dirty > seen,
+					   call rebuildMenus so the user gets fresh menus immediately on the next page. */
+					if (!$CI->input->is_ajax_request()) {
+						$_roleUID = (int)($CI->pageData['JwtData']->User->RoleUID ?? 0);
+						if ($_roleUID > 0) {
+							$_dirtyKey = $CI->redisservice->orgKey('role-perms-dirty-' . $_roleUID);
+							$_dirtyData = $CI->redisservice->getCache($_dirtyKey);
+							$_dirtyTs = !$_dirtyData->Error ? (int)$_dirtyData->Value : 0;
+							$_seenTs  = (int)($CI->pageData['JwtData']->User->PermsSeenAt ?? 0);
+							if ($_dirtyTs > 0 && $_dirtyTs !== $_seenTs) {
+								$_rebuild = services_post(
+									'api/auth/rebuildMenus',
+									['sessionKey' => $JwtData->key, 'permsDirtyAt' => $_dirtyTs],
+									services_server_headers(),
+									3
+								);
+								/* Only update pageData when rebuildMenus confirms ok:true.
+								   Both ok:true and ok:false lack an Error property, so checking
+								   empty($Error) passes for both — that caused PermsSeenAt to be
+								   overwritten with the unchanged session on failure. */
+								if (!empty($_rebuild->ok)) {
+									$_fresh = $CI->redisservice->getCache($JwtData->key);
+									if (!$_fresh->Error && $_fresh->Value !== null) {
+										$CI->pageData['JwtData'] = $_fresh->Value;
+									}
+								}
+								unset($_rebuild, $_fresh);
+							}
+							unset($_dirtyKey, $_dirtyData, $_dirtyTs, $_seenTs);
+						}
+						unset($_roleUID);
+					}
+					// ────────────────────────────────────────────────────────────────────
 
 					// ── Single-session enforcement ───────────────────────────
 					// Each login embeds a unique SessionToken in the Redis payload.

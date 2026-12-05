@@ -34,12 +34,12 @@ class Products extends MY_Controller {
             /* Tab key → internal activeTab value mapping */
             $tabKeyToActive = ['items' => 'item', 'groups' => 'group', 'pricelists' => 'pricelist', 'categories' => 'category', 'brands' => 'brand', 'sizes' => 'size'];
 
-            /* If the requested tab is hidden, fall back to first visible tab */
+            /* If the requested tab is hidden or not in plan, fall back to first visible tab */
             if (!empty($roleTabs)) {
                 $activeTabKey = array_search($activeTab, $tabKeyToActive) ?: 'items';
-                if (($roleTabs[$activeTabKey] ?? 1) === 0) {
+                if (($roleTabs[$activeTabKey] ?? 0) !== 1) {
                     foreach ($tabKeyToActive as $key => $val) {
-                        if (($roleTabs[$key] ?? 1) === 1) { $activeTab = $val; break; }
+                        if (($roleTabs[$key] ?? 0) === 1) { $activeTab = $val; break; }
                     }
                 }
             }

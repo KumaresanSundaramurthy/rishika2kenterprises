@@ -150,12 +150,17 @@
                         <!-- Tabs Row -->
                         <div class="apex-tabs-row">
                             <ul class="nav trans-status-tabs" id="custStatusTabs" role="tablist" data-trans-path="/customers">
+                                <?php $_custRoleTabs = $RoleTabs ?? []; ?>
+                                <?php if (empty($_custRoleTabs) || ($_custRoleTabs['all'] ?? 0) == 1): ?>
                                 <li class="nav-item"><a class="nav-link<?php echo ($InitTab ?? 'All') === 'All' ? ' active' : ''; ?> cust-tab" data-status="All" data-url-tab="all" href="javascript:void(0);"><?php echo t('tab_all_customers', 'All Customers'); ?> <span class="trans-tab-count d-none"></span></a></li>
+                                <?php endif; ?>
+                                <?php if (empty($_custRoleTabs) || ($_custRoleTabs['groups'] ?? 0) == 1): ?>
                                 <li class="nav-item">
                                     <a class="nav-link grp-view-tab<?php echo ($InitTab ?? 'All') === 'Groups' ? ' active' : ''; ?>" href="javascript:void(0);" id="groupsViewTab" data-status="Groups" data-url-tab="groups">
                                         Groups <span class="trans-tab-count d-none" id="grpTabCount"></span>
                                     </a>
                                 </li>
+                                <?php endif; ?>
                                 <?php $grpStatsVis = ($InitTab ?? 'All') === 'Groups'; ?>
                                 <!-- Group stats — visible only in groups mode; populated by JS via services -->
                                 <li id="grpTabStats" class="<?php echo $grpStatsVis ? 'd-flex' : 'd-none'; ?> align-items-center gap-3 ms-auto pe-2" style="font-size:.81rem;list-style:none;">

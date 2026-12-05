@@ -140,12 +140,17 @@
                         <!-- Tabs Row -->
                         <div class="apex-tabs-row">
                             <ul class="nav trans-status-tabs" id="vendStatusTabs" role="tablist" data-trans-path="/vendors">
+                                <?php $_vendRoleTabs = $RoleTabs ?? []; ?>
+                                <?php if (empty($_vendRoleTabs) || ($_vendRoleTabs['all'] ?? 0) == 1): ?>
                                 <li class="nav-item"><a class="nav-link<?php echo ($InitTab ?? 'All') === 'All' ? ' active' : ''; ?> vend-tab" data-status="All" data-url-tab="all" href="javascript:void(0);"> All <span class="trans-tab-count d-none"></span></a></li>
+                                <?php endif; ?>
+                                <?php if (empty($_vendRoleTabs) || ($_vendRoleTabs['groups'] ?? 0) == 1): ?>
                                 <li class="nav-item">
                                     <a class="nav-link vgrp-view-tab<?php echo ($InitTab ?? 'All') === 'Groups' ? ' active' : ''; ?>" href="javascript:void(0);" id="vendGroupsViewTab" data-status="Groups" data-url-tab="groups">
                                         Groups <span class="trans-tab-count d-none" id="vgrpTabCount"></span>
                                     </a>
                                 </li>
+                                <?php endif; ?>
                                 <?php
                                 $vShowStats   = (int)($JwtData->GenSettings->ShowStats ?? 1) && (int)($JwtData->TransSettings->ShowTransactionStats ?? 1);
                                 $vGrpStatsVis = ($InitTab ?? 'All') === 'Groups';

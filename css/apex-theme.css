@@ -1484,16 +1484,18 @@ tr:hover .apex-party-actions {
     position: absolute;
     top: calc(100% + 8px);
     right: 0;
-    min-width: 200px;
-    background: #fff;
-    border: 1px solid #c4c6f8;
-    border-radius: 10px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, .10);
+    min-width: 210px;
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border: 1px solid rgba(196, 198, 248, 0.55);
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.13), 0 2px 8px rgba(99, 102, 241, 0.07);
     z-index: 1050;
     opacity: 0;
     pointer-events: none;
     transform: translateY(-6px);
-    transition: opacity .15s, transform .15s;
+    transition: opacity .18s, transform .18s;
     overflow: hidden;
 }
 .apex-user-dropdown.open {
@@ -1587,33 +1589,61 @@ tr:hover .apex-party-actions {
 .dark-layout .apex-user-dd-ll-device {
     color: #64748b;
 }
+[data-theme="dark"] .apex-user-dropdown,
+.dark-layout .apex-user-dropdown {
+    background: rgba(22, 24, 44, 0.82);
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+[data-theme="dark"] .apex-user-dd-item,
+.dark-layout .apex-user-dd-item {
+    color: #cbd5e1;
+}
+[data-theme="dark"] .apex-user-dd-item:hover,
+.dark-layout .apex-user-dd-item:hover {
+    background: linear-gradient(90deg, rgba(99, 102, 241, 0.18) 0%, rgba(99, 102, 241, 0.06) 100%);
+    color: #a5b4fc;
+}
+[data-theme="dark"] .apex-user-dd-item:hover i,
+.dark-layout .apex-user-dd-item:hover i {
+    color: #a5b4fc;
+}
+[data-theme="dark"] .apex-user-dd-divider,
+.dark-layout .apex-user-dd-divider {
+    background: rgba(255, 255, 255, 0.07);
+}
 .apex-user-dd-divider {
     height: 1px;
-    background: #e4e5ff;
-    margin: 2px 0;
+    background: rgba(196, 198, 248, 0.45);
+    margin: 4px 10px;
 }
 .apex-user-dd-item:not(.apex-user-dd-logout) {
-    border-bottom: 1px solid #f1f5f9;
+    border-bottom: none;
 }
 .apex-user-dd-item {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 8px 14px;
-    font-size:var(--r2k-text-md);
+    gap: 9px;
+    padding: 7px 8px;
+    margin: 2px 6px;
+    width: calc(100% - 12px);
+    font-size: var(--r2k-text-md);
     color: #334155;
     text-decoration: none;
     background: transparent;
     border: none;
-    width: 100%;
+    border-radius: 8px;
     cursor: pointer;
-    transition: background .12s;
+    transition: background .15s, color .15s;
     text-align: left;
 }
 .apex-user-dd-item:hover {
-    background: #f8fafc;
-    color: #1e293b;
+    background: linear-gradient(90deg, rgba(99, 102, 241, 0.10) 0%, rgba(99, 102, 241, 0.04) 100%);
+    color: #4f46e5;
     text-decoration: none;
+}
+.apex-user-dd-item:hover i {
+    color: #4f46e5;
 }
 .apex-user-dd-item i {
     font-size: 0.95rem;
@@ -1621,15 +1651,20 @@ tr:hover .apex-party-actions {
     flex-shrink: 0;
     width: 16px;
     text-align: center;
+    transition: color .15s;
 }
 .apex-user-dd-logout {
     color: #dc3545;
+    margin-bottom: 4px;
 }
 .apex-user-dd-logout i {
     color: #dc3545;
 }
 .apex-user-dd-logout:hover {
-    background: #fff5f5;
+    background: linear-gradient(90deg, rgba(220, 53, 69, 0.10) 0%, rgba(220, 53, 69, 0.03) 100%);
+    color: #dc3545;
+}
+.apex-user-dd-logout:hover i {
     color: #dc3545;
 }
 

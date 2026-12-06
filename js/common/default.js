@@ -2171,6 +2171,8 @@ $(document).on('click', '.r2k-clear', function () {
 $(function () {
     var $strip = $('.apex-stats-strip');
     if (!$strip.length) return;
+    // Pages that opt out of the toggle keep stats always visible
+    if ($strip.data('no-toggle')) return;
 
     var isOpen = (typeof R2K_STATS_DEFAULT_OPEN !== 'undefined') ? !!R2K_STATS_DEFAULT_OPEN : true;
 

@@ -15,7 +15,7 @@ $this->load->view('common/header'); ?>
                 ]); ?>
 
                 <!-- ── Stats Strip ──────────────────────────────────────────── -->
-                <div class="apex-stats-strip">
+                <div class="apex-stats-strip" data-no-toggle="1">
                     <a href="javascript:void(0);" class="apex-stat-item coa-type-filter active" data-type="All" style="--stat-color:#7c3aed">
                         <div class="apex-stat-icon" style="background:#ede9ff"><i class="bx bx-spreadsheet" style="color:#7c3aed"></i></div>
                         <div class="apex-stat-body">
@@ -73,15 +73,15 @@ $this->load->view('common/header'); ?>
 
                         <!-- Tabs Row -->
                         <div class="apex-tabs-row">
-                            <ul class="nav trans-status-tabs" role="tablist">
-                                <li class="nav-item"><a class="nav-link active coa-tab" data-type="All"       href="javascript:void(0);">All</a></li>
-                                <li class="nav-item"><a class="nav-link coa-tab"        data-type="Asset"      href="javascript:void(0);">Asset</a></li>
-                                <li class="nav-item"><a class="nav-link coa-tab"        data-type="Liability"  href="javascript:void(0);">Liability</a></li>
-                                <li class="nav-item"><a class="nav-link coa-tab"        data-type="Income"     href="javascript:void(0);">Income</a></li>
-                                <li class="nav-item"><a class="nav-link coa-tab"        data-type="Expense"    href="javascript:void(0);">Expense</a></li>
-                                <li class="nav-item"><a class="nav-link coa-tab"        data-type="Customer"   href="javascript:void(0);">Customer</a></li>
-                                <li class="nav-item"><a class="nav-link coa-tab"        data-type="Vendor"     href="javascript:void(0);">Vendor</a></li>
-                                <li class="nav-item"><a class="nav-link coa-tab"        data-type="Bank"       href="javascript:void(0);">Bank/Cash</a></li>
+                            <ul class="nav trans-status-tabs" role="tablist" data-trans-path="/accounting/chartofaccounts">
+                                <li class="nav-item"><a class="nav-link active coa-tab" data-type="All"      data-status="All"      data-url-tab="all"      href="javascript:void(0);">All      <span class="trans-tab-count d-none"></span></a></li>
+                                <li class="nav-item"><a class="nav-link coa-tab"        data-type="Asset"     data-status="Asset"    data-url-tab="asset"    href="javascript:void(0);">Asset    <span class="trans-tab-count d-none"></span></a></li>
+                                <li class="nav-item"><a class="nav-link coa-tab"        data-type="Liability" data-status="Liability" data-url-tab="liability" href="javascript:void(0);">Liability <span class="trans-tab-count d-none"></span></a></li>
+                                <li class="nav-item"><a class="nav-link coa-tab"        data-type="Income"    data-status="Income"   data-url-tab="income"   href="javascript:void(0);">Income   <span class="trans-tab-count d-none"></span></a></li>
+                                <li class="nav-item"><a class="nav-link coa-tab"        data-type="Expense"   data-status="Expense"  data-url-tab="expense"  href="javascript:void(0);">Expense  <span class="trans-tab-count d-none"></span></a></li>
+                                <li class="nav-item"><a class="nav-link coa-tab"        data-type="Customer"  data-status="Customer" data-url-tab="customer" href="javascript:void(0);">Customer <span class="trans-tab-count d-none"></span></a></li>
+                                <li class="nav-item"><a class="nav-link coa-tab"        data-type="Vendor"    data-status="Vendor"   data-url-tab="vendor"   href="javascript:void(0);">Vendor   <span class="trans-tab-count d-none"></span></a></li>
+                                <li class="nav-item"><a class="nav-link coa-tab"        data-type="Bank"      data-status="Bank"     data-url-tab="bank"     href="javascript:void(0);">Bank/Cash <span class="trans-tab-count d-none"></span></a></li>
                             </ul>
                         </div>
 
@@ -104,9 +104,7 @@ $this->load->view('common/header'); ?>
                                 </tbody>
                             </table>
                         </div>
-                        <hr class="my-0">
-                        <div class="row mx-3 my-2 justify-content-between align-items-center coaPagination" id="coaPagination">
-                        </div>
+                        <div class="apex-pag-sticky coaPagination" id="coaPagination"></div>
 
                     </div>
                 </div>
@@ -192,6 +190,7 @@ $this->load->view('common/header'); ?>
 </div>
 
 <?php $this->load->view('common/footer'); ?>
+<script src="<?php echo _assetV('/js/core/pagination.js'); ?>"></script>
 <script>
 /* global $, global_base_url, global_services_url, JwtData, RowLimit, ajaxLoading, CsrfName, CsrfToken, currencySymbol, decimalPlaces, showToastNotification, showAlertMessageSwal, t, Swal */
 (function () {
@@ -271,35 +270,6 @@ $this->load->view('common/header'); ?>
     }
 
     /**
-     * Builds Bootstrap pagination HTML.
-     * @param {number} total - Total record count
-     * @param {number} page  - Current page (1-based)
-     * @param {number} limit - Rows per page
-     * @returns {string} HTML string
-     */
-    function _buildPagination(total, page, limit) {
-        var pages = Math.ceil(total / limit);
-        if (pages <= 1) return '';
-        var from  = (page - 1) * limit + 1;
-        var to    = Math.min(page * limit, total);
-        var html  = '<div class="col-auto text-muted" style="font-size:var(--r2k-text-82);">' +
-                    'Showing ' + from + '–' + to + ' of ' + total + '</div>';
-        html += '<div class="col-auto"><ul class="pagination pagination-sm mb-0">';
-        html += '<li class="page-item' + (page <= 1 ? ' disabled' : '') + '">' +
-                '<a class="page-link" href="javascript:void(0);" data-page="' + (page - 1) + '">‹</a></li>';
-        var start = Math.max(1, page - 2), end = Math.min(pages, start + 4);
-        start = Math.max(1, end - 4);
-        for (var p = start; p <= end; p++) {
-            html += '<li class="page-item' + (p === page ? ' active' : '') + '">' +
-                    '<a class="page-link" href="javascript:void(0);" data-page="' + p + '">' + p + '</a></li>';
-        }
-        html += '<li class="page-item' + (page >= pages ? ' disabled' : '') + '">' +
-                '<a class="page-link" href="javascript:void(0);" data-page="' + (page + 1) + '">›</a></li>';
-        html += '</ul></div>';
-        return html;
-    }
-
-    /**
      * @param {string} str
      * @returns {string}
      */
@@ -308,16 +278,46 @@ $this->load->view('common/header'); ?>
     }
 
     /**
-     * @param {object} s - Stats object from NestJS
+     * Updates stat strip counts and tab badge counts.
+     * @param {object} s          - Stats object from NestJS (has Asset/Liability/Income/Expense counts)
+     * @param {number} activeCount - TotalCount from the current filtered _load() response
      * @returns {void}
      */
-    function _updateStats(s) {
-        if (!s) return;
-        $('.coa-s-total').text(s.TotalCount     || 0);
-        $('.coa-s-asset').text(s.AssetCount     || 0);
-        $('.coa-s-liability').text(s.LiabilityCount || 0);
-        $('.coa-s-income').text(s.IncomeCount   || 0);
-        $('.coa-s-expense').text(s.ExpenseCount || 0);
+    function _updateStats(s, activeCount) {
+        if (s) {
+            $('.coa-s-total').text(s.TotalCount        || 0);
+            $('.coa-s-asset').text(s.AssetCount        || 0);
+            $('.coa-s-liability').text(s.LiabilityCount || 0);
+            $('.coa-s-income').text(s.IncomeCount      || 0);
+            $('.coa-s-expense').text(s.ExpenseCount    || 0);
+        }
+
+        /* Stats object only carries counts for the top-strip types (All/Asset/Liability/Income/Expense).
+           Customer, Vendor and Bank/Cash have no strip card, so their counts come from
+           the filtered TotalCount returned by _load() — stored in activeCount. */
+        var tabCounts = {
+            All:       s ? (s.TotalCount        || 0) : 0,
+            Asset:     s ? (s.AssetCount        || 0) : 0,
+            Liability: s ? (s.LiabilityCount    || 0) : 0,
+            Income:    s ? (s.IncomeCount       || 0) : 0,
+            Expense:   s ? (s.ExpenseCount      || 0) : 0,
+        };
+
+        /* For the active tab, always use the actual query TotalCount */
+        var activeType = $('.coa-tab.active').data('type') || 'All';
+        tabCounts[activeType] = activeCount || 0;
+
+        $('.coa-tab').each(function () {
+            var $a     = $(this);
+            var type   = $a.data('type');
+            var count  = tabCounts[type];
+            var $badge = $a.find('.trans-tab-count');
+            if ($a.hasClass('active') && count > 0) {
+                $badge.text(count).removeClass('d-none');
+            } else {
+                $badge.addClass('d-none');
+            }
+        });
     }
 
     /**
@@ -356,8 +356,8 @@ $this->load->view('common/header'); ?>
                 if (r.Error) { showToastNotification(r.Message || 'Failed to load.', 'error'); return; }
                 var offset = (_currentPage - 1) * RowLimit;
                 $('#coaTableBody').html(_buildRows(r.Data || [], offset));
-                $('.coaPagination').html(_buildPagination(r.TotalCount || 0, _currentPage, RowLimit));
-                _updateStats(r.Stats || null);
+                $('.coaPagination').html(generatePagination(r.TotalCount || 0, _currentPage, RowLimit));
+                _updateStats(r.Stats || null, r.TotalCount || 0);
             },
             error:    function () { showToastNotification('Failed to load accounts.', 'error'); },
             complete: function () { ajaxLoading(0); },
@@ -375,6 +375,7 @@ $this->load->view('common/header'); ?>
         $('.coa-tab').removeClass('active');
         $('.coa-tab[data-type="' + t + '"]').addClass('active');
         if (t === 'All') delete _filter.LedgerType; else _filter.LedgerType = t;
+        _pushTabUrl(t, $.trim($('#coaSearch').val()));
         _load(1);
     });
     $(document).on('click', '.coa-tab', function (e) {
@@ -383,10 +384,11 @@ $this->load->view('common/header'); ?>
         $(this).addClass('active');
         var t = $(this).data('type');
         $('.coa-type-filter').removeClass('active');
-        $('.coa-type-filter[data-type="' + (t === 'Bank' ? 'Bank' : t) + '"]').addClass('active');
+        $('.coa-type-filter[data-type="' + t + '"]').addClass('active');
         if (t === 'All') delete _filter.LedgerType;
         else if (t === 'Bank') _filter.LedgerType = 'Bank';
         else _filter.LedgerType = t;
+        _pushTabUrl(t, $.trim($('#coaSearch').val()));
         _load(1);
     });
 
@@ -397,15 +399,17 @@ $this->load->view('common/header'); ?>
         var v = $.trim($(this).val());
         $('#coaSearchClear').toggleClass('d-none', !v);
         if (v) _filter.SearchAllData = v; else delete _filter.SearchAllData;
+        var activeType = $('.coa-tab.active').data('type') || 'All';
+        _pushTabUrl(activeType, v);
         _st = setTimeout(function () { _load(1); }, 400);
     });
     $('#coaSearchClear').on('click', function () { $('#coaSearch').val('').trigger('input'); });
     $('#coaRefresh').on('click', function () { _load(_currentPage); });
 
     // Pagination
-    $(document).on('click', '.coaPagination .r2k-pag-btn:not(.disabled):not(.active)', function (e) {
+    $(document).on('click', '.coaPagination .r2k-pag-btn:not(.disabled)', function (e) {
         e.preventDefault();
-        var pg = parseInt($(this).data('page')); if (pg) _load(pg);
+        var pg = parseInt($(this).data('page'), 10); if (pg && pg !== _currentPage) _load(pg);
     });
 
     // ── New Account modal ────────────────────────────────────────────────────

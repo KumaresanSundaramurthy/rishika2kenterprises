@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Dispatch From custom dropdown — no wrapper div, caller provides that.
  * Variables expected: $DispatchAddresses (array), $DispatchAddress (default)

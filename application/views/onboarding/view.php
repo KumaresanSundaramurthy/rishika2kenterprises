@@ -16,7 +16,6 @@ $_obPrefix  = $_obTk ? ($_obFlag !== '' ? $_obTk . '-' . $_obFlag : $_obTk) : ''
     <meta name="app-org-prefix" content="<?= htmlspecialchars($_obPrefix) ?>">
 <?php unset($_obTk, $_obEnv, $_obFlag, $_obPrefix); ?>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="/assets/vendor/fonts/boxicons.css">
     <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
     <link rel="stylesheet" href="/assets/css/onboarding.css">
 </head>

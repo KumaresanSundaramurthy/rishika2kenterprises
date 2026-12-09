@@ -1,4 +1,4 @@
-﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
+<?php defined('BASEPATH') or exit('No direct script access allowed');
 
 $_from    = $this->pageData['_exrInitFrom'] ?? date('Y-01-01');
 $_to      = $this->pageData['_exrInitTo']   ?? date('Y-m-d');

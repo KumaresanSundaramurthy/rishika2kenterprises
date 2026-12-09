@@ -1,4 +1,4 @@
-﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
+<?php defined('BASEPATH') or exit('No direct script access allowed');
 $_stats    = $this->pageData['TodoStats']  ?? ['total' => 0, 'active' => 0, 'overdue' => 0, 'today' => 0, 'completed' => 0];
 $_userList = $this->pageData['UserList']   ?? [];
 $_myUID    = (int)($this->pageData['JwtData']->User->UserUID ?? 0);

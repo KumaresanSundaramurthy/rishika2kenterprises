@@ -1,4 +1,4 @@
-﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
+<?php defined('BASEPATH') or exit('No direct script access allowed');
 
 $_from    = $this->input->get('from') ?: date('Y-m-01');
 $_to      = $this->input->get('to') ?: date('Y-m-d');

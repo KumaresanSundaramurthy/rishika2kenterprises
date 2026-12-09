@@ -1,4 +1,4 @@
-﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <?php $this->load->view('common/header'); ?>
 
@@ -79,16 +79,10 @@
                 </div>
                 <?php endif; ?>
 
-                <div class="container-xxl flex-grow-1">
-
-                    <?php $showUserBtn = isset($OrgUsers) && is_array($OrgUsers) && count($OrgUsers) > 1; ?>
-
-                    <!-- ── Main Card ── -->
-                    <div class="card">
-
-                        <!-- Filter Row -->
-                        <?php $initIsGroups = ($InitTab ?? 'All') === 'Groups'; ?>
-                        <div class="apex-filter-row">
+                <?php $showUserBtn = isset($OrgUsers) && is_array($OrgUsers) && count($OrgUsers) > 1; ?>
+                <?php $initIsGroups = ($InitTab ?? 'All') === 'Groups'; ?>
+                <!-- Filter Row -->
+                <div class="apex-filter-row">
                             <div class="r2k-search-wrap">
                                 <i class="ph ph-magnifying-glass r2k-si"></i>
                                 <input type="text" id="SearchDetails" placeholder="<?php echo $initIsGroups ? 'Group name, code, type...' : 'Name, mobile, GSTIN...'; ?>" value="<?php echo htmlspecialchars($InitSearch ?? ''); ?>">
@@ -135,7 +129,12 @@
                                     data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_item_group', 'Create Group'); ?>">
                                 <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
                             </button>
-                        </div>
+                </div>
+
+                <div class="container-xxl flex-grow-1">
+
+                    <!-- ── Main Card ── -->
+                    <div class="card mx-3 mt-3">
 
                         <!-- Tabs Row -->
                         <div class="apex-tabs-row">

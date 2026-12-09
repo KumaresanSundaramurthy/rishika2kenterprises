@@ -4,10 +4,7 @@
         <?php $this->load->view('common/menu_view'); ?>
         <div class="layout-page">
             <div class="content-wrapper apex-content r2k-form-body">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => 'My Subscription',
-                    'pageDescription' => 'Current plan status and billing history.',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
 
                 <div class="container-xxl flex-grow-1 container-p-y pt-2">
 

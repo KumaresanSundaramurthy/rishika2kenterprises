@@ -27,7 +27,6 @@
         rel="stylesheet" />
 
     <!-- Icons -->
-    <link rel="stylesheet" href="/assets/vendor/fonts/boxicons.css" />
     <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
 
     <!-- Core CSS -->

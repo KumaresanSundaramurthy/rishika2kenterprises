@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $this->load->view('common/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -6,13 +6,7 @@ $this->load->view('common/header'); ?>
         <?php $this->load->view('common/menu_view'); ?>
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => 'Budget vs Actual',
-                    'pageDescription' => 'Compare planned budgets against actual income and expenses',
-                    'pageIcon'        => 'bx-bar-chart',
-                    'pageIconBg'      => '#fef9c3',
-                    'pageIconColor'   => '#a16207',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
 
                 <div class="container-xxl flex-grow-1">
 
@@ -45,18 +39,18 @@ $this->load->view('common/header'); ?>
                                 </div>
                                 <div class="col-md-auto">
                                     <button class="btn btn-warning btn-sm" id="bvaLoadBtn">
-                                        <i class="bx bx-play me-1"></i>Load Report
+                                        <i class="ph ph-play me-1"></i>Load Report
                                     </button>
                                 </div>
                                 <div class="col-md-auto ms-auto">
                                     <button class="btn btn-outline-secondary btn-sm d-none" id="bvaPrintBtn">
-                                        <i class="bx bx-printer me-1"></i>Print
+                                        <i class="ph ph-printer me-1"></i>Print
                                     </button>
                                 </div>
                             </div>
                             <div class="mt-2">
                                 <small class="text-muted">
-                                    <i class="bx bx-info-circle me-1"></i>
+                                    <i class="ph ph-info me-1"></i>
                                     Click any budget cell in the report to set or update the annual budget for that account.
                                 </small>
                             </div>
@@ -68,7 +62,7 @@ $this->load->view('common/header'); ?>
                         <div class="col-md-3">
                             <div class="card h-100">
                                 <div class="card-body p-3 d-flex align-items-center gap-3">
-                                    <div class="bva-sum-icon bva-icon-income"><i class="bx bx-trending-up fs-4"></i></div>
+                                    <div class="bva-sum-icon bva-icon-income"><i class="ph ph-trend-up fs-4"></i></div>
                                     <div>
                                         <div class="text-muted" style="font-size:var(--r2k-text-75);">Budget Income</div>
                                         <div class="fw-bold text-success" style="font-size:1rem;" id="bvaSumBudgetInc">—</div>
@@ -80,7 +74,7 @@ $this->load->view('common/header'); ?>
                         <div class="col-md-3">
                             <div class="card h-100">
                                 <div class="card-body p-3 d-flex align-items-center gap-3">
-                                    <div class="bva-sum-icon bva-icon-expense"><i class="bx bx-trending-down fs-4"></i></div>
+                                    <div class="bva-sum-icon bva-icon-expense"><i class="ph ph-trend-down fs-4"></i></div>
                                     <div>
                                         <div class="text-muted" style="font-size:var(--r2k-text-75);">Budget Expense</div>
                                         <div class="fw-bold text-danger" style="font-size:1rem;" id="bvaSumBudgetExp">—</div>
@@ -92,7 +86,7 @@ $this->load->view('common/header'); ?>
                         <div class="col-md-3">
                             <div class="card h-100">
                                 <div class="card-body p-3 d-flex align-items-center gap-3">
-                                    <div class="bva-sum-icon bva-icon-net" id="bvaSumNetIcon"><i class="bx bx-money fs-4"></i></div>
+                                    <div class="bva-sum-icon bva-icon-net" id="bvaSumNetIcon"><i class="ph ph-money fs-4"></i></div>
                                     <div>
                                         <div class="text-muted" style="font-size:var(--r2k-text-75);">Budget Net Profit</div>
                                         <div class="fw-bold" style="font-size:1rem;" id="bvaSumBudgetNet">—</div>
@@ -104,7 +98,7 @@ $this->load->view('common/header'); ?>
                         <div class="col-md-3">
                             <div class="card h-100">
                                 <div class="card-body p-3 d-flex align-items-center gap-3">
-                                    <div class="bva-sum-icon bva-icon-var" id="bvaSumVarIcon"><i class="bx bx-transfer fs-4"></i></div>
+                                    <div class="bva-sum-icon bva-icon-var" id="bvaSumVarIcon"><i class="ph ph-arrows-left-right fs-4"></i></div>
                                     <div>
                                         <div class="text-muted" style="font-size:var(--r2k-text-75);">Net Variance</div>
                                         <div class="fw-bold" style="font-size:1rem;" id="bvaSumNetVar">—</div>
@@ -119,7 +113,7 @@ $this->load->view('common/header'); ?>
                     <div class="card">
                         <div class="card-body p-0" id="bvaReportArea">
                             <div class="d-flex flex-column align-items-center py-5 text-muted" id="bvaEmptyState">
-                                <i class="bx bx-bar-chart fs-1 mb-2" style="color:#ccc;"></i>
+                                <i class="ph ph-chart-bar fs-1 mb-2" style="color:#ccc;"></i>
                                 <span style="font-size:var(--r2k-text-90);">Select FY and dates, then click Load Report</span>
                             </div>
                         </div>
@@ -367,7 +361,7 @@ $this->load->view('common/header'); ?>
                 _wireInlineEdit();
             },
             complete: function () {
-                $btn.prop('disabled', false).html('<i class="bx bx-play me-1"></i>Load Report');
+                $btn.prop('disabled', false).html('<i class="ph ph-play me-1"></i>Load Report');
                 ajaxLoading(0);
             }
         });

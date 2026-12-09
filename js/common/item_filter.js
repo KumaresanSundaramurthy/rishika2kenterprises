@@ -40,7 +40,7 @@ window.ItemFilter = (function () {
         if (!products.length) {
             $box.html(
                 '<div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted">' +
-                '<i class="bx bx-info-circle fs-2 mb-2"></i>' +
+                '<i class="ph ph-info fs-2 mb-2"></i>' +
                 '<span style="font-size:var(--r2k-text-md);">No items found</span></div>'
             );
             return;
@@ -63,7 +63,7 @@ window.ItemFilter = (function () {
 
         $box.html(
             '<div class="catg-filter-header">' +
-                '<span class="catg-filter-title"><i class="bx bx-package me-1"></i>Item Filter</span>' +
+                '<span class="catg-filter-title"><i class="ph ph-package me-1"></i>Item Filter</span>' +
                 '<div class="d-flex align-items-center gap-2">' +
                     '<span class="badge">' + products.length + '</span>' +
                     '<button type="button" class="catg-filter-close-btn if-close-btn" data-box="' + boxId + '" title="Close">&times;</button>' +
@@ -71,7 +71,7 @@ window.ItemFilter = (function () {
             '</div>' +
             '<div class="catg-filter-search-wrap">' +
                 '<div class="input-group input-group-sm">' +
-                    '<span class="input-group-text"><i class="bx bx-search"></i></span>' +
+                    '<span class="input-group-text"><i class="ph ph-magnifying-glass"></i></span>' +
                     '<input type="text" class="form-control if-search" data-box="' + boxId + '" placeholder="Search items...">' +
                 '</div>' +
             '</div>' +
@@ -83,8 +83,8 @@ window.ItemFilter = (function () {
             '</div>' +
             '<div class="catg-list if-list" style="max-height:200px;">' + listHtml + '</div>' +
             '<div class="catg-filter-footer">' +
-                '<button type="button" class="btn btn-primary" onclick="' + cfg.applyFn + '()"><i class="bx bx-check me-1"></i>Apply</button>' +
-                '<button type="button" class="btn btn-outline-secondary" onclick="' + cfg.resetFn + '()"><i class="bx bx-reset me-1"></i>Reset</button>' +
+                '<button type="button" class="btn btn-primary" onclick="' + cfg.applyFn + '()"><i class="ph ph-check me-1"></i>Apply</button>' +
+                '<button type="button" class="btn btn-outline-secondary" onclick="' + cfg.resetFn + '()"><i class="ph ph-arrows-clockwise me-1"></i>Reset</button>' +
             '</div>'
         );
     }

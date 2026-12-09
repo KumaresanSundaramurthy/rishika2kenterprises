@@ -10,7 +10,7 @@
                 <div class="vtm-banner-inner">
                     <div class="vtm-banner-left">
                         <div class="vtm-banner-icon">
-                            <i class="bx bx-search" style="font-size:1.7rem;color:var(--vtm-color);display:block;"></i>
+                            <i class="ph ph-magnifying-glass" style="font-size:1.7rem;color:var(--vtm-color);display:block;"></i>
                         </div>
                         <div>
                             <div style="font-size:.95rem;font-weight:700;color:var(--vtm-color);">Search Vendors</div>
@@ -19,18 +19,18 @@
                     </div>
                     <div class="vtm-banner-right">
                         <div class="input-group input-group-sm" style="width:240px;">
-                            <span class="input-group-text"><i class="bx bx-search"></i></span>
+                            <span class="input-group-text"><i class="ph ph-magnifying-glass"></i></span>
                             <input type="text" id="vendSearchInput" class="form-control" placeholder="Name, mobile, area..." />
-                            <button type="button" id="vendSearchClear" class="btn btn-outline-secondary d-none" tabindex="-1"><i class="bx bx-x"></i></button>
+                            <button type="button" id="vendSearchClear" class="btn btn-outline-secondary d-none" tabindex="-1"><i class="ph ph-x"></i></button>
                         </div>
                         <button type="button" id="btnCreateVendorFromSearch"
                                 class="btn btn-sm btn-outline-primary"
                                 style="white-space:nowrap;"
                                 title="Create new vendor">
-                            <i class="bx bx-plus me-1"></i>Create Vendor
+                            <i class="ph ph-plus me-1"></i>Create Vendor
                         </button>
                         <button type="button" class="vtm-close-btn" data-bs-dismiss="modal" aria-label="Close">
-                            <i class="bx bx-x"></i>
+                            <i class="ph ph-x"></i>
                         </button>
                     </div>
                 </div>

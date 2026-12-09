@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $this->load->view('common/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -6,46 +6,40 @@ $this->load->view('common/header'); ?>
         <?php $this->load->view('common/menu_view'); ?>
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => 'Chart of Accounts',
-                    'pageDescription' => 'Manage your organisation\'s ledger accounts',
-                    'pageIcon'        => 'bx-spreadsheet',
-                    'pageIconBg'      => '#ede9ff',
-                    'pageIconColor'   => '#7c3aed',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
 
                 <!-- ── Stats Strip ──────────────────────────────────────────── -->
                 <div class="apex-stats-strip" data-no-toggle="1">
                     <a href="javascript:void(0);" class="apex-stat-item coa-type-filter active" data-type="All" style="--stat-color:#7c3aed">
-                        <div class="apex-stat-icon" style="background:#ede9ff"><i class="bx bx-spreadsheet" style="color:#7c3aed"></i></div>
+                        <div class="apex-stat-icon" style="background:#ede9ff"><i class="ph ph-table" style="color:#7c3aed"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Total Accounts</div>
                             <div class="apex-stat-bottom"><span class="apex-stat-count coa-s-total">0</span></div>
                         </div>
                     </a>
                     <a href="javascript:void(0);" class="apex-stat-item coa-type-filter" data-type="Asset" style="--stat-color:#3b82f6">
-                        <div class="apex-stat-icon" style="background:#eff6ff"><i class="bx bx-building" style="color:#3b82f6"></i></div>
+                        <div class="apex-stat-icon" style="background:#eff6ff"><i class="ph ph-buildings" style="color:#3b82f6"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Assets</div>
                             <div class="apex-stat-bottom"><span class="apex-stat-count coa-s-asset">0</span></div>
                         </div>
                     </a>
                     <a href="javascript:void(0);" class="apex-stat-item coa-type-filter" data-type="Liability" style="--stat-color:#ef4444">
-                        <div class="apex-stat-icon" style="background:#fef2f2"><i class="bx bx-minus-circle" style="color:#ef4444"></i></div>
+                        <div class="apex-stat-icon" style="background:#fef2f2"><i class="ph ph-minus-circle" style="color:#ef4444"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Liabilities</div>
                             <div class="apex-stat-bottom"><span class="apex-stat-count coa-s-liability">0</span></div>
                         </div>
                     </a>
                     <a href="javascript:void(0);" class="apex-stat-item coa-type-filter" data-type="Income" style="--stat-color:#10b981">
-                        <div class="apex-stat-icon" style="background:#dcfce7"><i class="bx bx-trending-up" style="color:#10b981"></i></div>
+                        <div class="apex-stat-icon" style="background:#dcfce7"><i class="ph ph-trend-up" style="color:#10b981"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Income</div>
                             <div class="apex-stat-bottom"><span class="apex-stat-count coa-s-income">0</span></div>
                         </div>
                     </a>
                     <a href="javascript:void(0);" class="apex-stat-item coa-type-filter" data-type="Expense" style="--stat-color:#f59e0b">
-                        <div class="apex-stat-icon" style="background:#fef3c7"><i class="bx bx-trending-down" style="color:#f59e0b"></i></div>
+                        <div class="apex-stat-icon" style="background:#fef3c7"><i class="ph ph-trend-down" style="color:#f59e0b"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Expenses</div>
                             <div class="apex-stat-bottom"><span class="apex-stat-count coa-s-expense">0</span></div>
@@ -59,15 +53,15 @@ $this->load->view('common/header'); ?>
                         <!-- Filter Row -->
                         <div class="apex-filter-row">
                             <div class="r2k-search-wrap">
-                                <i class="bx bx-search r2k-si"></i>
+                                <i class="ph ph-magnifying-glass r2k-si"></i>
                                 <input type="text" id="coaSearch" placeholder="Search code or name...">
-                                <i class="bx bx-x r2k-clear d-none" id="coaSearchClear"></i>
+                                <i class="ph ph-x r2k-clear d-none" id="coaSearchClear"></i>
                             </div>
                             <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" class="apex-icon-btn" id="coaRefresh" title="Refresh"><i class="bx bx-refresh"></i></a>
+                            <a href="javascript:void(0);" class="apex-icon-btn" id="coaRefresh" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
                             <button class="btn btn-primary btn-sm" id="btnNewLedger"
                                     data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_account', 'New Account'); ?>">
-                                <i class="bx bx-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
+                                <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
                             </button>
                         </div>
 
@@ -121,14 +115,14 @@ $this->load->view('common/header'); ?>
             <div class="vtm-banner" style="--vtm-color:#7c3aed;--vtm-bg:#ede9ff;--vtm-icon-bg:rgba(124,58,237,.12);">
                 <div class="vtm-banner-inner">
                     <div class="vtm-banner-left">
-                        <div class="vtm-banner-icon"><i class="bx bx-spreadsheet"></i></div>
+                        <div class="vtm-banner-icon"><i class="ph ph-table"></i></div>
                         <div>
                             <div class="vtm-doc-number" id="ledgerModalTitle">New Account</div>
                             <div class="vtm-doc-meta" id="ledgerModalMeta">Fill in the ledger account details</div>
                         </div>
                     </div>
                     <div class="vtm-banner-right">
-                        <button type="button" class="vtm-close-btn" data-bs-dismiss="modal"><i class="bx bx-x"></i></button>
+                        <button type="button" class="vtm-close-btn" data-bs-dismiss="modal"><i class="ph ph-x"></i></button>
                     </div>
                 </div>
             </div>
@@ -182,7 +176,7 @@ $this->load->view('common/header'); ?>
                 <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Cancel</button>
                 <button type="button" class="btn btn-primary" id="btnSaveLedger">
                     <span class="spinner-border spinner-border-sm me-1 d-none" id="ledgerSpinner"></span>
-                    <i class="bx bx-save me-1" id="ledgerIcon"></i>Save
+                    <i class="ph ph-floppy-disk me-1" id="ledgerIcon"></i>Save
                 </button>
             </div>
         </div>
@@ -215,11 +209,11 @@ $this->load->view('common/header'); ?>
         if (!rows || !rows.length) {
             return '<tr class="r2k-empty-row"><td colspan="8">' +
                 '<div class="r2k-list-empty"><div class="r2k-list-empty-inner">' +
-                '<div class="r2k-empty-icon icon-info"><i class="bx bx-sitemap"></i></div>' +
+                '<div class="r2k-empty-icon icon-info"><i class="ph ph-tree-structure"></i></div>' +
                 '<div class="r2k-empty-title">No accounts yet</div>' +
                 '<div class="r2k-empty-sub">Set up your chart of accounts to organise your financial reporting structure.</div>' +
                 '<button class="btn btn-primary px-4" onclick="$(\'#btnNewLedger\').click()">' +
-                '<i class="bx bx-plus me-1"></i> Create Account</button>' +
+                '<i class="ph ph-plus me-1"></i> Create Account</button>' +
                 '</div></div></td></tr>';
         }
         var html = '';
@@ -243,7 +237,7 @@ $this->load->view('common/header'); ?>
             if (isSys) html += '<span class="badge bg-label-secondary ms-1" style="font-size:.62rem;">System</span>';
             html += '</td>';
             html += '<td><div class="fw-semibold" style="font-size:.84rem;">' + _esc(row.LedgerName || '') + '</div>';
-            if (row.ParentLedgerName) html += '<div class="text-muted" style="font-size:var(--r2k-text-sm);"><i class="bx bx-subdirectory-right me-1"></i>' + _esc(row.ParentLedgerName) + '</div>';
+            if (row.ParentLedgerName) html += '<div class="text-muted" style="font-size:var(--r2k-text-sm);"><i class="ph ph-arrow-bend-down-right me-1"></i>' + _esc(row.ParentLedgerName) + '</div>';
             html += '</td>';
             html += '<td><span class="badge ' + badge + '" style="font-size:var(--r2k-text-sm);">' + _esc(row.LedgerType || '') + '</span></td>';
             html += '<td class="text-muted" style="font-size:var(--r2k-text-md);">' + _esc(row.ParentLedgerName || '—') + '</td>';
@@ -252,14 +246,14 @@ $this->load->view('common/header'); ?>
             html += '<td class="text-center"><span class="badge ' + (active ? 'bg-label-success' : 'bg-label-danger') + '" style="font-size:var(--r2k-text-70);">' + (active ? 'Active' : 'Inactive') + '</span></td>';
             html += '<td><div class="d-flex align-items-center justify-content-end gap-1">';
             if (!isSys) {
-                html += '<button class="btn btn-icon btn-sm text-warning coa-edit-btn" title="Edit"><i class="bx bx-edit"></i></button>';
-                html += '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown"><i class="bx bx-dots-vertical-rounded fs-5"></i></button>';
+                html += '<button class="btn btn-icon btn-sm text-warning coa-edit-btn" title="Edit"><i class="ph ph-note-pencil"></i></button>';
+                html += '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown"><i class="ph ph-dots-three-vertical fs-5"></i></button>';
                 html += '<ul class="dropdown-menu dropdown-menu-end shadow-sm" style="font-size:var(--r2k-text-82);min-width:160px;">';
                 html += '<li><button class="dropdown-item coa-toggle-btn" data-uid="' + uid + '" data-newstatus="' + (active ? 0 : 1) + '">';
-                if (active) html += '<i class="bx bx-x-circle me-2 text-warning"></i>Deactivate';
-                else html += '<i class="bx bx-check-circle me-2 text-success"></i>Activate';
+                if (active) html += '<i class="ph ph-x-circle me-2 text-warning"></i>Deactivate';
+                else html += '<i class="ph ph-check-circle me-2 text-success"></i>Activate';
                 html += '</button></li><li><hr class="dropdown-divider my-1"></li>';
-                html += '<li><button class="dropdown-item text-danger coa-delete-btn" data-uid="' + uid + '"><i class="bx bx-trash me-2"></i>Delete</button></li>';
+                html += '<li><button class="dropdown-item text-danger coa-delete-btn" data-uid="' + uid + '"><i class="ph ph-trash me-2"></i>Delete</button></li>';
                 html += '</ul></div>';
             } else {
                 html += '<span class="text-muted" style="font-size:var(--r2k-text-75);">—</span>';

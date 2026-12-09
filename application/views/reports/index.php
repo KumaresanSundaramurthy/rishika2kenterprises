@@ -1,125 +1,125 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 
 $categories = [
     [
         'id'      => 'tax',
         'name'    => 'Tax Reports',
-        'icon'    => 'bx-receipt',
+        'icon'    => 'ph ph-receipt',
         'color'   => '#4f46e5',
         'bg'      => '#ede9fe',
         'reports' => [
-            ['name' => 'GSTR - 1',             'desc' => 'Outward supplies — B2B, B2CS, CDNR, exports',          'url' => '/reports/gstr1',           'icon' => 'bx-file-blank'],
-            ['name' => 'GSTR - 2B',            'desc' => 'Auto-drafted inward supplies ITC statement',           'url' => '/reports/gstr2b',          'icon' => 'bx-file'],
-            ['name' => 'GSTR - 3B',            'desc' => 'Monthly consolidated summary return filing',           'url' => '/reports/gstr3b',          'icon' => 'bx-spreadsheet'],
-            ['name' => 'GSTR - 7',             'desc' => 'TDS deducted at source under GST',                    'url' => '/reports/gstr7',           'icon' => 'bx-minus-circle'],
-            ['name' => 'Sale Summary by HSN',  'desc' => 'HSN / SAC code-wise outward supplies summary',         'url' => '/reports/hsn',             'icon' => 'bx-list-check'],
-            ['name' => 'TDS Receivable',       'desc' => 'TDS deducted on payments received from customers',     'url' => '/reports/tds-receivable',  'icon' => 'bx-trending-up'],
-            ['name' => 'TDS Payable',          'desc' => 'TDS to be deducted on vendor payments made',           'url' => '/reports/tds-payable',     'icon' => 'bx-trending-down'],
-            ['name' => 'TCS Receivable',       'desc' => 'TCS collected on receipts from customers',             'url' => '/reports/tcs-receivable',  'icon' => 'bx-coin'],
-            ['name' => 'TCS Payable',          'desc' => 'TCS payable to the government on sales',               'url' => '/reports/tcs-payable',     'icon' => 'bx-money'],
+            ['name' => 'GSTR - 1',             'desc' => 'Outward supplies — B2B, B2CS, CDNR, exports',          'url' => '/reports/gstr1',           'icon' => 'ph ph-file'],
+            ['name' => 'GSTR - 2B',            'desc' => 'Auto-drafted inward supplies ITC statement',           'url' => '/reports/gstr2b',          'icon' => 'ph ph-file-text'],
+            ['name' => 'GSTR - 3B',            'desc' => 'Monthly consolidated summary return filing',           'url' => '/reports/gstr3b',          'icon' => 'ph ph-table'],
+            ['name' => 'GSTR - 7',             'desc' => 'TDS deducted at source under GST',                    'url' => '/reports/gstr7',           'icon' => 'ph ph-minus-circle'],
+            ['name' => 'Sale Summary by HSN',  'desc' => 'HSN / SAC code-wise outward supplies summary',         'url' => '/reports/hsn',             'icon' => 'ph ph-list-checks'],
+            ['name' => 'TDS Receivable',       'desc' => 'TDS deducted on payments received from customers',     'url' => '/reports/tds-receivable',  'icon' => 'ph ph-trend-up'],
+            ['name' => 'TDS Payable',          'desc' => 'TDS to be deducted on vendor payments made',           'url' => '/reports/tds-payable',     'icon' => 'ph ph-trend-down'],
+            ['name' => 'TCS Receivable',       'desc' => 'TCS collected on receipts from customers',             'url' => '/reports/tcs-receivable',  'icon' => 'ph ph-coin'],
+            ['name' => 'TCS Payable',          'desc' => 'TCS payable to the government on sales',               'url' => '/reports/tcs-payable',     'icon' => 'ph ph-coins'],
         ],
     ],
     [
         'id'      => 'transaction',
         'name'    => 'Transaction Reports',
-        'icon'    => 'bx-transfer',
+        'icon'    => 'ph ph-arrows-left-right',
         'color'   => '#0d9488',
         'bg'      => '#ccfbf1',
         'reports' => [
-            ['name' => 'Sales Register',           'desc' => 'Invoice-wise sales with tax breakup in a date range',    'url' => '/reports/sales-register',          'icon' => 'bx-store'],
-            ['name' => 'Purchase Register',        'desc' => 'Purchase bill-wise report with tax breakup',             'url' => '/reports/purchase-register',       'icon' => 'bx-cart'],
-            ['name' => 'Sales Return Register',    'desc' => 'Credit note-wise sales returns in a date range',         'url' => '/reports/sales-return-register',   'icon' => 'bx-undo'],
-            ['name' => 'Purchase Return Register', 'desc' => 'Debit note-wise purchase returns in a date range',       'url' => '/reports/purchase-return-register','icon' => 'bx-redo'],
-            ['name' => 'Delivery Challan Register','desc' => 'Dispatch-wise delivery challans in a date range',        'url' => '/reports/dc-register',             'icon' => 'bx-package'],
-            ['name' => 'Expense Register',         'desc' => 'All expenses recorded in a date range',                  'url' => '/reports/expense-register',        'icon' => 'bx-wallet'],
+            ['name' => 'Sales Register',           'desc' => 'Invoice-wise sales with tax breakup in a date range',    'url' => '/reports/sales-register',          'icon' => 'ph ph-storefront'],
+            ['name' => 'Purchase Register',        'desc' => 'Purchase bill-wise report with tax breakup',             'url' => '/reports/purchase-register',       'icon' => 'ph ph-shopping-cart'],
+            ['name' => 'Sales Return Register',    'desc' => 'Credit note-wise sales returns in a date range',         'url' => '/reports/sales-return-register',   'icon' => 'ph ph-arrow-counter-clockwise'],
+            ['name' => 'Purchase Return Register', 'desc' => 'Debit note-wise purchase returns in a date range',       'url' => '/reports/purchase-return-register','icon' => 'ph ph-arrow-clockwise'],
+            ['name' => 'Delivery Challan Register','desc' => 'Dispatch-wise delivery challans in a date range',        'url' => '/reports/dc-register',             'icon' => 'ph ph-package'],
+            ['name' => 'Expense Register',         'desc' => 'All expenses recorded in a date range',                  'url' => '/reports/expense-register',        'icon' => 'ph ph-wallet'],
         ],
     ],
     [
         'id'      => 'billwise',
         'name'    => 'Bill-wise Item Reports',
-        'icon'    => 'bx-list-ul',
+        'icon'    => 'ph ph-list-bullets',
         'color'   => '#f59e0b',
         'bg'      => '#fef3c7',
         'reports' => [
-            ['name' => 'Invoice Item-wise',         'desc' => 'Each invoice line-item with rate, qty and tax',   'url' => '/reports/invoice-itemwise',  'icon' => 'bx-receipt'],
-            ['name' => 'Purchase Item-wise',        'desc' => 'Each purchase line-item with rate, qty and tax',  'url' => '/reports/purchase-itemwise', 'icon' => 'bx-purchase-tag'],
-            ['name' => 'Sales Return Item-wise',    'desc' => 'Returned items per credit note in detail',        'url' => '/reports/sr-itemwise',       'icon' => 'bx-undo'],
-            ['name' => 'Purchase Return Item-wise', 'desc' => 'Returned items per debit note in detail',         'url' => '/reports/pr-itemwise',       'icon' => 'bx-redo'],
+            ['name' => 'Invoice Item-wise',         'desc' => 'Each invoice line-item with rate, qty and tax',   'url' => '/reports/invoice-itemwise',  'icon' => 'ph ph-receipt'],
+            ['name' => 'Purchase Item-wise',        'desc' => 'Each purchase line-item with rate, qty and tax',  'url' => '/reports/purchase-itemwise', 'icon' => 'ph ph-tag'],
+            ['name' => 'Sales Return Item-wise',    'desc' => 'Returned items per credit note in detail',        'url' => '/reports/sr-itemwise',       'icon' => 'ph ph-arrow-counter-clockwise'],
+            ['name' => 'Purchase Return Item-wise', 'desc' => 'Returned items per debit note in detail',         'url' => '/reports/pr-itemwise',       'icon' => 'ph ph-arrow-clockwise'],
         ],
     ],
     [
         'id'      => 'item',
         'name'    => 'Item Reports',
-        'icon'    => 'bx-box',
+        'icon'    => 'ph ph-box',
         'color'   => '#10b981',
         'bg'      => '#d1fae5',
         'reports' => [
-            ['name' => 'Item Wise Sales',    'desc' => 'Product-wise total sales quantity and value',   'url' => '/reports/item-sales',       'icon' => 'bx-trending-up'],
-            ['name' => 'Item Wise Purchase', 'desc' => 'Product-wise total purchase quantity and cost', 'url' => '/reports/item-purchase',    'icon' => 'bx-trending-down'],
-            ['name' => 'Low Stock Alert',    'desc' => 'Products below minimum stock threshold',        'url' => '/reports/low-stock',        'icon' => 'bx-error'],
-            ['name' => 'Stock Summary',      'desc' => 'Current stock position for all products',       'url' => '/reports/stock-summary',    'icon' => 'bx-layer'],
-            ['name' => 'Brand Wise Sales',   'desc' => 'Sales quantity and value grouped by brand',     'url' => '/reports/brand-wise-sales', 'icon' => 'bx-purchase-tag-alt'],
-            ['name' => 'Variant Stock',      'desc' => 'Current stock position per brand and size',     'url' => '/reports/variant-stock',    'icon' => 'bx-git-branch'],
+            ['name' => 'Item Wise Sales',    'desc' => 'Product-wise total sales quantity and value',   'url' => '/reports/item-sales',       'icon' => 'ph ph-trend-up'],
+            ['name' => 'Item Wise Purchase', 'desc' => 'Product-wise total purchase quantity and cost', 'url' => '/reports/item-purchase',    'icon' => 'ph ph-trend-down'],
+            ['name' => 'Low Stock Alert',    'desc' => 'Products below minimum stock threshold',        'url' => '/reports/low-stock',        'icon' => 'ph ph-warning-circle'],
+            ['name' => 'Stock Summary',      'desc' => 'Current stock position for all products',       'url' => '/reports/stock-summary',    'icon' => 'ph ph-stack'],
+            ['name' => 'Brand Wise Sales',   'desc' => 'Sales quantity and value grouped by brand',     'url' => '/reports/brand-wise-sales', 'icon' => 'ph ph-tag-simple'],
+            ['name' => 'Variant Stock',      'desc' => 'Current stock position per brand and size',     'url' => '/reports/variant-stock',    'icon' => 'ph ph-git-branch'],
         ],
     ],
     [
         'id'      => 'party',
         'name'    => 'Party Reports',
-        'icon'    => 'bx-group',
+        'icon'    => 'ph ph-users',
         'color'   => '#3b82f6',
         'bg'      => '#dbeafe',
         'reports' => [
-            ['name' => 'Customer Outstanding', 'desc' => 'Pending receivables from customers',            'url' => '/reports/customer-outstanding', 'icon' => 'bx-user-pin'],
-            ['name' => 'Customer Ledger',      'desc' => 'Transaction-wise customer account statement',   'url' => '/reports/customer-ledger',      'icon' => 'bx-user'],
-            ['name' => 'Customer Ageing',      'desc' => 'Age-wise overdue receivables from customers',   'url' => '/reports/customer-ageing',      'icon' => 'bx-time'],
-            ['name' => 'Supplier Outstanding', 'desc' => 'Pending payables to suppliers',                 'url' => '/reports/supplier-outstanding', 'icon' => 'bx-briefcase'],
-            ['name' => 'Supplier Ledger',      'desc' => 'Transaction-wise supplier account statement',   'url' => '/reports/supplier-ledger',      'icon' => 'bx-buildings'],
+            ['name' => 'Customer Outstanding', 'desc' => 'Pending receivables from customers',            'url' => '/reports/customer-outstanding', 'icon' => 'ph ph-user-gear'],
+            ['name' => 'Customer Ledger',      'desc' => 'Transaction-wise customer account statement',   'url' => '/reports/customer-ledger',      'icon' => 'ph ph-user'],
+            ['name' => 'Customer Ageing',      'desc' => 'Age-wise overdue receivables from customers',   'url' => '/reports/customer-ageing',      'icon' => 'ph ph-clock'],
+            ['name' => 'Supplier Outstanding', 'desc' => 'Pending payables to suppliers',                 'url' => '/reports/supplier-outstanding', 'icon' => 'ph ph-briefcase'],
+            ['name' => 'Supplier Ledger',      'desc' => 'Transaction-wise supplier account statement',   'url' => '/reports/supplier-ledger',      'icon' => 'ph ph-buildings'],
         ],
     ],
     [
         'id'      => 'pl',
         'name'    => 'Profit & Loss Reports',
-        'icon'    => 'bx-line-chart',
+        'icon'    => 'ph ph-chart-line',
         'color'   => '#ef4444',
         'bg'      => '#fee2e2',
         'reports' => [
-            ['name' => 'P&L Statement', 'desc' => 'Gross and net profit for a period',        'url' => '/reports/pl-statement', 'icon' => 'bx-bar-chart-alt-2'],
-            ['name' => 'Balance Sheet', 'desc' => 'Assets, liabilities and equity summary',   'url' => '/reports/balance-sheet','icon' => 'bx-equalizer'],
-            ['name' => 'Trial Balance', 'desc' => 'Debit and credit totals for all accounts', 'url' => '/reports/trial-balance','icon' => 'bx-transfer-alt'],
+            ['name' => 'P&L Statement', 'desc' => 'Gross and net profit for a period',        'url' => '/reports/pl-statement', 'icon' => 'ph ph-chart-bar'],
+            ['name' => 'Balance Sheet', 'desc' => 'Assets, liabilities and equity summary',   'url' => '/reports/balance-sheet','icon' => 'ph ph-sliders'],
+            ['name' => 'Trial Balance', 'desc' => 'Debit and credit totals for all accounts', 'url' => '/reports/trial-balance','icon' => 'ph ph-scales'],
         ],
     ],
     [
         'id'      => 'payment',
         'name'    => 'Payment Reports',
-        'icon'    => 'bx-credit-card',
+        'icon'    => 'ph ph-credit-card',
         'color'   => '#8b5cf6',
         'bg'      => '#ede9fe',
         'reports' => [
-            ['name' => 'Payment Received', 'desc' => 'Receipts collected from customers',    'url' => '/reports/payment-received', 'icon' => 'bx-down-arrow-circle'],
-            ['name' => 'Payment Made',     'desc' => 'Payments made to suppliers',           'url' => '/reports/payment-made',     'icon' => 'bx-up-arrow-circle'],
-            ['name' => 'Bank Statement',   'desc' => 'Bank and cash account-wise statement', 'url' => '/reports/bank-statement',   'icon' => 'bx-bank'],
+            ['name' => 'Payment Received', 'desc' => 'Receipts collected from customers',    'url' => '/reports/payment-received', 'icon' => 'ph ph-arrow-circle-down'],
+            ['name' => 'Payment Made',     'desc' => 'Payments made to suppliers',           'url' => '/reports/payment-made',     'icon' => 'ph ph-arrow-circle-up'],
+            ['name' => 'Bank Statement',   'desc' => 'Bank and cash account-wise statement', 'url' => '/reports/bank-statement',   'icon' => 'ph ph-bank'],
         ],
     ],
     [
         'id'      => 'summary',
         'name'    => 'Summary Reports',
-        'icon'    => 'bx-bar-chart-alt-2',
+        'icon'    => 'ph ph-chart-bar',
         'color'   => '#ec4899',
         'bg'      => '#fce7f3',
         'reports' => [
-            ['name' => 'Sales Summary',    'desc' => 'Month-wise or period-wise sales totals',    'url' => '/reports/sales-summary',    'icon' => 'bx-trending-up'],
-            ['name' => 'Purchase Summary', 'desc' => 'Month-wise or period-wise purchase totals', 'url' => '/reports/purchase-summary', 'icon' => 'bx-trending-down'],
-            ['name' => 'Monthly Summary',  'desc' => 'Combined income and expense by month',      'url' => '/reports/monthly-summary',  'icon' => 'bx-calendar-check'],
+            ['name' => 'Sales Summary',    'desc' => 'Month-wise or period-wise sales totals',    'url' => '/reports/sales-summary',    'icon' => 'ph ph-trend-up'],
+            ['name' => 'Purchase Summary', 'desc' => 'Month-wise or period-wise purchase totals', 'url' => '/reports/purchase-summary', 'icon' => 'ph ph-trend-down'],
+            ['name' => 'Monthly Summary',  'desc' => 'Combined income and expense by month',      'url' => '/reports/monthly-summary',  'icon' => 'ph ph-calendar-check'],
         ],
     ],
     [
         'id'      => 'daybook',
         'name'    => 'Day Book',
-        'icon'    => 'bx-calendar',
+        'icon'    => 'ph ph-calendar',
         'color'   => '#64748b',
         'bg'      => '#f1f5f9',
         'reports' => [
-            ['name' => 'Day Book', 'desc' => 'All transactions recorded on a given date', 'url' => '/reports/daybook', 'icon' => 'bx-calendar-event'],
+            ['name' => 'Day Book', 'desc' => 'All transactions recorded on a given date', 'url' => '/reports/daybook', 'icon' => 'ph ph-calendar-dots'],
         ],
     ],
 ];
@@ -220,7 +220,6 @@ $this->load->view('common/transactions/header'); ?>
                 <?php $this->load->view('common/apex/page_header', [
                     'pageTitle'       => t('lbl_reports', 'Reports'),
                     'pageDescription' => $totalReports . ' ' . t('lbl_reports_across', 'reports across') . ' ' . count($categories) . ' ' . t('lbl_categories', 'categories'),
-                    'pageIcon'        => 'bx-bar-chart-alt-2',
                     'pageIconBg'      => '#dbeafe',
                     'pageIconColor'   => '#3b82f6',
                 ]); ?>
@@ -236,15 +235,15 @@ $this->load->view('common/transactions/header'); ?>
                                 <!-- Search at top of nav -->
                                 <div class="rpt-nav-search">
                                     <div class="rpt-nav-search-inner">
-                                        <i class="bx bx-search rpt-nav-search-icon"></i>
+                                        <i class="ph ph-magnifying-glass rpt-nav-search-icon"></i>
                                         <input type="text" id="rptSearch" class="rpt-nav-search-input" placeholder="<?php echo t('lbl_search_reports', 'Search reports...'); ?>" autocomplete="off" />
-                                        <i class="bx bx-x rpt-search-clear d-none" id="rptSearchClear"></i>
+                                        <i class="ph ph-x rpt-search-clear d-none" id="rptSearchClear"></i>
                                     </div>
                                 </div>
 
                                 <div class="rpt-nav-item active" data-cat="all">
                                     <span class="rpt-nav-icon-wrap rpt-nav-icon-all">
-                                        <i class="bx bx-grid-alt"></i>
+                                        <i class="ph ph-squares-four"></i>
                                     </span>
                                     <span class="rpt-nav-label"><?php echo t('lbl_all_reports', 'All Reports'); ?></span>
                                     <span class="rpt-nav-badge"><?php echo $totalReports; ?></span>
@@ -253,7 +252,7 @@ $this->load->view('common/transactions/header'); ?>
                                 <?php foreach ($categories as $cat): ?>
                                 <div class="rpt-nav-item" data-cat="<?php echo $cat['id']; ?>">
                                     <span class="rpt-nav-icon-wrap" data-cat="<?php echo $cat['id']; ?>">
-                                        <i class="bx <?php echo $cat['icon']; ?>"></i>
+                                        <i class="<?php echo $cat['icon']; ?>"></i>
                                     </span>
                                     <span class="rpt-nav-label"><?php echo t('cat_' . $cat['id'], $cat['name']); ?></span>
                                     <span class="rpt-nav-badge"><?php echo count($cat['reports']); ?></span>
@@ -267,7 +266,7 @@ $this->load->view('common/transactions/header'); ?>
                         <div class="col-md-9">
 
                             <div id="rptNoResults" class="d-none text-center py-5 text-muted">
-                                <i class="bx bx-search-alt rpt-no-results-icon"></i>
+                                <i class="ph ph-magnifying-glass rpt-no-results-icon"></i>
                                 <?php echo t('lbl_no_reports_found', 'No reports found.'); ?>
                             </div>
 
@@ -275,7 +274,7 @@ $this->load->view('common/transactions/header'); ?>
                             <div class="rpt-section mb-4" data-section="<?php echo $cat['id']; ?>">
                                 <div class="rpt-section-header">
                                     <span class="rpt-section-icon-wrap" data-cat="<?php echo $cat['id']; ?>">
-                                        <i class="bx <?php echo $cat['icon']; ?>"></i>
+                                        <i class="<?php echo $cat['icon']; ?>"></i>
                                     </span>
                                     <span class="rpt-section-title"><?php echo t('cat_' . $cat['id'], $cat['name']); ?></span>
                                     <span class="rpt-section-count"><?php echo count($cat['reports']); ?></span>
@@ -287,13 +286,13 @@ $this->load->view('common/transactions/header'); ?>
                                     <div class="col-md-4 rpt-card-col" data-name="<?php echo strtolower($rpt['name']); ?>" data-cat="<?php echo $cat['id']; ?>">
                                         <a href="<?php echo rtrim(base_url(), '/') . $rpt['url']; ?>" class="rpt-card">
                                             <div class="rpt-card-icon-wrap" data-cat="<?php echo $cat['id']; ?>">
-                                                <i class="bx <?php echo $rpt['icon']; ?>"></i>
+                                                <i class="<?php echo $rpt['icon']; ?>"></i>
                                             </div>
                                             <div class="rpt-card-body">
                                                 <div class="rpt-card-name"><?php echo t($rptKey, $rpt['name']); ?></div>
                                                 <div class="rpt-card-desc"><?php echo t($rptKey . '_desc', $rpt['desc']); ?></div>
                                             </div>
-                                            <i class="bx bx-chevron-right rpt-card-arrow"></i>
+                                            <i class="ph-caret-right rpt-card-arrow"></i>
                                         </a>
                                     </div>
                                     <?php endforeach; ?>

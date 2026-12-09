@@ -10,7 +10,7 @@
                 <div class="vtm-banner-inner">
                     <div class="vtm-banner-left">
                         <div class="vtm-banner-icon">
-                            <i class="bx bx-undo" style="font-size:1.7rem;color:var(--vtm-color);display:block;"></i>
+                            <i class="ph ph-arrow-counter-clockwise" style="font-size:1.7rem;color:var(--vtm-color);display:block;"></i>
                         </div>
                         <div>
                             <div style="font-size:.95rem;font-weight:700;color:var(--vtm-color);" id="invItemsModalTitle">Select Return Items</div>
@@ -19,7 +19,7 @@
                     </div>
                     <div class="vtm-banner-right">
                         <button type="button" class="vtm-close-btn" data-bs-dismiss="modal" aria-label="Close">
-                            <i class="bx bx-x"></i>
+                            <i class="ph ph-x"></i>
                         </button>
                     </div>
                 </div>
@@ -58,7 +58,7 @@
                 <div class="d-flex gap-2">
                     <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
                     <button type="button" class="btn btn-sm btn-danger px-3" id="invItemsAddToCart" disabled>
-                        <i class="bx bx-cart-add me-1"></i>Add to Return
+                        <i class="ph ph-shopping-cart-simple me-1"></i>Add to Return
                     </button>
                 </div>
             </div>

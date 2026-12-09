@@ -77,7 +77,7 @@ function _posCustLoad(cb) {
 function _posShowCustDropdown(term) {
     var $drop  = $('#posCustDropdown');
     var lcTerm = (term || '').toLowerCase();
-    $drop.html('<div class="pos-sdr-loading"><i class="bx bx-loader-alt bx-spin"></i></div>').show();
+    $drop.html('<div class="pos-sdr-loading"><i class="ph ph-spinner-gap ph-spin"></i></div>').show();
 
     /** @param {Array} list @returns {void} */
     function _render(list) {
@@ -754,7 +754,7 @@ function _posRenderCart() {
             '<td><div class="pct-qty-wrap"><input type="number" class="pct-inp" data-field="qty" value="' + item.qty + '" min="0.01" step="1">' +
                 (item.primaryUnit ? '<span class="pct-unit">' + _posEsc(item.primaryUnit) + '</span>' : '') + '</div></td>' +
             '<td class="pct-amt">' + cur + ' ' + _posFmt(item.lineTotal) + '</td>' +
-            '<td><div class="pct-del-btn" data-idx="' + idx + '" title="Remove"><i class="bx bx-trash"></i></div></td>' +
+            '<td><div class="pct-del-btn" data-idx="' + idx + '" title="Remove"><i class="ph ph-trash"></i></div></td>' +
         '</tr>';
     });
     $body.html(html);
@@ -842,7 +842,7 @@ function _posAcBuildRow(charge) {
         '</td>' +
         '<td class="poc-td-del">' +
             '<button type="button" class="poc-del-btn" data-uid="' + uid + '" title="Remove">' +
-                '<i class="bx bx-trash"></i>' +
+                '<i class="ph ph-trash"></i>' +
             '</button>' +
         '</td>' +
         '</tr>';
@@ -1646,14 +1646,14 @@ function _posRenderTabs() {
         var isActive  = i === _posActiveIdx;
         var itemCount = isActive ? _posCart.length : s.cart.length;
         html += '<div class="pos-tab' + (isActive ? ' active' : '') + '" data-idx="' + i + '">' +
-            '<i class="bx bx-receipt"></i>' +
+            '<i class="ph ph-receipt"></i>' +
             '<span class="pos-tab-label">Bill ' + s.id + '</span>' +
             (itemCount ? '<span class="pos-tab-badge">' + itemCount + '</span>' : '') +
             (_posScreens.length > 1 ? '<span class="pos-tab-close" data-idx="' + i + '" title="Close this bill">×</span>' : '') +
         '</div>';
     });
     html += '<div class="pos-tab-new" id="posHoldNew" title="Hold this bill and start a new one [Ctrl+H]">' +
-        '<i class="bx bx-plus"></i> Hold &amp; New <span class="pos-tab-shortcut">Ctrl+H</span>' +
+        '<i class="ph ph-plus"></i> Hold &amp; New <span class="pos-tab-shortcut">Ctrl+H</span>' +
     '</div>';
     $('#posScreenTabs').html(html);
 }

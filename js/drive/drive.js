@@ -1,4 +1,4 @@
-/* global $, CsrfName, CsrfToken, showToastNotification, ajaxLoading, bootstrap, DriveConfig, Swal */
+﻿/* global $, CsrfName, CsrfToken, showToastNotification, ajaxLoading, bootstrap, DriveConfig, Swal */
 (function () {
     'use strict';
 
@@ -40,22 +40,22 @@
      * @returns {{icon: string, color: string}}
      */
     function fileIcon(mime, type) {
-        if (type === 'Folder') return { icon: 'bxs-folder',  color: '#f59e0b' };
+        if (type === 'Folder') return { icon: 'ph ph-folder',        color: '#f59e0b' };
         var m = (mime || '').toLowerCase();
-        if (m.indexOf('image/')       === 0) return { icon: 'bx-image',   color: '#0ea5e9' };
-        if (m === 'application/pdf')         return { icon: 'bx-file',    color: '#dc2626' };
-        if (m.indexOf('video/')       === 0) return { icon: 'bx-video',   color: '#7c3aed' };
-        if (m.indexOf('audio/')       === 0) return { icon: 'bxs-music',  color: '#16a34a' };
-        if (m.indexOf('text/')        === 0) return { icon: 'bx-code-alt',color: '#475569' };
+        if (m.indexOf('image/')       === 0) return { icon: 'ph ph-image',        color: '#0ea5e9' };
+        if (m === 'application/pdf')         return { icon: 'ph ph-file',         color: '#dc2626' };
+        if (m.indexOf('video/')       === 0) return { icon: 'ph ph-video-camera', color: '#7c3aed' };
+        if (m.indexOf('audio/')       === 0) return { icon: 'ph ph-music-note',   color: '#16a34a' };
+        if (m.indexOf('text/')        === 0) return { icon: 'ph ph-code',         color: '#475569' };
         if (m.indexOf('spreadsheet') !== -1 ||
             m.indexOf('excel')       !== -1 ||
-            m === 'text/csv')                return { icon: 'bx-table',   color: '#16a34a' };
+            m === 'text/csv')                return { icon: 'ph ph-table',        color: '#16a34a' };
         if (m.indexOf('document')    !== -1 ||
-            m.indexOf('word')        !== -1) return { icon: 'bxs-file',   color: '#2563eb' };
+            m.indexOf('word')        !== -1) return { icon: 'ph ph-file-text',    color: '#2563eb' };
         if (m.indexOf('zip')         !== -1 ||
             m.indexOf('compressed') !== -1 ||
-            m.indexOf('archive')    !== -1)  return { icon: 'bx-archive', color: '#ea580c' };
-        return { icon: 'bx-file', color: '#64748b' };
+            m.indexOf('archive')    !== -1)  return { icon: 'ph ph-archive',      color: '#ea580c' };
+        return { icon: 'ph ph-file', color: '#64748b' };
     }
 
     /**
@@ -174,11 +174,11 @@
         if (!items.length) {
             $('#driveContent').html(
                 '<div class="drive-empty">' +
-                '<i class="bx bx-folder-open"></i>' +
+                '<i class="ph ph-folder-open"></i>' +
                 '<p>This folder is empty</p>' +
                 '<p class="sub">Drop files here or click Upload</p>' +
                 '</div>' +
-                '<div class="drive-drop-overlay" id="driveDropOverlay"><div class="drive-drop-label"><i class="bx bx-cloud-upload" style="font-size:1.3rem;"></i> Drop files here to upload</div></div>'
+                '<div class="drive-drop-overlay" id="driveDropOverlay"><div class="drive-drop-label"><i class="ph ph-cloud-arrow-up" style="font-size:1.3rem;"></i> Drop files here to upload</div></div>'
             );
             return;
         }
@@ -196,7 +196,7 @@
     function _renderGrid(items) {
         var html = '<div class="drive-grid">';
         items.forEach(function (item) { html += _gridItem(item); });
-        html += '</div><div class="drive-drop-overlay" id="driveDropOverlay"><div class="drive-drop-label"><i class="bx bx-cloud-upload" style="font-size:1.3rem;"></i> Drop files here to upload</div></div>';
+        html += '</div><div class="drive-drop-overlay" id="driveDropOverlay"><div class="drive-drop-label"><i class="ph ph-cloud-arrow-up" style="font-size:1.3rem;"></i> Drop files here to upload</div></div>';
         $('#driveContent').html(html);
     }
 
@@ -210,15 +210,15 @@
         var meta     = isFolder ? '' : fmtSize(item.size);
         return '<div class="drive-item" data-uid="' + item.uid + '" data-type="' + item.type + '"' +
                ' draggable="true">' +
-               '<div class="drive-item-icon"><i class="bx ' + fi.icon + '" style="color:' + fi.color + ';"></i></div>' +
+               '<div class="drive-item-icon"><i class="' + fi.icon + '" style="color:' + fi.color + ';"></i></div>' +
                '<div class="drive-item-name" title="' + esc(item.name) + '">' + esc(item.name) + '</div>' +
                (meta ? '<div class="drive-item-meta">' + meta + '</div>' : '') +
                '<div class="drive-item-actions">' +
-               (isFolder ? '' : '<button class="drive-act-btn" data-da="preview" data-uid="' + item.uid + '" title="Preview"><i class="bx bx-show-alt"></i></button>') +
-               (isFolder ? '' : '<button class="drive-act-btn" data-da="download" data-uid="' + item.uid + '" title="Download"><i class="bx bx-download"></i></button>') +
-               '<button class="drive-act-btn" data-da="rename" data-uid="' + item.uid + '" title="Rename"><i class="bx bx-rename"></i></button>' +
-               '<button class="drive-act-btn" data-da="move" data-uid="' + item.uid + '" title="Move to…"><i class="bx bx-move"></i></button>' +
-               '<button class="drive-act-btn del" data-da="delete" data-uid="' + item.uid + '" title="Delete"><i class="bx bx-trash"></i></button>' +
+               (isFolder ? '' : '<button class="drive-act-btn" data-da="preview" data-uid="' + item.uid + '" title="Preview"><i class="ph ph-eye"></i></button>') +
+               (isFolder ? '' : '<button class="drive-act-btn" data-da="download" data-uid="' + item.uid + '" title="Download"><i class="ph ph-download-simple"></i></button>') +
+               '<button class="drive-act-btn" data-da="rename" data-uid="' + item.uid + '" title="Rename"><i class="ph ph-note-pencil"></i></button>' +
+               '<button class="drive-act-btn" data-da="move" data-uid="' + item.uid + '" title="Move to…"><i class="ph ph-arrows-out-cardinal"></i></button>' +
+               '<button class="drive-act-btn del" data-da="delete" data-uid="' + item.uid + '" title="Delete"><i class="ph ph-trash"></i></button>' +
                '</div>' +
                '</div>';
     }
@@ -234,20 +234,20 @@
             var fi       = fileIcon(item.mime, item.type);
             var isFolder = item.type === 'Folder';
             html += '<tr data-uid="' + item.uid + '" data-type="' + item.type + '"' + (isFolder ? ' style="cursor:pointer;"' : '') + '>' +
-                '<td><i class="bx ' + fi.icon + '" style="color:' + fi.color + ';font-size:1.1rem;"></i></td>' +
+                '<td><i class="' + fi.icon + '" style="color:' + fi.color + ';font-size:1.1rem;"></i></td>' +
                 '<td><span style="font-weight:600;">' + esc(item.name) + '</span></td>' +
                 '<td style="color:#94a3b8;">' + (item.size ? fmtSize(item.size) : '-') + '</td>' +
                 '<td style="color:#94a3b8;">' + fmtDate(item.createdOn) + '</td>' +
                 '<td class="row-acts">' +
-                (isFolder ? '' : '<button class="drive-act-btn me-1" data-da="preview"  data-uid="' + item.uid + '" title="Preview"><i class="bx bx-show-alt"></i></button>') +
-                (isFolder ? '' : '<button class="drive-act-btn me-1" data-da="download" data-uid="' + item.uid + '" title="Download"><i class="bx bx-download"></i></button>') +
-                '<button class="drive-act-btn me-1" data-da="rename"  data-uid="' + item.uid + '" title="Rename"><i class="bx bx-rename"></i></button>' +
-                '<button class="drive-act-btn me-1" data-da="move"    data-uid="' + item.uid + '" title="Move to…"><i class="bx bx-move"></i></button>' +
-                '<button class="drive-act-btn del"  data-da="delete"  data-uid="' + item.uid + '" title="Delete"><i class="bx bx-trash"></i></button>' +
+                (isFolder ? '' : '<button class="drive-act-btn me-1" data-da="preview"  data-uid="' + item.uid + '" title="Preview"><i class="ph ph-eye"></i></button>') +
+                (isFolder ? '' : '<button class="drive-act-btn me-1" data-da="download" data-uid="' + item.uid + '" title="Download"><i class="ph ph-download-simple"></i></button>') +
+                '<button class="drive-act-btn me-1" data-da="rename"  data-uid="' + item.uid + '" title="Rename"><i class="ph ph-note-pencil"></i></button>' +
+                '<button class="drive-act-btn me-1" data-da="move"    data-uid="' + item.uid + '" title="Move to…"><i class="ph ph-arrows-out-cardinal"></i></button>' +
+                '<button class="drive-act-btn del"  data-da="delete"  data-uid="' + item.uid + '" title="Delete"><i class="ph ph-trash"></i></button>' +
                 '</td></tr>';
         });
         html += '</tbody></table></div>' +
-            '<div class="drive-drop-overlay" id="driveDropOverlay"><div class="drive-drop-label"><i class="bx bx-cloud-upload" style="font-size:1.3rem;"></i> Drop files here to upload</div></div>';
+            '<div class="drive-drop-overlay" id="driveDropOverlay"><div class="drive-drop-label"><i class="ph ph-cloud-arrow-up" style="font-size:1.3rem;"></i> Drop files here to upload</div></div>';
         $('#driveContent').html(html);
     }
 
@@ -440,9 +440,9 @@
             body = '<div style="padding:40px;text-align:center;"><audio src="' + fileUrl + '" controls style="width:100%;"></audio></div>';
         } else {
             body = '<div style="text-align:center;padding:60px 20px;">' +
-                '<i class="bx bx-file" style="font-size:3rem;color:rgba(255,255,255,.4);display:block;margin-bottom:16px;"></i>' +
+                '<i class="ph ph-file" style="font-size:3rem;color:rgba(255,255,255,.4);display:block;margin-bottom:16px;"></i>' +
                 '<p style="color:rgba(255,255,255,.6);margin-bottom:16px;">' + esc(item.name) + '</p>' +
-                '<button class="btn btn-sm btn-light" data-da="download" data-uid="' + uid + '"><i class="bx bx-download me-1"></i>Download</button>' +
+                '<button class="btn btn-sm btn-light" data-da="download" data-uid="' + uid + '"><i class="ph ph-download-simple me-1"></i>Download</button>' +
                 '</div>';
         }
 
@@ -518,8 +518,8 @@
                 } else {
                     folders.forEach(function (f) {
                         html += '<div class="move-folder-item" data-mfuid="' + f.uid + '" data-mfname="' + esc(f.name) + '">' +
-                            '<i class="bx bxs-folder"></i><span class="mf-name">' + esc(f.name) + '</span>' +
-                            '<i class="bx bx-chevron-right mf-chev"></i></div>';
+                            '<i class="ph ph-folder"></i><span class="mf-name">' + esc(f.name) + '</span>' +
+                            '<i class="ph-caret-right mf-chev"></i></div>';
                     });
                 }
                 $('#moveFolderList').html(html);
@@ -717,7 +717,7 @@
     // View toggle — re-render cached items; no server round-trip needed
     $('#driveViewToggle').on('click', function () {
         ViewMode = (ViewMode === 'grid') ? 'list' : 'grid';
-        $('#driveViewIcon').attr('class', ViewMode === 'list' ? 'bx bx-grid-alt' : 'bx bx-list-ul');
+        $('#driveViewIcon').attr('class', ViewMode === 'list' ? 'ph ph-grid-four' : 'ph ph-list');
         renderItems(CurrentItems);
     });
 

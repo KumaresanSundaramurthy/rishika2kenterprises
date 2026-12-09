@@ -854,7 +854,7 @@ html, body {
         <div class="su-rain-canvas" id="suRainCanvas"></div>
 
         <a href="<?php echo $_homeUrl; ?>" class="su-home-link" title="Back to homepage">
-            <i class="bx bx-arrow-back"></i>
+            <i class="ph ph-arrow-left"></i>
             Home
         </a>
 
@@ -879,7 +879,7 @@ html, body {
         <div class="su-lang-switch" id="suLangSwitch">
             <button class="su-lang-trigger" id="suLangTrigger" type="button" aria-label="Switch language">
                 <span id="suLangLabel">En</span>
-                <i class="bx bx-chevron-down su-lang-chevron"></i>
+                <i class="ph ph-caret-down su-lang-chevron"></i>
             </button>
             <div class="su-lang-dropdown" id="suLangDropdown">
                 <button class="su-lang-opt su-lang-active" data-lang="en" type="button">&#127760; English</button>
@@ -914,7 +914,7 @@ html, body {
 
             <!-- Alert -->
             <div class="su-alert su-alert-err" id="suAlert">
-                <i class="bx bx-error-circle" style="font-size:1.1rem;flex-shrink:0;margin-top:1px;"></i>
+                <i class="ph ph-warning-circle" style="font-size:1.1rem;flex-shrink:0;margin-top:1px;"></i>
                 <span id="suAlertText"></span>
             </div>
 
@@ -1002,7 +1002,7 @@ html, body {
 
                 <div class="su-btn-row">
                     <button type="button" class="su-btn su-btn-primary" id="suNextBtn" onclick="suNextStep()" disabled>
-                        Next <i class="bx bx-right-arrow-alt"></i>
+                        Next <i class="ph ph-arrow-right"></i>
                     </button>
                 </div>
             </div>
@@ -1040,10 +1040,10 @@ html, body {
 
                 <div class="su-btn-row">
                     <button type="button" class="su-btn su-btn-ghost" onclick="suPrevStepAddr()">
-                        <i class="bx bx-left-arrow-alt"></i> Back
+                        <i class="ph ph-arrow-left"></i> Back
                     </button>
                     <button type="button" class="su-btn su-btn-primary" id="suNextAddrBtn" onclick="suNextStepAddr()" disabled>
-                        Next <i class="bx bx-right-arrow-alt"></i>
+                        Next <i class="ph ph-arrow-right"></i>
                     </button>
                 </div>
             </div>
@@ -1088,31 +1088,31 @@ html, body {
                     <!-- Password criteria -->
                     <ul class="su-pw-criteria" id="suPwCriteria" hidden>
                         <li class="su-pw-criterion" id="suCritLen">
-                            <span class="su-crit-icon"><i class="bx bx-minus"></i></span>
+                            <span class="su-crit-icon"><i class="ph ph-minus"></i></span>
                             Minimum 8 characters, maximum 64
                         </li>
                         <li class="su-pw-criterion" id="suCritUpper">
-                            <span class="su-crit-icon"><i class="bx bx-minus"></i></span>
+                            <span class="su-crit-icon"><i class="ph ph-minus"></i></span>
                             At least 1 uppercase letter (A–Z)
                         </li>
                         <li class="su-pw-criterion" id="suCritLower">
-                            <span class="su-crit-icon"><i class="bx bx-minus"></i></span>
+                            <span class="su-crit-icon"><i class="ph ph-minus"></i></span>
                             At least 1 lowercase letter (a–z)
                         </li>
                         <li class="su-pw-criterion" id="suCritNum">
-                            <span class="su-crit-icon"><i class="bx bx-minus"></i></span>
+                            <span class="su-crit-icon"><i class="ph ph-minus"></i></span>
                             At least 1 number (0–9)
                         </li>
                         <li class="su-pw-criterion" id="suCritSpecial">
-                            <span class="su-crit-icon"><i class="bx bx-minus"></i></span>
+                            <span class="su-crit-icon"><i class="ph ph-minus"></i></span>
                             At least 1 special character (!&nbsp;@&nbsp;#&nbsp;$&nbsp;%&nbsp;^&nbsp;&amp;&nbsp;*)
                         </li>
                         <li class="su-pw-criterion" id="suCritNoUser">
-                            <span class="su-crit-icon"><i class="bx bx-minus"></i></span>
+                            <span class="su-crit-icon"><i class="ph ph-minus"></i></span>
                             Must not contain your username or email
                         </li>
                         <li class="su-pw-criterion" id="suCritNotCommon">
-                            <span class="su-crit-icon"><i class="bx bx-minus"></i></span>
+                            <span class="su-crit-icon"><i class="ph ph-minus"></i></span>
                             Must not be a commonly used password
                         </li>
                     </ul>
@@ -1125,7 +1125,7 @@ html, body {
                     <div class="su-pw-wrap">
                         <input type="password" id="suConfirmPassword" name="ConfirmPassword" class="su-input" placeholder="Re-enter password" autocomplete="off" maxlength="100">
                         <button type="button" class="su-pw-toggle" onclick="suTogglePw('suConfirmPassword', this)" tabindex="-1">
-                            <i class="bx bx-hide"></i>
+                            <i class="ph ph-eye-slash"></i>
                         </button>
                     </div>
                     <div class="su-field-err" id="suConfirmPasswordErr"></div>
@@ -1134,11 +1134,11 @@ html, body {
 
                 <div class="su-btn-row">
                     <button type="button" class="su-btn su-btn-ghost" onclick="suPrevStep()">
-                        <i class="bx bx-left-arrow-alt"></i> Back
+                        <i class="ph ph-arrow-left"></i> Back
                     </button>
                     <button type="button" class="su-btn su-btn-primary" id="suNextStep2Btn" onclick="suNextStep2()" disabled>
                         <span id="suNextStep2Label">Next</span>
-                        <i class="bx bx-right-arrow-alt"></i>
+                        <i class="ph ph-arrow-right"></i>
                     </button>
                 </div>
             </div>
@@ -1150,7 +1150,7 @@ html, body {
 
                 <!-- Plan loading state -->
                 <div id="suPlansLoading" class="su-plans-loading">
-                    <i class="bx bx-loader-alt bx-spin"></i>
+                    <i class="ph ph-spinner-gap ph-spin"></i>
                     <span>Loading plans…</span>
                 </div>
 
@@ -1159,7 +1159,7 @@ html, body {
 
                 <!-- Plan error -->
                 <div id="suPlansError" style="display:none;text-align:center;padding:1.5rem 0;color:rgba(248,113,113,0.8);font-size:0.84rem;">
-                    <i class="bx bx-error-circle" style="font-size:1.3rem;display:block;margin-bottom:0.4rem;"></i>
+                    <i class="ph ph-warning-circle" style="font-size:1.3rem;display:block;margin-bottom:0.4rem;"></i>
                     <span id="suPlansErrorText">Could not load plans. Please go back and try again.</span>
                 </div>
 
@@ -1167,19 +1167,19 @@ html, body {
 
                 <div class="su-btn-row" style="margin-top:1.25rem;">
                     <button type="button" class="su-btn su-btn-ghost" onclick="suPrevStep2()">
-                        <i class="bx bx-left-arrow-alt"></i> Back
+                        <i class="ph ph-arrow-left"></i> Back
                     </button>
                     <button type="button" class="su-btn su-btn-primary" id="suSubmitBtn" onclick="suSubmit()" disabled>
                         <span id="suSubmitLabel">Create Account</span>
-                        <i class="bx bx-check-circle" id="suSubmitIcon"></i>
-                        <i class="bx bx-loader-alt bx-spin" id="suSubmitLoader" style="display:none;"></i>
+                        <i class="ph ph-check-circle" id="suSubmitIcon"></i>
+                        <i class="ph ph-spinner-gap ph-spin" id="suSubmitLoader" style="display:none;"></i>
                     </button>
                 </div>
             </div>
 
             <!-- ── SUCCESS SCREEN ── -->
             <div class="su-success" id="suSuccess">
-                <div class="su-success-icon"><i class="bx bx-envelope"></i></div>
+                <div class="su-success-icon"><i class="ph ph-envelope"></i></div>
                 <h2 class="su-success-title">Verify your email</h2>
                 <p class="su-success-msg">
                     Your organisation account has been created successfully!<br><br>
@@ -1191,7 +1191,7 @@ html, body {
                     </span>
                 </p>
                 <a href="<?= site_url('login') ?>" class="su-btn su-btn-primary" style="display:inline-flex;text-decoration:none;justify-content:center;">
-                    <i class="bx bx-log-in-circle"></i> Go to Sign In
+                    <i class="ph ph-sign-in"></i> Go to Sign In
                 </a>
             </div>
 
@@ -1386,10 +1386,10 @@ var PublicServiceToken    = '<?php echo getenv('PUBLIC_SERVICE_TOKEN') ?: ''; ?>
 
         /* Buttons */
         var nextBtn = document.getElementById('suNextBtn');
-        if (nextBtn) nextBtn.innerHTML = s.btnNext + ' <i class="bx bx-right-arrow-alt"></i>';
+        if (nextBtn) nextBtn.innerHTML = s.btnNext + ' <i class="ph ph-arrow-right"></i>';
         txt('#suSubmitLabel', s.btnCreate);
         var backBtn = document.querySelector('#suFormStep2 .su-btn-ghost');
-        if (backBtn) backBtn.innerHTML = '<i class="bx bx-left-arrow-alt"></i> ' + s.btnBack;
+        if (backBtn) backBtn.innerHTML = '<i class="ph ph-arrow-left"></i> ' + s.btnBack;
 
         /* Placeholders */
         var ph = function (id, val) { var el = document.getElementById(id); if (el) el.placeholder = val; };
@@ -2318,12 +2318,12 @@ var PublicServiceToken    = '<?php echo getenv('PUBLIC_SERVICE_TOKEN') ?: ''; ?>
         el.classList.remove('su-crit-pass', 'su-crit-fail');
         if (state === true) {
             el.classList.add('su-crit-pass');
-            icon.className = 'bx bx-check';
+            icon.className = 'ph ph-check';
         } else if (state === false) {
             el.classList.add('su-crit-fail');
-            icon.className = 'bx bx-x';
+            icon.className = 'ph ph-x';
         } else {
-            icon.className = 'bx bx-minus';
+            icon.className = 'ph ph-minus';
         }
     }
 
@@ -2425,10 +2425,10 @@ var PublicServiceToken    = '<?php echo getenv('PUBLIC_SERVICE_TOKEN') ?: ''; ?>
         var icon = btn.querySelector('i');
         if (inp.type === 'password') {
             inp.type = 'text';
-            icon.className = 'bx bx-show';
+            icon.className = 'ph ph-eye';
         } else {
             inp.type = 'password';
-            icon.className = 'bx bx-hide';
+            icon.className = 'ph ph-eye-slash';
         }
     };
 
@@ -2651,21 +2651,21 @@ var PublicServiceToken    = '<?php echo getenv('PUBLIC_SERVICE_TOKEN') ?: ''; ?>
             var metaHtml = '';
             if (plan.MaxUsers && parseInt(plan.MaxUsers) > 0) {
                 var u = parseInt(plan.MaxUsers);
-                metaHtml += '<span><i class="bx bx-user"></i> Up to ' + u + ' user' + (u === 1 ? '' : 's') + '</span>';
+                metaHtml += '<span><i class="ph ph-user"></i> Up to ' + u + ' user' + (u === 1 ? '' : 's') + '</span>';
             }
             if (plan.MaxBranches && parseInt(plan.MaxBranches) > 0) {
                 var b = parseInt(plan.MaxBranches);
-                metaHtml += '<span><i class="bx bx-building"></i> Up to ' + b + (b === 1 ? ' branch' : ' branches') + '</span>';
+                metaHtml += '<span><i class="ph ph-buildings"></i> Up to ' + b + (b === 1 ? ' branch' : ' branches') + '</span>';
             }
             if (plan.DurationDays && parseInt(plan.DurationDays) > 0) {
                 var days = parseInt(plan.DurationDays);
                 var durationLabel = days >= 365 ? Math.round(days / 365) + ' yr' : days + ' days';
-                metaHtml += '<span><i class="bx bx-time"></i> ' + durationLabel + '</span>';
+                metaHtml += '<span><i class="ph ph-clock"></i> ' + durationLabel + '</span>';
             }
 
             card.innerHTML =
                 '<div class="su-plan-card-top">' +
-                    '<div class="su-plan-check"><i class="bx bx-check"></i></div>' +
+                    '<div class="su-plan-check"><i class="ph ph-check"></i></div>' +
                     '<div class="su-plan-card-name">' + _suEscape(plan.PlanName || 'Plan') +
                         (isFree ? '<span class="su-plan-free-badge">Free</span>' : '') +
                     '</div>' +

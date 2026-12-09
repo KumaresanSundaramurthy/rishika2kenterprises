@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $this->load->view('common/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -6,13 +6,7 @@ $this->load->view('common/header'); ?>
         <?php $this->load->view('common/menu_view'); ?>
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => t('page_bank_recon',      'Bank Reconciliation'),
-                    'pageDescription' => t('page_bank_recon_desc', 'Match your book entries against the bank statement'),
-                    'pageIcon'        => 'bx-transfer-alt',
-                    'pageIconBg'      => '#e0f2fe',
-                    'pageIconColor'   => '#0284c7',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
 
                 <div class="container-xxl flex-grow-1">
 
@@ -39,14 +33,14 @@ $this->load->view('common/header'); ?>
                                 <div class="col-md-2">
                                     <button class="btn btn-primary btn-sm w-100" id="btnLoadRecon">
                                         <span class="spinner-border spinner-border-sm me-1 d-none" id="brSpinner"></span>
-                                        <i class="bx bx-search me-1" id="brIcon"></i>
+                                        <i class="ph ph-magnifying-glass me-1" id="brIcon"></i>
                                         <?php echo t('btn_load', 'Load'); ?>
                                     </button>
                                 </div>
                                 <div class="col-md-2">
                                     <button class="btn btn-label-secondary btn-sm w-100 d-none" id="btnSaveRecon">
                                         <span class="spinner-border spinner-border-sm me-1 d-none" id="brSaveSpinner"></span>
-                                        <i class="bx bx-save me-1" id="brSaveIcon"></i>
+                                        <i class="ph ph-floppy-disk me-1" id="brSaveIcon"></i>
                                         <?php echo t('btn_save_recon', 'Save Status'); ?>
                                     </button>
                                 </div>
@@ -136,7 +130,7 @@ $this->load->view('common/header'); ?>
 
                     <!-- ── Empty state ───────────────────────────────────── -->
                     <div id="brEmptyState" class="text-center py-5">
-                        <i class="bx bx-transfer-alt d-block mx-auto mb-3" style="font-size:4rem;color:#bde0fe;"></i>
+                        <i class="ph ph-arrows-left-right d-block mx-auto mb-3" style="font-size:4rem;color:#bde0fe;"></i>
                         <p class="text-muted" style="font-size:var(--r2k-text-88);">
                             <?php echo t('msg_recon_empty', 'Select a bank account and date range, then click <strong>Load</strong>'); ?>
                         </p>
@@ -271,7 +265,7 @@ $this->load->view('common/header'); ?>
         var $badge = $('#brDiffBadge');
         if (diff < 0.01) {
             $badge.removeClass('bg-label-danger').addClass('bg-label-success')
-                  .html('<i class="bx bx-check me-1"></i>Balanced ✓');
+                  .html('<i class="ph ph-check me-1"></i>Balanced ✓');
         } else {
             $badge.removeClass('bg-label-success').addClass('bg-label-danger')
                   .text('Diff: ' + _cur + ' ' + _fmtAbs(diff));
@@ -302,7 +296,7 @@ $this->load->view('common/header'); ?>
         if (!entries || !entries.length) {
             return '<tr class="r2k-empty-row"><td colspan="7">'
                 + '<div class="r2k-list-empty"><div class="r2k-list-empty-inner">'
-                + '<div class="r2k-empty-icon icon-info"><i class="bx bx-bank"></i></div>'
+                + '<div class="r2k-empty-icon icon-info"><i class="ph ph-bank"></i></div>'
                 + '<div class="r2k-empty-title">No unreconciled entries</div>'
                 + '<div class="r2k-empty-sub">All transactions have been reconciled, or none match the current filter.</div>'
                 + '</div></div></td></tr>';

@@ -51,7 +51,7 @@
             <span class="app-brand-text demo menu-text fw-bolder ms-2"><?php echo strtoupper(getSiteConfiguration()->MenuName); ?></span>
         </a>
         <a href="javascript: void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
-            <i class="bx bx-chevron-left bx-sm align-middle"></i>
+            <i class="ph ph-caret-left align-middle"></i>
         </a>
     </div>
 
@@ -63,7 +63,7 @@
         <!-- Dashboard -->
         <li class="menu-item <?php echo $ControllerName == "Dashboard" ? 'active' : ''; ?>">
             <a href="<?= site_url('dashboard') ?>" class="menu-link">
-                <i class="menu-icon tf-icons bx bx-home-smile"></i>
+                <i class="menu-icon tf-icons ph ph-house"></i>
                 <div data-i18n="Main Menu">Dashboard</div>
             </a>
         </li>
@@ -94,14 +94,17 @@
 
                 <!-- All Pages -->
                 <li class="menu-item <?php echo $isMenuActive ? 'active' : ''; ?>">
+                    <?php
+                        $_mmIcon = $MMVal->MainMenuPhosphorIcon ?? '';
+                    ?>
                     <?php if ($isDirectLink): ?>
                         <a href="<?php echo htmlspecialchars($directUrl); ?>" class="menu-link">
-                            <i class="menu-icon tf-icons <?php echo $MMVal->MainMenuIcons; ?>"></i>
+                            <i class="menu-icon tf-icons <?php echo htmlspecialchars($_mmIcon); ?>"></i>
                             <div data-i18n="<?php echo $MMVal->MainMenuName; ?>"><?php echo $MMVal->MainMenuName; ?></div>
                         </a>
                     <?php else: ?>
                         <a href="javascript:void(0);" class="menu-link menu-toggle">
-                            <i class="menu-icon tf-icons <?php echo $MMVal->MainMenuIcons; ?>"></i>
+                            <i class="menu-icon tf-icons <?php echo htmlspecialchars($_mmIcon); ?>"></i>
                             <div data-i18n="<?php echo $MMVal->MainMenuName; ?>"><?php echo $MMVal->MainMenuName; ?></div>
                         </a>
                         <?php if (count($SubMenuData) > 0): ?>
@@ -122,7 +125,7 @@
 
         <li class="menu-item">
             <a href="javascript: void(0);" id="SettingsBackMenuBarBtn" class="menu-link backtodashboard-btn d-flex align-items-center">
-                <i class="menu-icon tf-icons bx bx-arrow-back"></i>
+                <i class="menu-icon tf-icons ph ph-arrow-left"></i>
                 <div data-i18n="Main Menu">Back to Menu</div>
             </a>
         </li>
@@ -135,7 +138,8 @@
         $topItems = array_values(array_filter($SubMenuData, function($sm) { return empty($sm->ParentSubMenuUID); }));
         usort($topItems, fn($a, $b) => ($a->Sorting ?? 0) <=> ($b->Sorting ?? 0));
         foreach ($topItems as $item):
-            $icon = !empty($item->SubMenuIcon) ? '<i class="menu-icon tf-icons ' . htmlspecialchars($item->SubMenuIcon) . '"></i>' : '';
+            $_smIconClass = $item->SubMenuPhosphorIcon ?? '';
+            $icon = !empty($_smIconClass) ? '<i class="menu-icon tf-icons ' . htmlspecialchars($_smIconClass) . '"></i>' : '';
             if (!empty($item->IsParent)):
                 $isAnyChildActive = $this->globalservice->hasActiveDescendant($SubMenuData, $item->SubMenuUID, $ControllerName, $currentPathFull);
                 $liClass = $isAnyChildActive ? 'menu-item open active' : 'menu-item';
@@ -180,7 +184,7 @@
         <ul class="menu-inner" style="flex-direction:column; block-size:auto; flex:0 0 auto;">
             <li class="menu-item">
                 <a href="javascript:void(0);" id="SettingsMenuBarBtn" class="menu-link">
-                    <i class="menu-icon tf-icons bx bx-cog"></i>
+                    <i class="menu-icon tf-icons ph ph-gear"></i>
                     <div data-i18n="Settings">Settings</div>
                 </a>
             </li>

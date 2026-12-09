@@ -20,7 +20,7 @@
    */
   function _renderRows(rows, offset) {
     if (!rows || !rows.length) {
-      return '<tr><td colspan="8" class="text-center text-muted py-4"><i class="bx bx-file me-1"></i>No payslips found.</td></tr>';
+      return '<tr><td colspan="8" class="text-center text-muted py-4"><i class="ph ph-file me-1"></i>No payslips found.</td></tr>';
     }
     var months     = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     var badgeClass = { Draft: 'secondary', Processed: 'primary', Paid: 'success' };
@@ -43,8 +43,8 @@
         + '<td class="text-success fw-semibold">' + fmt(row.NetPayable) + '</td>'
         + '<td><span class="badge bg-label-' + badge + '">' + status + '</span></td>'
         + '<td><div class="d-flex align-items-center gap-1">'
-        + '<a href="' + global_base_url + 'payslips/view/' + uid + '" class="btn btn-icon btn-sm text-primary" title="View"><i class="bx bx-file"></i></a>'
-        + '<a href="' + global_base_url + 'payslips/print/' + uid + '" class="btn btn-icon btn-sm text-secondary" title="Print" target="_blank"><i class="bx bx-printer"></i></a>'
+        + '<a href="' + global_base_url + 'payslips/view/' + uid + '" class="btn btn-icon btn-sm text-primary" title="View"><i class="ph ph-file"></i></a>'
+        + '<a href="' + global_base_url + 'payslips/print/' + uid + '" class="btn btn-icon btn-sm text-secondary" title="Print" target="_blank"><i class="ph ph-printer"></i></a>'
         + '</div></td>'
         + '</tr>';
     });

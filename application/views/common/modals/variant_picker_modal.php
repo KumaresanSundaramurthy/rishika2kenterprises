@@ -6,14 +6,14 @@
             <!-- Header -->
             <div class="vp-modal-banner">
                 <div class="vp-banner-icon">
-                    <i class="bx bx-layer"></i>
+                    <i class="ph ph-stack"></i>
                 </div>
                 <div class="vp-banner-text">
                     <div class="vp-banner-title" id="variantPickerModalLabel"><?php echo t('lbl_select_variant', 'Select Variant'); ?></div>
                     <div class="vp-banner-product" id="variantPickerProductName"></div>
                 </div>
                 <button type="button" class="vp-banner-close" id="variantPickerClose" aria-label="Close">
-                    <i class="bx bx-x"></i>
+                    <i class="ph ph-x"></i>
                 </button>
             </div>
 
@@ -37,7 +37,7 @@
                         <?php echo t('btn_cancel', 'Cancel'); ?>
                     </button>
                     <button type="button" class="btn btn-sm btn-success" id="variantPickerConfirm" disabled>
-                        <i class="bx bx-cart-add me-1"></i><?php echo t('btn_add_to_bill', 'Add to Bill'); ?>
+                        <i class="ph ph-shopping-cart me-1"></i><?php echo t('btn_add_to_bill', 'Add to Bill'); ?>
                     </button>
                 </div>
             </div>

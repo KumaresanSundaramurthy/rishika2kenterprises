@@ -15,7 +15,7 @@
                 <div class="vtm-banner-inner">
                     <div class="vtm-banner-left">
                         <div class="vtm-banner-icon">
-                            <i class="bx bx-envelope comm-header-icon-i" id="CommHeaderIconI" style="font-size:1.7rem;color:var(--vtm-color);display:block;"></i>
+                            <i class="ph ph-envelope comm-header-icon-i" id="CommHeaderIconI" style="font-size:1.7rem;color:var(--vtm-color);display:block;"></i>
                         </div>
                         <div>
                             <div style="font-size:.95rem;font-weight:700;color:var(--vtm-color);" id="SendCommModalTitle">Send Email</div>
@@ -24,7 +24,7 @@
                     </div>
                     <div class="vtm-banner-right">
                         <button type="button" class="vtm-close-btn" data-bs-dismiss="modal" aria-label="Close">
-                            <i class="bx bx-x"></i>
+                            <i class="ph ph-x"></i>
                         </button>
                     </div>
                 </div>
@@ -39,7 +39,7 @@
                     <div class="col-6" id="CommFromSection">
                         <div class="comm-from-box h-100">
                             <div class="d-flex align-items-center gap-2">
-                                <i class="bx bx-envelope-open text-primary fs-5 flex-shrink-0"></i>
+                                <i class="ph ph-envelope-open text-primary fs-5 flex-shrink-0"></i>
                                 <div class="min-w-0">
                                     <div class="comm-field-label">From</div>
                                     <div class="fw-semibold text-truncate" style="font-size:var(--r2k-text-85);"><?php echo htmlspecialchars(getenv('MAIL_FROM_NAME') ?: 'R2K Enterprises'); ?></div>
@@ -52,7 +52,7 @@
                     <div class="col-6" id="CommToSection">
                         <div class="comm-to-box h-100">
                             <div class="d-flex align-items-center gap-2">
-                                <i class="bx bx-user-circle text-secondary fs-5 flex-shrink-0"></i>
+                                <i class="ph ph-user-circle text-secondary fs-5 flex-shrink-0"></i>
                                 <div class="flex-grow-1 min-w-0">
                                     <div class="comm-field-label">To</div>
                                     <div class="comm-to-name text-truncate fw-semibold" id="CommToName">&mdash;</div>
@@ -60,7 +60,7 @@
                                 </div>
                                 <div id="CommNoContactWarning" class="d-none flex-shrink-0">
                                     <span class="badge bg-label-warning">
-                                        <i class="bx bx-error-circle me-1"></i><span id="CommNoContactText"></span>
+                                        <i class="ph ph-warning-circle me-1"></i><span id="CommNoContactText"></span>
                                     </span>
                                 </div>
                             </div>
@@ -71,10 +71,10 @@
                 <!-- Type tabs — shown/hidden based on available contact -->
                 <div class="d-flex gap-2 mb-3" id="CommTypeTabs">
                     <button type="button" class="btn btn-sm comm-type-tab px-3" data-commtype="SMS" id="CommTabSMS">
-                        <i class="bx bx-message-rounded me-1"></i>SMS
+                        <i class="ph ph-chat-circle me-1"></i>SMS
                     </button>
                     <button type="button" class="btn btn-sm comm-type-tab px-3" data-commtype="Email" id="CommTabEmail">
-                        <i class="bx bx-envelope me-1"></i>Email
+                        <i class="ph ph-envelope me-1"></i>Email
                     </button>
                 </div>
 
@@ -100,7 +100,7 @@
                         <div class="d-flex align-items-center justify-content-between mb-1">
                             <label class="form-label fw-semibold small mb-0">Subject <span class="text-danger">*</span></label>
                             <button type="button" id="CommTokenToggleBtn" class="btn btn-xs btn-outline-secondary d-none" style="font-size:var(--r2k-text-sm);padding:2px 8px;line-height:1.4;">
-                                <i class="bx bx-code-alt me-1"></i><span id="CommTokenToggleLabel">Show Tokens</span>
+                                <i class="ph ph-code me-1"></i><span id="CommTokenToggleLabel">Show Tokens</span>
                             </button>
                         </div>
                         <input type="text" class="form-control form-control-sm" id="CommEmailSubject" placeholder="Enter email subject" maxlength="255" />
@@ -118,17 +118,17 @@
                         <div id="CommPdfAttachAlert" class="d-none mb-2 rounded-2 d-flex align-items-center gap-2 px-3 py-2"
                              style="background:#eff6ff;border:1px solid #bfdbfe;cursor:pointer;user-select:none;"
                              onclick="_commClickPdfAlert()">
-                            <i class="bx bxs-file-pdf" style="color:#ef4444;font-size:1.1rem;flex-shrink:0;"></i>
+                            <i class="ph ph-file-pdf" style="color:#ef4444;font-size:1.1rem;flex-shrink:0;"></i>
                             <span id="CommPdfAttachAlertText" style="font-size:var(--r2k-text-md);color:#1d4ed8;flex:1;line-height:1.35;"></span>
                             <span id="CommPdfAttachAlertSpinner" class="d-none">
                                 <span class="spinner-border spinner-border-sm" style="color:#3b82f6;width:14px;height:14px;"></span>
                             </span>
-                            <i id="CommPdfAttachAlertIcon" class="bx bx-link-external" style="color:#3b82f6;font-size:var(--r2k-text-90);flex-shrink:0;"></i>
+                            <i id="CommPdfAttachAlertIcon" class="ph ph-arrow-square-out" style="color:#3b82f6;font-size:var(--r2k-text-90);flex-shrink:0;"></i>
                         </div>
                         <!-- Attachment drop zone (same design as transaction form pages) -->
                         <div id="commAttachZone" class="prod-attach-zone" onclick="_attachZoneTrigger('CommAttach', event)">
                             <div id="commAttachEmpty" class="prod-attach-empty">
-                                <i class="bx bx-upload" id="commAttachIcon" style="font-size:1.4rem;color:#9ca3af;display:block;margin-bottom:3px;"></i>
+                                <i class="ph ph-upload-simple" id="commAttachIcon" style="font-size:1.4rem;color:#9ca3af;display:block;margin-bottom:3px;"></i>
                                 <div id="commAttachLabel" style="font-size:var(--r2k-text-78);font-weight:600;color:#6b7280;">Drag &amp; drop files here</div>
                             </div>
                         </div>
@@ -144,7 +144,7 @@
             <div class="modal-footer border-top px-4 py-2 flex-shrink-0">
                 <button type="button" class="btn btn-outline-secondary btn-sm px-4" data-bs-dismiss="modal"><?php echo t('cancel', 'Cancel'); ?></button>
                 <button type="button" class="btn btn-primary btn-sm px-4" id="SendCommBtn">
-                    <i class="bx bx-send me-1"></i><span id="SendCommBtnLabel">Send</span>
+                    <i class="ph ph-paper-plane-tilt me-1"></i><span id="SendCommBtnLabel">Send</span>
                 </button>
             </div>
 
@@ -170,11 +170,11 @@
 
             <!-- Header bar — matches #imagePreviewModal style -->
             <div class="d-flex align-items-center gap-2 px-3 flex-shrink-0" style="background:rgba(0,0,0,.55);height:46px;">
-                <i id="filePreviewIcon" class="bx bxs-file-pdf" style="font-size:1rem;color:#ef4444;flex-shrink:0;"></i>
+                <i id="filePreviewIcon" class="ph ph-file-pdf" style="font-size:1rem;color:#ef4444;flex-shrink:0;"></i>
                 <span id="filePreviewTitle" style="font-size:var(--r2k-text-88);font-weight:600;color:#e2e8f0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;">File Preview</span>
                 <button type="button" data-bs-dismiss="modal" aria-label="Close"
                     style="flex-shrink:0;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:6px;color:#fff;width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;">
-                    <i class="bx bx-x" style="font-size:1.3rem;line-height:1;"></i>
+                    <i class="ph ph-x" style="font-size:1.3rem;line-height:1;"></i>
                 </button>
             </div>
 

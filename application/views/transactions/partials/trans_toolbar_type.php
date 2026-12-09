@@ -56,16 +56,16 @@ $_tbReadonly  = $_tbStrict ? ($_tbIsEdit && !$_tbIsDraft) : $_tbIsEdit;
         <div id="plChipWrap" class="d-none"></div>
         <?php if ($_tbOaSr): ?>
         <div id="srOnAccountBadge" class="d-none trans-credits-badge">
-            <i class="bx bx-wallet trans-credits-badge__icon"></i>
+            <i class="ph ph-wallet trans-credits-badge__icon"></i>
             On Account: <strong id="srOnAccountAmt" class="trans-credits-badge__amt"></strong>
         </div>
         <?php else: ?>
         <div id="onAccountIndicator" class="d-none trans-credits-badge">
-            <i class="bx bx-wallet trans-credits-badge__icon"></i>
+            <i class="ph ph-wallet trans-credits-badge__icon"></i>
             Credits: <strong id="onAccountTotal" class="trans-credits-badge__amt"></strong>
         </div>
         <div id="creditNoteBadge" class="d-none trans-cn-badge">
-            <i class="bx bx-receipt"></i>
+            <i class="ph ph-receipt"></i>
             Credit Notes: <strong id="creditNoteTotal" class="trans-credits-badge__amt"></strong>
         </div>
         <?php endif; ?>
@@ -75,7 +75,7 @@ $_tbReadonly  = $_tbStrict ? ($_tbIsEdit && !$_tbIsDraft) : $_tbIsEdit;
     <div class="ms-auto d-flex align-items-center gap-2">
         <div id="vendTypeIndicator" class="d-none"></div>
         <div id="vendDebitNotesBadge" class="d-none trans-cn-badge">
-            <i class="bx bx-receipt"></i>
+            <i class="ph ph-receipt"></i>
             Debit Notes: <strong id="vendDebitNotesTotal" class="trans-credits-badge__amt"></strong>
         </div>
     </div>

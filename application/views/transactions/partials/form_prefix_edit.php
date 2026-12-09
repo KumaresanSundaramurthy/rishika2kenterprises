@@ -23,7 +23,7 @@
             <?php } ?>
         </select>
         <?php if ($isDraftEdit): ?>
-        <button type="button" class="btn btn-outline-secondary" id="addTransPrefixBtn" title="Configure Prefix"><i class="bx bx-cog"></i></button>
+        <button type="button" class="btn btn-outline-secondary" id="addTransPrefixBtn" title="Configure Prefix"><i class="ph ph-gear"></i></button>
         <?php endif; ?>
     </div>
     <div class="input-group input-group-sm w-auto <?php echo (!$isDraftEdit ? 'd-none' : ''); ?>">

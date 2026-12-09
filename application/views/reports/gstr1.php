@@ -1,12 +1,12 @@
-<?php defined('BASEPATH') OR exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') OR exit('No direct script access allowed');
 $_month = $this->pageData['_gstrMonth'] ?? (int)date('n');
 $_year  = $this->pageData['_gstrYear']  ?? (int)date('Y');
 $this->load->view('common/transactions/header'); ?>
 
 <style>
-.rpt-filter-bar{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid #e2e8f0}
-.rpt-filter-group{display:flex;flex-direction:column;gap:4px}
-.rpt-filter-label{font-size:var(--r2k-text-sm);font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.03em}
+.rpt-filter-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid #e2e8f0}
+.rpt-filter-group{display:flex;flex-direction:row;align-items:center;gap:8px}
+.rpt-filter-label{font-size:var(--r2k-text-sm);font-weight:600;color:#64748b;white-space:nowrap}
 .rpt-select{min-width:130px}
 .rpt-stat-card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:12px}
 .rpt-stat-icon{width:40px;height:40px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
@@ -65,7 +65,6 @@ $this->load->view('common/transactions/header'); ?>
                 <?php $this->load->view('common/apex/page_header', [
                     'pageTitle'       => 'GSTR-1',
                     'pageDescription' => 'Outward Supplies — B2B, B2CS, and Credit Notes (CDNR)',
-                    'pageIcon'        => 'bx-buildings',
                     'pageIconBg'      => '#e0e7ff',
                     'pageIconColor'   => '#4338ca',
                     'pageBackUrl'     => '/reports',
@@ -89,44 +88,40 @@ $this->load->view('common/transactions/header'); ?>
                                     <?php for($y=date('Y');$y>=2020;$y--){ $sel=$y===$_year?'selected':''; echo "<option value='$y' $sel>$y</option>"; } ?>
                                 </select>
                             </div>
-                            <div class="rpt-filter-group">
-                                <div class="rpt-filter-label">&nbsp;</div>
-                                <button class="btn btn-primary" id="g1ApplyBtn"><i class="bx bx-search me-1"></i>Fetch Report</button>
-                            </div>
-                            <div class="rpt-filter-group ms-auto">
-                                <div class="rpt-filter-label">&nbsp;</div>
-                                <button class="btn btn-outline-secondary" id="g1RefreshBtn" title="Refresh"><i class="bx bx-refresh"></i></button>
-                            </div>
-                            <div class="rpt-filter-group">
-                                <div class="rpt-filter-label">&nbsp;</div>
+                            <button class="btn btn-primary" id="g1ApplyBtn"><i class="ph ph-magnifying-glass me-1"></i>Fetch Report</button>
+                            <div class="ms-auto d-flex align-items-center gap-2">
+                                <button class="btn btn-outline-secondary" id="g1RefreshBtn" title="Refresh"><i class="ph ph-arrows-clockwise"></i></button>
                                 <?php $this->load->view('common/partials/export_btn'); ?>
                             </div>
                         </div>
                     </div>
 
+                    <!-- Stats + Table wrapped in px-3 for side padding -->
+                    <div class="px-3">
+
                     <!-- Summary cards -->
                     <div class="row g-3 mb-3">
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-indigo"><i class="bx bx-buildings"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-indigo"><i class="ph ph-buildings"></i></div>
                                 <div class="rpt-stat-body"><div class="rpt-stat-label">B2B Invoices</div><div class="rpt-stat-val" id="g1StatB2b">—</div></div>
                             </div>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-blue"><i class="bx bx-user"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-blue"><i class="ph ph-user"></i></div>
                                 <div class="rpt-stat-body"><div class="rpt-stat-label">B2CS Invoices</div><div class="rpt-stat-val" id="g1StatB2cs">—</div></div>
                             </div>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-red"><i class="bx bx-receipt"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-red"><i class="ph ph-receipt"></i></div>
                                 <div class="rpt-stat-body"><div class="rpt-stat-label">Credit Notes (CDNR)</div><div class="rpt-stat-val" id="g1StatCdnr">—</div></div>
                             </div>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-green"><i class="bx bx-rupee"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-green"><i class="ph ph-currency-inr"></i></div>
                                 <div class="rpt-stat-body"><div class="rpt-stat-label">Net Tax Liability</div><div class="rpt-stat-val" id="g1StatTax">—</div></div>
                             </div>
                         </div>
@@ -135,9 +130,9 @@ $this->load->view('common/transactions/header'); ?>
                     <!-- Tabs -->
                     <div class="card">
                         <div id="g1Tabs" class="rpt-tabs">
-                            <button class="rpt-tab-btn active" data-tab="b2b"><i class="bx bx-buildings"></i>B2B <span class="rpt-tab-badge" id="g1TabB2bCount">0</span></button>
-                            <button class="rpt-tab-btn" data-tab="b2cs"><i class="bx bx-user"></i>B2CS <span class="rpt-tab-badge" id="g1TabB2csCount">0</span></button>
-                            <button class="rpt-tab-btn" data-tab="cdnr"><i class="bx bx-receipt"></i>CDNR <span class="rpt-tab-badge" id="g1TabCdnrCount">0</span></button>
+                            <button class="rpt-tab-btn active" data-tab="b2b"><i class="ph ph-buildings"></i>B2B <span class="rpt-tab-badge" id="g1TabB2bCount">0</span></button>
+                            <button class="rpt-tab-btn" data-tab="b2cs"><i class="ph ph-user"></i>B2CS <span class="rpt-tab-badge" id="g1TabB2csCount">0</span></button>
+                            <button class="rpt-tab-btn" data-tab="cdnr"><i class="ph ph-receipt"></i>CDNR <span class="rpt-tab-badge" id="g1TabCdnrCount">0</span></button>
                         </div>
 
                         <!-- B2B panel -->
@@ -207,7 +202,9 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                     </div>
 
-                </div>
+                    </div><!-- /px-3 stats+table -->
+
+                </div><!-- /container-xxl -->
                 <?php $this->load->view('common/footer.php'); ?>
             </div>
         </div>

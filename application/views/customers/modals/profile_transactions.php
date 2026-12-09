@@ -62,7 +62,7 @@ $statusColors = [
                         data-bs-toggle="collapse"
                         data-bs-target="#<?php echo $collapseId; ?>"
                         style="font-size:var(--r2k-text-85);font-weight:600;">
-                    <i class="bx <?php echo htmlspecialchars($module['icon']); ?> me-2 text-primary"></i>
+                    <i class="<?php echo htmlspecialchars($module['icon']); ?> me-2 text-primary"></i>
                     <?php echo htmlspecialchars($module['label']); ?>
                     <?php if (!empty($rows)): ?>
                         <span class="badge bg-label-primary ms-2"><?php echo count($rows); ?></span>
@@ -77,7 +77,7 @@ $statusColors = [
                class="btn btn-sm btn-outline-primary cp-tx-new-btn"
                data-route="<?php echo $createUrl; ?>"
                title="Create <?php echo htmlspecialchars($module['label']); ?>">
-                <i class="bx bx-plus me-1"></i>New
+                <i class="ph ph-plus me-1"></i>New
             </a>
             <?php endif; ?>
         </div>
@@ -87,7 +87,7 @@ $statusColors = [
             <div class="accordion-body p-0">
                 <?php if (empty($rows)): ?>
                 <div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted" style="font-size:var(--r2k-text-82);">
-                    <i class="bx bx-file fs-2 mb-1 opacity-50"></i>
+                    <i class="ph ph-file fs-2 mb-1 opacity-50"></i>
                     No <?php echo strtolower(htmlspecialchars($module['label'])); ?> found for this customer.
                 </div>
                 <?php else: ?>
@@ -126,7 +126,7 @@ $statusColors = [
                     <a href="<?php echo base_url($moduleRoutes[$mUID]); ?>?party=<?php echo $CustomerUID; ?>"
                        class="text-primary" style="font-size:var(--r2k-text-78);" target="_blank">
                         View all <?php echo strtolower(htmlspecialchars($module['label'])); ?>
-                        <i class="bx bx-link-external ms-1"></i>
+                        <i class="ph ph-arrow-square-out ms-1"></i>
                     </a>
                 </div>
                 <?php endif; ?>

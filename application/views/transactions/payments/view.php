@@ -1,4 +1,4 @@
-﻿<?php defined('BASEPATH') OR exit('No direct script access allowed'); ?>
+<?php defined('BASEPATH') OR exit('No direct script access allowed'); ?>
 <?php $this->load->view('common/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -36,7 +36,7 @@
                         <div class="d-flex align-items-center gap-3 px-4 border-end" style="flex:1;min-width:0;padding-top:14px;padding-bottom:14px;">
                             <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
                                  style="width:36px;height:36px;background:#f0f4ff;">
-                                <i class="bx bx-wallet" style="color:#4f46e5;font-size:1.05rem;"></i>
+                                <i class="ph ph-wallet" style="color:#4f46e5;font-size:1.05rem;"></i>
                             </div>
                             <div style="min-width:0;">
                                 <div class="text-muted" style="font-size:.69rem;text-transform:uppercase;letter-spacing:.05em;">Current Balance</div>
@@ -45,42 +45,42 @@
                                 </div>
                             </div>
                             <div class="ms-auto text-end flex-shrink-0" style="font-size:.73rem;">
-                                <div class="text-muted mb-1"><i class="bx bx-money me-1 text-success"></i>Cash&nbsp;<span class="fw-semibold text-body" id="statCashBalance"><?php echo allPmtFmt($cashIn-$cashOut,$cur); ?></span></div>
-                                <div class="text-muted"><i class="bx bx-building-house me-1 text-primary"></i>Bank&nbsp;<span class="fw-semibold text-body" id="statBankBalance"><?php echo allPmtFmt($bankIn-$bankOut,$cur); ?></span></div>
+                                <div class="text-muted mb-1"><i class="ph ph-money me-1 text-success"></i>Cash&nbsp;<span class="fw-semibold text-body" id="statCashBalance"><?php echo allPmtFmt($cashIn-$cashOut,$cur); ?></span></div>
+                                <div class="text-muted"><i class="ph ph-bank me-1 text-primary"></i>Bank&nbsp;<span class="fw-semibold text-body" id="statBankBalance"><?php echo allPmtFmt($bankIn-$bankOut,$cur); ?></span></div>
                             </div>
                         </div>
                         <!-- Money In -->
                         <div class="d-flex align-items-center gap-3 px-4 border-end" style="flex:1;min-width:0;padding-top:14px;padding-bottom:14px;">
                             <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
                                  style="width:36px;height:36px;background:#dcfce7;">
-                                <i class="bx bx-log-in-circle text-success" style="font-size:1.05rem;"></i>
+                                <i class="ph ph-sign-in text-success" style="font-size:1.05rem;"></i>
                             </div>
                             <div style="min-width:0;">
-                                <div class="text-muted" style="font-size:.69rem;text-transform:uppercase;letter-spacing:.05em;"><i class="bx bx-up-arrow-alt text-success"></i>&nbsp;Money In</div>
+                                <div class="text-muted" style="font-size:.69rem;text-transform:uppercase;letter-spacing:.05em;"><i class="ph ph-arrow-up text-success"></i>&nbsp;Money In</div>
                                 <div class="fw-bold text-success" style="font-size:.95rem;" id="statTotalIn">
                                     <?php echo allPmtFmt($cashIn+$bankIn,$cur); ?>
                                 </div>
                             </div>
                             <div class="ms-auto text-end flex-shrink-0" style="font-size:.73rem;">
-                                <div class="text-muted mb-1"><i class="bx bx-money me-1 text-success"></i>Cash&nbsp;<span class="fw-semibold text-success" id="statCashIn"><?php echo allPmtFmt($cashIn,$cur); ?></span></div>
-                                <div class="text-muted"><i class="bx bx-building-house me-1 text-primary"></i>Bank&nbsp;<span class="fw-semibold text-success" id="statBankIn"><?php echo allPmtFmt($bankIn,$cur); ?></span></div>
+                                <div class="text-muted mb-1"><i class="ph ph-money me-1 text-success"></i>Cash&nbsp;<span class="fw-semibold text-success" id="statCashIn"><?php echo allPmtFmt($cashIn,$cur); ?></span></div>
+                                <div class="text-muted"><i class="ph ph-bank me-1 text-primary"></i>Bank&nbsp;<span class="fw-semibold text-success" id="statBankIn"><?php echo allPmtFmt($bankIn,$cur); ?></span></div>
                             </div>
                         </div>
                         <!-- Money Out -->
                         <div class="d-flex align-items-center gap-3 px-4" style="flex:1;min-width:0;padding-top:14px;padding-bottom:14px;">
                             <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
                                  style="width:36px;height:36px;background:#fee2e2;">
-                                <i class="bx bx-log-out-circle text-danger" style="font-size:1.05rem;"></i>
+                                <i class="ph ph-sign-out text-danger" style="font-size:1.05rem;"></i>
                             </div>
                             <div style="min-width:0;">
-                                <div class="text-muted" style="font-size:.69rem;text-transform:uppercase;letter-spacing:.05em;"><i class="bx bx-down-arrow-alt text-danger"></i>&nbsp;Money Out</div>
+                                <div class="text-muted" style="font-size:.69rem;text-transform:uppercase;letter-spacing:.05em;"><i class="ph ph-arrow-down text-danger"></i>&nbsp;Money Out</div>
                                 <div class="fw-bold text-danger" style="font-size:.95rem;" id="statTotalOut">
                                     <?php echo allPmtFmt($cashOut+$bankOut,$cur); ?>
                                 </div>
                             </div>
                             <div class="ms-auto text-end flex-shrink-0" style="font-size:.73rem;">
-                                <div class="text-muted mb-1"><i class="bx bx-money me-1 text-success"></i>Cash&nbsp;<span class="fw-semibold text-danger" id="statCashOut"><?php echo allPmtFmt($cashOut,$cur); ?></span></div>
-                                <div class="text-muted"><i class="bx bx-building-house me-1 text-primary"></i>Bank&nbsp;<span class="fw-semibold text-danger" id="statBankOut"><?php echo allPmtFmt($bankOut,$cur); ?></span></div>
+                                <div class="text-muted mb-1"><i class="ph ph-money me-1 text-success"></i>Cash&nbsp;<span class="fw-semibold text-danger" id="statCashOut"><?php echo allPmtFmt($cashOut,$cur); ?></span></div>
+                                <div class="text-muted"><i class="ph ph-bank me-1 text-primary"></i>Bank&nbsp;<span class="fw-semibold text-danger" id="statBankOut"><?php echo allPmtFmt($bankOut,$cur); ?></span></div>
                             </div>
                         </div>
                     </div>
@@ -93,26 +93,26 @@
                         <!-- Filter Row -->
                         <div class="apex-filter-row">
                             <div class="r2k-search-wrap">
-                                <i class="bx bx-search r2k-si"></i>
+                                <i class="ph ph-magnifying-glass r2k-si"></i>
                                 <input type="text" id="allPmtSearch" placeholder="Party, ref, amount…" value="<?php echo htmlspecialchars($InitSearch ?? ''); ?>">
                             </div>
-                            <a href="javascript:void(0);" id="allPmtModeFilter" class="apex-filter-btn" title="Filter by Payment Mode"><i class="bx bx-credit-card me-1"></i>Pay Mode</a>
-                            <a href="javascript:void(0);" id="allPmtDocTypeFilter" class="apex-filter-btn" title="Filter by Document Type"><i class="bx bx-file me-1"></i>Doc Type</a>
-                            <a href="javascript:void(0);" id="allPmtPartyTypeFilter" class="apex-filter-btn" title="Filter by Party Type"><i class="bx bx-group me-1"></i>Party Type</a>
+                            <a href="javascript:void(0);" id="allPmtModeFilter" class="apex-filter-btn" title="Filter by Payment Mode"><i class="ph ph-credit-card me-1"></i>Pay Mode</a>
+                            <a href="javascript:void(0);" id="allPmtDocTypeFilter" class="apex-filter-btn" title="Filter by Document Type"><i class="ph ph-file me-1"></i>Doc Type</a>
+                            <a href="javascript:void(0);" id="allPmtPartyTypeFilter" class="apex-filter-btn" title="Filter by Party Type"><i class="ph ph-users me-1"></i>Party Type</a>
                             <?php if (count($OrgUsers ?? []) > 1): ?>
-                            <a href="javascript:void(0);" id="allPmtCreatedByFilter" class="apex-filter-btn" title="Filter by Created By"><i class="bx bx-user me-1"></i>Created By</a>
+                            <a href="javascript:void(0);" id="allPmtCreatedByFilter" class="apex-filter-btn" title="Filter by Created By"><i class="ph ph-user me-1"></i>Created By</a>
                             <?php endif; ?>
                             <?php $this->load->view('common/transactions/date_filter_btn'); ?>
                             <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" id="allPmtRefresh" class="apex-filter-btn pageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('page_refresh', 'Page Refresh'); ?>"><i class="bx bx-refresh"></i></a>
+                            <a href="javascript:void(0);" id="allPmtRefresh" class="apex-filter-btn pageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('page_refresh', 'Page Refresh'); ?>"><i class="ph ph-arrows-clockwise"></i></a>
                         </div>
 
                         <!-- Tabs Row -->
                         <div class="apex-tabs-row">
                             <ul class="nav trans-status-tabs" data-trans-path="/payments" id="allPmtStatusTabs">
                                 <li class="nav-item"><a class="nav-link allpmt-status-tab<?php echo ($InitTab ?? '') === '' ? ' active' : ''; ?>" data-status="" data-url-tab="all" href="javascript:void(0);">All       <span class="trans-tab-count ms-1 d-none" id="allPmtTabCountActive"></span></a></li>
-                                <li class="nav-item"><a class="nav-link allpmt-dir-pill"          data-dir="In"           href="javascript:void(0);"><i class="bx bx-up-arrow-alt text-success"></i> In <span class="trans-tab-count ms-1 d-none" id="allPmtTabCountIn"></span></a></li>
-                                <li class="nav-item"><a class="nav-link allpmt-dir-pill"          data-dir="Out"          href="javascript:void(0);"><i class="bx bx-down-arrow-alt text-danger"></i> Out <span class="trans-tab-count ms-1 d-none" id="allPmtTabCountOut"></span></a></li>
+                                <li class="nav-item"><a class="nav-link allpmt-dir-pill"          data-dir="In"           href="javascript:void(0);"><i class="ph ph-arrow-up text-success"></i> In <span class="trans-tab-count ms-1 d-none" id="allPmtTabCountIn"></span></a></li>
+                                <li class="nav-item"><a class="nav-link allpmt-dir-pill"          data-dir="Out"          href="javascript:void(0);"><i class="ph ph-arrow-down text-danger"></i> Out <span class="trans-tab-count ms-1 d-none" id="allPmtTabCountOut"></span></a></li>
                                 <li class="nav-item"><a class="nav-link allpmt-status-tab<?php echo ($InitTab ?? '') === 'Cancelled' ? ' active' : ''; ?>" data-status="Cancelled" data-url-tab="cancelled" href="javascript:void(0);">Cancelled <span class="trans-tab-count ms-1 d-none" id="allPmtTabCountCancelled"></span></a></li>
                             </ul>
                             <?php $this->load->view('common/transactions/filter_notice'); ?>
@@ -123,11 +123,11 @@
                             <table class="table trans-table table-hover MainviewTable last-col-sticky mb-0" id="allPaymentsTable">
                                 <thead class="r2k-thead">
                                     <tr>
-                                        <th class="ps-3 col-sortable cursor-pointer user-select-none" style="width:160px;" data-sort="Date" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">Date / Ref No <i class="bx bx-sort-alt-2 ms-1 sort-icon" data-col="Date"></i></th>
-                                        <th class="col-sortable cursor-pointer user-select-none" style="width:70px;" data-sort="Type" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">Type <i class="bx bx-sort-alt-2 ms-1 sort-icon" data-col="Type"></i></th>
-                                        <th class="col-sortable cursor-pointer user-select-none" style="width:140px;" data-sort="Amount" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">Amount <i class="bx bx-sort-alt-2 ms-1 sort-icon" data-col="Amount"></i></th>
+                                        <th class="ps-3 col-sortable cursor-pointer user-select-none" style="width:160px;" data-sort="Date" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">Date / Ref No <i class="ph ph-arrows-down-up ms-1 sort-icon" data-col="Date"></i></th>
+                                        <th class="col-sortable cursor-pointer user-select-none" style="width:70px;" data-sort="Type" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">Type <i class="ph ph-arrows-down-up ms-1 sort-icon" data-col="Type"></i></th>
+                                        <th class="col-sortable cursor-pointer user-select-none" style="width:140px;" data-sort="Amount" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">Amount <i class="ph ph-arrows-down-up ms-1 sort-icon" data-col="Amount"></i></th>
                                         <th style="width:160px;">Mode / Bank</th>
-                                        <th class="col-sortable cursor-pointer user-select-none" style="width:200px;" data-sort="Party" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">Party <i class="bx bx-sort-alt-2 ms-1 sort-icon" data-col="Party"></i></th>
+                                        <th class="col-sortable cursor-pointer user-select-none" style="width:200px;" data-sort="Party" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">Party <i class="ph ph-arrows-down-up ms-1 sort-icon" data-col="Party"></i></th>
                                         <th style="width:140px;">Linked Doc</th>
                                         <th style="width:150px;">Created By</th>
                                         <th style="width:70px;" class="text-center pe-3 pmt-sticky-col">Actions</th>
@@ -171,7 +171,7 @@ $this->load->view('common/transactions/payment_modal');
         'id'         => 'allPmtModeFilterBox',
         'triggerId'  => 'allPmtModeFilter',
         'title'      => 'Payment Mode',
-        'icon'       => 'bx-credit-card',
+        'icon'       => 'ph ph-credit-card',
         'filterKey'  => 'PaymentMode',
         'checkClass' => 'allpmt-mode-chk',
         'items'      => [],
@@ -194,7 +194,7 @@ $this->load->view('common/transactions/payment_modal');
         'id'         => 'allPmtDocTypeFilterBox',
         'triggerId'  => 'allPmtDocTypeFilter',
         'title'      => 'Document Type',
-        'icon'       => 'bx-file',
+        'icon'       => 'ph ph-file-text',
         'filterKey'  => 'DocTypeModuleUIDs',
         'checkClass' => 'allpmt-doctype-chk',
         'items'      => [
@@ -214,7 +214,7 @@ $this->load->view('common/transactions/payment_modal');
         'id'         => 'allPmtPartyTypeFilterBox',
         'triggerId'  => 'allPmtPartyTypeFilter',
         'title'      => 'Party Type',
-        'icon'       => 'bx-group',
+        'icon'       => 'ph ph-users-three',
         'filterKey'  => 'PartyTypes',
         'checkClass' => 'allpmt-partytype-chk',
         'items'      => [
@@ -407,11 +407,11 @@ $(function () {
             var tt = bootstrap.Tooltip.getInstance(this);
             if (tt) { tt.dispose(); new bootstrap.Tooltip(this); }
         });
-        $('.sort-icon').removeClass('bx-sort-up bx-sort-down').addClass('bx-sort-alt-2');
+        $('.sort-icon').removeClass('ph-arrow-up ph-arrow-down').addClass('ph-arrows-down-up');
         if (_allPmtPage._filter.SortBy) {
-            var icon    = _allPmtPage._filter.SortDir === 'ASC' ? 'bx-sort-up' : 'bx-sort-down';
+            var icon    = _allPmtPage._filter.SortDir === 'ASC' ? 'ph-arrow-up' : 'ph-arrow-down';
             var tipText = _allPmtPage._filter.SortDir === 'ASC' ? 'Click for descending order' : 'Click to remove sorting';
-            $('.sort-icon[data-col="' + col + '"]').removeClass('bx-sort-alt-2').addClass(icon);
+            $('.sort-icon[data-col="' + col + '"]').removeClass('ph-arrows-down-up').addClass(icon);
             $th.attr('data-bs-title', tipText);
             var tt2 = bootstrap.Tooltip.getInstance($th[0]);
             if (tt2) { tt2.dispose(); new bootstrap.Tooltip($th[0]); }

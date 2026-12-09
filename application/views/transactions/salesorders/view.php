@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $this->load->view('common/transactions/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -39,17 +39,17 @@ $this->load->view('common/transactions/header'); ?>
                 $amtCompleted = $stats['Completed']['amount'] ?? 0;
 
                 $statsItems = [
-                    ['label' => 'All Orders', 'status' => 'All',       'icon' => 'bx-cart',        'iconBg' => '#eef2ff', 'iconColor' => '#696cff', 'count' => $cntAll,       'amount' => $amtAll],
-                    ['label' => 'Pending',    'status' => 'Pending',   'icon' => 'bx-time',         'iconBg' => '#fff7ed', 'iconColor' => '#f97316', 'count' => $cntConfirmed, 'amount' => $amtConfirmed],
-                    ['label' => 'Completed',  'status' => 'Completed', 'icon' => 'bx-check-double', 'iconBg' => '#dcfce7', 'iconColor' => '#16a34a', 'count' => $cntCompleted, 'amount' => $amtCompleted],
-                    ['label' => 'Drafts',     'status' => 'Draft',     'icon' => 'bx-edit',          'iconBg' => '#f1f5f9', 'iconColor' => '#64748b', 'count' => $cntDraft,     'amount' => 0],
+                    ['label' => 'All Orders', 'status' => 'All',       'icon' => 'ph ph-shopping-cart',        'iconBg' => '#eef2ff', 'iconColor' => '#696cff', 'count' => $cntAll,       'amount' => $amtAll],
+                    ['label' => 'Pending',    'status' => 'Pending',   'icon' => 'ph ph-clock',         'iconBg' => '#fff7ed', 'iconColor' => '#f97316', 'count' => $cntConfirmed, 'amount' => $amtConfirmed],
+                    ['label' => 'Completed',  'status' => 'Completed', 'icon' => 'ph ph-check-fat', 'iconBg' => '#dcfce7', 'iconColor' => '#16a34a', 'count' => $cntCompleted, 'amount' => $amtCompleted],
+                    ['label' => 'Drafts',     'status' => 'Draft',     'icon' => 'ph ph-note-pencil',          'iconBg' => '#f1f5f9', 'iconColor' => '#64748b', 'count' => $cntDraft,     'amount' => 0],
                 ];
                 ?>
                 <div class="apex-stats-strip">
                     <?php foreach ($statsItems as $stat): ?>
                     <div class="apex-stat-item <?php echo $stat['status'] === $initTab ? 'active' : ''; ?>" data-status="<?php echo $stat['status']; ?>" data-stat-filter="<?php echo $stat['status']; ?>" style="--stat-color:<?php echo $stat['iconColor']; ?>">
                         <div class="apex-stat-icon" style="background:<?php echo $stat['iconBg']; ?>;">
-                            <i class="bx <?php echo $stat['icon']; ?>" style="color:<?php echo $stat['iconColor']; ?>;"></i>
+                            <i class="<?php echo $stat['icon']; ?>" style="color:<?php echo $stat['iconColor']; ?>;"></i>
                         </div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label"><?php echo $stat['label']; ?></div>
@@ -71,22 +71,22 @@ $this->load->view('common/transactions/header'); ?>
                         <!-- ── Filter Row ─────────────────────────────────── -->
                         <div class="apex-filter-row">
                             <div class="r2k-search-wrap<?php echo $initSearch ? ' is-expanded r2k-search-active' : ''; ?>">
-                                <i class="bx bx-search r2k-si"></i>
+                                <i class="ph ph-magnifying-glass r2k-si"></i>
                                 <input type="text" id="searchTransactionData" placeholder="Order # or customer..." value="<?php echo htmlspecialchars($initSearch, ENT_QUOTES); ?>">
-                                <i class="bx bx-x r2k-clear<?php echo $initSearch ? '' : ' d-none'; ?>"></i>
+                                <i class="ph ph-x r2k-clear<?php echo $initSearch ? '' : ' d-none'; ?>"></i>
                             </div>
                             <?php if (count($OrgUsers ?? []) > 1): ?>
-                            <a href="javascript:void(0);" id="soCreatedByFilter" class="apex-filter-btn<?php echo in_array('soCreatedByFilter', $visibleFilters) ? '' : ' d-none'; ?>" title="Filter by User"><i class="bx bx-user me-1"></i>Updated By</a>
+                            <a href="javascript:void(0);" id="soCreatedByFilter" class="apex-filter-btn<?php echo in_array('soCreatedByFilter', $visibleFilters) ? '' : ' d-none'; ?>" title="Filter by User"><i class="ph ph-user me-1"></i>Updated By</a>
                             <?php endif; ?>
-                            <a href="javascript:void(0);" id="soPartyFilterTrigger" class="apex-filter-btn<?php echo in_array('soPartyFilterTrigger', $visibleFilters) ? '' : ' d-none'; ?>" title="Filter by Customer"><i class="bx bx-store me-1"></i>Customer</a>
+                            <a href="javascript:void(0);" id="soPartyFilterTrigger" class="apex-filter-btn<?php echo in_array('soPartyFilterTrigger', $visibleFilters) ? '' : ' d-none'; ?>" title="Filter by Customer"><i class="ph ph-storefront me-1"></i>Customer</a>
                             <?php $this->load->view('common/transactions/date_filter_btn'); ?>
                             <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" class="apex-filter-btn pageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('page_refresh', 'Page Refresh'); ?>"><i class="bx bx-refresh"></i></a>
+                            <a href="javascript:void(0);" class="apex-filter-btn pageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('page_refresh', 'Page Refresh'); ?>"><i class="ph ph-arrows-clockwise"></i></a>
                             <?php if (($RoleModuleActions['delete'] ?? 1) != 0): ?>
                             <div class="btn-group d-none" id="ActionsDD-Div">
-                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bx bx-slider-alt"></i></button>
+                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-sliders"></i></button>
                                 <ul class="dropdown-menu dropdown-menu-end r2k-export-menu r2k-actions-menu">
-                                    <li class="d-none" id="DeleteOption"><a class="dropdown-item text-danger" href="javascript:void(0);" id="btnDelete"><i class="bx bx-trash me-2"></i><?php echo t('delete', 'Delete'); ?></a></li>
+                                    <li class="d-none" id="DeleteOption"><a class="dropdown-item text-danger" href="javascript:void(0);" id="btnDelete"><i class="ph ph-trash me-2"></i><?php echo t('delete', 'Delete'); ?></a></li>
                                 </ul>
                             </div>
                             <?php endif; ?>
@@ -94,7 +94,7 @@ $this->load->view('common/transactions/header'); ?>
                             <?php $this->load->view('common/partials/export_btn'); ?>
                             <?php endif; ?>
                             <?php if (($RoleModuleActions['create'] ?? 1) != 0): ?>
-                            <a href="<?= site_url('salesorders/create') ?>" class="btn btn-sm btn-primary" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_sales_order', 'Create Sales Order'); ?>"><i class="bx bx-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
+                            <a href="<?= site_url('salesorders/create') ?>" class="btn btn-sm btn-primary" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_sales_order', 'Create Sales Order'); ?>"><i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
                             <?php endif; ?>
                         </div>
 
@@ -129,15 +129,15 @@ $this->load->view('common/transactions/header'); ?>
                                         </th>
                                         <th class="<?php echo $JwtData->GenSettings->SerialNoDisplay == 1 ? '' : 'd-none'; ?> table-serialno" style="width:44px">S.No</th>
                                         <th class="col-sortable cursor-pointer user-select-none" data-sort="Number" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                            Order # <i class="bx bx-sort-alt-2 ms-1 sort-icon" data-col="Number"></i>
+                                            Order # <i class="ph ph-arrows-down-up ms-1 sort-icon" data-col="Number"></i>
                                         </th>
                                         <th class="col-sortable cursor-pointer user-select-none" data-sort="Amount" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                            Amount <i class="bx bx-sort-alt-2 ms-1 sort-icon" data-col="Amount"></i>
+                                            Amount <i class="ph ph-arrows-down-up ms-1 sort-icon" data-col="Amount"></i>
                                         </th>
                                         <th>Status</th>
                                         <th>Customer</th>
                                         <th class="col-sortable cursor-pointer user-select-none" data-sort="Date" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                            Expected Delivery <i class="bx bx-sort-alt-2 ms-1 sort-icon" data-col="Date"></i>
+                                            Expected Delivery <i class="ph ph-arrows-down-up ms-1 sort-icon" data-col="Date"></i>
                                         </th>
                                         <th>Last Updated</th>
                                         <th style="width:50px">Actions</th>
@@ -182,7 +182,7 @@ $this->load->view('common/transactions/header'); ?>
     'ColPartyFilterConfig' => [
         'id'    => 'soPartyFilterBox',
         'title' => 'Filter by Customer',
-        'icon'  => 'bx-user',
+        'icon'  => 'ph ph-user',
     ],
 ]); ?>
 
@@ -374,11 +374,11 @@ $(function () {
             var tt = bootstrap.Tooltip.getInstance(this);
             if (tt) { tt.dispose(); new bootstrap.Tooltip(this); }
         });
-        $('.sort-icon').removeClass('bx-sort-up bx-sort-down').addClass('bx-sort-alt-2');
+        $('.sort-icon').removeClass('ph-arrow-up ph-arrow-down').addClass('ph-arrows-down-up');
         if (Filter.SortBy) {
-            var icon    = Filter.SortDir === 'ASC' ? 'bx-sort-up' : 'bx-sort-down';
+            var icon    = Filter.SortDir === 'ASC' ? 'ph-arrow-up' : 'ph-arrow-down';
             var tipText = Filter.SortDir === 'ASC' ? 'Click for descending order' : 'Click to remove sorting';
-            $('.sort-icon[data-col="' + col + '"]').removeClass('bx-sort-alt-2').addClass(icon);
+            $('.sort-icon[data-col="' + col + '"]').removeClass('ph-arrows-down-up').addClass(icon);
             $th.attr('data-bs-title', tipText);
             var tt = bootstrap.Tooltip.getInstance($th[0]);
             if (tt) { tt.dispose(); new bootstrap.Tooltip($th[0]); }
@@ -581,7 +581,7 @@ function _buildSODetailHtml(resp) {
     window._soLastPrintData = resp;
     return _buildTransDetailHtml(resp, {
         partyLabel  : 'Customer',
-        typeIcon    : 'bx-store-alt',
+        typeIcon    : 'ph-storefront',
         typeColor   : '#d97706',
         typeBg      : '#fff8e1',
         hasPayments : false,

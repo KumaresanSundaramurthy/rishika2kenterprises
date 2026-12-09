@@ -15,10 +15,10 @@ $currSymbol       = $JwtData->GenSettings->CurrenySymbol ?? '₹';
 <div id="cnBannerWrap" class="d-none">
     <hr class="mt-3 mb-0"/>
     <div id="cnBannerBtn" role="button" class="cn-banner-btn d-flex align-items-center gap-2 px-3 py-2" title="Click to view and apply a credit note">
-        <i class="bx bx-credit-card-alt cn-banner-icon"></i>
+        <i class="ph-credit-card cn-banner-icon"></i>
         <span class="cn-banner-label">Credit Notes Available</span>
         <span class="cn-banner-hint ms-auto">Click to view &amp; apply</span>
-        <i class="bx bx-chevron-right cn-banner-chevron"></i>
+        <i class="ph-caret-right cn-banner-chevron"></i>
     </div>
     <hr class="my-0"/>
 </div>
@@ -29,12 +29,12 @@ $currSymbol       = $JwtData->GenSettings->CurrenySymbol ?? '₹';
     <!-- Applied Credit Strip (shown after a credit note is selected) -->
     <div id="cnAppliedStrip" class="d-none cn-applied-strip mb-3 px-1">
         <div class="d-flex align-items-center gap-2">
-            <i class="bx bx-check-circle text-success" style="font-size:1.05rem;"></i>
+            <i class="ph-check-circle text-success" style="font-size:1.05rem;"></i>
             <span class="fw-semibold text-success small">Credit Applied:</span>
             <span id="cnAppliedLabel" class="text-dark small fw-semibold"></span>
             <span class="text-success small fw-bold ms-1">— <span id="cnAppliedAmt"></span></span>
             <button type="button" id="cnRemoveBtn" class="btn btn-sm btn-outline-danger cn-remove-btn ms-auto">
-                <i class="bx bx-x me-1"></i>Remove
+                <i class="ph-x me-1"></i>Remove
             </button>
         </div>
     </div>
@@ -70,7 +70,7 @@ $currSymbol       = $JwtData->GenSettings->CurrenySymbol ?? '₹';
         <!-- Split Payment button only -->
         <div class="px-3 py-2 border-top" style="border-color:#d4e9d7 !important;">
             <button type="button" class="btn btn-sm btn-link p-0 text-success fw-semibold text-decoration-none" id="splitPaymentBtn">
-                <i class="bx bx-plus-circle me-1"></i>Split Payment
+                <i class="ph-plus-circle me-1"></i>Split Payment
             </button>
         </div>
     </div>
@@ -88,7 +88,7 @@ $currSymbol       = $JwtData->GenSettings->CurrenySymbol ?? '₹';
     <div class="payment-attachments-section mt-3 px-1<?php echo $paymentPartyType === 'V' ? ' d-none' : ''; ?>">
         <div class="d-flex align-items-center justify-content-between mb-2">
             <span class="fw-semibold text-dark" style="font-size:var(--r2k-text-90);">
-                <i class="bx bx-paperclip me-1"></i>Payment Attachments
+                <i class="ph-paperclip me-1"></i>Payment Attachments
                 <span class="text-muted fw-normal small">(Max 3 files, 3MB each)</span>
             </span>
         </div>
@@ -97,7 +97,7 @@ $currSymbol       = $JwtData->GenSettings->CurrenySymbol ?? '₹';
         <div class="mb-2">
             <input type="file" id="paymentAttachmentInput" class="d-none" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx" multiple>
             <button type="button" class="btn btn-sm btn-outline-primary" id="uploadPaymentAttachmentBtn">
-                <i class="bx bx-upload me-1"></i>Upload Files
+                <i class="ph-upload-simple me-1"></i>Upload Files
             </button>
             <span class="text-muted small ms-2">Supported: Images, PDF, DOC, XLS</span>
         </div>
@@ -126,7 +126,7 @@ $currSymbol       = $JwtData->GenSettings->CurrenySymbol ?? '₹';
             <div class="modal-header px-4 py-3" style="background:linear-gradient(135deg,#198754 0%,#20c075 100%);border-bottom:none;">
                 <div class="d-flex align-items-center gap-2">
                     <div style="width:32px;height:32px;background:rgba(255,255,255,.2);border-radius:8px;display:flex;align-items:center;justify-content:center;">
-                        <i class="bx bx-credit-card-alt text-white" style="font-size:1.1rem;"></i>
+                        <i class="ph-credit-card text-white" style="font-size:1.1rem;"></i>
                     </div>
                     <div>
                         <h6 class="modal-title fw-bold text-white mb-0" id="cnSelectModalLabel" style="font-size:.95rem;">Select Credit Note to Apply</h6>
@@ -160,12 +160,12 @@ $currSymbol       = $JwtData->GenSettings->CurrenySymbol ?? '₹';
             <!-- Footer -->
             <div class="modal-footer px-4 py-3 d-flex align-items-center gap-2" style="background:#f8fdf9;border-top:1px solid #d4e9d7;">
                 <div class="d-flex align-items-center gap-1 me-auto">
-                    <i class="bx bx-info-circle text-muted" style="font-size:.95rem;"></i>
+                    <i class="ph-info text-muted" style="font-size:.95rem;"></i>
                     <span class="text-muted" style="font-size:var(--r2k-text-78);">Credit notes exceeding the invoice total are disabled.</span>
                 </div>
                 <button type="button" class="btn btn-sm px-3" style="border:1px solid #dee2e6;color:#6c757d;background:#fff;border-radius:6px;" data-bs-dismiss="modal">Cancel</button>
                 <button type="button" class="btn btn-success btn-sm px-4" id="cnApplyBtn" disabled style="border-radius:6px;">
-                    <i class="bx bx-check me-1"></i>Apply Credit Note
+                    <i class="ph-check me-1"></i>Apply Credit Note
                 </button>
             </div>
 
@@ -435,13 +435,10 @@ function _hasItems() {
     return typeof billManager !== 'undefined' && billManager.getAllItems().length > 0;
 }
 
-document.addEventListener('click', function(e) {
-    var t = e.target.closest('#splitPaymentBtn');
-    if (t) {
-        if (!_hasItems()) {
-            showToastNotification('Please add at least one product before adding a payment.', 'error');
-            e.stopImmediatePropagation();
-        }
+$(document).on('click', '#splitPaymentBtn', function (e) {
+    if (!_hasItems()) {
+        showToastNotification('Please add at least one product before adding a payment.', 'error');
+        e.stopImmediatePropagation();
     }
 });
 </script>

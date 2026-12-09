@@ -11,15 +11,15 @@
             <div class="modal-header bg-white border-bottom d-flex align-items-center justify-content-between px-3 py-2 modal-header-center-sticky trans-theme">
                 <div class="d-flex align-items-center gap-3">
                     <div class="modal-doc-icon bg-warning bg-opacity-10">
-                        <i class="bx bx-git-merge text-warning modal-doc-icon-inner"></i>
+                        <i class="ph ph-git-merge text-warning modal-doc-icon-inner"></i>
                     </div>
                     <div>
                         <h5 class="modal-title mb-0" id="ComboModalTitle">Add Combo Item</h5>
                     </div>
                 </div>
                 <div class="d-flex align-items-center gap-2">
-                    <button type="submit" class="btn btn-sm btn-primary AddEditComboBtn"><i class="bx bx-check me-1"></i>Save</button>
-                    <button type="button" class="btn btn-sm btn-outline-danger" data-bs-dismiss="modal" aria-label="Close"><i class="bx bx-x me-1"></i>Close</button>
+                    <button type="submit" class="btn btn-sm btn-primary AddEditComboBtn"><i class="ph ph-check me-1"></i>Save</button>
+                    <button type="button" class="btn btn-sm btn-outline-danger" data-bs-dismiss="modal" aria-label="Close"><i class="ph ph-x me-1"></i>Close</button>
                 </div>
             </div>
 
@@ -102,7 +102,7 @@
                         </div>
                         <div class="col-md-2 d-flex align-items-end">
                             <button type="button" class="btn btn-success w-100" id="AddComboComponentBtn">
-                                <i class="bx bx-plus"></i> Add
+                                <i class="ph ph-plus"></i> Add
                             </button>
                         </div>
                     </div>

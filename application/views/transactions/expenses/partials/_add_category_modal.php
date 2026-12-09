@@ -8,16 +8,16 @@
             <div class="modal-header bg-white border-bottom d-flex align-items-center justify-content-between px-3 py-2 trans-theme">
                 <div class="d-flex align-items-center gap-2">
                     <div class="modal-doc-icon" style="background:#dcfce7;">
-                        <i class="bx bx-tag modal-doc-icon-inner" style="color:#16a34a;"></i>
+                        <i class="ph ph-tag modal-doc-icon-inner" style="color:#16a34a;"></i>
                     </div>
                     <h6 class="modal-title mb-0" id="catModalTitle">Add Category</h6>
                 </div>
                 <div class="d-flex align-items-center gap-2">
                     <button type="button" class="btn btn-sm btn-primary" id="saveCategoryBtn">
-                        <i class="bx bx-check me-1"></i><span id="catSaveBtnLabel">Add</span>
+                        <i class="ph ph-check me-1"></i><span id="catSaveBtnLabel">Add</span>
                     </button>
                     <button type="button" class="btn btn-sm btn-outline-danger" data-bs-dismiss="modal">
-                        <i class="bx bx-x me-1"></i>Close
+                        <i class="ph ph-x me-1"></i>Close
                     </button>
                 </div>
             </div>

@@ -1,4 +1,4 @@
-﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
+<?php defined('BASEPATH') or exit('No direct script access allowed');
 $this->load->view('common/transactions/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -35,7 +35,7 @@ $this->load->view('common/transactions/header'); ?>
                         <!-- Filter Row -->
                         <div class="apex-filter-row">
                             <div class="r2k-search-wrap">
-                                <i class="bx bx-search r2k-si"></i>
+                                <i class="ph ph-magnifying-glass r2k-si"></i>
                                 <input type="text" id="alSearch" placeholder="Search user, action, ref...">
                             </div>
 
@@ -52,7 +52,7 @@ $this->load->view('common/transactions/header'); ?>
                             <?php $this->load->view('common/transactions/date_filter_btn'); ?>
 
                             <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" class="apex-icon-btn pageRefresh" title="Refresh"><i class="bx bx-refresh"></i></a>
+                            <a href="javascript:void(0);" class="apex-icon-btn pageRefresh" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
                             <?php $this->load->view('common/partials/export_btn'); ?>
                         </div>
 
@@ -100,7 +100,7 @@ $this->load->view('common/transactions/header'); ?>
             <div class="modal-header bg-white border-bottom d-flex align-items-center justify-content-between px-3 py-2">
                 <div class="d-flex align-items-center gap-2">
                     <div class="modal-doc-icon" style="background:#ede9fe;">
-                        <i class="bx bx-code-alt modal-doc-icon-inner" style="color:#7c3aed;"></i>
+                        <i class="ph ph-code modal-doc-icon-inner" style="color:#7c3aed;"></i>
                     </div>
                     <h6 class="modal-title mb-0">Action Details</h6>
                 </div>
@@ -117,7 +117,7 @@ $this->load->view('common/transactions/header'); ?>
 <div id="alHistoryPanel" style="display:none;position:fixed;z-index:1055;min-width:320px;max-width:420px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;box-shadow:0 8px 32px rgba(0,0,0,.14);overflow:hidden;">
     <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #f1f5f9;background:#fafafa;">
         <div style="font-size:.83rem;font-weight:700;color:#1e293b;" id="alHistoryPanelTitle">History</div>
-        <button type="button" id="alHistoryPanelClose" style="background:none;border:none;cursor:pointer;color:#94a3b8;font-size:1.1rem;padding:0;line-height:1;"><i class="bx bx-x"></i></button>
+        <button type="button" id="alHistoryPanelClose" style="background:none;border:none;cursor:pointer;color:#94a3b8;font-size:1.1rem;padding:0;line-height:1;"><i class="ph ph-x"></i></button>
     </div>
     <div style="max-height:360px;overflow-y:auto;padding:10px 14px;" id="alHistoryPanelBody">
         <div class="text-center py-3"><span class="spinner-border spinner-border-sm text-primary"></span></div>
@@ -260,7 +260,7 @@ $this->load->view('common/transactions/header'); ?>
                 html += '<button type="button" class="btn btn-sm btn-link p-0 alDetailsBtn"';
                 html += ' data-uid="' + parseInt(log.AuditUID, 10) + '"';
                 html += ' data-details=\'' + _esc(typeof log.Details === 'string' ? log.Details : JSON.stringify(log.Details)) + '\'';
-                html += ' title="View details"><i class="bx bx-code-alt" style="font-size:1rem;color:#7c3aed;"></i></button>';
+                html += ' title="View details"><i class="ph ph-code" style="font-size:1rem;color:#7c3aed;"></i></button>';
             }
             html += '</td>';
             html += '</tr>';

@@ -27,8 +27,8 @@ $hasRows = !empty($initialRows);
     <button type="button" id="btnToggleCharges"
         class="btn btn-sm btn-outline-secondary px-3 mt-2"
         style="font-size:var(--r2k-text-82);">
-        <i class="bx bx-receipt me-1"></i>Additional Charges
-        <i class="bx <?php echo $sectionOpen ? 'bx-chevron-up' : 'bx-chevron-down'; ?> ms-1" id="acToggleChevron"></i>
+        <i class="ph ph-receipt me-1"></i>Additional Charges
+        <i class="<?php echo $sectionOpen ? 'ph-caret-up' : 'ph-caret-down'; ?> ms-1" id="acToggleChevron"></i>
     </button>
 
     <div id="additionalChargesSection"
@@ -103,7 +103,7 @@ $hasRows = !empty($initialRows);
                     <td class="text-center">
                         <button type="button" class="btn btn-icon btn-sm text-danger ac-remove-btn p-0"
                             title="Remove charge" data-charge-uid="<?php echo $chargeUID; ?>">
-                            <i class="bx bx-trash fs-5"></i>
+                            <i class="ph ph-trash fs-5"></i>
                         </button>
                     </td>
                 </tr>
@@ -112,7 +112,7 @@ $hasRows = !empty($initialRows);
         </table>
 
         <div id="acEmptyState" class="<?php echo $hasRows ? 'd-none' : ''; ?> text-center py-3">
-            <i class="bx bx-receipt" style="font-size:2rem;color:#d0d5dd;display:block;margin-bottom:6px;"></i>
+            <i class="ph ph-receipt" style="font-size:2rem;color:#d0d5dd;display:block;margin-bottom:6px;"></i>
             <span style="font-size:var(--r2k-text-md);color:#adb5bd;">No charges added — click <strong>+ Add Charge</strong> to include one</span>
         </div>
 
@@ -122,12 +122,12 @@ $hasRows = !empty($initialRows);
             <button type="button" id="btnViewAllCharges"
                 class="btn btn-sm btn-outline-secondary px-3"
                 style="font-size:var(--r2k-text-78);">
-                <i class="bx bx-list-ul me-1"></i>View All
+                <i class="ph ph-list me-1"></i>View All
             </button>
             <button type="button" id="btnAddCharge"
                 class="btn btn-sm btn-outline-primary px-3"
                 style="font-size:var(--r2k-text-78);">
-                <i class="bx bx-plus me-1"></i>Add Charge
+                <i class="ph ph-plus me-1"></i>Add Charge
             </button>
         </div>
 

@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 /** @var object|null $DCData */      $DCData      = $DCData      ?? null;
 /** @var object      $JwtData */
 /** @var array       $DCItems */     $DCItems      = $DCItems      ?? [];
@@ -104,14 +104,14 @@ $_addrLines = buildDispatchAddressLines($DispatchAddress ?? null);
                             <div class="d-flex align-items-center gap-3" id="transHeaderInfo">
                                 <?php $this->load->view('transactions/partials/form_back_button'); ?>
                                 <div class="trans-doc-icon dc-doc-icon">
-                                    <i class="bx bx-package"></i>
+                                    <i class="ph ph-package"></i>
                                 </div>
                                 <div>
                                     <div class="d-flex align-items-center flex-wrap gap-2">
                                         <?php if (!$isEdit): ?>
                                             <span class="fw-bold dc-form-title">Create Delivery Challan</span>
                                             <?php if (!empty($SOSourceData)): ?>
-                                                <span class="badge text-bg-info dc-from-so-badge"><i class="bx bx-transfer-alt me-1"></i>From SO: <?php echo htmlspecialchars($SOSourceData->UniqueNumber ?? ''); ?></span>
+                                                <span class="badge text-bg-info dc-from-so-badge"><i class="ph ph-arrows-left-right me-1"></i>From SO: <?php echo htmlspecialchars($SOSourceData->UniqueNumber ?? ''); ?></span>
                                             <?php endif; ?>
                                             <?php $this->load->view('transactions/partials/form_prefix_add'); ?>
                                         <?php else: ?>
@@ -144,7 +144,7 @@ $_addrLines = buildDispatchAddressLines($DispatchAddress ?? null);
                                                         <?php } ?>
                                                     </select>
                                                     <?php if ($isDraftEdit): ?>
-                                                    <button type="button" class="btn btn-outline-secondary" id="addTransPrefixBtn" title="Configure Prefix"><i class="bx bx-cog"></i></button>
+                                                    <button type="button" class="btn btn-outline-secondary" id="addTransPrefixBtn" title="Configure Prefix"><i class="ph ph-gear"></i></button>
                                                     <?php endif; ?>
                                                 </div>
                                                 <div class="input-group input-group-sm w-auto">
@@ -262,7 +262,7 @@ $_addrLines = buildDispatchAddressLines($DispatchAddress ?? null);
                                     <div id="plChipWrap" class="d-none"></div>
                                     <div id="onAccountIndicator" class="d-none d-flex align-items-center gap-1"
                                          style="font-size:var(--r2k-text-78);color:#856404;background:#fff8e1;border:1px solid #ffc107;padding:3px 12px;border-radius:20px;white-space:nowrap;">
-                                        <i class="bx bx-wallet" style="font-size:var(--r2k-text-88);"></i>
+                                        <i class="ph ph-wallet" style="font-size:var(--r2k-text-88);"></i>
                                         On Account: <strong id="onAccountTotal" style="margin-left:3px;"></strong>
                                     </div>
                                 </div>
@@ -278,7 +278,7 @@ $_addrLines = buildDispatchAddressLines($DispatchAddress ?? null);
                                     <!-- SO conversion: skip Select2 entirely, render static readonly display -->
                                     <label class="trans-field-label mb-1">Customer <span class="text-danger">*</span></label>
                                     <div class="d-flex align-items-center gap-2 border rounded px-2 py-1 dc-cust-readonly">
-                                        <i class="bx bx-user-circle text-muted dc-cust-icon"></i>
+                                        <i class="ph ph-user-circle text-muted dc-cust-icon"></i>
                                         <div class="dc-cust-body">
                                             <div class="fw-semibold text-truncate dc-cust-name"><?php echo htmlspecialchars($SOSourceData->PartyName ?? ''); ?></div>
                                             <?php
@@ -290,16 +290,16 @@ $_addrLines = buildDispatchAddressLines($DispatchAddress ?? null);
                                             <div class="text-muted dc-cust-meta"><?php echo implode(' &middot; ', $_soMeta); ?></div>
                                             <?php endif; ?>
                                         </div>
-                                        <span class="badge bg-label-warning ms-1 dc-cust-so-badge"><i class="bx bx-lock-alt me-1"></i>Locked to <?php echo htmlspecialchars($SOSourceData->UniqueNumber ?? 'SO'); ?></span>
+                                        <span class="badge bg-label-warning ms-1 dc-cust-so-badge"><i class="ph ph-lock me-1"></i>Locked to <?php echo htmlspecialchars($SOSourceData->UniqueNumber ?? 'SO'); ?></span>
                                     </div>
                                     <input type="hidden" id="customerSearch" name="customerSearch" value="<?php echo (int)($SOSourceData->PartyUID ?? 0); ?>" />
                                     <?php else: ?>
                                     <div class="d-flex align-items-center justify-content-between mb-1">
                                         <label for="customerSearch" class="trans-field-label mb-0">Select Customer <span class="text-danger">*</span></label>
-                                        <button type="button" id="addTransCustomer" class="trans-add-btn btn btn-outline-primary btn-sm" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('tooltip_create_customer', 'Create Customer'); ?>"><i class="bx bx-plus-circle me-1"></i><?php echo t('btn_add_customer', 'Add Customer'); ?></button>
+                                        <button type="button" id="addTransCustomer" class="trans-add-btn btn btn-outline-primary btn-sm" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('tooltip_create_customer', 'Create Customer'); ?>"><i class="ph ph-plus-circle me-1"></i><?php echo t('btn_add_customer', 'Add Customer'); ?></button>
                                     </div>
                                     <div class="input-group input-group-sm input-group-merge customer-search-group" id="customerGroup_customerSearch">
-                                        <span class="input-group-text p-2 cursor-pointer dc-cust-search-icon party-search-icon" id="openCustomerSearchModal"><i class="icon-base bx bx-search"></i></span>
+                                        <span class="input-group-text p-2 cursor-pointer dc-cust-search-icon party-search-icon" id="openCustomerSearchModal"><i class="icon-base ph ph-magnifying-glass"></i></span>
                                         <select id="customerSearch" name="customerSearch" class="form-select form-select-sm">
                                             <?php if ($isDraftEdit && !empty($DCData->PartyUID)): ?>
                                             <?php
@@ -310,14 +310,14 @@ $_addrLines = buildDispatchAddressLines($DispatchAddress ?? null);
                                             <option value="<?php echo (int)$DCData->PartyUID; ?>" selected="selected"><?php echo htmlspecialchars($_draftCustLabel); ?></option>
                                             <?php endif; ?>
                                         </select>
-                                        <span class="party-edit-icon" id="editCustomerBtn" title="Edit Customer"><i class="bx bx-edit"></i></span>
+                                        <span class="party-edit-icon" id="editCustomerBtn" title="Edit Customer"><i class="ph ph-note-pencil"></i></span>
                                     </div>
                                     <?php endif; ?>
                                 </div>
                                 <div class="col-md-2">
                                     <label class="form-label small fw-semibold"><?php echo t('lbl_dispatch_date', 'Dispatch Date'); ?> <span class="text-danger">*</span></label>
                                     <div class="input-group input-group-sm input-group-merge">
-                                        <span class="input-group-text bg-white"><i class="icon-base bx bx-calendar"></i></span>
+                                        <span class="input-group-text bg-white"><i class="icon-base ph ph-calendar"></i></span>
                                         <input type="text" class="form-control form-control-sm bg-white" id="transDate_disp" readonly="readonly"
                                             value="<?php echo $isEdit ? format_datedisplay($DCData->TransDate, $_fmt) : format_datedisplay(time(), $_fmt); ?>"
                                             required />
@@ -327,7 +327,7 @@ $_addrLines = buildDispatchAddressLines($DispatchAddress ?? null);
                                 <div class="col-md-2">
                                     <label class="form-label small fw-semibold">Delivery By</label>
                                     <div class="input-group input-group-sm input-group-merge">
-                                        <span class="input-group-text bg-white"><i class="icon-base bx bx-calendar-check"></i></span>
+                                        <span class="input-group-text bg-white"><i class="icon-base ph ph-calendar-check"></i></span>
                                         <input type="text" class="form-control form-control-sm bg-white" id="deliveryByDate_disp" readonly="readonly"
                                             value="<?php echo $_deliveryByDisp; ?>" />
                                     </div>
@@ -336,7 +336,7 @@ $_addrLines = buildDispatchAddressLines($DispatchAddress ?? null);
                                 <div class="col-md-2" id="returnDateWrap" style="<?php echo !in_array($_challanType, ['Returnable', 'Job Work']) ? 'display:none;' : ''; ?>">
                                     <label class="form-label small fw-semibold"><?php echo t('lbl_expected_return_date', 'Expected Return Date'); ?></label>
                                     <div class="input-group input-group-sm input-group-merge">
-                                        <span class="input-group-text bg-white"><i class="icon-base bx bx-calendar"></i></span>
+                                        <span class="input-group-text bg-white"><i class="icon-base ph ph-calendar"></i></span>
                                         <input type="text" class="form-control form-control-sm bg-white" id="returnDate_disp" readonly="readonly"
                                             value="<?php echo $_returnDisp; ?>" />
                                     </div>
@@ -349,7 +349,7 @@ $_addrLines = buildDispatchAddressLines($DispatchAddress ?? null);
                                            value="<?php echo htmlspecialchars($_vehicleNo); ?>" />
                                 </div>
                             </div>
-                            <div id="customerAddressBox" class="trans-addr-strip d-none"><i class="bx bx-map-pin"></i><span></span><button type="button" id="btnEditCustAddr" class="trans-addr-edit-btn" title="Edit billing address"><i class="bx bx-edit"></i></button></div>
+                            <div id="customerAddressBox" class="trans-addr-strip d-none"><i class="ph ph-map-pin"></i><span></span><button type="button" id="btnEditCustAddr" class="trans-addr-edit-btn" title="Edit billing address"><i class="ph ph-note-pencil"></i></button></div>
 
                             <hr class="mt-3"/>
 

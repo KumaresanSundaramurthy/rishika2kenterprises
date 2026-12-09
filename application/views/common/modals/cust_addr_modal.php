@@ -2,7 +2,7 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header py-3">
-                <h5 class="modal-title" id="custAddrModalLabel"><i class="bx bx-map-pin me-2 text-primary"></i>Edit Billing Address</h5>
+                <h5 class="modal-title" id="custAddrModalLabel"><i class="ph ph-map-pin me-2 text-primary"></i>Edit Billing Address</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
@@ -32,7 +32,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
-                <button type="button" class="btn btn-primary" id="btnSaveCustAddr"><i class="bx bx-save me-1"></i>Save Address</button>
+                <button type="button" class="btn btn-primary" id="btnSaveCustAddr"><i class="ph ph-floppy-disk me-1"></i>Save Address</button>
             </div>
         </div>
     </div>

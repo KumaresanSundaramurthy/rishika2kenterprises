@@ -10,7 +10,7 @@
                 <div class="vtm-banner-inner">
                     <div class="vtm-banner-left">
                         <div class="vtm-banner-icon">
-                            <i class="bx bxs-user-detail"></i>
+                            <i class="ph ph-identification-card"></i>
                         </div>
                         <div>
                             <div style="font-size:.95rem;font-weight:700;color:var(--vtm-color);">Search Customers</div>
@@ -19,21 +19,21 @@
                     </div>
                     <div class="vtm-banner-right">
                         <div class="input-group input-group-sm" style="width:240px;">
-                            <span class="input-group-text"><i class="bx bx-search"></i></span>
+                            <span class="input-group-text"><i class="ph ph-magnifying-glass"></i></span>
                             <input type="text" id="custSearchInput" class="form-control"
                                    placeholder="Name, mobile, area..." autocomplete="off" />
                             <button type="button" id="custSearchClear"
                                     class="btn btn-outline-secondary d-none" tabindex="-1">
-                                <i class="bx bx-x"></i>
+                                <i class="ph ph-x"></i>
                             </button>
                         </div>
                         <button type="button" id="btnCreateCustomerFromSearch"
                                 class="btn btn-sm btn-outline-primary"
                                 style="white-space:nowrap;" title="Create new customer">
-                            <i class="bx bx-plus me-1"></i>Create Customer
+                            <i class="ph ph-plus me-1"></i>Create Customer
                         </button>
                         <button type="button" class="vtm-close-btn" data-bs-dismiss="modal" aria-label="Close">
-                            <i class="bx bx-x"></i>
+                            <i class="ph ph-x"></i>
                         </button>
                     </div>
                 </div>

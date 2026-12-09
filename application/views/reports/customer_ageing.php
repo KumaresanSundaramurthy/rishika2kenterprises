@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 
 $_today   = date('Y-m-d');
 $_listFmt = $JwtData->GenSettings->ListDateFormat ?? 'd M Y';
@@ -66,7 +66,6 @@ $this->load->view('common/transactions/header'); ?>
                 <?php $this->load->view('common/apex/page_header', [
                     'pageTitle'       => 'Customer Ageing',
                     'pageDescription' => 'Age-wise overdue receivables from customers',
-                    'pageIcon'        => 'bx-time-five',
                     'pageIconBg'      => '#fee2e2',
                     'pageIconColor'   => '#dc2626',
                     'pageBackUrl'     => '/reports',
@@ -77,7 +76,7 @@ $this->load->view('common/transactions/header'); ?>
                     <div class="row g-3 mb-3">
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-red"><i class="bx bx-error-circle"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-red"><i class="ph ph-warning-circle"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Total Outstanding</div>
                                     <div class="rpt-stat-val" id="caStatTotal">—</div>
@@ -86,7 +85,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-purple"><i class="bx bx-check-circle"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-purple"><i class="ph ph-check-circle"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Current (0–30 days)</div>
                                     <div class="rpt-stat-val" id="caStatCurrent">—</div>
@@ -95,7 +94,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-orange"><i class="bx bx-alarm-exclamation"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-orange"><i class="ph ph-warning"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Overdue 31–90 days</div>
                                     <div class="rpt-stat-val" id="caStatMid">—</div>
@@ -104,7 +103,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-red"><i class="bx bx-x-circle"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-red"><i class="ph ph-x-circle"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Overdue 90+ days</div>
                                     <div class="rpt-stat-val" id="caStatOld">—</div>
@@ -114,7 +113,7 @@ $this->load->view('common/transactions/header'); ?>
                     </div>
 
                     <div class="d-flex justify-content-end gap-2 mb-2">
-                        <button class="btn btn-outline-secondary" id="caRefreshBtn" title="Refresh"><i class="bx bx-refresh"></i></button>
+                        <button class="btn btn-outline-secondary" id="caRefreshBtn" title="Refresh"><i class="ph ph-arrows-clockwise"></i></button>
                         <?php $this->load->view('common/partials/export_btn'); ?>
                     </div>
 
@@ -155,7 +154,7 @@ $this->load->view('common/transactions/header'); ?>
                         <div class="rpt-tbl-footer d-none" id="caTblFooter">
                             <div class="rpt-footer-left"><span id="caRowCount"></span></div>
                             <div class="d-flex align-items-center gap-2">
-                                <span class="rpt-footer-chip rpt-footer-chip-red"><i class="bx bx-error-circle"></i>Total Overdue: <span id="caFooterTotal"></span></span>
+                                <span class="rpt-footer-chip rpt-footer-chip-red"><i class="ph ph-warning-circle"></i>Total Overdue: <span id="caFooterTotal"></span></span>
                             </div>
                         </div>
                     </div>

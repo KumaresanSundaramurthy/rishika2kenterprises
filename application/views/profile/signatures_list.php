@@ -1,16 +1,16 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <?php if (empty($signatures)): ?>
     <div class="text-center py-5">
         <div class="mb-3">
             <div style="width:72px;height:72px;background:#f0f4ff;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;">
-                <i class="bx bx-pen" style="font-size:2rem;color:#696cff;"></i>
+                <i class="ph ph-pen" style="font-size:2rem;color:#696cff;"></i>
             </div>
         </div>
         <h6 class="text-muted mb-1">No signatures yet</h6>
         <p class="text-muted small mb-3">Add a signature by uploading an image or drawing it on a canvas.</p>
         <button class="btn btn-primary btn-sm" id="btnAddSigEmpty">
-            <i class="bx bx-plus me-1"></i>Add Signature
+            <i class="ph ph-plus me-1"></i>Add Signature
         </button>
     </div>
 <?php else: ?>
@@ -34,12 +34,12 @@
                     <div class="d-flex align-items-center justify-content-between mb-2">
                         <div class="d-flex align-items-center gap-2">
                             <span class="badge <?php echo $isDraw ? 'bg-label-info' : 'bg-label-secondary'; ?>" style="font-size:var(--r2k-text-xs);">
-                                <i class="bx <?php echo $isDraw ? 'bx-pencil' : 'bx-image'; ?> me-1"></i>
+                                <i class="ph <?php echo $isDraw ? 'ph-note-pencil' : 'ph-image'; ?> me-1"></i>
                                 <?php echo $isDraw ? 'Drawn' : 'Uploaded'; ?>
                             </span>
                             <?php if ($isDefault): ?>
                             <span class="badge bg-label-primary" style="font-size:var(--r2k-text-xs);">
-                                <i class="bx bx-star me-1"></i>Default
+                                <i class="ph ph-star me-1"></i>Default
                             </span>
                             <?php endif; ?>
                         </div>
@@ -48,7 +48,7 @@
                             <button class="btn btn-icon btn-sm text-warning setDefaultSigBtn"
                                     data-uid="<?php echo (int)$sig->SignatureUID; ?>"
                                     title="Set as default">
-                                <i class="bx bx-star"></i>
+                                <i class="ph ph-star"></i>
                             </button>
                             <?php endif; ?>
                             <button class="btn btn-icon btn-sm text-primary editSigBtn"
@@ -57,13 +57,13 @@
                                     data-type="<?php echo htmlspecialchars($sig->SignatureType ?? 'Upload'); ?>"
                                     data-imgsrc="<?php echo htmlspecialchars($imgSrc); ?>"
                                     title="Edit">
-                                <i class="bx bx-edit"></i>
+                                <i class="ph ph-note-pencil"></i>
                             </button>
                             <button class="btn btn-icon btn-sm text-danger deleteSigBtn"
                                     data-uid="<?php echo (int)$sig->SignatureUID; ?>"
                                     data-label="<?php echo htmlspecialchars($sig->Label ?? 'this signature'); ?>"
                                     title="Delete">
-                                <i class="bx bx-trash"></i>
+                                <i class="ph ph-trash"></i>
                             </button>
                         </div>
                     </div>
@@ -76,7 +76,7 @@
                              alt="Signature"
                              style="max-width:100%;max-height:80px;object-fit:contain;" />
                         <?php else: ?>
-                        <span class="text-muted small"><i class="bx bx-image-alt me-1"></i>No preview</span>
+                        <span class="text-muted small"><i class="ph ph-image me-1"></i>No preview</span>
                         <?php endif; ?>
                     </div>
                 </div>
@@ -99,12 +99,12 @@
                             </div>
                         </div>
                         <?php if ($isDefault): ?>
-                        <span class="text-primary small"><i class="bx bx-star-filled me-1"></i>Default</span>
+                        <span class="text-primary small"><i class="ph ph-star-fill me-1"></i>Default</span>
                         <?php else: ?>
                         <button class="btn btn-sm btn-link text-muted p-0 setDefaultSigBtn"
                                 data-uid="<?php echo (int)$sig->SignatureUID; ?>"
                                 title="Set as default">
-                            <i class="bx bx-star me-1"></i>
+                            <i class="ph ph-star me-1"></i>
                             <span style="font-size:var(--r2k-text-78);">Set Default</span>
                         </button>
                         <?php endif; ?>

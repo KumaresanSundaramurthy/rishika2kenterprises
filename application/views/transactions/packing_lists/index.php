@@ -18,7 +18,7 @@ $this->load->view('common/transactions/header'); ?>
                 <div class="apex-stats-strip">
                     <div class="apex-stat-item active" style="--stat-color:#696cff;">
                         <div class="apex-stat-icon" style="background:#eef2ff;">
-                            <i class="bx bx-list-ul" style="color:#696cff;"></i>
+                            <i class="ph ph-list" style="color:#696cff;"></i>
                         </div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Total Packing Lists</div>
@@ -35,13 +35,13 @@ $this->load->view('common/transactions/header'); ?>
                         <!-- Filter row -->
                         <div class="apex-filter-row">
                             <div class="r2k-search-wrap">
-                                <i class="bx bx-search r2k-si"></i>
+                                <i class="ph ph-magnifying-glass r2k-si"></i>
                                 <input type="text" id="plSearch" placeholder="PL # or party or transporter...">
-                                <i class="bx bx-x r2k-clear d-none"></i>
+                                <i class="ph ph-x r2k-clear d-none"></i>
                             </div>
                             <div class="apex-filter-spacer"></div>
                             <a href="javascript:void(0);" class="apex-filter-btn pageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('page_refresh', 'Page Refresh'); ?>">
-                                <i class="bx bx-refresh"></i>
+                                <i class="ph ph-arrows-clockwise"></i>
                             </a>
                         </div>
 

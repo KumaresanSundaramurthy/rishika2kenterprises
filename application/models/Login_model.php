@@ -199,7 +199,7 @@ class Login_model extends CI_Model {
                 return $this->EndReturnData;
             }
 
-            $this->ReadDb->select('RMM.RoleMainMenuUID, RMM.MainMenuUID, MainMenu.Name as MainMenuName, MainMenu.Icon as MainMenuIcons, MainMenu.IsDirectLink, MainMenu.DirectUrl, RMM.Sorting, RMM.CanView');
+            $this->ReadDb->select('RMM.RoleMainMenuUID, RMM.MainMenuUID, MainMenu.Name as MainMenuName, MainMenu.PhosphorIcon as MainMenuPhosphorIcon, MainMenu.IsDirectLink, MainMenu.DirectUrl, RMM.Sorting, RMM.CanView');
             $this->ReadDb->from('UserRole.RoleMainMenusTbl as RMM');
             $this->ReadDb->join('Modules.MainMenusTbl as MainMenu', 'MainMenu.MainMenuUID = RMM.MainMenuUID', 'left');
             $this->ReadDb->where('RMM.RoleUID', $RoleUID);
@@ -246,7 +246,7 @@ class Login_model extends CI_Model {
                 return $this->EndReturnData;
             }
 
-            $this->ReadDb->select("RSM.RoleSubMenuUID, Sub.MainMenuUID, RSM.SubMenuUID, Sub.Name as SubMenuName, Sub.UrlPath, Sub.ParentSubMenuUID, Sub.IsParent, Sub.Icon as SubMenuIcon, COALESCE(Mod.ControllerName, '') as ControllerName, RSM.Sorting, RSM.CanView");
+            $this->ReadDb->select("RSM.RoleSubMenuUID, Sub.MainMenuUID, RSM.SubMenuUID, Sub.Name as SubMenuName, Sub.UrlPath, Sub.ParentSubMenuUID, Sub.IsParent, Sub.PhosphorIcon as SubMenuPhosphorIcon, COALESCE(Mod.ControllerName, '') as ControllerName, RSM.Sorting, RSM.CanView");
             $this->ReadDb->from('UserRole.RoleSubMenusTbl as RSM');
             $this->ReadDb->join('Modules.SubMenusTbl Sub', 'Sub.SubMenuUID = RSM.SubMenuUID AND Sub.IsDeleted = 0');
             $this->ReadDb->join('Modules.ModuleTbl Mod', 'Mod.ModuleUID = Sub.ModuleUID AND Mod.IsDeleted = 0', 'left');
@@ -383,7 +383,7 @@ class Login_model extends CI_Model {
                 return $this->EndReturnData;
             }
 
-            $this->ReadDb->select('Module.ModuleUID as ModuleUID, Module.Name as Name, Module.DisplayName as DisplayName, Module.Description as Description, Module.Icon as Icon, Module.IconBg as IconBg, Module.IconColor as IconColor, Module.ControllerName as ControllerName');
+            $this->ReadDb->select('Module.ModuleUID as ModuleUID, Module.Name as Name, Module.DisplayName as DisplayName, Module.Description as Description, Module.PhosphorIcon as PhosphorIcon, Module.IconBg as IconBg, Module.IconColor as IconColor, Module.ControllerName as ControllerName');
             $this->ReadDb->from('Modules.ModuleTbl as Module');
             $this->ReadDb->where('Module.IsDeleted', 0);
             $this->ReadDb->where('Module.IsActive', 1);

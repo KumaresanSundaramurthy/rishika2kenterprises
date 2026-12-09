@@ -1,4 +1,4 @@
-window._r2kSimpleOverlay = true;
+﻿window._r2kSimpleOverlay = true;
 
 var _prodPageRefreshing = false;
 
@@ -340,8 +340,8 @@ function updateProductStats(stats) {
     var s = stats;
     // Total / Active / Inactive
     $('.stat-all .trans-stat-count').text(Number(s.TotalProducts || 0).toLocaleString());
-    $('.stat-all .trans-stat-amount .text-success').html('<i class="bx bx-check-circle"></i> ' + Number(s.ActiveCount || 0).toLocaleString() + ' Active');
-    $('.stat-all .trans-stat-amount .text-danger').html('<i class="bx bx-x-circle"></i> ' + Number(s.InActiveCount || 0).toLocaleString() + ' In-Active');
+    $('.stat-all .trans-stat-amount .text-success').html('<i class="ph ph-check-circle"></i> ' + Number(s.ActiveCount || 0).toLocaleString() + ' Active');
+    $('.stat-all .trans-stat-amount .text-danger').html('<i class="ph ph-x-circle"></i> ' + Number(s.InActiveCount || 0).toLocaleString() + ' In-Active');
     // Stock Value
     $('.stat-paid .trans-stat-count').text(currencySymbol + ' ' + parseFloat(s.TotalStockValue || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
     // Added
@@ -1286,7 +1286,7 @@ function refreshSearchStorage($this) {
 function _buildStorageFilterHtml(storages) {
     if (!storages.length) {
         return '<div class="d-flex flex-column justify-content-center align-items-center text-muted" style="height:100%;">'
-             + '<i class="bx bx-info-circle fs-2 mb-2"></i><span>No record found</span></div>';
+             + '<i class="ph ph-info fs-2 mb-2"></i><span>No record found</span></div>';
     }
     var esc  = function (s) { return $('<div>').text(s == null ? '' : String(s)).html(); };
     var list = storages.map(function (s) {
@@ -1296,7 +1296,7 @@ function _buildStorageFilterHtml(storages) {
     }).join('');
     return '<div class="d-flex align-items-center mb-2">'
          +   '<input type="text" id="storageSearch" class="form-control form-control-sm me-2" style="width:95%;" placeholder="Search storage...">'
-         +   '<button type="button" class="btn btn-outline-success" data-toggle="tooltip" title="Load All Data" onclick="refreshSearchStorage(this)"><i class="bx bx-refresh"></i></button>'
+         +   '<button type="button" class="btn btn-outline-success" data-toggle="tooltip" title="Load All Data" onclick="refreshSearchStorage(this)"><i class="ph ph-arrows-clockwise"></i></button>'
          + '</div>'
          + '<div class="form-check mb-2"><label class="form-check-label w-100 d-flex align-items-center">'
          +   '<input type="checkbox" class="form-check-input me-2 my-1" id="selectAllStorage" onchange="toggleAllStorage(this)">'
@@ -1430,17 +1430,17 @@ function _attachRender(entityType) {
 
     // Zone text changes contextually — zone itself never hides
     if (total === 0) {
-        if (icon)  { icon.className = 'bx bx-image-add'; icon.style.color = '#9ca3af'; }
+        if (icon)  { icon.className = 'ph ph-image-square-plus'; icon.style.color = '#9ca3af'; }
         if (label) label.textContent = 'Drag & drop images';
         if (hint)  hint.textContent  = 'JPG, GIF or PNG · Max ' + cfg.maxFiles + ' · ' + cfg.maxTotalMB + ' MB total';
         list.style.display = 'none';
         return;
     } else if (remaining > 0) {
-        if (icon)  { icon.className = 'bx bx-plus'; icon.style.color = '#6366f1'; }
+        if (icon)  { icon.className = 'ph ph-plus'; icon.style.color = '#6366f1'; }
         if (label) label.textContent = 'Add more images';
         if (hint)  hint.textContent  = remaining + ' slot' + (remaining > 1 ? 's' : '') + ' remaining';
     } else {
-        if (icon)  { icon.className = 'bx bx-check-circle'; icon.style.color = '#10b981'; }
+        if (icon)  { icon.className = 'ph ph-check-circle'; icon.style.color = '#10b981'; }
         if (label) label.textContent = 'Maximum reached';
         if (hint)  hint.textContent  = cfg.maxFiles + ' of ' + cfg.maxFiles + ' images added';
     }
@@ -1497,7 +1497,7 @@ function _attachRender(entityType) {
         btn.className = 'attach-remove';
         btn.type  = 'button';
         btn.title = deleted ? 'Undo remove' : 'Remove';
-        btn.innerHTML = deleted ? '<i class="bx bx-undo"></i>' : '<i class="bx bx-x"></i>';
+        btn.innerHTML = deleted ? '<i class="ph ph-arrow-counter-clockwise"></i>' : '<i class="ph ph-x"></i>';
         if (deleted) {
             (function(et, uid){ btn.addEventListener('click', function(e){ e.stopPropagation(); _attachUndoDelete(et, uid); }); })(entityType, att.AttachUID);
         } else {
@@ -1534,7 +1534,7 @@ function _attachRender(entityType) {
         btn.className = 'attach-remove';
         btn.type  = 'button';
         btn.title = 'Remove';
-        btn.innerHTML = '<i class="bx bx-x"></i>';
+        btn.innerHTML = '<i class="ph ph-x"></i>';
         (function(et, i){ btn.addEventListener('click', function(e){ e.stopPropagation(); _attachRemoveNew(et, i); }); })(entityType, idx);
         item.appendChild(btn);
         list.appendChild(item);
@@ -1643,16 +1643,16 @@ function generateProductsHtml(data, serialStart, isGroup) {
     if (!data || !data.length) {
         var _emptyHtml = isGroup
             ? '<div class="r2k-list-empty"><div class="r2k-list-empty-inner">' +
-                '<div class="r2k-empty-icon icon-warning"><i class="bx bx-git-merge"></i></div>' +
+                '<div class="r2k-empty-icon icon-warning"><i class="ph ph-git-merge"></i></div>' +
                 '<div class="r2k-empty-title">No combo groups yet</div>' +
                 '<div class="r2k-empty-sub">Bundle two or more products into a combo and sell them together at a single price.</div>' +
-                '<a href="javascript:void(0);" class="btn btn-primary px-4" id="NewComboItemEmpty"><i class="bx bx-plus me-1"></i> Create Combo</a>' +
+                '<a href="javascript:void(0);" class="btn btn-primary px-4" id="NewComboItemEmpty"><i class="ph ph-plus me-1"></i> Create Combo</a>' +
                 '</div></div>'
             : '<div class="r2k-list-empty"><div class="r2k-list-empty-inner">' +
-                '<div class="r2k-empty-icon icon-primary"><i class="bx bx-cube-alt"></i></div>' +
+                '<div class="r2k-empty-icon icon-primary"><i class="ph ph-cube"></i></div>' +
                 '<div class="r2k-empty-title">Your product catalog is empty</div>' +
                 '<div class="r2k-empty-sub">Add products to start tracking inventory, prices and stock — everything managed in one place.</div>' +
-                '<a href="javascript:void(0);" class="btn btn-primary px-4 addItem"><i class="bx bx-plus me-1"></i> Add First Product</a>' +
+                '<a href="javascript:void(0);" class="btn btn-primary px-4 addItem"><i class="ph ph-plus me-1"></i> Add First Product</a>' +
                 '</div></div>';
         return '<tr class="r2k-empty-row"><td colspan="' + colspan + '">' + _emptyHtml + '</td></tr>';
     }
@@ -1697,28 +1697,28 @@ function generateProductsHtml(data, serialStart, isGroup) {
             + '<td><div class="form-check form-check-inline"><input class="form-check-input table-chkbox productsCheck" type="checkbox" value="' + uid + '"></div></td>'
             + '<td class="' + (showSno ? '' : 'd-none') + '"><span class="text-muted" style="font-size:var(--r2k-text-78);">' + sno + '</span></td>'
             + '<td><div class="d-flex align-items-center gap-2">'
-            + (isCombo ? '<button type="button" class="btn btn-icon btn-sm text-warning ComboExpandBtn p-0 me-1" data-uid="' + uid + '" data-loaded="0" title="View Components"><i class="bx bx-chevron-right fs-5"></i></button>' : '<span style="display:inline-block;"></span>')
+            + (isCombo ? '<button type="button" class="btn btn-icon btn-sm text-warning ComboExpandBtn p-0 me-1" data-uid="' + uid + '" data-loaded="0" title="View Components"><i class="ph ph-caret-right fs-5"></i></button>' : '<span style="display:inline-block;"></span>')
             + '<div class="avatar avatar-sm me-2">' + avatarHtml + '</div>'
             + '<div><a href="javascript:void(0);" class="prod-profile-link r2k-profile-link text-dark fw-semibold text-decoration-none" data-uid="' + uid + '" title="View Profile">' + name + '</a>' + comboBadge
-            + (hasVar ? '<i class="bx bx-grid-alt BrandStockModalBtn bsm-name-tag" data-uid="' + uid + '" data-name="' + iname + '" data-unit="' + _escHtml(r.PUShortName || '') + '" title="Variant stock breakdown"></i>' : '')
+            + (hasVar ? '<i class="ph ph-grid-four BrandStockModalBtn bsm-name-tag" data-uid="' + uid + '" data-name="' + iname + '" data-unit="' + _escHtml(r.PUShortName || '') + '" title="Variant stock breakdown"></i>' : '')
             + '<div class="d-flex align-items-center gap-2 mt-1 prod-item-meta">'
             + (!isGroup ? typeBadge : '') + (r.HSNSACCode ? '<span class="prod-hsn-code">' + hsn + '</span>' : '')
-            + (!isCombo && r.PartNumber ? '<button type="button" class="btn p-0 border-0 bg-transparent BarcodeOnlyBtn" ' + bcAttrs + ' title="Print Barcode — ' + pn + '"><i class="bx bx-barcode text-primary" style="font-size:1.35rem;vertical-align:middle;"></i></button><button type="button" class="btn p-0 border-0 bg-transparent QROnlyBtn" ' + bcAttrs + ' title="Print QR Code — ' + pn + '"><i class="bx bx-qr text-info" style="font-size:1.1rem;vertical-align:middle;"></i></button>' : '')
+            + (!isCombo && r.PartNumber ? '<button type="button" class="btn p-0 border-0 bg-transparent BarcodeOnlyBtn" ' + bcAttrs + ' title="Print Barcode — ' + pn + '"><i class="ph ph-barcode text-primary" style="font-size:1.35rem;vertical-align:middle;"></i></button><button type="button" class="btn p-0 border-0 bg-transparent QROnlyBtn" ' + bcAttrs + ' title="Print QR Code — ' + pn + '"><i class="ph ph-qr-code text-info" style="font-size:1.1rem;vertical-align:middle;"></i></button>' : '')
             + '</div></div></div></td>'
-            + '<td><div class="dropdown d-inline-block"><span class="badge ' + (isActive ? 'bg-label-success' : 'bg-label-danger') + ' cursor-pointer" style="font-size:var(--r2k-text-xs);" data-bs-toggle="dropdown">' + (isActive ? 'Active' : 'In-Active') + '<i class="bx bx-chevron-down" style="font-size:var(--r2k-text-65);"></i></span><ul class="dropdown-menu r2k-action-menu"><li><button class="dropdown-item prod-status-toggle" data-uid="' + uid + '" data-newstatus="' + (isActive ? 0 : 1) + '">' + (isActive ? '<i class="bx bx-x-circle me-2 text-danger"></i>Mark In-Active' : '<i class="bx bx-check-circle me-2 text-success"></i>Mark Active') + '</button></li></ul></div></td>'
+            + '<td><div class="dropdown d-inline-block"><span class="badge ' + (isActive ? 'bg-label-success' : 'bg-label-danger') + ' cursor-pointer" style="font-size:var(--r2k-text-xs);" data-bs-toggle="dropdown">' + (isActive ? 'Active' : 'In-Active') + '<i class="ph ph-caret-down" style="font-size:var(--r2k-text-65);"></i></span><ul class="dropdown-menu r2k-action-menu"><li><button class="dropdown-item prod-status-toggle" data-uid="' + uid + '" data-newstatus="' + (isActive ? 0 : 1) + '">' + (isActive ? '<i class="ph ph-x-circle me-2 text-danger"></i>Mark In-Active' : '<i class="ph ph-check-circle me-2 text-success"></i>Mark Active') + '</button></li></ul></div></td>'
             + '<td>' + (isGroup ? _escHtml(r.PUShortName || '—') : _escHtml(r.CategoryName || '—')) + '</td>'
             + (!isGroup ? '<td>' + qtyHtml + '</td>' : '')
             + '<td>' + (r.MRP && parseFloat(r.MRP) > 0 ? '<div class="text-muted" style="font-size:var(--r2k-text-md);">' + sym + ' ' + _prodFmtNum(r.MRP) + '</div>' : '<span class="text-muted">—</span>') + '</td>'
             + '<td><div class="text-dark fw-semibold">' + sym + ' ' + _prodFmtNum(r.SellingPrice) + '</div>' + selTaxStr + '</td>'
             + (!isGroup ? '<td>' + (isCombo ? '<span class="text-muted">—</span>' : '<div class="text-dark fw-semibold">' + sym + ' ' + _prodFmtNum(r.PurchasePrice) + '</div>' + purTaxStr) + '</td>' : '')
             + '<td>' + _prodDateCell(r.UpdatedOn, r.UpdatedBy) + '</td>'
-            + '<td><div class="d-flex align-items-center justify-content-center gap-1"><a href="javascript:void(0);" class="btn btn-icon btn-sm text-warning EditProduct" data-uid="' + uid + '" data-iscomposite="' + (isCombo ? 1 : 0) + '" title="Edit"><i class="bx bx-edit"></i></a><div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bx bx-dots-vertical-rounded fs-5"></i></button><ul class="dropdown-menu dropdown-menu-end r2k-action-menu">'
-            + (!isCombo && r.PartNumber ? '<li><span class="dropdown-header text-uppercase" style="font-size:var(--r2k-text-xs);letter-spacing:.4px;color:#adb5bd;padding:4px 12px 2px;">Print Label</span></li><li><button class="dropdown-item BarcodeOnlyBtn" ' + bcAttrs + '><i class="bx bx-barcode me-2 text-primary"></i>Print Barcode</button></li><li><button class="dropdown-item QROnlyBtn" ' + bcAttrs + '><i class="bx bx-qr me-2 text-info"></i>Print QR Code</button></li><li><hr class="dropdown-divider my-1"></li>' : '')
-            + '<li><button class="dropdown-item CloneProduct" data-uid="' + uid + '"><i class="bx bx-copy me-2 text-secondary"></i>Clone</button></li><li><hr class="dropdown-divider my-1"></li><li><button class="dropdown-item text-danger DeleteProduct" data-productuid="' + uid + '"><i class="bx bx-trash me-2"></i>Delete</button></li></ul></div></div></td>'
+            + '<td><div class="d-flex align-items-center justify-content-center gap-1"><a href="javascript:void(0);" class="btn btn-icon btn-sm text-warning EditProduct" data-uid="' + uid + '" data-iscomposite="' + (isCombo ? 1 : 0) + '" title="Edit"><i class="ph ph-note-pencil"></i></a><div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-dots-three-vertical fs-5"></i></button><ul class="dropdown-menu dropdown-menu-end r2k-action-menu">'
+            + (!isCombo && r.PartNumber ? '<li><span class="dropdown-header text-uppercase" style="font-size:var(--r2k-text-xs);letter-spacing:.4px;color:#adb5bd;padding:4px 12px 2px;">Print Label</span></li><li><button class="dropdown-item BarcodeOnlyBtn" ' + bcAttrs + '><i class="ph ph-barcode me-2 text-primary"></i>Print Barcode</button></li><li><button class="dropdown-item QROnlyBtn" ' + bcAttrs + '><i class="ph ph-qr-code me-2 text-info"></i>Print QR Code</button></li><li><hr class="dropdown-divider my-1"></li>' : '')
+            + '<li><button class="dropdown-item CloneProduct" data-uid="' + uid + '"><i class="ph ph-copy me-2 text-secondary"></i>Clone</button></li><li><hr class="dropdown-divider my-1"></li><li><button class="dropdown-item text-danger DeleteProduct" data-productuid="' + uid + '"><i class="ph ph-trash me-2"></i>Delete</button></li></ul></div></div></td>'
             + '</tr>';
 
         if (isCombo) {
-            html += '<tr id="combo-bom-row-' + uid + '" class="d-none combo-bom-row"><td colspan="' + colspan + '" class="p-0"><div class="combo-bom-content px-3 py-0" style="border-left:4px solid #fd7e14;background:linear-gradient(to right,rgba(253,126,20,.06),transparent 60%);"><div class="combo-bom-loading text-muted small py-2 ps-1"><i class="bx bx-loader-alt bx-spin me-1"></i> Loading components...</div></div></td></tr>';
+            html += '<tr id="combo-bom-row-' + uid + '" class="d-none combo-bom-row"><td colspan="' + colspan + '" class="p-0"><div class="combo-bom-content px-3 py-0" style="border-left:4px solid #fd7e14;background:linear-gradient(to right,rgba(253,126,20,.06),transparent 60%);"><div class="combo-bom-loading text-muted small py-2 ps-1"><i class="ph ph-spinner-gap ph-spin me-1"></i> Loading components...</div></div></td></tr>';
         }
     });
     return html;
@@ -1734,10 +1734,10 @@ function generateCategoriesHtml(data, serialStart) {
     var showSno = $(CatgTable).find('thead .table-serialno').is(':not(.d-none)');
     if (!data || !data.length) {
         return '<tr class="r2k-empty-row"><td colspan="6"><div class="r2k-list-empty"><div class="r2k-list-empty-inner">' +
-            '<div class="r2k-empty-icon icon-info"><i class="bx bx-category"></i></div>' +
+            '<div class="r2k-empty-icon icon-info"><i class="ph ph-squares-four"></i></div>' +
             '<div class="r2k-empty-title">No categories created yet</div>' +
             '<div class="r2k-empty-sub">Organise products into categories to make browsing and filtering faster for your team.</div>' +
-            '<a href="javascript:void(0);" class="btn btn-primary px-4 addCategory"><i class="bx bx-plus me-1"></i> Add Category</a>' +
+            '<a href="javascript:void(0);" class="btn btn-primary px-4 addCategory"><i class="ph ph-plus me-1"></i> Add Category</a>' +
             '</div></div></td></tr>';
     }
     var html = '';
@@ -1761,8 +1761,8 @@ function generateCategoriesHtml(data, serialStart) {
             + '<td>' + (prodCount > 0 ? '<a href="javascript:void(0);" class="badge bg-label-primary catg-prod-count-btn" data-catguid="' + uid + '" data-catgname="' + _escHtml(r.Name) + '" title="View products in this category">' + prodCount + ' item' + (prodCount > 1 ? 's' : '') + '</a>' : '<span class="text-muted small">—</span>') + '</td>'
             + '<td>' + _prodDateCell(r.UpdatedOn, r.UpdatedBy) + '</td>'
             + '<td class="text-center align-middle"><div class="d-flex align-items-center justify-content-center gap-1">'
-            + '<a href="javascript:void(0);" class="btn btn-icon btn-sm text-warning editCategory" data-uid="' + uid + '" data-name="' + nameB64 + '" data-description="' + descB64 + '" data-attachments="' + _escHtml(r.AttachmentsJson || '[]') + '" title="Edit"><i class="bx bx-edit"></i></a>'
-            + '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bx bx-dots-vertical-rounded fs-5"></i></button><ul class="dropdown-menu dropdown-menu-end shadow-sm" style="font-size:var(--r2k-text-82);min-width:160px;"><li><button class="dropdown-item text-danger DeleteCategory" data-categoryuid="' + uid + '" data-productcount="' + prodCount + '" data-categoryname="' + _escHtml(r.Name) + '"><i class="bx bx-trash me-2"></i>Delete</button></li></ul></div></div></td>'
+            + '<a href="javascript:void(0);" class="btn btn-icon btn-sm text-warning editCategory" data-uid="' + uid + '" data-name="' + nameB64 + '" data-description="' + descB64 + '" data-attachments="' + _escHtml(r.AttachmentsJson || '[]') + '" title="Edit"><i class="ph ph-note-pencil"></i></a>'
+            + '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-dots-three-vertical fs-5"></i></button><ul class="dropdown-menu dropdown-menu-end shadow-sm" style="font-size:var(--r2k-text-82);min-width:160px;"><li><button class="dropdown-item text-danger DeleteCategory" data-categoryuid="' + uid + '" data-productcount="' + prodCount + '" data-categoryname="' + _escHtml(r.Name) + '"><i class="ph ph-trash me-2"></i>Delete</button></li></ul></div></div></td>'
             + '</tr>';
     });
     return html;
@@ -1778,10 +1778,10 @@ function generateBrandsHtml(data, serialStart) {
     var showSno = $(BrandTable).find('thead .table-serialno').is(':not(.d-none)');
     if (!data || !data.length) {
         return '<tr class="r2k-empty-row"><td colspan="6"><div class="r2k-list-empty"><div class="r2k-list-empty-inner">' +
-            '<div class="r2k-empty-icon icon-secondary"><i class="bx bx-purchase-tag"></i></div>' +
+            '<div class="r2k-empty-icon icon-secondary"><i class="ph ph-tag"></i></div>' +
             '<div class="r2k-empty-title">No brands added yet</div>' +
             '<div class="r2k-empty-sub">Link products to their brands or manufacturers to build a cleaner, well-organised catalog.</div>' +
-            '<a href="javascript:void(0);" class="btn btn-primary px-4 addBrand"><i class="bx bx-plus me-1"></i> Add Brand</a>' +
+            '<a href="javascript:void(0);" class="btn btn-primary px-4 addBrand"><i class="ph ph-plus me-1"></i> Add Brand</a>' +
             '</div></div></td></tr>';
     }
     var html = '';
@@ -1806,8 +1806,8 @@ function generateBrandsHtml(data, serialStart) {
             + '<td>' + (prodCount > 0 ? '<span class="badge bg-label-primary">' + prodCount + ' item' + (prodCount > 1 ? 's' : '') + '</span>' : '<span class="text-muted small">—</span>') + '</td>'
             + '<td>' + _prodDateCell(r.UpdatedOn, r.UpdatedBy) + '</td>'
             + '<td class="text-center align-middle"><div class="d-flex align-items-center justify-content-center gap-1">'
-            + '<a href="javascript:void(0);" class="btn btn-icon btn-sm text-warning editBrand" data-uid="' + uid + '" data-name="' + nameB64 + '" data-code="' + codeB64 + '" data-description="' + descB64 + '" data-attachments="' + _escHtml(r.AttachmentsJson || '[]') + '" title="Edit"><i class="bx bx-edit"></i></a>'
-            + '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bx bx-dots-vertical-rounded fs-5"></i></button><ul class="dropdown-menu dropdown-menu-end shadow-sm r2k-actions-menu"><li><button class="dropdown-item text-danger DeleteBrand" data-branduid="' + uid + '" data-productcount="' + prodCount + '" data-brandname="' + _escHtml(r.BrandName) + '"><i class="bx bx-trash me-2"></i>Delete</button></li></ul></div></div></td>'
+            + '<a href="javascript:void(0);" class="btn btn-icon btn-sm text-warning editBrand" data-uid="' + uid + '" data-name="' + nameB64 + '" data-code="' + codeB64 + '" data-description="' + descB64 + '" data-attachments="' + _escHtml(r.AttachmentsJson || '[]') + '" title="Edit"><i class="ph ph-note-pencil"></i></a>'
+            + '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-dots-three-vertical fs-5"></i></button><ul class="dropdown-menu dropdown-menu-end shadow-sm r2k-actions-menu"><li><button class="dropdown-item text-danger DeleteBrand" data-branduid="' + uid + '" data-productcount="' + prodCount + '" data-brandname="' + _escHtml(r.BrandName) + '"><i class="ph ph-trash me-2"></i>Delete</button></li></ul></div></div></td>'
             + '</tr>';
     });
     return html;
@@ -1841,10 +1841,10 @@ function generateSizesHtml(data, serialStart) {
     var showSno = $(SizeTable).find('thead .table-serialno').is(':not(.d-none)');
     if (!data || !data.length) {
         return '<tr class="r2k-empty-row"><td colspan="7"><div class="r2k-list-empty"><div class="r2k-list-empty-inner">' +
-            '<div class="r2k-empty-icon icon-success"><i class="bx bx-ruler"></i></div>' +
+            '<div class="r2k-empty-icon icon-success"><i class="ph ph-ruler"></i></div>' +
             '<div class="r2k-empty-title">No sizes defined</div>' +
             '<div class="r2k-empty-sub">Define sizes like S, M, L or custom dimensions to manage product variants with ease.</div>' +
-            '<a href="javascript:void(0);" class="btn btn-primary px-4 addSize"><i class="bx bx-plus me-1"></i> Add Size</a>' +
+            '<a href="javascript:void(0);" class="btn btn-primary px-4 addSize"><i class="ph ph-plus me-1"></i> Add Size</a>' +
             '</div></div></td></tr>';
     }
     var html = '';
@@ -1866,8 +1866,8 @@ function generateSizesHtml(data, serialStart) {
             + '<td>' + (prodCount > 0 ? '<span class="badge bg-label-primary">' + prodCount + ' item' + (prodCount > 1 ? 's' : '') + '</span>' : '<span class="text-muted small">—</span>') + '</td>'
             + '<td>' + _prodDateCell(r.UpdatedOn, r.UpdatedBy) + '</td>'
             + '<td class="text-center align-middle"><div class="d-flex align-items-center justify-content-center gap-1">'
-            + '<a href="javascript:void(0);" class="btn btn-icon btn-sm text-warning editSize" data-uid="' + uid + '" data-name="' + nameB64 + '" data-code="' + codeB64 + '" data-description="' + descB64 + '" data-length="' + (parseFloat(r.Length)||0) + '" data-width="' + (parseFloat(r.Width)||0) + '" data-height="' + (parseFloat(r.Height)||0) + '" data-depth="' + (parseFloat(r.Depth)||0) + '" data-diameter="' + (parseFloat(r.Diameter)||0) + '" data-thickness="' + (parseFloat(r.Thickness)||0) + '" data-weight="' + (parseFloat(r.Weight)||0) + '" data-dimensionuom="' + _escHtml(r.DimensionUOM||'') + '" data-weightuom="' + _escHtml(r.WeightUOM||'') + '" title="Edit"><i class="bx bx-edit"></i></a>'
-            + '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bx bx-dots-vertical-rounded fs-5"></i></button><ul class="dropdown-menu dropdown-menu-end shadow-sm r2k-actions-menu"><li><button class="dropdown-item text-danger DeleteSize" data-sizeuid="' + uid + '" data-productcount="' + prodCount + '" data-sizename="' + _escHtml(r.SizeName) + '"><i class="bx bx-trash me-2"></i>Delete</button></li></ul></div></div></td>'
+            + '<a href="javascript:void(0);" class="btn btn-icon btn-sm text-warning editSize" data-uid="' + uid + '" data-name="' + nameB64 + '" data-code="' + codeB64 + '" data-description="' + descB64 + '" data-length="' + (parseFloat(r.Length)||0) + '" data-width="' + (parseFloat(r.Width)||0) + '" data-height="' + (parseFloat(r.Height)||0) + '" data-depth="' + (parseFloat(r.Depth)||0) + '" data-diameter="' + (parseFloat(r.Diameter)||0) + '" data-thickness="' + (parseFloat(r.Thickness)||0) + '" data-weight="' + (parseFloat(r.Weight)||0) + '" data-dimensionuom="' + _escHtml(r.DimensionUOM||'') + '" data-weightuom="' + _escHtml(r.WeightUOM||'') + '" title="Edit"><i class="ph ph-note-pencil"></i></a>'
+            + '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-dots-three-vertical fs-5"></i></button><ul class="dropdown-menu dropdown-menu-end shadow-sm r2k-actions-menu"><li><button class="dropdown-item text-danger DeleteSize" data-sizeuid="' + uid + '" data-productcount="' + prodCount + '" data-sizename="' + _escHtml(r.SizeName) + '"><i class="ph ph-trash me-2"></i>Delete</button></li></ul></div></div></td>'
             + '</tr>';
     });
     return html;
@@ -1883,10 +1883,10 @@ function generatePriceListHtml(data, serialStart) {
     var showSno = $(PLTable).find('thead .table-serialno').is(':not(.d-none)');
     if (!data || !data.length) {
         return '<tr class="r2k-empty-row"><td colspan="10"><div class="r2k-list-empty"><div class="r2k-list-empty-inner">' +
-            '<div class="r2k-empty-icon icon-primary"><i class="bx bx-purchase-tag"></i></div>' +
+            '<div class="r2k-empty-icon icon-primary"><i class="ph ph-tag"></i></div>' +
             '<div class="r2k-empty-title">No price lists created</div>' +
             '<div class="r2k-empty-sub">Create price lists to offer special rates to specific customers, groups, or your entire customer base.</div>' +
-            '<a href="javascript:void(0);" class="btn btn-primary px-4" id="NewPriceListEmpty"><i class="bx bx-plus me-1"></i> Create Price List</a>' +
+            '<a href="javascript:void(0);" class="btn btn-primary px-4" id="NewPriceListEmpty"><i class="ph ph-plus me-1"></i> Create Price List</a>' +
             '</div></div></td></tr>';
     }
     var _aLabels = { All: 'All Customers', Groups: 'Customer Groups', Customers: 'Specific Customers' };
@@ -1911,7 +1911,7 @@ function generatePriceListHtml(data, serialStart) {
             + '<td class="text-nowrap" style="font-size:var(--r2k-text-82);">' + (r.ValidTo   ? _prodFormatDate(r.ValidTo)   : '<span class="text-muted">No expiry</span>')   + '</td>'
             + '<td>' + (parseInt(r.Status,10) === 1 ? '<span class="badge bg-label-success" style="font-size:.74rem;">Active</span>' : '<span class="badge bg-label-danger" style="font-size:.74rem;">In-Active</span>') + '</td>'
             + '<td><div class="r2k-col-date">' + _escHtml(ts.formatted) + '</div>' + (ts.ago ? '<div class="r2k-col-date-ago">' + _escHtml(ts.ago) + '</div>' : '') + '<div class="text-muted r2k-col-date-by">by ' + _escHtml(r.UpdatedByName || r.UpdatedBy || '—') + '</div></td>'
-            + '<td class="text-center align-middle"><div class="d-flex align-items-center justify-content-center gap-1"><a href="javascript:void(0);" class="btn btn-icon btn-sm text-warning editPriceList" data-uid="' + uid + '" title="Edit"><i class="bx bx-edit"></i></a><div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bx bx-dots-vertical-rounded fs-5"></i></button><ul class="dropdown-menu dropdown-menu-end shadow-sm" style="font-size:var(--r2k-text-82);min-width:160px;"><li><button class="dropdown-item text-danger deletePriceList" data-uid="' + uid + '" data-name="' + _escHtml(r.Name) + '"><i class="bx bx-trash me-2"></i>Delete</button></li></ul></div></div></td>'
+            + '<td class="text-center align-middle"><div class="d-flex align-items-center justify-content-center gap-1"><a href="javascript:void(0);" class="btn btn-icon btn-sm text-warning editPriceList" data-uid="' + uid + '" title="Edit"><i class="ph ph-note-pencil"></i></a><div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-dots-three-vertical fs-5"></i></button><ul class="dropdown-menu dropdown-menu-end shadow-sm" style="font-size:var(--r2k-text-82);min-width:160px;"><li><button class="dropdown-item text-danger deletePriceList" data-uid="' + uid + '" data-name="' + _escHtml(r.Name) + '"><i class="ph ph-trash me-2"></i>Delete</button></li></ul></div></div></td>'
             + '</tr>';
     });
     return html;
@@ -1958,7 +1958,7 @@ function _bsmRender(res, unit) {
     if (res.Error || !res.Data || !res.Data.length) {
         $('#bsmList').html(
             '<div class="bsm-empty">' +
-            '<i class="bx bx-purchase-tag-x"></i>' +
+            '<i class="ph ph-tag-simple-x"></i>' +
             '<span>No variant stock recorded yet.<br>' +
             '<small>Set variant opening quantities when editing this product.</small></span>' +
             '</div>'
@@ -2055,7 +2055,7 @@ $(document).on('click', '.BrandStockModalBtn', function (e) {
     $('#bsmTotalOpen').text('—');
     $('#bsmTotalBar').css('--bsm-pct', '0%');
     $('#bsmList').html(
-        '<div class="bsm-loading"><i class="bx bx-loader-alt bx-spin me-2"></i>Loading variant stock…</div>'
+        '<div class="bsm-loading"><i class="ph ph-spinner-gap ph-spin me-2"></i>Loading variant stock…</div>'
     );
     $('#brandStockModal').modal('show');
 
@@ -2080,7 +2080,7 @@ $(document).on('click', '.BrandStockModalBtn', function (e) {
         error: function () {
             $('#bsmList').html(
                 '<div class="bsm-empty">' +
-                '<i class="bx bx-error-circle text-danger"></i>' +
+                '<i class="ph ph-warning-circle text-danger"></i>' +
                 '<span class="text-danger">Failed to load variant stock.</span>' +
                 '</div>'
             );

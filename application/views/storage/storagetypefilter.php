@@ -23,7 +23,7 @@
 <?php } else { ?>
     
     <div class="d-flex flex-column justify-content-center align-items-center text-muted" style="height:100%;">
-        <i class="bx bx-info-circle fs-2 mb-2"></i>
+        <i class="ph ph-info fs-2 mb-2"></i>
         <span>No record found</span>
     </div>
 

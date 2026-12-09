@@ -67,7 +67,7 @@
 
         if (!rows || rows.length === 0) {
             $tbody.html('<tr><td colspan="12"><div class="rpt-empty">' +
-                '<i class="bx bx-receipt"></i>' +
+                '<i class="ph ph-receipt"></i>' +
                 '<div class="rpt-empty-title">No data for this period</div>' +
                 '<div>Try changing the date range and applying again</div>' +
                 '</div></td></tr>');

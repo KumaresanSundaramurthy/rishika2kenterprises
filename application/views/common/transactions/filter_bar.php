@@ -54,8 +54,8 @@ $partyLabel = ($partyType === 'vendor') ? 'Vendor' : 'Customer';
                 data-bs-toggle="dropdown" data-bs-auto-close="outside"
                 aria-expanded="false">
             <span class="tfb-label">Status</span>
-            <i class="bx bx-x tfb-clear-x d-none" style="font-size:var(--r2k-text-md);margin-left:2px;"></i>
-            <i class="bx bx-chevron-down" style="font-size:var(--r2k-text-sm);"></i>
+            <i class="ph ph-x tfb-clear-x d-none" style="font-size:var(--r2k-text-md);margin-left:2px;"></i>
+            <i class="ph-caret-down" style="font-size:var(--r2k-text-sm);"></i>
         </button>
         <ul class="dropdown-menu shadow" style="min-width:160px;font-size:var(--r2k-text-82);">
             <li><a class="dropdown-item tfb-status-item" href="javascript:void(0);" data-val="Pending">
@@ -80,8 +80,8 @@ $partyLabel = ($partyType === 'vendor') ? 'Vendor' : 'Customer';
                 data-bs-toggle="dropdown" data-bs-auto-close="outside"
                 aria-expanded="false">
             <span class="tfb-label">Mode</span>
-            <i class="bx bx-x tfb-clear-x d-none" style="font-size:var(--r2k-text-md);margin-left:2px;"></i>
-            <i class="bx bx-chevron-down" style="font-size:var(--r2k-text-sm);"></i>
+            <i class="ph ph-x tfb-clear-x d-none" style="font-size:var(--r2k-text-md);margin-left:2px;"></i>
+            <i class="ph-caret-down" style="font-size:var(--r2k-text-sm);"></i>
         </button>
         <ul class="dropdown-menu shadow" style="min-width:160px;font-size:var(--r2k-text-82);">
             <?php foreach ($paymentTypes as $pt): ?>
@@ -103,10 +103,10 @@ $partyLabel = ($partyType === 'vendor') ? 'Vendor' : 'Customer';
                 data-default-label="<?php echo $partyLabel; ?>"
                 data-bs-toggle="dropdown" data-bs-auto-close="outside"
                 aria-expanded="false">
-            <i class="bx bx-user" style="font-size:var(--r2k-text-md);"></i>
+            <i class="ph ph-user" style="font-size:var(--r2k-text-md);"></i>
             <span class="tfb-label"><?php echo $partyLabel; ?></span>
-            <i class="bx bx-x tfb-clear-x d-none" style="font-size:var(--r2k-text-md);margin-left:2px;"></i>
-            <i class="bx bx-chevron-down" style="font-size:var(--r2k-text-sm);"></i>
+            <i class="ph ph-x tfb-clear-x d-none" style="font-size:var(--r2k-text-md);margin-left:2px;"></i>
+            <i class="ph-caret-down" style="font-size:var(--r2k-text-sm);"></i>
         </button>
         <div class="dropdown-menu shadow tfb-party-dropdown p-0" style="min-width:230px;font-size:var(--r2k-text-82);">
             <div class="p-2 border-bottom">
@@ -128,10 +128,10 @@ $partyLabel = ($partyType === 'vendor') ? 'Vendor' : 'Customer';
                 data-default-label="User"
                 data-bs-toggle="dropdown" data-bs-auto-close="outside"
                 aria-expanded="false">
-            <i class="bx bx-user-check" style="font-size:var(--r2k-text-md);"></i>
+            <i class="ph ph-user-check" style="font-size:var(--r2k-text-md);"></i>
             <span class="tfb-label">User</span>
-            <i class="bx bx-x tfb-clear-x d-none" style="font-size:var(--r2k-text-md);margin-left:2px;"></i>
-            <i class="bx bx-chevron-down" style="font-size:var(--r2k-text-sm);"></i>
+            <i class="ph ph-x tfb-clear-x d-none" style="font-size:var(--r2k-text-md);margin-left:2px;"></i>
+            <i class="ph-caret-down" style="font-size:var(--r2k-text-sm);"></i>
         </button>
         <ul class="dropdown-menu shadow" style="min-width:180px;font-size:var(--r2k-text-82);max-height:220px;overflow-y:auto;">
             <?php foreach ($orgUsers as $u): ?>
@@ -148,7 +148,7 @@ $partyLabel = ($partyType === 'vendor') ? 'Vendor' : 'Customer';
     <?php /* ── Active filter count badge + Clear All ─────────────────── */ ?>
     <span id="tfbActiveBadge" class="badge bg-primary d-none" style="font-size:var(--r2k-text-xs);padding:3px 7px;border-radius:10px;"></span>
     <a href="javascript:void(0);" id="tfbClearAll" class="tfb-clear-all d-none" title="Clear all filters">
-        <i class="bx bx-filter-alt"></i> Clear
+        <i class="ph ph-funnel"></i> Clear
     </a>
 
 </div>

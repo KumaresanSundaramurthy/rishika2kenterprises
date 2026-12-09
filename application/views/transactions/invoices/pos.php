@@ -13,13 +13,13 @@ $_posCur          = $JwtData->GenSettings->CurrenySymbol ?? '₹';
 <div id="posBillingPage">
 
     <!-- ── Loading overlay ─────────────────────────────────────────────── -->
-    <div id="posOverlay"><i class="bx bx-loader-alt bx-spin"></i></div>
+    <div id="posOverlay"><i class="ph ph-spinner-gap ph-spin"></i></div>
 
     <!-- ── Top header bar ──────────────────────────────────────────────── -->
     <div id="posHeaderBar">
 
         <div class="pos-brand">
-            <i class="bx bx-barcode-reader"></i> POS Billing
+            <i class="ph ph-barcode"></i> POS Billing
         </div>
 
         <div class="pos-hdr-sep"></div>
@@ -54,7 +54,7 @@ $_posCur          = $JwtData->GenSettings->CurrenySymbol ?? '₹';
             <div class="pos-hdr-date-wrap">
                 <input type="text" id="posDate" readonly
                        value="<?php echo date('Y-m-d'); ?>">
-                <i class="bx bx-calendar"></i>
+                <i class="ph ph-calendar"></i>
             </div>
         </div>
 
@@ -72,7 +72,7 @@ $_posCur          = $JwtData->GenSettings->CurrenySymbol ?? '₹';
 
         <!-- Close button — rightmost -->
         <a href="/invoices" class="pos-back-btn" title="Back to Invoices">
-            <i class="bx bx-x"></i> Close
+            <i class="ph ph-x"></i> Close
         </a>
 
     </div><!-- /#posHeaderBar -->
@@ -80,11 +80,11 @@ $_posCur          = $JwtData->GenSettings->CurrenySymbol ?? '₹';
     <!-- ── Billing screen tabs ───────────────────────────────────────────── -->
     <div id="posScreenTabs">
         <div class="pos-tab active" data-idx="0">
-            <i class="bx bx-receipt"></i>
+            <i class="ph ph-receipt"></i>
             <span class="pos-tab-label">Bill 1</span>
         </div>
         <div class="pos-tab-new" id="posHoldNew" title="Hold this bill and start a new one [Ctrl+H]">
-            <i class="bx bx-plus"></i> Hold &amp; New <span class="pos-tab-shortcut">Ctrl+H</span>
+            <i class="ph ph-plus"></i> Hold &amp; New <span class="pos-tab-shortcut">Ctrl+H</span>
         </div>
     </div>
 
@@ -97,7 +97,7 @@ $_posCur          = $JwtData->GenSettings->CurrenySymbol ?? '₹';
             <!-- Action bar -->
             <div id="posActionBar">
                 <div class="pos-cust-wrap pos-cust-full">
-                    <i class="bx bx-user pos-cust-icon"></i>
+                    <i class="ph ph-user pos-cust-icon"></i>
                     <input type="text" id="posCustomerSearch" placeholder="Select Customer" autocomplete="off">
                     <input type="hidden" id="posCustomerUID" value="0">
                     <span id="posCustClear" class="pos-cust-clear d-none" title="Clear">×</span>
@@ -111,7 +111,7 @@ $_posCur          = $JwtData->GenSettings->CurrenySymbol ?? '₹';
                     <option value="">All Categories</option>
                 </select>
                 <div class="pos-search-box">
-                    <i class="bx bx-search"></i>
+                    <i class="ph ph-magnifying-glass"></i>
                     <input type="text" id="posProductSearch"
                            placeholder="Search by Item / Serial no. / HSN code / SKU / Custom Field / Category or Scan Barcode"
                            autocomplete="off">
@@ -140,7 +140,7 @@ $_posCur          = $JwtData->GenSettings->CurrenySymbol ?? '₹';
                 </table>
                 <!-- Empty state (shown when no items) -->
                 <div id="posCartEmpty">
-                    <i class="bx bx-cart-alt"></i>
+                    <i class="ph ph-shopping-cart"></i>
                     <span>No items added. Search a product above to add.</span>
                 </div>
             </div>
@@ -150,7 +150,7 @@ $_posCur          = $JwtData->GenSettings->CurrenySymbol ?? '₹';
                 <span class="pcf-count">Total Items: <strong id="posTotalItems">0</strong></span>
                 <span class="pcf-count">Total Qty: <strong id="posTotalQty">0</strong></span>
                 <button id="posClearCart">
-                    <i class="bx bx-trash me-1"></i>Clear All Items
+                    <i class="ph ph-trash me-1"></i>Clear All Items
                 </button>
             </div>
 
@@ -162,10 +162,10 @@ $_posCur          = $JwtData->GenSettings->CurrenySymbol ?? '₹';
             <!-- Top quick-action buttons (disabled until cart has items) -->
             <div id="posRightTopActions">
                 <button class="pos-rta-btn" id="posToggleDiscBtn" disabled>
-                    <i class="bx bx-purchase-tag-alt"></i> Add Discount
+                    <i class="ph ph-tag"></i> Add Discount
                 </button>
                 <button class="pos-rta-btn" id="posAddChargeBtn" disabled>
-                    <i class="bx bx-plus-circle"></i> Add Additional Charge
+                    <i class="ph ph-plus-circle"></i> Add Additional Charge
                 </button>
             </div>
 
@@ -179,7 +179,7 @@ $_posCur          = $JwtData->GenSettings->CurrenySymbol ?? '₹';
                 <div class="prs-row">
                     <span class="prs-tax-wrap">Tax
                         <button type="button" id="posTaxInfoBtn" class="pos-tax-info-btn d-none" title="View tax breakup">
-                            <i class="bx bx-info-circle"></i>
+                            <i class="ph ph-info"></i>
                         </button>
                     </span>
                     <span id="posTaxAmt"><?php echo htmlspecialchars($_posCur); ?> 0.00</span>
@@ -231,7 +231,7 @@ $_posCur          = $JwtData->GenSettings->CurrenySymbol ?? '₹';
                 <div id="posPaymentRows"></div>
                 <!-- Add split payment -->
                 <button type="button" id="posAddSplitBtn" class="pos-add-split-btn">
-                    <i class="bx bx-plus-circle"></i> Add Split Payment
+                    <i class="ph ph-plus-circle"></i> Add Split Payment
                 </button>
                 <!-- Running totals -->
                 <div class="pos-pay-totals">
@@ -249,10 +249,10 @@ $_posCur          = $JwtData->GenSettings->CurrenySymbol ?? '₹';
             <!-- Save strip (disabled until cart has items) -->
             <div id="posSaveStrip">
                 <button id="posSavePrint" disabled>
-                    <i class="bx bx-printer"></i> Save &amp; Print
+                    <i class="ph ph-printer"></i> Save &amp; Print
                 </button>
                 <button id="posSaveBill" disabled>
-                    <i class="bx bx-save"></i> Save Bill
+                    <i class="ph ph-floppy-disk"></i> Save Bill
                 </button>
             </div>
 
@@ -304,7 +304,7 @@ $_posCur          = $JwtData->GenSettings->CurrenySymbol ?? '₹';
                     <tbody id="posChargeBody"></tbody>
                 </table>
                 <div id="posChargeEmpty" class="poc-empty-state d-none">
-                    <i class="bx bx-receipt"></i>
+                    <i class="ph ph-receipt"></i>
                     <span>No charges configured</span>
                 </div>
                 <div id="posChargeSectionTotalRow" class="poc-section-total d-none">

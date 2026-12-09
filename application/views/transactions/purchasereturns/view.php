@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $this->load->view('common/transactions/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -37,17 +37,17 @@ $this->load->view('common/transactions/header'); ?>
                 $amtPending = ($stats['Approved']['amount'] ?? 0) + ($stats['Partial']['amount'] ?? 0);
 
                 $statsItems = [
-                    ['label' => 'All Returns',   'status' => 'All',       'icon' => 'bx-redo',         'iconBg' => '#fff7ed', 'iconColor' => '#f97316', 'count' => $cntAll,     'amount' => $amtAll],
-                    ['label' => 'Pending Refund', 'status' => 'PRPending', 'icon' => 'bx-time',         'iconBg' => '#fff1f2', 'iconColor' => '#f43f5e', 'count' => $cntPending, 'amount' => $amtPending],
-                    ['label' => 'Settled',        'status' => 'Paid',      'icon' => 'bx-check-circle', 'iconBg' => '#dcfce7', 'iconColor' => '#16a34a', 'count' => $cntPaid,    'amount' => 0],
-                    ['label' => 'Drafts',         'status' => 'Draft',     'icon' => 'bx-edit',          'iconBg' => '#f1f5f9', 'iconColor' => '#64748b', 'count' => $cntDraft,   'amount' => 0],
+                    ['label' => 'All Returns',   'status' => 'All',       'icon' => 'ph ph-arrow-u-up-right',         'iconBg' => '#fff7ed', 'iconColor' => '#f97316', 'count' => $cntAll,     'amount' => $amtAll],
+                    ['label' => 'Pending Refund', 'status' => 'PRPending', 'icon' => 'ph ph-clock',         'iconBg' => '#fff1f2', 'iconColor' => '#f43f5e', 'count' => $cntPending, 'amount' => $amtPending],
+                    ['label' => 'Settled',        'status' => 'Paid',      'icon' => 'ph ph-check-circle', 'iconBg' => '#dcfce7', 'iconColor' => '#16a34a', 'count' => $cntPaid,    'amount' => 0],
+                    ['label' => 'Drafts',         'status' => 'Draft',     'icon' => 'ph ph-note-pencil',          'iconBg' => '#f1f5f9', 'iconColor' => '#64748b', 'count' => $cntDraft,   'amount' => 0],
                 ];
                 ?>
                 <div class="apex-stats-strip">
                     <?php foreach ($statsItems as $stat): ?>
                     <div class="apex-stat-item <?php echo $stat['status'] === $initTab ? 'active' : ''; ?>" data-status="<?php echo $stat['status']; ?>" data-stat-filter="<?php echo $stat['status']; ?>" style="--stat-color:<?php echo $stat['iconColor']; ?>">
                         <div class="apex-stat-icon" style="background:<?php echo $stat['iconBg']; ?>;">
-                            <i class="bx <?php echo $stat['icon']; ?>" style="color:<?php echo $stat['iconColor']; ?>;"></i>
+                            <i class="<?php echo $stat['icon']; ?>" style="color:<?php echo $stat['iconColor']; ?>;"></i>
                         </div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label"><?php echo $stat['label']; ?></div>
@@ -69,9 +69,9 @@ $this->load->view('common/transactions/header'); ?>
                         <!-- ── Filter Row ─────────────────────────────────── -->
                         <div class="apex-filter-row">
                             <div class="r2k-search-wrap<?php echo $initSearch ? ' is-expanded r2k-search-active' : ''; ?>">
-                                <i class="bx bx-search r2k-si"></i>
+                                <i class="ph ph-magnifying-glass r2k-si"></i>
                                 <input type="text" id="searchTransactionData" placeholder="Return # or vendor..." value="<?php echo htmlspecialchars($initSearch); ?>">
-                                <i class="bx bx-x r2k-clear<?php echo $initSearch ? '' : ' d-none'; ?>"></i>
+                                <i class="ph ph-x r2k-clear<?php echo $initSearch ? '' : ' d-none'; ?>"></i>
                             </div>
                             <?php $this->load->view('common/transactions/filter_bar', [
                                 'FilterBarConfig' => [
@@ -84,18 +84,18 @@ $this->load->view('common/transactions/header'); ?>
                                 ],
                             ]); ?>
                             <?php if (count($OrgUsers ?? []) > 1): ?>
-                            <a href="javascript:void(0);" id="prCreatedByFilter" class="apex-filter-btn<?php echo in_array('prCreatedByFilter', $visibleFilters) ? '' : ' d-none'; ?>" title="Filter by User"><i class="bx bx-user me-1"></i>Updated By</a>
+                            <a href="javascript:void(0);" id="prCreatedByFilter" class="apex-filter-btn<?php echo in_array('prCreatedByFilter', $visibleFilters) ? '' : ' d-none'; ?>" title="Filter by User"><i class="ph ph-user me-1"></i>Updated By</a>
                             <?php endif; ?>
-                            <a href="javascript:void(0);" id="prStatusFilterTrigger" class="apex-filter-btn<?php echo in_array('prStatusFilterTrigger', $visibleFilters) ? '' : ' d-none'; ?>" title="Filter by Status"><i class="bx bx-filter-alt me-1"></i>Status</a>
-                            <a href="javascript:void(0);" id="prPartyFilterTrigger" class="apex-filter-btn<?php echo in_array('prPartyFilterTrigger', $visibleFilters) ? '' : ' d-none'; ?>" title="Filter by Vendor"><i class="bx bx-store me-1"></i>Vendor</a>
+                            <a href="javascript:void(0);" id="prStatusFilterTrigger" class="apex-filter-btn<?php echo in_array('prStatusFilterTrigger', $visibleFilters) ? '' : ' d-none'; ?>" title="Filter by Status"><i class="ph ph-funnel me-1"></i>Status</a>
+                            <a href="javascript:void(0);" id="prPartyFilterTrigger" class="apex-filter-btn<?php echo in_array('prPartyFilterTrigger', $visibleFilters) ? '' : ' d-none'; ?>" title="Filter by Vendor"><i class="ph ph-storefront me-1"></i>Vendor</a>
                             <?php $this->load->view('common/transactions/date_filter_btn'); ?>
                             <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" class="apex-filter-btn pageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('page_refresh', 'Page Refresh'); ?>"><i class="bx bx-refresh"></i></a>
+                            <a href="javascript:void(0);" class="apex-filter-btn pageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('page_refresh', 'Page Refresh'); ?>"><i class="ph ph-arrows-clockwise"></i></a>
                             <?php if (($RoleModuleActions['delete'] ?? 1) != 0): ?>
                             <div class="btn-group d-none" id="ActionsDD-Div">
-                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bx bx-slider-alt"></i></button>
+                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-sliders"></i></button>
                                 <ul class="dropdown-menu dropdown-menu-end r2k-export-menu r2k-actions-menu">
-                                    <li class="d-none" id="DeleteOption"><a class="dropdown-item text-danger" href="javascript:void(0);" id="btnDelete"><i class="bx bx-trash me-2"></i><?php echo t('delete', 'Delete'); ?></a></li>
+                                    <li class="d-none" id="DeleteOption"><a class="dropdown-item text-danger" href="javascript:void(0);" id="btnDelete"><i class="ph ph-trash me-2"></i><?php echo t('delete', 'Delete'); ?></a></li>
                                 </ul>
                             </div>
                             <?php endif; ?>
@@ -103,7 +103,7 @@ $this->load->view('common/transactions/header'); ?>
                             <?php $this->load->view('common/partials/export_btn'); ?>
                             <?php endif; ?>
                             <?php if (($RoleModuleActions['create'] ?? 1) != 0): ?>
-                            <a href="<?= site_url('purchasereturns/create') ?>" class="btn btn-sm btn-primary" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_purchase_return', 'Create Purchase Return'); ?>"><i class="bx bx-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
+                            <a href="<?= site_url('purchasereturns/create') ?>" class="btn btn-sm btn-primary" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_purchase_return', 'Create Purchase Return'); ?>"><i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
                             <?php endif; ?>
                         </div>
 
@@ -138,16 +138,16 @@ $this->load->view('common/transactions/header'); ?>
                                         </th>
                                         <th class="<?php echo $JwtData->GenSettings->SerialNoDisplay == 1 ? '' : 'd-none'; ?> table-serialno" style="width:44px">S.No</th>
                                         <th class="col-sortable cursor-pointer user-select-none" data-sort="Number" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                            Return # <i class="bx bx-sort-alt-2 ms-1 sort-icon" data-col="Number"></i>
+                                            Return # <i class="ph ph-arrows-down-up ms-1 sort-icon" data-col="Number"></i>
                                         </th>
                                         <th class="col-sortable cursor-pointer user-select-none" data-sort="Amount" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                            Amount <i class="bx bx-sort-alt-2 ms-1 sort-icon" data-col="Amount"></i>
+                                            Amount <i class="ph ph-arrows-down-up ms-1 sort-icon" data-col="Amount"></i>
                                         </th>
                                         <th>Refund Status</th>
                                         <th>Status</th>
                                         <th>Vendor</th>
                                         <th class="col-sortable cursor-pointer user-select-none" data-sort="Date" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                            Return Date <i class="bx bx-sort-alt-2 ms-1 sort-icon" data-col="Date"></i>
+                                            Return Date <i class="ph ph-arrows-down-up ms-1 sort-icon" data-col="Date"></i>
                                         </th>
                                         <th>Last Updated</th>
                                         <th style="width:110px">Actions</th>
@@ -174,8 +174,8 @@ $this->load->view('common/transactions/header'); ?>
 
             <?php
             $rpAccentColor = '#6610f2'; $rpAccentBg = '#f0ebff';
-            $rpPartyIcon   = 'bx-store'; $rpDocLabel = 'Purchase Return';
-            $rpTotalIcon   = 'bx-undo';
+            $rpPartyIcon   = 'ph-storefront'; $rpDocLabel = 'Purchase Return';
+            $rpTotalIcon   = 'ph-arrow-u-up-left';
             $rpNumId       = 'rpInvNum'; $rpDateId   = 'rpInvDate';
             $rpBtnLabel    = 'Record Refund';
             $this->load->view('common/transactions/payment_modal');
@@ -188,7 +188,7 @@ $this->load->view('common/transactions/header'); ?>
                         <div class="modal-header py-3" style="background:#fff3e0;border-bottom:1px solid #ffe0b2;">
                             <div>
                                 <h6 class="modal-title fw-semibold mb-0" style="color:#e65100;" id="applyDebitModalLabel">
-                                    <i class="bx bx-credit-card me-2"></i>Apply Debit to Purchase
+                                    <i class="ph ph-credit-card me-2"></i>Apply Debit to Purchase
                                 </h6>
                                 <div class="text-muted" style="font-size:var(--r2k-text-78);margin-top:2px;">
                                     Purchase Return: <strong id="adPrNum">—</strong>
@@ -260,7 +260,7 @@ $this->load->view('common/transactions/header'); ?>
                         <div class="modal-footer py-2">
                             <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
                             <button type="button" class="btn btn-sm btn-warning" id="btnSubmitApplyDebit">
-                                <i class="bx bx-check me-1"></i>Apply Debit
+                                <i class="ph ph-check me-1"></i>Apply Debit
                             </button>
                         </div>
                     </div>
@@ -288,7 +288,7 @@ $this->load->view('common/transactions/header'); ?>
         'id'         => 'prStatusFilterBox',
         'triggerId'  => 'prStatusFilterTrigger',
         'title'      => 'Status',
-        'icon'       => 'bx-filter-alt',
+        'icon'       => 'ph ph-funnel',
         'filterKey'  => 'Status',
         'checkClass' => 'pr-status-chk',
         'items'      => [
@@ -304,7 +304,7 @@ $this->load->view('common/transactions/header'); ?>
     'ColPartyFilterConfig' => [
         'id'    => 'prPartyFilterBox',
         'title' => 'Filter by Vendor',
-        'icon'  => 'bx-store',
+        'icon'  => 'ph ph-storefront',
     ],
 ]); ?>
 
@@ -492,11 +492,11 @@ $(function () {
             var tt = bootstrap.Tooltip.getInstance(this);
             if (tt) { tt.dispose(); new bootstrap.Tooltip(this); }
         });
-        $('.sort-icon').removeClass('bx-sort-up bx-sort-down').addClass('bx-sort-alt-2');
+        $('.sort-icon').removeClass('ph-arrow-up ph-arrow-down').addClass('ph-arrows-down-up');
         if (Filter.SortBy) {
-            var icon    = Filter.SortDir === 'ASC' ? 'bx-sort-up' : 'bx-sort-down';
+            var icon    = Filter.SortDir === 'ASC' ? 'ph-arrow-up' : 'ph-arrow-down';
             var tipText = Filter.SortDir === 'ASC' ? 'Click for descending order' : 'Click to remove sorting';
-            $('.sort-icon[data-col="' + col + '"]').removeClass('bx-sort-alt-2').addClass(icon);
+            $('.sort-icon[data-col="' + col + '"]').removeClass('ph-arrows-down-up').addClass(icon);
             $th.attr('data-bs-title', tipText);
             var tt = bootstrap.Tooltip.getInstance($th[0]);
             if (tt) { tt.dispose(); new bootstrap.Tooltip($th[0]); }
@@ -891,7 +891,7 @@ $(function () {
             headers: { Authorization: 'Bearer ' + JwtToken },
             data: fd, processData: false, contentType: false,
             success: function (resp) {
-                $btn.prop('disabled', false).html('<i class="bx bx-check me-1"></i> Record Refund');
+                $btn.prop('disabled', false).html('<i class="ph ph-check me-1"></i> Record Refund');
                 if (resp.Error) {
                     showToastNotification(resp.Message, 'error');
                 } else {
@@ -901,7 +901,7 @@ $(function () {
                 }
             },
             error: function () {
-                $btn.prop('disabled', false).html('<i class="bx bx-check me-1"></i> Record Refund');
+                $btn.prop('disabled', false).html('<i class="ph ph-check me-1"></i> Record Refund');
                 showToastNotification('Request failed. Try again.', 'error');
             }
         });
@@ -1012,7 +1012,7 @@ $(function () {
                 Notes            : notes,
             },
             success: function (resp) {
-                $btn.prop('disabled', false).html('<i class="bx bx-check me-1"></i> Apply Debit');
+                $btn.prop('disabled', false).html('<i class="ph ph-check me-1"></i> Apply Debit');
                 if (resp.Error) {
                     Swal.fire({ icon: 'error', text: resp.Message });
                 } else {
@@ -1022,7 +1022,7 @@ $(function () {
                 }
             },
             error: function () {
-                $btn.prop('disabled', false).html('<i class="bx bx-check me-1"></i> Apply Debit');
+                $btn.prop('disabled', false).html('<i class="ph ph-check me-1"></i> Apply Debit');
                 showToastNotification('Request failed. Try again.', 'error');
             }
         });

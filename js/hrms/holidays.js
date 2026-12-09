@@ -1,4 +1,4 @@
-/* global $, global_services_url, JwtData, JwtToken, RowLimit, ajaxLoading, _transFormDateFormat, showToastNotification, t, Swal, flatpickr */
+﻿/* global $, global_services_url, JwtData, JwtToken, RowLimit, ajaxLoading, _transFormDateFormat, showToastNotification, t, Swal, flatpickr */
 'use strict';
 (function () {
 
@@ -22,7 +22,7 @@
    */
   function _renderRows(rows, offset) {
     if (!rows || !rows.length) {
-      return '<tr><td colspan="6" class="text-center text-muted py-4"><i class="bx bx-calendar me-1"></i>No holidays found for this period.</td></tr>';
+      return '<tr><td colspan="6" class="text-center text-muted py-4"><i class="ph ph-calendar-blank me-1"></i>No holidays found for this period.</td></tr>';
     }
     var days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     var snoClass = (JwtData && JwtData.GenSettings && parseInt(JwtData.GenSettings.SerialNoDisplay || 0, 10) === 1) ? '' : 'd-none';
@@ -49,8 +49,8 @@
         + ' data-date="' + _esc(rawDate) + '"'
         + ' data-optional="' + isOptional + '"'
         + ' data-desc="' + _esc(row.Description || '') + '"'
-        + ' title="Edit"><i class="bx bx-edit"></i></button>'
-        + '<button class="btn btn-icon btn-sm text-danger holiday-delete-btn" data-uid="' + uid + '" title="Delete"><i class="bx bx-trash"></i></button>'
+        + ' title="Edit"><i class="ph ph-note-pencil"></i></button>'
+        + '<button class="btn btn-icon btn-sm text-danger holiday-delete-btn" data-uid="' + uid + '" title="Delete"><i class="ph ph-trash"></i></button>'
         + '</div></td>'
         + '</tr>';
     });

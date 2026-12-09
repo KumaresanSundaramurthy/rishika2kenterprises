@@ -67,7 +67,7 @@
 
         if (!rows || rows.length === 0) {
             tbody.innerHTML = '<tr><td colspan="' + colCount + '">' +
-                '<div class="rpt-empty"><i class="bx bx-file-blank"></i>' +
+                '<div class="rpt-empty"><i class="ph ph-file"></i>' +
                 '<div class="rpt-empty-title">No records found</div>' +
                 '<div>No transactions for selected month/year</div></div></td></tr>';
             tfoot.classList.add('d-none');

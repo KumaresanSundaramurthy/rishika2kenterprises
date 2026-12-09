@@ -398,16 +398,16 @@ function _commOpenAttachPreview(idx) {
 
     var mime      = (file.type || file.name).toLowerCase();
     var isImg     = /^image\//i.test(file.type) || /\.(jpg|jpeg|png|gif|webp|bmp|svg)$/i.test(file.name);
-    var iconCls   = 'bx bx-image';
+    var iconCls   = 'ph ph-image';
     var iconColor = '#94a3b8';
     if (isImg) {
-        iconCls = 'bx bx-image'; iconColor = '#6366f1';
+        iconCls = 'ph ph-image'; iconColor = '#6366f1';
     } else if (mime.indexOf('pdf') !== -1) {
-        iconCls = 'bx bxs-file-pdf'; iconColor = '#ef4444';
+        iconCls = 'ph ph-file-pdf'; iconColor = '#ef4444';
     } else if (mime.indexOf('word') !== -1 || mime.indexOf('.doc') !== -1) {
-        iconCls = 'bx bxs-file-doc'; iconColor = '#2563eb';
+        iconCls = 'ph ph-file-text'; iconColor = '#2563eb';
     } else if (mime.indexOf('sheet') !== -1 || mime.indexOf('.xls') !== -1) {
-        iconCls = 'bx bxs-spreadsheet'; iconColor = '#16a34a';
+        iconCls = 'ph ph-table'; iconColor = '#16a34a';
     }
 
     $('#filePreviewIcon').attr('class', iconCls).css('color', iconColor);
@@ -524,12 +524,12 @@ function _switchCommTab(type) {
     var $hdr = $('#CommModalHeader');
     var $iconI = $('#CommHeaderIconI');
     if (isSms) {
-        $iconI.attr('class', 'bx bx-message-rounded comm-header-icon-i');
+        $iconI.attr('class', 'ph ph-chat-circle comm-header-icon-i');
         $hdr[0].style.setProperty('--vtm-color', '#198754');
         $hdr[0].style.setProperty('--vtm-bg',    '#e8f5ee');
         $hdr[0].style.setProperty('--vtm-icon-bg', 'rgba(25,135,84,.13)');
     } else {
-        $iconI.attr('class', 'bx bx-envelope comm-header-icon-i');
+        $iconI.attr('class', 'ph ph-envelope comm-header-icon-i');
         $hdr[0].style.setProperty('--vtm-color', '#0d6efd');
         $hdr[0].style.setProperty('--vtm-bg',    '#e8f0fe');
         $hdr[0].style.setProperty('--vtm-icon-bg', 'rgba(13,110,253,.13)');
@@ -618,7 +618,7 @@ $(document).on('click', '#SendCommBtn', function () {
         processData: false,
         contentType: false,
         success: function (resp) {
-            $('#SendCommBtn').prop('disabled', false).html('<i class="bx bx-send me-1"></i><span id="SendCommBtnLabel">Send ' + type + '</span>');
+            $('#SendCommBtn').prop('disabled', false).html('<i class="ph ph-paper-plane-tilt me-1"></i><span id="SendCommBtnLabel">Send ' + type + '</span>');
             if (resp.Error) {
                 Swal.fire({ icon: 'error', title: t('swal_failed', 'Failed'), text: resp.Message });
             } else {
@@ -627,7 +627,7 @@ $(document).on('click', '#SendCommBtn', function () {
             }
         },
         error: function () {
-            $('#SendCommBtn').prop('disabled', false).html('<i class="bx bx-send me-1"></i><span id="SendCommBtnLabel">Send ' + type + '</span>');
+            $('#SendCommBtn').prop('disabled', false).html('<i class="ph ph-paper-plane-tilt me-1"></i><span id="SendCommBtnLabel">Send ' + type + '</span>');
             Swal.fire({ icon: 'error', text: t('swal_request_failed', 'Request failed. Please try again.') });
         }
     };

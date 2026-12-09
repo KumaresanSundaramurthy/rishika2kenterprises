@@ -1,4 +1,4 @@
-// ── Purchase Returns list — module-specific JS ────────────────────────────────
+﻿// ── Purchase Returns list — module-specific JS ────────────────────────────────
 
 var _prSelectAllMode = false;
 var _prTotalRecords  = 0;
@@ -28,10 +28,10 @@ var _prStatusBadge = {
     Cancelled : 'trans-badge-Cancelled',
 };
 var _prStatusIcon = {
-    Draft     : 'bx-pencil',
-    Approved  : 'bx-check-double',
-    Paid      : 'bx-check-circle',
-    Cancelled : 'bx-x-circle',
+    Draft     : 'ph ph-note-pencil',
+    Approved  : 'ph ph-check-fat',
+    Paid      : 'ph ph-check-circle',
+    Cancelled : 'ph ph-x-circle',
 };
 var _prTerminal = ['Paid', 'Cancelled'];
 var _prTransitions = {
@@ -74,10 +74,10 @@ function _buildPrHtml(rows, offset) {
     if (!rows || !rows.length) {
         return '<tr class="r2k-empty-row"><td colspan="10">' +
             '<div class="r2k-list-empty"><div class="r2k-list-empty-inner">' +
-            '<div class="r2k-empty-icon icon-warning"><i class="bx bx-undo"></i></div>' +
+            '<div class="r2k-empty-icon icon-warning"><i class="ph ph-arrow-u-up-left"></i></div>' +
             '<div class="r2k-empty-title">No purchase returns yet</div>' +
             '<div class="r2k-empty-sub">Log a return when you send goods back to a supplier.</div>' +
-            '<a href="' + global_base_url + 'purchasereturns/create" class="btn btn-primary px-4"><i class="bx bx-plus me-1"></i> Record Return</a>' +
+            '<a href="' + global_base_url + 'purchasereturns/create" class="btn btn-primary px-4"><i class="ph ph-plus me-1"></i> Record Return</a>' +
             '</div></div></td></tr>';
     }
 
@@ -113,14 +113,14 @@ function _buildPrHtml(rows, offset) {
 
         /* Status badge */
         var badgeClass = _prStatusBadge[status]  || 'trans-badge-Draft';
-        var badgeIcon  = _prStatusIcon[status]   || 'bx-help-circle';
+        var badgeIcon  = _prStatusIcon[status]   || 'ph ph-question';
         var transitions = (!isTerminal && _prTransitions[status]) ? _prTransitions[status] : [];
         var statusBadgeHtml;
 
         if (transitions.length) {
             statusBadgeHtml = '<div class="dropdown d-inline-block">' +
                 '<button class="trans-status-badge ' + badgeClass + ' dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">' +
-                '<i class="bx ' + badgeIcon + ' me-1"></i>' + _prEsc(status) + '</button>' +
+                '<i class="' + badgeIcon + ' me-1"></i>' + _prEsc(status) + '</button>' +
                 '<ul class="dropdown-menu r2k-action-menu">';
             $.each(transitions, function (_, t) {
                 statusBadgeHtml += '<li><button class="dropdown-item pr-status-update"' +
@@ -133,7 +133,7 @@ function _buildPrHtml(rows, offset) {
             statusBadgeHtml += '</ul></div>';
         } else {
             statusBadgeHtml = '<span class="trans-status-badge ' + badgeClass + '">' +
-                '<i class="bx ' + badgeIcon + ' me-1"></i>' + _prEsc(status) + '</span>';
+                '<i class="' + badgeIcon + ' me-1"></i>' + _prEsc(status) + '</span>';
         }
 
         var transDateFmt   = r.TransDate  ? formatDateDisplay(r.TransDate)  : '';
@@ -164,7 +164,7 @@ function _buildPrHtml(rows, offset) {
         /* Return Number */
         html += '<td>';
         if (isDraft || !r.UniqueNumber) {
-            html += '<span class="trans-doc-draft"><i class="bx bx-pencil me-1" style="font-size:var(--r2k-text-md);"></i>Draft</span>';
+            html += '<span class="trans-doc-draft"><i class="ph ph-note-pencil me-1" style="font-size:var(--r2k-text-md);"></i>Draft</span>';
             if (transDateFmt) { html += '<div class="text-muted" style="font-size:var(--r2k-text-sm);">' + _prEsc(transDateFmt) + '</div>'; }
         } else {
             html += '<a href="javascript:void(0)" class="trans-doc-number viewTransaction"' +
@@ -185,7 +185,7 @@ function _buildPrHtml(rows, offset) {
                     ' data-module-uid="' + prModUID + '"' +
                     ' title="'           + parseInt(r.AttachmentCount, 10) + ' attachment(s)"' +
                     ' style="font-size:var(--r2k-text-82);line-height:1;color:#6f42c1;">' +
-                    '<i class="bx bx-paperclip"></i></button>';
+                    '<i class="ph ph-paperclip"></i></button>';
             }
             html += '</div>';
             if (createdBy) {
@@ -216,7 +216,7 @@ function _buildPrHtml(rows, offset) {
         html += '<td><div class="d-flex align-items-center gap-2">';
         html += '<div class="trans-party-avatar" style="background:var(--r2k-avatar-bg);color:var(--r2k-avatar-fg);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0;">' + _prEsc(initials) + '</div>';
         html += '<div><div class="trans-party-name">' + _prEsc(partyName) + '</div>';
-        if (area) { html += '<div style="font-size:var(--r2k-text-70);color:#888;margin-top:1px;"><i class="bx bx-map" style="font-size:var(--r2k-text-sm);"></i> ' + _prEsc(area) + '</div>'; }
+        if (area) { html += '<div style="font-size:var(--r2k-text-70);color:#888;margin-top:1px;"><i class="ph ph-map-pin" style="font-size:var(--r2k-text-sm);"></i> ' + _prEsc(area) + '</div>'; }
         if (mobile) { html += '<div class="trans-party-mobile" style="font-size:var(--r2k-text-sm);color:#666;margin-top:1px;">' + (cc ? _prEsc(cc) + ' ' : '') + _prEsc(mobile) + '</div>'; }
         html += '</div></div></td>';
 
@@ -247,11 +247,11 @@ function _buildPrHtml(rows, offset) {
 
         if (!isCancelled) {
             html += '<a class="btn btn-icon btn-sm text-warning inv-row-action" href="/purchasereturns/edit/' + parseInt(r.TransUID, 10) + '"' +
-                ' data-bs-toggle="tooltip" data-bs-trigger="hover" title="Edit"><i class="bx bx-edit"></i></a>';
+                ' data-bs-toggle="tooltip" data-bs-trigger="hover" title="Edit"><i class="ph ph-note-pencil"></i></a>';
         }
 
         html += '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">' +
-            '<i class="bx bx-dots-vertical-rounded fs-5"></i></button>' +
+            '<i class="ph ph-dots-three-vertical fs-5"></i></button>' +
             '<ul class="dropdown-menu dropdown-menu-end r2k-action-menu">';
 
         if (showPending && status === 'Approved') {
@@ -263,7 +263,7 @@ function _buildPrHtml(rows, offset) {
                 ' data-total="'   + netAmt + '"' +
                 ' data-paid="'    + paidAmt + '"' +
                 ' data-pending="' + pendingAmt + '">' +
-                '<i class="bx bx-money-withdraw me-2 text-success"></i>Receive Refund</button></li>';
+                '<i class="ph ph-money-withdraw me-2 text-success"></i>Receive Refund</button></li>';
 
             html += '<li><button class="dropdown-item prApplyDebit"' +
                 ' data-uid="'       + parseInt(r.TransUID, 10) + '"' +
@@ -271,15 +271,15 @@ function _buildPrHtml(rows, offset) {
                 ' data-party="'     + _prEsc(partyName) + '"' +
                 ' data-partyuid="'  + parseInt(r.PartyUID, 10) + '"' +
                 ' data-balance="'   + pendingAmt + '">' +
-                '<i class="bx bx-transfer me-2 text-info"></i>Apply Debit Note</button></li>';
+                '<i class="ph ph-arrows-left-right me-2 text-info"></i>Apply Debit Note</button></li>';
 
             html += '<li><hr class="dropdown-divider my-1"></li>';
         }
 
         if (!isDraft) {
-            html += '<li><button class="dropdown-item a4PrintTransaction" data-uid="' + parseInt(r.TransUID, 10) + '" data-module="' + prModUID + '"><i class="bx bx-printer me-2 text-primary"></i>Print / Download</button></li>';
-            html += '<li><button class="dropdown-item downloadPdfTransaction" data-uid="' + parseInt(r.TransUID, 10) + '" data-module="' + prModUID + '"><i class="bx bx-download me-2 text-success"></i>Download PDF</button></li>';
-            html += '<li><button class="dropdown-item thermalPrintTransaction" data-uid="' + parseInt(r.TransUID, 10) + '" data-module="' + prModUID + '"><i class="bx bx-receipt me-2 text-dark"></i>Thermal Print</button></li>';
+            html += '<li><button class="dropdown-item a4PrintTransaction" data-uid="' + parseInt(r.TransUID, 10) + '" data-module="' + prModUID + '"><i class="ph ph-printer me-2 text-primary"></i>Print / Download</button></li>';
+            html += '<li><button class="dropdown-item downloadPdfTransaction" data-uid="' + parseInt(r.TransUID, 10) + '" data-module="' + prModUID + '"><i class="ph ph-download me-2 text-success"></i>Download PDF</button></li>';
+            html += '<li><button class="dropdown-item thermalPrintTransaction" data-uid="' + parseInt(r.TransUID, 10) + '" data-module="' + prModUID + '"><i class="ph ph-receipt me-2 text-dark"></i>Thermal Print</button></li>';
         }
 
         if (!isCancelled) {
@@ -289,13 +289,13 @@ function _buildPrHtml(rows, offset) {
                     ' data-uid="'    + parseInt(r.TransUID, 10) + '"' +
                     ' data-num="'    + _prEsc(r.UniqueNumber || 'Draft') + '"' +
                     ' data-refund="' + paidAmt + '"' +
-                    ' data-status="Cancelled"><i class="bx bx-x-circle me-2"></i>Cancel Return</button></li>';
+                    ' data-status="Cancelled"><i class="ph ph-x-circle me-2"></i>Cancel Return</button></li>';
             }
             html += '<li><button class="dropdown-item text-danger deletePurchaseReturn"' +
                 ' data-uid="'    + parseInt(r.TransUID, 10) + '"' +
                 ' data-num="'    + _prEsc(r.UniqueNumber || 'Draft') + '"' +
                 ' data-refund="' + paidAmt + '">' +
-                '<i class="bx bx-trash me-2"></i>Delete</button></li>';
+                '<i class="ph ph-trash me-2"></i>Delete</button></li>';
         }
 
         html += '</ul></div></div></td>';

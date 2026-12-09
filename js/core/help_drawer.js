@@ -12,7 +12,7 @@
 
     /**
      * @typedef {Object} HelpModule
-     * @property {string} icon        - Boxicon class (bx bx-*)
+     * @property {string} icon        - Phosphor icon class (ph ph-*)
      * @property {string} title       - Module display name
      * @property {string} overview    - 2–3 sentence description
      * @property {string[]} actions   - Key things the user can do
@@ -22,7 +22,7 @@
     /** @type {Object.<string, HelpModule>} */
     var HELP_MODULES = {
         customers: {
-            icon: 'bx bxs-user-circle',
+            icon: 'ph ph-user-circle',
             title: 'Customers',
             overview: 'Manage all your customer profiles in one place — their contacts, addresses, credit limits, and transaction history. Organise customers into groups and types for easier filtering and pricing.',
             actions: [
@@ -39,7 +39,7 @@
             ],
         },
         vendors: {
-            icon: 'bx bxs-store',
+            icon: 'ph ph-storefront',
             title: 'Vendors',
             overview: 'Maintain your supplier records — contacts, payment terms, and purchase history. Link a vendor to a customer profile if the same party acts as both a buyer and a supplier.',
             actions: [
@@ -56,7 +56,7 @@
             ],
         },
         products: {
-            icon: 'bx bxs-box',
+            icon: 'ph ph-box',
             title: 'Products & Items',
             overview: 'Your complete product catalogue — covering everything you buy, sell, or stock. Each item can be a physical Product, a Service (no stock tracking), or a Combo bundle. Tabs across the top let you manage Items, Groups, Price Lists, Categories, Brands, and Sizes all from one place.',
             actions: [
@@ -81,7 +81,7 @@
             ],
         },
         inventory: {
-            icon: 'bx bxs-data',
+            icon: 'ph ph-database',
             title: 'Inventory',
             overview: 'Track stock levels across all your products in real time. See what\'s available, what\'s running low, and the full movement history for each item.',
             actions: [
@@ -97,7 +97,7 @@
             ],
         },
         invoices: {
-            icon: 'bx bxs-receipt',
+            icon: 'ph ph-receipt',
             title: 'Sales Invoices',
             overview: 'Create and manage GST-compliant sales invoices for your customers. Record payments, apply credit notes, and track each invoice from Draft through to Paid.',
             actions: [
@@ -115,7 +115,7 @@
             ],
         },
         purchases: {
-            icon: 'bx bxs-purchase-tag',
+            icon: 'ph ph-tag',
             title: 'Purchases',
             overview: 'Record all your purchase bills from vendors. Track what you owe, apply debit notes from purchase returns, and maintain a clear payables ledger.',
             actions: [
@@ -132,7 +132,7 @@
             ],
         },
         salesreturns: {
-            icon: 'bx bx-revision',
+            icon: 'ph ph-arrow-counter-clockwise',
             title: 'Sales Returns',
             overview: 'Handle goods returned by customers. A sales return generates a credit note which can be applied to any outstanding invoice or held as on-account credit for the customer.',
             actions: [
@@ -148,7 +148,7 @@
             ],
         },
         purchasereturns: {
-            icon: 'bx bx-undo',
+            icon: 'ph ph-arrow-u-up-left',
             title: 'Purchase Returns',
             overview: 'Record goods returned to a vendor. A purchase return creates a debit note that can reduce what you owe on any open purchase bill.',
             actions: [
@@ -163,7 +163,7 @@
             ],
         },
         quotations: {
-            icon: 'bx bxs-file-doc',
+            icon: 'ph ph-file-text',
             title: 'Quotations',
             overview: 'Send price quotes to customers before converting them to invoices. Quotations do not affect stock or accounts — they are purely informational until converted.',
             actions: [
@@ -179,7 +179,7 @@
             ],
         },
         salesorders: {
-            icon: 'bx bxs-cart-add',
+            icon: 'ph ph-shopping-cart-simple',
             title: 'Sales Orders',
             overview: 'Confirm customer orders before dispatching goods. A sales order locks in the items and quantities, which can then be fulfilled via delivery challans or converted directly to invoices.',
             actions: [
@@ -195,7 +195,7 @@
             ],
         },
         purchaseorders: {
-            icon: 'bx bxs-cart',
+            icon: 'ph ph-shopping-cart',
             title: 'Purchase Orders',
             overview: 'Raise purchase orders to vendors before goods arrive. A purchase order communicates your requirements and can be referenced when the purchase bill is recorded.',
             actions: [
@@ -210,7 +210,7 @@
             ],
         },
         deliverychallans: {
-            icon: 'bx bxs-truck',
+            icon: 'ph ph-truck',
             title: 'Delivery Challans',
             overview: 'Track the physical dispatch of goods to customers. A delivery challan records what left your warehouse and can later be converted to an invoice once the customer accepts the delivery.',
             actions: [
@@ -226,7 +226,7 @@
             ],
         },
         payments: {
-            icon: 'bx bxs-credit-card',
+            icon: 'ph ph-credit-card',
             title: 'Payments',
             overview: 'View and manage all customer payments in one place. Payments can be recorded directly from invoices, but this module gives you a consolidated view of every receipt and its current status.',
             actions: [
@@ -242,7 +242,7 @@
             ],
         },
         expenses: {
-            icon: 'bx bxs-wallet',
+            icon: 'ph ph-wallet',
             title: 'Expenses',
             overview: 'Record and track all business expenses — rent, utilities, salaries, and other operating costs. Categorise expenses and record how and when they were paid.',
             actions: [
@@ -259,7 +259,7 @@
             ],
         },
         indirectincome: {
-            icon: 'bx bxs-coin-stack',
+            icon: 'ph ph-coins',
             title: 'Other Income',
             overview: 'Record income that doesn\'t come from direct sales — interest received, rental income, commissions, and similar non-trading receipts. Keep these separate from your main sales for cleaner reporting.',
             actions: [
@@ -276,7 +276,7 @@
             ],
         },
         accounting: {
-            icon: 'bx bxs-bar-chart-square',
+            icon: 'ph ph-chart-bar',
             title: 'Accounting',
             overview: 'Access all financial reports and accounting tools — journals, ledgers, trial balance, profit & loss, balance sheet, and bank reconciliation. Everything you need for a complete financial picture.',
             actions: [
@@ -293,7 +293,7 @@
             ],
         },
         hrms: {
-            icon: 'bx bxs-group',
+            icon: 'ph ph-users-three',
             title: 'HRMS',
             overview: 'Manage your team — staff profiles, roles, salary advances, and login access. Keep HR records alongside your business operations without needing a separate system.',
             actions: [
@@ -311,7 +311,7 @@
         /* ── Additional pages ── */
 
         dashboard: {
-            icon: 'bx bxs-dashboard',
+            icon: 'ph ph-squares-four',
             title: 'Dashboard',
             overview: 'Your business at a glance — real-time KPIs, sales trends, receivables, payables, and low-stock alerts all in one view. The dashboard pulls live data so the numbers are always current.',
             actions: [
@@ -328,7 +328,7 @@
         },
 
         reports: {
-            icon: 'bx bxs-report',
+            icon: 'ph ph-chart-line',
             title: 'Reports',
             overview: 'Business intelligence across all your transactions — sales, purchases, stock movement, receivables, payables, and more. Filter by date range, branch, customer, or vendor and export to Excel or PDF.',
             actions: [
@@ -346,7 +346,7 @@
         },
 
         proformainvoices: {
-            icon: 'bx bxs-file-blank',
+            icon: 'ph ph-file',
             title: 'Proforma Invoices',
             overview: 'Issue preliminary invoices to customers before the actual sale is confirmed. A proforma invoice communicates the expected price and terms without creating a financial entry — it is converted to a sales invoice once the order is confirmed.',
             actions: [
@@ -363,7 +363,7 @@
         },
 
         rental: {
-            icon: 'bx bxs-time-five',
+            icon: 'ph ph-clock',
             title: 'Rental',
             overview: 'Manage rental transactions for items marked as rentable in your product catalogue. Track rental periods, security deposits, return schedules, and outstanding dues — all linked to your customer records.',
             actions: [
@@ -381,7 +381,7 @@
         },
 
         storage: {
-            icon: 'bx bxs-server',
+            icon: 'ph ph-hard-drives',
             title: 'Storage',
             overview: 'Manage file attachments and documents linked to your transactions and records. Upload, organise, and retrieve supporting documents like bills, contracts, and certificates from one centralised location.',
             actions: [
@@ -397,7 +397,7 @@
         },
 
         todos: {
-            icon: 'bx bx-task',
+            icon: 'ph ph-clipboard-text',
             title: 'Tasks (To-do)',
             overview: 'Create and assign tasks for yourself and your team. Keep follow-ups, reminders, and business action items organised with due dates and priority levels so nothing falls through the cracks.',
             actions: [
@@ -414,7 +414,7 @@
         },
 
         users: {
-            icon: 'bx bxs-user-detail',
+            icon: 'ph ph-user-list',
             title: 'Staff & Users',
             overview: 'Manage all staff profiles, login credentials, and system access from here. Control who can log in, what role they are assigned, and what personal details are on record.',
             actions: [
@@ -432,7 +432,7 @@
         },
 
         roles: {
-            icon: 'bx bxs-shield',
+            icon: 'ph ph-shield',
             title: 'Roles & Permissions',
             overview: 'Define what each type of user can see and do in the system. Create roles, assign module-level permissions (view, add, edit, delete), and control tab visibility — then assign roles to staff.',
             actions: [
@@ -449,7 +449,7 @@
         },
 
         departments: {
-            icon: 'bx bxs-buildings',
+            icon: 'ph ph-buildings',
             title: 'Departments',
             overview: 'Define the organisational departments in your business. Departments are used to categorise staff and filter records across HRMS modules like attendance, payroll, and salary advances.',
             actions: [
@@ -464,7 +464,7 @@
         },
 
         designations: {
-            icon: 'bx bxs-badge',
+            icon: 'ph ph-identification-badge',
             title: 'Designations',
             overview: 'Manage job titles and designations used across your organisation. Designations appear on staff profiles, payslips, and HR reports.',
             actions: [
@@ -478,7 +478,7 @@
         },
 
         holidays: {
-            icon: 'bx bxs-calendar-event',
+            icon: 'ph ph-calendar',
             title: 'Holidays',
             overview: 'Define the official holiday calendar for your organisation. Holiday dates are used in attendance calculations to ensure public holidays are not counted as absences.',
             actions: [
@@ -492,7 +492,7 @@
         },
 
         salaryadvances: {
-            icon: 'bx bxs-dollar-circle',
+            icon: 'ph ph-currency-circle-dollar',
             title: 'Salary Advances',
             overview: 'Record and track salary advance requests from staff. Each advance is linked to a staff member and can be settled in instalments through payroll deductions.',
             actions: [
@@ -509,7 +509,7 @@
         },
 
         attendance: {
-            icon: 'bx bxs-calendar-check',
+            icon: 'ph ph-calendar-check',
             title: 'Attendance',
             overview: 'Track daily attendance for all staff. Record present, absent, half-day, and leave entries. Attendance data feeds directly into payroll calculations.',
             actions: [
@@ -526,7 +526,7 @@
         },
 
         payroll: {
-            icon: 'bx bxs-calculator',
+            icon: 'ph ph-calculator',
             title: 'Payroll',
             overview: 'Process monthly salary runs for all staff. Payroll uses attendance records, salary structure, and any pending advances to compute the net payable amount for each staff member.',
             actions: [
@@ -544,7 +544,7 @@
         },
 
         payslips: {
-            icon: 'bx bxs-file-txt',
+            icon: 'ph ph-file-text',
             title: 'Payslips',
             overview: 'View, download, and share salary slips for all processed payroll periods. Each payslip shows earnings, deductions, and net pay in a formatted document ready to send to the staff member.',
             actions: [
@@ -560,7 +560,7 @@
         },
 
         activitylog: {
-            icon: 'bx bx-history',
+            icon: 'ph ph-clock-counter-clockwise',
             title: 'Activity Log',
             overview: 'A full audit trail of every action taken in the system — who created, edited, deleted, or cancelled which record and when. Use it to investigate discrepancies or review changes made by specific users.',
             actions: [
@@ -577,7 +577,7 @@
         },
 
         settings: {
-            icon: 'bx bxs-cog',
+            icon: 'ph ph-gear',
             title: 'Settings',
             overview: 'Configure your organisation\'s preferences — general settings, transaction number formats, tax defaults, date formats, currency, and display options. Changes here apply system-wide.',
             actions: [
@@ -595,7 +595,7 @@
         },
 
         branches: {
-            icon: 'bx bxs-map-pin',
+            icon: 'ph ph-map-pin',
             title: 'Branches',
             overview: 'Define and manage the physical or operational branches of your organisation. Branches can have separate transaction series, addresses, and assigned staff — useful for businesses operating across multiple locations.',
             actions: [
@@ -612,7 +612,7 @@
         },
 
         drive: {
-            icon: 'bx bxs-cloud',
+            icon: 'ph ph-cloud',
             title: 'Drive',
             overview: 'A centralised file storage area for your organisation. Upload company documents, certificates, templates, and any other files you want accessible to your team from within the system.',
             actions: [
@@ -628,7 +628,7 @@
         },
 
         purchasepricelist: {
-            icon: 'bx bxs-purchase-tag-alt',
+            icon: 'ph ph-tag',
             title: 'Purchase Price List',
             overview: 'Maintain vendor-specific purchase prices for your products. When a purchase is recorded against a vendor, the system can auto-fill the last agreed price from this list.',
             actions: [
@@ -643,7 +643,7 @@
         },
 
         packinglists: {
-            icon: 'bx bxs-package',
+            icon: 'ph ph-package',
             title: 'Packing Lists',
             overview: 'Generate and manage packing lists for outgoing shipments. A packing list details which items are packed in which box or shipment, supporting accurate dispatch and delivery verification.',
             actions: [
@@ -658,7 +658,7 @@
         },
 
         barcodeconfig: {
-            icon: 'bx bx-barcode',
+            icon: 'ph ph-barcode',
             title: 'Barcode Configuration',
             overview: 'Configure barcode label layouts for your products. Set the label size, fields to display (name, price, SKU, barcode), and printing format — then generate and print labels in bulk.',
             actions: [
@@ -675,7 +675,7 @@
         },
 
         profile: {
-            icon: 'bx bxs-user-circle',
+            icon: 'ph ph-user-circle',
             title: 'My Profile',
             overview: 'View and update your personal account details — name, email, contact number, profile picture, and password. Changes here affect only your own account.',
             actions: [
@@ -692,7 +692,7 @@
         },
 
         organisation: {
-            icon: 'bx bxs-business',
+            icon: 'ph ph-buildings',
             title: 'Organisation',
             overview: 'Manage your company\'s master details — name, address, logo, GSTIN, PAN, and contact information. These details appear on all printed and PDF documents like invoices and purchase orders.',
             actions: [
@@ -709,7 +709,7 @@
         },
 
         subscription: {
-            icon: 'bx bxs-crown',
+            icon: 'ph ph-crown',
             title: 'Subscription',
             overview: 'View your current plan, usage, and billing history. Upgrade your plan to unlock additional modules or increase user limits. Manage auto-renewal and payment methods from here.',
             actions: [
@@ -761,7 +761,7 @@
         }).join('');
 
         var tipsHtml = mod.tips.map(function (t) {
-            return '<div class="apex-help-tip"><i class="bx bx-bulb"></i><span>' + _escHtml(t) + '</span></div>';
+            return '<div class="apex-help-tip"><i class="ph ph-lightbulb"></i><span>' + _escHtml(t) + '</span></div>';
         }).join('');
 
         return (
@@ -825,7 +825,7 @@
             $('#apexHelpTitle').text(mod.title);
             $('#apexHelpBody').html(buildBody(mod));
         } else {
-            $('#apexHelpIcon').attr('class', 'bx bx-help-circle');
+            $('#apexHelpIcon').attr('class', 'ph ph-question');
             $('#apexHelpTitle').text('Help');
             $('#apexHelpBody').html(buildFallback());
         }

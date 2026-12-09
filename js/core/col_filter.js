@@ -107,7 +107,7 @@
                     title: 'Clear'
                 }).hide().append(
                     $('<i>', {
-                        class: 'bx bx-x'
+                        class: 'ph ph-x'
                     })
                 )
             )
@@ -146,7 +146,7 @@
                 class: 'btn btn-primary btn-sm tcf-apply-btn'
             }).append(
                 $('<i>', {
-                    class: 'bx bx-check me-1'
+                    class: 'ph ph-check me-1'
                 }),
                 'Apply'
             ),
@@ -156,7 +156,7 @@
                 class: 'btn btn-outline-secondary btn-sm tcf-reset-btn'
             }).append(
                 $('<i>', {
-                    class: 'bx bx-reset me-1'
+                    class: 'ph ph-arrows-clockwise me-1'
                 }),
                 'Reset'
             )

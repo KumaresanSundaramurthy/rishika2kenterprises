@@ -10,7 +10,7 @@
                 <div class="vtm-banner-inner">
                     <div class="vtm-banner-left">
                         <div class="vtm-banner-icon">
-                            <i class="bx bx-package" style="font-size:1.7rem;color:var(--vtm-color);display:block;"></i>
+                            <i class="ph ph-package" style="font-size:1.7rem;color:var(--vtm-color);display:block;"></i>
                         </div>
                         <div>
                             <div style="font-size:.95rem;font-weight:700;color:var(--vtm-color);">Search Products</div>
@@ -19,16 +19,16 @@
                     </div>
                     <div class="vtm-banner-right">
                         <div class="input-group input-group-sm" style="width:260px;">
-                            <span class="input-group-text"><i class="bx bx-search"></i></span>
+                            <span class="input-group-text"><i class="ph ph-magnifying-glass"></i></span>
                             <input type="text" id="prodSearchInput" class="form-control"
                                    placeholder="Name, category, HSN, part no..." autocomplete="off" />
                             <button type="button" id="prodSearchClear"
                                     class="btn btn-outline-secondary d-none" tabindex="-1">
-                                <i class="bx bx-x"></i>
+                                <i class="ph ph-x"></i>
                             </button>
                         </div>
                         <button type="button" class="vtm-close-btn" data-bs-dismiss="modal" aria-label="Close">
-                            <i class="bx bx-x"></i>
+                            <i class="ph ph-x"></i>
                         </button>
                     </div>
                 </div>

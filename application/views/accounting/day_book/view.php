@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $this->load->view('common/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -6,13 +6,7 @@ $this->load->view('common/header'); ?>
         <?php $this->load->view('common/menu_view'); ?>
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => 'Day Book',
-                    'pageDescription' => 'Chronological journal entry view for any date range',
-                    'pageIcon'        => 'bx-book',
-                    'pageIconBg'      => '#f0fdf4',
-                    'pageIconColor'   => '#15803d',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
 
                 <div class="container-xxl flex-grow-1">
 
@@ -39,12 +33,12 @@ $this->load->view('common/header'); ?>
                                 </div>
                                 <div class="col-md-auto">
                                     <button class="btn btn-success btn-sm" id="dbLoadBtn">
-                                        <i class="bx bx-play me-1"></i>Load Day Book
+                                        <i class="ph ph-play me-1"></i>Load Day Book
                                     </button>
                                 </div>
                                 <div class="col-md-auto ms-auto">
                                     <button class="btn btn-outline-secondary btn-sm d-none" id="dbPrintBtn">
-                                        <i class="bx bx-printer me-1"></i>Print
+                                        <i class="ph ph-printer me-1"></i>Print
                                     </button>
                                 </div>
                             </div>
@@ -55,10 +49,10 @@ $this->load->view('common/header'); ?>
                     <div class="d-none mb-3" id="dbSummaryBar">
                         <div class="d-flex gap-3 flex-wrap align-items-center">
                             <span class="badge bg-label-success" style="font-size:var(--r2k-text-md);">
-                                <i class="bx bx-trending-up me-1"></i>Total Dr: <strong id="dbSumDr">—</strong>
+                                <i class="ph ph-trend-up me-1"></i>Total Dr: <strong id="dbSumDr">—</strong>
                             </span>
                             <span class="badge bg-label-danger" style="font-size:var(--r2k-text-md);">
-                                <i class="bx bx-trending-down me-1"></i>Total Cr: <strong id="dbSumCr">—</strong>
+                                <i class="ph ph-trend-down me-1"></i>Total Cr: <strong id="dbSumCr">—</strong>
                             </span>
                             <span class="text-muted" style="font-size:var(--r2k-text-78);" id="dbDayCount"></span>
                         </div>
@@ -68,7 +62,7 @@ $this->load->view('common/header'); ?>
                     <div class="card">
                         <div class="card-body p-0" id="dbEntriesArea">
                             <div class="d-flex flex-column align-items-center py-5 text-muted" id="dbEmptyState">
-                                <i class="bx bx-book fs-1 mb-2" style="color:#ccc;"></i>
+                                <i class="ph ph-book fs-1 mb-2" style="color:#ccc;"></i>
                                 <span style="font-size:var(--r2k-text-90);">Select dates and click Load Day Book</span>
                             </div>
                         </div>
@@ -92,15 +86,15 @@ $this->load->view('common/header'); ?>
     var _fpFrom = null, _fpTo = null;
 
     var _refBadge = {
-        'Manual'     : ['bg-label-secondary', 'bx-edit-alt'],
-        'Recurring'  : ['bg-label-info',      'bx-repeat'],
-        'Invoice'    : ['bg-label-primary',   'bx-purchase-tag'],
-        'Purchase'   : ['bg-label-warning',   'bx-cart'],
-        'Payment-In' : ['bg-label-success',   'bx-money'],
-        'Payment-Out': ['bg-label-danger',    'bx-money'],
-        'Return-In'  : ['bg-label-dark',      'bx-undo'],
-        'Return-Out' : ['bg-label-dark',      'bx-redo'],
-        'Bank Recon' : ['bg-label-info',      'bx-bank'],
+        'Manual'     : ['bg-label-secondary', 'ph ph-pencil-simple'],
+        'Recurring'  : ['bg-label-info',      'ph ph-arrows-clockwise'],
+        'Invoice'    : ['bg-label-primary',   'ph ph-tag'],
+        'Purchase'   : ['bg-label-warning',   'ph ph-shopping-cart'],
+        'Payment-In' : ['bg-label-success',   'ph ph-coins'],
+        'Payment-Out': ['bg-label-danger',    'ph ph-coins'],
+        'Return-In'  : ['bg-label-dark',      'ph ph-arrow-counter-clockwise'],
+        'Return-Out' : ['bg-label-dark',      'ph ph-arrow-clockwise'],
+        'Bank Recon' : ['bg-label-info',      'ph ph-bank'],
     };
 
     /**
@@ -147,7 +141,7 @@ $this->load->view('common/header'); ?>
 
         if (!days.length) {
             html += '<div class="text-center text-muted py-4" style="font-size:var(--r2k-text-88);">'
-                + '<i class="bx bx-calendar-x fs-3 d-block mb-2"></i>No journal entries found for this period.</div>';
+                + '<i class="ph ph-calendar-x fs-3 d-block mb-2"></i>No journal entries found for this period.</div>';
         } else {
             $.each(days, function (i, day) {
                 var dateDisp = _esc(day.date || '');
@@ -156,10 +150,10 @@ $this->load->view('common/header'); ?>
 
                 html += '<div class="db-date-group">'
                     + '<div class="db-date-header d-flex align-items-center justify-content-between">'
-                    + '<span class="fw-semibold"><i class="bx bx-calendar me-1"></i>' + dateDisp + '</span>'
+                    + '<span class="fw-semibold"><i class="ph ph-calendar me-1"></i>' + dateDisp + '</span>'
                     + '<span class="db-daily-totals">'
-                    + '<span class="text-success me-2"><i class="bx bx-trending-up me-1"></i>Dr ' + _dbFmt(dailyDr) + '</span>'
-                    + '<span class="text-danger"><i class="bx bx-trending-down me-1"></i>Cr ' + _dbFmt(dailyCr) + '</span>'
+                    + '<span class="text-success me-2"><i class="ph ph-trend-up me-1"></i>Dr ' + _dbFmt(dailyDr) + '</span>'
+                    + '<span class="text-danger"><i class="ph ph-trend-down me-1"></i>Cr ' + _dbFmt(dailyCr) + '</span>'
                     + '</span></div>'
                     + '<div class="table-responsive"><table class="table table-sm align-middle mb-0 db-tbl">'
                     + '<thead class="db-tbl-head"><tr>'
@@ -173,7 +167,7 @@ $this->load->view('common/header'); ?>
 
                 $.each(day.journals || [], function (j, journal) {
                     var refType  = journal.ReferenceType || 'Manual';
-                    var badge    = _refBadge[refType] || ['bg-label-secondary', 'bx-receipt'];
+                    var badge    = _refBadge[refType] || ['bg-label-secondary', 'ph ph-receipt'];
                     var entries  = journal.entries || [];
                     var rowspan  = entries.length || 1;
 
@@ -185,7 +179,7 @@ $this->load->view('common/header'); ?>
                         if (k === 0) {
                             html += '<td rowspan="' + rowspan + '" class="db-journal-cell">'
                                 + '<span class="fw-semibold" style="font-size:var(--r2k-text-78);">' + _esc(journal.JournalNo || '') + '</span>'
-                                + '<div class="mt-1"><span class="badge ' + badge[0] + ' db-ref-badge"><i class="bx ' + badge[1] + ' me-1"></i>' + _esc(refType) + '</span></div>'
+                                + '<div class="mt-1"><span class="badge ' + badge[0] + ' db-ref-badge"><i class="' + badge[1] + ' me-1"></i>' + _esc(refType) + '</span></div>'
                                 + (journal.ReferenceNo ? '<div class="text-muted mt-1" style="font-size:var(--r2k-text-70);">' + _esc(journal.ReferenceNo) + '</div>' : '')
                                 + '</td>';
                         }
@@ -292,7 +286,7 @@ $this->load->view('common/header'); ?>
                 $('#dbPrintBtn').removeClass('d-none');
             },
             complete: function () {
-                $btn.prop('disabled', false).html('<i class="bx bx-play me-1"></i>Load Day Book');
+                $btn.prop('disabled', false).html('<i class="ph ph-play me-1"></i>Load Day Book');
                 ajaxLoading(0);
             },
         });

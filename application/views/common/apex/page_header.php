@@ -3,9 +3,7 @@
 <style>.apex-stats-strip{display:none}</style>
 <?php endif; ?>
 <?php
-$_icon    = (isset($pageIcon)        && $pageIcon)        ? $pageIcon        : ((isset($PageIcon)        ? $PageIcon        : '') ?: 'bx-file-blank');
-/* ModuleTbl stores full class e.g. "bx bx-bank"; strip the leading "bx " so the template's own "bx " prefix isn't doubled */
-$_icon = trim(preg_replace('/^bx\s+/', '', trim($_icon)));
+$_icon = !empty($pageIcon) ? $pageIcon : (!empty($PageIcon) ? $PageIcon : 'ph ph-file');
 $_iconBg  = (isset($pageIconBg)      && $pageIconBg)      ? $pageIconBg      : ((isset($PageIconBg)      ? $PageIconBg      : '') ?: '#eef2ff');
 $_iconClr = (isset($pageIconColor)   && $pageIconColor)   ? $pageIconColor   : ((isset($PageIconColor)   ? $PageIconColor   : '') ?: '#696cff');
 $_title   = (isset($pageTitle)       && $pageTitle)       ? $pageTitle       : ((isset($PageTitle)       ? $PageTitle       : '') ?: 'Page');
@@ -26,12 +24,12 @@ foreach ($_qaMenus as $_qaMM) {
         if (!empty($_qaSM->IsParent))                   continue;
         $_smName = $_qaSM->SubMenuName ?? ($_qaSM->Name  ?? '');
         if (empty($_smName))                            continue;
-        $_smIcon = $_qaSM->SubMenuIcon ?? ($_qaSM->Icon  ?? ($_qaSM->icon ?? ''));
+        $_smIcon = $_qaSM->SubMenuPhosphorIcon ?? '';
         $_smUrl  = $_qaSM->UrlPath     ?? ($_qaSM->ControllerName ?? '');
         $_leaves[] = ['name' => $_smName, 'icon' => trim($_smIcon), 'url' => '/' . ltrim($_smUrl, '/')];
     }
     if (empty($_leaves)) continue;
-    $_qaData[] = ['name' => $_qaMM->MainMenuName ?? '', 'icon' => trim($_qaMM->MainMenuIcons ?? 'bx bx-grid-alt'), 'modules' => $_leaves];
+    $_qaData[] = ['name' => $_qaMM->MainMenuName ?? '', 'icon' => trim($_qaMM->MainMenuPhosphorIcon ?? 'ph ph-grid-four'), 'modules' => $_leaves];
 }
 ?>
 <script>window._APEX_QA_DATA=<?php echo json_encode($_qaData, JSON_UNESCAPED_UNICODE); ?>;</script>
@@ -39,11 +37,11 @@ foreach ($_qaMenus as $_qaMM) {
     <div class="apex-page-header-left">
         <?php if (!empty($_backUrl)): ?>
         <a href="<?php echo htmlspecialchars($_backUrl, ENT_QUOTES); ?>" class="apex-back-btn" title="Back">
-            <i class="bx bx-arrow-back"></i>
+            <i class="ph ph-arrow-left"></i>
         </a>
         <?php endif; ?>
         <div class="apex-page-icon" style="background:<?php echo $_iconBg; ?>;">
-            <i class="bx <?php echo $_icon; ?>" style="color:<?php echo $_iconClr; ?>;"></i>
+            <i class="<?php echo $_icon; ?>" style="color:<?php echo $_iconClr; ?>;"></i>
         </div>
         <div>
             <h5 class="apex-page-title mb-0"><?php echo htmlspecialchars($_title); ?></h5>
@@ -59,7 +57,7 @@ foreach ($_qaMenus as $_qaMM) {
         <?php endif; ?>
         <!-- Quick Access trigger -->
         <button class="apex-header-search-btn" id="apexHeaderSearch" type="button">
-            <i class="bx bx-search"></i>
+            <i class="ph ph-magnifying-glass"></i>
             <span><?php echo t('search_go_module', 'Search or go to a module'); ?>...</span>
             <kbd class="apex-header-search-kbd">Ctrl K</kbd>
         </button>
@@ -67,7 +65,7 @@ foreach ($_qaMenus as $_qaMM) {
         <!-- Quick Create -->
         <div class="apex-qc-wrap">
             <button class="apex-qc-btn" id="apexQuickCreateBtn" type="button" title="Quick Create">
-                <i class="bx bx-plus"></i>
+                <i class="ph ph-plus"></i>
             </button>
             <div class="apex-qc-dropdown" id="apexQcDropdown">
                 <?php
@@ -89,43 +87,43 @@ foreach ($_qaMenus as $_qaMM) {
                     <?php if ($_salesCol): ?>
                     <div class="apex-qc-col apex-qc-col--sales">
                         <div class="apex-qc-col-header">
-                            <div class="apex-qc-col-icon"><i class="bx bx-receipt"></i></div>
+                            <div class="apex-qc-col-icon"><i class="ph ph-receipt"></i></div>
                             <span class="apex-qc-col-label">Sales</span>
                         </div>
-                        <?php if ($_qcHas('quotations')): ?><a href="<?= site_url('quotations/create') ?>" class="apex-qc-item"><i class="bx bx-notepad"></i>Quotation</a><?php endif; ?>
-                        <?php if ($_qcHas('proformainvoices')): ?><a href="<?= site_url('proformainvoices/create') ?>" class="apex-qc-item"><i class="bx bx-file-find"></i>Proforma Invoice</a><?php endif; ?>
-                        <?php if ($_qcHas('salesorders')): ?><a href="<?= site_url('salesorders/create') ?>" class="apex-qc-item"><i class="bx bx-cart-add"></i>Sales Order</a><?php endif; ?>
-                        <?php if ($_qcHas('invoices')): ?><a href="<?= site_url('invoices/create') ?>" class="apex-qc-item"><i class="bx bx-receipt"></i>Invoice</a><?php endif; ?>
-                        <?php if ($_qcHas('deliverychallans')): ?><a href="<?= site_url('deliverychallans/create') ?>" class="apex-qc-item"><i class="bx bx-package"></i>Delivery Challan</a><?php endif; ?>
-                        <?php if ($_qcHas('salesreturns')): ?><a href="<?= site_url('salesreturns/create') ?>" class="apex-qc-item"><i class="bx bx-revision"></i>Sales Return</a><?php endif; ?>
+                        <?php if ($_qcHas('quotations')): ?><a href="<?= site_url('quotations/create') ?>" class="apex-qc-item"><i class="ph ph-notepad"></i>Quotation</a><?php endif; ?>
+                        <?php if ($_qcHas('proformainvoices')): ?><a href="<?= site_url('proformainvoices/create') ?>" class="apex-qc-item"><i class="ph ph-file-magnifying-glass"></i>Proforma Invoice</a><?php endif; ?>
+                        <?php if ($_qcHas('salesorders')): ?><a href="<?= site_url('salesorders/create') ?>" class="apex-qc-item"><i class="ph ph-shopping-cart-simple"></i>Sales Order</a><?php endif; ?>
+                        <?php if ($_qcHas('invoices')): ?><a href="<?= site_url('invoices/create') ?>" class="apex-qc-item"><i class="ph ph-receipt"></i>Invoice</a><?php endif; ?>
+                        <?php if ($_qcHas('deliverychallans')): ?><a href="<?= site_url('deliverychallans/create') ?>" class="apex-qc-item"><i class="ph ph-package"></i>Delivery Challan</a><?php endif; ?>
+                        <?php if ($_qcHas('salesreturns')): ?><a href="<?= site_url('salesreturns/create') ?>" class="apex-qc-item"><i class="ph ph-arrow-counter-clockwise"></i>Sales Return</a><?php endif; ?>
                     </div>
                     <?php endif; ?>
                     <?php if ($_purchaseCol): ?>
                     <div class="apex-qc-col apex-qc-col--purchase">
                         <div class="apex-qc-col-header">
-                            <div class="apex-qc-col-icon"><i class="bx bx-shopping-bag"></i></div>
+                            <div class="apex-qc-col-icon"><i class="ph ph-shopping-bag"></i></div>
                             <span class="apex-qc-col-label">Purchase</span>
                         </div>
-                        <?php if ($_qcHas('purchaseorders')): ?><a href="<?= site_url('purchaseorders/create') ?>" class="apex-qc-item"><i class="bx bx-list-ul"></i>Purchase Order</a><?php endif; ?>
-                        <?php if ($_qcHas('purchases')): ?><a href="<?= site_url('purchases/create') ?>" class="apex-qc-item"><i class="bx bx-shopping-bag"></i>Purchase</a><?php endif; ?>
-                        <?php if ($_qcHas('purchasereturns')): ?><a href="<?= site_url('purchasereturns/create') ?>" class="apex-qc-item"><i class="bx bx-transfer-alt"></i>Purchase Return</a><?php endif; ?>
+                        <?php if ($_qcHas('purchaseorders')): ?><a href="<?= site_url('purchaseorders/create') ?>" class="apex-qc-item"><i class="ph ph-list-bullets"></i>Purchase Order</a><?php endif; ?>
+                        <?php if ($_qcHas('purchases')): ?><a href="<?= site_url('purchases/create') ?>" class="apex-qc-item"><i class="ph ph-shopping-bag"></i>Purchase</a><?php endif; ?>
+                        <?php if ($_qcHas('purchasereturns')): ?><a href="<?= site_url('purchasereturns/create') ?>" class="apex-qc-item"><i class="ph ph-arrows-left-right"></i>Purchase Return</a><?php endif; ?>
                     </div>
                     <?php endif; ?>
                     <?php if ($_partyCol): ?>
                     <div class="apex-qc-col apex-qc-col--party">
                         <div class="apex-qc-col-header">
-                            <div class="apex-qc-col-icon"><i class="bx bx-group"></i></div>
+                            <div class="apex-qc-col-icon"><i class="ph ph-users-three"></i></div>
                             <span class="apex-qc-col-label">Party</span>
                         </div>
-                        <?php if ($_qcHas('customers')): ?><a href="<?= site_url('customers') ?>?action=create" class="apex-qc-item" data-qc-page="customers"><i class="bx bx-user-plus"></i>Customer</a><?php endif; ?>
-                        <?php if ($_qcHas('vendors')): ?><a href="<?= site_url('vendors') ?>?action=create" class="apex-qc-item" data-qc-page="vendors"><i class="bx bx-store"></i>Vendor</a><?php endif; ?>
+                        <?php if ($_qcHas('customers')): ?><a href="<?= site_url('customers') ?>?action=create" class="apex-qc-item" data-qc-page="customers"><i class="ph ph-user-plus"></i>Customer</a><?php endif; ?>
+                        <?php if ($_qcHas('vendors')): ?><a href="<?= site_url('vendors') ?>?action=create" class="apex-qc-item" data-qc-page="vendors"><i class="ph ph-storefront"></i>Vendor</a><?php endif; ?>
                         <?php if ($_qcHas('products')): ?>
                         <div class="apex-qc-subsection">
                             <div class="apex-qc-sub-header">
-                                <div class="apex-qc-sub-icon"><i class="bx bx-box"></i></div>
+                                <div class="apex-qc-sub-icon"><i class="ph ph-cube"></i></div>
                                 <span class="apex-qc-sub-label">Inventory</span>
                             </div>
-                            <a href="<?= site_url('products') ?>?action=create" class="apex-qc-item" data-qc-page="products"><i class="bx bx-box"></i>Product</a>
+                            <a href="<?= site_url('products') ?>?action=create" class="apex-qc-item" data-qc-page="products"><i class="ph ph-cube"></i>Product</a>
                         </div>
                         <?php endif; ?>
                     </div>
@@ -133,11 +131,11 @@ foreach ($_qaMenus as $_qaMM) {
                     <?php if ($_accountCol): ?>
                     <div class="apex-qc-col apex-qc-col--accounting">
                         <div class="apex-qc-col-header">
-                            <div class="apex-qc-col-icon"><i class="bx bx-wallet"></i></div>
+                            <div class="apex-qc-col-icon"><i class="ph ph-wallet"></i></div>
                             <span class="apex-qc-col-label">Accounting</span>
                         </div>
-                        <?php if ($_qcHas('expenses')): ?><a href="<?= site_url('expenses/create') ?>" class="apex-qc-item"><i class="bx bx-money-withdraw"></i>Expense</a><?php endif; ?>
-                        <?php if ($_qcHas('indirectincome')): ?><a href="<?= site_url('indirectincome') ?>?action=create" class="apex-qc-item"><i class="bx bx-trending-up"></i>Indirect Income</a><?php endif; ?>
+                        <?php if ($_qcHas('expenses')): ?><a href="<?= site_url('expenses/create') ?>" class="apex-qc-item"><i class="ph ph-money"></i>Expense</a><?php endif; ?>
+                        <?php if ($_qcHas('indirectincome')): ?><a href="<?= site_url('indirectincome') ?>?action=create" class="apex-qc-item"><i class="ph ph-trend-up"></i>Indirect Income</a><?php endif; ?>
                     </div>
                     <?php endif; ?>
                 </div>
@@ -149,26 +147,26 @@ foreach ($_qaMenus as $_qaMM) {
             <button class="apex-lang-trigger" id="apexLangBtn" type="button"
                     title="<?php echo t('lbl_language', 'Language'); ?>">
                 <span class="apex-lang-label"><?php echo $_apexLang === 'ta' ? 'த' : 'En'; ?></span>
-                <i class="bx bx-chevron-down apex-lang-caret"></i>
+                <i class="ph-caret-down apex-lang-caret"></i>
             </button>
             <div class="apex-lang-dropdown" id="apexLangDropdown">
                 <button class="apex-lang-option <?php echo $_apexLang === 'en' ? 'active' : ''; ?>" data-lang="en" type="button">
                     <span class="apex-lang-opt-name">English</span>
-                    <i class="bx bx-check apex-lang-check"></i>
+                    <i class="ph ph-check apex-lang-check"></i>
                 </button>
                 <button class="apex-lang-option <?php echo $_apexLang === 'ta' ? 'active' : ''; ?>" data-lang="ta" type="button">
                     <span class="apex-lang-opt-name">தமிழ்</span>
-                    <i class="bx bx-check apex-lang-check"></i>
+                    <i class="ph ph-check apex-lang-check"></i>
                 </button>
             </div>
         </div>
         <!-- Help -->
         <button class="apex-nav-btn" id="apexHelpBtn" title="<?php echo t('lbl_help', 'Help'); ?>" type="button">
-            <i class="bx bx-help-circle"></i>
+            <i class="ph ph-question"></i>
         </button>
         <!-- Notifications -->
         <button class="apex-nav-btn" id="apexNotifBtn" title="<?php echo t('lbl_notifications', 'Notifications'); ?>" type="button">
-            <i class="bx bx-bell"></i>
+            <i class="ph ph-bell"></i>
             <span class="apex-notif-badge" id="apexNotifCount" style="display:none;">0</span>
         </button>
         <!-- User Dropdown -->
@@ -191,7 +189,7 @@ foreach ($_qaMenus as $_qaMM) {
                     <div class="apex-user-name"><?php echo htmlspecialchars($JwtData->User->FirstName . ' ' . ($JwtData->User->LastName ?? '')); ?></div>
                     <div class="apex-user-role"><?php echo htmlspecialchars($JwtData->User->RoleName ?? ''); ?></div>
                 </div>
-                <i class="bx bx-chevron-down apex-user-caret"></i>
+                <i class="ph-caret-down apex-user-caret"></i>
             </button>
             <div class="apex-user-dropdown" id="apexUserDropdown">
                 <div class="apex-user-dd-header">
@@ -216,7 +214,7 @@ foreach ($_qaMenus as $_qaMM) {
                     ?>
                     <div class="apex-user-dd-lastlogin">
                         <span class="apex-user-dd-ll-label"><?php echo t('last_login', 'Last login'); ?></span>
-                        <span class="apex-user-dd-ll-time"><i class="bx bx-time-five"></i><?php echo $_llTs->formatted; ?></span>
+                        <span class="apex-user-dd-ll-time"><i class="ph ph-clock"></i><?php echo $_llTs->formatted; ?></span>
                         <?php if (!empty($JwtData->User->LastLoginDevice ?? null)): ?>
                         <span class="apex-user-dd-ll-device"><?php echo htmlspecialchars(mb_strimwidth($JwtData->User->LastLoginDevice, 0, 42, '…')); ?></span>
                         <?php endif; ?>
@@ -225,17 +223,17 @@ foreach ($_qaMenus as $_qaMM) {
                 </div>
                 <div class="apex-user-dd-divider"></div>
                 <a href="<?= site_url('settings/profile') ?>" class="apex-user-dd-item">
-                    <i class="bx bx-user"></i> <?php echo t('my_profile', 'My Profile'); ?>
+                    <i class="ph ph-user"></i> <?php echo t('my_profile', 'My Profile'); ?>
                 </a>
                 <a href="<?= site_url('settings/generalsettings') ?>" class="apex-user-dd-item">
-                    <i class="bx bx-cog"></i> <?php echo t('settings', 'Settings'); ?>
+                    <i class="ph ph-gear"></i> <?php echo t('settings', 'Settings'); ?>
                 </a>
                 <button class="apex-user-dd-item ChangePasswordBtn" type="button">
-                    <i class="bx bx-lock"></i> <?php echo t('change_password', 'Change Password'); ?>
+                    <i class="ph ph-lock"></i> <?php echo t('change_password', 'Change Password'); ?>
                 </button>
                 <div class="apex-user-dd-divider"></div>
                 <a href="<?= site_url('logout') ?>" class="apex-user-dd-item apex-user-dd-logout">
-                    <i class="bx bx-power-off"></i> <?php echo t('log_out', 'Log Out'); ?>
+                    <i class="ph ph-power"></i> <?php echo t('log_out', 'Log Out'); ?>
                 </a>
             </div>
         </div>
@@ -252,12 +250,12 @@ foreach ($_qaMenus as $_qaMM) {
                 <div class="r2k-qs-subtitle"><?php echo t('search_go_module', 'Search or go to any module'); ?></div>
             </div>
             <button class="r2k-qs-close" id="apexQuickAccessClose" type="button" title="Close">
-                <i class="bx bx-x"></i>
+                <i class="ph ph-x"></i>
             </button>
         </div>
         <!-- Search bar with Ctrl K badge -->
         <div class="r2k-qs-search-row">
-            <i class="bx bx-search r2k-qs-search-icon"></i>
+            <i class="ph ph-magnifying-glass r2k-qs-search-icon"></i>
             <input type="text" id="apexQuickSearchInput" class="r2k-qs-search-input"
                    placeholder="<?php echo t('search_go_module', 'Search or go to a module'); ?>..." autocomplete="off" spellcheck="false">
             <span class="r2k-qs-kbd-badge"><kbd>Ctrl</kbd><kbd>K</kbd></span>
@@ -266,7 +264,7 @@ foreach ($_qaMenus as $_qaMM) {
             <!-- built by ApexHeader on DOMReady -->
         </div>
         <div class="r2k-qs-footer">
-            <i class="bx bx-bulb r2k-qs-footer-tip-icon"></i>
+            <i class="ph ph-lightbulb r2k-qs-footer-tip-icon"></i>
             <span><?php echo t('tip_ctrl_k', 'Tip: Press Ctrl K anywhere to open Quick Access'); ?></span>
             <span class="r2k-qs-footer-sep"></span>
             <span><kbd>ESC</kbd> to close</span>

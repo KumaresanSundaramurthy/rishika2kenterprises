@@ -107,7 +107,7 @@
                 <div class="vtm-banner-inner">
                     <div class="vtm-banner-left">
                         <div class="vtm-banner-icon">
-                            <i class="bx bx-calendar"></i>
+                            <i class="ph ph-calendar-blank"></i>
                         </div>
                         <div>
                             <div class="vtm-doc-number">Custom Date Range</div>
@@ -116,7 +116,7 @@
                     </div>
                     <div class="vtm-banner-right">
                         <button type="button" class="vtm-close-btn" id="r2kCrClose" aria-label="Close">
-                            <i class="bx bx-x"></i>
+                            <i class="ph ph-x"></i>
                         </button>
                     </div>
                 </div>

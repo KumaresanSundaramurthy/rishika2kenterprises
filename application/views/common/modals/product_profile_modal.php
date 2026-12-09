@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <style>
 /* ── Product Profile: Transaction Tab ──────────────────────────────────── */
@@ -13,7 +13,7 @@
 .pp-tx-export-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;font-size:var(--r2k-text-78);font-weight:600;color:#475569;background:#fff;border:1px solid #e2e8f0;border-radius:7px;cursor:pointer;transition:background .15s,border-color .15s;white-space:nowrap}
 .pp-tx-export-btn:hover:not([disabled]){background:#f8fafc;border-color:#cbd5e1}
 .pp-tx-export-btn[disabled]{opacity:.5;cursor:not-allowed}
-.pp-tx-export-btn .bx-download{font-size:1rem;color:#6366f1}
+.pp-tx-export-btn .ph-download-simple{font-size:1rem;color:#6366f1}
 .pp-tx-export-caret{font-size:var(--r2k-text-85);color:#94a3b8;margin-left:1px}
 /* Export menu */
 .pp-tx-export-menu{padding:6px 0;min-width:220px;border-radius:10px;border:1px solid #e2e8f0;box-shadow:0 8px 24px rgba(0,0,0,.10)}
@@ -108,10 +108,10 @@
                     </div>
                     <div class="vtm-banner-right">
                         <button type="button" class="vtm-edit-btn" id="ppBtnEdit">
-                            <i class="bx bx-edit"></i>Edit
+                            <i class="ph ph-note-pencil"></i>Edit
                         </button>
                         <button type="button" class="vtm-close-btn" data-bs-dismiss="modal" aria-label="Close">
-                            <i class="bx bx-x"></i>
+                            <i class="ph ph-x"></i>
                         </button>
                     </div>
                 </div>
@@ -123,25 +123,25 @@
                     <li class="nav-item">
                         <a class="nav-link pp-tab-link active px-3" id="ppTab_overview"
                            data-tab="overview" href="javascript:void(0);">
-                            <i class="bx bx-package me-1"></i>Overview
+                            <i class="ph ph-package me-1"></i>Overview
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link pp-tab-link px-3" id="ppTab_transactions"
                            data-tab="transactions" href="javascript:void(0);">
-                            <i class="bx bx-receipt me-1"></i>Transactions
+                            <i class="ph ph-receipt me-1"></i>Transactions
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link pp-tab-link px-3" id="ppTab_stock"
                            data-tab="stock" href="javascript:void(0);">
-                            <i class="bx bx-trending-up me-1"></i>Stock
+                            <i class="ph ph-trend-up me-1"></i>Stock
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link pp-tab-link px-3" id="ppTab_history"
                            data-tab="history" href="javascript:void(0);">
-                            <i class="bx bx-history me-1"></i>History
+                            <i class="ph ph-clock-counter-clockwise me-1"></i>History
                         </a>
                     </li>
                 </ul>

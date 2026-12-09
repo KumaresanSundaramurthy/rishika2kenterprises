@@ -27,10 +27,10 @@
      */
     function _alertBadge(available, threshold) {
         if (threshold > 0 && available <= 0) {
-            return ' <span class="ss-out-badge"><i class="bx bx-x-circle"></i>Out</span>';
+            return ' <span class="ss-out-badge"><i class="ph ph-x-circle"></i>Out</span>';
         }
         if (threshold > 0 && available <= threshold) {
-            return ' <span class="ss-low-badge"><i class="bx bx-error-circle"></i>Low</span>';
+            return ' <span class="ss-low-badge"><i class="ph ph-warning-circle"></i>Low</span>';
         }
         return '';
     }
@@ -45,7 +45,7 @@
         var $footer = $('#ssTblFooter');
 
         if (!rows || rows.length === 0) {
-            $tbody.html('<tr><td colspan="9"><div class="rpt-empty"><i class="bx bx-package"></i><div class="rpt-empty-title">No products found</div><div style="font-size:var(--r2k-text-82)">No active products in the system</div></div></td></tr>');
+            $tbody.html('<tr><td colspan="9"><div class="rpt-empty"><i class="ph ph-package"></i><div class="rpt-empty-title">No products found</div><div style="font-size:var(--r2k-text-82)">No active products in the system</div></div></td></tr>');
             $tfoot.addClass('d-none');
             $footer.addClass('d-none');
             _updateStats(0, 0, 0, 0);

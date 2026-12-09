@@ -1,4 +1,4 @@
-﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
+<?php defined('BASEPATH') or exit('No direct script access allowed');
 
 $this->load->view('common/transactions/header'); ?>
 
@@ -35,7 +35,7 @@ $this->load->view('common/transactions/header'); ?>
                 <!-- ── Stats Strip (outside container; visibility via StatsDefaultOpen → apex-stats-strip) ── -->
                 <div class="apex-stats-strip" id="invStatsSection">
                     <div class="apex-stat-item" style="cursor:default;pointer-events:none;--stat-color:#16a34a">
-                        <div class="apex-stat-icon" style="background:#dcfce7"><i class="bx bx-check-circle" style="color:#16a34a"></i></div>
+                        <div class="apex-stat-icon" style="background:#dcfce7"><i class="ph ph-check-circle" style="color:#16a34a"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Positive Stock</div>
                             <div class="apex-stat-bottom">
@@ -45,7 +45,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                     </div>
                     <div class="apex-stat-item" style="cursor:default;pointer-events:none;--stat-color:#d97706">
-                        <div class="apex-stat-icon" style="background:#fef3c7"><i class="bx bx-error-circle" style="color:#d97706"></i></div>
+                        <div class="apex-stat-icon" style="background:#fef3c7"><i class="ph ph-warning-circle" style="color:#d97706"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Low / Out of Stock</div>
                             <div class="apex-stat-bottom">
@@ -55,7 +55,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                     </div>
                     <div class="apex-stat-item" style="cursor:default;pointer-events:none;--stat-color:#1d4ed8">
-                        <div class="apex-stat-icon" style="background:#dbeafe"><i class="bx bx-trending-up" style="color:#1d4ed8"></i></div>
+                        <div class="apex-stat-icon" style="background:#dbeafe"><i class="ph ph-trend-up" style="color:#1d4ed8"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Stock Value (Sale)</div>
                             <div class="apex-stat-bottom">
@@ -65,7 +65,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                     </div>
                     <div class="apex-stat-item" style="cursor:default;pointer-events:none;--stat-color:#be185d">
-                        <div class="apex-stat-icon" style="background:#fce7f3"><i class="bx bx-wallet" style="color:#be185d"></i></div>
+                        <div class="apex-stat-icon" style="background:#fce7f3"><i class="ph ph-wallet" style="color:#be185d"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Stock Value (Purchase)</div>
                             <div class="apex-stat-bottom">
@@ -84,62 +84,62 @@ $this->load->view('common/transactions/header'); ?>
                         <!-- Filter Row -->
                         <div class="apex-filter-row">
                             <div class="r2k-search-wrap">
-                                <i class="bx bx-search r2k-si"></i>
+                                <i class="ph ph-magnifying-glass r2k-si"></i>
                                 <input type="text" id="invSearchInput" placeholder="Item name or part #...">
                             </div>
                             <a href="javascript:void(0);" id="invItemFilterBtn" class="apex-filter-btn" title="Filter by Item">
-                                <i class="bx bx-package me-1" id="invItemFilterIcon"></i>Item
+                                <i class="ph ph-package me-1" id="invItemFilterIcon"></i>Item
                             </a>
                             <a href="javascript:void(0);" id="invCategoryFilterBtn" class="apex-filter-btn" title="Filter by Category">
-                                <i class="bx bx-category me-1" id="invCatFilterIcon"></i>Category
+                                <i class="ph ph-squares-four me-1" id="invCatFilterIcon"></i>Category
                             </a>
                             <a href="javascript:void(0);" id="invStatusFilterBtn" class="apex-filter-btn" title="Filter by Status">
-                                <i class="bx bx-transfer me-1" id="invStatusFilterIcon"></i>Status
+                                <i class="ph ph-arrows-left-right me-1" id="invStatusFilterIcon"></i>Status
                             </a>
                             <?php if (!empty($ShowUserFilter)): ?>
                             <a href="javascript:void(0);" id="invUpdatedByFilterBtn" class="apex-filter-btn" title="Filter by Updated By">
-                                <i class="bx bx-user me-1" id="invUpdatedByFilterIcon"></i>Updated By
+                                <i class="ph ph-user me-1" id="invUpdatedByFilterIcon"></i>Updated By
                             </a>
                             <?php endif; ?>
                             <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" class="apex-icon-btn pageRefresh" title="Refresh"><i class="bx bx-refresh"></i></a>
+                            <a href="javascript:void(0);" class="apex-icon-btn pageRefresh" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
                             <div class="dropdown">
                                 <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle"
                                         data-bs-toggle="dropdown" data-bs-auto-close="true" aria-expanded="false"
                                         title="Export">
-                                    <i class="bx bx-export me-1"></i>Export
+                                    <i class="ph ph-export me-1"></i>Export
                                 </button>
                                 <ul class="dropdown-menu dropdown-menu-end r2k-export-menu" style="min-width:260px;font-size:var(--r2k-text-82);">
                                     <li>
                                         <a class="dropdown-item" href="javascript:void(0);" onclick="invExport('Print')">
-                                            <i class="bx bx-printer me-2 text-secondary"></i>Print Preview
+                                            <i class="ph ph-printer me-2 text-secondary"></i>Print Preview
                                             <small class="text-muted ms-1">(Preview before printing)</small>
                                         </a>
                                     </li>
                                     <li><hr class="dropdown-divider my-1"></li>
                                     <li>
                                         <a class="dropdown-item" href="javascript:void(0);" onclick="invExport('CSV')">
-                                            <i class="bx bx-file me-2 text-success"></i>CSV
+                                            <i class="ph ph-file me-2 text-success"></i>CSV
                                             <small class="text-muted ms-1">(Comma Separated, opens in any spreadsheet)</small>
                                         </a>
                                     </li>
                                     <li>
                                         <a class="dropdown-item" href="javascript:void(0);" onclick="invExport('Excel')">
-                                            <i class="bx bxs-file-export me-2 text-success"></i>Excel
+                                            <i class="ph ph-file-arrow-up me-2 text-success"></i>Excel
                                             <small class="text-muted ms-1">(Microsoft Excel .xlsx format)</small>
                                         </a>
                                     </li>
                                     <li>
                                         <a class="dropdown-item" href="javascript:void(0);" onclick="invExport('Pdf')">
-                                            <i class="bx bxs-file-pdf me-2 text-danger"></i>PDF
+                                            <i class="ph ph-file-pdf me-2 text-danger"></i>PDF
                                             <small class="text-muted ms-1">(Fixed layout, best for sharing)</small>
                                         </a>
                                     </li>
                                 </ul>
                             </div>
-                            <a href="<?= site_url('inventory/timeline') ?>" class="btn btn-sm btn-outline-primary"><i class="bx bx-history me-1"></i>Timeline</a>
-                            <button type="button" class="btn btn-sm btn-outline-danger" id="invBulkStockOutBtn" style="display:none;"><i class="bx bx-minus-circle me-1"></i>Bulk Stock Out</button>
-                            <button type="button" class="btn btn-sm btn-outline-success" id="invBulkStockInBtn" style="display:none;"><i class="bx bx-plus-circle me-1"></i>Bulk Stock In</button>
+                            <a href="<?= site_url('inventory/timeline') ?>" class="btn btn-sm btn-outline-primary"><i class="ph ph-clock-counter-clockwise me-1"></i>Timeline</a>
+                            <button type="button" class="btn btn-sm btn-outline-danger" id="invBulkStockOutBtn" style="display:none;"><i class="ph ph-minus-circle me-1"></i>Bulk Stock Out</button>
+                            <button type="button" class="btn btn-sm btn-outline-success" id="invBulkStockInBtn" style="display:none;"><i class="ph ph-plus-circle me-1"></i>Bulk Stock In</button>
                         </div>
 
                         <!-- Tabs Row -->
@@ -152,17 +152,17 @@ $this->load->view('common/transactions/header'); ?>
                                 </li>
                                 <li class="nav-item">
                                     <a class="nav-link inv-status-tab" data-status="Positive" href="javascript:void(0);">
-                                        <i class="bx bx-check-circle me-1 text-success"></i>In Stock <span class="inv-tab-count trans-tab-count ms-1 d-none"></span>
+                                        <i class="ph ph-check-circle me-1 text-success"></i>In Stock <span class="inv-tab-count trans-tab-count ms-1 d-none"></span>
                                     </a>
                                 </li>
                                 <li class="nav-item">
                                     <a class="nav-link inv-status-tab" data-status="LowStock" href="javascript:void(0);">
-                                        <i class="bx bx-error-circle me-1 text-warning"></i>Low Stock <span class="inv-tab-count trans-tab-count ms-1 d-none"></span>
+                                        <i class="ph ph-warning-circle me-1 text-warning"></i>Low Stock <span class="inv-tab-count trans-tab-count ms-1 d-none"></span>
                                     </a>
                                 </li>
                                 <li class="nav-item">
                                     <a class="nav-link inv-status-tab" data-status="OutOfStock" href="javascript:void(0);">
-                                        <i class="bx bx-x-circle me-1 text-danger"></i>Out of Stock <span class="inv-tab-count trans-tab-count ms-1 d-none"></span>
+                                        <i class="ph ph-x-circle me-1 text-danger"></i>Out of Stock <span class="inv-tab-count trans-tab-count ms-1 d-none"></span>
                                     </a>
                                 </li>
                             </ul>
@@ -174,12 +174,12 @@ $this->load->view('common/transactions/header'); ?>
                                 <thead class="r2k-thead">
                                     <tr>
                                         <th class="<?php echo $showSno ? '' : 'd-none'; ?> table-serialno" style="width:44px">S.No</th>
-                                        <th class="inv-sort-th cursor-pointer user-select-none text-nowrap" data-sort="ItemName" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">Item <i class="bx bx-sort-alt-2 inv-sort-icon ms-1" data-col="ItemName"></i></th>
-                                        <th class="inv-sort-th cursor-pointer user-select-none text-nowrap" data-sort="CategoryName" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">Category <i class="bx bx-sort-alt-2 inv-sort-icon ms-1" data-col="CategoryName"></i></th>
-                                        <th class="inv-sort-th cursor-pointer user-select-none text-nowrap" data-sort="Qty" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">Qty <i class="bx bx-sort-alt-2 inv-sort-icon ms-1" data-col="Qty"></i></th>
+                                        <th class="inv-sort-th cursor-pointer user-select-none text-nowrap" data-sort="ItemName" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">Item <i class="ph-arrows-down-up inv-sort-icon ms-1" data-col="ItemName"></i></th>
+                                        <th class="inv-sort-th cursor-pointer user-select-none text-nowrap" data-sort="CategoryName" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">Category <i class="ph-arrows-down-up inv-sort-icon ms-1" data-col="CategoryName"></i></th>
+                                        <th class="inv-sort-th cursor-pointer user-select-none text-nowrap" data-sort="Qty" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">Qty <i class="ph-arrows-down-up inv-sort-icon ms-1" data-col="Qty"></i></th>
                                         <th class="text-nowrap">Status</th>
-                                        <th class="inv-sort-th cursor-pointer user-select-none text-nowrap" data-sort="PurchasePrice" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">Purchase Price <i class="bx bx-sort-alt-2 inv-sort-icon ms-1" data-col="PurchasePrice"></i></th>
-                                        <th class="inv-sort-th cursor-pointer user-select-none text-nowrap" data-sort="SellingPrice" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">Sale Price <i class="bx bx-sort-alt-2 inv-sort-icon ms-1" data-col="SellingPrice"></i></th>
+                                        <th class="inv-sort-th cursor-pointer user-select-none text-nowrap" data-sort="PurchasePrice" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">Purchase Price <i class="ph-arrows-down-up inv-sort-icon ms-1" data-col="PurchasePrice"></i></th>
+                                        <th class="inv-sort-th cursor-pointer user-select-none text-nowrap" data-sort="SellingPrice" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">Sale Price <i class="ph-arrows-down-up inv-sort-icon ms-1" data-col="SellingPrice"></i></th>
                                         <th style="white-space:nowrap;">Last Updated</th>
                                         <th style="width:130px;">Actions</th>
                                     </tr>
@@ -224,7 +224,7 @@ $this->load->view('common/transactions/header'); ?>
         'id'         => 'invStatusFilterBox',
         'triggerId'  => 'invStatusFilterBtn',
         'title'      => 'Stock Status',
-        'icon'       => 'bx-transfer',
+        'icon'       => 'ph ph-arrows-left-right',
         'filterKey'  => 'StockStatus',
         'checkClass' => 'inv-status-chk',
         'items'      => [
@@ -262,7 +262,7 @@ $this->load->view('inventory/partials/_timeline_modal');
             <div class="modal-header bg-white border-bottom d-flex align-items-center justify-content-between px-3 py-2">
                 <div class="d-flex align-items-center gap-2">
                     <div class="modal-doc-icon" style="background:#fef9c3;">
-                        <i class="bx bx-info-circle modal-doc-icon-inner" style="color:#ca8a04;"></i>
+                        <i class="ph ph-info modal-doc-icon-inner" style="color:#ca8a04;"></i>
                     </div>
                     <h6 class="modal-title mb-0" id="invDescModalTitle" style="font-size:var(--r2k-text-88);font-weight:600;"></h6>
                 </div>

@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 
 $_today    = date('Y-m-d');
 $_listFmt  = $JwtData->GenSettings->ListDateFormat ?? 'd M Y';
@@ -83,7 +83,6 @@ $this->load->view('common/transactions/header'); ?>
                 <?php $this->load->view('common/apex/page_header', [
                     'pageTitle'       => 'Balance Sheet',
                     'pageDescription' => 'Assets, liabilities and equity summary',
-                    'pageIcon'        => 'bx-equalizer',
                     'pageIconBg'      => '#fee2e2',
                     'pageIconColor'   => '#ef4444',
                     'pageBackUrl'     => '/reports',
@@ -94,7 +93,7 @@ $this->load->view('common/transactions/header'); ?>
                     <div class="row g-3 mb-3">
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-blue"><i class="bx bx-building-house"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-blue"><i class="ph ph-house-line"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Total Assets</div>
                                     <div class="rpt-stat-val" id="bsStatAssets">—</div>
@@ -103,7 +102,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-orange"><i class="bx bx-credit-card-alt"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-orange"><i class="ph ph-credit-card"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Total Liabilities</div>
                                     <div class="rpt-stat-val" id="bsStatLiab">—</div>
@@ -112,7 +111,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-green"><i class="bx bx-wallet"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-green"><i class="ph ph-wallet"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Net Equity</div>
                                     <div class="rpt-stat-val" id="bsStatEquity">—</div>
@@ -121,7 +120,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-purple"><i class="bx bx-check-shield"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-purple"><i class="ph ph-shield-check"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Balance Check</div>
                                     <div class="rpt-stat-val" id="bsStatCheck">—</div>
@@ -135,13 +134,13 @@ $this->load->view('common/transactions/header'); ?>
                             <div class="rpt-date-group">
                                 <span class="rpt-date-label">As of</span>
                                 <div class="rpt-date-input-wrap">
-                                    <i class="bx bx-calendar"></i>
+                                    <i class="ph ph-calendar-blank"></i>
                                     <input type="text" id="bsAsOfDisplay" class="rpt-fp-input" readonly />
                                     <input type="hidden" id="bsAsOf" value="<?php echo htmlspecialchars($_initAsOf, ENT_QUOTES); ?>" />
                                 </div>
                             </div>
                             <button class="btn btn-sm btn-primary" id="bsApplyBtn">
-                                <i class="bx bx-search me-1"></i>Apply
+                                <i class="ph ph-magnifying-glass me-1"></i>Apply
                             </button>
                             <div class="apex-filter-spacer"></div>
                             <?php $this->load->view('common/partials/export_btn'); ?>

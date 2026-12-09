@@ -1,4 +1,4 @@
-$(document).ready(function () {
+﻿$(document).ready(function () {
     'use strict'
 
     /* ----------------------------------------------------------------
@@ -172,13 +172,13 @@ $(document).ready(function () {
             cfgBadges += '<span class="badge bg-label-secondary me-1">Pad: ' + padLabel + '</span>';
 
             var defaultCell = isDefault
-                ? '<i class="bx bxs-star text-warning fs-5" title="Default prefix"></i>'
+                ? '<i class="ph ph-star text-warning fs-5" title="Default prefix"></i>'
                 : '<button type="button" class="btn btn-icon text-warning setDefaultPrefixBtn" '
-                + 'data-uid="' + p.PrefixUID + '" title="Set as default"><i class="bx bx-star"></i></button>';
+                + 'data-uid="' + p.PrefixUID + '" title="Set as default"><i class="ph ph-star"></i></button>';
 
             var deleteBtn = isDefault ? '' :
                 '<button type="button" class="btn btn-icon text-danger deletePrefixBtn" '
-                + 'data-uid="' + p.PrefixUID + '" title="Delete"><i class="bx bx-trash fs-6"></i></button>';
+                + 'data-uid="' + p.PrefixUID + '" title="Delete"><i class="ph ph-trash fs-6"></i></button>';
 
             // Encode prefix data for edit button (avoid XSS via JSON attribute)
             var prefixJson = encodeURIComponent(JSON.stringify(p));
@@ -194,7 +194,7 @@ $(document).ready(function () {
                 + '<td class="text-end">'
                 +   '<div class="d-flex gap-2">'
                 +     '<button type="button" class="btn btn-icon text-primary editPrefixBtn" '
-                +       'data-prefix="' + prefixJson + '" title="Edit"><i class="bx bx-edit-alt fs-6"></i></button>'
+                +       'data-prefix="' + prefixJson + '" title="Edit"><i class="ph ph-note-pencil fs-6"></i></button>'
                 +     deleteBtn
                 +   '</div>'
                 + '</td>'

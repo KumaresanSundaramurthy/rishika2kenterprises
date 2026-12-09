@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 
 $_today       = date('Y-m-d');
 $_listFmt     = $JwtData->GenSettings->ListDateFormat ?? 'd M Y';
@@ -91,7 +91,6 @@ $this->load->view('common/transactions/header'); ?>
                 <?php $this->load->view('common/apex/page_header', [
                     'pageTitle'       => 'Purchase Summary',
                     'pageDescription' => 'Month-wise or period-wise purchase totals',
-                    'pageIcon'        => 'bx-trending-down',
                     'pageIconBg'      => '#ffedd5',
                     'pageIconColor'   => '#ea580c',
                     'pageBackUrl'     => '/reports',
@@ -103,7 +102,7 @@ $this->load->view('common/transactions/header'); ?>
                     <div class="row g-3 mb-3">
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-purple"><i class="bx bx-purchase-tag"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-purple"><i class="ph ph-tag"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Total Purchases</div>
                                     <div class="rpt-stat-count-val" id="purStatPurCount">—</div>
@@ -112,7 +111,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-orange"><i class="bx bx-rupee"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-orange"><i class="ph ph-currency-inr"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Gross Purchase</div>
                                     <div class="rpt-stat-val" id="purStatGross">—</div>
@@ -121,7 +120,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-red"><i class="bx bx-undo"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-red"><i class="ph ph-arrow-counter-clockwise"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Purchase Returns</div>
                                     <div class="rpt-stat-val" id="purStatReturns">—</div>
@@ -130,7 +129,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-blue"><i class="bx bx-coin-stack"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-blue"><i class="ph ph-coins"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Net Purchase</div>
                                     <div class="rpt-stat-val" id="purStatNet">—</div>
@@ -147,7 +146,7 @@ $this->load->view('common/transactions/header'); ?>
                             <div class="rpt-date-group">
                                 <span class="rpt-date-label">From</span>
                                 <div class="rpt-date-input-wrap">
-                                    <i class="bx bx-calendar"></i>
+                                    <i class="ph ph-calendar-blank"></i>
                                     <input type="text" id="purFromDisplay" class="rpt-fp-input" readonly />
                                     <input type="hidden" id="purFrom" value="<?php echo htmlspecialchars($_initFrom, ENT_QUOTES); ?>" />
                                 </div>
@@ -155,7 +154,7 @@ $this->load->view('common/transactions/header'); ?>
                             <div class="rpt-date-group">
                                 <span class="rpt-date-label">To</span>
                                 <div class="rpt-date-input-wrap">
-                                    <i class="bx bx-calendar"></i>
+                                    <i class="ph ph-calendar-blank"></i>
                                     <input type="text" id="purToDisplay" class="rpt-fp-input" readonly />
                                     <input type="hidden" id="purTo" value="<?php echo htmlspecialchars($_initTo, ENT_QUOTES); ?>" />
                                 </div>
@@ -166,7 +165,7 @@ $this->load->view('common/transactions/header'); ?>
                                 <button class="rpt-gb-btn <?php echo $_initGroupBy === 'year'    ? 'active' : ''; ?>" data-groupby="year">Year</button>
                             </div>
                             <button class="btn btn-sm btn-primary" id="purApplyBtn">
-                                <i class="bx bx-search me-1"></i>Apply
+                                <i class="ph ph-magnifying-glass me-1"></i>Apply
                             </button>
                             <div class="apex-filter-spacer"></div>
                             <?php $this->load->view('common/partials/export_btn'); ?>
@@ -212,13 +211,13 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
 
                         <div class="rpt-tbl-footer d-none" id="purTblFooter">
-                            <div class="rpt-footer-left"><span class="rpt-count-badge"><i class="bx bx-purchase-tag-alt"></i><span id="purPeriodCount">—</span></span></div>
+                            <div class="rpt-footer-left"><span class="rpt-count-badge"><i class="ph ph-tag"></i><span id="purPeriodCount">—</span></span></div>
                             <div class="d-flex align-items-center gap-2 flex-wrap">
-                                <span class="rpt-footer-chip rpt-footer-chip-orange"><i class="bx bx-trending-down"></i><span id="purFooterGross"></span></span>
+                                <span class="rpt-footer-chip rpt-footer-chip-orange"><i class="ph ph-trend-down"></i><span id="purFooterGross"></span></span>
                                 <span class="text-muted">−</span>
-                                <span class="rpt-footer-chip rpt-footer-chip-red"><i class="bx bx-undo"></i><span id="purFooterReturns"></span></span>
+                                <span class="rpt-footer-chip rpt-footer-chip-red"><i class="ph ph-arrow-counter-clockwise"></i><span id="purFooterReturns"></span></span>
                                 <span class="text-muted">=</span>
-                                <span class="rpt-footer-chip rpt-footer-chip-blue"><i class="bx bx-coin-stack"></i><span id="purFooterNet"></span></span>
+                                <span class="rpt-footer-chip rpt-footer-chip-blue"><i class="ph ph-coins"></i><span id="purFooterNet"></span></span>
                             </div>
                         </div>
 

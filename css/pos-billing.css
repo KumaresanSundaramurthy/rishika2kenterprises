@@ -224,7 +224,7 @@
     cursor        : pointer;
     width         : 108px;
 }
-.pos-hdr-date-wrap .bx-calendar {
+.pos-hdr-date-wrap .ph-calendar {
     position      : absolute;
     right         : 7px;
     top           : 50%;

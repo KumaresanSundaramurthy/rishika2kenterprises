@@ -1,16 +1,11 @@
-<?php defined('BASEPATH') OR exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') OR exit('No direct script access allowed'); ?>
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
     <div class="layout-container">
         <?php $this->load->view('common/menu_view'); ?>
         <div class="layout-page">
             <div class="content-wrapper apex-content r2k-form-body">
                 <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => 'Plans',
-                    'pageDescription' => 'Choose the right plan for your business.',
                     'pageBackUrl'     => site_url('subscription/dashboard'),
-                    'pageIcon'        => 'bx-crown',
-                    'pageIconBg'      => '#f0f4ff',
-                    'pageIconColor'   => '#696cff',
                 ]); ?>
                 <div class="container-xxl flex-grow-1 container-p-y pt-2">
                 <?php
@@ -490,9 +485,9 @@
                 ];
                 $_sp          = $_statusMap[$_status] ?? ['bg'=>'#f3f4f6','color'=>'#374151','dot'=>'#9ca3af'];
                 /* Days pill urgency */
-                if ($_days > 30)     { $_dayBg = '#dcfce7'; $_dayColor = '#15803d'; $_dayIcon = 'bx-time-five'; }
-                elseif ($_days > 7)  { $_dayBg = '#fef3c7'; $_dayColor = '#92400e'; $_dayIcon = 'bx-time-five'; }
-                else                 { $_dayBg = '#fee2e2'; $_dayColor = '#b91c1c'; $_dayIcon = 'bx-alarm-exclamation'; }
+                if ($_days > 30)     { $_dayBg = '#dcfce7'; $_dayColor = '#15803d'; $_dayIcon = 'ph ph-clock'; }
+                elseif ($_days > 7)  { $_dayBg = '#fef3c7'; $_dayColor = '#92400e'; $_dayIcon = 'ph ph-clock'; }
+                else                 { $_dayBg = '#fee2e2'; $_dayColor = '#b91c1c'; $_dayIcon = 'ph ph-alarm'; }
                 /* Progress bar color matches urgency */
                 $_barColor    = ($_days > 30) ? '#22c55e' : (($_days > 7) ? '#f59e0b' : '#ef4444');
                 ?>
@@ -503,9 +498,9 @@
                         <!-- Breadcrumb nav row -->
                         <div class="spl-hero-nav">
                             <a href="<?= site_url('subscription/dashboard') ?>" class="spl-hero-back">
-                                <i class="bx bx-chevron-left"></i> My Subscription
+                                <i class="ph ph-caret-left"></i> My Subscription
                             </a>
-                            <span class="spl-hero-sep"><i class="bx bx-chevron-right" style="font-size:var(--r2k-text-70);"></i></span>
+                            <span class="spl-hero-sep"><i class="ph ph-caret-right" style="font-size:var(--r2k-text-70);"></i></span>
                             <span class="spl-hero-crumb">Plans</span>
                         </div>
                         <!-- Main content row -->
@@ -513,7 +508,7 @@
                             <div class="spl-hero-left">
                                 <!-- Tier-colored plan icon -->
                                 <div class="spl-hero-icon" style="background:linear-gradient(135deg,<?php echo $_heroTc['g1']; ?>,<?php echo $_heroTc['g2']; ?>);box-shadow:0 4px 14px <?php echo $_heroTc['shadow']; ?>;">
-                                    <i class="bx bx-crown" style="font-size:1.4rem;"></i>
+                                    <i class="ph ph-crown" style="font-size:1.4rem;"></i>
                                 </div>
                                 <div>
                                     <div class="spl-hero-plan">
@@ -538,7 +533,7 @@
                                     <div class="spl-hero-expiry-lbl">Expires</div>
                                 </div>
                                 <span class="spl-hero-days" style="background:<?php echo $_dayBg; ?>;color:<?php echo $_dayColor; ?>;">
-                                    <i class="bx <?php echo $_dayIcon; ?>"></i>
+                                    <i class="<?php echo $_dayIcon; ?>"></i>
                                     <?php echo $_days; ?> day<?php echo $_days !== 1 ? 's' : ''; ?> left
                                 </span>
                                 <?php endif; ?>
@@ -554,7 +549,7 @@
 
                 <?php if (empty($plans)): ?>
                 <div class="spl-empty">
-                    <i class="bx bx-package" style="font-size:3rem;display:block;margin-bottom:.75rem;"></i>
+                    <i class="ph ph-package" style="font-size:3rem;display:block;margin-bottom:.75rem;"></i>
                     No plans available. Please contact support.
                 </div>
                 <?php else: ?>
@@ -571,7 +566,7 @@
                     </div>
                     <?php if ($maxSavings > 0): ?>
                     <div class="spl-save-badge">
-                        <i class="bx bx-trending-down"></i>
+                        <i class="ph ph-trend-down"></i>
                         Save up to <?php echo $maxSavings; ?>% with Yearly
                     </div>
                     <?php endif; ?>
@@ -601,9 +596,9 @@
                     <div class="spl-card-header">
                         <div class="spl-card-eyebrow">
                             <?php if ($_isCurrent): ?>
-                            <span class="spl-card-badge"><i class="bx bx-check"></i> Current Plan</span>
+                            <span class="spl-card-badge"><i class="ph ph-check"></i> Current Plan</span>
                             <?php elseif ($_isPopular): ?>
-                            <span class="spl-card-badge popular-badge"><i class="bx bx-star"></i> Most Popular</span>
+                            <span class="spl-card-badge popular-badge"><i class="ph ph-star"></i> Most Popular</span>
                             <?php else: echo htmlspecialchars($_meta['label']); ?>
                             <?php endif; ?>
                         </div>
@@ -624,24 +619,24 @@
                             Billed monthly &middot; <?php echo (int)$_plan->DurationDays; ?> days
                         </div>
                         <?php if ($_yearlySav > 0): ?>
-                        <div class="spl-save-yearly"><i class="bx bx-trending-down"></i> Switch to Yearly &amp; save <?php echo $_yearlySav; ?>%</div>
+                        <div class="spl-save-yearly"><i class="ph ph-trend-down"></i> Switch to Yearly &amp; save <?php echo $_yearlySav; ?>%</div>
                         <?php endif; ?>
                         <?php endif; ?>
                     </div>
                     <div class="spl-features-block">
-                        <?php if ((int)($_plan->MaxUsers??0) > 0): ?><div class="spl-feat-row"><div class="spl-feat-icon"><i class="bx bx-user"></i></div><div class="spl-feat-text"><span class="spl-feat-label">Users — </span><span class="spl-feat-val"><?php echo (int)$_plan->MaxUsers===0?'Unlimited':(int)$_plan->MaxUsers; ?></span></div></div><?php endif; ?>
-                        <?php if ((int)($_plan->MaxBranches??0) > 0): ?><div class="spl-feat-row"><div class="spl-feat-icon"><i class="bx bx-buildings"></i></div><div class="spl-feat-text"><span class="spl-feat-label">Branches — </span><span class="spl-feat-val"><?php echo (int)$_plan->MaxBranches===0?'Unlimited':(int)$_plan->MaxBranches; ?></span></div></div><?php endif; ?>
-                        <?php if ($_modCnt > 0): ?><div class="spl-feat-row"><div class="spl-feat-icon"><i class="bx bx-grid-alt"></i></div><div class="spl-feat-text"><span class="spl-feat-label">Modules — </span><span class="spl-feat-val"><?php echo $_modCnt; ?> included</span></div></div><?php endif; ?>
-                        <?php if ((float)($_plan->TaxRate??0) > 0): ?><div class="spl-feat-row"><div class="spl-feat-icon"><i class="bx bx-receipt"></i></div><div class="spl-feat-text"><span class="spl-feat-label">GST — </span><span class="spl-feat-val"><?php echo number_format((float)$_plan->TaxRate,0); ?>% included</span></div></div><?php endif; ?>
-                        <div class="spl-feat-row"><div class="spl-feat-icon"><i class="bx bxs-check-shield"></i></div><div class="spl-feat-text"><span class="spl-feat-label">Access — </span><span class="spl-feat-val">Full ERP suite</span></div></div>
+                        <?php if ((int)($_plan->MaxUsers??0) > 0): ?><div class="spl-feat-row"><div class="spl-feat-icon"><i class="ph ph-user"></i></div><div class="spl-feat-text"><span class="spl-feat-label">Users — </span><span class="spl-feat-val"><?php echo (int)$_plan->MaxUsers===0?'Unlimited':(int)$_plan->MaxUsers; ?></span></div></div><?php endif; ?>
+                        <?php if ((int)($_plan->MaxBranches??0) > 0): ?><div class="spl-feat-row"><div class="spl-feat-icon"><i class="ph ph-buildings"></i></div><div class="spl-feat-text"><span class="spl-feat-label">Branches — </span><span class="spl-feat-val"><?php echo (int)$_plan->MaxBranches===0?'Unlimited':(int)$_plan->MaxBranches; ?></span></div></div><?php endif; ?>
+                        <?php if ($_modCnt > 0): ?><div class="spl-feat-row"><div class="spl-feat-icon"><i class="ph ph-grid-four"></i></div><div class="spl-feat-text"><span class="spl-feat-label">Modules — </span><span class="spl-feat-val"><?php echo $_modCnt; ?> included</span></div></div><?php endif; ?>
+                        <?php if ((float)($_plan->TaxRate??0) > 0): ?><div class="spl-feat-row"><div class="spl-feat-icon"><i class="ph ph-receipt"></i></div><div class="spl-feat-text"><span class="spl-feat-label">GST — </span><span class="spl-feat-val"><?php echo number_format((float)$_plan->TaxRate,0); ?>% included</span></div></div><?php endif; ?>
+                        <div class="spl-feat-row"><div class="spl-feat-icon"><i class="ph ph-shield-check"></i></div><div class="spl-feat-text"><span class="spl-feat-label">Access — </span><span class="spl-feat-val">Full ERP suite</span></div></div>
                     </div>
                     <div class="spl-cta-block">
                         <?php if ($_isCurrent): ?>
-                        <div class="spl-btn-current"><i class="bx bx-check-shield"></i> Your Current Plan</div>
+                        <div class="spl-btn-current"><i class="ph ph-check-shield"></i> Your Current Plan</div>
                         <?php elseif ($_isUpgrade): ?>
-                        <button type="button" class="spl-btn-primary" style="--btn-g1:<?php echo $_tc['g1']; ?>;--btn-g2:<?php echo $_tc['g2']; ?>;--btn-shadow:<?php echo $_tc['shadow']; ?>;" onclick="splOpenChangePlan(<?php echo (int)$_plan->SectorPlanUID; ?>,<?php echo htmlspecialchars(json_encode($_isUpgrade ? 'Upgrade' : 'Downgrade'), ENT_QUOTES); ?>)"><i class="bx bx-up-arrow-circle"></i> Upgrade Now</button>
+                        <button type="button" class="spl-btn-primary" style="--btn-g1:<?php echo $_tc['g1']; ?>;--btn-g2:<?php echo $_tc['g2']; ?>;--btn-shadow:<?php echo $_tc['shadow']; ?>;" onclick="splOpenChangePlan(<?php echo (int)$_plan->SectorPlanUID; ?>,<?php echo htmlspecialchars(json_encode($_isUpgrade ? 'Upgrade' : 'Downgrade'), ENT_QUOTES); ?>)"><i class="ph ph-arrow-circle-up"></i> Upgrade Now</button>
                         <?php else: ?>
-                        <button type="button" class="spl-btn-outline" style="--btn-band:<?php echo $_tc['band']; ?>;--btn-chip:<?php echo $_tc['chip']; ?>;--btn-shadow:<?php echo $_tc['shadow']; ?>;" onclick="splOpenChangePlan(<?php echo (int)$_plan->SectorPlanUID; ?>,<?php echo htmlspecialchars(json_encode('Downgrade'), ENT_QUOTES); ?>)"><i class="bx bx-transfer"></i> Switch Plan</button>
+                        <button type="button" class="spl-btn-outline" style="--btn-band:<?php echo $_tc['band']; ?>;--btn-chip:<?php echo $_tc['chip']; ?>;--btn-shadow:<?php echo $_tc['shadow']; ?>;" onclick="splOpenChangePlan(<?php echo (int)$_plan->SectorPlanUID; ?>,<?php echo htmlspecialchars(json_encode('Downgrade'), ENT_QUOTES); ?>)"><i class="ph ph-arrows-left-right"></i> Switch Plan</button>
                         <?php endif; ?>
                     </div>
                 </div>
@@ -669,9 +664,9 @@
                     <div class="spl-card-header">
                         <div class="spl-card-eyebrow">
                             <?php if ($_isCurrent): ?>
-                            <span class="spl-card-badge"><i class="bx bx-check"></i> Current Plan</span>
+                            <span class="spl-card-badge"><i class="ph ph-check"></i> Current Plan</span>
                             <?php elseif ($_isPopular): ?>
-                            <span class="spl-card-badge popular-badge"><i class="bx bx-star"></i> Best Value</span>
+                            <span class="spl-card-badge popular-badge"><i class="ph ph-star"></i> Best Value</span>
                             <?php else: echo htmlspecialchars($_meta['label']); ?>
                             <?php endif; ?>
                         </div>
@@ -700,19 +695,19 @@
                         <?php endif; ?>
                     </div>
                     <div class="spl-features-block">
-                        <?php if ((int)($_plan->MaxUsers??0) > 0): ?><div class="spl-feat-row"><div class="spl-feat-icon"><i class="bx bx-user"></i></div><div class="spl-feat-text"><span class="spl-feat-label">Users — </span><span class="spl-feat-val"><?php echo (int)$_plan->MaxUsers===0?'Unlimited':(int)$_plan->MaxUsers; ?></span></div></div><?php endif; ?>
-                        <?php if ((int)($_plan->MaxBranches??0) > 0): ?><div class="spl-feat-row"><div class="spl-feat-icon"><i class="bx bx-buildings"></i></div><div class="spl-feat-text"><span class="spl-feat-label">Branches — </span><span class="spl-feat-val"><?php echo (int)$_plan->MaxBranches===0?'Unlimited':(int)$_plan->MaxBranches; ?></span></div></div><?php endif; ?>
-                        <?php if ($_modCnt > 0): ?><div class="spl-feat-row"><div class="spl-feat-icon"><i class="bx bx-grid-alt"></i></div><div class="spl-feat-text"><span class="spl-feat-label">Modules — </span><span class="spl-feat-val"><?php echo $_modCnt; ?> included</span></div></div><?php endif; ?>
-                        <?php if ((float)($_plan->TaxRate??0) > 0): ?><div class="spl-feat-row"><div class="spl-feat-icon"><i class="bx bx-receipt"></i></div><div class="spl-feat-text"><span class="spl-feat-label">GST — </span><span class="spl-feat-val"><?php echo number_format((float)$_plan->TaxRate,0); ?>% included</span></div></div><?php endif; ?>
-                        <div class="spl-feat-row"><div class="spl-feat-icon"><i class="bx bxs-check-shield"></i></div><div class="spl-feat-text"><span class="spl-feat-label">Access — </span><span class="spl-feat-val">Full ERP suite</span></div></div>
+                        <?php if ((int)($_plan->MaxUsers??0) > 0): ?><div class="spl-feat-row"><div class="spl-feat-icon"><i class="ph ph-user"></i></div><div class="spl-feat-text"><span class="spl-feat-label">Users — </span><span class="spl-feat-val"><?php echo (int)$_plan->MaxUsers===0?'Unlimited':(int)$_plan->MaxUsers; ?></span></div></div><?php endif; ?>
+                        <?php if ((int)($_plan->MaxBranches??0) > 0): ?><div class="spl-feat-row"><div class="spl-feat-icon"><i class="ph ph-buildings"></i></div><div class="spl-feat-text"><span class="spl-feat-label">Branches — </span><span class="spl-feat-val"><?php echo (int)$_plan->MaxBranches===0?'Unlimited':(int)$_plan->MaxBranches; ?></span></div></div><?php endif; ?>
+                        <?php if ($_modCnt > 0): ?><div class="spl-feat-row"><div class="spl-feat-icon"><i class="ph ph-grid-four"></i></div><div class="spl-feat-text"><span class="spl-feat-label">Modules — </span><span class="spl-feat-val"><?php echo $_modCnt; ?> included</span></div></div><?php endif; ?>
+                        <?php if ((float)($_plan->TaxRate??0) > 0): ?><div class="spl-feat-row"><div class="spl-feat-icon"><i class="ph ph-receipt"></i></div><div class="spl-feat-text"><span class="spl-feat-label">GST — </span><span class="spl-feat-val"><?php echo number_format((float)$_plan->TaxRate,0); ?>% included</span></div></div><?php endif; ?>
+                        <div class="spl-feat-row"><div class="spl-feat-icon"><i class="ph ph-shield-check"></i></div><div class="spl-feat-text"><span class="spl-feat-label">Access — </span><span class="spl-feat-val">Full ERP suite</span></div></div>
                     </div>
                     <div class="spl-cta-block">
                         <?php if ($_isCurrent): ?>
-                        <div class="spl-btn-current"><i class="bx bx-check-shield"></i> Your Current Plan</div>
+                        <div class="spl-btn-current"><i class="ph ph-check-shield"></i> Your Current Plan</div>
                         <?php elseif ($_isUpgrade): ?>
-                        <button type="button" class="spl-btn-primary" style="--btn-g1:<?php echo $_tc['g1']; ?>;--btn-g2:<?php echo $_tc['g2']; ?>;--btn-shadow:<?php echo $_tc['shadow']; ?>;" onclick="splOpenChangePlan(<?php echo (int)$_plan->SectorPlanUID; ?>,<?php echo htmlspecialchars(json_encode($_isUpgrade ? 'Upgrade' : 'Downgrade'), ENT_QUOTES); ?>)"><i class="bx bx-up-arrow-circle"></i> Upgrade Now</button>
+                        <button type="button" class="spl-btn-primary" style="--btn-g1:<?php echo $_tc['g1']; ?>;--btn-g2:<?php echo $_tc['g2']; ?>;--btn-shadow:<?php echo $_tc['shadow']; ?>;" onclick="splOpenChangePlan(<?php echo (int)$_plan->SectorPlanUID; ?>,<?php echo htmlspecialchars(json_encode($_isUpgrade ? 'Upgrade' : 'Downgrade'), ENT_QUOTES); ?>)"><i class="ph ph-arrow-circle-up"></i> Upgrade Now</button>
                         <?php else: ?>
-                        <button type="button" class="spl-btn-outline" style="--btn-band:<?php echo $_tc['band']; ?>;--btn-chip:<?php echo $_tc['chip']; ?>;--btn-shadow:<?php echo $_tc['shadow']; ?>;" onclick="splOpenChangePlan(<?php echo (int)$_plan->SectorPlanUID; ?>,<?php echo htmlspecialchars(json_encode('Downgrade'), ENT_QUOTES); ?>)"><i class="bx bx-transfer"></i> Switch Plan</button>
+                        <button type="button" class="spl-btn-outline" style="--btn-band:<?php echo $_tc['band']; ?>;--btn-chip:<?php echo $_tc['chip']; ?>;--btn-shadow:<?php echo $_tc['shadow']; ?>;" onclick="splOpenChangePlan(<?php echo (int)$_plan->SectorPlanUID; ?>,<?php echo htmlspecialchars(json_encode('Downgrade'), ENT_QUOTES); ?>)"><i class="ph ph-arrows-left-right"></i> Switch Plan</button>
                         <?php endif; ?>
                     </div>
                 </div>
@@ -785,10 +780,10 @@
                             <tbody>
                                 <!-- Group: Pricing -->
                                 <tr class="spl-group">
-                                    <td colspan="<?php echo count($cols) + 1; ?>"><i class="bx bx-dollar-circle me-1"></i> Pricing</td>
+                                    <td colspan="<?php echo count($cols) + 1; ?>"><i class="ph ph-currency-dollar me-1"></i> Pricing</td>
                                 </tr>
                                 <tr>
-                                    <td><span class="feat-label"><i class="feat-icon bx bx-rupee"></i> <?php echo $priceLabel; ?></span></td>
+                                    <td><span class="feat-label"><i class="feat-icon ph ph-currency-inr"></i> <?php echo $priceLabel; ?></span></td>
                                     <?php foreach ($cols as $base => $_col):
                                         $_isCurrentCol = (int)$_col->SectorPlanUID === $currentPlanUID;
                                         $_isTierCol    = !$_isCurrentCol && ($currentPlanBase !== '' && $base === $currentPlanBase);
@@ -807,7 +802,7 @@
                                 </tr>
                                 <?php if ($priceLabel === 'Price / Year'): ?>
                                 <tr>
-                                    <td><span class="feat-label"><i class="feat-icon bx bx-calculator"></i> Per Month Equiv.</span></td>
+                                    <td><span class="feat-label"><i class="feat-icon ph ph-calculator"></i> Per Month Equiv.</span></td>
                                     <?php foreach ($cols as $base => $_col):
                                         $_isCurrentCol = (int)$_col->SectorPlanUID === $currentPlanUID;
                                         $_isTierCol    = !$_isCurrentCol && ($currentPlanBase !== '' && $base === $currentPlanBase);
@@ -822,10 +817,10 @@
                                 <?php endif; ?>
                                 <!-- Group: Capacity -->
                                 <tr class="spl-group">
-                                    <td colspan="<?php echo count($cols) + 1; ?>"><i class="bx bx-layer me-1"></i> Capacity</td>
+                                    <td colspan="<?php echo count($cols) + 1; ?>"><i class="ph ph-stack me-1"></i> Capacity</td>
                                 </tr>
                                 <tr>
-                                    <td><span class="feat-label"><i class="feat-icon bx bx-user"></i> Max Users</span></td>
+                                    <td><span class="feat-label"><i class="feat-icon ph ph-user"></i> Max Users</span></td>
                                     <?php foreach ($cols as $base => $_col):
                                         $_isCurrentCol = (int)$_col->SectorPlanUID === $currentPlanUID;
                                         $_isTierCol    = !$_isCurrentCol && ($currentPlanBase !== '' && $base === $currentPlanBase);
@@ -838,7 +833,7 @@
                                     <?php endforeach; ?>
                                 </tr>
                                 <tr>
-                                    <td><span class="feat-label"><i class="feat-icon bx bx-buildings"></i> Branches</span></td>
+                                    <td><span class="feat-label"><i class="feat-icon ph ph-buildings"></i> Branches</span></td>
                                     <?php foreach ($cols as $base => $_col):
                                         $_isCurrentCol = (int)$_col->SectorPlanUID === $currentPlanUID;
                                         $_isTierCol    = !$_isCurrentCol && ($currentPlanBase !== '' && $base === $currentPlanBase);
@@ -851,7 +846,7 @@
                                     <?php endforeach; ?>
                                 </tr>
                                 <tr>
-                                    <td><span class="feat-label"><i class="feat-icon bx bx-grid-alt"></i> Modules Included</span></td>
+                                    <td><span class="feat-label"><i class="feat-icon ph ph-grid-four"></i> Modules Included</span></td>
                                     <?php foreach ($cols as $base => $_col):
                                         $_isCurrentCol = (int)$_col->SectorPlanUID === $currentPlanUID;
                                         $_isTierCol    = !$_isCurrentCol && ($currentPlanBase !== '' && $base === $currentPlanBase);
@@ -864,7 +859,7 @@
                                     <?php endforeach; ?>
                                 </tr>
                                 <tr>
-                                    <td><span class="feat-label"><i class="feat-icon bx bx-calendar"></i> Validity</span></td>
+                                    <td><span class="feat-label"><i class="feat-icon ph ph-calendar"></i> Validity</span></td>
                                     <?php foreach ($cols as $base => $_col):
                                         $_isCurrentCol = (int)$_col->SectorPlanUID === $currentPlanUID;
                                         $_isTierCol    = !$_isCurrentCol && ($currentPlanBase !== '' && $base === $currentPlanBase);
@@ -876,7 +871,7 @@
                                     <?php endforeach; ?>
                                 </tr>
                                 <tr>
-                                    <td><span class="feat-label"><i class="feat-icon bx bx-receipt"></i> GST Rate</span></td>
+                                    <td><span class="feat-label"><i class="feat-icon ph ph-receipt"></i> GST Rate</span></td>
                                     <?php foreach ($cols as $base => $_col):
                                         $_isCurrentCol = (int)$_col->SectorPlanUID === $currentPlanUID;
                                         $_isTierCol    = !$_isCurrentCol && ($currentPlanBase !== '' && $base === $currentPlanBase);
@@ -889,20 +884,20 @@
                                 </tr>
                                 <!-- Group: Features -->
                                 <tr class="spl-group">
-                                    <td colspan="<?php echo count($cols) + 1; ?>"><i class="bx bx-star me-1"></i> Features</td>
+                                    <td colspan="<?php echo count($cols) + 1; ?>"><i class="ph ph-star me-1"></i> Features</td>
                                 </tr>
                                 <tr>
-                                    <td><span class="feat-label"><i class="feat-icon bx bxs-check-shield"></i> Full ERP Access</span></td>
+                                    <td><span class="feat-label"><i class="feat-icon ph ph-shield-check"></i> Full ERP Access</span></td>
                                     <?php foreach ($cols as $base => $_col):
                                         $_isCurrentCol = (int)$_col->SectorPlanUID === $currentPlanUID;
                                         $_isTierCol    = !$_isCurrentCol && ($currentPlanBase !== '' && $base === $currentPlanBase);
                                         $_colClass     = $_isCurrentCol ? 'col-current' : ($_isTierCol ? 'col-tier' : '');
                                     ?>
-                                    <td class="<?php echo $_colClass; ?>"><i class="bx bxs-check-circle check"></i></td>
+                                    <td class="<?php echo $_colClass; ?>"><i class="ph ph-check-circle check"></i></td>
                                     <?php endforeach; ?>
                                 </tr>
                                 <tr>
-                                    <td><span class="feat-label"><i class="feat-icon bx bx-support"></i> Support</span></td>
+                                    <td><span class="feat-label"><i class="feat-icon ph ph-headset"></i> Support</span></td>
                                     <?php foreach ($cols as $base => $_col):
                                         $_isCurrentCol = (int)$_col->SectorPlanUID === $currentPlanUID;
                                         $_isTierCol    = !$_isCurrentCol && ($currentPlanBase !== '' && $base === $currentPlanBase);
@@ -925,7 +920,7 @@
                 <div class="spl-compare">
                     <div class="spl-compare-title-wrap">
                         <span class="spl-compare-title">
-                            <i class="bx bx-table"></i> Plan Comparison
+                            <i class="ph ph-table"></i> Plan Comparison
                         </span>
                     </div>
 
@@ -974,7 +969,7 @@
             <div class="px-4 pb-0 pt-2" style="background:var(--bs-card-bg);">
                 <div class="d-flex align-items-center gap-2 mb-3" style="font-size:var(--r2k-text-85);">
                     <span class="fw-semibold" id="pcm-from-name" style="color:var(--bs-secondary-color);">—</span>
-                    <i class="bx bx-right-arrow-alt" style="color:#696cff;font-size:1.1rem;"></i>
+                    <i class="ph ph-arrow-right" style="color:#696cff;font-size:1.1rem;"></i>
                     <span class="fw-bold" id="pcm-to-name" style="color:var(--bs-heading-color);">—</span>
                 </div>
                 <hr class="mt-0 mb-0">
@@ -991,7 +986,7 @@
                 <!-- Locked state -->
                 <div id="pcm-locked" hidden>
                     <div class="alert alert-warning d-flex gap-2 align-items-start mb-0" style="border-radius:10px;">
-                        <i class="bx bx-lock-alt fs-5 mt-1 flex-shrink-0"></i>
+                        <i class="ph ph-lock fs-5 mt-1 flex-shrink-0"></i>
                         <div>
                             <div class="fw-bold mb-1">Plan changes are temporarily locked</div>
                             <div id="pcm-locked-msg" class="small"></div>
@@ -1002,7 +997,7 @@
                 <!-- Generic error state -->
                 <div id="pcm-error" hidden>
                     <div class="alert alert-danger d-flex gap-2 align-items-start mb-0" style="border-radius:10px;">
-                        <i class="bx bx-error-circle fs-5 mt-1 flex-shrink-0"></i>
+                        <i class="ph ph-warning-circle fs-5 mt-1 flex-shrink-0"></i>
                         <div>
                             <div class="fw-bold mb-1">Unable to load options</div>
                             <div id="pcm-error-msg" class="small"></div>
@@ -1012,22 +1007,22 @@
 
                 <!-- Scheduled plan notice -->
                 <div id="pcm-scheduled-notice" hidden class="alert d-flex gap-2 align-items-start mb-3" style="border-radius:10px;background:#ede9fe;border:1.5px solid #c4b5fd;color:#4c1d95;">
-                    <i class="bx bx-calendar-check fs-5 mt-1 flex-shrink-0"></i>
+                    <i class="ph ph-calendar-check fs-5 mt-1 flex-shrink-0"></i>
                     <div id="pcm-scheduled-msg" class="small"></div>
                 </div>
 
                 <!-- Module comparison -->
                 <div id="pcm-modules" hidden class="mb-3 p-3 rounded-3" style="background:var(--bs-body-bg);border:1.5px solid var(--bs-border-color);">
                     <div class="fw-semibold small mb-2" style="color:var(--bs-heading-color);">
-                        <i class="bx bx-grid-alt me-1" style="color:#696cff;"></i> Module Changes
+                        <i class="ph ph-grid-four me-1" style="color:#696cff;"></i> Module Changes
                     </div>
                     <div class="d-flex gap-3 flex-wrap">
                         <div id="pcm-modules-added" hidden>
-                            <div class="small fw-bold mb-1" style="color:#15803d;"><i class="bx bx-plus-circle me-1"></i>Added</div>
+                            <div class="small fw-bold mb-1" style="color:#15803d;"><i class="ph ph-plus-circle me-1"></i>Added</div>
                             <div id="pcm-modules-added-list"></div>
                         </div>
                         <div id="pcm-modules-removed" hidden>
-                            <div class="small fw-bold mb-1" style="color:#b91c1c;"><i class="bx bx-minus-circle me-1"></i>Removed</div>
+                            <div class="small fw-bold mb-1" style="color:#b91c1c;"><i class="ph ph-minus-circle me-1"></i>Removed</div>
                             <div id="pcm-modules-removed-list"></div>
                         </div>
                         <div id="pcm-modules-empty" hidden class="small text-muted">Module details not yet configured for this plan.</div>
@@ -1330,7 +1325,7 @@ function pcmHandleResponse(data) {
                     mods.Removed.map(function(m) {
                         return '<span class="pcm-module-pill pcm-module-removed">' + pcmEsc(m.DisplayName || m.ModuleUID) + '</span>';
                     }).join('') +
-                    '<div class="small mt-1" style="color:#b91c1c;"><i class="bx bx-error-circle me-1"></i>These modules lose access immediately on an instant switch.</div>'
+                    '<div class="small mt-1" style="color:#b91c1c;"><i class="ph ph-warning-circle me-1"></i>These modules lose access immediately on an instant switch.</div>'
                 );
             }
             if ((!mods.Added || mods.Added.length === 0) && (!mods.Removed || mods.Removed.length === 0)) {

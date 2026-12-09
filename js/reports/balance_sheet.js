@@ -100,7 +100,7 @@
         var $content = $('#bsContent');
 
         if (!rows.length) {
-            $content.html('<div class="fin-empty"><i class="bx bx-equalizer"></i>'
+            $content.html('<div class="fin-empty"><i class="ph ph-scales"></i>'
                 + '<div class="fin-empty-title">No ledger accounts found</div>'
                 + '<div>Set up accounts in Chart of Accounts first</div></div>');
             _updateStats(0, 0, 0, true);
@@ -207,8 +207,8 @@
         if ($chipEl.length) {
             $chipEl.attr('class', isBalanced ? 'fin-check-ok' : 'fin-check-off')
                    .html(isBalanced
-                       ? '<i class="bx bx-check"></i>Balanced'
-                       : '<i class="bx bx-x"></i>Off by ' + _fmt(Math.abs(assetTotal - liabTotal - retainedEarnings)));
+                       ? '<i class="ph ph-check"></i>Balanced'
+                       : '<i class="ph ph-x"></i>Off by ' + _fmt(Math.abs(assetTotal - liabTotal - retainedEarnings)));
         }
 
         _updateStats(assetTotal, liabTotal, equity, isBalanced);
@@ -226,8 +226,8 @@
         $('#bsStatLiab').text(_fmt(liab));
         $('#bsStatEquity').text(_fmt(equity));
         $('#bsStatCheck').html(balanced
-            ? '<span class="fin-check-ok"><i class="bx bx-check"></i>Balanced</span>'
-            : '<span class="fin-check-off"><i class="bx bx-x"></i>Not Balanced</span>');
+            ? '<span class="fin-check-ok"><i class="ph ph-check"></i>Balanced</span>'
+            : '<span class="fin-check-off"><i class="ph ph-x"></i>Not Balanced</span>');
     }
 
     /** Fetch data from server and render. */

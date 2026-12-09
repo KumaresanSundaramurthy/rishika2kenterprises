@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php $this->load->view('common/header'); ?>
 
 <style>
@@ -20,8 +20,10 @@
     border-radius: 8px;
     padding: 6px 8px;
     transition: background .18s;
+    background: rgba(var(--kpi-rgb, 13,110,253), .12);
 }
-.kpi-tab .kpi-value { font-size: 1.35rem; font-weight: 700; line-height: 1.2; }
+.kpi-tab .kpi-ph-ico  { font-size: 1.3rem; color: var(--kpi-color, #0d6efd); }
+.kpi-tab .kpi-value   { font-size: 1.35rem; font-weight: 700; line-height: 1.2; color: var(--kpi-color, #0d6efd); }
 .kpi-tab .kpi-label { font-size:var(--r2k-text-sm); text-transform: uppercase; letter-spacing: .4px; }
 .kpi-tab .kpi-sub   { font-size:var(--r2k-text-sm); margin-top: 3px; }
 .kpi-badge {
@@ -73,11 +75,25 @@
 
 /* ── Purchase KPI info cards ── */
 .kpi-purch-icon   { background: #ede9fe; }
-.kpi-purch-ico    { font-size: 1.15rem; color: #7c3aed; }
+.kpi-purch-ico    { font-size: 1.3rem; color: #7c3aed; }
 .kpi-purch-val    { color: #7c3aed; }
 .kpi-mpurch-icon  { background: #e0f2fe; }
-.kpi-mpurch-ico   { font-size: 1.15rem; color: #0284c7; }
+.kpi-mpurch-ico   { font-size: 1.3rem; color: #0284c7; }
 .kpi-mpurch-val   { color: #0284c7; }
+
+/* ── KPI color variants (drives CSS variable for icon bg, icon color, value color) ── */
+.kpi-blue   { --kpi-color:#0d6efd; --kpi-rgb:13,110,253; }
+.kpi-yellow { --kpi-color:#f59e0b; --kpi-rgb:245,158,11; }
+.kpi-green  { --kpi-color:#198754; --kpi-rgb:25,135,84; }
+.kpi-red    { --kpi-color:#dc3545; --kpi-rgb:220,53,69; }
+
+/* ── Dashboard card header + buttons + scrollable body + table ── */
+.dash-card-title  { font-size: var(--r2k-text-88); }
+.dash-view-all    { font-size: var(--r2k-text-sm); }
+.dash-scroll-240  { overflow-y: auto; max-height: 240px; }
+.dash-recent-tbl  { font-size: var(--r2k-text-md); }
+.dash-recent-tbl thead { background: #f8f9fa; }
+.dash-recent-tbl th    { font-size: var(--r2k-text-sm); text-transform: uppercase; }
 
 /* ── Pending strip label ── */
 .pend-strip-label { font-size:var(--r2k-text-sm); text-transform: uppercase; letter-spacing: .4px; }
@@ -144,7 +160,6 @@
                 <?php
                 $this->load->view('common/apex/page_header', [
                     'pageTitle'       => 'Dashboard',
-                    'pageIcon'        => 'bx-home-circle',
                     'pageIconBg'      => '#eef2ff',
                     'pageIconColor'   => '#696cff',
                 ]); ?>
@@ -155,18 +170,17 @@
 
                         <!-- Today's Sales -->
                         <div class="col-6 col-md-2">
-                            <div class="card h-100 kpi-tab active"
+                            <div class="card h-100 kpi-tab kpi-blue active"
                                  data-metric="sales"
-                                 data-color="#0d6efd" data-rgb="13,110,253"
-                                 style="--kpi-color:#0d6efd;--kpi-rgb:13,110,253;">
+                                 data-color="#0d6efd" data-rgb="13,110,253">
                                 <div class="card-body py-3">
                                     <div class="d-flex align-items-center justify-content-between mb-2">
                                         <span class="text-muted kpi-label">Today's Sales</span>
-                                        <div class="kpi-icon-wrap" style="background:#e8f0fe;">
-                                            <i class="bx bx-receipt" style="font-size:1.15rem;color:#0d6efd;"></i>
+                                        <div class="kpi-icon-wrap">
+                                            <i class="ph ph-receipt kpi-ph-ico"></i>
                                         </div>
                                     </div>
-                                    <div class="kpi-value" style="color:#0d6efd;" id="kpiTodaySalesVal">—</div>
+                                    <div class="kpi-value" id="kpiTodaySalesVal">—</div>
                                     <div class="kpi-sub text-muted" id="kpiTodaySalesSub">...</div>
                                 </div>
                             </div>
@@ -174,18 +188,17 @@
 
                         <!-- This Month Sales -->
                         <div class="col-6 col-md-2">
-                            <div class="card h-100 kpi-tab"
+                            <div class="card h-100 kpi-tab kpi-yellow"
                                  data-metric="monthly"
-                                 data-color="#f59e0b" data-rgb="245,158,11"
-                                 style="--kpi-color:#f59e0b;--kpi-rgb:245,158,11;">
+                                 data-color="#f59e0b" data-rgb="245,158,11">
                                 <div class="card-body py-3">
                                     <div class="d-flex align-items-center justify-content-between mb-2">
                                         <span class="text-muted kpi-label">This Month</span>
-                                        <div class="kpi-icon-wrap" style="background:#fef3c7;">
-                                            <i class="bx bx-trending-up" style="font-size:1.15rem;color:#f59e0b;"></i>
+                                        <div class="kpi-icon-wrap">
+                                            <i class="ph ph-trend-up kpi-ph-ico"></i>
                                         </div>
                                     </div>
-                                    <div class="kpi-value" style="color:#f59e0b;" id="kpiMonthSalesVal">—</div>
+                                    <div class="kpi-value" id="kpiMonthSalesVal">—</div>
                                     <div class="kpi-sub" id="kpiMonthSalesSub">
                                         <span class="kpi-badge flat">—</span>
                                     </div>
@@ -195,18 +208,17 @@
 
                         <!-- To Collect (Receivable) -->
                         <div class="col-6 col-md-2">
-                            <div class="card h-100 kpi-tab"
+                            <div class="card h-100 kpi-tab kpi-green"
                                  data-metric="receivable"
-                                 data-color="#198754" data-rgb="25,135,84"
-                                 style="--kpi-color:#198754;--kpi-rgb:25,135,84;">
+                                 data-color="#198754" data-rgb="25,135,84">
                                 <div class="card-body py-3">
                                     <div class="d-flex align-items-center justify-content-between mb-2">
                                         <span class="text-muted kpi-label">To Collect</span>
-                                        <div class="kpi-icon-wrap" style="background:#d1e7dd;">
-                                            <i class="bx bx-down-arrow-circle" style="font-size:1.15rem;color:#198754;"></i>
+                                        <div class="kpi-icon-wrap">
+                                            <i class="ph ph-arrow-circle-down kpi-ph-ico"></i>
                                         </div>
                                     </div>
-                                    <div class="kpi-value" style="color:#198754;" id="kpiReceivableVal">—</div>
+                                    <div class="kpi-value" id="kpiReceivableVal">—</div>
                                     <div class="kpi-sub text-muted">Customer outstanding</div>
                                 </div>
                             </div>
@@ -214,18 +226,17 @@
 
                         <!-- To Pay (Payable) -->
                         <div class="col-6 col-md-2">
-                            <div class="card h-100 kpi-tab"
+                            <div class="card h-100 kpi-tab kpi-red"
                                  data-metric="payable"
-                                 data-color="#dc3545" data-rgb="220,53,69"
-                                 style="--kpi-color:#dc3545;--kpi-rgb:220,53,69;">
+                                 data-color="#dc3545" data-rgb="220,53,69">
                                 <div class="card-body py-3">
                                     <div class="d-flex align-items-center justify-content-between mb-2">
                                         <span class="text-muted kpi-label">To Pay</span>
-                                        <div class="kpi-icon-wrap" style="background:#f8d7da;">
-                                            <i class="bx bx-up-arrow-circle" style="font-size:1.15rem;color:#dc3545;"></i>
+                                        <div class="kpi-icon-wrap">
+                                            <i class="ph ph-arrow-circle-up kpi-ph-ico"></i>
                                         </div>
                                     </div>
-                                    <div class="kpi-value" style="color:#dc3545;" id="kpiPayableVal">—</div>
+                                    <div class="kpi-value" id="kpiPayableVal">—</div>
                                     <div class="kpi-sub text-muted">Vendor outstanding</div>
                                 </div>
                             </div>
@@ -238,7 +249,7 @@
                                     <div class="d-flex align-items-center justify-content-between mb-2">
                                         <span class="text-muted kpi-label">Today Bought</span>
                                         <div class="kpi-icon-wrap kpi-purch-icon">
-                                            <i class="bx bx-purchase-tag kpi-purch-ico"></i>
+                                            <i class="ph ph-tag kpi-purch-ico"></i>
                                         </div>
                                     </div>
                                     <div class="kpi-value kpi-purch-val" id="kpiTodayPurchVal">—</div>
@@ -254,7 +265,7 @@
                                     <div class="d-flex align-items-center justify-content-between mb-2">
                                         <span class="text-muted kpi-label">Month Purchases</span>
                                         <div class="kpi-icon-wrap kpi-mpurch-icon">
-                                            <i class="bx bx-store kpi-mpurch-ico"></i>
+                                            <i class="ph ph-storefront kpi-mpurch-ico"></i>
                                         </div>
                                     </div>
                                     <div class="kpi-value kpi-mpurch-val" id="kpiMonthPurchVal">—</div>
@@ -329,10 +340,10 @@
                         <div class="col-md-4">
                             <div class="card h-100">
                                 <div class="card-header d-flex align-items-center justify-content-between py-2">
-                                    <span class="fw-semibold" style="font-size:var(--r2k-text-88);color:#dc3545;"><i class="bx bx-time-five me-1"></i>Overdue Invoices</span>
+                                    <span class="fw-semibold dash-card-title text-danger"><i class="ph ph-clock-countdown me-1"></i>Overdue Invoices</span>
                                     <span class="badge bg-danger" id="overdueCount">—</span>
                                 </div>
-                                <div class="card-body p-0" id="overdueBody" style="overflow-y:auto;max-height:240px;">
+                                <div class="card-body p-0 dash-scroll-240" id="overdueBody">
                                     <div class="dash-spinner">
                                         <div class="spinner-border spinner-border-sm" role="status"></div>
                                     </div>
@@ -349,8 +360,8 @@
                         <div class="col-md-4">
                             <div class="card">
                                 <div class="card-header d-flex align-items-center justify-content-between py-2">
-                                    <span class="fw-semibold" style="font-size:var(--r2k-text-88);">Top Customers</span>
-                                    <a href="<?= site_url('customers') ?>" class="btn btn-sm btn-outline-secondary" style="font-size:var(--r2k-text-sm);">View All</a>
+                                    <span class="fw-semibold dash-card-title">Top Customers</span>
+                                    <a href="<?= site_url('customers') ?>" class="btn btn-sm btn-outline-secondary dash-view-all">View All</a>
                                 </div>
                                 <div class="card-body p-0" id="topCustBody">
                                     <div class="dash-spinner">
@@ -362,8 +373,8 @@
                             <!-- Top Vendors -->
                             <div class="card mt-3">
                                 <div class="card-header d-flex align-items-center justify-content-between py-2">
-                                    <span class="fw-semibold" style="font-size:var(--r2k-text-88);">Top Vendors</span>
-                                    <a href="<?= site_url('vendors') ?>" class="btn btn-sm btn-outline-secondary" style="font-size:var(--r2k-text-sm);">View All</a>
+                                    <span class="fw-semibold dash-card-title">Top Vendors</span>
+                                    <a href="<?= site_url('vendors') ?>" class="btn btn-sm btn-outline-secondary dash-view-all">View All</a>
                                 </div>
                                 <div class="card-body p-0" id="topVendBody">
                                     <div class="dash-spinner">
@@ -377,19 +388,19 @@
                         <div class="col-md-8">
                             <div class="card h-100">
                                 <div class="card-header d-flex align-items-center justify-content-between py-2">
-                                    <span class="fw-semibold" style="font-size:var(--r2k-text-88);">Recent Transactions</span>
-                                    <a href="<?= site_url('invoices') ?>" class="btn btn-sm btn-outline-secondary" style="font-size:var(--r2k-text-sm);">View All</a>
+                                    <span class="fw-semibold dash-card-title">Recent Transactions</span>
+                                    <a href="<?= site_url('invoices') ?>" class="btn btn-sm btn-outline-secondary dash-view-all">View All</a>
                                 </div>
                                 <div class="table-responsive">
-                                    <table class="table table-sm mb-0" style="font-size:var(--r2k-text-md);">
-                                        <thead style="background:#f8f9fa;">
+                                    <table class="table table-sm mb-0 dash-recent-tbl">
+                                        <thead>
                                             <tr>
-                                                <th class="ps-3 fw-semibold text-muted" style="font-size:var(--r2k-text-sm);text-transform:uppercase;">Date</th>
-                                                <th class="fw-semibold text-muted" style="font-size:var(--r2k-text-sm);text-transform:uppercase;">Doc No</th>
-                                                <th class="fw-semibold text-muted" style="font-size:var(--r2k-text-sm);text-transform:uppercase;">Type</th>
-                                                <th class="fw-semibold text-muted" style="font-size:var(--r2k-text-sm);text-transform:uppercase;">Party</th>
-                                                <th class="fw-semibold text-muted text-end pe-3" style="font-size:var(--r2k-text-sm);text-transform:uppercase;">Amount</th>
-                                                <th class="fw-semibold text-muted" style="font-size:var(--r2k-text-sm);text-transform:uppercase;">Status</th>
+                                                <th class="ps-3 fw-semibold text-muted">Date</th>
+                                                <th class="fw-semibold text-muted">Doc No</th>
+                                                <th class="fw-semibold text-muted">Type</th>
+                                                <th class="fw-semibold text-muted">Party</th>
+                                                <th class="fw-semibold text-muted text-end pe-3">Amount</th>
+                                                <th class="fw-semibold text-muted">Status</th>
                                             </tr>
                                         </thead>
                                         <tbody id="recentTxnBody">
@@ -413,8 +424,8 @@
                         <div class="col-md-6">
                             <div class="card h-100">
                                 <div class="card-header d-flex align-items-center justify-content-between py-2">
-                                    <span class="fw-semibold" style="font-size:var(--r2k-text-88);"><i class="bx bx-wallet text-danger me-1"></i>Expenses — This Month</span>
-                                    <a href="<?= site_url('expenses') ?>" class="btn btn-sm btn-outline-secondary" style="font-size:var(--r2k-text-sm);">View All</a>
+                                    <span class="fw-semibold dash-card-title"><i class="ph ph-wallet text-danger me-1"></i>Expenses — This Month</span>
+                                    <a href="<?= site_url('expenses') ?>" class="btn btn-sm btn-outline-secondary dash-view-all">View All</a>
                                 </div>
                                 <div class="card-body py-3" id="expSummaryBody">
                                     <div class="dash-spinner">
@@ -428,8 +439,8 @@
                         <div class="col-md-6">
                             <div class="card h-100">
                                 <div class="card-header d-flex align-items-center justify-content-between py-2">
-                                    <span class="fw-semibold" style="font-size:var(--r2k-text-88);"><i class="bx bx-box text-primary me-1"></i>Top Products — This Month</span>
-                                    <a href="<?= site_url('products') ?>" class="btn btn-sm btn-outline-secondary" style="font-size:var(--r2k-text-sm);">View All</a>
+                                    <span class="fw-semibold dash-card-title"><i class="ph ph-cube text-primary me-1"></i>Top Products — This Month</span>
+                                    <a href="<?= site_url('products') ?>" class="btn btn-sm btn-outline-secondary dash-view-all">View All</a>
                                 </div>
                                 <div class="card-body py-3" id="topProductsBody">
                                     <div class="dash-spinner">

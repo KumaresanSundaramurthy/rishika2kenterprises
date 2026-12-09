@@ -230,7 +230,7 @@ $(function () {
 
         $('#addTransProduct').closest('.card-header').after(
             '<div class="alert dc-so-notice d-flex align-items-center gap-2 py-2 px-3 mx-3 mt-2">' +
-            '<i class="bx bx-link-alt flex-shrink-0 dc-so-notice-icon"></i>' +
+            '<i class="ph ph-link flex-shrink-0 dc-so-notice-icon"></i>' +
             '<span>Linked to <strong>' + _soNum + '</strong>. You may adjust quantities or remove items for a partial dispatch. Adding new products is not allowed.</span>' +
             '</div>'
         );

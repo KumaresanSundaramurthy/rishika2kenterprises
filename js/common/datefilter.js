@@ -614,12 +614,12 @@ function buildDateFilterHtml() {
 
         hdr('Financial Year'),
         '<li><a class="dropdown-item date-option fw-semibold" data-range="current_fy">' +
-            '<i class="bx bxs-star text-warning me-1"></i>Current FY</a></li>',
+            '<i class="ph ph-star text-warning me-1"></i>Current FY</a></li>',
         '<li><a class="dropdown-item date-option" data-range="previous_fy">Previous FY</a></li>',
         '<li><hr class="dropdown-divider my-1"></li>',
 
         hdr('Custom'),
         '<li><a class="dropdown-item date-option" data-range="custom">' +
-            '<i class="bx bx-calendar-edit me-2"></i>Custom Range</a></li>',
+            '<i class="ph ph-calendar me-2"></i>Custom Range</a></li>',
     ].join('');
 }

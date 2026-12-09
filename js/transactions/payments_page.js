@@ -103,7 +103,7 @@ function _generatePaymentsHtml(rows) {
         return '<tr><td colspan="8">'
             + '<div class="d-flex flex-column align-items-center justify-content-center py-5" style="gap:10px;">'
             + '<div style="width:56px;height:56px;border-radius:50%;background:#f0f4ff;display:flex;align-items:center;justify-content:center;">'
-            + '<i class="bx bx-wallet-alt" style="font-size:1.6rem;color:#4f46e5;"></i></div>'
+            + '<i class="ph ph-wallet-alt" style="font-size:1.6rem;color:#4f46e5;"></i></div>'
             + '<div class="fw-semibold text-dark" style="font-size:.92rem;">No Payments Found</div>'
             + '<div class="text-muted" style="font-size:var(--r2k-text-md);">Try adjusting your filters or date range.</div>'
             + '</div></td></tr>';
@@ -120,7 +120,7 @@ function _generatePaymentsHtml(rows) {
         var typeBg    = isIn ? '#dcfce7' : '#fee2e2';
         var typeColor = isIn ? '#15803d' : '#dc2626';
         var typeLabel = isIn ? 'IN'      : 'OUT';
-        var typeIcon  = isIn ? 'bx-up-arrow-alt' : 'bx-down-arrow-alt';
+        var typeIcon  = isIn ? 'ph ph-arrow-up' : 'ph ph-arrow-down';
         var amtClass  = isIn ? 'text-success' : 'text-danger';
 
         // Mobile + WA
@@ -215,50 +215,50 @@ function _generatePaymentsHtml(rows) {
         if (fullMobile || partyEmail) {
             contactIcons = '<div class="inv-contact-icons">';
             if (fullMobile && waUrl) {
-                contactIcons += '<a href="javascript:void(0)" class="wa inv-wa-link" title="WhatsApp" data-wa-url="' + _pmtEsc(waUrl) + '"><i class="bx bxl-whatsapp"></i></a>';
+                contactIcons += '<a href="javascript:void(0)" class="wa inv-wa-link" title="WhatsApp" data-wa-url="' + _pmtEsc(waUrl) + '"><i class="ph ph-whatsapp-logo"></i></a>';
             }
             if (fullMobile) {
                 contactIcons += '<button class="comm-send-single sms" title="Send SMS" data-commtype="SMS"'
                     + ' data-recipienttype="' + partyRecipType + '" data-uid="' + parseInt(row.PartyUID || 0, 10) + '"'
                     + ' data-name="' + _pmtEsc(row.PartyName || '') + '" data-mobile="' + _pmtEsc(mobileNum) + '"'
-                    + ' data-email="' + _pmtEsc(partyEmail) + '" data-module-uid="110"><i class="bx bx-message-dots"></i></button>';
+                    + ' data-email="' + _pmtEsc(partyEmail) + '" data-module-uid="110"><i class="ph ph-chat-dots"></i></button>';
             }
             if (partyEmail) {
                 contactIcons += '<button class="comm-send-single em" title="Send Email" data-commtype="Email"'
                     + ' data-recipienttype="' + partyRecipType + '" data-uid="' + parseInt(row.PartyUID || 0, 10) + '"'
                     + ' data-name="' + _pmtEsc(row.PartyName || '') + '" data-mobile="' + _pmtEsc(mobileNum) + '"'
                     + ' data-email="' + _pmtEsc(partyEmail) + '" data-module-uid="110"'
-                    + ' data-context=\'' + _pmtEsc(emailCtx) + '\'><i class="bx bx-envelope"></i></button>';
+                    + ' data-context=\'' + _pmtEsc(emailCtx) + '\'><i class="ph ph-envelope"></i></button>';
             }
             contactIcons += '</div>';
         }
 
         // Action menu
         var uid = parseInt(row.PaymentUID, 10);
-        var actMenu = '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bx bx-dots-vertical-rounded fs-5"></i></button>'
+        var actMenu = '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-dots-three-vertical fs-5"></i></button>'
             + '<ul class="dropdown-menu dropdown-menu-end r2k-action-menu">'
-            + '<li><button class="dropdown-item pmtA4Print" data-payment-uid="' + uid + '"><i class="bx bx-printer me-2 text-dark"></i>Print / Download</button></li>'
-            + '<li><button class="dropdown-item pmtDownloadPdf" data-payment-uid="' + uid + '" data-num="' + _pmtEsc(row.PaymentUniqueNumber || '') + '"><i class="bx bx-download me-2 text-primary"></i>Download PDF</button></li>'
-            + '<li><button class="dropdown-item pmtThermalPrint" data-payment-uid="' + uid + '"><i class="bx bx-receipt me-2 text-dark"></i>Thermal Print</button></li>';
+            + '<li><button class="dropdown-item pmtA4Print" data-payment-uid="' + uid + '"><i class="ph ph-printer me-2 text-dark"></i>Print / Download</button></li>'
+            + '<li><button class="dropdown-item pmtDownloadPdf" data-payment-uid="' + uid + '" data-num="' + _pmtEsc(row.PaymentUniqueNumber || '') + '"><i class="ph ph-download me-2 text-primary"></i>Download PDF</button></li>'
+            + '<li><button class="dropdown-item pmtThermalPrint" data-payment-uid="' + uid + '"><i class="ph ph-receipt me-2 text-dark"></i>Thermal Print</button></li>';
 
         if (fullMobile || partyEmail) {
             actMenu += '<li><hr class="dropdown-divider my-1"></li>';
             if (fullMobile && waUrl) {
-                actMenu += '<li><a class="dropdown-item pmt-wa-link" href="javascript:void(0)" data-wa-url="' + _pmtEsc(waUrl) + '" style="color:#25d366;"><i class="bx bxl-whatsapp me-2"></i>Share via WhatsApp</a></li>'
-                    + '<li><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="' + partyRecipType + '" data-uid="' + parseInt(row.PartyUID || 0, 10) + '" data-name="' + _pmtEsc(row.PartyName || '') + '" data-mobile="' + _pmtEsc(mobileNum) + '" data-email="' + _pmtEsc(partyEmail) + '" data-module-uid="110" style="color:#0097a7;"><i class="bx bx-message-dots me-2"></i>Send SMS</button></li>';
+                actMenu += '<li><a class="dropdown-item pmt-wa-link" href="javascript:void(0)" data-wa-url="' + _pmtEsc(waUrl) + '" style="color:#25d366;"><i class="ph ph-whatsapp-logo me-2"></i>Share via WhatsApp</a></li>'
+                    + '<li><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="' + partyRecipType + '" data-uid="' + parseInt(row.PartyUID || 0, 10) + '" data-name="' + _pmtEsc(row.PartyName || '') + '" data-mobile="' + _pmtEsc(mobileNum) + '" data-email="' + _pmtEsc(partyEmail) + '" data-module-uid="110" style="color:#0097a7;"><i class="ph ph-chat-dots me-2"></i>Send SMS</button></li>';
             }
             if (partyEmail) {
-                actMenu += '<li><button class="dropdown-item comm-send-single" data-commtype="Email" data-recipienttype="' + partyRecipType + '" data-uid="' + parseInt(row.PartyUID || 0, 10) + '" data-name="' + _pmtEsc(row.PartyName || '') + '" data-mobile="' + _pmtEsc(mobileNum) + '" data-email="' + _pmtEsc(partyEmail) + '" data-module-uid="110" data-context=\'' + _pmtEsc(emailCtx) + '\' style="color:#1565c0;"><i class="bx bx-envelope me-2"></i>Send Email</button></li>';
+                actMenu += '<li><button class="dropdown-item comm-send-single" data-commtype="Email" data-recipienttype="' + partyRecipType + '" data-uid="' + parseInt(row.PartyUID || 0, 10) + '" data-name="' + _pmtEsc(row.PartyName || '') + '" data-mobile="' + _pmtEsc(mobileNum) + '" data-email="' + _pmtEsc(partyEmail) + '" data-module-uid="110" data-context=\'' + _pmtEsc(emailCtx) + '\' style="color:#1565c0;"><i class="ph ph-envelope me-2"></i>Send Email</button></li>';
             }
         }
 
         actMenu += '<li><hr class="dropdown-divider my-1"></li>';
         if (isIn) {
-            actMenu += '<li><button class="dropdown-item cancelPayment text-warning" data-payment-uid="' + uid + '" data-is-cn="' + (isCN ? '1':'0') + '" data-is-oa="' + (isOA ? '1':'0') + '"><i class="bx bx-x-circle me-2"></i>Cancel</button></li>'
-                + '<li><button class="dropdown-item deletePayment text-danger" data-payment-uid="' + uid + '" data-is-cn="' + (isCN ? '1':'0') + '" data-is-oa="' + (isOA ? '1':'0') + '"><i class="bx bx-trash me-2"></i>Delete</button></li>';
+            actMenu += '<li><button class="dropdown-item cancelPayment text-warning" data-payment-uid="' + uid + '" data-is-cn="' + (isCN ? '1':'0') + '" data-is-oa="' + (isOA ? '1':'0') + '"><i class="ph ph-x-circle me-2"></i>Cancel</button></li>'
+                + '<li><button class="dropdown-item deletePayment text-danger" data-payment-uid="' + uid + '" data-is-cn="' + (isCN ? '1':'0') + '" data-is-oa="' + (isOA ? '1':'0') + '"><i class="ph ph-trash me-2"></i>Delete</button></li>';
         } else {
-            actMenu += '<li><button class="dropdown-item cancelPaymentOut text-warning" data-payment-uid="' + uid + '" data-num="' + _pmtEsc(row.PaymentUniqueNumber || '') + '" data-amount="' + _pmtEsc(_pmtSmartDec(row.Amount)) + '" data-is-cn="' + (isCN ? '1':'0') + '" data-is-oa="' + (isOA ? '1':'0') + '"><i class="bx bx-x-circle me-2"></i>Cancel</button></li>'
-                + '<li><button class="dropdown-item deletePaymentOut text-danger" data-payment-uid="' + uid + '" data-amount="' + _pmtEsc(_pmtSmartDec(row.Amount)) + '" data-is-cn="' + (isCN ? '1':'0') + '" data-is-oa="' + (isOA ? '1':'0') + '"><i class="bx bx-trash me-2"></i>Delete</button></li>';
+            actMenu += '<li><button class="dropdown-item cancelPaymentOut text-warning" data-payment-uid="' + uid + '" data-num="' + _pmtEsc(row.PaymentUniqueNumber || '') + '" data-amount="' + _pmtEsc(_pmtSmartDec(row.Amount)) + '" data-is-cn="' + (isCN ? '1':'0') + '" data-is-oa="' + (isOA ? '1':'0') + '"><i class="ph ph-x-circle me-2"></i>Cancel</button></li>'
+                + '<li><button class="dropdown-item deletePaymentOut text-danger" data-payment-uid="' + uid + '" data-amount="' + _pmtEsc(_pmtSmartDec(row.Amount)) + '" data-is-cn="' + (isCN ? '1':'0') + '" data-is-oa="' + (isOA ? '1':'0') + '"><i class="ph ph-trash me-2"></i>Delete</button></li>';
         }
         actMenu += '</ul></div>';
 
@@ -302,7 +302,7 @@ function _generatePaymentsHtml(rows) {
 
             // Type badge
             + '<td><span style="display:inline-flex;align-items:center;gap:2px;font-size:var(--r2k-text-xs);font-weight:700;padding:3px 7px;border-radius:10px;background:' + typeBg + ';color:' + typeColor + ';">'
-            + '<i class="bx ' + typeIcon + '" style="font-size:var(--r2k-text-md);"></i> ' + typeLabel + '</span></td>'
+            + '<i class="' + typeIcon + '" style="font-size:var(--r2k-text-md);"></i> ' + typeLabel + '</span></td>'
 
             // Amount
             + '<td>'
@@ -327,7 +327,7 @@ function _generatePaymentsHtml(rows) {
             + '<div>'
             + '<div style="font-size:var(--r2k-text-82);font-weight:600;">' + _pmtEsc(row.PartyName || '—') + '</div>'
             + (hasParty ? '<span style="font-size:.62rem;font-weight:600;padding:1px 5px;border-radius:6px;background:' + partyTypeBg + ';color:' + partyTypeClr + ';">' + partyTypeTxt + '</span>' : '')
-            + (row.PartyArea ? '<div style="font-size:var(--r2k-text-xs);color:#888;margin-top:1px;"><i class="bx bx-map" style="font-size:var(--r2k-text-70);"></i> ' + _pmtEsc(row.PartyArea) + '</div>' : '')
+            + (row.PartyArea ? '<div style="font-size:var(--r2k-text-xs);color:#888;margin-top:1px;"><i class="ph ph-map-pin" style="font-size:var(--r2k-text-70);"></i> ' + _pmtEsc(row.PartyArea) + '</div>' : '')
             + (fullMobile ? '<div style="font-size:var(--r2k-text-xs);color:#666;">' + _pmtEsc(fullMobile) + '</div>' : '')
             + '</div>'
             + '</div>'

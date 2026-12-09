@@ -83,7 +83,7 @@ var BrandPicker = (function ($) {
         if (count === 0) {
             $list.html(
                 '<div class="bp-empty">' +
-                    '<i class="bx bx-search-alt"></i>' +
+                    '<i class="ph ph-magnifying-glass"></i>' +
                     '<span>' + t('lbl_no_brands_found', 'No brands found.') + '</span>' +
                 '</div>'
             );
@@ -107,7 +107,7 @@ var BrandPicker = (function ($) {
             }
 
             var codeHtml  = code ? '<span class="bp-code">' + _esc(code) + '</span>' : '';
-            var checkHtml = '<i class="bx bx-check-circle bp-check' + (isSelected ? ' visible' : '') + '"></i>';
+            var checkHtml = '<i class="ph ph-check-circle bp-check' + (isSelected ? ' visible' : '') + '"></i>';
 
             $list.append(
                 $('<div>')
@@ -157,7 +157,7 @@ var BrandPicker = (function ($) {
             });
             $('#brandPickerSelectedLabel').html(
                 '<span class="bp-selected-chip">' +
-                    '<i class="bx bx-purchase-tag-alt"></i>' +
+                    '<i class="ph ph-tag"></i>' +
                     _esc(name) +
                     (code ? ' <small class="bp-selected-code">(' + _esc(code) + ')</small>' : '') +
                 '</span>'

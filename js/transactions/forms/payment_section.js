@@ -67,19 +67,19 @@ $(function() {
 
         var subLabelHtml;
         if (isCash) {
-            subLabelHtml = '<span class="pay-cash-label"><i class="bx bx-money me-1"></i>Cash</span>';
+            subLabelHtml = '<span class="pay-cash-label"><i class="ph ph-money me-1"></i>Cash</span>';
         } else if (_bankAccounts.length === 0) {
-            subLabelHtml = '<div class="pay-mode-sublabel mt-1"><a href="/settings/banks" target="_blank" class="text-warning small"><i class="bx bx-plus-circle me-1"></i>Add bank account</a></div>';
+            subLabelHtml = '<div class="pay-mode-sublabel mt-1"><a href="/settings/banks" target="_blank" class="text-warning small"><i class="ph ph-plus-circle me-1"></i>Add bank account</a></div>';
         } else {
             subLabelHtml = '<div class="pay-bank-wrap">' +
                                '<select class="pay-bank-sel" data-row="' + rowId + '">' + buildBankOptions(data.bankAccountUID) + '</select>' +
-                               '<a href="/settings/banks" target="_blank" class="pay-bank-link" title="Manage Banks"><i class="bx bx-cog"></i></a>' +
+                               '<a href="/settings/banks" target="_blank" class="pay-bank-link" title="Manage Banks"><i class="ph ph-gear"></i></a>' +
                            '</div>';
         }
 
         var removeHtml = isFirst
             ? '<span class="pay-remove-placeholder"></span>'
-            : '<button type="button" class="pay-remove-btn" data-row="' + rowId + '" title="Remove" style="background:none;border:1px solid #dc3545;border-radius:4px;padding:3px 6px;cursor:pointer;color:#dc3545;line-height:1;"><i class="bx bx-trash" style="font-size:var(--r2k-text-85);"></i></button>';
+            : '<button type="button" class="pay-remove-btn" data-row="' + rowId + '" title="Remove" style="background:none;border:1px solid #dc3545;border-radius:4px;padding:3px 6px;cursor:pointer;color:#dc3545;line-height:1;"><i class="ph ph-trash" style="font-size:var(--r2k-text-85);"></i></button>';
 
         return '<tr data-row="' + rowId + '">' +
             '<td class="ps-3">' +
@@ -151,14 +151,14 @@ $(function() {
         var isCash = parseInt($(this).find(':selected').data('is-cash'), 10) === 1;
         var $subLabel = $('.pay-mode-sublabel[data-row="' + rowId + '"]');
         if (isCash) {
-            $subLabel.html('<span class="pay-cash-label"><i class="bx bx-money me-1"></i>Cash</span>');
+            $subLabel.html('<span class="pay-cash-label"><i class="ph ph-money me-1"></i>Cash</span>');
         } else if (_bankAccounts.length === 0) {
-            $subLabel.html('<div class="mt-1"><a href="/settings/banks" target="_blank" class="text-warning small"><i class="bx bx-plus-circle me-1"></i>Add bank account</a></div>');
+            $subLabel.html('<div class="mt-1"><a href="/settings/banks" target="_blank" class="text-warning small"><i class="ph ph-plus-circle me-1"></i>Add bank account</a></div>');
         } else {
             $subLabel.html(
                 '<div class="pay-bank-wrap">' +
                     '<select class="pay-bank-sel" data-row="' + rowId + '">' + buildBankOptions() + '</select>' +
-                    '<a href="/settings/banks" target="_blank" class="pay-bank-link" title="Manage Banks"><i class="bx bx-cog"></i></a>' +
+                    '<a href="/settings/banks" target="_blank" class="pay-bank-link" title="Manage Banks"><i class="ph ph-gear"></i></a>' +
                 '</div>'
             );
         }
@@ -460,34 +460,34 @@ $(function() {
     function renderPaymentAttachment(file, index) {
         var fileExt = file.name.split('.').pop().toLowerCase();
         var iconClass = 'file-default';
-        var iconName = 'bx-file';
+        var iconName = 'ph-file';
 
         if (['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp', 'svg'].indexOf(fileExt) !== -1) {
             iconClass = 'file-image';
-            iconName = 'bx-image-alt';
+            iconName = 'ph-image-square';
         } else if (fileExt === 'pdf') {
             iconClass = 'file-pdf';
-            iconName = 'bxs-file-pdf';
+            iconName = 'ph-file-pdf';
         } else if (['doc', 'docx'].indexOf(fileExt) !== -1) {
             iconClass = 'file-doc';
-            iconName = 'bxs-file-doc';
+            iconName = 'ph-file-text';
         } else if (['xls', 'xlsx'].indexOf(fileExt) !== -1) {
             iconClass = 'file-xls';
-            iconName = 'bx-spreadsheet';
+            iconName = 'ph-table';
         }
 
         var fileSize = formatFileSize(file.size);
 
         var html = '<div class="uploaded-file-item" data-index="' + index + '">' +
             '<div class="file-info">' +
-                '<i class="bx ' + iconName + ' file-icon ' + iconClass + '"></i>' +
+                '<i class="ph ' + iconName + ' file-icon ' + iconClass + '"></i>' +
                 '<div class="file-details">' +
                     '<div class="file-name" title="' + esc(file.name) + '">' + esc(file.name) + '</div>' +
                     '<div class="file-size">' + fileSize + '</div>' +
                 '</div>' +
             '</div>' +
             '<button type="button" class="file-remove-btn" data-index="' + index + '">' +
-                '<i class="bx bx-trash"></i> Remove' +
+                '<i class="ph ph-trash"></i> Remove' +
             '</button>' +
         '</div>';
 

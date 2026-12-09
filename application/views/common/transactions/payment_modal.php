@@ -1,21 +1,21 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 /*
  * Shared Record Payment Modal
  *
  * Required variables (set by the calling view before load):
  *   $rpAccentColor  — e.g. '#0d6efd'  (invoice) | '#6f42c1' (purchase)
  *   $rpAccentBg     — e.g. '#e8f0fe'  (invoice) | '#f0ebff' (purchase)
- *   $rpPartyIcon    — e.g. 'bx-user'  (invoice) | 'bx-store' (purchase)
- *   $rpDocLabel     — e.g. 'Invoice'  (invoice) | 'Bill'     (purchase)
- *   $rpTotalIcon    — e.g. 'bx-receipt'(invoice)| 'bx-cart'  (purchase)
+ *   $rpPartyIcon    — e.g. 'ph ph-user'    (invoice) | 'ph ph-storefront' (purchase)
+ *   $rpDocLabel     — e.g. 'Invoice'       (invoice) | 'Bill'            (purchase)
+ *   $rpTotalIcon    — e.g. 'ph ph-receipt' (invoice) | 'ph ph-cart'      (purchase)
  *   $rpNumId        — e.g. 'rpInvNum' (invoice) | 'rpBillNum'(purchase)
  *   $rpDateId       — e.g. 'rpInvDate'(invoice) | 'rpBillDate'(purchase)
  */
 $rpAccentColor = $rpAccentColor ?? '#0d6efd';
 $rpAccentBg    = $rpAccentBg    ?? '#e8f0fe';
-$rpPartyIcon   = $rpPartyIcon   ?? 'bx-user';
+$rpPartyIcon   = $rpPartyIcon   ?? 'ph-user';
 $rpDocLabel    = $rpDocLabel    ?? 'Invoice';
-$rpTotalIcon   = $rpTotalIcon   ?? 'bx-receipt';
+$rpTotalIcon   = $rpTotalIcon   ?? 'ph-receipt';
 $rpBtnLabel    = $rpBtnLabel    ?? 'Record Payment';
 ?>
 <div class="modal fade" id="recordPaymentModal" tabindex="-1" aria-hidden="true">
@@ -30,15 +30,15 @@ $rpBtnLabel    = $rpBtnLabel    ?? 'Record Payment';
                 <div class="rp-banner" style="background:<?php echo $rpAccentBg; ?>;border-left-color:<?php echo $rpAccentColor; ?>;">
                     <div class="d-flex align-items-center gap-3">
                         <div class="rp-banner-icon" style="background:<?php echo $rpAccentColor; ?>22;">
-                            <i class="bx bx-money-withdraw" style="color:<?php echo $rpAccentColor; ?>;"></i>
+                            <i class="ph ph-money" style="color:<?php echo $rpAccentColor; ?>;"></i>
                         </div>
                         <div>
                             <div class="rp-banner-title" style="color:<?php echo $rpAccentColor; ?>;">
                                 <?php echo htmlspecialchars($rpBtnLabel); ?> &mdash; <span id="rpDocNum">—</span>
                             </div>
                             <div class="rp-banner-meta">
-                                <span id="rpPartyRow"><i class="bx <?php echo $rpPartyIcon; ?> me-1"></i><span id="rpPartyName">—</span><span class="rp-meta-sep">|</span></span>
-                                <i class="bx bx-calendar me-1"></i><span id="rpDocDate">—</span>
+                                <span id="rpPartyRow"><i class="ph <?php echo $rpPartyIcon; ?> me-1"></i><span id="rpPartyName">—</span><span class="rp-meta-sep">|</span></span>
+                                <i class="ph ph-calendar-blank me-1"></i><span id="rpDocDate">—</span>
                             </div>
                         </div>
                     </div>
@@ -50,14 +50,14 @@ $rpBtnLabel    = $rpBtnLabel    ?? 'Record Payment';
                 <!-- Summary cards -->
                 <div class="rp-summary-section">
                     <div class="rp-section-header">
-                        <i class="bx bx-bar-chart-alt-2 rp-section-icon"></i>
+                        <i class="ph ph-chart-bar rp-section-icon"></i>
                         <span class="rp-section-label">Payment Summary</span>
                     </div>
                     <div class="row g-2">
                         <div class="col-4">
                             <div class="rp-summary-card" style="border-left-color:<?php echo $rpAccentColor; ?>;">
                                 <div class="rp-summary-card-label">
-                                    <i class="bx <?php echo $rpTotalIcon; ?> me-1"></i><?php echo $rpDocLabel; ?> Total
+                                    <i class="ph <?php echo $rpTotalIcon; ?> me-1"></i><?php echo $rpDocLabel; ?> Total
                                 </div>
                                 <div class="rp-summary-card-value" style="color:<?php echo $rpAccentColor; ?>;" id="rpTotalCard">—</div>
                             </div>
@@ -65,7 +65,7 @@ $rpBtnLabel    = $rpBtnLabel    ?? 'Record Payment';
                         <div class="col-4">
                             <div class="rp-summary-card rp-summary-card--paid">
                                 <div class="rp-summary-card-label">
-                                    <i class="bx bx-check-circle me-1"></i>Paid So Far
+                                    <i class="ph ph-check-circle me-1"></i>Paid So Far
                                 </div>
                                 <div class="rp-summary-card-value rp-val-paid" id="rpPaidCard">—</div>
                             </div>
@@ -73,7 +73,7 @@ $rpBtnLabel    = $rpBtnLabel    ?? 'Record Payment';
                         <div class="col-4">
                             <div class="rp-summary-card rp-summary-card--due">
                                 <div class="rp-summary-card-label">
-                                    <i class="bx bx-time me-1"></i>Balance Due
+                                    <i class="ph ph-clock me-1"></i>Balance Due
                                 </div>
                                 <div class="rp-summary-card-value rp-val-due" id="rpBalanceCard">—</div>
                             </div>
@@ -86,7 +86,7 @@ $rpBtnLabel    = $rpBtnLabel    ?? 'Record Payment';
 
                     <!-- State 1: Prompt -->
                     <div id="rpAdvPrompt" class="rp-adv-prompt">
-                        <i class="bx bx-wallet-alt rp-adv-prompt-icon"></i>
+                        <i class="ph ph-wallet rp-adv-prompt-icon"></i>
                         <span class="rp-adv-prompt-text">Credits (advance or on-account) may be available for this customer.</span>
                         <button type="button" class="btn btn-sm rp-adv-check-btn" id="rpAdvCheckBtn">
                             Check &amp; Apply
@@ -95,24 +95,24 @@ $rpBtnLabel    = $rpBtnLabel    ?? 'Record Payment';
 
                     <!-- State 2: Loading -->
                     <div id="rpAdvLoading" class="rp-adv-loading" style="display:none;">
-                        <i class="bx bx-loader-alt bx-spin me-1"></i> Fetching available credits…
+                        <i class="ph ph-spinner-gap ph-spin me-1"></i> Fetching available credits…
                     </div>
 
                     <!-- State 3: No balance -->
                     <div id="rpAdvEmpty" class="rp-adv-empty" style="display:none;">
-                        <i class="bx bx-info-circle me-1"></i> No credits available for this customer.
+                        <i class="ph ph-info me-1"></i> No credits available for this customer.
                     </div>
 
                     <!-- State 4: Radio list -->
                     <div id="rpAdvSources" style="display:none;">
                         <div class="rp-section-header mb-1">
-                            <i class="bx bx-transfer rp-section-icon rp-section-icon--green"></i>
+                            <i class="ph ph-arrows-left-right rp-section-icon rp-section-icon--green"></i>
                             <span class="rp-section-label rp-section-label--green">Select Credit to Apply</span>
                         </div>
                         <div id="rpAdvRadioList" class="rp-adv-radio-list"></div>
                         <div class="rp-adv-cancel-row">
                             <button type="button" class="btn btn-link btn-sm p-0 text-muted" id="rpAdvCancelBtn">
-                                <i class="bx bx-x me-1"></i>Don't apply credit
+                                <i class="ph ph-x me-1"></i>Don't apply credit
                             </button>
                         </div>
                     </div>
@@ -124,7 +124,7 @@ $rpBtnLabel    = $rpBtnLabel    ?? 'Record Payment';
 
                     <!-- State 1: Prompt -->
                     <div id="rpDnPrompt" class="rp-adv-prompt">
-                        <i class="bx bx-transfer-alt rp-adv-prompt-icon"></i>
+                        <i class="ph ph-arrows-left-right rp-adv-prompt-icon"></i>
                         <span class="rp-adv-prompt-text">Debit note credits may be available for this vendor.</span>
                         <button type="button" class="btn btn-sm rp-adv-check-btn" id="rpDnCheckBtn">
                             Check &amp; Apply
@@ -133,24 +133,24 @@ $rpBtnLabel    = $rpBtnLabel    ?? 'Record Payment';
 
                     <!-- State 2: Loading -->
                     <div id="rpDnLoading" class="rp-adv-loading" style="display:none;">
-                        <i class="bx bx-loader-alt bx-spin me-1"></i> Fetching debit notes…
+                        <i class="ph ph-spinner-gap ph-spin me-1"></i> Fetching debit notes…
                     </div>
 
                     <!-- State 3: No balance -->
                     <div id="rpDnEmpty" class="rp-adv-empty" style="display:none;">
-                        <i class="bx bx-info-circle me-1"></i> No debit note credits available for this vendor.
+                        <i class="ph ph-info me-1"></i> No debit note credits available for this vendor.
                     </div>
 
                     <!-- State 4: Radio list -->
                     <div id="rpDnSources" style="display:none;">
                         <div class="rp-section-header mb-1">
-                            <i class="bx bx-transfer rp-section-icon rp-section-icon--green"></i>
+                            <i class="ph ph-arrows-left-right rp-section-icon rp-section-icon--green"></i>
                             <span class="rp-section-label rp-section-label--green">Select Debit Note to Apply</span>
                         </div>
                         <div id="rpDnRadioList" class="rp-adv-radio-list"></div>
                         <div class="rp-adv-cancel-row">
                             <button type="button" class="btn btn-link btn-sm p-0 text-muted" id="rpDnCancelBtn">
-                                <i class="bx bx-x me-1"></i>Don't apply debit note
+                                <i class="ph ph-x me-1"></i>Don't apply debit note
                             </button>
                         </div>
                     </div>
@@ -160,7 +160,7 @@ $rpBtnLabel    = $rpBtnLabel    ?? 'Record Payment';
                 <!-- Payment form -->
                 <div class="rp-form-section">
                     <div class="rp-section-header">
-                        <i class="bx bx-edit-alt rp-section-icon rp-section-icon--orange"></i>
+                        <i class="ph ph-note-pencil rp-section-icon rp-section-icon--orange"></i>
                         <span class="rp-section-label rp-section-label--orange">Payment Details</span>
                     </div>
                     <div class="row g-3">
@@ -176,7 +176,7 @@ $rpBtnLabel    = $rpBtnLabel    ?? 'Record Payment';
                         <div class="col-5">
                             <label class="rp-field-label">Payment Date</label>
                             <div class="input-group input-group-sm input-group-merge">
-                                <span class="input-group-text bg-white"><i class="bx bx-calendar"></i></span>
+                                <span class="input-group-text bg-white"><i class="ph ph-calendar-blank"></i></span>
                                 <input type="text" class="form-control" id="rpPaymentDate" placeholder="Today" readonly>
                             </div>
                         </div>
@@ -184,7 +184,7 @@ $rpBtnLabel    = $rpBtnLabel    ?? 'Record Payment';
                         <div class="col-12">
                             <label class="rp-field-label">Payment Type</label>
                             <div class="d-flex flex-wrap gap-2" id="rpPaymentTypes">
-                                <div class="text-muted rp-loading"><i class="bx bx-loader-alt bx-spin"></i> Loading…</div>
+                                <div class="text-muted rp-loading"><i class="ph ph-spinner-gap ph-spin"></i> Loading…</div>
                             </div>
                             <input type="hidden" id="rpPaymentTypeUID" value="">
                             <input type="hidden" id="rpIsCash" value="1">
@@ -218,7 +218,7 @@ $rpBtnLabel    = $rpBtnLabel    ?? 'Record Payment';
                             <label class="rp-field-label">Attachments</label>
                             <div id="payAttachZone" class="prod-attach-zone" onclick="_attachZoneTrigger('Payment', event)">
                                 <div id="payAttachEmpty" class="prod-attach-empty">
-                                    <i class="bx bx-upload" id="payAttachIcon" style="font-size:1.4rem;color:#9ca3af;display:block;margin-bottom:3px;"></i>
+                                    <i class="ph ph-upload-simple" id="payAttachIcon" style="font-size:1.4rem;color:#9ca3af;display:block;margin-bottom:3px;"></i>
                                     <div id="payAttachLabel" style="font-size:var(--r2k-text-78);font-weight:600;color:#6b7280;">Drag &amp; drop files here</div>
                                 </div>
                             </div>
@@ -236,7 +236,7 @@ $rpBtnLabel    = $rpBtnLabel    ?? 'Record Payment';
                 <div class="rp-footer">
                     <button type="button" class="btn btn-outline-secondary btn-sm px-3" data-bs-dismiss="modal"><?php echo t('cancel', 'Cancel'); ?></button>
                     <button type="button" class="btn btn-primary btn-sm px-4" id="btnSubmitPayment">
-                        <i class="bx bx-check me-1"></i> <?php echo htmlspecialchars($rpBtnLabel); ?>
+                        <i class="ph ph-check me-1"></i> <?php echo htmlspecialchars($rpBtnLabel); ?>
                     </button>
                 </div>
 
@@ -279,7 +279,7 @@ $pdtLinkedLabel = $pdtLinkedLabel ?? 'Linked Document';
             <div class="pdt-banner">
                 <div class="d-flex align-items-center gap-3">
                     <div class="pdt-banner-icon">
-                        <i class="pdt-banner-icon-el bx <?php echo $pdtTheme === 'out' ? 'bx-money-withdraw' : 'bx-receipt'; ?> fs-4"></i>
+                        <i class="pdt-banner-icon-el ph <?php echo $pdtTheme === 'out' ? 'ph-money' : 'ph-receipt'; ?> fs-4"></i>
                     </div>
                     <div class="flex-grow-1">
                         <div class="fw-bold text-dark pdt-title" id="pdUniqueNumber">—</div>
@@ -312,7 +312,7 @@ $pdtLinkedLabel = $pdtLinkedLabel ?? 'Linked Document';
                 <!-- Bank Details -->
                 <div id="pdBankSection" class="pdt-section" style="display:none;">
                     <div class="pdt-label mb-2">
-                        <i class="bx bx-building-house me-1"></i>Bank Details
+                        <i class="ph ph-house-line me-1"></i>Bank Details
                     </div>
                     <div class="row g-2">
                         <div class="col-7">
@@ -360,11 +360,11 @@ $pdtLinkedLabel = $pdtLinkedLabel ?? 'Linked Document';
     <div class="pay-detail-panel__header">
         <div class="d-flex justify-content-between align-items-center">
             <span class="pay-detail-panel__title">
-                <i class="bx bx-credit-card me-1 text-primary"></i>
+                <i class="ph ph-credit-card me-1 text-primary"></i>
                 <span id="payPanelTitle">Payments</span>
             </span>
             <button type="button" id="payPanelClose" class="pay-detail-panel__close">
-                <i class="bx bx-x"></i>
+                <i class="ph ph-x"></i>
             </button>
         </div>
     </div>
@@ -402,7 +402,7 @@ $pdtLinkedLabel = $pdtLinkedLabel ?? 'Linked Document';
     function _renderPaymentTypes() {
         var $wrap = $('#rpPaymentTypes').empty();
         if (!_payTypes.length) {
-            $wrap.html('<div class="text-muted" style="font-size:var(--r2k-text-md);"><i class="bx bx-loader-alt bx-spin"></i> Loading…</div>');
+            $wrap.html('<div class="text-muted" style="font-size:var(--r2k-text-md);"><i class="ph ph-spinner-gap ph-spin"></i> Loading…</div>');
             return;
         }
         $.each(_payTypes, function (i, t) {
@@ -855,7 +855,7 @@ $pdtLinkedLabel = $pdtLinkedLabel ?? 'Linked Document';
                 processData : false,
                 contentType : false,
                 success: function (resp) {
-                    $btn.prop('disabled', false).html('<i class="bx bx-check me-1"></i> Record Payment');
+                    $btn.prop('disabled', false).html('<i class="ph ph-check me-1"></i> Record Payment');
                     if (resp.Error) {
                         if (resp.ErrorCode === 1001) {
                             // Credit already consumed by another user — clear cache, back to prompt
@@ -880,7 +880,7 @@ $pdtLinkedLabel = $pdtLinkedLabel ?? 'Linked Document';
                     }
                 },
                 error: function () {
-                    $btn.prop('disabled', false).html('<i class="bx bx-check me-1"></i> Record Payment');
+                    $btn.prop('disabled', false).html('<i class="ph ph-check me-1"></i> Record Payment');
                     showToastNotification('Request failed. Try again.', 'error');
                 }
             });

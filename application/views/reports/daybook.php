@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 
 $_today      = date('Y-m-d');
 $_listFmt    = $JwtData->GenSettings->ListDateFormat ?? 'd M Y';
@@ -167,7 +167,6 @@ $this->load->view('common/transactions/header'); ?>
                 <?php $this->load->view('common/apex/page_header', [
                     'pageTitle'       => t('lbl_day_book', 'Day Book'),
                     'pageDescription' => t('lbl_daybook_desc', 'All transactions recorded on a given date'),
-                    'pageIcon'        => 'bx-calendar-event',
                     'pageIconBg'      => '#f0ebff',
                     'pageIconColor'   => '#7c3aed',
                     'pageBackUrl'     => '/reports',
@@ -179,7 +178,7 @@ $this->load->view('common/transactions/header'); ?>
                     <div class="row g-3 mb-3" id="dbSummaryRow">
                         <div class="col-6 col-md-3">
                             <div class="db-stat-card">
-                                <div class="db-stat-icon db-stat-icon-purple"><i class="bx bx-list-ul"></i></div>
+                                <div class="db-stat-icon db-stat-icon-purple"><i class="ph ph-list-bullets"></i></div>
                                 <div class="db-stat-body">
                                     <div class="db-stat-label"><?php echo t('lbl_total_entries', 'Total Entries'); ?></div>
                                     <div class="db-stat-val" id="statTotal">—</div>
@@ -188,7 +187,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="db-stat-card">
-                                <div class="db-stat-icon db-stat-icon-green"><i class="bx bx-receipt"></i></div>
+                                <div class="db-stat-icon db-stat-icon-green"><i class="ph ph-receipt"></i></div>
                                 <div class="db-stat-body">
                                     <div class="db-stat-label"><?php echo t('lbl_sales_invoiced', 'Sales (Invoiced)'); ?></div>
                                     <div class="db-stat-val" id="statSales">—</div>
@@ -197,7 +196,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="db-stat-card">
-                                <div class="db-stat-icon db-stat-icon-blue"><i class="bx bx-down-arrow-circle"></i></div>
+                                <div class="db-stat-icon db-stat-icon-blue"><i class="ph ph-arrow-circle-down"></i></div>
                                 <div class="db-stat-body">
                                     <div class="db-stat-label"><?php echo t('lbl_collections', 'Collections'); ?></div>
                                     <div class="db-stat-val" id="statCollections">—</div>
@@ -206,7 +205,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="db-stat-card">
-                                <div class="db-stat-icon db-stat-icon-emerald"><i class="bx bx-trending-up"></i></div>
+                                <div class="db-stat-icon db-stat-icon-emerald"><i class="ph ph-trend-up"></i></div>
                                 <div class="db-stat-body">
                                     <div class="db-stat-label"><?php echo t('lbl_net_cash_flow', 'Net Cash Flow'); ?></div>
                                     <div class="db-stat-val" id="statNet">—</div>
@@ -221,20 +220,20 @@ $this->load->view('common/transactions/header'); ?>
                         <!-- ── Filter Row ─────────────────────────────────── -->
                         <div class="apex-filter-row">
                             <div class="r2k-search-wrap<?php echo $_initSearch ? ' is-expanded r2k-search-active' : ''; ?>" id="dbSearchWrap">
-                                <i class="bx bx-search r2k-si"></i>
+                                <i class="ph ph-magnifying-glass r2k-si"></i>
                                 <input type="text" id="dbSearch" placeholder="<?php echo t('lbl_party_search_placeholder', 'Party name or serial no…'); ?>"
                                        value="<?php echo htmlspecialchars($_initSearch, ENT_QUOTES); ?>"
                                        autocomplete="off">
-                                <i class="bx bx-x r2k-clear<?php echo $_initSearch ? '' : ' d-none'; ?>" id="dbSearchClear"></i>
+                                <i class="ph ph-x r2k-clear<?php echo $_initSearch ? '' : ' d-none'; ?>" id="dbSearchClear"></i>
                             </div>
                             <div class="db-date-wrap" id="dbDateWrap">
-                                <i class="bx bx-calendar db-date-icon"></i>
+                                <i class="ph ph-calendar-blank db-date-icon"></i>
                                 <input type="text" id="dbDateDisplay" class="db-date-input" readonly />
                                 <input type="hidden" id="dbDate" value="<?php echo htmlspecialchars($_initDate, ENT_QUOTES); ?>" />
                             </div>
                             <button class="btn btn-sm btn-outline-primary db-today-btn" id="dbTodayBtn"><?php echo t('lbl_today', 'Today'); ?></button>
                             <a href="javascript:void(0);" id="dbTypeFilterBtn" class="apex-filter-btn" title="Filter by Transaction Type">
-                                <i class="bx bx-category me-1"></i><span id="dbTypeFilterLabel"><?php echo t('lbl_all_types', 'All Types'); ?></span>
+                                <i class="ph ph-squares-four me-1"></i><span id="dbTypeFilterLabel"><?php echo t('lbl_all_types', 'All Types'); ?></span>
                             </a>
                             <div class="apex-filter-spacer"></div>
                             <?php $this->load->view('common/partials/export_btn'); ?>
@@ -285,7 +284,7 @@ $this->load->view('common/transactions/header'); ?>
 <!-- ── Type Filter Box ───────────────────────────────────────────── -->
 <div id="dbTypeBox" class="card mp-filterbox" style="z-index:9999;display:none;position:fixed;width:240px;">
     <div class="catg-filter-header">
-        <span class="catg-filter-title"><i class="bx bx-category me-1"></i><?php echo t('lbl_filter_by_type', 'Filter by Type'); ?></span>
+        <span class="catg-filter-title"><i class="ph ph-squares-four me-1"></i><?php echo t('lbl_filter_by_type', 'Filter by Type'); ?></span>
         <div class="d-flex align-items-center gap-2">
             <span class="badge" id="dbTypeBoxBadge"></span>
             <button type="button" class="catg-filter-close-btn" id="dbTypeBoxClose" title="Close">&times;</button>
@@ -295,7 +294,7 @@ $this->load->view('common/transactions/header'); ?>
         <div class="catg-search-inner">
             <input type="text" class="form-control form-control-sm" id="dbTypeBoxSearch" placeholder="<?php echo t('lbl_search_type', 'Search type...'); ?>">
             <button type="button" class="catg-search-clear" id="dbTypeBoxSearchClear" title="Clear" style="display:none;">
-                <i class="bx bx-x"></i>
+                <i class="ph ph-x"></i>
             </button>
         </div>
     </div>
@@ -308,10 +307,10 @@ $this->load->view('common/transactions/header'); ?>
     </div>
     <div class="catg-filter-footer">
         <button type="button" class="btn btn-primary btn-sm" id="dbTypeBoxApply">
-            <i class="bx bx-check me-1"></i><?php echo t('btn_apply', 'Apply'); ?>
+            <i class="ph ph-check me-1"></i><?php echo t('btn_apply', 'Apply'); ?>
         </button>
         <button type="button" class="btn btn-outline-secondary btn-sm" id="dbTypeBoxReset">
-            <i class="bx bx-reset me-1"></i><?php echo t('btn_reset', 'Reset'); ?>
+            <i class="ph ph-arrows-clockwise me-1"></i><?php echo t('btn_reset', 'Reset'); ?>
         </button>
     </div>
 </div>

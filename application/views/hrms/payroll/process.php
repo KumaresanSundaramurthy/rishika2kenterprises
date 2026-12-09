@@ -17,11 +17,11 @@ $existingStatus = $ExistingPayroll->PayrollStatus ?? '';
         <div class="container-xxl flex-grow-1 container-p-y">
 
           <div class="d-flex justify-content-end mb-3">
-            <a href="<?= site_url('payroll') ?>" class="btn btn-sm btn-outline-secondary"><i class="bx bx-arrow-back me-1"></i><?php echo t('btn_back', 'Back to Payroll'); ?></a>
+            <a href="<?= site_url('payroll') ?>" class="btn btn-sm btn-outline-secondary"><i class="ph ph-arrow-left me-1"></i><?php echo t('btn_back', 'Back to Payroll'); ?></a>
           </div>
 
           <?php if ($existingStatus === 'Paid'): ?>
-          <div class="alert alert-warning"><i class="bx bx-info-circle me-1"></i>This payroll is already <strong>Paid</strong>. You cannot reprocess it.</div>
+          <div class="alert alert-warning"><i class="ph ph-info me-1"></i>This payroll is already <strong>Paid</strong>. You cannot reprocess it.</div>
           <?php endif; ?>
 
           <!-- Month/Year Selector -->
@@ -50,7 +50,7 @@ $existingStatus = $ExistingPayroll->PayrollStatus ?? '';
                 </div>
                 <div class="col-auto">
                   <button class="btn btn-outline-primary" id="btnLoadPayroll" <?php echo $existingStatus === 'Paid' ? 'disabled' : ''; ?>>
-                    <i class="bx bx-refresh me-1"></i><?php echo t('btn_load_recalculate', 'Load / Recalculate'); ?>
+                    <i class="ph ph-arrows-clockwise me-1"></i><?php echo t('btn_load_recalculate', 'Load / Recalculate'); ?>
                   </button>
                 </div>
               </div>
@@ -71,8 +71,8 @@ $existingStatus = $ExistingPayroll->PayrollStatus ?? '';
             <div class="card-header d-flex justify-content-between align-items-center">
               <h6 class="mb-0"><?php echo t('col_employee_breakdown', 'Employee Salary Breakdown'); ?></h6>
               <div class="d-flex gap-2">
-                <button class="btn btn-sm btn-outline-primary" id="btnSaveDraft" <?php echo $existingStatus === 'Paid' ? 'disabled' : ''; ?>><i class="bx bx-save me-1"></i><?php echo t('btn_save_draft', 'Save Draft'); ?></button>
-                <button class="btn btn-sm btn-primary" id="btnProcessPayroll" <?php echo $existingStatus === 'Paid' ? 'disabled' : ''; ?>><i class="bx bx-check-circle me-1"></i><?php echo t('btn_process_finalize', 'Process &amp; Finalize'); ?></button>
+                <button class="btn btn-sm btn-outline-primary" id="btnSaveDraft" <?php echo $existingStatus === 'Paid' ? 'disabled' : ''; ?>><i class="ph ph-floppy-disk me-1"></i><?php echo t('btn_save_draft', 'Save Draft'); ?></button>
+                <button class="btn btn-sm btn-primary" id="btnProcessPayroll" <?php echo $existingStatus === 'Paid' ? 'disabled' : ''; ?>><i class="ph ph-check-circle me-1"></i><?php echo t('btn_process_finalize', 'Process &amp; Finalize'); ?></button>
               </div>
             </div>
             <div class="table-responsive">
@@ -87,7 +87,7 @@ $existingStatus = $ExistingPayroll->PayrollStatus ?? '';
             </div>
           </div>
 
-          <div id="prlEmptyState" class="text-center text-muted py-5" style="display:none;"><i class="bx bx-group" style="font-size:2.5rem;"></i><p class="mt-2"><?php echo t('msg_payroll_empty', 'Click "Load / Recalculate" to generate payroll lines.'); ?></p></div>
+          <div id="prlEmptyState" class="text-center text-muted py-5" style="display:none;"><i class="ph ph-users-three" style="font-size:2.5rem;"></i><p class="mt-2"><?php echo t('msg_payroll_empty', 'Click "Load / Recalculate" to generate payroll lines.'); ?></p></div>
 
         </div>
       </div>

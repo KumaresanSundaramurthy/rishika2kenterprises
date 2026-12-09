@@ -1,4 +1,4 @@
-﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <?php $this->load->view('common/header'); ?>
 
@@ -22,7 +22,7 @@
                                     <ul class="nav nav-pills flex-row" role="tablist">
                                         <li class="nav-item">
                                             <a class="nav-link active" role="tab" href="javascript:void(0);">
-                                                <i class="bx bx-server me-1"></i> Storage
+                                                <i class="ph ph-hard-drives me-1"></i> Storage
                                             </a>
                                         </li>
                                     </ul>

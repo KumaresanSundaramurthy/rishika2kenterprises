@@ -14,6 +14,7 @@ $svcUrl   = rtrim(getenv('SERVICES_PUBLIC_URL') ?: getenv('SERVICES_BASE_URL') ?
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Set Password — <?php echo htmlspecialchars($siteName); ?></title>
     <link rel="stylesheet" href="/assets/vendor/fonts/boxicons.css">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
     <link rel="stylesheet" href="/assets/vendor/css/core.css">
     <link rel="stylesheet" href="/assets/vendor/css/theme-default.css">
     <link rel="stylesheet" href="/assets/css/demo.css">
@@ -64,7 +65,7 @@ $svcUrl   = rtrim(getenv('SERVICES_PUBLIC_URL') ?: getenv('SERVICES_BASE_URL') ?
             </div>
 
             <div id="spError" class="alert alert-danger py-2 px-3 mb-3" style="font-size:var(--r2k-text-85);display:none;">
-                <i class="bx bx-error-circle me-1"></i><span id="spErrorText"></span>
+                <i class="ph ph-warning-circle me-1"></i><span id="spErrorText"></span>
             </div>
 
             <form id="spForm">
@@ -76,7 +77,7 @@ $svcUrl   = rtrim(getenv('SERVICES_PUBLIC_URL') ?: getenv('SERVICES_BASE_URL') ?
                         <input type="password" class="form-control" id="spPwd"
                                placeholder="Min. 6 characters" required autocomplete="new-password">
                         <button type="button" class="btn btn-outline-secondary" id="spTogglePwd" tabindex="-1">
-                            <i class="bx bx-hide"></i>
+                            <i class="ph ph-eye-slash"></i>
                         </button>
                     </div>
                 </div>
@@ -88,7 +89,7 @@ $svcUrl   = rtrim(getenv('SERVICES_PUBLIC_URL') ?: getenv('SERVICES_BASE_URL') ?
                 </div>
 
                 <button type="submit" id="spSubmitBtn" class="btn btn-primary w-100">
-                    <i class="bx bx-check me-1"></i>Set Password &amp; Activate Account
+                    <i class="ph ph-check me-1"></i>Set Password &amp; Activate Account
                 </button>
             </form>
 
@@ -99,10 +100,10 @@ $svcUrl   = rtrim(getenv('SERVICES_PUBLIC_URL') ?: getenv('SERVICES_BASE_URL') ?
                     You can sign in to continue.
                 </div>
                 <div class="text-center mb-3">
-                    <i class="bx bx-check-circle" style="font-size:3rem;color:#22c55e;"></i>
+                    <i class="ph ph-check-circle" style="font-size:3rem;color:#22c55e;"></i>
                 </div>
                 <a href="<?php echo $loginUrl; ?>" class="btn btn-primary w-100">
-                    <i class="bx bx-log-in me-1"></i>Sign In Now
+                    <i class="ph ph-sign-in me-1"></i>Sign In Now
                 </a>
             </div>
 
@@ -114,10 +115,10 @@ $svcUrl   = rtrim(getenv('SERVICES_PUBLIC_URL') ?: getenv('SERVICES_BASE_URL') ?
                 Please sign in to your account.
             </div>
             <div class="text-center mb-3">
-                <i class="bx bx-info-circle" style="font-size:3rem;color:#f59e0b;"></i>
+                <i class="ph ph-info" style="font-size:3rem;color:#f59e0b;"></i>
             </div>
             <a href="<?php echo $loginUrl; ?>" class="btn btn-primary w-100">
-                <i class="bx bx-log-in me-1"></i>Go to Sign In
+                <i class="ph ph-sign-in me-1"></i>Go to Sign In
             </a>
 
         <?php else: ?>
@@ -128,10 +129,10 @@ $svcUrl   = rtrim(getenv('SERVICES_PUBLIC_URL') ?: getenv('SERVICES_BASE_URL') ?
                 Please contact your administrator if you need assistance.
             </div>
             <div class="text-center mb-3">
-                <i class="bx bx-x-circle" style="font-size:3rem;color:#ef4444;"></i>
+                <i class="ph ph-x-circle" style="font-size:3rem;color:#ef4444;"></i>
             </div>
             <a href="<?php echo $loginUrl; ?>" class="btn btn-outline-secondary w-100">
-                <i class="bx bx-arrow-back me-1"></i>Back to Sign In
+                <i class="ph ph-arrow-left me-1"></i>Back to Sign In
             </a>
 
         <?php endif; ?>
@@ -155,7 +156,7 @@ $svcUrl   = rtrim(getenv('SERVICES_PUBLIC_URL') ?: getenv('SERVICES_BASE_URL') ?
             var $input = $('#spPwd');
             var $icon  = $(this).find('i');
             $input.attr('type', $input.attr('type') === 'password' ? 'text' : 'password');
-            $icon.toggleClass('bx-hide bx-show');
+            $icon.toggleClass('ph-eye-slash ph-eye');
         });
 
         /* Submit form via AJAX → NestJS */
@@ -167,7 +168,7 @@ $svcUrl   = rtrim(getenv('SERVICES_PUBLIC_URL') ?: getenv('SERVICES_BASE_URL') ?
             var cpwd  = $('#spCpwd').val();
 
             $('#spError').hide();
-            $('#spSubmitBtn').prop('disabled', true).html('<i class="bx bx-loader-alt bx-spin me-1"></i>Setting password…');
+            $('#spSubmitBtn').prop('disabled', true).html('<i class="ph ph-spinner-gap ph-spin me-1"></i>Setting password…');
 
             $.ajax({
                 url:         global_services_url + 'api/auth/password/set',
@@ -185,7 +186,7 @@ $svcUrl   = rtrim(getenv('SERVICES_PUBLIC_URL') ?: getenv('SERVICES_BASE_URL') ?
                         : 'Something went wrong. Please try again.';
                     $('#spErrorText').text(msg);
                     $('#spError').show();
-                    $('#spSubmitBtn').prop('disabled', false).html('<i class="bx bx-check me-1"></i>Set Password &amp; Activate Account');
+                    $('#spSubmitBtn').prop('disabled', false).html('<i class="ph ph-check me-1"></i>Set Password &amp; Activate Account');
                 }
             });
         });

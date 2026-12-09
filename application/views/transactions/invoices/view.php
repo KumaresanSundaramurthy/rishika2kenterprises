@@ -38,28 +38,28 @@ $this->load->view('common/transactions/header'); ?>
                 ?>
                 <div class="apex-stats-strip">
                     <div class="apex-stat-item <?php echo $initTab === 'All' ? 'active' : ''; ?>" data-status="All" data-stat-filter="All" style="--stat-color:#f59e0b">
-                        <div class="apex-stat-icon" style="background:#fef3c7;"><i class="bx bx-receipt" style="color:#f59e0b;"></i></div>
+                        <div class="apex-stat-icon" style="background:#fef3c7;"><i class="ph ph-receipt" style="color:#f59e0b;"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">All Invoices</div>
                             <div class="apex-stat-bottom"><span class="apex-stat-count">0</span><span class="apex-stat-amount"><?php echo $cur; ?> 0</span></div>
                         </div>
                     </div>
                     <div class="apex-stat-item <?php echo $initTab === 'InvPending' ? 'active' : ''; ?>" data-status="InvPending" data-stat-filter="InvPending" style="--stat-color:#f97316">
-                        <div class="apex-stat-icon" style="background:#fff7ed;"><i class="bx bx-time-five" style="color:#f97316;"></i></div>
+                        <div class="apex-stat-icon" style="background:#fff7ed;"><i class="ph ph-clock" style="color:#f97316;"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Pending</div>
                             <div class="apex-stat-bottom"><span class="apex-stat-count">0</span><span class="apex-stat-amount"><?php echo $cur; ?> 0</span></div>
                         </div>
                     </div>
                     <div class="apex-stat-item <?php echo $initTab === 'Paid' ? 'active' : ''; ?>" data-status="Paid" data-stat-filter="Paid" style="--stat-color:#16a34a">
-                        <div class="apex-stat-icon" style="background:#dcfce7;"><i class="bx bx-check-circle" style="color:#16a34a;"></i></div>
+                        <div class="apex-stat-icon" style="background:#dcfce7;"><i class="ph ph-check-circle" style="color:#16a34a;"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Paid</div>
                             <div class="apex-stat-bottom"><span class="apex-stat-count">0</span><span class="apex-stat-amount"><?php echo $cur; ?> 0</span></div>
                         </div>
                     </div>
                     <div class="apex-stat-item <?php echo $initTab === 'Draft' ? 'active' : ''; ?>" data-status="Draft" data-stat-filter="Draft" style="--stat-color:#64748b">
-                        <div class="apex-stat-icon" style="background:#f1f5f9;"><i class="bx bx-edit" style="color:#64748b;"></i></div>
+                        <div class="apex-stat-icon" style="background:#f1f5f9;"><i class="ph ph-note-pencil" style="color:#64748b;"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Drafts</div>
                             <div class="apex-stat-bottom"><span class="apex-stat-count">0</span><span class="apex-stat-amount"></span></div>
@@ -77,37 +77,37 @@ $this->load->view('common/transactions/header'); ?>
                         <div class="apex-filter-row">
                             <!-- Fixed left: search -->
                             <div class="r2k-search-wrap<?php echo $initSearch ? ' is-expanded r2k-search-active' : ''; ?>">
-                                <i class="bx bx-search r2k-si"></i>
+                                <i class="ph ph-magnifying-glass r2k-si"></i>
                                 <input type="text" id="searchTransactionData" placeholder="<?php echo $initTab === 'CreditNotes' ? 'CN # or customer...' : 'Invoice # or customer...'; ?>" value="<?php echo htmlspecialchars($initSearch, ENT_QUOTES); ?>">
-                                <i class="bx bx-x r2k-clear<?php echo $initSearch ? '' : ' d-none'; ?>"></i>
+                                <i class="ph ph-x r2k-clear<?php echo $initSearch ? '' : ' d-none'; ?>"></i>
                             </div>
 
-                            <a href="javascript:void(0);" id="invPayStatusFilter" class="apex-filter-btn<?php echo in_array('invPayStatusFilter', $visibleFilters) ? '' : ' d-none'; ?>" title="Filter by Payment Status"><i class="bx bx-wallet-alt me-1"></i>Pay Status</a>
-                            <a href="javascript:void(0);" id="invPayModeFilter" class="apex-filter-btn<?php echo in_array('invPayModeFilter', $visibleFilters) ? '' : ' d-none'; ?>" title="Filter by Payment Mode"><i class="bx bx-credit-card me-1"></i>Pay Mode</a>
-                            <a href="javascript:void(0);" id="invCreatedByFilter" class="apex-filter-btn<?php echo in_array('invCreatedByFilter', $visibleFilters) ? '' : ' d-none'; ?>" title="Filter by User"><i class="bx bx-user me-1"></i>Updated By</a>
-                            <a href="javascript:void(0);" id="invPartyFilterTrigger" class="apex-filter-btn<?php echo in_array('invPartyFilterTrigger', $visibleFilters) ? '' : ' d-none'; ?>" title="Filter by Customer"><i class="bx bx-store me-1"></i>Customer</a>
+                            <a href="javascript:void(0);" id="invPayStatusFilter" class="apex-filter-btn<?php echo in_array('invPayStatusFilter', $visibleFilters) ? '' : ' d-none'; ?>" title="Filter by Payment Status"><i class="ph ph-wallet me-1"></i>Pay Status</a>
+                            <a href="javascript:void(0);" id="invPayModeFilter" class="apex-filter-btn<?php echo in_array('invPayModeFilter', $visibleFilters) ? '' : ' d-none'; ?>" title="Filter by Payment Mode"><i class="ph ph-credit-card me-1"></i>Pay Mode</a>
+                            <a href="javascript:void(0);" id="invCreatedByFilter" class="apex-filter-btn<?php echo in_array('invCreatedByFilter', $visibleFilters) ? '' : ' d-none'; ?>" title="Filter by User"><i class="ph ph-user me-1"></i>Updated By</a>
+                            <a href="javascript:void(0);" id="invPartyFilterTrigger" class="apex-filter-btn<?php echo in_array('invPartyFilterTrigger', $visibleFilters) ? '' : ' d-none'; ?>" title="Filter by Customer"><i class="ph ph-storefront me-1"></i>Customer</a>
                             <div class="<?php echo in_array('invCnStatusWrap', $visibleFilters) ? '' : 'd-none'; ?>" id="invCnStatusWrap">
-                                <a href="javascript:void(0);" class="apex-filter-btn" id="invCnStatusFilter"><i class="bx bx-transfer-alt me-1"></i>CN Status</a>
+                                <a href="javascript:void(0);" class="apex-filter-btn" id="invCnStatusFilter"><i class="ph ph-arrows-left-right me-1"></i>CN Status</a>
                             </div>
                             <?php $this->load->view('common/transactions/date_filter_btn'); ?>
                             <div class="apex-filter-spacer"></div>
 
                             <!-- Fixed right: actions -->
-                            <a href="javascript:void(0);" class="apex-filter-btn pageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('page_refresh', 'Page Refresh'); ?>"><i class="bx bx-refresh"></i></a>
+                            <a href="javascript:void(0);" class="apex-filter-btn pageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('page_refresh', 'Page Refresh'); ?>"><i class="ph ph-arrows-clockwise"></i></a>
                             <?php if (($RoleModuleActions['delete'] ?? 1) != 0): ?>
                             <div class="btn-group d-none" id="ActionsDD-Div">
-                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bx bx-slider-alt"></i></button>
+                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-sliders"></i></button>
                                 <ul class="dropdown-menu dropdown-menu-end r2k-export-menu r2k-actions-menu">
-                                    <li class="d-none" id="DeleteOption"><a class="dropdown-item text-danger" href="javascript:void(0);" id="btnDelete"><i class="bx bx-trash me-2"></i><?php echo t('delete', 'Delete'); ?></a></li>
+                                    <li class="d-none" id="DeleteOption"><a class="dropdown-item text-danger" href="javascript:void(0);" id="btnDelete"><i class="ph ph-trash me-2"></i><?php echo t('delete', 'Delete'); ?></a></li>
                                 </ul>
                             </div>
                             <?php endif; ?>
                             <?php if (($RoleModuleActions['export'] ?? 1) != 0): ?>
                             <?php $this->load->view('common/partials/export_btn'); ?>
                             <?php endif; ?>
-                            <a href="<?= site_url('invoices/pos-billing') ?>" class="btn btn-sm btn-outline-primary flex-shrink-0" data-bs-toggle="tooltip" data-bs-placement="bottom" title="POS Billing — fast counter mode"><i class="bx bx-barcode-reader me-1"></i>POS</a>
+                            <a href="<?= site_url('invoices/pos-billing') ?>" class="btn btn-sm btn-outline-primary flex-shrink-0" data-bs-toggle="tooltip" data-bs-placement="bottom" title="POS Billing — fast counter mode"><i class="ph ph-barcode me-1"></i>POS</a>
                             <?php if (($RoleModuleActions['create'] ?? 1) != 0): ?>
-                            <a href="<?= site_url('invoices/create') ?>" class="btn btn-sm btn-primary flex-shrink-0" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_invoice', 'Create Invoice'); ?>"><i class="bx bx-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
+                            <a href="<?= site_url('invoices/create') ?>" class="btn btn-sm btn-primary flex-shrink-0" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_invoice', 'Create Invoice'); ?>"><i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
                             <?php endif; ?>
                         </div>
 
@@ -144,10 +144,10 @@ $this->load->view('common/transactions/header'); ?>
                                             </th>
                                             <th class="<?php echo $JwtData->GenSettings->SerialNoDisplay == 1 ? '' : 'd-none'; ?> table-serialno" style="width:44px">S.No</th>
                                             <th class="col-sortable cursor-pointer user-select-none" data-sort="Number" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                                # Bill <i class="bx bx-sort-alt-2 ms-1 sort-icon" data-col="Number"></i>
+                                                # Bill <i class="ph ph-arrows-down-up ms-1 sort-icon" data-col="Number"></i>
                                             </th>
                                             <th class="col-sortable cursor-pointer user-select-none" data-sort="Amount" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                                Amount <i class="bx bx-sort-alt-2 ms-1 sort-icon" data-col="Amount"></i>
+                                                Amount <i class="ph ph-arrows-down-up ms-1 sort-icon" data-col="Amount"></i>
                                             </th>
                                             <th>Payment Status</th>
                                             <th>Payment Mode</th>
@@ -203,8 +203,8 @@ $this->load->view('common/transactions/header'); ?>
 
             <?php
                 $rpAccentColor = '#0d6efd'; $rpAccentBg = '#e8f0fe';
-                $rpPartyIcon   = 'bx-user';  $rpDocLabel  = 'Invoice';
-                $rpTotalIcon   = 'bx-receipt';
+                $rpPartyIcon   = 'ph-user';  $rpDocLabel  = 'Invoice';
+                $rpTotalIcon   = 'ph-receipt';
                 $this->load->view('common/transactions/payment_modal');
             ?>
 
@@ -221,13 +221,13 @@ $this->load->view('common/transactions/header'); ?>
         'id'         => 'invPayStatusFilterBox',
         'triggerId'  => 'invPayStatusFilter',
         'title'      => 'Payment Status',
-        'icon'       => 'bx-wallet-alt',
+        'icon'       => 'ph ph-wallet',
         'filterKey'  => 'PaymentStatus',
         'checkClass' => 'inv-pay-status-chk',
         'items'      => [
-            ['value' => 'Pending',        'label' => 'Pending',        'icon' => 'bx-time-five',    'color' => '#e65100'],
-            ['value' => 'Partially Paid', 'label' => 'Partially Paid', 'icon' => 'bx-adjust',       'color' => '#0d47a1'],
-            ['value' => 'Paid',           'label' => 'Paid',           'icon' => 'bx-check-circle', 'color' => '#2e7d32'],
+            ['value' => 'Pending',        'label' => 'Pending',        'icon' => 'ph ph-clock-countdown',    'color' => '#e65100'],
+            ['value' => 'Partially Paid', 'label' => 'Partially Paid', 'icon' => 'ph ph-circle-half',       'color' => '#0d47a1'],
+            ['value' => 'Paid',           'label' => 'Paid',           'icon' => 'ph ph-check-circle', 'color' => '#2e7d32'],
         ],
     ],
 ]); ?>
@@ -237,7 +237,7 @@ $this->load->view('common/transactions/header'); ?>
         'id'         => 'invPayModeFilterBox',
         'triggerId'  => 'invPayModeFilter',
         'title'      => 'Payment Mode',
-        'icon'       => 'bx-credit-card',
+        'icon'       => 'ph ph-credit-card',
         'filterKey'  => 'PaymentMode',
         'checkClass' => 'inv-pay-mode-chk',
         'items'      => [],
@@ -259,7 +259,7 @@ $this->load->view('common/transactions/header'); ?>
     'ColPartyFilterConfig' => [
         'id'    => 'invPartyFilterBox',
         'title' => 'Filter by Customer',
-        'icon'  => 'bx-user',
+        'icon'  => 'ph ph-user',
     ],
 ]); ?>
 
@@ -267,7 +267,7 @@ $this->load->view('common/transactions/header'); ?>
 <div id="invCnStatusBox" class="card mp-filterbox trans-col-filterbox"
      style="z-index:9999;display:none;position:fixed;min-width:170px;">
     <div class="catg-filter-header">
-        <span class="catg-filter-title"><i class="bx bx-transfer-alt me-1"></i>CN Status</span>
+        <span class="catg-filter-title"><i class="ph ph-arrows-left-right me-1"></i>CN Status</span>
         <div class="d-flex align-items-center gap-2">
             <span class="badge">5</span>
             <button type="button" class="catg-filter-close-btn tcf-close-btn" title="Close">&times;</button>
@@ -426,7 +426,7 @@ $(function () {
         _cnStatus = 'All';
         $('.cn-status-panel-opt').removeClass('cn-opt-active');
         $('.cn-status-panel-opt[data-val="All"]').addClass('cn-opt-active');
-        $('#invCnStatusFilter').html('<i class="bx bx-transfer-alt me-1"></i>CN Status').removeClass('has-filter');
+        $('#invCnStatusFilter').html('<i class="ph ph-arrows-left-right me-1"></i>CN Status').removeClass('has-filter');
         $('#invCnStatusBox').hide();
         $('.trans-col-filterbox, .tpcf-box').hide();
     }
@@ -562,11 +562,11 @@ $(function () {
             var tt = bootstrap.Tooltip.getInstance(this);
             if (tt) { tt.dispose(); new bootstrap.Tooltip(this); }
         });
-        $('.sort-icon').removeClass('bx-sort-up bx-sort-down').addClass('bx-sort-alt-2');
+        $('.sort-icon').removeClass('ph-arrow-up ph-arrow-down').addClass('ph-arrows-down-up');
         if (Filter.SortBy) {
-            var icon    = Filter.SortDir === 'ASC' ? 'bx-sort-up' : 'bx-sort-down';
+            var icon    = Filter.SortDir === 'ASC' ? 'ph-arrow-up' : 'ph-arrow-down';
             var tipText = Filter.SortDir === 'ASC' ? 'Click for descending order' : 'Click to remove sorting';
-            $('.sort-icon[data-col="' + col + '"]').removeClass('bx-sort-alt-2').addClass(icon);
+            $('.sort-icon[data-col="' + col + '"]').removeClass('ph-arrows-down-up').addClass(icon);
             $th.attr('data-bs-title', tipText);
             var tt = bootstrap.Tooltip.getInstance($th[0]);
             if (tt) { tt.dispose(); new bootstrap.Tooltip($th[0]); }
@@ -929,7 +929,7 @@ function _buildInvDetailHtml(resp) {
     window._invLastPrintData = resp;
     return _buildTransDetailHtml(resp, {
         partyLabel  : 'Customer',
-        typeIcon    : 'bx-receipt',
+        typeIcon    : 'ph-receipt',
         typeColor   : '#0d6efd',
         typeBg      : '#e8f0fe',
         hasPayments : true,
@@ -1017,7 +1017,7 @@ function updateInvoiceRow(invoice, payments, paidTotal) {
         });
         var hasAttach = invoice.PaymentAttachmentCount > 0;
         if (hasAttach) {
-            paymentHtml += '<button type="button" class="btn btn-icon btn-sm transPayAttachBtn" data-uid="' + invoice.TransUID + '" data-num="' + (invoice.UniqueNumber || '') + '" data-url="' + global_services_url + 'api/invoices/getPaymentAttachments" title="View Payment Attachments"><i class="bx bx-paperclip text-primary"></i></button>';
+            paymentHtml += '<button type="button" class="btn btn-icon btn-sm transPayAttachBtn" data-uid="' + invoice.TransUID + '" data-num="' + (invoice.UniqueNumber || '') + '" data-url="' + global_services_url + 'api/invoices/getPaymentAttachments" title="View Payment Attachments"><i class="ph ph-paperclip text-primary"></i></button>';
         }
     } else {
         paymentHtml = '<span class="text-muted">—</span>';
@@ -1073,7 +1073,7 @@ function _buildCnRows(rows, offset) {
             ? '<div class="d-flex align-items-center gap-2">'
                 + '<div class="trans-party-avatar" style="background:#696cff22;color:#696cff;font-size:var(--r2k-text-75);">' + initials + '</div>'
                 + '<div><div class="trans-party-name fw-semibold">' + esc(custName) + '</div>'
-                + (r.CustomerArea ? '<div style="font-size:var(--r2k-text-70);color:#888;margin-top:1px;"><i class="bx bx-map" style="font-size:var(--r2k-text-sm);"></i> ' + esc(r.CustomerArea) + '</div>' : '')
+                + (r.CustomerArea ? '<div style="font-size:var(--r2k-text-70);color:#888;margin-top:1px;"><i class="ph ph-map-trifold" style="font-size:var(--r2k-text-sm);"></i> ' + esc(r.CustomerArea) + '</div>' : '')
                 + (r.MobileNo    ? '<div style="font-size:var(--r2k-text-sm);color:#888;">' + esc(r.MobileNo) + '</div>' : '')
                 + '</div></div>'
             : '<span class="text-muted">—</span>';
@@ -1096,10 +1096,10 @@ function _buildCnRows(rows, offset) {
         var actCell = '';
         if (isPending) {
             actCell = '<div class="dropdown">'
-                + '<button class="trans-actions-btn" type="button" data-bs-toggle="dropdown"><i class="bx bx-dots-vertical-rounded fs-5"></i></button>'
+                + '<button class="trans-actions-btn" type="button" data-bs-toggle="dropdown"><i class="ph ph-dots-three-vertical fs-5"></i></button>'
                 + '<ul class="dropdown-menu dropdown-menu-end shadow-sm" style="font-size:var(--r2k-text-82);min-width:160px;">'
-                + '<li><a class="dropdown-item cn-cancel-btn" href="javascript:void(0)" data-uid="' + parseInt(r.CreditNoteUID) + '" data-number="' + esc(r.CreditNoteNumber || '—') + '" data-amount="' + esc(amt) + '"><i class="bx bx-x-circle me-2 text-warning"></i>Cancel</a></li>'
-                + '<li><a class="dropdown-item cn-delete-btn" href="javascript:void(0)" data-uid="' + parseInt(r.CreditNoteUID) + '" data-number="' + esc(r.CreditNoteNumber || '—') + '" data-amount="' + esc(amt) + '"><i class="bx bx-trash me-2 text-danger"></i>Delete</a></li>'
+                + '<li><a class="dropdown-item cn-cancel-btn" href="javascript:void(0)" data-uid="' + parseInt(r.CreditNoteUID) + '" data-number="' + esc(r.CreditNoteNumber || '—') + '" data-amount="' + esc(amt) + '"><i class="ph ph-x-circle me-2 text-warning"></i>Cancel</a></li>'
+                + '<li><a class="dropdown-item cn-delete-btn" href="javascript:void(0)" data-uid="' + parseInt(r.CreditNoteUID) + '" data-number="' + esc(r.CreditNoteNumber || '—') + '" data-amount="' + esc(amt) + '"><i class="ph ph-trash me-2 text-danger"></i>Delete</a></li>'
                 + '</ul></div>';
         }
 
@@ -1152,7 +1152,7 @@ function loadCreditNotes(pageNo) {
     if (_cnLoading) return;
     _cnLoading = true;
     pageNo = pageNo || _cnPageNo;
-    $('#cnTableBody').html('<tr><td colspan="8" class="text-center py-4"><i class="bx bx-loader-alt bx-spin me-1"></i> Loading...</td></tr>');
+    $('#cnTableBody').html('<tr><td colspan="8" class="text-center py-4"><i class="ph ph-spinner-gap ph-spin me-1"></i> Loading...</td></tr>');
 
     $.ajax({
         url    : global_services_url + 'api/invoices/getCreditNotesList',
@@ -1302,7 +1302,7 @@ $(document).on('click', '.cn-status-panel-opt', function (e) {
     $(this).addClass('cn-opt-active');
     var btnLabel = _cnStatus !== 'All' ? _cnStatus : 'CN Status';
     var $trigger = $('#invCnStatusFilter');
-    $trigger.html('<i class="bx bx-transfer-alt me-1"></i>' + btnLabel);
+    $trigger.html('<i class="ph ph-arrows-left-right me-1"></i>' + btnLabel);
     _cnStatus !== 'All' ? $trigger.addClass('has-filter') : $trigger.removeClass('has-filter');
     $('#invCnStatusBox').hide();
     loadCreditNotes(1);

@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <?php $this->load->view('common/header'); ?>
 
@@ -23,16 +23,16 @@
                             <div class="card h-100">
                                 <div class="card-header d-flex align-items-center justify-content-between py-2 px-3">
                                     <span class="fw-semibold" style="font-size:var(--r2k-text-85);">
-                                        <i class="bx bx-shield-alt-2 me-1 text-primary"></i>Roles
+                                        <i class="ph ph-shield-check me-1 text-primary"></i>Roles
                                     </span>
                                     <div class="d-flex align-items-center gap-2">
                                         <button class="btn btn-outline-secondary btn-sm px-2 py-1" id="btnRefreshTokens"
                                             title="Refresh the Tokens" data-bs-toggle="tooltip" data-bs-placement="top"
                                             style="font-size:var(--r2k-text-75);">
-                                            <i class="bx bx-refresh"></i>
+                                            <i class="ph ph-arrows-clockwise"></i>
                                         </button>
                                         <button class="btn btn-primary btn-sm px-2 py-1" id="btnAddRole" style="font-size:var(--r2k-text-75);">
-                                            <i class="bx bx-plus me-1"></i>Add Role
+                                            <i class="ph ph-plus me-1"></i>Add Role
                                         </button>
                                     </div>
                                 </div>
@@ -51,20 +51,20 @@
                             <div class="card">
                                 <div class="card-header d-flex align-items-center justify-content-between py-2 px-3">
                                     <span class="fw-semibold" style="font-size:var(--r2k-text-85);" id="permMatrixTitle">
-                                        <i class="bx bx-lock-open-alt me-1 text-primary"></i>
+                                        <i class="ph ph-lock-open me-1 text-primary"></i>
                                         Select a role to configure permissions
                                     </span>
                                     <div class="d-flex align-items-center gap-2">
                                         <button class="btn btn-success btn-sm px-3 py-1 d-none" id="btnSavePermissions" style="font-size:var(--r2k-text-75);">
                                             <span class="spinner-border spinner-border-sm me-1 d-none" id="savePrmSpinner"></span>
-                                            <i class="bx bx-save me-1"></i>Save Permissions
+                                            <i class="ph ph-floppy-disk me-1"></i>Save Permissions
                                         </button>
                                     </div>
                                 </div>
                                 <div class="card-body p-2">
                                     <!-- Empty state -->
                                     <div class="text-center text-muted py-5" id="permMatrixEmpty">
-                                        <i class="bx bx-shield-x" style="font-size:2.5rem;opacity:.3;"></i>
+                                        <i class="ph ph-shield-slash" style="font-size:2.5rem;opacity:.3;"></i>
                                         <p class="mt-2" style="font-size:var(--r2k-text-82);">Select a role from the left to view and edit its permissions.</p>
                                     </div>
                                     <div id="permMatrixBody" class="d-none"></div>
@@ -87,7 +87,7 @@
     <div class="modal-dialog modal-dialog-centered" style="max-width:420px;">
         <div class="modal-content">
             <div class="modal-header py-2">
-                <h6 class="modal-title mb-0" id="roleModalTitle"><i class="bx bx-shield-alt-2 me-1"></i>Add Role</h6>
+                <h6 class="modal-title mb-0" id="roleModalTitle"><i class="ph ph-shield-check me-1"></i>Add Role</h6>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body py-3">
@@ -114,7 +114,7 @@
             <div style="background:linear-gradient(135deg,#7b1fa2,#9c27b0);padding:16px 20px 14px;">
                 <div class="d-flex align-items-center gap-3">
                     <div style="width:40px;height:40px;background:rgba(255,255,255,.18);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                        <i class="bx bx-list-check" style="font-size:1.3rem;color:#fff;"></i>
+                        <i class="ph ph-list-checks" style="font-size:1.3rem;color:#fff;"></i>
                     </div>
                     <div class="flex-grow-1" style="min-width:0;">
                         <div style="font-size:.7rem;color:rgba(255,255,255,.7);letter-spacing:.04em;text-transform:uppercase;font-weight:600;">Module Actions</div>
@@ -150,7 +150,7 @@
                 <button type="button" class="btn btn-sm px-4 fw-semibold" id="btnSaveModuleActions"
                     style="background:#7b1fa2;color:#fff;border:none;">
                     <span class="spinner-border spinner-border-sm me-1 d-none" id="saveActModalSpinner"></span>
-                    <i class="bx bx-save me-1"></i>Save Actions
+                    <i class="ph ph-floppy-disk me-1"></i>Save Actions
                 </button>
             </div>
         </div>
@@ -167,7 +167,7 @@
             <div style="background:linear-gradient(135deg,#0277bd,#0288d1);padding:16px 20px 14px;">
                 <div class="d-flex align-items-center gap-3">
                     <div style="width:40px;height:40px;background:rgba(255,255,255,.18);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                        <i class="bx bx-columns" style="font-size:1.3rem;color:#fff;"></i>
+                        <i class="ph ph-columns" style="font-size:1.3rem;color:#fff;"></i>
                     </div>
                     <div class="flex-grow-1" style="min-width:0;">
                         <div style="font-size:.7rem;color:rgba(255,255,255,.7);letter-spacing:.04em;text-transform:uppercase;font-weight:600;">Tab Visibility</div>
@@ -203,7 +203,7 @@
                 <button type="button" class="btn btn-sm px-4 fw-semibold" id="btnSaveModuleTabs"
                     style="background:#0277bd;color:#fff;border:none;">
                     <span class="spinner-border spinner-border-sm me-1 d-none" id="saveTabModalSpinner"></span>
-                    <i class="bx bx-save me-1"></i>Save Tabs
+                    <i class="ph ph-floppy-disk me-1"></i>Save Tabs
                 </button>
             </div>
         </div>
@@ -249,7 +249,7 @@ function _buildMatrix(mainPerms, subPerms) {
             rows += `
             <tr class="sm-row ${smEnabled} ${mmOn ? '' : 'sm-hidden'}" data-mmuid="${mmUID}" data-smuid="${sm.SubMenuUID}">
                 <td style="padding-left:${indent}rem; border-left:4px solid ${smOn ? '#26a69a' : 'transparent'}; ${rowBg}">
-                    <i class="${sm.Icon || 'bx bx-circle'} me-1" style="font-size:var(--r2k-text-85);color:#26a69a;"></i>
+                    <i class="${sm.Icon || 'ph ph-circle'} me-1" style="font-size:var(--r2k-text-85);color:#26a69a;"></i>
                     ${nameHtml}
                 </td>
                 <td class="text-center" style="background:#f4f0ff; ${rowBg}"></td>
@@ -261,12 +261,12 @@ function _buildMatrix(mainPerms, subPerms) {
                 </td>
                 <td class="text-center td-tabs" style="${rowBg}">
                     ${sm.HasTabs > 0
-                        ? `<button class="btn-module-tabs" data-moduleuid="${sm.ModuleUID}" data-modulename="${$('<span>').text(sm.ModuleName).html()}" title="Configure tabs"><i class="bx bx-columns" style="font-size:.95rem;"></i></button>`
+                        ? `<button class="btn-module-tabs" data-moduleuid="${sm.ModuleUID}" data-modulename="${$('<span>').text(sm.ModuleName).html()}" title="Configure tabs"><i class="ph ph-columns" style="font-size:.95rem;"></i></button>`
                         : ''}
                 </td>
                 <td class="text-center td-actions" style="${rowBg}">
                     ${sm.ModuleUID > 0
-                        ? `<button class="btn-module-actions" data-moduleuid="${sm.ModuleUID}" data-modulename="${$('<span>').text(sm.ModuleName).html()}" title="Configure actions"><i class="bx bx-list-check" style="font-size:.95rem;"></i></button>`
+                        ? `<button class="btn-module-actions" data-moduleuid="${sm.ModuleUID}" data-modulename="${$('<span>').text(sm.ModuleName).html()}" title="Configure actions"><i class="ph ph-list-checks" style="font-size:.95rem;"></i></button>`
                         : ''}
                 </td>
             </tr>`;
@@ -321,10 +321,10 @@ function _buildMatrix(mainPerms, subPerms) {
         <tr>
             <th style="min-width:220px; text-align:left;">Module / Page</th>
             <th class="th-enable-mm" style="width:78px;">
-                <i class="bx bx-toggle-right me-1" style="font-size:var(--r2k-text-85);"></i>Menu
+                <i class="ph ph-toggle-right me-1" style="font-size:var(--r2k-text-85);"></i>Menu
             </th>
             <th class="th-enable-sm" style="width:68px;">
-                <i class="bx bx-toggle-right me-1" style="font-size:var(--r2k-text-85);"></i>Page
+                <i class="ph ph-toggle-right me-1" style="font-size:var(--r2k-text-85);"></i>Page
             </th>
             <th style="width:60px; text-align:center; background:#e3f2fd; color:#0277bd;">Tabs</th>
             <th style="width:60px; text-align:center; background:#f5eeff; color:#7b1fa2;">Actions</th>
@@ -343,10 +343,10 @@ function _buildMatrix(mainPerms, subPerms) {
             html += `
             <tr class="mm-row mm-direct-row" data-mmuid="${mm.MainMenuUID}">
                 <td>
-                    <i class="${mm.Icon || 'bx bx-menu'} me-1" style="color:#696cff;font-size:.95rem;"></i>
+                    <i class="${mm.Icon || 'ph ph-list'} me-1" style="color:#696cff;font-size:.95rem;"></i>
                     <strong>${mm.Name}</strong>
                     <span class="badge ms-1" style="font-size:.6rem;background:#ede9ff;color:#696cff;">
-                        <i class="bx bx-link-external" style="font-size:var(--r2k-text-65);"></i> Direct
+                        <i class="ph ph-arrow-square-out" style="font-size:var(--r2k-text-65);"></i> Direct
                     </span>
                 </td>
                 <td class="text-center td-mm-enable">
@@ -357,17 +357,17 @@ function _buildMatrix(mainPerms, subPerms) {
                 </td>
                 <td class="text-center" style="background:#e8f5e9;">
                     <span class="badge bg-label-success" style="font-size:.6rem;padding:2px 6px;">
-                        <i class="bx bx-link me-1"></i>Direct
+                        <i class="ph ph-link me-1"></i>Direct
                     </span>
                 </td>
                 <td class="text-center td-tabs">
                     ${mm.HasTabs > 0
-                        ? `<button class="btn-module-tabs" data-moduleuid="${mm.ModuleUID}" data-modulename="${$('<span>').text(mm.ModuleName).html()}" title="Configure tabs"><i class="bx bx-columns" style="font-size:.95rem;"></i></button>`
+                        ? `<button class="btn-module-tabs" data-moduleuid="${mm.ModuleUID}" data-modulename="${$('<span>').text(mm.ModuleName).html()}" title="Configure tabs"><i class="ph ph-columns" style="font-size:.95rem;"></i></button>`
                         : ''}
                 </td>
                 <td class="text-center td-actions">
                     ${mm.ModuleUID > 0
-                        ? `<button class="btn-module-actions" data-moduleuid="${mm.ModuleUID}" data-modulename="${$('<span>').text(mm.ModuleName).html()}" title="Configure actions"><i class="bx bx-list-check" style="font-size:.95rem;"></i></button>`
+                        ? `<button class="btn-module-actions" data-moduleuid="${mm.ModuleUID}" data-modulename="${$('<span>').text(mm.ModuleName).html()}" title="Configure actions"><i class="ph ph-list-checks" style="font-size:.95rem;"></i></button>`
                         : ''}
                 </td>
             </tr>`;
@@ -376,7 +376,7 @@ function _buildMatrix(mainPerms, subPerms) {
             html += `
             <tr class="mm-row" data-mmuid="${mm.MainMenuUID}">
                 <td>
-                    <i class="${mm.Icon || 'bx bx-menu'} me-1" style="color:#696cff;font-size:.95rem;"></i>
+                    <i class="${mm.Icon || 'ph ph-list'} me-1" style="color:#696cff;font-size:.95rem;"></i>
                     <strong>${mm.Name}</strong>
                     <span class="badge ms-1" style="font-size:.6rem;background:#e0e3ff;color:#696cff;">${topSubs.length}</span>
                 </td>
@@ -388,7 +388,7 @@ function _buildMatrix(mainPerms, subPerms) {
                 </td>
                 <td colspan="3" class="mm-access-note ps-2">
                     ${mmOn
-                        ? '<span class="badge bg-label-primary" style="font-size:var(--r2k-text-65);"><i class="bx bx-check me-1"></i>Menu enabled — configure page access below</span>'
+                        ? '<span class="badge bg-label-primary" style="font-size:var(--r2k-text-65);"><i class="ph ph-check me-1"></i>Menu enabled — configure page access below</span>'
                         : '<span class="text-muted" style="font-size:var(--r2k-text-70);">Enable menu to configure pages</span>'
                     }
                 </td>
@@ -443,7 +443,7 @@ function _openTabsModal(moduleUID, moduleName) {
             if (!tabs.length) {
                 $('#tabModalBody').html(
                     '<div class="text-center text-muted py-5">'
-                    + '<i class="bx bx-info-circle" style="font-size:2rem;opacity:.3;display:block;"></i>'
+                    + '<i class="ph ph-info" style="font-size:2rem;opacity:.3;display:block;"></i>'
                     + '<span style="font-size:var(--r2k-text-82);">No tabs configured for this module.</span>'
                     + '</div>'
                 );
@@ -518,7 +518,7 @@ function _openActionsModal(moduleUID, moduleName) {
             if (!actions.length) {
                 $('#actModalBody').html(
                     '<div class="text-center text-muted py-5">'
-                    + '<i class="bx bx-info-circle" style="font-size:2rem;opacity:.3;display:block;"></i>'
+                    + '<i class="ph ph-info" style="font-size:2rem;opacity:.3;display:block;"></i>'
                     + '<span style="font-size:var(--r2k-text-82);">No actions configured for this module.</span>'
                     + '</div>'
                 );
@@ -606,7 +606,7 @@ function _bindMatrixEvents() {
             const $subRows    = $(`.sm-row[data-mmuid="${mmUID}"]`);
             const $accessNote = $mmRow.find('.mm-access-note');
             if (enabled) {
-                $accessNote.html('<span class="badge bg-label-primary" style="font-size:var(--r2k-text-65);"><i class="bx bx-check me-1"></i>Menu enabled — configure page access below</span>');
+                $accessNote.html('<span class="badge bg-label-primary" style="font-size:var(--r2k-text-65);"><i class="ph ph-check me-1"></i>Menu enabled — configure page access below</span>');
                 $subRows.removeClass('sm-hidden');
             } else {
                 $accessNote.html('<span class="text-muted" style="font-size:var(--r2k-text-70);">Enable menu to configure pages</span>');
@@ -668,13 +668,13 @@ function _renderRoleItem(role) {
     var name      = $('<span>').text(role.Name).html();
     var uid       = role.RoleUID;
     var icon      = isDefault
-        ? '<i class="bx bx-lock-alt text-warning" style="font-size:var(--r2k-text-85);flex-shrink:0;" title="Default role — cannot be edited or deleted"></i>'
-        : '<i class="bx bx-user-circle text-secondary" style="font-size:var(--r2k-text-85);flex-shrink:0;"></i>';
+        ? '<i class="ph ph-lock text-warning" style="font-size:var(--r2k-text-85);flex-shrink:0;" title="Default role — cannot be edited or deleted"></i>'
+        : '<i class="ph ph-user-circle text-secondary" style="font-size:var(--r2k-text-85);flex-shrink:0;"></i>';
     var actions   = isDefault
-        ? '<span class="ms-2 flex-shrink-0" title="System default" style="font-size:var(--r2k-text-65);color:#bbb;"><i class="bx bx-shield-quarter" style="font-size:var(--r2k-text-85);"></i></span>'
+        ? '<span class="ms-2 flex-shrink-0" title="System default" style="font-size:var(--r2k-text-65);color:#bbb;"><i class="ph ph-shield" style="font-size:var(--r2k-text-85);"></i></span>'
         : '<span class="d-flex gap-1 ms-2 flex-shrink-0">' +
-              '<button class="btn btn-sm p-0 text-primary edit-role-btn" data-roleuid="' + uid + '" data-rolename="' + name + '" style="line-height:1;" title="Rename"><i class="bx bx-pencil" style="font-size:var(--r2k-text-90);"></i></button>' +
-              '<button class="btn btn-sm p-0 text-danger delete-role-btn" data-roleuid="' + uid + '" style="line-height:1;" title="Delete"><i class="bx bx-trash" style="font-size:var(--r2k-text-90);"></i></button>' +
+              '<button class="btn btn-sm p-0 text-primary edit-role-btn" data-roleuid="' + uid + '" data-rolename="' + name + '" style="line-height:1;" title="Rename"><i class="ph ph-note-pencil" style="font-size:var(--r2k-text-90);"></i></button>' +
+              '<button class="btn btn-sm p-0 text-danger delete-role-btn" data-roleuid="' + uid + '" style="line-height:1;" title="Delete"><i class="ph ph-trash" style="font-size:var(--r2k-text-90);"></i></button>' +
           '</span>';
     return '<li class="list-group-item list-group-item-action d-flex align-items-center justify-content-between px-3 py-2 role-item"' +
                ' data-roleuid="' + uid + '" data-rolename="' + name + '" data-isdefault="' + (isDefault ? 1 : 0) + '"' +
@@ -719,7 +719,7 @@ $(function() {
 
     // Refresh Tokens button
     $('#btnRefreshTokens').on('click', function() {
-        var $btn = $(this).prop('disabled', true).html('<i class="bx bx-loader-alt bx-spin"></i>');
+        var $btn = $(this).prop('disabled', true).html('<i class="ph ph-spinner-gap ph-spin"></i>');
         ajaxLoading(1);
         $.ajax({
             url    : global_services_url + 'api/auth/refreshAppCache',
@@ -730,12 +730,12 @@ $(function() {
                     showToastNotification(res.Message, 'success');
                     setTimeout(function() { location.reload(); }, 800);
                 } else {
-                    $btn.prop('disabled', false).html('<i class="bx bx-refresh"></i>');
+                    $btn.prop('disabled', false).html('<i class="ph ph-arrows-clockwise"></i>');
                     showToastNotification(res.Message, 'error');
                 }
             },
             error: function() {
-                $btn.prop('disabled', false).html('<i class="bx bx-refresh"></i>');
+                $btn.prop('disabled', false).html('<i class="ph ph-arrows-clockwise"></i>');
                 showToastNotification('Refresh failed. Please try again.', 'error');
             },
             complete: function() {
@@ -886,7 +886,7 @@ $(function() {
         _activeRoleUID = roleUID;
         $('.role-item').removeClass('active');
         $(this).addClass('active');
-        $('#permMatrixTitle').html('<i class="bx bx-lock-open-alt me-1 text-primary"></i>Permissions — <strong>' + roleName + '</strong>');
+        $('#permMatrixTitle').html('<i class="ph ph-lock-open me-1 text-primary"></i>Permissions — <strong>' + roleName + '</strong>');
         loadRolePermissions(roleUID);
     });
 
@@ -894,7 +894,7 @@ $(function() {
     $('#btnAddRole').click(function() {
         $('#RoleModalUID').val(0);
         $('#RoleName').val('');
-        $('#roleModalTitle').html('<i class="bx bx-shield-alt-2 me-1"></i>Add Role');
+        $('#roleModalTitle').html('<i class="ph ph-shield-check me-1"></i>Add Role');
         $('#roleModal').modal('show');
     });
 
@@ -903,7 +903,7 @@ $(function() {
         e.stopPropagation();
         $('#RoleModalUID').val($(this).data('roleuid'));
         $('#RoleName').val($(this).data('rolename'));
-        $('#roleModalTitle').html('<i class="bx bx-edit me-1"></i>Rename Role');
+        $('#roleModalTitle').html('<i class="ph ph-note-pencil me-1"></i>Rename Role');
         $('#roleModal').modal('show');
     });
 

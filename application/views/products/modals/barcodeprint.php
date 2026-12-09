@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <div class="modal fade" id="barcodePrintModal" tabindex="-1" aria-labelledby="barcodePrintModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-xl modal-dialog-top">
@@ -7,7 +7,7 @@
             <!-- Header -->
             <div class="modal-header py-2 px-4 border-bottom">
                 <div class="d-flex align-items-center gap-2">
-                    <i class="bx fs-4" id="bcModalIcon"></i>
+                    <i class="fs-4" id="bcModalIcon"></i>
                     <div>
                         <div class="d-flex align-items-center gap-2">
                             <span class="fw-bold bc-modal-title" id="bcModalTitle">Barcode</span>
@@ -17,7 +17,7 @@
                     </div>
                 </div>
                 <button type="button" class="btn btn-sm btn-outline-secondary ms-auto bc-close-btn" data-bs-dismiss="modal" aria-label="Close">
-                    <i class="bx bx-x fs-5"></i>
+                    <i class="ph ph-x fs-5"></i>
                 </button>
             </div>
 
@@ -39,7 +39,7 @@
             <div class="modal-body p-3" style="background:#f4f5f7;min-height:220px;max-height:420px;overflow-y:auto;" id="bcPreviewWrap">
                 <div id="bcPreviewArea" class="d-flex flex-wrap" style="gap:8px;align-items:flex-start;justify-content:flex-start;">
                     <div class="text-muted small d-flex align-items-center gap-2 p-3">
-                        <i class="bx bx-loader-alt bx-spin"></i> Generating preview...
+                        <i class="ph ph-spinner-gap ph-spin"></i> Generating preview...
                     </div>
                 </div>
                 <div id="bcPreviewNote" class="text-center text-muted mt-2" style="font-size:var(--r2k-text-sm);"></div>
@@ -48,10 +48,10 @@
             <!-- Footer -->
             <div class="modal-footer py-2 border-top">
                 <button type="button" id="btnEditBcProduct" class="btn btn-outline-primary btn-sm px-3">
-                    <i class="bx bx-edit me-1"></i>Edit
+                    <i class="ph ph-note-pencil me-1"></i>Edit
                 </button>
                 <button type="button" id="btnPrintBarcode" class="btn btn-primary btn-sm px-4">
-                    <i class="bx bx-printer me-1"></i>Print
+                    <i class="ph ph-printer me-1"></i>Print
                 </button>
             </div>
 

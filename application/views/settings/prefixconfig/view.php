@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <?php $this->load->view('common/header'); ?>
 
@@ -20,7 +20,7 @@
                         <!-- Info bar -->
                         <div class="px-3 py-2 border-bottom d-flex align-items-center gap-2 flex-wrap">
                             <span class="badge bg-label-secondary d-inline-flex align-items-center gap-1" style="font-size:var(--r2k-text-78);font-weight:500;">
-                                <i class="bx bx-info-circle"></i>
+                                <i class="ph ph-info"></i>
                                 Prefixes define how your transaction numbers are formatted
                             </span>
                             <span class="badge bg-label-primary d-inline-flex align-items-center gap-1" style="font-size:var(--r2k-text-78);font-weight:500;" id="pcModuleCountBadge">
@@ -28,7 +28,7 @@
                             </span>
                             <div class="ms-auto">
                                 <button class="btn btn-primary btn-sm px-3" id="btnAddPrefixConfig">
-                                    <i class="bx bx-plus me-1"></i><?php echo t('btn_add_prefix', 'Add Prefix'); ?>
+                                    <i class="ph ph-plus me-1"></i><?php echo t('btn_add_prefix', 'Add Prefix'); ?>
                                 </button>
                             </div>
                         </div>
@@ -69,7 +69,7 @@
                         <div class="modal-header bg-white border-bottom d-flex align-items-center justify-content-between px-3 py-2 trans-theme">
                             <div class="d-flex align-items-center gap-3">
                                 <div class="modal-doc-icon bg-primary bg-opacity-10">
-                                    <i class="bx bx-hash text-primary modal-doc-icon-inner"></i>
+                                    <i class="ph ph-hash text-primary modal-doc-icon-inner"></i>
                                 </div>
                                 <div>
                                     <h5 class="modal-title mb-0" id="pcModalTitle">Add Prefix Configuration</h5>
@@ -78,10 +78,10 @@
                             </div>
                             <div class="d-flex align-items-center gap-2">
                                 <button type="button" class="btn btn-sm btn-primary" id="savePrefixConfigBtn">
-                                    <i class="bx bx-check me-1"></i><?php echo t('btn_save', 'Save'); ?>
+                                    <i class="ph ph-check me-1"></i><?php echo t('btn_save', 'Save'); ?>
                                 </button>
                                 <button type="button" class="btn btn-sm btn-outline-danger" data-bs-dismiss="modal" aria-label="Close">
-                                    <i class="bx bx-x me-1"></i><?php echo t('close', 'Close'); ?>
+                                    <i class="ph ph-x me-1"></i><?php echo t('close', 'Close'); ?>
                                 </button>
                             </div>
                         </div>
@@ -120,7 +120,7 @@
                             <!-- ── Component Builder ─────────────────────── -->
                             <div class="mb-4">
                                 <label class="form-label fw-semibold">
-                                    <i class="bx bx-sort-alt-2 me-1 text-muted"></i>Number Components
+                                    <i class="ph-arrows-down-up me-1 text-muted"></i>Number Components
                                     <small class="text-muted fw-normal ms-1">drag to reorder &middot; toggle optional parts</small>
                                 </label>
                                 <div id="pcComponentList" class="pc-comp-list"></div>
@@ -142,7 +142,7 @@
                             <div class="d-flex justify-content-between align-items-start mb-4">
                                 <div>
                                     <label class="form-label fw-semibold mb-0">
-                                        <i class="bx bxs-star me-1 text-warning"></i>Set as Default
+                                        <i class="ph ph-star-fill me-1 text-warning"></i>Set as Default
                                     </label>
                                     <div class="form-text mb-0" id="pcDefaultHint">
                                         The default prefix is used for new transactions in this module when no other is selected.
@@ -158,7 +158,7 @@
                             <!-- ── Live Preview ──────────────────────────── -->
                             <div>
                                 <label class="form-label fw-semibold">
-                                    <i class="bx bx-show me-1"></i>Live Preview
+                                    <i class="ph ph-eye me-1"></i>Live Preview
                                 </label>
                                 <div class="prefix-preview-box p-3 rounded-3 border bg-body-tertiary">
                                     <div class="d-flex align-items-center flex-wrap gap-1 mb-2" id="pcPreviewBlocks">
@@ -210,10 +210,10 @@ window.addEventListener('load', function () {
 
     /* ── Component definitions ────────────────────────────── */
     var PC_DEFS = {
-        prefix:    { label: 'Prefix',      icon: 'bx-hash',      colorCls: 'text-primary', bgCls: 'bg-primary', alwaysOn: true  },
-        shortname: { label: 'Short Name',  icon: 'bx-buildings', colorCls: 'text-warning', bgCls: 'bg-warning', alwaysOn: false },
-        fiscal:    { label: 'Fiscal Year', icon: 'bx-calendar',  colorCls: 'text-info',    bgCls: 'bg-info',    alwaysOn: false },
-        number:    { label: 'Number',      icon: 'bxs-dial-pad', colorCls: 'text-success', bgCls: 'bg-success', alwaysOn: true  }
+        prefix:    { label: 'Prefix',      icon: 'ph ph-hash',      colorCls: 'text-primary', bgCls: 'bg-primary', alwaysOn: true  },
+        shortname: { label: 'Short Name',  icon: 'ph ph-buildings', colorCls: 'text-warning', bgCls: 'bg-warning', alwaysOn: false },
+        fiscal:    { label: 'Fiscal Year', icon: 'ph ph-calendar',  colorCls: 'text-info',    bgCls: 'bg-info',    alwaysOn: false },
+        number:    { label: 'Number',      icon: 'ph ph-phone-keypad', colorCls: 'text-success', bgCls: 'bg-success', alwaysOn: true  }
     };
 
     var SEP_OPTIONS = [
@@ -282,9 +282,9 @@ window.addEventListener('load', function () {
 
             /* Card row */
             html += '<div class="' + cardCls + '">';
-            html += '<span class="pc-drag-handle"><i class="bx bx-grid-vertical"></i></span>';
+            html += '<span class="pc-drag-handle"><i class="ph ph-dots-six-vertical"></i></span>';
             html += '<div class="pc-comp-icon ' + def.bgCls + ' bg-opacity-10">'
-                  + '<i class="bx ' + def.icon + ' ' + def.colorCls + '"></i></div>';
+                  + '<i class="' + def.icon + ' ' + def.colorCls + '"></i></div>';
             html += '<div class="pc-comp-info">'
                   + '<div class="pc-comp-name">' + escHtml(def.label) + '</div>'
                   + '<div class="pc-comp-value">' + escHtml(getCompVal(key)) + '</div>'
@@ -505,10 +505,10 @@ window.addEventListener('load', function () {
         if (!rows || !rows.length) {
             return '<tr class="r2k-empty-row"><td colspan="8">'
                  + '<div class="r2k-list-empty"><div class="r2k-list-empty-inner">'
-                 + '<div class="r2k-empty-icon icon-primary"><i class="bx bx-hash"></i></div>'
+                 + '<div class="r2k-empty-icon icon-primary"><i class="ph ph-hash"></i></div>'
                  + '<div class="r2k-empty-title">No prefixes configured</div>'
                  + '<div class="r2k-empty-sub">Add a prefix to control how your transaction numbers are formatted.</div>'
-                 + '<a href="javascript:void(0);" class="btn btn-primary px-4" id="btnAddPrefixEmpty"><i class="bx bx-plus me-1"></i> Add Prefix</a>'
+                 + '<a href="javascript:void(0);" class="btn btn-primary px-4" id="btnAddPrefixEmpty"><i class="ph ph-plus me-1"></i> Add Prefix</a>'
                  + '</div></div></td></tr>';
         }
         var html = '';
@@ -547,15 +547,15 @@ window.addEventListener('load', function () {
                   + '<td class="align-middle" style="white-space:normal;max-width:240px;">' + cfgBadges + '</td>'
                   + '<td class="text-center align-middle">'
                   + (isDefault
-                        ? '<i class="bx bxs-star text-warning fs-5" data-bs-toggle="tooltip" data-bs-title="This is the default prefix"></i>'
-                        : '<button type="button" class="btn btn-icon text-warning SetDefaultPrefixConfig" data-uid="' + (row.PrefixUID | 0) + '" data-bs-toggle="tooltip" data-bs-title="Set as default"><i class="bx bx-star"></i></button>')
+                        ? '<i class="ph ph-star-fill text-warning fs-5" data-bs-toggle="tooltip" data-bs-title="This is the default prefix"></i>'
+                        : '<button type="button" class="btn btn-icon text-warning SetDefaultPrefixConfig" data-uid="' + (row.PrefixUID | 0) + '" data-bs-toggle="tooltip" data-bs-title="Set as default"><i class="ph ph-star"></i></button>')
                   + '</td>'
                   + '<td class="align-middle"><div class="r2k-col-date">' + updDisplay + '</div>'
                   + (updAgo ? '<div class="r2k-col-date-ago">' + escHtml(updAgo) + '</div>' : '')
                   + '<div class="text-muted r2k-col-date-by">by ' + updBy + '</div></td>'
                   + '<td class="text-center align-middle"><div class="d-flex align-items-center justify-content-center gap-1">'
-                  + '<button type="button" class="btn btn-icon btn-sm text-warning EditPrefixConfig" data-config=\'' + editCfg + '\' title="Edit"><i class="bx bx-edit"></i></button>'
-                  + (!isDefault ? '<button type="button" class="btn btn-icon btn-sm text-danger DeletePrefixConfig" data-uid="' + (row.PrefixUID | 0) + '" data-name="' + escHtml(row.Name || '') + '" title="Delete"><i class="bx bx-trash"></i></button>' : '')
+                  + '<button type="button" class="btn btn-icon btn-sm text-warning EditPrefixConfig" data-config=\'' + editCfg + '\' title="Edit"><i class="ph ph-note-pencil"></i></button>'
+                  + (!isDefault ? '<button type="button" class="btn btn-icon btn-sm text-danger DeletePrefixConfig" data-uid="' + (row.PrefixUID | 0) + '" data-name="' + escHtml(row.Name || '') + '" title="Delete"><i class="ph ph-trash"></i></button>' : '')
                   + '</div></td></tr>';
         });
         return html;
@@ -639,7 +639,7 @@ window.addEventListener('load', function () {
 
         resetModal();
         $('#pcPrefixUID').val(cfg.PrefixUID);
-        $('#pcModalTitle').html('<i class="bx bx-edit me-2" style="color:#7c3aed;"></i>Edit Prefix — ' + escHtml(cfg.Name));
+        $('#pcModalTitle').html('<i class="ph ph-note-pencil me-2" style="color:#7c3aed;"></i>Edit Prefix — ' + escHtml(cfg.Name));
         $('#pcModalSubtitle').text('Module: ' + (cfg.ModuleName || 'Not assigned'));
         $('#pcModuleRow').hide();
 
@@ -813,14 +813,14 @@ window.addEventListener('load', function () {
                 userId            : parseInt(JwtData.User.UserUID, 10),
             },
             success: function (resp) {
-                $btn.prop('disabled', false).html('<i class="bx bx-check me-1"></i>Save');
+                $btn.prop('disabled', false).html('<i class="ph ph-check me-1"></i>Save');
                 if (resp.Error) { showToastNotification(resp.Message, 'error'); return; }
                 $('#prefixConfigModal').modal('hide');
                 showToastNotification(resp.Message, 'success');
                 loadPrefixConfigList();
             },
             error: function () {
-                $btn.prop('disabled', false).html('<i class="bx bx-check me-1"></i>Save');
+                $btn.prop('disabled', false).html('<i class="ph ph-check me-1"></i>Save');
                 showToastNotification('Server error. Please try again.', 'error');
             }
         });

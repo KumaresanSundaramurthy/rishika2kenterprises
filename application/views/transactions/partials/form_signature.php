@@ -19,7 +19,7 @@ $_sigFromJwt    = isset($transSignatures) ? $transSignatures : null; // null = u
     <div class="d-flex align-items-center justify-content-between mb-3">
         <div class="d-flex align-items-center gap-2">
             <div style="width:32px;height:32px;background:#696cff;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                <i class="bx bx-pen text-white" style="font-size:1rem;"></i>
+                <i class="ph ph-pen text-white" style="font-size:1rem;"></i>
             </div>
             <div>
                 <div class="fw-bold" style="font-size:var(--r2k-text-88);color:#3730a3;">Authorized Signatory</div>
@@ -29,7 +29,7 @@ $_sigFromJwt    = isset($transSignatures) ? $transSignatures : null; // null = u
         <a href="<?= site_url('settings/profile') ?>" target="_blank"
            class="d-flex align-items-center gap-1 text-decoration-none"
            style="font-size:var(--r2k-text-75);color:#696cff;font-weight:600;">
-            <i class="bx bx-cog" style="font-size:var(--r2k-text-90);"></i>Manage Signatures
+            <i class="ph ph-gear" style="font-size:var(--r2k-text-90);"></i>Manage Signatures
         </a>
     </div>
 
@@ -59,10 +59,10 @@ $_sigFromJwt    = isset($transSignatures) ? $transSignatures : null; // null = u
                 <!-- Empty state -->
                 <div id="transSigEmpty" class="d-none">
                     <div class="text-muted mb-2" style="font-size:var(--r2k-text-md);">
-                        <i class="bx bx-info-circle me-1"></i>No signatures saved yet.
+                        <i class="ph ph-info me-1"></i>No signatures saved yet.
                     </div>
                     <a href="<?= site_url('settings/profile') ?>" target="_blank" class="btn btn-sm btn-outline-primary">
-                        <i class="bx bx-plus me-1"></i>Add Signature
+                        <i class="ph ph-plus me-1"></i>Add Signature
                     </a>
                 </div>
 
@@ -78,7 +78,7 @@ $_sigFromJwt    = isset($transSignatures) ? $transSignatures : null; // null = u
                 <div class="px-3 py-2 d-flex align-items-center justify-content-between"
                      style="background:#f0ebff;border-bottom:1px solid #e0d9ff;">
                     <span style="font-size:var(--r2k-text-65);font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#7c3aed;">
-                        <i class="bx bx-file-blank me-1"></i>Document Preview
+                        <i class="ph ph-file me-1"></i>Document Preview
                     </span>
                     <span id="transSigPreviewLabel" style="font-size:var(--r2k-text-70);color:#9ca3af;font-style:italic;"></span>
                 </div>
@@ -89,7 +89,7 @@ $_sigFromJwt    = isset($transSignatures) ? $transSignatures : null; // null = u
 
                     <!-- Placeholder -->
                     <div id="transSigPlaceholder" class="text-center">
-                        <i class="bx bx-image-alt d-block mb-1" style="font-size:1.8rem;color:#d1d5db;"></i>
+                        <i class="ph ph-image d-block mb-1" style="font-size:1.8rem;color:#d1d5db;"></i>
                         <span class="text-muted" style="font-size:var(--r2k-text-75);">Select a signature to preview</span>
                     </div>
 
@@ -179,16 +179,16 @@ $_sigFromJwt    = isset($transSignatures) ? $transSignatures : null; // null = u
         $('#transSigPreviewLabel').text(label);
 
         var badgeClass = type === 'Draw' ? 'bg-label-info' : 'bg-label-secondary';
-        var badgeText  = type === 'Draw' ? '<i class="bx bx-pencil me-1"></i>Drawn' : '<i class="bx bx-image me-1"></i>Uploaded';
+        var badgeText  = type === 'Draw' ? '<i class="ph ph-pencil me-1"></i>Drawn' : '<i class="ph ph-image me-1"></i>Uploaded';
         $('#transSigTypeBadge').removeClass('bg-label-info bg-label-secondary').addClass(badgeClass).html(badgeText);
-        $('#transSigDefaultBadge').html(sig.IsDefault ? '<i class="bx bx-star-filled me-1" style="color:#f59e0b;"></i>Default' : '');
+        $('#transSigDefaultBadge').html(sig.IsDefault ? '<i class="ph ph-star me-1" style="color:#f59e0b;"></i>Default' : '');
         $('#transSigMeta').css('display', '');
 
         $('#transSigPlaceholder').addClass('d-none');
         $('#transSigPreviewContent').removeClass('d-none');
     }
 
-    document.addEventListener('DOMContentLoaded', function () {
+    $(function () {
 
         <?php if ($_sigFromJwt !== null): ?>
         // ── Signatures from JWT — no AJAX needed ─────────────────────────────
@@ -217,7 +217,7 @@ $_sigFromJwt    = isset($transSignatures) ? $transSignatures : null; // null = u
         $(document).on('change', '#transSignatureSelect', function () {
             _renderPreview(parseInt($(this).val()) || 0);
         });
-    });
+    });  // end $(fn)
 
 }());
 </script>

@@ -38,7 +38,7 @@
         var $footer = $('#bwsTblFooter');
 
         if (!rows || rows.length === 0) {
-            $tbody.html('<tr><td colspan="7"><div class="rpt-empty"><i class="bx bx-purchase-tag-alt"></i><div class="rpt-empty-title">No brand sales found</div><div style="font-size:var(--r2k-text-82)">Try a different date range</div></div></td></tr>');
+            $tbody.html('<tr><td colspan="7"><div class="rpt-empty"><i class="ph ph-tag"></i><div class="rpt-empty-title">No brand sales found</div><div style="font-size:var(--r2k-text-82)">Try a different date range</div></div></td></tr>');
             $tfoot.addClass('d-none');
             $footer.addClass('d-none');
             _updateStats(0, 0, 0, 0);

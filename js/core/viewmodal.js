@@ -1,4 +1,4 @@
-/**
+﻿/**
  * js/transactions/viewmodal.js
  * Shared builder for the viewTransModal deep-preview panel.
  * Exposes: window._buildTransDetailHtml(resp, opts)
@@ -87,7 +87,7 @@
 
     function _secHdr(icon, label, colorClass) {
         return '<div class="vtm-sec-hdr">' +
-            '<i class="bx ' + icon + ' ' + colorClass + '"></i>' +
+            '<i class="' + icon + ' ' + colorClass + '"></i>' +
             '<span class="' + colorClass + '">' + label + '</span>' +
             '</div>';
     }
@@ -97,7 +97,7 @@
     }
 
     function _cardLabel(icon, text) {
-        return '<div class="vtm-card-label"><i class="bx ' + icon + ' me-1"></i>' + text + '</div>';
+        return '<div class="vtm-card-label"><i class="' + icon + ' me-1"></i>' + text + '</div>';
     }
 
     function _summaryRow(label, value, rowClass) {
@@ -110,12 +110,12 @@
     // ── Banner HTML (header — shown instantly) ─────────────────────────────────
     function _buildBannerHtml(h, cfg) {
         var metaParts = [];
-        metaParts.push('<i class="bx bx-calendar me-1 text-muted"></i>' + _fmtDate(h.TransDate));
+        metaParts.push('<i class="ph ph-calendar me-1 text-muted"></i>' + _fmtDate(h.TransDate));
         if (h.Reference) {
-            metaParts.push('<i class="bx bx-link me-1 text-muted"></i>Ref: ' + _esc(h.Reference));
+            metaParts.push('<i class="ph ph-link me-1 text-muted"></i>Ref: ' + _esc(h.Reference));
         }
         if (cfg.validLabel && h.ValidityDate) {
-            metaParts.push('<i class="bx bx-time me-1 text-muted"></i>' +
+            metaParts.push('<i class="ph ph-clock me-1 text-muted"></i>' +
                 _esc(cfg.validLabel) + ': ' + _fmtDate(h.ValidityDate));
         }
 
@@ -123,16 +123,16 @@
         var hideEdit = $('#viewTransEditBtn').data('hide-edit');
         var editBtn  = hideEdit ? '' :
             '<a href="' + editHref + '" class="vtm-edit-btn">' +
-            '<i class="bx bx-edit"></i>' + t('vm_edit', 'Edit') + '</a>';
+            '<i class="ph ph-note-pencil"></i>' + t('vm_edit', 'Edit') + '</a>';
 
         var closeBtn =
             '<button type="button" class="vtm-close-btn" data-bs-dismiss="modal" aria-label="Close">' +
-            '<i class="bx bx-x"></i></button>';
+            '<i class="ph ph-x"></i></button>';
 
         return '<div class="vtm-banner-inner">' +
             '<div class="vtm-banner-left">' +
                 '<div class="vtm-banner-icon">' +
-                    '<i class="bx ' + cfg.typeIcon + '"></i>' +
+                    '<i class="ph ' + cfg.typeIcon + '"></i>' +
                 '</div>' +
                 '<div>' +
                     '<div class="vtm-doc-number">' + _esc(h.UniqueNumber || '—') + '</div>' +
@@ -151,13 +151,13 @@
     // ── Action panel helpers ───────────────────────────────────────────────────
     /**
      * @param {string} action
-     * @param {string} icon   - boxicons class (without 'bx ')
+     * @param {string} icon   - full Phosphor class e.g. 'ph ph-note-pencil'
      * @param {string} label
      * @returns {string}
      */
     function _apBtn(action, icon, label) {
         return '<button type="button" class="vtm-ap-btn vtm-ap-btn--' + action + '" data-vtm-action="' + action + '">' +
-            '<i class="bx ' + icon + '"></i><span>' + _esc(label) + '</span></button>';
+            '<i class="' + icon + '"></i><span>' + _esc(label) + '</span></button>';
     }
 
     /**
@@ -169,14 +169,14 @@
         var hasEmail  = !!(String(h.PartyEmail  || '').trim());
 
         var commBtns = '';
-        if (hasEmail)  commBtns += _apBtn('email',    'bx-envelope',    t('vm_act_email',    'Email'));
-        if (hasMobile) commBtns += _apBtn('sms',      'bx-message-dots', t('act_send_sms',   'Send SMS'));
-        if (hasMobile) commBtns += _apBtn('whatsapp', 'bxl-whatsapp',   'WhatsApp');
+        if (hasEmail)  commBtns += _apBtn('email',    'ph ph-envelope',    t('vm_act_email',    'Email'));
+        if (hasMobile) commBtns += _apBtn('sms',      'ph ph-chat-dots', t('act_send_sms',   'Send SMS'));
+        if (hasMobile) commBtns += _apBtn('whatsapp', 'ph ph-whatsapp-logo',   'WhatsApp');
 
         var docBtns =
-            _apBtn('print',    'bx-printer',  t('vm_act_print',    'Print')) +
-            _apBtn('download', 'bx-download', t('vm_act_download', 'Download PDF')) +
-            _apBtn('thermal',  'bx-receipt',  t('vm_act_thermal',  'Thermal'));
+            _apBtn('print',    'ph ph-printer',  t('vm_act_print',    'Print')) +
+            _apBtn('download', 'ph ph-download', t('vm_act_download', 'Download PDF')) +
+            _apBtn('thermal',  'ph ph-receipt',  t('vm_act_thermal',  'Thermal'));
 
         return '<div class="vtm-action-panel"' +
             ' data-vtm-uid="'          + _esc(String(h.TransUID         || 0))    + '"' +
@@ -228,11 +228,11 @@
         var billAddr = _buildAddr(h.BillLine1, h.BillLine2, h.BillCity, h.BillState, h.BillPincode);
         var shipAddr = _buildAddr(h.ShipLine1, h.ShipLine2, h.ShipCity, h.ShipState, h.ShipPincode);
 
-        var contactHtml = _cardLabel('bx-id-card', t('vm_contact', 'Contact')) +
+        var contactHtml = _cardLabel('ph ph-identification-card', t('vm_contact', 'Contact')) +
             '<div class="vtm-party-name">' + _esc(h.PartyName || '—') + '</div>';
         if (h.PartyArea) {
             contactHtml += '<div class="vtm-party-sub" style="margin-top:2px;">' +
-                '<i class="bx bx-map me-1 text-secondary"></i>' +
+                '<i class="ph ph-map-pin me-1 text-secondary"></i>' +
                 '<span>' + _esc(h.PartyArea) + '</span>' +
                 '</div>';
         }
@@ -240,29 +240,29 @@
             var _phoneDisplay = (h.PartyCountryCode ? _esc(h.PartyCountryCode) + ' ' : '') + _esc(h.PartyMobile);
             var _phoneCopy    = (h.PartyCountryCode || '') + h.PartyMobile;
             contactHtml += '<div class="vtm-party-sub">' +
-                '<i class="bx bx-phone me-1 text-info"></i>' +
+                '<i class="ph ph-phone me-1 text-info"></i>' +
                 '<span class="copy-mobile cursor-pointer" data-mobile="' + _esc(_phoneCopy) + '" title="Click to copy">' +
                 _phoneDisplay + '</span>' +
                 '</div>';
         }
         if (h.PartyGSTIN) {
-            contactHtml += '<div class="vtm-party-gstin"><i class="bx bx-buildings me-1 text-purple"></i>GSTIN: <span>' + _esc(h.PartyGSTIN) + '</span></div>';
+            contactHtml += '<div class="vtm-party-gstin"><i class="ph ph-buildings me-1 text-purple"></i>GSTIN: <span>' + _esc(h.PartyGSTIN) + '</span></div>';
         }
 
         var partyCols = '<div class="col-sm-4 mb-2">' + _infoCard(contactHtml, 'vtm-info-card-cyan') + '</div>';
         if (billAddr) {
-            var billHtml = _cardLabel('bx-home', t('vm_billing_address', 'Billing Address')) +
+            var billHtml = _cardLabel('ph ph-house', t('vm_billing_address', 'Billing Address')) +
                 '<div class="vtm-addr-text">' + billAddr + '</div>';
             partyCols += '<div class="col-sm-4 mb-2">' + _infoCard(billHtml, 'vtm-info-card-purple') + '</div>';
         }
         if (shipAddr) {
-            var shipHtml = _cardLabel('bx-map', t('vm_shipping_address', 'Shipping Address')) +
+            var shipHtml = _cardLabel('ph ph-map-pin', t('vm_shipping_address', 'Shipping Address')) +
                 '<div class="vtm-addr-text">' + shipAddr + '</div>';
             partyCols += '<div class="col-sm-4 mb-2">' + _infoCard(shipHtml, 'vtm-info-card-orange') + '</div>';
         }
 
         html += '<div class="vtm-section">' +
-            _secHdr('bx-user-circle', partyLabel + ' Details', 'text-info') +
+            _secHdr('ph ph-user-circle', partyLabel + ' Details', 'text-info') +
             '<div class="row g-2">' + partyCols + '</div>' +
             _buildActionPanel(h) +
         '</div>';
@@ -302,7 +302,7 @@
                     '<div class="vtm-item-name">' + _esc(item.ProductName) + '</div>' +
                     (item.PartNumber ? '<div class="vtm-item-sub">Part# ' + _esc(item.PartNumber) + '</div>' : '') +
                     (item.HSNCode    ? '<div class="vtm-item-sub">HSN: '  + _esc(item.HSNCode)    + '</div>' : '') +
-                    (item.VariantLabel ? '<div class="vtm-item-sub"><i class="bx bx-layer me-1"></i>' + _esc(item.VariantLabel) + '</div>' : (item.BrandName ? '<div class="vtm-item-sub"><i class="bx bx-purchase-tag-alt me-1"></i>' + _esc(item.BrandName) + '</div>' : '')) +
+                    (item.VariantLabel ? '<div class="vtm-item-sub"><i class="ph ph-stack me-1"></i>' + _esc(item.VariantLabel) + '</div>' : (item.BrandName ? '<div class="vtm-item-sub"><i class="ph ph-tag me-1"></i>' + _esc(item.BrandName) + '</div>' : '')) +
                 '</td>' +
                 '<td class="text-center">' +
                     '<span class="fw-500 text-nowrap">' + _fmtQty(item.Quantity) + ' <span class="vtm-item-sub">' + _esc(item.PrimaryUnitName) + '</span></span>' +
@@ -316,7 +316,7 @@
         });
 
         html += '<div class="vtm-section">' +
-            _secHdr('bx-package', t('vm_products_services', 'Products / Services'), 'text-warning') +
+            _secHdr('ph ph-package', t('vm_products_services', 'Products / Services'), 'text-warning') +
             '<div class="table-responsive">' +
             '<table class="table table-sm table-hover mb-0 vtm-items-table">' +
             '<thead class="vtm-items-thead"><tr>' +
@@ -346,7 +346,7 @@
         summRows += _summaryRow(t('vm_sub_total', 'Sub Total'), _amt(h.SubTotal));
         if (discTot > 0) {
             summRows += _summaryRow(
-                '<i class="bx bx-minus-circle me-1"></i>Discount',
+                '<i class="ph ph-minus-circle me-1"></i>Discount',
                 '&minus;&nbsp;' + _amt(h.DiscountAmount), 'vtm-summary-disc'
             );
         }
@@ -366,7 +366,7 @@
         );
 
         html += '<div class="vtm-section">' +
-            _secHdr('bx-calculator', t('vm_amount_summary', 'Amount Summary'), 'text-success') +
+            _secHdr('ph ph-calculator', t('vm_amount_summary', 'Amount Summary'), 'text-success') +
             '<div class="row"><div class="col-md-5 ms-auto">' +
                 '<table class="table table-sm mb-0 vtm-summary-table">' +
                 '<tbody>' + summRows + '</tbody></table>' +
@@ -378,13 +378,13 @@
             html += '<div class="vtm-section-notes">';
             if (h.Notes) {
                 html += '<div class="mb-2">' +
-                    '<div class="vtm-notes-label"><i class="bx bx-note me-1"></i>Notes</div>' +
+                    '<div class="vtm-notes-label"><i class="ph ph-note me-1"></i>Notes</div>' +
                     '<div class="vtm-notes-text">' + _escNl(h.Notes) + '</div>' +
                 '</div>';
             }
             if (h.TermsConditions) {
                 html += '<div' + (h.Notes ? ' class="mt-2"' : '') + '>' +
-                    '<div class="vtm-notes-label"><i class="bx bx-file-blank me-1"></i>Terms &amp; Conditions</div>' +
+                    '<div class="vtm-notes-label"><i class="ph ph-file me-1"></i>Terms &amp; Conditions</div>' +
                     '<div class="vtm-terms-text">' + _escNl(h.TermsConditions) + '</div>' +
                 '</div>';
             }
@@ -395,7 +395,7 @@
         if (h.DocStatus === 'Cancelled' && h.CancelReason) {
             html += '<div class="vtm-section-notes">' +
                 '<div class="vtm-notes-label text-danger">' +
-                '<i class="bx bx-x-circle me-1"></i>Cancellation Reason</div>' +
+                '<i class="ph ph-x-circle me-1"></i>Cancellation Reason</div>' +
                 '<div class="vtm-notes-text">' + _escNl(h.CancelReason) + '</div>' +
                 '</div>';
         }
@@ -410,14 +410,14 @@
 
             function _pill(pillClass, iconCls, label, value) {
                 return '<div class="vtm-pay-pill ' + pillClass + '">' +
-                    '<i class="bx ' + iconCls + '"></i>' +
+                    '<i class="' + iconCls + '"></i>' +
                     '<span>' + label + ': ' + cur + _smartDec(value) + '</span></div>';
             }
 
-            var paidPill = _pill('vtm-pay-pill-paid', 'bx-check-circle', t('vm_paid', 'Paid'), paidTotal);
+            var paidPill = _pill('vtm-pay-pill-paid', 'ph ph-check-circle', t('vm_paid', 'Paid'), paidTotal);
             var balPill  = settled
-                ? _pill('vtm-pay-pill-paid', 'bx-check-circle', t('vm_balance', 'Balance'), balance)
-                : _pill('vtm-pay-pill-due',  'bx-error-circle', t('vm_balance_due', 'Balance Due'), balance);
+                ? _pill('vtm-pay-pill-paid', 'ph ph-check-circle', t('vm_balance', 'Balance'), balance)
+                : _pill('vtm-pay-pill-due',  'ph ph-warning-circle', t('vm_balance_due', 'Balance Due'), balance);
 
             var payRows = '';
             if (payments.length) {
@@ -439,7 +439,7 @@
             }
 
             html += '<div class="vtm-section-last">' +
-                _secHdr('bx-wallet', t('vm_payment_details', 'Payment Details'), 'text-purple') +
+                _secHdr('ph ph-wallet', t('vm_payment_details', 'Payment Details'), 'text-purple') +
                 '<div class="d-flex gap-3 mb-3 flex-wrap">' + paidPill + balPill + '</div>' +
                 '<div class="table-responsive">' +
                 '<table class="table table-sm table-hover mb-0 vtm-pay-table">' +
@@ -464,7 +464,7 @@
             editPath   : '/quotations/edit/',
             dataKey    : '_quotLastPrintData',
             partyLabel : t('vm_customer', 'Customer'),
-            typeIcon   : 'bx-file-blank',
+            typeIcon   : 'ph-file',
             typeColor  : '#0891b2',
             typeBg     : '#e0f5fb',
             hasPayments: false,
@@ -475,7 +475,7 @@
             editPath   : '/invoices/edit/',
             dataKey    : '_invLastPrintData',
             partyLabel : t('vm_customer', 'Customer'),
-            typeIcon   : 'bx-receipt',
+            typeIcon   : 'ph-receipt',
             typeColor  : '#0d6efd',
             typeBg     : '#e8f0fe',
             hasPayments: true,
@@ -485,7 +485,7 @@
             editPath   : '/purchases/edit/',
             dataKey    : '_purchLastPrintData',
             partyLabel : t('vm_vendor', 'Vendor'),
-            typeIcon   : 'bx-cart',
+            typeIcon   : 'ph-shopping-cart',
             typeColor  : '#6f42c1',
             typeBg     : '#f0ebff',
             hasPayments: true,
@@ -496,7 +496,7 @@
             editPath   : '/salesorders/edit/',
             dataKey    : '_soLastPrintData',
             partyLabel : t('vm_customer', 'Customer'),
-            typeIcon   : 'bx-store-alt',
+            typeIcon   : 'ph-storefront',
             typeColor  : '#d97706',
             typeBg     : '#fff8e1',
             hasPayments: false,
@@ -507,7 +507,7 @@
             editPath   : '/purchaseorders/edit/',
             dataKey    : '_poLastPrintData',
             partyLabel : t('vm_vendor', 'Vendor'),
-            typeIcon   : 'bx-purchase-tag-alt',
+            typeIcon   : 'ph-tag',
             typeColor  : '#0f766e',
             typeBg     : '#e0f5f2',
             hasPayments: false,
@@ -518,7 +518,7 @@
             editPath   : '/salesreturns/edit/',
             dataKey    : '_srLastPrintData',
             partyLabel : t('vm_customer', 'Customer'),
-            typeIcon   : 'bx-undo',
+            typeIcon   : 'ph-arrow-u-up-left',
             typeColor  : '#0891b2',
             typeBg     : '#e0f5fb',
             hasPayments: false,
@@ -528,7 +528,7 @@
             editPath   : '/creditnotes/edit/',
             dataKey    : '_cnLastPrintData',
             partyLabel : t('vm_customer', 'Customer'),
-            typeIcon   : 'bx-credit-card',
+            typeIcon   : 'ph-credit-card',
             typeColor  : '#0891b2',
             typeBg     : '#e0f5fb',
             hasPayments: false,
@@ -538,7 +538,7 @@
             editPath   : '/purchasereturns/edit/',
             dataKey    : '_prLastPrintData',
             partyLabel : t('vm_vendor', 'Vendor'),
-            typeIcon   : 'bx-undo',
+            typeIcon   : 'ph-arrow-u-up-left',
             typeColor  : '#d97706',
             typeBg     : '#fff8e1',
             hasPayments: false,
@@ -548,7 +548,7 @@
             editPath   : '/deliverychallan/edit/',
             dataKey    : '_dcLastPrintData',
             partyLabel : t('vm_customer', 'Customer'),
-            typeIcon   : 'bx-package',
+            typeIcon   : 'ph-package',
             typeColor  : '#16a34a',
             typeBg     : '#dcfce7',
             hasPayments: false,
@@ -559,7 +559,7 @@
             editPath   : '/proforma/edit/',
             dataKey    : '_pfLastPrintData',
             partyLabel : t('vm_customer', 'Customer'),
-            typeIcon   : 'bx-file-blank',
+            typeIcon   : 'ph-file',
             typeColor  : '#7c3aed',
             typeBg     : '#ede9fe',
             hasPayments: false,
@@ -580,7 +580,7 @@
             var isImg    = /image\//i.test(a.FileType || '') || /\.(jpg|jpeg|png|gif|webp|bmp|svg)$/i.test(name);
             var isPdf    = /pdf/i.test(a.FileType || '') || /\.pdf$/i.test(name);
             var previewType = isImg ? 'img' : (isPdf ? 'pdf' : 'file');
-            var iconCls  = isImg ? 'bx-image-alt text-success' : (isPdf ? 'bxs-file-pdf text-danger' : 'bx-file text-secondary');
+            var iconCls  = isImg ? 'ph ph-image text-success' : (isPdf ? 'ph ph-file-pdf text-danger' : 'ph ph-file text-secondary');
             var bgClass  = isImg ? 'bg-success bg-opacity-10' : (isPdf ? 'bg-danger bg-opacity-10' : 'bg-light');
 
             cards +=
@@ -589,14 +589,14 @@
                 'onclick="typeof _openAttachPreview===\'function\' && _openAttachPreview(\'' + encUrl + '\',\'' + previewType + '\',\'' + safeName.replace(/'/g, "\\'") + '\')">' +
                     (isImg
                         ? '<img src="' + $('<span>').text(fullUrl).html() + '" class="w-100" style="height:80px;object-fit:cover;display:block;" loading="lazy" alt="' + safeName + '">'
-                        : '<div class="d-flex align-items-center justify-content-center" style="height:80px;"><i class="bx ' + iconCls + ' fs-1"></i></div>'
+                        : '<div class="d-flex align-items-center justify-content-center" style="height:80px;"><i class="' + iconCls + ' fs-1"></i></div>'
                     ) +
                     '<div class="vtm-attach-name" title="' + safeName + '">' + safeName + '</div>' +
                 '</div>' +
             '</div>';
         });
         return '<div class="vtm-section-last">' +
-            _secHdr('bx-paperclip', t('vm_attachments', 'Attachments') + ' (' + attachments.length + ')', 'text-secondary') +
+            _secHdr('ph ph-paperclip', t('vm_attachments', 'Attachments') + ' (' + attachments.length + ')', 'text-secondary') +
             '<div class="row g-2">' + cards + '</div>' +
         '</div>';
     }

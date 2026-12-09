@@ -19,7 +19,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
                         <div style="display:flex;align-items:center;gap:12px;">
                             <div style="background:rgba(13,110,253,.13);border-radius:10px;padding:9px 11px;flex-shrink:0;">
-                                <i class="bx bx-receipt" style="font-size:1.6rem;color:#0d6efd;display:block;"></i>
+                                <i class="ph ph-receipt" style="font-size:1.6rem;color:#0d6efd;display:block;"></i>
                             </div>
                             <div>
                                 <div style="font-size:1.05rem;font-weight:800;color:#0d6efd;">All Additional Charges</div>
@@ -30,7 +30,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
                         </div>
                         <button type="button" data-bs-dismiss="modal" aria-label="Close"
                             style="background:rgba(255,255,255,.85);border:none;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15);padding:0;flex-shrink:0;">
-                            <i class="bx bx-x" style="font-size:1.2rem;color:#555;line-height:1;"></i>
+                            <i class="ph ph-x" style="font-size:1.2rem;color:#555;line-height:1;"></i>
                         </button>
                     </div>
                 </div>

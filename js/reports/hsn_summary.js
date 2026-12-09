@@ -50,7 +50,7 @@
 
         if (!rows || rows.length === 0) {
             $tbody.html('<tr><td colspan="11">' +
-                '<div class="rpt-empty"><i class="bx bx-barcode"></i>' +
+                '<div class="rpt-empty"><i class="ph ph-barcode"></i>' +
                 '<div class="rpt-empty-title">No HSN data found</div>' +
                 '<div>No sales with product HSN codes for selected date range</div></div></td></tr>');
             $tfoot.addClass('d-none');

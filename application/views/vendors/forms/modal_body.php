@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 /*
  * Partial view — vendors modal form body.
  * Variables: $FormMode ('add'|'edit'|'clone'), $FormData (object|null),
@@ -17,14 +17,14 @@ $d       = $FormData;
     <?php if (!$isEdit && !$isClone): ?>
     <div class="gstin-hint-strip" id="gstinPrefillHint">
         <div class="gstin-hint-icon-wrap">
-            <i class="bx bx-id-card gstin-hint-icon"></i>
+            <i class="ph ph-identification-card gstin-hint-icon"></i>
         </div>
         <div class="gstin-hint-body">
             <div class="gstin-hint-title">Autofill from GSTIN</div>
             <div class="gstin-hint-sub">Have the vendor's GSTIN? Enter it below and click <strong>Fetch</strong> — business name, address &amp; tax category get filled automatically.</div>
         </div>
         <a href="javascript:void(0);" class="gstin-hint-cta" id="gstinPrefillBtn">
-            Enter GSTIN <i class="bx bx-chevron-right ms-1"></i>
+            Enter GSTIN <i class="ph ph-caret-right ms-1"></i>
         </a>
     </div>
     <?php endif; ?>
@@ -137,7 +137,7 @@ $d       = $FormData;
                 <!-- Multi-image attachment zone (max 3 images · 3 MB total) -->
                 <div id="vendAttachZone" class="prod-attach-zone" onclick="_attachZoneTrigger('Vendor', event)">
                     <div id="vendAttachEmpty" class="prod-attach-empty">
-                        <i class="bx bx-image-add" id="vendAttachIcon" style="font-size:2rem;color:#9ca3af;display:block;margin-bottom:6px;"></i>
+                        <i class="ph ph-image-square-plus" id="vendAttachIcon" style="font-size:2rem;color:#9ca3af;display:block;margin-bottom:6px;"></i>
                         <div id="vendAttachLabel" style="font-size:var(--r2k-text-78);font-weight:600;color:#6b7280;">Drag &amp; drop images</div>
                         <div id="vendAttachHint" style="font-size:var(--r2k-text-70);color:#9ca3af;margin-top:3px;">JPG, GIF or PNG · Max 3 · 3 MB total</div>
                     </div>
@@ -155,7 +155,7 @@ $d       = $FormData;
                         <button class="btn btn-outline-primary" type="button" id="GSTIN_Fetch">Fetch</button>
                     </div>
                     <div id="VM_GSTINValidatedMsg" class="gstin-validated-msg<?php echo ($isEdit && (int)($d->GSTINValidated ?? 0) === 1) ? ' show' : ''; ?>">
-                        <i class="bx bx-check-circle"></i> GSTIN is validated
+                        <i class="ph ph-check-circle"></i> GSTIN is validated
                     </div>
                     <input type="hidden" name="GSTINValidated" id="VM_GSTINValidated" value="<?php echo $isEdit ? (int)($d->GSTINValidated ?? 0) : '0'; ?>" />
                 </div>
@@ -212,14 +212,14 @@ $d       = $FormData;
             <h5 class="modal-title mb-0">
                 Bank Details
                 <a href="javascript:void(0)" class="btn btn-sm btn-outline-warning ms-1" id="addBankDetails" data-divid="appendBankDetails">
-                    <i class="bx bx-plus-circle"></i>
+                    <i class="ph ph-plus-circle"></i>
                 </a>
             </h5>
         </div>
 
         <!-- Bank empty state -->
         <div class="d-flex flex-column align-items-center justify-content-center py-4 <?php echo count($BankDetails) > 0 ? 'd-none' : ''; ?>" id="bankEmptyState">
-            <i class="bx bx-credit-card text-muted mb-2" style="font-size:2.5rem;"></i>
+            <i class="ph ph-credit-card text-muted mb-2" style="font-size:2.5rem;"></i>
             <div class="fw-semibold text-muted mb-1">No bank accounts added</div>
             <div class="text-muted small">Add vendor bank information to manage transactions</div>
         </div>
@@ -251,8 +251,8 @@ $d       = $FormData;
                         <td><?php echo $BDet->BankBranchName; ?></td>
                         <td><?php echo $BDet->BankAccountHolderName; ?></td>
                         <td class="text-center">
-                            <button class="btn btn-sm btn-primary me-1 editBankDataBtn"><i class="bx bx-edit-alt"></i></button>
-                            <button class="btn btn-sm btn-danger deleteBankDataBtn"><i class="bx bx-trash"></i></button>
+                            <button class="btn btn-sm btn-primary me-1 editBankDataBtn"><i class="ph ph-note-pencil"></i></button>
+                            <button class="btn btn-sm btn-danger deleteBankDataBtn"><i class="ph ph-trash"></i></button>
                         </td>
                     </tr>
                 <?php endforeach; ?>
@@ -271,16 +271,16 @@ $d       = $FormData;
                     <div class="d-flex align-items-center gap-2">
                         <span class="fw-semibold small text-muted text-uppercase">Billing Address</span>
                         <a href="javascript:void(0)" class="btn btn-sm btn-outline-warning" id="addBillingAddress" data-divid="appendBillingAddress">
-                            <i class="bx bx-plus-circle"></i>
+                            <i class="ph ph-plus-circle"></i>
                         </a>
                     </div>
                     <button type="button" class="btn btn-sm btn-outline-secondary d-none" id="copyToShippingBtn">
-                        <i class="bx bx-copy-alt me-1"></i>Copy to Shipping
+                        <i class="ph ph-copy me-1"></i>Copy to Shipping
                     </button>
                 </div>
                 <div id="appendBillingAddress">
                     <div class="r2k-addr-empty">
-                        <i class="bx bx-map-alt r2k-addr-empty-icon"></i>
+                        <i class="ph ph-map-pin r2k-addr-empty-icon"></i>
                         <div class="r2k-addr-empty-text">No Billing Address added</div>
                     </div>
                 </div>
@@ -290,16 +290,16 @@ $d       = $FormData;
                     <div class="d-flex align-items-center gap-2">
                         <span class="fw-semibold small text-muted text-uppercase">Shipping Address</span>
                         <a href="javascript:void(0)" class="btn btn-sm btn-outline-warning" id="addShippingAddress" data-divid="appendShippingAddress">
-                            <i class="bx bx-plus-circle"></i>
+                            <i class="ph ph-plus-circle"></i>
                         </a>
                     </div>
                     <button type="button" class="btn btn-sm btn-outline-secondary d-none" id="copyToBillingBtn">
-                        <i class="bx bx-copy-alt me-1"></i>Copy to Billing
+                        <i class="ph ph-copy me-1"></i>Copy to Billing
                     </button>
                 </div>
                 <div id="appendShippingAddress">
                     <div class="r2k-addr-empty">
-                        <i class="bx bx-map-alt r2k-addr-empty-icon"></i>
+                        <i class="ph ph-map-pin r2k-addr-empty-icon"></i>
                         <div class="r2k-addr-empty-text">No Shipping Address added</div>
                     </div>
                 </div>

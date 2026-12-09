@@ -11,15 +11,15 @@
             <div class="modal-header bg-white border-bottom d-flex align-items-center justify-content-between px-3 py-2 modal-header-center-sticky trans-theme">
                 <div class="d-flex align-items-center gap-3">
                     <div class="modal-doc-icon bg-info bg-opacity-10">
-                        <i class="bx bx-purchase-tag text-info modal-doc-icon-inner"></i>
+                        <i class="ph ph-tag text-info modal-doc-icon-inner"></i>
                     </div>
                     <div>
                         <h5 class="modal-title mb-0" id="BrandModalTitle">Create Brand</h5>
                     </div>
                 </div>
                 <div class="d-flex align-items-center gap-2">
-                    <button type="submit" class="btn btn-sm btn-primary" id="BrandSaveButton"><i class="bx bx-check me-1"></i>Save</button>
-                    <button type="button" class="btn btn-sm btn-outline-danger" data-bs-dismiss="modal" aria-label="Close"><i class="bx bx-x me-1"></i>Close</button>
+                    <button type="submit" class="btn btn-sm btn-primary" id="BrandSaveButton"><i class="ph ph-check me-1"></i>Save</button>
+                    <button type="button" class="btn btn-sm btn-outline-danger" data-bs-dismiss="modal" aria-label="Close"><i class="ph ph-x me-1"></i>Close</button>
                 </div>
             </div>
 
@@ -48,7 +48,7 @@
                             <label class="form-label" style="font-size:var(--r2k-text-82);font-weight:600;color:#374151;">Images <span class="text-muted fw-normal">(max 3 · 3 MB total)</span></label>
                             <div id="brandAttachZone" class="prod-attach-zone" onclick="brandAttachTrigger(event)">
                                 <div id="brandAttachEmpty" class="prod-attach-empty">
-                                    <i class="bx bx-image-add" id="brandAttachIcon" style="font-size:2rem;color:#9ca3af;display:block;margin-bottom:6px;"></i>
+                                    <i class="ph ph-image-square-plus" id="brandAttachIcon" style="font-size:2rem;color:#9ca3af;display:block;margin-bottom:6px;"></i>
                                     <div id="brandAttachLabel" style="font-size:var(--r2k-text-78);font-weight:600;color:#6b7280;">Drag &amp; drop images</div>
                                     <div id="brandAttachHint" style="font-size:var(--r2k-text-70);color:#9ca3af;margin-top:3px;">JPG, GIF or PNG · Max 3 · 3 MB total</div>
                                 </div>

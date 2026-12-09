@@ -1,4 +1,4 @@
-// Keyed by product row id; updated each time a valid (≥ purchase price) selling price is blurred
+﻿// Keyed by product row id; updated each time a valid (≥ purchase price) selling price is blurred
 var _lastValidSellingPrices  = {};
 var _lastValidUnitPrices     = {};
 // Selling price at the moment the compliment checkbox was ticked, keyed by row id
@@ -1546,7 +1546,7 @@ $(document).ready(function () {
             icon             : 'warning',
             showCancelButton : true,
             confirmButtonColor: '#dc2626',
-            confirmButtonText: '<i class="bx bx-trash me-1"></i> ' + t('btn_yes_clear_all', 'Yes, Clear All'),
+            confirmButtonText: '<i class="ph ph-trash me-1"></i> ' + t('btn_yes_clear_all', 'Yes, Clear All'),
             cancelButtonText : t('btn_cancel', 'Cancel'),
             reverseButtons   : true,
         }).then(function (result) {
@@ -1562,7 +1562,7 @@ $(document).ready(function () {
                     totals:{ grandTotal:0, roundOff:0 } };
             // Clear DOM
             var emptyRow = '<tr class="text-center text-muted"><td colspan="7"><div class="py-4">' +
-                '<i class="bx bx-cart text-primary" style="font-size:2rem;"></i>' +
+                '<i class="ph ph-shopping-cart text-primary" style="font-size:2rem;"></i>' +
                 '<p class="mt-2 mb-0">No items added yet</p>' +
                 '<small class="text-muted">Click "Add Product" or search above to get started</small>' +
                 '</div></td></tr>';
@@ -1665,7 +1665,7 @@ $(document).ready(function () {
             postData.userId = parseInt(JwtData.User.UserUID, 10);
 
             var $btn    = $(this).prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span>Saving…');
-            var btnHtml = '<i class="bx bx-check me-1"></i>' + (isEdit ? 'Update' : 'Save');
+            var btnHtml = '<i class="ph ph-check me-1"></i>' + (isEdit ? 'Update' : 'Save');
 
             $.ajax({
                 url     : isEdit ? global_services_url + 'api/organisation/updateShipAddress' : global_services_url + 'api/organisation/addShipAddress',
@@ -1722,7 +1722,7 @@ $(document).ready(function () {
                             ' data-state-id="'  + (a.StateId  || 0)                            + '"' +
                             ' data-city-id="'   + (a.CityId   || 0)                            + '"' +
                             ' data-city-name="' + (a.CityText || '').replace(/"/g, '&quot;')   + '">' +
-                              '<div class="r2k-dispatch-check"><i class="bx bx-circle"></i></div>' +
+                              '<div class="r2k-dispatch-check"><i class="ph ph-circle"></i></div>' +
                               '<div class="r2k-dispatch-info">' +
                                 (a.OrgName  ? '<div class="r2k-dispatch-org">'  + $('<div>').text(a.OrgName).html()  + '</div>' : '') +
                                 (a.Line1    ? '<div class="r2k-dispatch-line">'  + $('<div>').text(a.Line1).html()    + '</div>' : '') +
@@ -1730,7 +1730,7 @@ $(document).ready(function () {
                                 (cityState  ? '<div class="r2k-dispatch-city">'  + $('<div>').text(cityState).html()  + '</div>' : '') +
                                 '<span class="r2k-dispatch-badge">Shipping</span>' +
                               '</div>' +
-                              '<button type="button" class="r2k-dispatch-edit-btn ms-2" title="Edit"><i class="bx bx-edit-alt me-1"></i>Edit</button>' +
+                              '<button type="button" class="r2k-dispatch-edit-btn ms-2" title="Edit"><i class="ph ph-note-pencil me-1"></i>Edit</button>' +
                             '</div>';
                         $from.find('.r2k-dispatch-divider').first().before(itemHtml);
                         $from.data('count', res.NewCount);
@@ -1785,8 +1785,8 @@ $(document).ready(function () {
                 var $i    = $(this);
                 var isSel = parseInt($i.data('uid'), 10) === uid;
                 $i.toggleClass('selected', isSel);
-                $i.find('.bx').removeClass('bx-check-circle bx-circle')
-                              .addClass(isSel ? 'bx-check-circle' : 'bx-circle');
+                $i.find('.ph').removeClass('ph-check-circle ph-circle')
+                              .addClass(isSel ? 'ph-check-circle' : 'ph-circle');
             });
         };
 
@@ -1827,7 +1827,7 @@ $(document).ready(function () {
             $('#addEditAddressModal').one('shown.bs.modal', function () {
                 shippingAddrData = null;
                 if (window._dispatchShipEditUID > 0) {
-                    $('#AddrSaveBtn').html('<i class="bx bx-check me-1"></i>Update');
+                    $('#AddrSaveBtn').html('<i class="ph ph-check me-1"></i>Update');
                 }
             });
         });
@@ -2013,7 +2013,7 @@ $(document).ready(function () {
             language: {
                 searching: function () {
                     return '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 0;color:#9ca3af;">' +
-                        '<i class="bx bx-loader-alt bx-spin" style="font-size:1.5rem;"></i>' +
+                        '<i class="ph ph-spinner-gap ph-spin" style="font-size:1.5rem;"></i>' +
                         '<div style="font-size:var(--r2k-text-md);margin-top:8px;">Searching...</div>' +
                         '</div>';
                 },
@@ -2024,7 +2024,7 @@ $(document).ready(function () {
                     return '<div style="text-align:center;padding:20px 0;">' +
                         '<div style="color:#6c757d;font-size:var(--r2k-text-85);margin-bottom:12px;">No results — create Category</div>' +
                         '<span class="btn btn-primary btn-sm px-3 select2-create-category-btn" style="cursor:pointer;">' +
-                            '<i class="bx bx-plus me-1"></i>Create Category' +
+                            '<i class="ph ph-plus me-1"></i>Create Category' +
                         '</span>' +
                         '</div>';
                 }
@@ -2073,7 +2073,7 @@ $(document).ready(function () {
                     $('#' + wrapId).find('.select2-results__options').html(
                         '<li class="select2-results__option select2-results__message" style="pointer-events:none;">' +
                         '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 0;color:#9ca3af;">' +
-                        '<i class="bx bx-loader-alt bx-spin" style="font-size:1.5rem;"></i>' +
+                        '<i class="ph ph-spinner-gap ph-spin" style="font-size:1.5rem;"></i>' +
                         '<div style="font-size:var(--r2k-text-md);margin-top:8px;">Searching...</div>' +
                         '</div></li>'
                     );
@@ -2159,10 +2159,10 @@ $(document).ready(function () {
         box.toggleClass('d-none');
 
         if (box.hasClass('d-none')) {
-            icon.removeClass('bx-minus-circle').addClass('bx-plus-circle');
+            icon.removeClass('ph-minus-circle').addClass('ph-plus-circle');
             $(this).text(' Additional Charges').prepend(icon);
         } else {
-            icon.removeClass('bx-plus-circle').addClass('bx-minus-circle');
+            icon.removeClass('ph-plus-circle').addClass('ph-minus-circle');
             $(this).text(' Hide Charges').prepend(icon);
             if (typeof DropdownCache !== 'undefined') { DropdownCache.ready(); }
         }
@@ -2720,10 +2720,10 @@ $(document).ready(function () {
         var $icon = $('.tax-toggle-icon');
         if ($panel.is(':hidden')) {
             $panel.slideDown(300);
-            $icon.removeClass('bx bxs-show').addClass('bx bxs-hide');
+            $icon.removeClass('ph ph-eye').addClass('ph ph-eye-slash');
         } else {
             $panel.slideUp(300);
-            $icon.removeClass('bx bxs-hide').addClass('bx bxs-show');
+            $icon.removeClass('ph ph-eye-slash').addClass('ph ph-eye');
         }
     });
 
@@ -2761,7 +2761,7 @@ $(document).ready(function () {
             // Same brand selected again — just refresh the chip text, nothing else
             if (newComposite === rowId) {
                 $chip.removeClass('empty brand-chip-error').addClass('selected')
-                     .html('<i class="bx bx-purchase-tag-alt me-1"></i>' + brandName);
+                     .html('<i class="ph ph-tag me-1"></i>' + brandName);
                 return;
             }
 
@@ -2792,7 +2792,7 @@ $(document).ready(function () {
             // Update the chip so future clicks resolve to the new composite key
             $chip.attr('data-id', newComposite)
                  .removeClass('empty brand-chip-error').addClass('selected')
-                 .html('<i class="bx bx-purchase-tag-alt me-1"></i>' + brandName);
+                 .html('<i class="ph ph-tag me-1"></i>' + brandName);
         });
     });
 
@@ -2812,7 +2812,7 @@ $(document).ready(function () {
 
             if (newComposite === rowId) {
                 $chip.removeClass('empty').addClass('selected')
-                     .html('<i class="bx bx-layer me-1"></i>' + variantLabel);
+                     .html('<i class="ph ph-stack me-1"></i>' + variantLabel);
                 return;
             }
 
@@ -2839,7 +2839,7 @@ $(document).ready(function () {
 
             $chip.attr('data-id', newComposite)
                  .removeClass('empty').addClass('selected')
-                 .html('<i class="bx bx-layer me-1"></i>' + variantLabel);
+                 .html('<i class="ph ph-stack me-1"></i>' + variantLabel);
         }, { singleMode: true });
     });
 
@@ -3012,7 +3012,7 @@ function searchCustomers(key) {
         language: {
             searching: function () {
                 return '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 0;color:#9ca3af;">' +
-                    '<i class="bx bx-loader-alt bx-spin" style="font-size:1.5rem;"></i>' +
+                    '<i class="ph ph-spinner-gap ph-spin" style="font-size:1.5rem;"></i>' +
                     '<div style="font-size:var(--r2k-text-md);margin-top:8px;">Searching...</div>' +
                     '</div>';
             },
@@ -3023,7 +3023,7 @@ function searchCustomers(key) {
                 return '<div style="text-align:center;padding:20px 0;">' +
                     '<div style="color:#6c757d;font-size:var(--r2k-text-85);margin-bottom:12px;">No results — create Customer</div>' +
                     '<span class="btn btn-primary btn-sm px-3 select2-create-customer-btn" style="cursor:pointer;">' +
-                        '<i class="bx bx-plus me-1"></i>Create Customer' +
+                        '<i class="ph ph-plus me-1"></i>Create Customer' +
                     '</span>' +
                     '</div>';
             }
@@ -3173,7 +3173,7 @@ function searchCustomers(key) {
                 $('#' + wrapId).find('.select2-results__options').html(
                     '<li class="select2-results__option select2-results__message" style="pointer-events:none;">' +
                     '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 0;color:#9ca3af;">' +
-                    '<i class="bx bx-loader-alt bx-spin" style="font-size:1.5rem;"></i>' +
+                    '<i class="ph ph-spinner-gap ph-spin" style="font-size:1.5rem;"></i>' +
                     '<div style="font-size:var(--r2k-text-md);margin-top:8px;">Searching...</div>' +
                     '</div></li>'
                 );
@@ -3350,27 +3350,27 @@ function _showCustTypeIndicator(data) {
     if (countryISO2 !== 'IN') {
         typeLabel = 'Foreign Customer';
         typeClass = 'cust-type-foreign';
-        typeIcon  = 'bx-globe';
+        typeIcon  = 'ph-globe';
         if (typeof billManager !== 'undefined') billManager.setInterState(true);
         $('#isInterStateHidden').val('1');
         _setForeignGstMode(true);
     } else if (hasAddress && orgState !== '' && custState !== orgState) {
         typeLabel = 'Inter-State Customer';
         typeClass = 'cust-type-interstate';
-        typeIcon  = 'bx-transfer';
+        typeIcon  = 'ph-arrows-left-right';
         if (typeof billManager !== 'undefined') billManager.setInterState(true);
         $('#isInterStateHidden').val('1');
         _setForeignGstMode(false);
     } else {
         typeLabel = 'Intra-State Customer';
         typeClass = 'cust-type-intrastate';
-        typeIcon  = 'bx-map-pin';
+        typeIcon  = 'ph-map-pin';
         if (typeof billManager !== 'undefined') billManager.setInterState(false);
         $('#isInterStateHidden').val('0');
         _setForeignGstMode(false);
     }
 
-    $box.html('<span class="cust-type-badge ' + typeClass + '"><i class="bx ' + typeIcon + '"></i> ' + typeLabel + '</span>').removeClass('d-none');
+    $box.html('<span class="cust-type-badge ' + typeClass + '"><i class="ph ' + typeIcon + '"></i> ' + typeLabel + '</span>').removeClass('d-none');
 }
 
 /**
@@ -3556,7 +3556,7 @@ function searchProductInfo() {
         language: {
             searching: function () {
                 return '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 0;color:#9ca3af;">' +
-                    '<i class="bx bx-loader-alt bx-spin" style="font-size:1.5rem;"></i>' +
+                    '<i class="ph ph-spinner-gap ph-spin" style="font-size:1.5rem;"></i>' +
                     '<div style="font-size:var(--r2k-text-md);margin-top:8px;">Searching...</div>' +
                     '</div>';
             },
@@ -3567,7 +3567,7 @@ function searchProductInfo() {
                 return '<div style="text-align:center;padding:20px 0;">' +
                     '<div style="color:#6c757d;font-size:var(--r2k-text-85);margin-bottom:12px;">No results — create Product</div>' +
                     '<span class="btn btn-primary btn-sm px-3 select2-create-product-btn" style="cursor:pointer;">' +
-                        '<i class="bx bx-plus me-1"></i>Create Product' +
+                        '<i class="ph ph-plus me-1"></i>Create Product' +
                     '</span>' +
                     '</div>';
             }
@@ -3653,7 +3653,7 @@ function searchProductInfo() {
                                 <span style="font-size:var(--r2k-text-65);font-weight:700;letter-spacing:.4px;padding:1px 6px;border-radius:4px;background:#f0edff;color:#7c3aed;border:1px solid #d9d0ff;">COMBO</span>
                             </div>
                             <div class="transtext-small mt-1" style="color:#7c3aed;">
-                                <i class="bx bx-package me-1"></i>${count} item${count !== 1 ? 's' : ''} bundled in this combo
+                                <i class="ph ph-package me-1"></i>${count} item${count !== 1 ? 's' : ''} bundled in this combo
                             </div>
                         </div>
                         ${priceHtml}
@@ -3702,7 +3702,7 @@ function searchProductInfo() {
                 $('#searchProductGroup').find('.select2-results__options').html(
                     '<li class="select2-results__option select2-results__message" style="pointer-events:none;">' +
                     '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 0;color:#9ca3af;">' +
-                    '<i class="bx bx-loader-alt bx-spin" style="font-size:1.5rem;"></i>' +
+                    '<i class="ph ph-spinner-gap ph-spin" style="font-size:1.5rem;"></i>' +
                     '<div style="font-size:var(--r2k-text-md);margin-top:8px;">Searching...</div>' +
                     '</div></li>'
                 );
@@ -4151,13 +4151,13 @@ function _bmBuildSerialPanel(productId, transType) {
     var label = (transType === 'Invoice') ? 'Select Serials' : 'Serial Numbers';
     return '<div class="bm-serial-panel" id="bm_' + productId + '_serialPanel">' +
         '<div class="bm-serial-header">' +
-            '<span class="bm-serial-label"><i class="bx bx-barcode"></i> ' + label + '</span>' +
+            '<span class="bm-serial-label"><i class="ph ph-barcode"></i> ' + label + '</span>' +
             '<span class="bm-serial-count" id="bm_' + productId + '_serialCount"></span>' +
         '</div>' +
         '<div class="bm-serial-inputs" id="bm_' + productId + '_serialInputs"></div>' +
         '<button type="button" class="btn btn-link btn-sm bm-serial-add-btn p-0"' +
             ' data-id="' + productId + '" data-mode="' + mode + '">' +
-            '<i class="bx bx-plus-circle"></i> Add Serial' +
+            '<i class="ph ph-plus-circle"></i> Add Serial' +
         '</button>' +
     '</div>';
 }
@@ -4177,7 +4177,7 @@ function formationTableBillItems(productRow) {
              <button type="button" class="btn p-0 editable-description" data-id="${productRow.id}"
                      title="Edit description"
                      style="flex-shrink:0;color:#8592a3;font-size:12px;line-height:1;margin-top:2px;">
-               <i class="bx bx-edit-alt"></i>
+               <i class="ph ph-note-pencil"></i>
              </button>
              <span class="bill-desc-text transtext-small text-muted"
                    style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-style:italic;line-height:1.4;word-break:break-word;"
@@ -4187,7 +4187,7 @@ function formationTableBillItems(productRow) {
              <button type="button" class="btn p-0 editable-description" data-id="${productRow.id}"
                      title="Add description"
                      style="flex-shrink:0;color:#adb5bd;font-size:12px;line-height:1;margin-top:2px;">
-               <i class="bx bx-plus-circle"></i>
+               <i class="ph ph-plus-circle"></i>
              </button>
              <span class="bill-desc-text transtext-small" style="color:#adb5bd;font-style:italic;">Add description</span>
            </div>`;
@@ -4212,7 +4212,7 @@ function formationTableBillItems(productRow) {
         ? `<button type="button" class="btn p-0 ms-1 combo-bom-btn" data-id="${productRow.id}"
                title="View / edit combo breakdown"
                style="color:#7c3aed;font-size:13px;line-height:1;vertical-align:middle;">
-               <i class="bx bx-layer"></i>
+               <i class="ph ph-stack"></i>
            </button>`
         : '';
 
@@ -4224,12 +4224,12 @@ function formationTableBillItems(productRow) {
     let tableData = `
         <tr data-id="${productRow.id}" data-sr-locked="${_srLocked}">
             <td class="drag-handle" style="width:20px;padding:4px 2px;vertical-align:middle;text-align:center;cursor:grab;" title="Drag to reorder">
-                <i class="bx bx-grid-vertical" style="font-size:1.1rem;color:#c0c7cf;"></i>
+                <i class="ph ph-dots-six-vertical" style="font-size:1.1rem;color:#c0c7cf;"></i>
             </td>
             <td>
                 <div class="d-flex align-items-center justify-content-between">
                     <span class="text-primary fw-semibold">${productRow.text}${comboBOMBtn}</span>
-                    ${window._transShowCompliment ? `<label class="compliment-inline-lbl d-inline-flex align-items-center gap-1 mb-0 ms-2" style="cursor:pointer;flex-shrink:0;"><input type="checkbox" class="form-check-input compliment-chk" data-id="${productRow.id}" ${productRow.isCompliment ? 'checked' : ''} style="cursor:pointer;margin-top:0;width:0.85rem;height:0.85rem;"/><i class="bx bx-help-circle compliment-tip" data-bs-toggle="tooltip" data-bs-placement="top" title="${t('tooltip_compliment', 'Compliment')}" style="font-size:1rem;color:#adb5bd;cursor:default;"></i></label>` : ''}
+                    ${window._transShowCompliment ? `<label class="compliment-inline-lbl d-inline-flex align-items-center gap-1 mb-0 ms-2" style="cursor:pointer;flex-shrink:0;"><input type="checkbox" class="form-check-input compliment-chk" data-id="${productRow.id}" ${productRow.isCompliment ? 'checked' : ''} style="cursor:pointer;margin-top:0;width:0.85rem;height:0.85rem;"/><i class="ph ph-question compliment-tip" data-bs-toggle="tooltip" data-bs-placement="top" title="${t('tooltip_compliment', 'Compliment')}" style="font-size:1rem;color:#adb5bd;cursor:default;"></i></label>` : ''}
                 </div>
                 <div class="transtext-small text-muted">#<span id="sequenceId_${productRow.id}">${rowCount+1}</span>
                     ${productRow.productType === 'Service'
@@ -4247,12 +4247,12 @@ function formationTableBillItems(productRow) {
                 ${parseInt(productRow.IsBrandApplicable, 10) === 1
                     ? (productRow.variantUID
                         ? `<div class="mt-1 d-flex align-items-center flex-wrap gap-1">
-                               <span class="variant-chip selected" data-id="${productRow.id}"><i class="bx bx-layer me-1"></i>${productRow.variantLabel || ''}</span>
+                               <span class="variant-chip selected" data-id="${productRow.id}"><i class="ph ph-stack me-1"></i>${productRow.variantLabel || ''}</span>
                                ${productRow.variantPartNumber ? `<span class="bill-partno-badge">${productRow.variantPartNumber}</span>` : ''}
                            </div>`
                         : (productRow.brandUID
-                            ? `<div class="mt-1"><span class="brand-chip selected" data-id="${productRow.id}"><i class="bx bx-purchase-tag-alt me-1"></i>${productRow.brandName}</span></div>`
-                            : `<div class="mt-1"><span class="variant-chip empty" data-id="${productRow.id}"><i class="bx bx-layer me-1"></i>${t('lbl_select_variant', 'Select Variant')}</span></div>`))
+                            ? `<div class="mt-1"><span class="brand-chip selected" data-id="${productRow.id}"><i class="ph ph-tag me-1"></i>${productRow.brandName}</span></div>`
+                            : `<div class="mt-1"><span class="variant-chip empty" data-id="${productRow.id}"><i class="ph ph-stack me-1"></i>${t('lbl_select_variant', 'Select Variant')}</span></div>`))
                     : ''}
                 ${parseInt(productRow.IsSerialTracked, 10) === 1
                     ? _bmBuildSerialPanel(productRow.id, ((window._transFormData || {}).transType || ''))
@@ -4289,8 +4289,8 @@ function formationTableBillItems(productRow) {
                     <!-- LEFT SIDE: Delete Icon -->
                     <div class="flex-shrink-0 me-3">
                         ${_srLocked
-                            ? `<button type="button" class="btn btn-sm btn-outline-secondary" disabled title="Cannot remove — a sales return exists for this item"><i class="bx bx-trash"></i></button>`
-                            : `<button type="button" class="btn btn-sm btn-outline-danger deleteBillItem" data-id="${productRow.id}" title="Remove item"><i class="bx bx-trash"></i></button>`
+                            ? `<button type="button" class="btn btn-sm btn-outline-secondary" disabled title="Cannot remove — a sales return exists for this item"><i class="ph ph-trash"></i></button>`
+                            : `<button type="button" class="btn btn-sm btn-outline-danger deleteBillItem" data-id="${productRow.id}" title="Remove item"><i class="ph ph-trash"></i></button>`
                         }
                     </div>
                     <!-- RIGHT SIDE: Amount Details -->
@@ -4833,7 +4833,7 @@ function showDescriptionEditor(itemId, currentDescription, productName) {
                 <div class="modal-dialog modal-dialog-top modal-lg">
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h5 class="modal-title"><i class="bx bx-edit-alt me-2"></i>Edit Description</h5>
+                            <h5 class="modal-title"><i class="ph ph-note-pencil me-2"></i>Edit Description</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                         </div>
                         <div class="modal-body pb-2">
@@ -4846,7 +4846,7 @@ function showDescriptionEditor(itemId, currentDescription, productName) {
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
                             <button type="button" class="btn btn-primary" id="saveDescriptionBtn">
-                                <i class="bx bx-save me-1"></i>Update
+                                <i class="ph ph-floppy-disk me-1"></i>Update
                             </button>
                         </div>
                     </div>
@@ -4905,7 +4905,7 @@ function updateDescriptionInTable(itemId, newDescription) {
     const $icon     = $btn.find('i');
 
     if (newDescription && newDescription.trim() !== '') {
-        $icon.attr('class', 'bx bx-edit-alt');
+        $icon.attr('class', 'ph ph-note-pencil');
         $btn.attr('title', 'Edit description').css('color', '#8592a3');
         $textSpan
             .text(newDescription)
@@ -4922,7 +4922,7 @@ function updateDescriptionInTable(itemId, newDescription) {
                 'word-break'         : 'break-word'
             });
     } else {
-        $icon.attr('class', 'bx bx-plus-circle');
+        $icon.attr('class', 'ph ph-plus-circle');
         $btn.attr('title', 'Add description').css('color', '#adb5bd');
         $textSpan
             .text('Add description')
@@ -4971,7 +4971,7 @@ function _renderBOMModal(item) {
     var comps = item.bomComponents || [];
 
     if (!comps.length) {
-        $('#comboBOMRows').html('<tr><td colspan="4" class="text-center py-3 text-muted" style="font-size:var(--r2k-text-md);"><i class="bx bx-loader-alt bx-spin me-1"></i>Loading components…</td></tr>');
+        $('#comboBOMRows').html('<tr><td colspan="4" class="text-center py-3 text-muted" style="font-size:var(--r2k-text-md);"><i class="ph ph-spinner-gap ph-spin me-1"></i>Loading components…</td></tr>');
         $('#comboBOMTotal').text('—');
         if (item.isComposite) {
             _fetchAndAttachBOM(item, function() {

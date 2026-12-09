@@ -292,7 +292,7 @@ body { overflow: hidden; }
             <p class="lr-brand-sub">Billing Management System</p>
 
             <div class="lr-illus">
-                <i class="bx bx-check-shield"></i>
+                <i class="ph ph-shield-check"></i>
             </div>
             <div class="lr-illus-text">
                 <h4>Secure Password Reset</h4>
@@ -300,7 +300,7 @@ body { overflow: hidden; }
             </div>
 
             <div class="lr-timer">
-                <i class="bx bx-time-five"></i>
+                <i class="ph ph-clock"></i>
                 Link expires in &nbsp;<span id="timerDisplay"><?php
                     $m = floor($remainingSecs / 60);
                     $s = $remainingSecs % 60;
@@ -322,7 +322,7 @@ body { overflow: hidden; }
             </div>
 
             <a href="<?= site_url('forgot-password') ?>" class="lr-back">
-                <i class="bx bx-arrow-back"></i> Request a new link
+                <i class="ph ph-arrow-left"></i> Request a new link
             </a>
 
             <div class="lr-form-head">
@@ -344,9 +344,9 @@ body { overflow: hidden; }
                 <div class="lr-input-wrap">
                     <input type="password" id="NewPassword" name="NewPassword"
                            placeholder="Enter new password" autocomplete="new-password" required />
-                    <i class="bx bx-lock-alt lr-input-icon"></i>
+                    <i class="ph ph-lock-simple lr-input-icon"></i>
                     <button type="button" class="lr-pw-toggle" id="pwT1" aria-label="Toggle" tabindex="-1">
-                        <i class="bx bx-hide" id="pwI1"></i>
+                        <i class="ph ph-eye-slash" id="pwI1"></i>
                     </button>
                 </div>
                 <div class="lr-strength" id="strengthWrap" style="display:none">
@@ -360,9 +360,9 @@ body { overflow: hidden; }
                 <div class="lr-input-wrap">
                     <input type="password" id="ConfirmPassword" name="ConfirmPassword"
                            placeholder="Re-enter new password" autocomplete="new-password" required />
-                    <i class="bx bx-lock-alt lr-input-icon"></i>
+                    <i class="ph ph-lock-simple lr-input-icon"></i>
                     <button type="button" class="lr-pw-toggle" id="pwT2" aria-label="Toggle" tabindex="-1">
-                        <i class="bx bx-hide" id="pwI2"></i>
+                        <i class="ph ph-eye-slash" id="pwI2"></i>
                     </button>
                 </div>
                 <div class="lr-match" id="matchMsg"></div>
@@ -370,7 +370,7 @@ body { overflow: hidden; }
 
             <button type="submit" class="lr-btn" id="resetBtn" disabled>
                 <span>
-                    <i class="bx bx-check-shield" style="font-size:18px"></i>
+                    <i class="ph ph-shield-check" style="font-size:18px"></i>
                     Update Password
                 </span>
             </button>
@@ -444,10 +444,10 @@ body { overflow: hidden; }
                 var $icon = $('#' + iconId);
                 if ($inp.attr('type') === 'password') {
                     $inp.attr('type', 'text');
-                    $icon.attr('class', 'bx bx-show');
+                    $icon.attr('class', 'ph ph-eye');
                 } else {
                     $inp.attr('type', 'password');
-                    $icon.attr('class', 'bx bx-hide');
+                    $icon.attr('class', 'ph ph-eye-slash');
                 }
             });
         }
@@ -488,9 +488,9 @@ body { overflow: hidden; }
 
             if (cf.length > 0) {
                 if (pw === cf) {
-                    $matchEl.attr('class', 'lr-match ok').html('<i class="bx bx-check"></i> Passwords match');
+                    $matchEl.attr('class', 'lr-match ok').html('<i class="ph ph-check"></i> Passwords match');
                 } else {
-                    $matchEl.attr('class', 'lr-match err').html('<i class="bx bx-x"></i> Passwords do not match');
+                    $matchEl.attr('class', 'lr-match err').html('<i class="ph ph-x"></i> Passwords do not match');
                 }
             } else {
                 $matchEl.text('').attr('class', 'lr-match');

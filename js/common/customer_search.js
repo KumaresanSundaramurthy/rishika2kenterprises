@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Customer Search Modal — Common
  *
  * Data strategy:
@@ -56,8 +56,8 @@
         if ($ab.length && !$('#customerNoAddressBox').length) {
             $ab.after(
                 '<div id="customerNoAddressBox" class="trans-addr-warn d-none">' +
-                '<i class="bx bx-info-circle"></i>' +
-                '<span>This customer has no address details. Click the <i class="bx bx-edit-alt"></i> edit icon above to add address information.</span>' +
+                '<i class="ph ph-info"></i>' +
+                '<span>This customer has no address details. Click the <i class="ph ph-note-pencil"></i> edit icon above to add address information.</span>' +
                 '</div>'
             );
         }
@@ -424,11 +424,11 @@
     function _showEmpty() {
         $('#custSearchResults').html(
             '<tr><td colspan="5" class="text-center py-5 text-muted">' +
-            '<i class="bx bx-user-x fs-3 d-block mb-2"></i>' +
+            '<i class="ph ph-user-x fs-3 d-block mb-2"></i>' +
             '<div class="mb-2" style="font-size:var(--r2k-text-88);">No customers found</div>' +
             (!(window.R2K_CUST_HIDE_CREATE)
                 ? '<button type="button" class="btn btn-primary btn-sm px-3" id="custSearchCreateBtn">' +
-                  '<i class="bx bx-plus me-1"></i>Create Customer</button>'
+                  '<i class="ph ph-plus me-1"></i>Create Customer</button>'
                 : '') +
             '</td></tr>'
         );
@@ -437,7 +437,7 @@
     function _showError(msg) {
         $('#custSearchResults').html(
             '<tr><td colspan="5" class="text-center py-5 text-danger">' +
-            '<i class="bx bx-error-circle fs-3 d-block mb-2"></i>' + _esc(msg) +
+            '<i class="ph ph-warning-circle fs-3 d-block mb-2"></i>' + _esc(msg) +
             '</td></tr>'
         );
         $('#custSearchPageInfo').text('');

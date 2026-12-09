@@ -120,8 +120,8 @@ $(function() {
 	'use strict'
 
     // Bootstrap tooltips — init all [data-bs-toggle="tooltip"] elements on page
-    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
-        new bootstrap.Tooltip(el, { trigger: 'hover' });
+    $('[data-bs-toggle="tooltip"]').each(function () {
+        new bootstrap.Tooltip(this, { trigger: 'hover' });
     });
 
     // Settings menu toggle
@@ -179,7 +179,7 @@ $(function() {
     });
 
     // Initialize Dropzone for file upload - Only One will be allowed
-    let dropzoneElement = document.querySelector("#DropzoneOneBasic");
+    var dropzoneElement = $('#DropzoneOneBasic')[0];
     if (dropzoneElement) {
         myOneDropzone = new Dropzone(dropzoneElement, {
             url: "#",
@@ -240,7 +240,7 @@ $(function() {
         });
 
         // Optional: Disable click if one file already added
-        dropzoneElement.addEventListener("click", function(e) {
+        $(dropzoneElement).on("click", function(e) {
             if (myOneDropzone.files.length >= 1) {
                 e.preventDefault();
                 e.stopPropagation();
@@ -254,7 +254,7 @@ $(function() {
 
     }
 
-    let dzElement = document.querySelector("#DropzoneTwoBasic");
+    var dzElement = $('#DropzoneTwoBasic')[0];
     if (dzElement) {
         myTwoDropzone = new Dropzone(dzElement, {
             url: "#",
@@ -307,7 +307,7 @@ $(function() {
         });
 
         // Optional: Disable click if one file already added
-        dzElement.addEventListener("click", function(e) {
+        $(dzElement).on("click", function(e) {
             if (myTwoDropzone.files.length >= 1) {
                 e.preventDefault();
                 e.stopPropagation();
@@ -354,7 +354,7 @@ $(function() {
                 var waNum   = (code + mobile).replace(/\D/g, '');
                 mobileHtml  = '<div class="chc-mobile">' + _esc(display) +
                     ' <a href="https://wa.me/' + waNum + '?text=Hi" target="_blank" rel="noopener" onclick="event.stopPropagation()">' +
-                    '<i class="bx bxl-whatsapp chc-wa"></i></a></div>';
+                    '<i class="ph ph-whatsapp-logo chc-wa"></i></a></div>';
             }
 
             var areaHtml = area ? '<div class="chc-area">' + _esc(area) + '</div>' : '';

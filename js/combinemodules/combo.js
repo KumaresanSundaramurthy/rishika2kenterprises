@@ -214,12 +214,12 @@ $(document).ready(function () {
 
         if (isOpen) {
             bomRow.addClass('d-none');
-            icon.removeClass('bx-chevron-down').addClass('bx-chevron-right');
+            icon.removeClass('ph-caret-down').addClass('ph-caret-right');
             return;
         }
 
         bomRow.removeClass('d-none');
-        icon.removeClass('bx-chevron-right').addClass('bx-chevron-down');
+        icon.removeClass('ph-caret-right').addClass('ph-caret-down');
 
         // Already loaded — just show
         if (btn.data('loaded') == 1) return;
@@ -246,7 +246,7 @@ $(document).ready(function () {
                 var count = response.Components.length;
                 var html  = '<div style="padding:10px 16px 6px 16px;">'
                           + '<div class="d-flex align-items-center gap-2 mb-1" style="font-size:var(--r2k-text-78);">'
-                          + '<i class="bx bx-package text-warning fs-6"></i>'
+                          + '<i class="ph ph-package text-warning fs-6"></i>'
                           + '<span class="fw-semibold text-warning">Combo Components</span>'
                           + '<span class="badge bg-label-warning" style="font-size:var(--r2k-text-70);">' + count + ' item' + (count !== 1 ? 's' : '') + '</span>'
                           + '</div>'
@@ -265,7 +265,7 @@ $(document).ready(function () {
 
                           // Item name — takes remaining space
                           + '<div class="d-flex align-items-center gap-1 flex-grow-1" style="min-width:0;">'
-                          + '<i class="bx bx-cube text-secondary flex-shrink-0" style="font-size:var(--r2k-text-90);"></i>'
+                          + '<i class="ph ph-cube text-secondary flex-shrink-0" style="font-size:var(--r2k-text-90);"></i>'
                           + '<span class="fw-medium text-truncate">' + name + '</span>'
                           + '</div>'
 
@@ -347,7 +347,7 @@ function addComboComponentRow(itemUID, itemName, qty) {
                     ' onpaste="handlePricePaste(event,' + _maxLen + ',' + _dec + ')"' +
                     ' ondrop="handlePriceDrop(event,' + _maxLen + ',' + _dec + ')"' +
                     ' style="width:90px;" /></td>' +
-                '<td><button type="button" class="btn btn-sm btn-danger RemoveComboComponent"><i class="bx bx-trash"></i></button></td>' +
+                '<td><button type="button" class="btn btn-sm btn-danger RemoveComboComponent"><i class="ph ph-trash"></i></button></td>' +
               '</tr>';
     $('#ComboComponentsBody').append(row);
 }

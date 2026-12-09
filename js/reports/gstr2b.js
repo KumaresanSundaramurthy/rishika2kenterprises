@@ -58,7 +58,7 @@
     function _render(rows) {
         if (!rows || rows.length === 0) {
             $('#g2TableBody').html('<tr><td colspan="12">' +
-                '<div class="rpt-empty"><i class="bx bx-store"></i>' +
+                '<div class="rpt-empty"><i class="ph ph-storefront"></i>' +
                 '<div class="rpt-empty-title">No inward supplies found</div>' +
                 '<div>No purchase bills from GSTIN-registered suppliers for this month</div></div></td></tr>');
             $('#g2TableFoot').addClass('d-none');

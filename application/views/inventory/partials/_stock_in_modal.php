@@ -8,7 +8,7 @@
                 <div class="vtm-banner-inner">
                     <div class="vtm-banner-left">
                         <div class="vtm-banner-icon">
-                            <i class="bx bx-plus-circle"></i>
+                            <i class="ph ph-plus-circle"></i>
                         </div>
                         <div>
                             <div class="vtm-doc-number">Stock In</div>
@@ -17,7 +17,7 @@
                     </div>
                     <div class="vtm-banner-right">
                         <button type="button" class="vtm-close-btn" data-bs-dismiss="modal">
-                            <i class="bx bx-x"></i>
+                            <i class="ph ph-x"></i>
                         </button>
                     </div>
                 </div>
@@ -96,7 +96,7 @@
             <div class="modal-footer" style="justify-content:space-between;">
                 <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
                 <button type="button" class="btn btn-success" id="siSubmitBtn" style="min-width:130px;">
-                    <i class="bx bx-plus me-1"></i>Add Quantity
+                    <i class="ph ph-plus me-1"></i>Add Quantity
                 </button>
             </div>
 

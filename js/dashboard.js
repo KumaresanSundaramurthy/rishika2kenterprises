@@ -40,11 +40,11 @@ function _dPctBadge(curr, prev) {
         pct = Math.round(((curr - prev) / prev) * 1000) / 10;
     }
     if (pct > 0) {
-        return '<span class="kpi-badge up"><i class="bx bx-up-arrow-alt"></i>' + pct + '%</span>' +
+        return '<span class="kpi-badge up"><i class="ph ph-arrow-up"></i>' + pct + '%</span>' +
                '<span class="text-muted ms-1">vs last month</span>';
     }
     if (pct < 0) {
-        return '<span class="kpi-badge down"><i class="bx bx-down-arrow-alt"></i>' + Math.abs(pct) + '%</span>' +
+        return '<span class="kpi-badge down"><i class="ph ph-arrow-down"></i>' + Math.abs(pct) + '%</span>' +
                '<span class="text-muted ms-1">vs last month</span>';
     }
     return '<span class="kpi-badge flat">—</span><span class="text-muted ms-1">same as last month</span>';
@@ -477,7 +477,7 @@ $(function () {
     /* Inject "Last updated" badge into the page-header-left title block. */
     $('.apex-page-header-left > div').last().append(
         '<span class="dash-lu-badge loading" id="dashLastUpdated">' +
-        '<i class="bx bx-time-five"></i> Loading&hellip;</span>'
+        '<i class="ph ph-clock"></i> Loading&hellip;</span>'
     );
 
     /* Suppress the global "Processing… Please wait…" overlay — dashboard
@@ -549,7 +549,7 @@ $(function () {
         ajaxLoading(1);
         $('#dashLastUpdated')
             .removeClass('loading')
-            .html('<i class="bx bx-time-five"></i> Last updated: ' + new Date().toLocaleString());
+            .html('<i class="ph ph-clock"></i> Last updated: ' + new Date().toLocaleString());
     });
 
     /* Restore global overlay once all 8 calls settle (success or error). */

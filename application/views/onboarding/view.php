@@ -17,6 +17,7 @@ $_obPrefix  = $_obTk ? ($_obFlag !== '' ? $_obTk . '-' . $_obFlag : $_obTk) : ''
 <?php unset($_obTk, $_obEnv, $_obFlag, $_obPrefix); ?>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="/assets/vendor/fonts/boxicons.css">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
     <link rel="stylesheet" href="/assets/css/onboarding.css">
 </head>
 <body>
@@ -68,11 +69,11 @@ $shortCode  = htmlspecialchars($shortCode ?? '', ENT_QUOTES);
         <!-- Progress indicator -->
         <div class="ob-progress">
             <div class="ob-step done">
-                <div class="ob-step-icon"><i class="bx bx-check"></i></div>
+                <div class="ob-step-icon"><i class="ph ph-check"></i></div>
                 <div class="ob-step-label">Google Sign‑in</div>
             </div>
             <div class="ob-step done">
-                <div class="ob-step-icon"><i class="bx bx-check"></i></div>
+                <div class="ob-step-icon"><i class="ph ph-check"></i></div>
                 <div class="ob-step-label">Account Created</div>
             </div>
             <div class="ob-step active" id="obStepOrg">
@@ -91,7 +92,7 @@ $shortCode  = htmlspecialchars($shortCode ?? '', ENT_QUOTES);
 
         <!-- Alert -->
         <div class="ob-alert" id="obAlert">
-            <i class="bx bx-error-circle" style="font-size:1.1rem;flex-shrink:0;margin-top:1px;"></i>
+            <i class="ph ph-warning-circle" style="font-size:1.1rem;flex-shrink:0;margin-top:1px;"></i>
             <span id="obAlertText"></span>
         </div>
 
@@ -104,7 +105,7 @@ $shortCode  = htmlspecialchars($shortCode ?? '', ENT_QUOTES);
                     <input type="text" id="obOrgName" class="ob-input" placeholder="e.g. Rishika 2K Enterprises"
                            maxlength="150" autocomplete="off">
                     <div class="ob-field-err" id="obOrgNameErr">
-                        <i class="bx bx-error-circle"></i><span></span>
+                        <i class="ph ph-warning-circle"></i><span></span>
                     </div>
                 </div>
 
@@ -113,7 +114,7 @@ $shortCode  = htmlspecialchars($shortCode ?? '', ENT_QUOTES);
                     <input type="text" id="obBrandName" class="ob-input" placeholder="e.g. R2K Enterprises"
                            maxlength="150" autocomplete="off">
                     <div class="ob-field-err" id="obBrandNameErr">
-                        <i class="bx bx-error-circle"></i><span></span>
+                        <i class="ph ph-warning-circle"></i><span></span>
                     </div>
                 </div>
 
@@ -125,7 +126,7 @@ $shortCode  = htmlspecialchars($shortCode ?? '', ENT_QUOTES);
                            value="<?php echo $shortCode; ?>"
                            style="text-transform:uppercase;letter-spacing:0.12em;">
                     <div class="ob-field-err" id="obShortCodeErr">
-                        <i class="bx bx-error-circle"></i><span></span>
+                        <i class="ph ph-warning-circle"></i><span></span>
                     </div>
                 </div>
 
@@ -137,10 +138,10 @@ $shortCode  = htmlspecialchars($shortCode ?? '', ENT_QUOTES);
                                maxlength="10" pattern="[0-9]{10}" autocomplete="off">
                     </div>
                     <div class="ob-field-err" id="obMobileErr">
-                        <i class="bx bx-error-circle"></i><span></span>
+                        <i class="ph ph-warning-circle"></i><span></span>
                     </div>
                     <div class="ob-field-ok" id="obMobileOk" style="display:none;">
-                        <i class="bx bx-check-circle"></i> Mobile is available
+                        <i class="ph ph-check-circle"></i> Mobile is available
                     </div>
                 </div>
 
@@ -150,7 +151,7 @@ $shortCode  = htmlspecialchars($shortCode ?? '', ENT_QUOTES);
                         <option value="">Select state...</option>
                     </select>
                     <div class="ob-field-err" id="obStateErr">
-                        <i class="bx bx-error-circle"></i><span></span>
+                        <i class="ph ph-warning-circle"></i><span></span>
                     </div>
                 </div>
 
@@ -160,7 +161,7 @@ $shortCode  = htmlspecialchars($shortCode ?? '', ENT_QUOTES);
                         <option value="">Select timezone...</option>
                     </select>
                     <div class="ob-field-err" id="obTimezoneErr">
-                        <i class="bx bx-error-circle"></i><span></span>
+                        <i class="ph ph-warning-circle"></i><span></span>
                     </div>
                 </div>
 
@@ -171,10 +172,10 @@ $shortCode  = htmlspecialchars($shortCode ?? '', ENT_QUOTES);
                     <input type="text" id="obGSTIN" class="ob-input" placeholder="22AAAAA0000A1Z5"
                            maxlength="15" autocomplete="off" style="text-transform:uppercase;letter-spacing:0.06em;">
                     <div class="ob-field-err" id="obGSTINErr">
-                        <i class="bx bx-error-circle"></i><span></span>
+                        <i class="ph ph-warning-circle"></i><span></span>
                     </div>
                     <div class="ob-field-ok" id="obGSTINOk" style="display:none;">
-                        <i class="bx bx-check-circle"></i> GSTIN is valid
+                        <i class="ph ph-check-circle"></i> GSTIN is valid
                     </div>
                 </div>
 
@@ -182,9 +183,9 @@ $shortCode  = htmlspecialchars($shortCode ?? '', ENT_QUOTES);
 
             <div class="ob-submit-wrap">
                 <button type="button" class="ob-btn" id="obNextBtn" onclick="obNextStep()" disabled>
-                    <i class="bx bx-right-arrow-alt" id="obBtnIcon"></i>
+                    <i class="ph ph-arrow-right" id="obBtnIcon"></i>
                     <span id="obBtnLabel">Next</span>
-                    <i class="bx bx-loader-alt bx-spin" id="obBtnLoader" style="display:none;"></i>
+                    <i class="ph ph-spinner-gap ph-spin" id="obBtnLoader" style="display:none;"></i>
                 </button>
             </div>
         </form>
@@ -198,7 +199,7 @@ $shortCode  = htmlspecialchars($shortCode ?? '', ENT_QUOTES);
                     <input type="text" id="obAddrLine1" class="ob-input" placeholder="Street / Building / Door No."
                            maxlength="200" autocomplete="off">
                     <div class="ob-field-err" id="obAddrLine1Err">
-                        <i class="bx bx-error-circle"></i><span></span>
+                        <i class="ph ph-warning-circle"></i><span></span>
                     </div>
                 </div>
 
@@ -216,7 +217,7 @@ $shortCode  = htmlspecialchars($shortCode ?? '', ENT_QUOTES);
                         <option value="">Select city…</option>
                     </select>
                     <div class="ob-field-err" id="obAddrCityErr">
-                        <i class="bx bx-error-circle"></i><span></span>
+                        <i class="ph ph-warning-circle"></i><span></span>
                     </div>
                 </div>
 
@@ -225,7 +226,7 @@ $shortCode  = htmlspecialchars($shortCode ?? '', ENT_QUOTES);
                     <input type="text" id="obAddrPincode" class="ob-input" placeholder="6-digit pincode"
                            maxlength="6" pattern="[0-9]{6}" autocomplete="off">
                     <div class="ob-field-err" id="obAddrPincodeErr">
-                        <i class="bx bx-error-circle"></i><span></span>
+                        <i class="ph ph-warning-circle"></i><span></span>
                     </div>
                 </div>
 
@@ -234,28 +235,28 @@ $shortCode  = htmlspecialchars($shortCode ?? '', ENT_QUOTES);
             <div class="ob-submit-wrap" style="display:flex;gap:0.75rem;">
                 <button type="button" class="ob-btn" id="obAddrBackBtn" onclick="obPrevStep()"
                         style="flex:0 0 auto;width:auto;padding-left:1.25rem;padding-right:1.25rem;background:rgba(105,108,255,0.15);box-shadow:none;">
-                    <i class="bx bx-left-arrow-alt"></i>
+                    <i class="ph ph-arrow-left"></i>
                 </button>
                 <button type="button" class="ob-btn" id="obAddrSubmitBtn" onclick="obSubmitFinal()" style="flex:1;">
-                    <i class="bx bx-rocket" id="obAddrBtnIcon"></i>
+                    <i class="ph ph-rocket" id="obAddrBtnIcon"></i>
                     <span id="obAddrBtnLabel">Complete Setup</span>
-                    <i class="bx bx-loader-alt bx-spin" id="obAddrBtnLoader" style="display:none;"></i>
+                    <i class="ph ph-spinner-gap ph-spin" id="obAddrBtnLoader" style="display:none;"></i>
                 </button>
             </div>
         </form>
 
         <!-- Success screen (hidden until submit) -->
         <div class="ob-success" id="obSuccess">
-            <div class="ob-success-icon"><i class="bx bx-check-circle"></i></div>
+            <div class="ob-success-icon"><i class="ph ph-check-circle"></i></div>
             <div class="ob-success-title">You're all set!</div>
             <p class="ob-success-msg">Your organisation is configured.<br>Taking you to plan selection now…</p>
             <div class="ob-success-redirect">
-                <i class="bx bx-loader-alt bx-spin"></i> Redirecting…
+                <i class="ph ph-spinner-gap ph-spin"></i> Redirecting…
             </div>
         </div>
 
         <p class="ob-footer-note">
-            <i class="bx bx-lock-alt"></i>
+            <i class="ph ph-lock"></i>
             Your information is encrypted and never shared.
         </p>
 

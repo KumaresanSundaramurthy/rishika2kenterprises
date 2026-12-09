@@ -5,7 +5,7 @@
             <div class="modal-header py-2">
                 <div>
                     <h5 class="modal-title mb-0" id="brandPickerModalLabel">
-                        <i class="bx bx-purchase-tag-alt me-1"></i>
+                        <i class="ph ph-tag me-1"></i>
                         <?php echo t('lbl_select_brand', 'Select Brand'); ?>
                     </h5>
                     <p class="bp-product-name mb-0" id="brandPickerProductName"></p>
@@ -14,7 +14,7 @@
             </div>
             <div class="modal-body p-3">
                 <div class="input-group input-group-sm mb-2">
-                    <span class="input-group-text"><i class="bx bx-search"></i></span>
+                    <span class="input-group-text"><i class="ph ph-magnifying-glass"></i></span>
                     <input type="text" id="brandPickerSearch" class="form-control"
                            placeholder="<?php echo t('lbl_search_brands', 'Search brands…'); ?>" autocomplete="off">
                     <span class="input-group-text text-muted small" id="brandPickerCount"></span>
@@ -27,7 +27,7 @@
                     <?php echo t('btn_cancel', 'Cancel'); ?>
                 </button>
                 <button type="button" class="btn btn-sm btn-primary" id="brandPickerConfirm" disabled>
-                    <i class="bx bx-check me-1"></i><?php echo t('btn_select_brand', 'Select Brand'); ?>
+                    <i class="ph ph-check me-1"></i><?php echo t('btn_select_brand', 'Select Brand'); ?>
                 </button>
             </div>
         </div>

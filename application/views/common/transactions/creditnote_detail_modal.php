@@ -7,7 +7,7 @@
             <div class="vtm-banner flex-shrink-0" style="--vtm-color:#5c2d91;--vtm-bg:#f3e8ff;--vtm-icon-bg:rgba(92,45,145,.12);">
                 <div class="vtm-banner-inner">
                     <div class="vtm-banner-left">
-                        <div class="vtm-banner-icon"><i class="bx bx-receipt"></i></div>
+                        <div class="vtm-banner-icon"><i class="ph ph-receipt"></i></div>
                         <div>
                             <div class="vtm-doc-number">Credit Notes</div>
                             <div class="vtm-doc-meta">Pending credit notes available for this customer</div>
@@ -15,7 +15,7 @@
                     </div>
                     <div class="vtm-banner-right">
                         <button type="button" class="vtm-close-btn" data-bs-dismiss="modal">
-                            <i class="bx bx-x"></i>
+                            <i class="ph ph-x"></i>
                         </button>
                     </div>
                 </div>

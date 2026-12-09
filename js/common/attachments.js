@@ -200,7 +200,7 @@ function _attachResetState(entityType) {
     if (empty) empty.style.display = '';
     if (label) label.textContent = 'Drag & drop files here';
     if (hint)  hint.textContent  = _attachTypeHint(entityType) + ' · Max ' + cfg.maxFiles + ' · ' + cfg.maxTotalMB + ' MB total';
-    if (icon)  { icon.className = 'bx bx-upload'; icon.style.color = '#9ca3af'; }
+    if (icon)  { $(icon).attr('class', 'ph ph-upload-simple'); icon.style.color = '#9ca3af'; }
 }
 
 // ── Bind listeners ONCE per zone (guarded by dataset flag) ────────────────────
@@ -226,14 +226,14 @@ function _attachBindListeners(entityType) {
     }
 
     zone.dataset.attachBound = '1';
-    zone.addEventListener('dragover',  function (e) { e.preventDefault(); zone.classList.add('drag-over'); });
-    zone.addEventListener('dragleave', function ()  { zone.classList.remove('drag-over'); });
-    zone.addEventListener('drop', function (e) {
+    $(zone).on('dragover',  function (e) { e.preventDefault(); $(zone).addClass('drag-over'); });
+    $(zone).on('dragleave', function ()  { $(zone).removeClass('drag-over'); });
+    $(zone).on('drop', function (e) {
         e.preventDefault();
-        zone.classList.remove('drag-over');
-        _attachHandleFiles(entityType, e.dataTransfer.files);
+        $(zone).removeClass('drag-over');
+        _attachHandleFiles(entityType, e.originalEvent.dataTransfer.files);
     });
-    input.addEventListener('change', function () {
+    $(input).on('change', function () {
         _attachHandleFiles(entityType, this.files);
         this.value = '';
     });
@@ -334,18 +334,18 @@ function _attachRender(entityType) {
     }
 
     if (total === 0) {
-        if (icon)  { icon.className = 'bx bx-upload'; icon.style.color = '#9ca3af'; }
+        if (icon)  { $(icon).attr('class', 'ph ph-upload-simple'); icon.style.color = '#9ca3af'; }
         if (label) label.textContent = 'Drag & drop files here';
         if (hint)  hint.textContent  = _attachTypeHint(entityType) + ' · Max ' + cfg.maxFiles + ' · ' + cfg.maxTotalMB + ' MB total';
         list.style.display = 'none';
         if (cfg.onAfterChange) cfg.onAfterChange(entityType);
         return;
     } else if (remaining > 0) {
-        if (icon)  { icon.className = 'bx bx-plus'; icon.style.color = '#6366f1'; }
+        if (icon)  { $(icon).attr('class', 'ph ph-plus'); icon.style.color = '#6366f1'; }
         if (label) label.textContent = 'Add more files';
         if (hint)  hint.textContent  = remaining + ' slot' + (remaining > 1 ? 's' : '') + ' remaining';
     } else {
-        if (icon)  { icon.className = 'bx bx-check-circle'; icon.style.color = '#10b981'; }
+        if (icon)  { $(icon).attr('class', 'ph ph-check-circle'); icon.style.color = '#10b981'; }
         if (label) label.textContent = 'Maximum reached';
         if (hint)  hint.textContent  = cfg.maxFiles + ' of ' + cfg.maxFiles + ' files added';
     }
@@ -419,7 +419,7 @@ function _attachRender(entityType) {
         btn.className = 'attach-remove';
         btn.type = 'button';
         btn.title = deleted ? 'Undo remove' : 'Remove';
-        btn.innerHTML = deleted ? '<i class="bx bx-undo"></i>' : '<i class="bx bx-x"></i>';
+        $(btn).html(deleted ? '<i class="ph ph-arrow-counter-clockwise"></i>' : '<i class="ph ph-x"></i>');
         if (deleted) {
             (function (et, uid) {
                 btn.addEventListener('click', function (e) { e.stopPropagation(); _attachUndoDelete(et, uid); });
@@ -487,7 +487,7 @@ function _attachRender(entityType) {
         btn.className = 'attach-remove';
         btn.type = 'button';
         btn.title = 'Remove';
-        btn.innerHTML = '<i class="bx bx-x"></i>';
+        $(btn).html('<i class="ph ph-x"></i>');
         (function (et, i) {
             btn.addEventListener('click', function (e) { e.stopPropagation(); _attachRemoveNew(et, i); });
         })(entityType, idx);
@@ -500,15 +500,15 @@ function _attachRender(entityType) {
 
 // ── File icon for non-image files ─────────────────────────────────────────────
 function _attachFileIcon(mimeOrName) {
-    if (!mimeOrName) return '<i class="bx bx-file" style="font-size:1.4rem;color:#6b7280;"></i>';
+    if (!mimeOrName) return '<i class="ph ph-file" style="font-size:1.4rem;color:#6b7280;"></i>';
     var s = mimeOrName.toLowerCase();
     if (s.indexOf('pdf') !== -1)
-        return '<i class="bx bxs-file-pdf" style="font-size:1.4rem;color:#ef4444;"></i>';
+        return '<i class="ph ph-file-pdf" style="font-size:1.4rem;color:#ef4444;"></i>';
     if (s.indexOf('word') !== -1 || s.indexOf('.doc') !== -1)
-        return '<i class="bx bxs-file-doc" style="font-size:1.4rem;color:#2563eb;"></i>';
+        return '<i class="ph ph-file-text" style="font-size:1.4rem;color:#2563eb;"></i>';
     if (s.indexOf('sheet') !== -1 || s.indexOf('.xls') !== -1)
-        return '<i class="bx bxs-spreadsheet" style="font-size:1.4rem;color:#16a34a;"></i>';
-    return '<i class="bx bx-file" style="font-size:1.4rem;color:#6b7280;"></i>';
+        return '<i class="ph ph-table" style="font-size:1.4rem;color:#16a34a;"></i>';
+    return '<i class="ph ph-file" style="font-size:1.4rem;color:#6b7280;"></i>';
 }
 
 // ── Soft-delete / undo helpers ────────────────────────────────────────────────

@@ -106,10 +106,10 @@ foreach (array_keys($grouped) as $t) {
         <tr class="<?php echo $isBalanced ? 'table-success' : 'table-danger'; ?>">
             <td colspan="10" class="text-center py-2" style="font-size:var(--r2k-text-82);font-weight:600;">
                 <?php if ($isBalanced): ?>
-                    <i class="bx bx-check-circle me-1 text-success"></i>
+                    <i class="ph ph-check-circle me-1 text-success"></i>
                     Trial Balance is <strong>BALANCED</strong> — Total Debit equals Total Credit
                 <?php else: ?>
-                    <i class="bx bx-error me-1 text-danger"></i>
+                    <i class="ph ph-warning me-1 text-danger"></i>
                     Trial Balance is <strong>UNBALANCED</strong> — Difference: <?php echo $cur . ' ' . smartDecimal($diff); ?>
                 <?php endif; ?>
             </td>

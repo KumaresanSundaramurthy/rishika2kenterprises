@@ -108,7 +108,7 @@
                                     <div class="d-flex flex-wrap align-items-start justify-content-between gap-3">
                                         <div class="d-flex align-items-start gap-3">
                                             <div class="sdb-plan-icon" id="planIcon">
-                                                <i class="bx bx-crown"></i>
+                                                <i class="ph ph-crown"></i>
                                             </div>
                                             <div>
                                                 <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
@@ -125,14 +125,14 @@
 
                                         <div class="sdb-action-row" style="margin-top:0;padding-top:0;border-top:none;">
                                             <button class="btn btn-outline-secondary d-none" id="btnRenewPlan">
-                                                <i class="bx bx-refresh me-1"></i>Renew
+                                                <i class="ph ph-arrows-clockwise me-1"></i>Renew
                                             </button>
                                             <button class="btn btn-outline-primary"
                                                 data-bs-toggle="modal" data-bs-target="#changePlanModal">
-                                                <i class="bx bx-transfer-alt me-1"></i>Change Plan
+                                                <i class="ph ph-arrows-left-right me-1"></i>Change Plan
                                             </button>
                                             <a href="<?= site_url('subscription/plans') ?>" class="btn btn-primary">
-                                                <i class="bx bx-list-check me-1"></i>Browse Plans
+                                                <i class="ph ph-list-checks me-1"></i>Browse Plans
                                             </a>
                                         </div>
                                     </div>

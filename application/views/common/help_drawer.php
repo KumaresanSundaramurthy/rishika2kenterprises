@@ -7,7 +7,7 @@
                 <span id="apexHelpTitle"></span>
             </div>
             <button class="apex-help-drawer-close" id="apexHelpClose" type="button">
-                <i class="bx bx-x"></i>
+                <i class="ph ph-x"></i>
             </button>
         </div>
         <div class="apex-help-drawer-body" id="apexHelpBody">

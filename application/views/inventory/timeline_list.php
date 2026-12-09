@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php
 $currency = htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹');
 
@@ -62,7 +62,7 @@ if (!empty($DataLists)):
         <div class="fw-semibold"><?php echo htmlspecialchars($row->ItemName); ?></div>
         <?php if (!empty($row->SnapItemName) && $row->SnapItemName !== $row->ItemName): ?>
         <div class="text-muted" style="font-size:var(--r2k-text-xs);">
-            <i class="bx bx-history me-1" style="color:#94a3b8;"></i>At movement: <?php echo htmlspecialchars($row->SnapItemName); ?>
+            <i class="ph ph-clock-counter-clockwise me-1" style="color:#94a3b8;"></i>At movement: <?php echo htmlspecialchars($row->SnapItemName); ?>
         </div>
         <?php endif; ?>
         <?php if (!empty($row->PartNumber)): ?>
@@ -79,16 +79,16 @@ if (!empty($DataLists)):
             <?php endif; ?>
             <?php if (!empty($row->PartNumber)): ?>
                 <span title="Barcode — <?php echo htmlspecialchars($row->PartNumber); ?>" style="cursor:default;line-height:1;">
-                    <i class="bx bx-barcode text-primary" style="font-size:1.1rem;vertical-align:middle;"></i>
+                    <i class="ph ph-barcode text-primary" style="font-size:1.1rem;vertical-align:middle;"></i>
                 </span>
                 <span title="QR Code — <?php echo htmlspecialchars($row->PartNumber); ?>" style="cursor:default;line-height:1;">
-                    <i class="bx bx-qr text-info" style="font-size:.95rem;vertical-align:middle;"></i>
+                    <i class="ph ph-qr-code text-info" style="font-size:.95rem;vertical-align:middle;"></i>
                 </span>
             <?php endif; ?>
             <?php if (!empty($row->Description)):
                 $descPlain = strip_tags($row->Description);
                 $descTip   = htmlspecialchars(mb_strimwidth($descPlain, 0, 160, '…')); ?>
-                <i class="bx bx-info-circle text-warning"
+                <i class="ph ph-info text-warning"
                    style="cursor:pointer;vertical-align:middle;"
                    data-bs-toggle="tooltip" data-bs-placement="top"
                    data-bs-title="<?php echo $descTip; ?>"
@@ -184,7 +184,7 @@ if (!empty($DataLists)):
                 data-notes="<?php echo htmlspecialchars($row->Remarks ?? ''); ?>"
                 data-created-on="<?php echo htmlspecialchars($createdOnDisplay); ?>"
                 title="Edit Remarks">
-            <i class="bx bx-edit"></i>
+            <i class="ph ph-note-pencil"></i>
         </button>
     </td>
 
@@ -196,7 +196,7 @@ else:
 <tr class="r2k-empty-row">
     <td colspan="9">
         <div class="r2k-list-empty"><div class="r2k-list-empty-inner">
-            <div class="r2k-empty-icon icon-secondary"><i class="bx bx-history"></i></div>
+            <div class="r2k-empty-icon icon-secondary"><i class="ph ph-clock-counter-clockwise"></i></div>
             <div class="r2k-empty-title">No stock movements</div>
             <div class="r2k-empty-sub">No inventory transactions found for the selected filters.</div>
         </div></div>

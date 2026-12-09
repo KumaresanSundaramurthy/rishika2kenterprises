@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 
 $_from    = $this->pageData['_pregInitFrom'] ?? date('Y-01-01');
 $_to      = $this->pageData['_pregInitTo']   ?? date('Y-m-d');
@@ -6,9 +6,9 @@ $_listFmt = $JwtData->GenSettings->ListDateFormat ?? 'd M Y';
 $this->load->view('common/transactions/header'); ?>
 
 <style>
-.rpt-filter-bar{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid #e2e8f0}
-.rpt-filter-group{display:flex;flex-direction:column;gap:4px}
-.rpt-filter-label{font-size:var(--r2k-text-sm);font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.03em}
+.rpt-filter-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid #e2e8f0}
+.rpt-filter-group{display:flex;flex-direction:row;align-items:center;gap:8px}
+.rpt-filter-label{font-size:var(--r2k-text-sm);font-weight:600;color:#64748b;white-space:nowrap}
 .rpt-filter-date{width:150px}
 .rpt-stat-card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:12px;transition:box-shadow .15s}
 .rpt-stat-card:hover{box-shadow:0 2px 12px rgba(0,0,0,.07)}
@@ -70,7 +70,6 @@ $this->load->view('common/transactions/header'); ?>
                 <?php $this->load->view('common/apex/page_header', [
                     'pageTitle'       => 'Purchase Register',
                     'pageDescription' => 'Purchase bill-wise report with tax breakup',
-                    'pageIcon'        => 'bx-cart-alt',
                     'pageIconBg'      => '#ffedd5',
                     'pageIconColor'   => '#ea580c',
                     'pageBackUrl'     => '/reports',
@@ -90,25 +89,20 @@ $this->load->view('common/transactions/header'); ?>
                                 <input type="text" id="pregToDisplay" class="form-control rpt-filter-date" placeholder="To date" readonly>
                                 <input type="hidden" id="pregTo" value="<?php echo htmlspecialchars($_to); ?>">
                             </div>
-                            <div class="rpt-filter-group">
-                                <div class="rpt-filter-label">&nbsp;</div>
-                                <button class="btn btn-primary" id="pregApplyBtn"><i class="bx bx-search me-1"></i>Apply</button>
-                            </div>
-                            <div class="rpt-filter-group ms-auto">
-                                <div class="rpt-filter-label">&nbsp;</div>
-                                <button class="btn btn-outline-secondary" id="pregRefreshBtn" title="Refresh"><i class="bx bx-refresh"></i></button>
-                            </div>
-                            <div class="rpt-filter-group">
-                                <div class="rpt-filter-label">&nbsp;</div>
+                            <button class="btn btn-primary" id="pregApplyBtn"><i class="ph ph-magnifying-glass me-1"></i>Apply</button>
+
+                            <div class="ms-auto d-flex align-items-center gap-2">
+                                <button class="btn btn-outline-secondary" id="pregRefreshBtn" title="Refresh"><i class="ph ph-arrows-clockwise"></i></button>
                                 <?php $this->load->view('common/partials/export_btn'); ?>
                             </div>
                         </div>
                     </div>
 
+                    <div class="px-3">
                     <div class="row g-3 mb-3">
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-orange"><i class="bx bx-receipt"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-orange"><i class="ph ph-receipt"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Bills</div>
                                     <div class="rpt-stat-val" id="pregStatCount">—</div>
@@ -117,7 +111,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-blue"><i class="bx bx-money-withdraw"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-blue"><i class="ph ph-money"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Total Taxable</div>
                                     <div class="rpt-stat-val" id="pregStatTaxable">—</div>
@@ -126,7 +120,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-yellow"><i class="bx bx-transfer"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-yellow"><i class="ph ph-arrows-left-right"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Total Tax</div>
                                     <div class="rpt-stat-val" id="pregStatTax">—</div>
@@ -135,7 +129,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-orange"><i class="bx bx-money"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-orange"><i class="ph ph-money"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Total Net Amount</div>
                                     <div class="rpt-stat-val" id="pregStatNet">—</div>
@@ -184,11 +178,12 @@ $this->load->view('common/transactions/header'); ?>
                         <div class="rpt-tbl-footer d-none" id="pregTblFooter">
                             <div class="rpt-footer-left"><span id="pregRowCount"></span></div>
                             <div class="d-flex align-items-center gap-2">
-                                <span class="rpt-footer-chip rpt-footer-chip-yellow"><i class="bx bx-transfer"></i>Tax: <span id="pregFooterTax"></span></span>
-                                <span class="rpt-footer-chip rpt-footer-chip-orange"><i class="bx bx-money"></i>Net: <span id="pregFooterNet"></span></span>
+                                <span class="rpt-footer-chip rpt-footer-chip-yellow"><i class="ph ph-arrows-left-right"></i>Tax: <span id="pregFooterTax"></span></span>
+                                <span class="rpt-footer-chip rpt-footer-chip-orange"><i class="ph ph-money"></i>Net: <span id="pregFooterNet"></span></span>
                             </div>
                         </div>
                     </div>
+                    </div><!-- /px-3 -->
                 </div>
                 <?php $this->load->view('common/footer.php'); ?>
             </div>

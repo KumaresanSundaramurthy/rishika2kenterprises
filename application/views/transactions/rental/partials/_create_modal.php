@@ -9,16 +9,16 @@
             <div class="modal-header bg-white border-bottom d-flex align-items-center justify-content-between px-3 py-2 modal-header-center-sticky trans-theme">
                 <div class="d-flex align-items-center gap-3">
                     <div class="modal-doc-icon" style="background:#ede9fe;">
-                        <i class="bx bx-cycling modal-doc-icon-inner" style="color:#7c3aed;"></i>
+                        <i class="ph ph-bicycle modal-doc-icon-inner" style="color:#7c3aed;"></i>
                     </div>
                     <h5 class="modal-title mb-0">New Rental Booking</h5>
                 </div>
                 <div class="d-flex align-items-center gap-2">
                     <button type="button" class="btn btn-sm btn-primary" id="rntCreateSaveBtn">
-                        <i class="bx bx-check me-1"></i>Create Rental
+                        <i class="ph ph-check me-1"></i>Create Rental
                     </button>
                     <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">
-                        <i class="bx bx-x me-1"></i>Close
+                        <i class="ph ph-x me-1"></i>Close
                     </button>
                 </div>
             </div>
@@ -60,7 +60,7 @@
                             <div class="card-header py-2 d-flex align-items-center justify-content-between">
                                 <h6 class="mb-0">Machines / Equipment</h6>
                                 <button type="button" class="btn btn-sm btn-outline-primary" id="rntAddMachineBtn">
-                                    <i class="bx bx-plus me-1"></i>Add Machine
+                                    <i class="ph ph-plus me-1"></i>Add Machine
                                 </button>
                             </div>
                             <div class="card-body p-0">
@@ -79,7 +79,7 @@
                                         <tbody id="rntMachineRows">
                                             <tr id="rntNoMachinesRow">
                                                 <td colspan="6" class="text-center text-muted py-4" style="font-size:var(--r2k-text-85);">
-                                                    <i class="bx bx-cycling fs-4 d-block mb-2"></i>Click "Add Machine" to add rentable equipment
+                                                    <i class="ph ph-bicycle fs-4 d-block mb-2"></i>Click "Add Machine" to add rentable equipment
                                                 </td>
                                             </tr>
                                         </tbody>

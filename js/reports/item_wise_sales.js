@@ -39,7 +39,7 @@
         var $footer = $('#iwsTblFooter');
 
         if (!rows || rows.length === 0) {
-            $tbody.html('<tr><td colspan="8"><div class="rpt-empty"><i class="bx bx-info-circle"></i><div class="rpt-empty-title">No sales found</div><div style="font-size:var(--r2k-text-82)">Try a different date range</div></div></td></tr>');
+            $tbody.html('<tr><td colspan="8"><div class="rpt-empty"><i class="ph ph-info"></i><div class="rpt-empty-title">No sales found</div><div style="font-size:var(--r2k-text-82)">Try a different date range</div></div></td></tr>');
             $tfoot.addClass('d-none');
             $footer.addClass('d-none');
             _updateStats(0, 0, 0, 0);

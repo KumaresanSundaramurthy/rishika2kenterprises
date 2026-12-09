@@ -27,7 +27,7 @@ function _arFmt(float $n, string $cur): string {
 
     <?php if (empty($Rows)): ?>
     <div class="text-center text-muted py-4" style="font-size:var(--r2k-text-88);">
-        <i class="bx bx-check-circle fs-3 d-block mb-2 text-success"></i>
+        <i class="ph ph-check-circle fs-3 d-block mb-2 text-success"></i>
         No outstanding receivables as of <?php echo $asOfDisp; ?>
     </div>
     <?php else: ?>

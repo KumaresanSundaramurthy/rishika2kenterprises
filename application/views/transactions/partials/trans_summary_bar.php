@@ -69,7 +69,7 @@ $_bShowPrintBtn = ($_bShowPrint === 'create_only') ? !$_bIsEdit : (!$_bIsEdit ||
         <div id="<?php echo $_bPfx; ?>PaidGroup" class="d-none d-flex align-items-stretch">
             <div style="width:1px;background:#c5dcff;margin:0 20px;flex-shrink:0;"></div>
             <div>
-                <div style="font-size:.74rem;color:#198754;font-weight:600;"><i class="bx bx-check-circle me-1"></i>Total Paid</div>
+                <div style="font-size:.74rem;color:#198754;font-weight:600;"><i class="ph-check-circle me-1"></i>Total Paid</div>
                 <div class="fw-bold" style="font-size:.92rem;color:#198754;"><span id="<?php echo $_bPfx; ?>TotalPaid"><?php echo $_bCur; ?> 0.00</span></div>
             </div>
         </div>
@@ -78,7 +78,7 @@ $_bShowPrintBtn = ($_bShowPrint === 'create_only') ? !$_bIsEdit : (!$_bIsEdit ||
         <div id="<?php echo $_bPfx; ?>BalanceGroup" class="d-none d-flex align-items-stretch">
             <div style="width:1px;background:#c5dcff;margin:0 20px;flex-shrink:0;"></div>
             <div>
-                <div style="font-size:.74rem;color:#dc3545;font-weight:600;"><i class="bx bx-wallet me-1"></i>Balance</div>
+                <div style="font-size:.74rem;color:#dc3545;font-weight:600;"><i class="ph-wallet me-1"></i>Balance</div>
                 <div class="fw-bold" style="font-size:.92rem;color:#dc3545;"><span id="<?php echo $_bPfx; ?>BalanceAmt"><?php echo $_bCur; ?> 0.00</span></div>
             </div>
         </div>
@@ -89,7 +89,7 @@ $_bShowPrintBtn = ($_bShowPrint === 'create_only') ? !$_bIsEdit : (!$_bIsEdit ||
         <div id="<?php echo $_bPfx; ?>ExcessGroup" class="d-none d-flex align-items-stretch">
             <div style="width:1px;background:#c5dcff;margin:0 20px;flex-shrink:0;"></div>
             <div>
-                <div style="font-size:.74rem;color:#f59e0b;font-weight:600;"><i class="bx bx-error-circle me-1"></i>Excess</div>
+                <div style="font-size:.74rem;color:#f59e0b;font-weight:600;"><i class="ph-warning-circle me-1"></i>Excess</div>
                 <div class="fw-bold" style="font-size:.92rem;color:#f59e0b;"><span id="<?php echo $_bPfx; ?>ExcessAmt"><?php echo $_bCur; ?> 0.00</span></div>
             </div>
         </div>
@@ -104,7 +104,7 @@ $_bShowPrintBtn = ($_bShowPrint === 'create_only') ? !$_bIsEdit : (!$_bIsEdit ||
         <button type="button" class="btn btn-sm btn-outline-secondary" id="<?php echo $_bDraftId; ?>"
                 data-bs-toggle="tooltip" data-bs-placement="top"
                 title="<?php echo t('tooltip_save_draft', 'Save and continue editing later'); ?>">
-            <i class="bx bx-save me-1"></i><?php echo t('btn_save_draft', 'Save as Draft'); ?>
+            <i class="ph-floppy-disk me-1"></i><?php echo t('btn_save_draft', 'Save as Draft'); ?>
         </button>
         <?php endif; ?>
 
@@ -113,31 +113,31 @@ $_bShowPrintBtn = ($_bShowPrint === 'create_only') ? !$_bIsEdit : (!$_bIsEdit ||
         <div class="btn-group">
             <button type="button" class="btn btn-sm btn-outline-primary dropdown-toggle r2k-save-print-toggle"
                     data-bs-toggle="dropdown" aria-expanded="false">
-                <i class="bx bx-printer me-1"></i><?php echo t('btn_save_print', 'Save &amp; Print'); ?>
+                <i class="ph-printer me-1"></i><?php echo t('btn_save_print', 'Save &amp; Print'); ?>
             </button>
             <ul class="dropdown-menu dropdown-menu-end shadow dropup" style="min-width:175px;font-size:var(--r2k-text-82);">
-                <li><button type="button" class="dropdown-item py-1" <?php echo $_bAction; ?>="save_a4"><i class="bx bx-file text-primary me-2"></i><?php echo t('btn_save_a4', 'Save & Print A4'); ?></button></li>
-                <li><button type="button" class="dropdown-item py-1" <?php echo $_bAction; ?>="save_a5"><i class="bx bx-file-blank text-info me-2"></i><?php echo t('btn_save_a5', 'Save & Print A5'); ?></button></li>
-                <li><button type="button" class="dropdown-item py-1" <?php echo $_bAction; ?>="save_thermal"><i class="bx bx-receipt text-success me-2"></i><?php echo t('btn_save_thermal', 'Save & Print Thermal'); ?></button></li>
+                <li><button type="button" class="dropdown-item py-1" <?php echo $_bAction; ?>="save_a4"><i class="ph-file text-primary me-2"></i><?php echo t('btn_save_a4', 'Save & Print A4'); ?></button></li>
+                <li><button type="button" class="dropdown-item py-1" <?php echo $_bAction; ?>="save_a5"><i class="ph-file text-info me-2"></i><?php echo t('btn_save_a5', 'Save & Print A5'); ?></button></li>
+                <li><button type="button" class="dropdown-item py-1" <?php echo $_bAction; ?>="save_thermal"><i class="ph-receipt text-success me-2"></i><?php echo t('btn_save_thermal', 'Save & Print Thermal'); ?></button></li>
             </ul>
         </div>
         <?php endif; ?>
         <button type="button" class="btn btn-sm btn-primary px-3" id="<?php echo $_bSaveId; ?>"
                 <?php if ($_bSticky): ?>data-bs-toggle="tooltip" data-bs-placement="top" title="<?php echo t('tooltip_save', 'Save transaction'); ?>"<?php endif; ?>>
-            <i class="bx bx-check me-1"></i>Save
+            <i class="ph-check me-1"></i>Save
         </button>
 
         <?php elseif ($_bBtnLayout === 'save_only'): ?>
         <button type="button" class="btn btn-sm btn-primary px-3" id="<?php echo $_bSaveId; ?>"
                 data-bs-toggle="tooltip" data-bs-placement="top" title="<?php echo t('tooltip_save', 'Save transaction'); ?>">
-            <i class="bx bx-check me-1"></i>Save
+            <i class="ph-check me-1"></i>Save
         </button>
 
         <?php else: /* split layout */ ?>
         <div class="btn-group">
             <button type="button" class="btn btn-sm btn-primary px-3" id="<?php echo $_bSaveId; ?>"
                     <?php if ($_bSticky): ?>data-bs-toggle="tooltip" data-bs-placement="top" title="<?php echo t('tooltip_save', 'Save transaction'); ?>"<?php endif; ?>>
-                <i class="bx bx-check me-1"></i>Save
+                <i class="ph-check me-1"></i>Save
             </button>
             <?php if ($_bShowPrintBtn): ?>
             <button type="button" class="btn btn-sm btn-primary dropdown-toggle dropdown-toggle-split ps-2 pe-2 r2k-save-print-toggle"
@@ -146,9 +146,9 @@ $_bShowPrintBtn = ($_bShowPrint === 'create_only') ? !$_bIsEdit : (!$_bIsEdit ||
             </button>
             <ul class="dropdown-menu dropdown-menu-end shadow dropup<?php echo $_bDcCls ? ' dc-save-menu' : ''; ?>"<?php if (!$_bDcCls): ?> style="min-width:195px;font-size:var(--r2k-text-82);"<?php endif; ?>>
                 <li><span class="dropdown-header py-1"<?php if (!$_bDcCls): ?> style="font-size:var(--r2k-text-65);letter-spacing:.4px;"<?php endif; ?>>SAVE &amp; PRINT</span></li>
-                <li><button type="button" class="dropdown-item py-1" <?php echo $_bAction; ?>="save_a4"><i class="bx bx-file text-primary me-2"></i><?php echo t('btn_save_a4', 'Save & Print A4'); ?></button></li>
-                <li><button type="button" class="dropdown-item py-1" <?php echo $_bAction; ?>="save_a5"><i class="bx bx-file-blank text-info me-2"></i><?php echo t('btn_save_a5', 'Save & Print A5'); ?></button></li>
-                <li><button type="button" class="dropdown-item py-1" <?php echo $_bAction; ?>="save_thermal"><i class="bx bx-receipt text-success me-2"></i><?php echo t('btn_save_thermal', 'Save & Print Thermal'); ?></button></li>
+                <li><button type="button" class="dropdown-item py-1" <?php echo $_bAction; ?>="save_a4"><i class="ph-file text-primary me-2"></i><?php echo t('btn_save_a4', 'Save & Print A4'); ?></button></li>
+                <li><button type="button" class="dropdown-item py-1" <?php echo $_bAction; ?>="save_a5"><i class="ph-file text-info me-2"></i><?php echo t('btn_save_a5', 'Save & Print A5'); ?></button></li>
+                <li><button type="button" class="dropdown-item py-1" <?php echo $_bAction; ?>="save_thermal"><i class="ph-receipt text-success me-2"></i><?php echo t('btn_save_thermal', 'Save & Print Thermal'); ?></button></li>
             </ul>
             <?php endif; ?>
         </div>

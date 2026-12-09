@@ -10,7 +10,7 @@
                 <div class="d-flex align-items-start justify-content-between mb-3">
                     <div class="d-flex align-items-center gap-2">
                         <span style="width:32px;height:32px;background:#fee2e2;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                            <i class="bx bx-trash" style="color:#dc2626;font-size:1rem;"></i>
+                            <i class="ph ph-trash" style="color:#dc2626;font-size:1rem;"></i>
                         </span>
                         <div>
                             <div style="font-weight:700;font-size:.95rem;color:#111827;">Remove from Cart</div>
@@ -49,7 +49,7 @@
                 <div class="d-flex gap-2 justify-content-end">
                     <button type="button" class="btn btn-outline-secondary btn-sm px-4" data-bs-dismiss="modal"><?php echo t('cancel', 'Cancel'); ?></button>
                     <button type="button" class="btn btn-danger btn-sm px-4" id="rcm-confirm">
-                        <i class="bx bx-trash me-1"></i>Remove
+                        <i class="ph ph-trash me-1"></i>Remove
                     </button>
                 </div>
 

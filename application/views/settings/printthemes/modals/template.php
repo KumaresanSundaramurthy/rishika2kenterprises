@@ -7,7 +7,7 @@
 
             <div class="modal-header py-2 border-bottom">
                 <h6 class="modal-title mb-0" id="templateModalTitle">
-                    <i class="bx bx-file me-1"></i>Add Template
+                    <i class="ph ph-file me-1"></i>Add Template
                 </h6>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>

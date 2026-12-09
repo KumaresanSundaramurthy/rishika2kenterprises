@@ -27,13 +27,13 @@ $this->load->view('common/transactions/header'); ?>
                         <!-- ── Action Row: filter buttons left, actions right ── -->
                         <div class="apex-filter-row">
                             <button type="button" id="tlItemFilterBtn" class="apex-filter-btn">
-                                <i class="bx bx-package me-1"></i>Items
+                                <i class="ph ph-package me-1"></i>Items
                             </button>
                             <button type="button" id="tlSourceFilterBtn" class="apex-filter-btn">
-                                <i class="bx bx-transfer me-1"></i>Source
+                                <i class="ph ph-arrows-left-right me-1"></i>Source
                             </button>
                             <button type="button" id="tlCategoryFilterBtn" class="apex-filter-btn">
-                                <i class="bx bx-category me-1"></i>Category
+                                <i class="ph ph-squares-four me-1"></i>Category
                             </button>
                             <select id="tlMovementFilter" class="form-select form-select-sm tl-movement-select">
                                 <option value="">All Movements</option>
@@ -42,43 +42,43 @@ $this->load->view('common/transactions/header'); ?>
                             </select>
                             <?php $this->load->view('common/transactions/date_filter_btn'); ?>
                             <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" class="apex-icon-btn pageRefresh" title="Refresh"><i class="bx bx-refresh"></i></a>
+                            <a href="javascript:void(0);" class="apex-icon-btn pageRefresh" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
                             <div class="dropdown">
                                 <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button"
                                         data-bs-toggle="dropdown" data-bs-auto-close="true" aria-expanded="false"
                                         title="Export">
-                                    <i class="bx bx-export me-1"></i>Export
+                                    <i class="ph ph-export me-1"></i>Export
                                 </button>
                                 <ul class="dropdown-menu dropdown-menu-end r2k-export-menu" style="min-width:260px;font-size:var(--r2k-text-82);">
                                     <li>
                                         <a class="dropdown-item" href="javascript:void(0);" onclick="invExportTimeline('Print')">
-                                            <i class="bx bx-printer me-2 text-secondary"></i>Print Preview
+                                            <i class="ph ph-printer me-2 text-secondary"></i>Print Preview
                                             <small class="text-muted ms-1">(Preview before printing)</small>
                                         </a>
                                     </li>
                                     <li><hr class="dropdown-divider my-1"></li>
                                     <li>
                                         <a class="dropdown-item" href="javascript:void(0);" onclick="invExportTimeline('CSV')">
-                                            <i class="bx bx-file me-2 text-success"></i>CSV
+                                            <i class="ph ph-file me-2 text-success"></i>CSV
                                             <small class="text-muted ms-1">(Comma Separated, opens in any spreadsheet)</small>
                                         </a>
                                     </li>
                                     <li>
                                         <a class="dropdown-item" href="javascript:void(0);" onclick="invExportTimeline('Excel')">
-                                            <i class="bx bxs-file-export me-2 text-success"></i>Excel
+                                            <i class="ph ph-file-arrow-up me-2 text-success"></i>Excel
                                             <small class="text-muted ms-1">(Microsoft Excel .xlsx format)</small>
                                         </a>
                                     </li>
                                     <li>
                                         <a class="dropdown-item" href="javascript:void(0);" onclick="invExportTimeline('Pdf')">
-                                            <i class="bx bxs-file-pdf me-2 text-danger"></i>PDF
+                                            <i class="ph ph-file-pdf me-2 text-danger"></i>PDF
                                             <small class="text-muted ms-1">(Fixed layout, best for sharing)</small>
                                         </a>
                                     </li>
                                 </ul>
                             </div>
                             <a href="<?= site_url('inventory') ?>" class="btn btn-sm btn-outline-secondary">
-                                <i class="bx bx-arrow-back me-1"></i>Inventory
+                                <i class="ph ph-arrow-left me-1"></i>Inventory
                             </a>
                         </div>
 
@@ -88,16 +88,16 @@ $this->load->view('common/transactions/header'); ?>
                                 <thead class="r2k-thead">
                                     <tr>
                                         <th style="white-space:nowrap;">
-                                            <span class="tl-sortable" data-sort="ItemName" style="cursor:pointer;">Item <i class="bx bx-sort-alt-2 tl-sort-icon" style="font-size:var(--r2k-text-md);opacity:.5;"></i></span>
+                                            <span class="tl-sortable" data-sort="ItemName" style="cursor:pointer;">Item <i class="ph-arrows-down-up tl-sort-icon" style="font-size:var(--r2k-text-md);opacity:.5;"></i></span>
                                         </th>
                                         <th style="text-align:right;white-space:nowrap;">Stock In</th>
                                         <th style="text-align:right;white-space:nowrap;">Stock Out</th>
                                         <th style="text-align:right;white-space:nowrap;">
-                                            <span class="tl-sortable" data-sort="Price" style="cursor:pointer;">Price <i class="bx bx-sort-alt-2 tl-sort-icon" style="font-size:var(--r2k-text-md);opacity:.5;"></i></span>
+                                            <span class="tl-sortable" data-sort="Price" style="cursor:pointer;">Price <i class="ph-arrows-down-up tl-sort-icon" style="font-size:var(--r2k-text-md);opacity:.5;"></i></span>
                                         </th>
                                         <th style="white-space:nowrap;">Source</th>
                                         <th style="white-space:nowrap;">
-                                            <span class="tl-sortable" data-sort="Category" style="cursor:pointer;">Category <i class="bx bx-sort-alt-2 tl-sort-icon" style="font-size:var(--r2k-text-md);opacity:.5;"></i></span>
+                                            <span class="tl-sortable" data-sort="Category" style="cursor:pointer;">Category <i class="ph-arrows-down-up tl-sort-icon" style="font-size:var(--r2k-text-md);opacity:.5;"></i></span>
                                         </th>
                                         <th style="min-width:140px;">Remarks</th>
                                         <th style="white-space:nowrap;">Date / Updated By</th>
@@ -130,7 +130,7 @@ $this->load->view('common/transactions/header'); ?>
      data-chk-class="tl-item-chk"
      style="z-index:9999;display:none;position:fixed;width:280px;">
     <div class="catg-filter-header">
-        <span class="catg-filter-title"><i class="bx bx-package me-1"></i>Items</span>
+        <span class="catg-filter-title"><i class="ph ph-package me-1"></i>Items</span>
         <div class="d-flex align-items-center gap-2">
             <button type="button" class="catg-filter-close-btn tcf-close-btn" title="Close">&times;</button>
         </div>
@@ -139,7 +139,7 @@ $this->load->view('common/transactions/header'); ?>
         <div class="catg-search-inner">
             <input type="text" class="form-control form-control-sm tcf-search-input" placeholder="Search items...">
             <button type="button" class="catg-search-clear" title="Clear" style="display:none;">
-                <i class="bx bx-x"></i>
+                <i class="ph ph-x"></i>
             </button>
         </div>
     </div>
@@ -152,10 +152,10 @@ $this->load->view('common/transactions/header'); ?>
     </div>
     <div class="catg-filter-footer">
         <button type="button" class="btn btn-primary btn-sm tcf-apply-btn">
-            <i class="bx bx-check me-1"></i>Apply
+            <i class="ph ph-check me-1"></i>Apply
         </button>
         <button type="button" class="btn btn-outline-secondary btn-sm tcf-reset-btn">
-            <i class="bx bx-reset me-1"></i>Reset
+            <i class="ph ph-arrow-counter-clockwise me-1"></i>Reset
         </button>
     </div>
 </div>
@@ -166,7 +166,7 @@ $this->load->view('common/transactions/header'); ?>
         'id'         => 'tlSourceFilterBox',
         'triggerId'  => 'tlSourceFilterBtn',
         'title'      => 'Source',
-        'icon'       => 'bx-transfer',
+        'icon'       => 'ph ph-arrows-left-right',
         'filterKey'  => 'ModuleUID',
         'checkClass' => 'tl-src-chk',
         'items'      => [
@@ -186,7 +186,7 @@ $this->load->view('common/transactions/header'); ?>
         'id'         => 'tlCategoryFilterBox',
         'triggerId'  => 'tlCategoryFilterBtn',
         'title'      => 'Category',
-        'icon'       => 'bx-category',
+        'icon'       => 'ph ph-squares-four',
         'filterKey'  => 'CategoryUID',
         'checkClass' => 'tl-cat-chk',
         'items'      => array_map(function($cat) {
@@ -203,7 +203,7 @@ $this->load->view('common/transactions/header'); ?>
                 <div class="vtm-banner-inner">
                     <div class="vtm-banner-left">
                         <div class="vtm-banner-icon">
-                            <i class="bx bx-edit-alt"></i>
+                            <i class="ph ph-note-pencil"></i>
                         </div>
                         <div>
                             <div class="vtm-doc-number">Edit Inventory</div>
@@ -212,10 +212,10 @@ $this->load->view('common/transactions/header'); ?>
                     </div>
                     <div class="vtm-banner-right">
                         <button type="button" class="btn btn-primary btn-sm" id="tlEditAdjSaveBtn">
-                            <i class="bx bx-save me-1"></i>Save Changes
+                            <i class="ph ph-floppy-disk me-1"></i>Save Changes
                         </button>
                         <button type="button" class="vtm-close-btn" data-bs-dismiss="modal" aria-label="Close">
-                            <i class="bx bx-x"></i>
+                            <i class="ph ph-x"></i>
                         </button>
                     </div>
                 </div>
@@ -235,7 +235,7 @@ $this->load->view('common/transactions/header'); ?>
                     <label class="form-label fw-medium" style="font-size:var(--r2k-text-85);">Record Time</label>
                     <div class="input-group">
                         <input type="text" class="form-control" id="tlEditAdjDateDisplay" disabled>
-                        <span class="input-group-text"><i class="bx bx-calendar"></i></span>
+                        <span class="input-group-text"><i class="ph ph-calendar-blank"></i></span>
                     </div>
                 </div>
             </div>

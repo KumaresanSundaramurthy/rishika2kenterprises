@@ -72,7 +72,7 @@
 
         if (!rows || rows.length === 0) {
             $tbody.html('<tr><td colspan="10">' +
-                '<div class="rpt-empty"><i class="bx bx-file-blank"></i>' +
+                '<div class="rpt-empty"><i class="ph ph-file"></i>' +
                 '<div class="rpt-empty-title">No qualifying invoices found</div>' +
                 '<div>No sales above ₹30,000 in selected date range</div></div></td></tr>');
             $tfoot.addClass('d-none');

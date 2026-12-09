@@ -6,13 +6,7 @@
         <?php $this->load->view('common/menu_view'); ?>
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageIcon'        => 'bx-palette',
-                    'pageIconBg'      => '#fef3c7',
-                    'pageIconColor'   => '#f59e0b',
-                    'pageTitle'       => $PageTitle       ?? 'Print Themes',
-                    'pageDescription' => $PageDescription ?? '',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
                 <div class="container-xxl flex-grow-1 container-p-y pt-2">
 
                     <div class="card">
@@ -20,19 +14,19 @@
                         <!-- Filter Row -->
                         <div class="apex-filter-row">
                             <div class="r2k-search-wrap">
-                                <i class="bx bx-search r2k-si"></i>
+                                <i class="ph ph-magnifying-glass r2k-si"></i>
                                 <input type="text" id="SearchDetails" placeholder="Search...">
-                                <i class="bx bx-x r2k-clear d-none" id="clearSearch"></i>
+                                <i class="ph ph-x r2k-clear d-none" id="clearSearch"></i>
                             </div>
                             <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" class="apex-icon-btn PageRefresh" title="Refresh"><i class="bx bx-refresh"></i></a>
+                            <a href="javascript:void(0);" class="apex-icon-btn PageRefresh" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
                             <button class="btn btn-primary btn-sm px-3" id="btnNewTheme"
                                     data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_theme', 'Add Theme'); ?>">
-                                <i class="bx bx-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
+                                <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
                             </button>
                             <button class="btn btn-primary btn-sm px-3 d-none" id="btnNewTemplate"
                                     data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_template', 'Add Template'); ?>">
-                                <i class="bx bx-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
+                                <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
                             </button>
                         </div>
 
@@ -41,13 +35,13 @@
                             <ul class="nav trans-status-tabs" id="ptStatusTabs" role="tablist" data-trans-path="/settings/printthemes">
                                 <li class="nav-item">
                                     <a class="nav-link active" data-status="themes" data-url-tab="themes" href="javascript:void(0);">
-                                        <i class="bx bx-palette me-1"></i>Themes
+                                        <i class="ph ph-palette me-1"></i>Themes
                                         <span class="trans-tab-count d-none" id="themeTotalCount"></span>
                                     </a>
                                 </li>
                                 <li class="nav-item">
                                     <a class="nav-link" data-status="templates" data-url-tab="templates" href="javascript:void(0);">
-                                        <i class="bx bx-file me-1"></i>Templates
+                                        <i class="ph ph-file me-1"></i>Templates
                                         <span class="trans-tab-count d-none" id="templateTotalCount"></span>
                                     </a>
                                 </li>
@@ -101,7 +95,7 @@
     <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content">
             <div class="modal-header py-2 border-bottom">
-                <h6 class="modal-title mb-0"><i class="bx bx-image me-1"></i>Template Preview</h6>
+                <h6 class="modal-title mb-0"><i class="ph ph-image me-1"></i>Template Preview</h6>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body text-center p-3">
@@ -475,10 +469,10 @@ function _renderThemeCardRows(themes) {
     if (!themes || !themes.length) {
         return '<div class="col-12">'
              + '<div class="r2k-list-empty"><div class="r2k-list-empty-inner">'
-             + '<div class="r2k-empty-icon icon-primary"><i class="bx bx-palette"></i></div>'
+             + '<div class="r2k-empty-icon icon-primary"><i class="ph ph-palette"></i></div>'
              + '<div class="r2k-empty-title">No themes configured yet</div>'
              + '<div class="r2k-empty-sub">Add a theme to control the look of your printed invoices and documents.</div>'
-             + '<a href="javascript:void(0);" class="btn btn-primary px-4" id="btnNewThemeEmpty"><i class="bx bx-plus me-1"></i> Add Theme</a>'
+             + '<a href="javascript:void(0);" class="btn btn-primary px-4" id="btnNewThemeEmpty"><i class="ph ph-plus me-1"></i> Add Theme</a>'
              + '</div></div></div>';
     }
     var html = '';
@@ -498,8 +492,8 @@ function _renderThemeCardRows(themes) {
               +   ' data-accent="' + _esc(accent) + '"'
               +   ' style="width:100%;height:108px;background:#fff;border:1px solid #e0e0e0;border-radius:4px;overflow:hidden;"></div>'
               + '<div class="theme-card-actions">'
-              + '<button class="theme-card-action-btn editThemeBtn" data-uid="' + (row.ThemeConfigUID | 0) + '" title="Edit"><i class="bx bx-edit"></i></button>'
-              + '<button class="theme-card-action-btn danger deleteThemeBtn" data-uid="' + (row.ThemeConfigUID | 0) + '" data-label="' + _esc(typeLabel) + '" title="Delete"><i class="bx bx-trash"></i></button>'
+              + '<button class="theme-card-action-btn editThemeBtn" data-uid="' + (row.ThemeConfigUID | 0) + '" title="Edit"><i class="ph ph-note-pencil"></i></button>'
+              + '<button class="theme-card-action-btn danger deleteThemeBtn" data-uid="' + (row.ThemeConfigUID | 0) + '" data-label="' + _esc(typeLabel) + '" title="Delete"><i class="ph ph-trash"></i></button>'
               + '</div></div>'
               + '<div class="card-body py-2 px-3">'
               + '<div class="d-flex justify-content-between align-items-start mb-1">'
@@ -531,10 +525,10 @@ function _renderTemplateTableRows(templates) {
     if (!templates || !templates.length) {
         return '<tr class="r2k-empty-row"><td colspan="6">'
              + '<div class="r2k-list-empty"><div class="r2k-list-empty-inner">'
-             + '<div class="r2k-empty-icon icon-primary"><i class="bx bx-file"></i></div>'
+             + '<div class="r2k-empty-icon icon-primary"><i class="ph ph-file"></i></div>'
              + '<div class="r2k-empty-title">No templates found</div>'
              + '<div class="r2k-empty-sub">Create a template to define the layout for your printed transaction documents.</div>'
-             + '<a href="javascript:void(0);" class="btn btn-primary px-4" id="btnNewTemplateEmpty"><i class="bx bx-plus me-1"></i> Add Template</a>'
+             + '<a href="javascript:void(0);" class="btn btn-primary px-4" id="btnNewTemplateEmpty"><i class="ph ph-plus me-1"></i> Add Template</a>'
              + '</div></div></td></tr>';
     }
     var catBadge = { general: 'bg-label-secondary', gst: 'bg-label-success', minimal: 'bg-label-info', formal: 'bg-label-warning', modern: 'bg-label-primary' };
@@ -549,15 +543,15 @@ function _renderTemplateTableRows(templates) {
         html += '<tr>'
               + '<td>' + (preview
                     ? '<img src="' + _esc(preview) + '" alt="' + _esc(row.TemplateName) + '" class="tpl-preview-thumb" data-src="' + _esc(preview) + '">'
-                    : '<div class="tpl-preview-placeholder"><i class="bx bx-image text-muted fs-4"></i></div>') + '</td>'
+                    : '<div class="tpl-preview-placeholder"><i class="ph ph-image text-muted fs-4"></i></div>') + '</td>'
               + '<td><div class="fw-semibold">' + _esc(row.TemplateName) + '</div>'
               + (desc ? '<div class="text-muted tinysmall">' + _esc(desc) + '</div>' : '') + '</td>'
               + '<td><code class="text-muted small">' + _esc(row.TemplateKey) + '</code></td>'
               + '<td><span class="badge ' + badge + '">' + _esc(cat.charAt(0).toUpperCase() + cat.slice(1)) + '</span></td>'
               + '<td class="r2k-col-date"><span class="text-muted small">' + _esc(updatedOn) + '</span></td>'
               + '<td class="text-center">'
-              + '<a href="javascript:void(0);" class="apex-icon-btn editTemplateBtn" data-uid="' + (row.TemplateUID | 0) + '" title="Edit"><i class="bx bx-edit"></i></a>'
-              + '<a href="javascript:void(0);" class="apex-icon-btn text-danger deleteTemplateBtn" data-uid="' + (row.TemplateUID | 0) + '" data-label="' + _esc(row.TemplateName) + '" title="Delete"><i class="bx bx-trash"></i></a>'
+              + '<a href="javascript:void(0);" class="apex-icon-btn editTemplateBtn" data-uid="' + (row.TemplateUID | 0) + '" title="Edit"><i class="ph ph-note-pencil"></i></a>'
+              + '<a href="javascript:void(0);" class="apex-icon-btn text-danger deleteTemplateBtn" data-uid="' + (row.TemplateUID | 0) + '" data-label="' + _esc(row.TemplateName) + '" title="Delete"><i class="ph ph-trash"></i></a>'
               + '</td></tr>';
     });
     return html;
@@ -714,7 +708,7 @@ $(document).on('click', '#btnNewTemplateEmpty', function () { $('#btnNewTemplate
 
 $('#btnNewTheme').on('click', function(){
     $('#ThemeConfigUID').val(0);
-    $('#themeModalTitle').html('<i class="bx bx-palette me-1"></i>Add Print Theme');
+    $('#themeModalTitle').html('<i class="ph ph-palette me-1"></i>Add Print Theme');
     $('#TransactionType').val('').show();
     $('#TransactionTypeVal').val('');
     $('#ModuleDisplayText').addClass('d-none');
@@ -744,7 +738,7 @@ $(document).on('click','.editThemeBtn', function(){
             if(resp.Error){ Swal.fire({icon:'error',text:resp.Message}); return; }
             var d = resp.Data;
             $('#ThemeConfigUID').val(d.ThemeConfigUID);
-            $('#themeModalTitle').html('<i class="bx bx-edit me-1"></i>Edit Print Theme');
+            $('#themeModalTitle').html('<i class="ph ph-note-pencil me-1"></i>Edit Print Theme');
             $('#TransactionTypeVal').val(d.TransactionType);
             $('#TransactionType').hide();
             $('#ModuleDisplayText').text(_transTypes[d.TransactionType] || d.TransactionType).removeClass('d-none');
@@ -829,7 +823,7 @@ var _tplImgTimer  = null;
 
 $('#btnNewTemplate').on('click', function(){
     $('#TemplateModalUID').val(0);
-    $('#templateModalTitle').html('<i class="bx bx-file-plus me-1"></i>Add Template');
+    $('#templateModalTitle').html('<i class="ph ph-file-plus me-1"></i>Add Template');
     $('#TemplateName,#TemplateKey,#TplDescription,#TplPreviewImageUrl,#TplPreviewHtmlContent,#TplHtmlContent').val('');
     $('#TplCategory').val('general'); $('#TplSortOrder').val(0);
     $('#tplPreviewImgWrapper').hide();
@@ -874,7 +868,7 @@ $(document).on('click','.editTemplateBtn', function(){
             if(resp.Error){Swal.fire({icon:'error',text:resp.Message});return;}
             var d=resp.Data;
             $('#TemplateModalUID').val(d.TemplateUID);
-            $('#templateModalTitle').html('<i class="bx bx-edit me-1"></i>Edit Template');
+            $('#templateModalTitle').html('<i class="ph ph-note-pencil me-1"></i>Edit Template');
             $('#TemplateName').val(d.TemplateName);
             $('#TemplateKey').val(d.TemplateKey); _tplKeyManual = true;
             $('#TplDescription').val(d.Description||'');

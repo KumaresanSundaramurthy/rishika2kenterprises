@@ -17,8 +17,8 @@ $period = ($montrs[(int)($s->PayrollMontr ?? 0)] ?? '—') . ' ' . ($s->PayrollY
         ]); ?>
         <div class="container-xxl flex-grow-1 container-p-y">
           <div class="d-flex justify-content-end mb-3 gap-2">
-            <a href="/payslips/print/<?php echo (int)($s->PayrollLineUID ?? 0); ?>" class="btn btn-sm btn-outline-secondary" target="_blank"><i class="bx bx-printer me-1"></i><?php echo t('btn_print', 'Print'); ?></a>
-            <a href="<?= site_url('payslips') ?>" class="btn btn-sm btn-outline-secondary"><i class="bx bx-arrow-back me-1"></i><?php echo t('btn_back', 'Back'); ?></a>
+            <a href="/payslips/print/<?php echo (int)($s->PayrollLineUID ?? 0); ?>" class="btn btn-sm btn-outline-secondary" target="_blank"><i class="ph ph-printer me-1"></i><?php echo t('btn_print', 'Print'); ?></a>
+            <a href="<?= site_url('payslips') ?>" class="btn btn-sm btn-outline-secondary"><i class="ph ph-arrow-left me-1"></i><?php echo t('btn_back', 'Back'); ?></a>
           </div>
 
           <div class="card" style="max-width:720px;margin:0 auto;">

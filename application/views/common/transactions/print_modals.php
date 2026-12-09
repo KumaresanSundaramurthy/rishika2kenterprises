@@ -9,7 +9,7 @@
                 <div class="vtm-banner-inner">
                     <div class="vtm-banner-left">
                         <div class="vtm-banner-icon">
-                            <i class="bx bx-printer" id="thermalPrintHeaderIcon" style="font-size:1.7rem;color:var(--vtm-color);display:block;"></i>
+                            <i class="ph ph-printer" id="thermalPrintHeaderIcon" style="font-size:1.7rem;color:var(--vtm-color);display:block;"></i>
                         </div>
                         <div>
                             <div style="font-size:.95rem;font-weight:700;color:var(--vtm-color);" id="thermalPrintHeaderTitle">Thermal Receipt Preview</div>
@@ -19,7 +19,7 @@
                     <div class="vtm-banner-right">
                         <span id="thermalPrintHeaderBadge"></span>
                         <button type="button" class="vtm-close-btn" data-bs-dismiss="modal" aria-label="Close">
-                            <i class="bx bx-x"></i>
+                            <i class="ph ph-x"></i>
                         </button>
                     </div>
                 </div>
@@ -31,7 +31,7 @@
             </div>
             <div class="modal-footer py-2">
                 <button type="button" class="btn btn-dark btn-sm d-none" id="thermalPrintBtn">
-                    <i class="bx bx-printer me-1"></i>Print
+                    <i class="ph ph-printer me-1"></i>Print
                 </button>
             </div>
         </div>
@@ -46,7 +46,7 @@
             <!-- Row 1: Title | Close -->
             <div class="d-flex align-items-center justify-content-between px-3 py-2 border-bottom flex-shrink-0" style="min-height:46px;background-color:#e6f2ff;">
                 <span class="fw-semibold text-truncate" style="font-size:var(--r2k-text-88);max-width:60%;">
-                    <i class="bx bx-file-blank text-primary me-1"></i>
+                    <i class="ph ph-file text-primary me-1"></i>
                     <span id="a4ModalTitle">Document Preview</span>
                 </span>
                 <button type="button" class="btn btn-sm btn-outline-secondary px-3" data-bs-dismiss="modal"><?php echo t('close', 'Close'); ?></button>
@@ -80,17 +80,17 @@
                         <label class="btn btn-outline-secondary px-3" for="psA5" style="font-size:var(--r2k-text-78);">A5</label>
                     </div>
                     <button type="button" class="btn btn-sm btn-outline-success" id="a4EmailBtn" title="Send Email">
-                        <i class="bx bx-envelope"></i>
+                        <i class="ph ph-envelope"></i>
                     </button>
                     <button type="button" class="btn btn-sm" id="a4WhatsappBtn" title="Share via WhatsApp"
                             style="background:#25d366;border-color:#25d366;color:#fff;">
-                        <i class="bx bxl-whatsapp"></i>
+                        <i class="ph ph-whatsapp-logo"></i>
                     </button>
                     <button type="button" class="btn btn-sm btn-outline-secondary" id="a4DownloadBtn" title="Download PDF">
-                        <i class="bx bx-download"></i>
+                        <i class="ph ph-download-simple"></i>
                     </button>
                     <button type="button" class="btn btn-sm btn-success px-3" id="a4PrintBtn">
-                        <i class="bx bx-printer me-1"></i>Print
+                        <i class="ph ph-printer me-1"></i>Print
                     </button>
                 </div>
             </div>
@@ -134,7 +134,7 @@
                 <div id="transAttachModalBanner" style="padding:14px 20px;">
                     <div class="d-flex align-items-center gap-3">
                         <div id="transAttachModalIconWrap" style="border-radius:10px;padding:9px 11px;">
-                            <i class="bx bx-paperclip" style="font-size:1.7rem;display:block;"></i>
+                            <i class="ph ph-paperclip" style="font-size:1.7rem;display:block;"></i>
                         </div>
                         <div>
                             <div style="font-size:1rem;font-weight:800;" id="transAttachModalTitle">Attachments</div>

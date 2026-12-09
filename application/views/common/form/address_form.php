@@ -10,7 +10,7 @@
             <div class="modal-header bg-white border-bottom d-flex align-items-center justify-content-between px-3 py-2 trans-theme">
                 <div class="d-flex align-items-center gap-3">
                     <div class="modal-doc-icon bg-primary bg-opacity-10">
-                        <i class="bx bx-map-pin text-primary modal-doc-icon-inner"></i>
+                        <i class="ph ph-map-pin text-primary modal-doc-icon-inner"></i>
                     </div>
                     <div>
                         <h5 class="modal-title mb-0" id="addrModalTitle">Billing Address</h5>
@@ -18,10 +18,10 @@
                 </div>
                 <div class="d-flex align-items-center gap-2">
                     <button type="button" class="btn btn-sm btn-primary" id="AddrSaveBtn">
-                        <i class="bx bx-check me-1"></i>Save
+                        <i class="ph ph-check me-1"></i>Save
                     </button>
                     <button type="button" class="btn btn-sm btn-outline-danger" data-bs-dismiss="modal" aria-label="Close">
-                        <i class="bx bx-x me-1"></i>Close
+                        <i class="ph ph-x me-1"></i>Close
                     </button>
                 </div>
             </div>
@@ -33,7 +33,7 @@
 
                 <!-- Watermark icon -->
                 <div style="position:absolute; bottom:-30px; right:-20px; pointer-events:none; z-index:0; line-height:1;">
-                    <i class="bx bx-map-pin" style="font-size:190px; color:#4154f1; opacity:0.07;"></i>
+                    <i class="ph ph-map-pin" style="font-size:190px; color:#4154f1; opacity:0.07;"></i>
                 </div>
 
                 <!-- Form fields (above watermark) -->

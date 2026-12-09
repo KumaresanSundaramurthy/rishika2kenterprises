@@ -370,7 +370,7 @@ $(document).ready(function () {
 
     $(document).on('click', function(e) {
         var $filterBoxes = $('.mp-filterbox');
-        var $toggleIcons  = $('.filter-toggle, .bx-filter-alt');
+        var $toggleIcons  = $('.filter-toggle, .ph-funnel');
         if (!$filterBoxes.is(e.target) && $filterBoxes.has(e.target).length === 0 &&
             !$toggleIcons.is(e.target) && $toggleIcons.has(e.target).length === 0) {
             $filterBoxes.hide();
@@ -1834,10 +1834,10 @@ function validateGSTIN(gstinValue) {
 function showToastNotification(message, type) {
     var _id    = 'r2k-toast-' + Date.now();
     var _color = type === 'success' ? '#198754' : (type === 'error' ? '#dc3545' : '#0d6efd');
-    var _icon  = type === 'success' ? 'bx-check-circle' : (type === 'error' ? 'bx-x-circle' : 'bx-info-circle');
+    var _icon  = type === 'success' ? 'ph ph-check-circle' : (type === 'error' ? 'ph ph-x-circle' : 'ph ph-info');
     var _html  =
         '<div id="' + _id + '" class="r2k-toast-notify" style="border-left-color:' + _color + ';">' +
-            '<i class="bx ' + _icon + ' r2k-toast-icon" style="color:' + _color + ';"></i>' +
+            '<i class="' + _icon + ' r2k-toast-icon" style="color:' + _color + ';"></i>' +
             '<span class="r2k-toast-msg">' + message + '</span>' +
             '<button class="r2k-toast-close" onclick="$(this).closest(\'.r2k-toast-notify\').remove()">&times;</button>' +
             '<div class="r2k-toast-bar" style="background:' + _color + ';"></div>' +
@@ -1860,13 +1860,13 @@ function showToastNotification(message, type) {
 function showPersistentToast(message, type, filled) {
     var _id    = 'r2k-toast-' + Date.now();
     var _color = type === 'success' ? '#198754' : (type === 'error' ? '#dc3545' : '#0d6efd');
-    var _icon  = type === 'success' ? 'bx-check-circle' : (type === 'error' ? 'bx-x-circle' : 'bx-info-circle');
+    var _icon  = type === 'success' ? 'ph ph-check-circle' : (type === 'error' ? 'ph ph-x-circle' : 'ph ph-info');
     var _cls   = 'r2k-toast-notify' + (filled ? ' r2k-toast-filled' : '');
     var _style = filled ? 'background:' + _color + ';' : 'border-left-color:' + _color + ';';
     var _iconStyle = filled ? '' : 'color:' + _color + ';';
     var _html  =
         '<div id="' + _id + '" class="' + _cls + '" style="' + _style + '">' +
-            '<i class="bx ' + _icon + ' r2k-toast-icon"' + (_iconStyle ? ' style="' + _iconStyle + '"' : '') + '></i>' +
+            '<i class="' + _icon + ' r2k-toast-icon"' + (_iconStyle ? ' style="' + _iconStyle + '"' : '') + '></i>' +
             '<span class="r2k-toast-msg">' + message + '</span>' +
             '<button class="r2k-toast-close" onclick="$(this).closest(\'.r2k-toast-notify\').remove()">&times;</button>' +
         '</div>';
@@ -1968,8 +1968,8 @@ var ApexHeader = (function ($) {
     function _setUserDropdown(open) {
         $('#apexUserDropdown').toggleClass('open', open);
         $('#apexUserBtn .apex-user-caret')
-            .toggleClass('bx-chevron-up',   open)
-            .toggleClass('bx-chevron-down', !open);
+            .toggleClass('ph-caret-up',   open)
+            .toggleClass('ph-caret-down', !open);
     }
 
     function _buildQAContent() {
@@ -1977,7 +1977,7 @@ var ApexHeader = (function ($) {
         var $body = $('#apexQABody');
         if (!$body.length) return;
         if (!data || !data.length) {
-            $body.html('<div class="r2k-qs-empty"><i class="bx bx-grid-alt"></i><p>No modules available.</p></div>');
+            $body.html('<div class="r2k-qs-empty"><i class="ph ph-grid-four"></i><p>No modules available.</p></div>');
             return;
         }
         var html = '';
@@ -1986,7 +1986,7 @@ var ApexHeader = (function ($) {
             var pal  = _pal[i % _pal.length];
             var mods = sec.modules || [];
             if (!mods.length) continue;
-            var secIcon = sec.icon || 'bx bx-grid-alt';
+            var secIcon = sec.icon || 'ph ph-grid-four';
             html += '<div class="r2k-qs-section" data-section-idx="' + i + '" style="--qs-clr:' + pal.c + ';--qs-clr-bg:' + pal.bg + ';">';
             html +=   '<div class="r2k-qs-section-head">';
             html +=     '<div class="r2k-qs-section-icon"><i class="' + _esc(secIcon) + '"></i></div>';
@@ -1996,7 +1996,7 @@ var ApexHeader = (function ($) {
             html +=   '<div class="r2k-qs-grid">';
             for (var j = 0; j < mods.length; j++) {
                 var mod  = mods[j];
-                var icon = mod.icon || 'bx bx-file-blank';
+                var icon = mod.icon || 'ph ph-file';
                 html += '<a href="' + _esc(mod.url) + '" class="r2k-qs-item" data-name="' + _esc(mod.name.toLowerCase()) + '">';
                 html +=   '<div class="r2k-qs-item-icon"><i class="' + _esc(icon) + '"></i></div>';
                 html +=   '<div class="r2k-qs-item-name">' + _esc(mod.name) + '</div>';
@@ -2005,7 +2005,7 @@ var ApexHeader = (function ($) {
             html +=   '</div>';
             html += '</div>';
         }
-        $body.html(html || '<div class="r2k-qs-empty"><i class="bx bx-search-alt"></i><p>No modules found.</p></div>');
+        $body.html(html || '<div class="r2k-qs-empty"><i class="ph ph-magnifying-glass"></i><p>No modules found.</p></div>');
     }
 
     function _filterQA(q) {
@@ -2040,7 +2040,7 @@ var ApexHeader = (function ($) {
 
         $body.find('.r2k-qs-empty-search').remove();
         if (!anyVisible) {
-            $body.append('<div class="r2k-qs-empty r2k-qs-empty-search"><i class="bx bx-search-alt"></i><p>No results for &ldquo;' + _esc(q) + '&rdquo;</p></div>');
+            $body.append('<div class="r2k-qs-empty r2k-qs-empty-search"><i class="ph ph-magnifying-glass"></i><p>No results for &ldquo;' + _esc(q) + '&rdquo;</p></div>');
         }
     }
 
@@ -2187,8 +2187,8 @@ $(function () {
     $outer.wrap('<div class="apex-stats-wrap"></div>');
     var $wrap = $outer.parent('.apex-stats-wrap');
 
-    var $openBtn  = $('<button type="button" class="apex-stats-toggle" id="statsOpenToggle"  title="Show stats"><i class="bx bx-chevron-down"></i></button>');
-    var $closeBtn = $('<button type="button" class="apex-stats-toggle" id="statsCloseToggle" title="Hide stats"><i class="bx bx-chevron-up"></i></button>');
+    var $openBtn  = $('<button type="button" class="apex-stats-toggle" id="statsOpenToggle"  title="Show stats"><i class="ph-caret-down"></i></button>');
+    var $closeBtn = $('<button type="button" class="apex-stats-toggle" id="statsCloseToggle" title="Hide stats"><i class="ph-caret-up"></i></button>');
 
     $('.apex-page-header').append($openBtn);
     $wrap.append($closeBtn);

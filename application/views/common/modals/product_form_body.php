@@ -22,15 +22,15 @@ if (!empty($_JwtData->GenSettings->EnableStorage)) {
     <div class="modal-header bg-white border-bottom d-flex align-items-center justify-content-between px-3 py-2 modal-header-center-sticky trans-theme">
         <div class="d-flex align-items-center gap-3">
             <div class="modal-doc-icon bg-primary bg-opacity-10">
-                <i class="bx bx-package text-primary modal-doc-icon-inner"></i>
+                <i class="ph ph-package text-primary modal-doc-icon-inner"></i>
             </div>
             <div>
                 <h5 class="modal-title mb-0" id="ItemModalTitle">Create Item</h5>
             </div>
         </div>
         <div class="d-flex align-items-center gap-2">
-            <button type="submit" class="btn btn-sm btn-primary AddEditProductBtn"><i class="bx bx-check me-1"></i><?php echo t('save', 'Save'); ?></button>
-            <button type="button" class="btn btn-sm btn-outline-danger" data-bs-dismiss="modal" aria-label="Close"><i class="bx bx-x me-1"></i><?php echo t('close', 'Close'); ?></button>
+            <button type="submit" class="btn btn-sm btn-primary AddEditProductBtn"><i class="ph ph-check me-1"></i><?php echo t('save', 'Save'); ?></button>
+            <button type="button" class="btn btn-sm btn-outline-danger" data-bs-dismiss="modal" aria-label="Close"><i class="ph ph-x me-1"></i><?php echo t('close', 'Close'); ?></button>
         </div>
     </div>
 
@@ -138,7 +138,7 @@ if (!empty($_JwtData->GenSettings->EnableStorage)) {
                     <!-- Drop zone — always visible, click or drag to add images -->
                     <div id="prodAttachZone" class="prod-attach-zone" onclick="prodAttachTrigger(event)">
                         <div id="prodAttachEmpty" class="prod-attach-empty">
-                            <i class="bx bx-image-add" id="prodAttachIcon" style="font-size:2rem;color:#9ca3af;display:block;margin-bottom:6px;"></i>
+                            <i class="ph ph-image-square-plus" id="prodAttachIcon" style="font-size:2rem;color:#9ca3af;display:block;margin-bottom:6px;"></i>
                             <div id="prodAttachLabel" style="font-size:var(--r2k-text-78);font-weight:600;color:#6b7280;">Drag &amp; drop images</div>
                             <div id="prodAttachHint" style="font-size:var(--r2k-text-70);color:#9ca3af;margin-top:3px;">JPG, GIF or PNG · Max 5 · 5 MB total</div>
                         </div>
@@ -162,7 +162,7 @@ if (!empty($_JwtData->GenSettings->EnableStorage)) {
                             <label for="PartNumber" class="form-label">Barcode / Part No.</label>
                             <div class="input-group">
                                 <input class="form-control w-75" type="text" id="PartNumber" name="PartNumber" placeholder="Enter Part Number" maxlength="25" />
-                                <button class="btn btn-outline-secondary w-25" type="button" data-field="PartNumber" id="AutoGeneratePartNoBtn"><i class="icon-base bx bx-bxs-magic-wand me-1"></i> Auto Generate</button>
+                                <button class="btn btn-outline-secondary w-25" type="button" data-field="PartNumber" id="AutoGeneratePartNoBtn"><i class="icon-base ph ph-magic-wand me-1"></i> Auto Generate</button>
                             </div>
                         </div>
                         <?php $_pfRoleTabs = $RoleTabs ?? []; ?>
@@ -172,8 +172,8 @@ if (!empty($_JwtData->GenSettings->EnableStorage)) {
                             <label class="switch switch-primary switch-lg">
                                 <input type="checkbox" id="IsSizeApplicable" name="IsSizeApplicable" class="switch-input">
                                 <span class="switch-toggle-slider">
-                                    <span class="switch-on"><i class="icon-base bx bx-check"></i></span>
-                                    <span class="switch-off"><i class="icon-base bx bx-x"></i></span>
+                                    <span class="switch-on"><i class="icon-base ph ph-check"></i></span>
+                                    <span class="switch-off"><i class="icon-base ph ph-x"></i></span>
                                 </span>
                             </label>
                         </div>
@@ -184,8 +184,8 @@ if (!empty($_JwtData->GenSettings->EnableStorage)) {
                             <label class="switch switch-primary switch-lg">
                                 <input type="checkbox" id="IsBrandApplicable" name="IsBrandApplicable" class="switch-input">
                                 <span class="switch-toggle-slider">
-                                    <span class="switch-on"><i class="icon-base bx bx-check"></i></span>
-                                    <span class="switch-off"><i class="icon-base bx bx-x"></i></span>
+                                    <span class="switch-on"><i class="icon-base ph ph-check"></i></span>
+                                    <span class="switch-off"><i class="icon-base ph ph-x"></i></span>
                                 </span>
                             </label>
                         </div>
@@ -195,8 +195,8 @@ if (!empty($_JwtData->GenSettings->EnableStorage)) {
                             <label class="switch switch-primary switch-lg">
                                 <input type="checkbox" id="IsSerialTracked" name="IsSerialTracked" class="switch-input">
                                 <span class="switch-toggle-slider">
-                                    <span class="switch-on"><i class="icon-base bx bx-check"></i></span>
-                                    <span class="switch-off"><i class="icon-base bx bx-x"></i></span>
+                                    <span class="switch-on"><i class="icon-base ph ph-check"></i></span>
+                                    <span class="switch-off"><i class="icon-base ph ph-x"></i></span>
                                 </span>
                             </label>
                         </div>
@@ -206,7 +206,7 @@ if (!empty($_JwtData->GenSettings->EnableStorage)) {
                 <div class="col-12 d-none" id="variantSection">
                     <div class="card border mb-3">
                         <div class="card-header d-flex align-items-center py-2 px-3">
-                            <i class="bx bx-grid-alt me-2 text-primary"></i>
+                            <i class="ph ph-grid-four me-2 text-primary"></i>
                             <span class="fw-semibold small">Product Variants</span>
                             <span class="ms-auto badge bg-label-secondary" id="variantTotalQty">Total Qty: 0</span>
                         </div>
@@ -216,7 +216,7 @@ if (!empty($_JwtData->GenSettings->EnableStorage)) {
                                 <div class="d-flex gap-2">
                                     <select id="VariantSizeSelect" class="form-select form-select-sm flex-grow-1" multiple></select>
                                     <button type="button" class="btn btn-sm btn-outline-secondary flex-shrink-0" id="AddNewSizeBtn">
-                                        <i class="bx bx-plus me-1"></i>New Size
+                                        <i class="ph ph-plus me-1"></i>New Size
                                     </button>
                                 </div>
                             </div>
@@ -322,8 +322,8 @@ if (!empty($_JwtData->GenSettings->EnableStorage)) {
                     <label class="switch switch-primary switch-lg">
                         <input type="checkbox" id="NotForSale" name="NotForSale" class="switch-input">
                         <span class="switch-toggle-slider">
-                            <span class="switch-on"><i class="icon-base bx bx-check"></i></span>
-                            <span class="switch-off"><i class="icon-base bx bx-x"></i></span>
+                            <span class="switch-on"><i class="icon-base ph ph-check"></i></span>
+                            <span class="switch-off"><i class="icon-base ph ph-x"></i></span>
                         </span>
                     </label>
                 </div>
@@ -334,8 +334,8 @@ if (!empty($_JwtData->GenSettings->EnableStorage)) {
                     <label class="switch switch-warning switch-lg">
                         <input type="checkbox" id="IsRentable" name="IsRentable" class="switch-input">
                         <span class="switch-toggle-slider">
-                            <span class="switch-on"><i class="icon-base bx bx-check"></i></span>
-                            <span class="switch-off"><i class="icon-base bx bx-x"></i></span>
+                            <span class="switch-on"><i class="icon-base ph ph-check"></i></span>
+                            <span class="switch-off"><i class="icon-base ph ph-x"></i></span>
                         </span>
                     </label>
                 </div>
@@ -346,7 +346,7 @@ if (!empty($_JwtData->GenSettings->EnableStorage)) {
                 <hr>
                 <div class="card-header modal-header-border-bottom p-1 mb-3">
                     <h5 class="modal-title mb-0">
-                        <i class="bx bx-time-five me-1 text-warning"></i>
+                        <i class="ph ph-clock me-1 text-warning"></i>
                         Rental Configuration
                         <span class="text-muted small">(Rates auto-filled when creating a rental)</span>
                     </h5>

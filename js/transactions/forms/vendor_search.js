@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Vendor Search — shared across all purchase-side transaction pages.
  *
  * searchVendors(key)  — initialises the vendor Select2 dropdown on the element
@@ -38,13 +38,13 @@ function _showVendTypeIndicator(vendState) {
     if (vs && orgState && vs !== orgState) {
         typeLabel = 'Inter-State Vendor';
         typeClass = 'cust-type-interstate';
-        typeIcon  = 'bx-transfer';
+        typeIcon  = 'ph-arrows-left-right';
     } else {
         typeLabel = 'Intra-State Vendor';
         typeClass = 'cust-type-intrastate';
-        typeIcon  = 'bx-map-pin';
+        typeIcon  = 'ph-map-pin';
     }
-    $box.html('<span class="cust-type-badge ' + typeClass + '"><i class="bx ' + typeIcon + '"></i> ' + typeLabel + '</span>').removeClass('d-none');
+    $box.html('<span class="cust-type-badge ' + typeClass + '"><i class="ph ' + typeIcon + '"></i> ' + typeLabel + '</span>').removeClass('d-none');
 }
 
 /**
@@ -71,8 +71,8 @@ function searchVendors(key) {
 
     if (!$el.closest('.vendor-search-group').length) {
         $el.wrap('<div class="input-group input-group-sm input-group-merge vendor-search-group" id="' + wrapId + '"></div>');
-        $('<span class="input-group-text p-2 cursor-pointer trans-party-search-btn party-search-icon" id="openVendorSearchModal"><i class="icon-base bx bx-search"></i></span>').insertBefore($el);
-        $('<span class="party-edit-icon" id="editVendorBtn" title="Edit Vendor"><i class="bx bx-edit-alt"></i></span>').insertAfter($el);
+        $('<span class="input-group-text p-2 cursor-pointer trans-party-search-btn party-search-icon" id="openVendorSearchModal"><i class="icon-base ph ph-magnifying-glass"></i></span>').insertBefore($el);
+        $('<span class="party-edit-icon" id="editVendorBtn" title="Edit Vendor"><i class="ph ph-note-pencil"></i></span>').insertAfter($el);
     }
 
     $el.select2({
@@ -504,8 +504,8 @@ function searchVendors(key) {
         if ($ab.length && !$('#vendorNoAddressBox').length) {
             $ab.after(
                 '<div id="vendorNoAddressBox" class="trans-addr-warn d-none">' +
-                '<i class="bx bx-info-circle"></i>' +
-                '<span>This vendor has no address details. Click the <i class="bx bx-edit-alt"></i> edit icon above to add address information.</span>' +
+                '<i class="ph ph-info"></i>' +
+                '<span>This vendor has no address details. Click the <i class="ph ph-note-pencil"></i> edit icon above to add address information.</span>' +
                 '</div>'
             );
         }
@@ -531,10 +531,10 @@ function searchVendors(key) {
         if (!page.length) {
             $('#vendSearchResults').html(
                 '<div class="text-center py-5 text-muted">' +
-                    '<i class="bx bx-store" style="font-size:2.5rem;display:block;margin-bottom:10px;"></i>' +
+                    '<i class="ph ph-storefront" style="font-size:2.5rem;display:block;margin-bottom:10px;"></i>' +
                     '<div style="font-size:var(--r2k-text-90);margin-bottom:14px;">No vendors found</div>' +
                     '<button type="button" class="btn btn-primary btn-sm px-3" id="vendSearchCreateBtn">' +
-                        '<i class="bx bx-plus me-1"></i>Create Vendor' +
+                        '<i class="ph ph-plus me-1"></i>Create Vendor' +
                     '</button>' +
                 '</div>'
             );
@@ -569,8 +569,8 @@ function searchVendors(key) {
             html += '<td class="col-serial"><div class="vend-serial">' + serial + '</div></td>';
             html += '<td class="col-vendor"><div class="vend-name">' + escapeHtml(v.name) + '</div>';
             var meta = [];
-            if (v.area)    meta.push('<i class="bx bx-map me-1"></i>'       + escapeHtml(v.area));
-            if (v.company) meta.push('<i class="bx bx-buildings me-1"></i>' + escapeHtml(v.company));
+            if (v.area)    meta.push('<i class="ph ph-map-pin me-1"></i>'   + escapeHtml(v.area));
+            if (v.company) meta.push('<i class="ph ph-buildings me-1"></i>' + escapeHtml(v.company));
             if (meta.length) html += '<div class="vend-meta">' + meta.join('<span class="vend-sep"> · </span>') + '</div>';
             html += '</td>';
             html += '<td class="col-mobile"><div class="vend-meta">'
@@ -599,7 +599,7 @@ function searchVendors(key) {
                 if (r.Error || !r.Vendors || !r.Vendors.length) {
                     $('#vendSearchResults').html(
                         '<div class="text-center py-5 text-muted">' +
-                            '<i class="bx bx-store" style="font-size:2.5rem;display:block;margin-bottom:10px;"></i>' +
+                            '<i class="ph ph-storefront" style="font-size:2.5rem;display:block;margin-bottom:10px;"></i>' +
                             '<div style="font-size:var(--r2k-text-90);">' + (r.Message || 'No vendors found') + '</div>' +
                         '</div>'
                     );
@@ -633,7 +633,7 @@ function searchVendors(key) {
                           + '>';
                     html += '<td class="col-serial"><div class="vend-serial">' + serial + '</div></td>';
                     html += '<td class="col-vendor"><div class="vend-name">' + escapeHtml(v.Name) + '</div>'
-                          + (v.Area ? '<div class="vend-meta"><i class="bx bx-map me-1"></i>' + escapeHtml(v.Area) + '</div>' : '')
+                          + (v.Area ? '<div class="vend-meta"><i class="ph ph-map-pin me-1"></i>' + escapeHtml(v.Area) + '</div>' : '')
                           + '</td>';
                     html += '<td class="col-mobile"><div class="vend-meta">'
                           + (v.MobileNumber ? escapeHtml(v.MobileNumber) : '<span style="color:#bbb;">—</span>')
@@ -652,7 +652,7 @@ function searchVendors(key) {
             error: function () {
                 $('#vendSearchResults').html(
                     '<div class="text-center py-5 text-danger">' +
-                        '<i class="bx bx-error-circle fs-3 d-block mb-2"></i>Failed to load vendors' +
+                        '<i class="ph ph-warning-circle fs-3 d-block mb-2"></i>Failed to load vendors' +
                     '</div>'
                 );
                 _hidePagination();

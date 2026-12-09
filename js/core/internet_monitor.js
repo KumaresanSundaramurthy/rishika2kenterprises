@@ -186,10 +186,10 @@ class InternetMonitor {
 
     retryNow() {
         const $btn = $('#io-retry-btn');
-        $btn.prop('disabled', true).html('<i class="bx bx-loader-alt bx-spin me-1"></i> Checking…');
+        $btn.prop('disabled', true).html('<i class="ph ph-spinner-gap ph-spin me-1"></i> Checking…');
         this.checkConnection();
         setTimeout(() => {
-            $btn.prop('disabled', false).html('<i class="bx bx-refresh me-1"></i> Try Again');
+            $btn.prop('disabled', false).html('<i class="ph ph-arrows-clockwise me-1"></i> Try Again');
         }, 4000);
     }
 
@@ -227,14 +227,14 @@ class InternetMonitor {
             #pu-refresh-btn:hover{background:rgba(255,255,255,.32);}
             </style>
                 <div class="pu-left">
-                    <i class="bx bx-shield-quarter"></i>
+                    <i class="ph ph-shield"></i>
                     <div class="pu-text">
                         <strong>Permissions Updated</strong>
                         <p>Your role permissions have been changed. Refresh to apply the latest access.</p>
                     </div>
                 </div>
                 <button id="pu-refresh-btn" onclick="internetMonitor.refreshPermsNow()">
-                    <i class="bx bx-refresh me-1"></i>Refresh Now
+                    <i class="ph ph-arrows-clockwise me-1"></i>Refresh Now
                 </button>
             </div>`;
 
@@ -441,7 +441,7 @@ class InternetMonitor {
                 <div class="io-icon-wrap">
                     <div class="io-ripple"></div>
                     <div class="io-ripple io-ripple-2"></div>
-                    <div class="io-icon-bg"><i class="bx bx-wifi-off"></i></div>
+                    <div class="io-icon-bg"><i class="ph ph-wifi-slash"></i></div>
                 </div>
 
                 <div class="io-badge">
@@ -459,7 +459,7 @@ class InternetMonitor {
                         Offline for <strong id="io-duration-val">0s</strong>
                     </div>
                     <button id="io-retry-btn" onclick="internetMonitor.retryNow()">
-                        <i class="bx bx-refresh"></i> Try Again
+                        <i class="ph ph-arrows-clockwise"></i> Try Again
                     </button>
                 </div>
             </div>
@@ -514,7 +514,7 @@ class InternetMonitor {
             #si-dismiss-btn:hover{background:rgba(255,255,255,.32);}
             </style>
                 <div class="si-left">
-                    <i class="bx bx-error-circle"></i>
+                    <i class="ph ph-warning-circle"></i>
                     <div class="si-text">
                         <strong>Slow Internet Connection</strong>
                         <p>Your connection is slow. Some features may take longer to load.</p>

@@ -1,12 +1,12 @@
-<?php defined('BASEPATH') OR exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') OR exit('No direct script access allowed');
 $_from = $this->pageData['_from'] ?? date('Y-m-01');
 $_to   = $this->pageData['_to']   ?? date('Y-m-d');
 $this->load->view('common/transactions/header'); ?>
 
 <style>
-.rpt-filter-bar{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid #e2e8f0}
-.rpt-filter-group{display:flex;flex-direction:column;gap:4px}
-.rpt-filter-label{font-size:var(--r2k-text-sm);font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.03em}
+.rpt-filter-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid #e2e8f0}
+.rpt-filter-group{display:flex;flex-direction:row;align-items:center;gap:8px}
+.rpt-filter-label{font-size:var(--r2k-text-sm);font-weight:600;color:#64748b;white-space:nowrap}
 .rpt-filter-date{width:150px}
 .rpt-stat-card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:12px}
 .rpt-stat-icon{width:40px;height:40px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
@@ -62,7 +62,6 @@ $this->load->view('common/transactions/header'); ?>
                 <?php $this->load->view('common/apex/page_header', [
                     'pageTitle'       => 'GSTR-7',
                     'pageDescription' => 'TDS Deducted on Vendor Payments — Tax Deduction at Source',
-                    'pageIcon'        => 'bx-minus-circle',
                     'pageIconBg'      => '#fee2e2',
                     'pageIconColor'   => '#dc2626',
                     'pageBackUrl'     => '/reports',
@@ -82,43 +81,38 @@ $this->load->view('common/transactions/header'); ?>
                                 <input type="text" id="g7ToDisplay" class="form-control rpt-filter-date" placeholder="To date" readonly>
                                 <input type="hidden" id="g7To" value="<?php echo htmlspecialchars($_to); ?>">
                             </div>
-                            <div class="rpt-filter-group">
-                                <div class="rpt-filter-label">&nbsp;</div>
-                                <button class="btn btn-primary" id="g7ApplyBtn"><i class="bx bx-search me-1"></i>Apply</button>
-                            </div>
-                            <div class="rpt-filter-group ms-auto">
-                                <div class="rpt-filter-label">&nbsp;</div>
-                                <button class="btn btn-outline-secondary" id="g7RefreshBtn" title="Refresh"><i class="bx bx-refresh"></i></button>
-                            </div>
-                            <div class="rpt-filter-group">
-                                <div class="rpt-filter-label">&nbsp;</div>
+                            <button class="btn btn-primary" id="g7ApplyBtn"><i class="ph ph-magnifying-glass me-1"></i>Apply</button>
+
+                            <div class="ms-auto d-flex align-items-center gap-2">
+                                <button class="btn btn-outline-secondary" id="g7RefreshBtn" title="Refresh"><i class="ph ph-arrows-clockwise"></i></button>
                                 <?php $this->load->view('common/partials/export_btn'); ?>
                             </div>
                         </div>
                     </div>
 
+                    <div class="px-3">
                     <div class="row g-3 mb-3">
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-red"><i class="bx bx-receipt"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-red"><i class="ph ph-receipt"></i></div>
                                 <div class="rpt-stat-body"><div class="rpt-stat-label">TDS Entries</div><div class="rpt-stat-val" id="g7StatCount">—</div></div>
                             </div>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-orange"><i class="bx bx-store"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-orange"><i class="ph ph-storefront"></i></div>
                                 <div class="rpt-stat-body"><div class="rpt-stat-label">Vendors</div><div class="rpt-stat-val" id="g7StatVendors">—</div></div>
                             </div>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-yellow"><i class="bx bx-rupee"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-yellow"><i class="ph ph-currency-inr"></i></div>
                                 <div class="rpt-stat-body"><div class="rpt-stat-label">Total Base Amount</div><div class="rpt-stat-val" id="g7StatBase">—</div></div>
                             </div>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-dark"><i class="bx bx-minus-circle"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-dark"><i class="ph ph-minus-circle"></i></div>
                                 <div class="rpt-stat-body"><div class="rpt-stat-label">Total TDS Deducted</div><div class="rpt-stat-val" id="g7StatTds">—</div></div>
                             </div>
                         </div>
@@ -150,6 +144,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                     </div>
 
+                    </div><!-- /px-3 -->
                 </div>
                 <?php $this->load->view('common/footer.php'); ?>
             </div>

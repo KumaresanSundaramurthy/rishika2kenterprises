@@ -133,11 +133,11 @@ var VariantPicker = (function ($) {
         // Confirm button
         if (_singleMode) {
             $('#variantPickerConfirm')
-                .html('<i class="bx bx-check me-1"></i>' + t('btn_select_variant', 'Select Variant'))
+                .html('<i class="ph ph-check me-1"></i>' + t('btn_select_variant', 'Select Variant'))
                 .removeClass('btn-success').addClass('btn-primary');
         } else {
             $('#variantPickerConfirm')
-                .html('<i class="bx bx-cart-add me-1"></i>' + t('btn_add_to_bill', 'Add to Bill'))
+                .html('<i class="ph ph-shopping-cart me-1"></i>' + t('btn_add_to_bill', 'Add to Bill'))
                 .removeClass('btn-primary').addClass('btn-success');
         }
 

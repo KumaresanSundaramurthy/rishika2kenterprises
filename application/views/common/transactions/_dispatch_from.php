@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 /**
  * Dispatch From custom dropdown — no wrapper div, caller provides that.
  * Variables expected: $DispatchAddresses (array), $DispatchAddress (default)
@@ -58,7 +58,7 @@ $_trigText = htmlspecialchars(implode(' · ', $_trigParts)) ?: 'Select Address';
              data-city-id="<?php echo (int)($_addr->City  ?? 0); ?>"
              data-city-name="<?php echo htmlspecialchars($_addr->CityText ?? ''); ?>">
             <div class="r2k-dispatch-check">
-                <i class="bx <?php echo $_isSel ? 'bx-check-circle' : 'bx-circle'; ?>"></i>
+                <i class="<?php echo $_isSel ? 'ph ph-check-circle' : 'ph ph-circle'; ?>"></i>
             </div>
             <div class="r2k-dispatch-info">
                 <?php if ($_orgName): ?><div class="r2k-dispatch-org"><?php echo $_orgName; ?></div><?php endif; ?>
@@ -67,12 +67,12 @@ $_trigText = htmlspecialchars(implode(' · ', $_trigParts)) ?: 'Select Address';
                 <?php if ($_cityState): ?><div class="r2k-dispatch-city"><?php echo $_cityState; ?></div><?php endif; ?>
                 <?php if ($_type): ?><span class="r2k-dispatch-badge"><?php echo $_type; ?></span><?php endif; ?>
             </div>
-            <button type="button" class="r2k-dispatch-edit-btn ms-2" title="Edit"><i class="bx bx-edit-alt me-1"></i>Edit</button>
+            <button type="button" class="r2k-dispatch-edit-btn ms-2" title="Edit"><i class="ph ph-note-pencil me-1"></i>Edit</button>
         </div>
         <?php endforeach; ?>
         <div class="r2k-dispatch-divider"></div>
         <div class="r2k-dispatch-add-addr">
-            <i class="bx bx-plus-circle"></i>
+            <i class="ph ph-plus-circle"></i>
             <span>Add Address</span>
         </div>
     </div>

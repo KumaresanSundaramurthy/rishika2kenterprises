@@ -454,7 +454,7 @@ function _plShowSelectModal(matches, custData) {
         // scope
         var scopeColor = pl.Scope === 'All' ? '#696cff' : '#0097a7';
         var scopeText  = pl.Scope === 'All' ? 'All Products' : 'Specific Products';
-        var scopeIcon  = pl.Scope === 'All' ? 'bx-grid-alt' : 'bx-list-check';
+        var scopeIcon  = pl.Scope === 'All' ? 'ph-grid-four' : 'ph-list-checks';
 
         // based on
         var basedOnMap  = { SellingPrice: 'Selling Price', UnitPrice: 'Unit Price', PurchasePrice: 'Purchase Price' };
@@ -463,13 +463,13 @@ function _plShowSelectModal(matches, custData) {
         // assignment
         var assignIcon, assignText;
         if (pl.AssignedToType === 'All') {
-            assignIcon = 'bx-globe'; assignText = 'All Customers';
+            assignIcon = 'ph-globe'; assignText = 'All Customers';
         } else if (pl.AssignedToType === 'Groups') {
             var gCnt = (pl.Assignments || []).filter(function (a) { return a.RefType === 'Group'; }).length;
-            assignIcon = 'bx-group'; assignText = gCnt + ' Customer Group' + (gCnt !== 1 ? 's' : '');
+            assignIcon = 'ph-users-three'; assignText = gCnt + ' Customer Group' + (gCnt !== 1 ? 's' : '');
         } else {
             var cCnt = (pl.Assignments || []).filter(function (a) { return a.RefType === 'Customer'; }).length;
-            assignIcon = 'bx-user-check'; assignText = cCnt + ' Specific Customer' + (cCnt !== 1 ? 's' : '');
+            assignIcon = 'ph-user-check'; assignText = cCnt + ' Specific Customer' + (cCnt !== 1 ? 's' : '');
         }
 
         // validity
@@ -480,7 +480,7 @@ function _plShowSelectModal(matches, custData) {
             var vFrom = _plFmtDate(pl.ValidFrom);
             var vTo   = pl.ValidTo ? _plFmtDate(pl.ValidTo) : '<span style="color:#6c757d;">No expiry</span>';
             validityValue = '<span style="font-size:var(--r2k-text-md);color:#212529;">' + vFrom + '</span>' +
-                            '<i class="bx bx-right-arrow-alt mx-1 text-muted" style="vertical-align:middle;"></i>' +
+                            '<i class="ph ph-arrow-right mx-1 text-muted" style="vertical-align:middle;"></i>' +
                             '<span style="font-size:var(--r2k-text-md);color:#212529;">' + vTo + '</span>';
         }
 
@@ -492,13 +492,13 @@ function _plShowSelectModal(matches, custData) {
                 // Customer's type has a configured discount — show it in green.
                 var dv = disc.DiscountType === 'Amount' ? (cur + ' ' + disc.DiscountValue + ' off') : (disc.DiscountValue + '% off');
                 hlBg = '#f0fdf4'; hlBorder = '#bbf7d0'; hlIconColor = '#16a34a';
-                hlIcon  = 'bx-badge-check';
+                hlIcon  = 'ph-seal-check';
                 hlTitle = 'Your Discount';
                 hlBody  = _plEsc(dv) + ' on ' + _plEsc(basedOnText);
             } else if (disc) {
                 // Matched the customer's type but discount is explicitly 0 (No Discount).
                 hlBg = '#f8f9fa'; hlBorder = '#dee2e6'; hlIconColor = '#6c757d';
-                hlIcon  = 'bx-info-circle';
+                hlIcon  = 'ph-info';
                 hlTitle = 'Discount';
                 hlBody  = 'No discount configured for your customer type';
             } else {
@@ -512,12 +512,12 @@ function _plShowSelectModal(matches, custData) {
                     });
                 if (activeDvList.length) {
                     hlBg = '#fff7ed'; hlBorder = '#fed7aa'; hlIconColor = '#c2410c';
-                    hlIcon  = 'bx-info-circle';
+                    hlIcon  = 'ph-info';
                     hlTitle = 'Discount';
                     hlBody  = _plEsc(activeDvList.join(' · ')) + ' (varies by customer type — none set for your type)';
                 } else {
                     hlBg = '#f8f9fa'; hlBorder = '#dee2e6'; hlIconColor = '#6c757d';
-                    hlIcon  = 'bx-info-circle';
+                    hlIcon  = 'ph-info';
                     hlTitle = 'Discount';
                     hlBody  = 'No discount configured';
                 }
@@ -530,14 +530,14 @@ function _plShowSelectModal(matches, custData) {
             if (applicable.length) {
                 var hasTiers = applicable.some(function (r) { return r.MinQty > 1; });
                 hlBg = '#f0f9ff'; hlBorder = '#bae6fd'; hlIconColor = '#0369a1';
-                hlIcon  = 'bx-list-ul';
+                hlIcon  = 'ph-list-bullets';
                 hlTitle = 'Product Rules';
                 hlBody  = applicable.length + ' rule' + (applicable.length !== 1 ? 's' : '') +
                           ' across ' + prodCnt + ' product' + (prodCnt !== 1 ? 's' : '') +
                           (hasTiers ? ' &mdash; includes qty-based tiers' : '');
             } else {
                 hlBg = '#f8f9fa'; hlBorder = '#dee2e6'; hlIconColor = '#6c757d';
-                hlIcon  = 'bx-info-circle';
+                hlIcon  = 'ph-info';
                 hlTitle = 'Product Rules';
                 hlBody  = 'No product rules configured for your customer type';
             }
@@ -547,12 +547,12 @@ function _plShowSelectModal(matches, custData) {
         var applyBtnStyle, applyBtnText;
         if (isSelected) {
             applyBtnStyle = 'background:#16a34a;border-color:#16a34a;color:#fff;font-size:var(--r2k-text-md);';
-            applyBtnText  = '<i class="bx bx-check me-1"></i>Currently Applied';
+            applyBtnText  = '<i class="ph ph-check me-1"></i>Currently Applied';
         } else {
             applyBtnStyle = isTop
                 ? 'font-size:var(--r2k-text-md);'
                 : 'font-size:var(--r2k-text-md);';
-            applyBtnText  = '<i class="bx bx-check me-1"></i>Apply this Price List';
+            applyBtnText  = '<i class="ph ph-check me-1"></i>Apply this Price List';
         }
         var applyBtnCls = (isSelected || isTop) ? 'btn-primary' : 'btn-outline-primary';
 
@@ -575,25 +575,25 @@ function _plShowSelectModal(matches, custData) {
 
                     // scope
                     h += '<div>';
-                        h += '<div class="vtm-card-label"><i class="bx ' + scopeIcon + ' me-1"></i>Scope</div>';
+                        h += '<div class="vtm-card-label"><i class="ph ' + scopeIcon + ' me-1"></i>Scope</div>';
                         h += '<div style="font-size:var(--r2k-text-82);font-weight:600;color:' + scopeColor + ';">' + _plEsc(scopeText) + '</div>';
                     h += '</div>';
 
                     // based on
                     h += '<div>';
-                        h += '<div class="vtm-card-label"><i class="bx bx-calculator me-1"></i>Based On</div>';
+                        h += '<div class="vtm-card-label"><i class="ph ph-calculator me-1"></i>Based On</div>';
                         h += '<div style="font-size:var(--r2k-text-82);color:#212529;">' + _plEsc(basedOnText) + '</div>';
                     h += '</div>';
 
                     // assigned to
                     h += '<div>';
-                        h += '<div class="vtm-card-label"><i class="bx ' + assignIcon + ' me-1"></i>Assigned To</div>';
+                        h += '<div class="vtm-card-label"><i class="ph ' + assignIcon + ' me-1"></i>Assigned To</div>';
                         h += '<div style="font-size:var(--r2k-text-82);color:#212529;">' + _plEsc(assignText) + '</div>';
                     h += '</div>';
 
                     // validity
                     h += '<div>';
-                        h += '<div class="vtm-card-label"><i class="bx bx-calendar me-1"></i>Valid Period</div>';
+                        h += '<div class="vtm-card-label"><i class="ph ph-calendar-blank me-1"></i>Valid Period</div>';
                         h += '<div>' + validityValue + '</div>';
                     h += '</div>';
 
@@ -601,7 +601,7 @@ function _plShowSelectModal(matches, custData) {
 
                 // highlight block
                 h += '<div style="margin-top:10px;padding:8px 12px;background:' + hlBg + ';border:1px solid ' + hlBorder + ';border-radius:6px;display:flex;align-items:center;gap:8px;">';
-                    h += '<i class="bx ' + hlIcon + '" style="color:' + hlIconColor + ';font-size:1.1rem;flex-shrink:0;"></i>';
+                    h += '<i class="ph ' + hlIcon + '" style="color:' + hlIconColor + ';font-size:1.1rem;flex-shrink:0;"></i>';
                     h += '<div>';
                         h += '<div style="font-size:var(--r2k-text-xs);font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:' + hlIconColor + ';margin-bottom:1px;">' + hlTitle + '</div>';
                         h += '<div style="font-size:var(--r2k-text-82);font-weight:600;color:#212529;">' + hlBody + '</div>';
@@ -672,13 +672,13 @@ function _plShowChip(pl) {
     var h = '';
     if (locked) {
         h += '<span class="pl-active-chip pl-chip-locked" title="Price list is locked during edit" onclick="_plLockedChipClick()">';
-        h += '<i class="bx bx-purchase-tag"></i>';
+        h += '<i class="ph ph-tag"></i>';
         h += '<span>' + pl.Name + '</span>';
-        h += '<i class="bx bx-lock-alt" style="font-size:var(--r2k-text-75);opacity:.55;margin-left:2px;"></i>';
+        h += '<i class="ph ph-lock-simple" style="font-size:var(--r2k-text-75);opacity:.55;margin-left:2px;"></i>';
         h += '</span>';
     } else {
         h += '<span class="pl-active-chip" title="Click to change price list" onclick="_plChangeChipClick()">';
-        h += '<i class="bx bx-purchase-tag"></i>';
+        h += '<i class="ph ph-tag"></i>';
         h += '<span>' + pl.Name + '</span>';
         h += '</span>';
     }
@@ -699,7 +699,7 @@ function _plShowNoneChip() {
     var $wrap = $('#plChipWrap');
     if (!$wrap.length) return;
     var h = '<span class="pl-active-chip pl-chip-none" title="Click to select a price list" onclick="_plChangeChipClick()">';
-    h += '<i class="bx bx-purchase-tag"></i>';
+    h += '<i class="ph ph-tag"></i>';
     h += '<span>No Price List Applied</span>';
     h += '</span>';
     $wrap.html(h).removeClass('d-none');
@@ -750,7 +750,7 @@ function _plMarkRowTinted(rowId, on) {
     if (on) {
         $wrap.addClass('pl-price-tinted');
         if (!$td.find('.pl-row-indicator').length) {
-            $td.append('<div class="pl-row-indicator"><i class="bx bx-purchase-tag-alt"></i> Price List</div>');
+            $td.append('<div class="pl-row-indicator"><i class="ph ph-tag"></i> Price List</div>');
         }
     } else {
         $wrap.removeClass('pl-price-tinted');

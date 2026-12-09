@@ -26,7 +26,7 @@
                 <!-- ── Stats Strip — values populated by JS ──────────────────── -->
                 <div class="apex-stats-strip">
                     <a href="javascript:void(0);" class="apex-stat-item active" data-status="All" data-stat-filter="All" style="--stat-color:#ca8a04">
-                        <div class="apex-stat-icon" style="background:#fef9c3"><i class="bx bxs-store" style="color:#ca8a04"></i></div>
+                        <div class="apex-stat-icon" style="background:#fef9c3"><i class="ph ph-storefront" style="color:#ca8a04"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Total Vendors</div>
                             <div class="apex-stat-bottom">
@@ -36,7 +36,7 @@
                         </div>
                     </a>
                     <a href="javascript:void(0);" class="apex-stat-item" data-status="Active" data-stat-filter="Active" style="--stat-color:#10b981">
-                        <div class="apex-stat-icon" style="background:#dcfce7"><i class="bx bx-check-circle" style="color:#10b981"></i></div>
+                        <div class="apex-stat-icon" style="background:#dcfce7"><i class="ph ph-check-circle" style="color:#10b981"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Active</div>
                             <div class="apex-stat-bottom">
@@ -46,7 +46,7 @@
                         </div>
                     </a>
                     <a href="javascript:void(0);" class="apex-stat-item" data-status="ToCollect" data-stat-filter="ToCollect" style="--stat-color:#3b82f6">
-                        <div class="apex-stat-icon" style="background:#eff6ff"><i class="bx bx-arrow-to-bottom" style="color:#3b82f6"></i></div>
+                        <div class="apex-stat-icon" style="background:#eff6ff"><i class="ph ph-arrow-fat-line-down" style="color:#3b82f6"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">To Collect</div>
                             <div class="apex-stat-bottom">
@@ -56,7 +56,7 @@
                         </div>
                     </a>
                     <a href="javascript:void(0);" class="apex-stat-item" data-status="ToPay" data-stat-filter="ToPay" style="--stat-color:#f97316">
-                        <div class="apex-stat-icon" style="background:#fff7ed"><i class="bx bx-arrow-from-bottom" style="color:#f97316"></i></div>
+                        <div class="apex-stat-icon" style="background:#fff7ed"><i class="ph ph-arrow-fat-line-up" style="color:#f97316"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">To Pay</div>
                             <div class="apex-stat-bottom">
@@ -66,7 +66,7 @@
                         </div>
                     </a>
                     <div class="apex-stat-item" style="--stat-color:#94a3b8;cursor:default;pointer-events:none">
-                        <div class="apex-stat-icon" style="background:#f8fafc"><i class="bx bx-bar-chart-alt-2" style="color:#94a3b8"></i></div>
+                        <div class="apex-stat-icon" style="background:#f8fafc"><i class="ph ph-chart-bar" style="color:#94a3b8"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Combined Stats</div>
                             <div class="apex-stat-bottom" style="gap:8px">
@@ -90,33 +90,33 @@
                         <?php $initIsGroups = ($InitTab ?? 'All') === 'Groups'; ?>
                         <div class="apex-filter-row">
                             <div class="r2k-search-wrap">
-                                <i class="bx bx-search r2k-si"></i>
+                                <i class="ph ph-magnifying-glass r2k-si"></i>
                                 <input type="text" id="SearchDetails" placeholder="<?php echo $initIsGroups ? 'Group name, code, type...' : 'Name, mobile, GSTIN...'; ?>" value="<?php echo htmlspecialchars($InitSearch ?? ''); ?>">
-                                <i class="bx bx-x r2k-clear<?php echo !empty($InitSearch) ? '' : ' d-none'; ?>" id="clearSearch"></i>
+                                <i class="ph ph-x r2k-clear<?php echo !empty($InitSearch) ? '' : ' d-none'; ?>" id="clearSearch"></i>
                             </div>
-                            <a href="javascript:void(0);" id="vendTagFilter" class="apex-filter-btn vend-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>" title="Filter by Tag"><i class="bx bx-purchase-tag me-1"></i>Tag</a>
-                            <a href="javascript:void(0);" id="vendStatusFilterBtn" class="apex-filter-btn vend-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>" title="Filter by Status"><i class="bx bx-toggle-left me-1"></i>Status</a>
+                            <a href="javascript:void(0);" id="vendTagFilter" class="apex-filter-btn vend-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>" title="Filter by Tag"><i class="ph ph-tag me-1"></i>Tag</a>
+                            <a href="javascript:void(0);" id="vendStatusFilterBtn" class="apex-filter-btn vend-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>" title="Filter by Status"><i class="ph ph-toggle-left me-1"></i>Status</a>
                             <?php if ($showUserBtn): ?>
-                            <a href="javascript:void(0);" id="vendUserFilterBtn" class="apex-filter-btn vend-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>" title="Filter by User"><i class="bx bx-user me-1"></i>Updated By</a>
+                            <a href="javascript:void(0);" id="vendUserFilterBtn" class="apex-filter-btn vend-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>" title="Filter by User"><i class="ph ph-user me-1"></i>Updated By</a>
                             <?php endif; ?>
                             <!-- Group-only filters -->
-                            <a href="javascript:void(0);" id="vendGrpTypeFilterBtn" class="apex-filter-btn vgrp-only-ctrl<?php echo $initIsGroups ? '' : ' d-none'; ?>" title="Filter by Group Type"><i class="bx bx-category me-1"></i>Group Type</a>
-                            <a href="javascript:void(0);" id="vendGrpPartyFilterBtn" class="apex-filter-btn vgrp-only-ctrl<?php echo $initIsGroups ? '' : ' d-none'; ?>" title="Filter by Vendor"><i class="bx bx-store me-1"></i>Vendor</a>
+                            <a href="javascript:void(0);" id="vendGrpTypeFilterBtn" class="apex-filter-btn vgrp-only-ctrl<?php echo $initIsGroups ? '' : ' d-none'; ?>" title="Filter by Group Type"><i class="ph ph-squares-four me-1"></i>Group Type</a>
+                            <a href="javascript:void(0);" id="vendGrpPartyFilterBtn" class="apex-filter-btn vgrp-only-ctrl<?php echo $initIsGroups ? '' : ' d-none'; ?>" title="Filter by Vendor"><i class="ph ph-storefront me-1"></i>Vendor</a>
                             <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" class="apex-filter-btn vend-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>" id="btnSyncVendorsCache" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('sync_cache', 'Sync Cache'); ?>"><i class="bx bx-planet"></i></a>
+                            <a href="javascript:void(0);" class="apex-filter-btn vend-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>" id="btnSyncVendorsCache" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('sync_cache', 'Sync Cache'); ?>"><i class="ph ph-cloud-arrow-up"></i></a>
                             <!-- Group-only sync -->
-                            <a href="javascript:void(0);" class="apex-filter-btn vgrp-only-ctrl<?php echo $initIsGroups ? '' : ' d-none'; ?>" id="btnSyncVendorGroupsCache" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('sync_groups_cache', 'Sync Groups Cache'); ?>"><i class="bx bx-planet"></i></a>
-                            <a href="javascript:void(0);" class="apex-filter-btn PageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('page_refresh', 'Page Refresh'); ?>"><i class="bx bx-refresh"></i></a>
+                            <a href="javascript:void(0);" class="apex-filter-btn vgrp-only-ctrl<?php echo $initIsGroups ? '' : ' d-none'; ?>" id="btnSyncVendorGroupsCache" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('sync_groups_cache', 'Sync Groups Cache'); ?>"><i class="ph ph-cloud-arrow-up"></i></a>
+                            <a href="javascript:void(0);" class="apex-filter-btn PageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('page_refresh', 'Page Refresh'); ?>"><i class="ph ph-arrows-clockwise"></i></a>
                             <div class="btn-group d-none vend-only-ctrl" id="ActionsDD-Div">
                                 <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="actionsDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                                    <i class="bx bx-slider-alt"></i>
+                                    <i class="ph ph-sliders"></i>
                                 </button>
                                 <ul class="dropdown-menu dropdown-menu-end r2k-export-menu r2k-actions-menu" aria-labelledby="actionsDropdown">
                                     <?php if (($RoleModuleActions['delete'] ?? 1) != 0): ?>
-                                    <li class="d-none" id="DeleteOption"><a class="dropdown-item text-danger" href="javascript:void(0);" id="btnDelete"><i class="bx bx-trash me-2"></i><?php echo t('delete', 'Delete'); ?></a></li>
+                                    <li class="d-none" id="DeleteOption"><a class="dropdown-item text-danger" href="javascript:void(0);" id="btnDelete"><i class="ph ph-trash me-2"></i><?php echo t('delete', 'Delete'); ?></a></li>
                                     <?php endif; ?>
-                                    <li class="d-none" id="BulkSmsOption"><a class="dropdown-item" href="javascript:void(0);" id="btnBulkSms"><i class="bx bx-message-rounded me-2 text-info"></i><?php echo t('act_send_sms', 'Send SMS'); ?></a></li>
-                                    <li class="d-none" id="BulkEmailOption"><a class="dropdown-item" href="javascript:void(0);" id="btnBulkEmail"><i class="bx bx-envelope me-2 text-primary"></i><?php echo t('act_send_email', 'Send Email'); ?></a></li>
+                                    <li class="d-none" id="BulkSmsOption"><a class="dropdown-item" href="javascript:void(0);" id="btnBulkSms"><i class="ph ph-chat-circle me-2 text-info"></i><?php echo t('act_send_sms', 'Send SMS'); ?></a></li>
+                                    <li class="d-none" id="BulkEmailOption"><a class="dropdown-item" href="javascript:void(0);" id="btnBulkEmail"><i class="ph ph-envelope me-2 text-primary"></i><?php echo t('act_send_email', 'Send Email'); ?></a></li>
                                 </ul>
                             </div>
                             <?php if (($RoleModuleActions['export'] ?? 1) != 0): ?>
@@ -127,13 +127,13 @@
                             <?php if (($RoleModuleActions['create'] ?? 1) != 0): ?>
                             <a href="javascript:void(0);" class="btn btn-primary vend-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>" id="btnCreateVendorHeader"
                                data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_vendor', 'Create Vendor'); ?>">
-                                <i class="bx bx-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
+                                <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
                             </a>
                             <?php endif; ?>
                             <!-- Group-only button -->
                             <button type="button" id="btnNewVendorGroup" class="btn btn-primary vgrp-only-ctrl<?php echo $initIsGroups ? '' : ' d-none'; ?>"
                                     data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_item_group', 'Create Group'); ?>">
-                                <i class="bx bx-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
+                                <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
                             </button>
                         </div>
 
@@ -185,12 +185,12 @@
                                             </th>
                                             <th class="<?php echo $JwtData->GenSettings->SerialNoDisplay == 1 ? '' : 'd-none'; ?>" style="width:44px">#</th>
                                             <th class="vend-name-sortable cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                                <span class="sort-label"><?php echo t('col_vendor', 'Vendor'); ?> <i class="bx bx-sort-alt-2 sort-icon ms-1"></i></span>
+                                                <span class="sort-label"><?php echo t('col_vendor', 'Vendor'); ?> <i class="ph-arrows-down-up sort-icon ms-1"></i></span>
                                             </th>
-                                            <th class="vend-area-sortable cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo t('col_area', 'Area'); ?> <i class="bx bx-sort-alt-2 sort-icon ms-1"></i></th>
+                                            <th class="vend-area-sortable cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo t('col_area', 'Area'); ?> <i class="ph-arrows-down-up sort-icon ms-1"></i></th>
                                             <th><?php echo t('col_mobile', 'Mobile'); ?></th>
                                             <th><?php echo t('col_gstin', 'GSTIN / Company'); ?></th>
-                                            <th class="vend-bal-sortable cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo t('col_balance', 'Balance'); ?> <i class="bx bx-sort-alt-2 sort-icon ms-1"></i></th>
+                                            <th class="vend-bal-sortable cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo t('col_balance', 'Balance'); ?> <i class="ph-arrows-down-up sort-icon ms-1"></i></th>
                                             <th><?php echo t('col_last_updated', 'Last Updated'); ?></th>
                                             <th style="width:80px"><?php echo t('col_actions', 'Actions'); ?></th>
                                         </tr>
@@ -260,7 +260,7 @@
         'triggerId'         => 'vendTagFilter',
         'checkClass'        => 'vend-tag-chk',
         'title'             => 'Tag Filter',
-        'icon'              => 'bx-purchase-tag',
+        'icon'              => 'ph ph-tag',
         'searchPlaceholder' => 'Search tags...',
         'items'             => [],
     ],
@@ -284,7 +284,7 @@
         'triggerId'         => 'vendStatusFilterBtn',
         'checkClass'        => 'vend-status-chk',
         'title'             => 'Status',
-        'icon'              => 'bx-toggle-left',
+        'icon'              => 'ph ph-toggle-left',
         'searchPlaceholder' => 'Search...',
         'items'             => [
             ['value' => '1', 'label' => 'Active'],
@@ -298,7 +298,7 @@
         'triggerId'         => 'vendGrpTypeFilterBtn',
         'checkClass'        => 'vgrp-type-chk',
         'title'             => 'Group Type',
-        'icon'              => 'bx-category',
+        'icon'              => 'ph ph-squares-four',
         'searchPlaceholder' => 'Search types...',
         'items'             => [],
     ],
@@ -307,7 +307,7 @@
     'ColPartyFilterConfig' => [
         'id'    => 'vendGrpPartyFilterBox',
         'title' => 'Filter by Vendor',
-        'icon'  => 'bx-store',
+        'icon'  => 'ph ph-storefront',
     ],
 ]); ?>
 
@@ -320,7 +320,7 @@
             <div class="modal-header py-3 px-4" style="border-bottom:1px solid var(--bs-border-color);flex-wrap:nowrap;overflow:hidden;">
                 <div class="d-flex align-items-center gap-3" style="min-width:0;flex:1 1 0;overflow:hidden;">
                     <div id="vgrpDetailIconWrap" style="width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                        <i class="bx bxs-layer" style="font-size:1.5rem;"></i>
+                        <i class="ph ph-stack" style="font-size:1.5rem;"></i>
                     </div>
                     <div style="min-width:0;overflow:hidden;">
                         <div class="fw-bold" id="vgrpDetailTitle" style="font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Vendor Group</div>
@@ -329,10 +329,10 @@
                 </div>
                 <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:12px;">
                     <button type="button" class="btn btn-sm btn-outline-primary" id="vgrpDetailEditBtn" style="display:none;white-space:nowrap;">
-                        <i class="bx bx-edit me-1"></i>Edit
+                        <i class="ph ph-note-pencil me-1"></i>Edit
                     </button>
                     <button type="button" class="btn btn-sm btn-icon btn-outline-secondary" data-bs-dismiss="modal" aria-label="Close">
-                        <i class="bx bx-x fs-5"></i>
+                        <i class="ph ph-x fs-5"></i>
                     </button>
                 </div>
             </div>
@@ -600,14 +600,14 @@ $(function() {
     // ── Sync vendors to Upstash cache ───────────────────────────────────────
     $(document).on('click', '#btnSyncVendorsCache', function () {
         var $btn = $(this);
-        $btn.find('i').removeClass('bx-planet').addClass('bx-loader-alt bx-spin');
+        $btn.find('i').removeClass('ph-cloud-arrow-up').addClass('ph-spinner-gap ph-spin');
         $.ajax({
             url    : global_services_url + 'api/vendors/syncVendorsCache',
             method : 'POST',
             headers: { Authorization: 'Bearer ' + JwtToken },
             data   : { orgId: JwtData.Org.OrgUID },
             success: function (resp) {
-                $btn.find('i').removeClass('bx-loader-alt bx-spin').addClass('bx-planet');
+                $btn.find('i').removeClass('ph-spinner-gap ph-spin').addClass('ph-cloud-arrow-up');
                 if (resp.Error) {
                     showToastNotification(resp.Message, 'error');
                 } else {
@@ -615,7 +615,7 @@ $(function() {
                 }
             },
             error: function () {
-                $btn.find('i').removeClass('bx-loader-alt bx-spin').addClass('bx-planet');
+                $btn.find('i').removeClass('ph-spinner-gap ph-spin').addClass('ph-cloud-arrow-up');
                 showToastNotification('Sync failed. Please try again.', 'error');
             }
         });
@@ -623,14 +623,14 @@ $(function() {
     // ── Sync vendor groups to Upstash cache ──────────────────────────────────
     $(document).on('click', '#btnSyncVendorGroupsCache', function () {
         var $btn = $(this);
-        $btn.find('i').removeClass('bx-planet').addClass('bx-loader-alt bx-spin');
+        $btn.find('i').removeClass('ph-cloud-arrow-up').addClass('ph-spinner-gap ph-spin');
         $.ajax({
             url    : global_services_url + 'api/vendors/syncVendorGroupsCache',
             method : 'POST',
             headers: { Authorization: 'Bearer ' + JwtToken },
             data   : { orgId: JwtData.Org.OrgUID },
             success: function (resp) {
-                $btn.find('i').removeClass('bx-loader-alt bx-spin').addClass('bx-planet');
+                $btn.find('i').removeClass('ph-spinner-gap ph-spin').addClass('ph-cloud-arrow-up');
                 if (resp.Error) {
                     showToastNotification(resp.Message, 'error');
                 } else {
@@ -638,7 +638,7 @@ $(function() {
                 }
             },
             error: function () {
-                $btn.find('i').removeClass('bx-loader-alt bx-spin').addClass('bx-planet');
+                $btn.find('i').removeClass('ph-spinner-gap ph-spin').addClass('ph-cloud-arrow-up');
                 showToastNotification('Sync failed. Please try again.', 'error');
             }
         });
@@ -823,14 +823,14 @@ $(function() {
         if (nameSortState !== 0) {
             areaSortState = 0; balSortState = 0;
             delete Filter['AreaSorting']; delete Filter['BalanceSorting'];
-            $('.vend-area-sortable .sort-icon, .vend-bal-sortable .sort-icon').removeClass('bx-sort-up bx-sort-down text-primary').addClass('bx-sort-alt-2');
+            $('.vend-area-sortable .sort-icon, .vend-bal-sortable .sort-icon').removeClass('ph-arrow-up ph-arrow-down text-primary').addClass('ph-arrows-down-up');
             $('.vend-area-sortable, .vend-bal-sortable').attr('data-bs-title', 'Click for ascending order');
         }
         var icon = $(this).find('.sort-icon');
-        icon.removeClass('bx-sort-alt-2 bx-sort-up bx-sort-down text-primary');
-        if (nameSortState === 1)      { icon.addClass('bx-sort-up text-primary');   $(this).attr('data-bs-title', 'Click for descending order'); Filter['NameSorting'] = 1; }
-        else if (nameSortState === 2) { icon.addClass('bx-sort-down text-primary'); $(this).attr('data-bs-title', 'Click to remove sorting');   Filter['NameSorting'] = 2; }
-        else                          { icon.addClass('bx-sort-alt-2'); $(this).attr('data-bs-title', 'Click for ascending order'); delete Filter['NameSorting']; }
+        icon.removeClass('ph-arrows-down-up ph-arrow-up ph-arrow-down text-primary');
+        if (nameSortState === 1)      { icon.addClass('ph-arrow-up text-primary');   $(this).attr('data-bs-title', 'Click for descending order'); Filter['NameSorting'] = 1; }
+        else if (nameSortState === 2) { icon.addClass('ph-arrow-down text-primary'); $(this).attr('data-bs-title', 'Click to remove sorting');   Filter['NameSorting'] = 2; }
+        else                          { icon.addClass('ph-arrows-down-up'); $(this).attr('data-bs-title', 'Click for ascending order'); delete Filter['NameSorting']; }
         var _tt = bootstrap.Tooltip.getInstance(this); if (_tt) { _tt.hide(); _tt.dispose(); } new bootstrap.Tooltip(this, { container: 'body', trigger: 'hover' });
         PageNo = 1; getVendorsDetails(PageNo, RowLimit, Filter);
     });
@@ -842,14 +842,14 @@ $(function() {
         if (areaSortState !== 0) {
             nameSortState = 0; balSortState = 0;
             delete Filter['NameSorting']; delete Filter['BalanceSorting'];
-            $('.vend-name-sortable .sort-icon, .vend-bal-sortable .sort-icon').removeClass('bx-sort-up bx-sort-down text-primary').addClass('bx-sort-alt-2');
+            $('.vend-name-sortable .sort-icon, .vend-bal-sortable .sort-icon').removeClass('ph-arrow-up ph-arrow-down text-primary').addClass('ph-arrows-down-up');
             $('.vend-name-sortable, .vend-bal-sortable').attr('data-bs-title', 'Click for ascending order');
         }
         var icon = $(this).find('.sort-icon');
-        icon.removeClass('bx-sort-alt-2 bx-sort-up bx-sort-down text-primary');
-        if (areaSortState === 1)      { icon.addClass('bx-sort-up text-primary');   $(this).attr('data-bs-title', 'Click for descending order'); Filter['AreaSorting'] = 1; }
-        else if (areaSortState === 2) { icon.addClass('bx-sort-down text-primary'); $(this).attr('data-bs-title', 'Click to remove sorting');   Filter['AreaSorting'] = 2; }
-        else                          { icon.addClass('bx-sort-alt-2'); $(this).attr('data-bs-title', 'Click for ascending order'); delete Filter['AreaSorting']; }
+        icon.removeClass('ph-arrows-down-up ph-arrow-up ph-arrow-down text-primary');
+        if (areaSortState === 1)      { icon.addClass('ph-arrow-up text-primary');   $(this).attr('data-bs-title', 'Click for descending order'); Filter['AreaSorting'] = 1; }
+        else if (areaSortState === 2) { icon.addClass('ph-arrow-down text-primary'); $(this).attr('data-bs-title', 'Click to remove sorting');   Filter['AreaSorting'] = 2; }
+        else                          { icon.addClass('ph-arrows-down-up'); $(this).attr('data-bs-title', 'Click for ascending order'); delete Filter['AreaSorting']; }
         var _tt = bootstrap.Tooltip.getInstance(this); if (_tt) { _tt.hide(); _tt.dispose(); } new bootstrap.Tooltip(this, { container: 'body', trigger: 'hover' });
         PageNo = 1; getVendorsDetails(PageNo, RowLimit, Filter);
     });
@@ -861,14 +861,14 @@ $(function() {
         if (balSortState !== 0) {
             nameSortState = 0; areaSortState = 0;
             delete Filter['NameSorting']; delete Filter['AreaSorting'];
-            $('.vend-name-sortable .sort-icon, .vend-area-sortable .sort-icon').removeClass('bx-sort-up bx-sort-down text-primary').addClass('bx-sort-alt-2');
+            $('.vend-name-sortable .sort-icon, .vend-area-sortable .sort-icon').removeClass('ph-arrow-up ph-arrow-down text-primary').addClass('ph-arrows-down-up');
             $('.vend-name-sortable, .vend-area-sortable').attr('data-bs-title', 'Click for ascending order');
         }
         var icon = $(this).find('.sort-icon');
-        icon.removeClass('bx-sort-alt-2 bx-sort-up bx-sort-down text-primary');
-        if (balSortState === 1)      { icon.addClass('bx-sort-up text-primary');   $(this).attr('data-bs-title', 'Click for descending order'); Filter['BalanceSorting'] = 1; }
-        else if (balSortState === 2) { icon.addClass('bx-sort-down text-primary'); $(this).attr('data-bs-title', 'Click to remove sorting');   Filter['BalanceSorting'] = 2; }
-        else                         { icon.addClass('bx-sort-alt-2'); $(this).attr('data-bs-title', 'Click for ascending order'); delete Filter['BalanceSorting']; }
+        icon.removeClass('ph-arrows-down-up ph-arrow-up ph-arrow-down text-primary');
+        if (balSortState === 1)      { icon.addClass('ph-arrow-up text-primary');   $(this).attr('data-bs-title', 'Click for descending order'); Filter['BalanceSorting'] = 1; }
+        else if (balSortState === 2) { icon.addClass('ph-arrow-down text-primary'); $(this).attr('data-bs-title', 'Click to remove sorting');   Filter['BalanceSorting'] = 2; }
+        else                         { icon.addClass('ph-arrows-down-up'); $(this).attr('data-bs-title', 'Click for ascending order'); delete Filter['BalanceSorting']; }
         var _tt = bootstrap.Tooltip.getInstance(this); if (_tt) { _tt.hide(); _tt.dispose(); } new bootstrap.Tooltip(this, { container: 'body', trigger: 'hover' });
         PageNo = 1; getVendorsDetails(PageNo, RowLimit, Filter);
     });
@@ -1347,7 +1347,7 @@ $(function() {
         var html = '<div class="p-3 p-md-4"><div class="row g-4"><div class="col-md-7">';
 
         html += '<div class="d-flex align-items-center justify-content-end mb-3">'
-             + '<span class="text-muted" style="font-size:.74rem;"><i class="bx bx-time-five me-1"></i>' + actTxt + '</span></div>';
+             + '<span class="text-muted" style="font-size:.74rem;"><i class="ph ph-clock me-1"></i>' + actTxt + '</span></div>';
 
         /* contact card */
         var cRows = '';
@@ -1355,7 +1355,7 @@ $(function() {
             var waNum = (ccode + mobile).replace(/[^0-9]/g, '');
             cRows += '<div class="col-sm-6"><div class="text-muted mb-1" style="font-size:var(--r2k-text-sm);">Mobile</div>'
                 + '<div class="fw-semibold">' + (ccode ? '<span class="text-muted">' + _vpEsc(ccode) + '</span> ' : '') + _vpEsc(mobile)
-                + ' <a href="https://wa.me/' + waNum + '?text=Hi" target="_blank" class="ms-1 text-success" title="WhatsApp"><i class="bx bxl-whatsapp"></i></a>'
+                + ' <a href="https://wa.me/' + waNum + '?text=Hi" target="_blank" class="ms-1 text-success" title="WhatsApp"><i class="ph ph-whatsapp-logo"></i></a>'
                 + '</div></div>';
         }
         if (email) { cRows += '<div class="col-sm-6"><div class="text-muted mb-1" style="font-size:var(--r2k-text-sm);">Email</div><div class="fw-semibold text-truncate">' + _vpEsc(email) + '</div></div>'; }
@@ -1363,7 +1363,7 @@ $(function() {
         if (vend.Area)          { cRows += '<div class="col-sm-6"><div class="text-muted mb-1" style="font-size:var(--r2k-text-sm);">Area</div><div>' + _vpEsc(vend.Area) + '</div></div>'; }
         if (vend.ContactPerson) { cRows += '<div class="col-sm-6"><div class="text-muted mb-1" style="font-size:var(--r2k-text-sm);">Contact Person</div><div>' + _vpEsc(vend.ContactPerson) + '</div></div>'; }
         html += '<div class="card border shadow-none mb-3"><div class="card-header py-2 px-3 bg-light d-flex align-items-center gap-2">'
-             + '<i class="bx bx-store text-warning"></i><span class="fw-semibold" style="font-size:var(--r2k-text-82);">CONTACT INFORMATION</span></div>'
+             + '<i class="ph ph-storefront text-warning"></i><span class="fw-semibold" style="font-size:var(--r2k-text-82);">CONTACT INFORMATION</span></div>'
              + '<div class="card-body p-3"><div class="row g-2" style="font-size:.83rem;">' + cRows + '</div></div></div>';
 
         /* GST & Financial card */
@@ -1377,7 +1377,7 @@ $(function() {
                 + ' <span class="badge bg-label-secondary ms-1" style="font-size:var(--r2k-text-65);">' + (obType === 'Credit' ? 'To Pay' : 'Advance') + '</span></div></div>';
         }
         html += '<div class="card border shadow-none mb-3"><div class="card-header py-2 px-3 bg-light d-flex align-items-center gap-2">'
-             + '<i class="bx bx-buildings text-warning"></i><span class="fw-semibold" style="font-size:var(--r2k-text-82);">GST & FINANCIAL</span></div>'
+             + '<i class="ph ph-buildings text-warning"></i><span class="fw-semibold" style="font-size:var(--r2k-text-82);">GST & FINANCIAL</span></div>'
              + '<div class="card-body p-3"><div class="row g-2" style="font-size:.83rem;">' + gRows + '</div></div></div>';
 
         /* Address card */
@@ -1386,17 +1386,17 @@ $(function() {
             if (billing) { var bp = [billing.Line1,billing.Line2,billing.CityText,billing.StateText,billing.Pincode].filter(Boolean); aRows += '<div class="col-sm-6"><div class="text-muted mb-1" style="font-size:var(--r2k-text-sm);">Billing Address</div><div>' + _vpEsc(bp.join(', ')) + '</div></div>'; }
             if (ship)    { var sp = [ship.Line1,ship.Line2,ship.CityText,ship.StateText,ship.Pincode].filter(Boolean); aRows += '<div class="col-sm-6"><div class="text-muted mb-1" style="font-size:var(--r2k-text-sm);">Shipping Address</div><div>' + _vpEsc(sp.join(', ')) + '</div></div>'; }
             html += '<div class="card border shadow-none mb-3"><div class="card-header py-2 px-3 bg-light d-flex align-items-center gap-2">'
-                 + '<i class="bx bx-map text-danger"></i><span class="fw-semibold" style="font-size:var(--r2k-text-82);">ADDRESS</span></div>'
+                 + '<i class="ph ph-map-pin text-danger"></i><span class="fw-semibold" style="font-size:var(--r2k-text-82);">ADDRESS</span></div>'
                  + '<div class="card-body p-3"><div class="row g-3" style="font-size:var(--r2k-text-82);">' + aRows + '</div></div></div>';
         }
 
         /* Tags, type, group badges */
         var bdgs = '';
-        if (vend.VendorTypeName)       { bdgs += '<span class="badge bg-label-warning"><i class="bx bx-store me-1"></i>' + _vpEsc(vend.VendorTypeName) + '</span>'; }
-        if (grp && grp.GroupName)      { bdgs += '<span class="badge bg-label-info"><i class="bx bxs-group me-1"></i>' + _vpEsc(grp.GroupName) + '</span>'; }
+        if (vend.VendorTypeName)       { bdgs += '<span class="badge bg-label-warning"><i class="ph ph-storefront me-1"></i>' + _vpEsc(vend.VendorTypeName) + '</span>'; }
+        if (grp && grp.GroupName)      { bdgs += '<span class="badge bg-label-info"><i class="ph ph-users-three me-1"></i>' + _vpEsc(grp.GroupName) + '</span>'; }
         tags.forEach(function(t) { bdgs += '<span class="badge bg-label-secondary">' + _vpEsc(t) + '</span>'; });
         if (bdgs) { html += '<div class="d-flex flex-wrap gap-2 align-items-center">' + bdgs + '</div>'; }
-        if (vend.Notes) { html += '<div class="mt-3 p-3 rounded" style="background:#fffbe6;border:1px solid #ffe58f;font-size:var(--r2k-text-82);"><i class="bx bx-info-circle text-warning me-1"></i>' + _vpEsc(vend.Notes).replace(/\n/g,'<br>') + '</div>'; }
+        if (vend.Notes) { html += '<div class="mt-3 p-3 rounded" style="background:#fffbe6;border:1px solid #ffe58f;font-size:var(--r2k-text-82);"><i class="ph ph-info text-warning me-1"></i>' + _vpEsc(vend.Notes).replace(/\n/g,'<br>') + '</div>'; }
 
         html += '</div>'; /* col-md-7 */
 
@@ -1406,15 +1406,15 @@ $(function() {
         var bCls  = cBal === 0 ? 'secondary' : (cType === 'Credit' ? 'danger' : 'success');
         var bLbl  = cBal === 0 ? 'No Balance' : (cType === 'Credit' ? 'To Pay' : 'Advance Paid');
         var kpis  = [
-            { label: 'Outstanding',     value: cur + ' ' + _vpFmtNum(cBal),                  icon: 'bx-wallet',       color: bCls,     sub: bLbl },
-            { label: 'Total Purchased', value: cur + ' ' + _vpFmtNum(d.TotalPurchased || 0), icon: 'bx-package',      color: 'primary', sub: 'Lifetime' },
-            { label: 'Total Paid',      value: cur + ' ' + _vpFmtNum(d.TotalPaid     || 0),  icon: 'bx-up-arrow-alt', color: 'success', sub: 'Payments out' },
-            { label: 'Total Returns',   value: cur + ' ' + _vpFmtNum(d.TotalReturned || 0),  icon: 'bx-undo',         color: 'warning', sub: 'Purchase returns' },
+            { label: 'Outstanding',     value: cur + ' ' + _vpFmtNum(cBal),                  icon: 'ph ph-wallet',                color: bCls,     sub: bLbl },
+            { label: 'Total Purchased', value: cur + ' ' + _vpFmtNum(d.TotalPurchased || 0), icon: 'ph ph-package',               color: 'primary', sub: 'Lifetime' },
+            { label: 'Total Paid',      value: cur + ' ' + _vpFmtNum(d.TotalPaid     || 0),  icon: 'ph ph-arrow-up',              color: 'success', sub: 'Payments out' },
+            { label: 'Total Returns',   value: cur + ' ' + _vpFmtNum(d.TotalReturned || 0),  icon: 'ph ph-arrow-counter-clockwise', color: 'warning', sub: 'Purchase returns' },
         ];
         html += '<div class="col-md-5"><div class="row g-2 mb-3">';
         kpis.forEach(function(k) {
             html += '<div class="col-6"><div class="card border shadow-none h-100"><div class="card-body p-3">'
-                + '<div class="d-flex align-items-center gap-2 mb-1"><div class="avatar avatar-xs"><span class="avatar-initial rounded bg-label-' + k.color + '"><i class="bx ' + k.icon + '" style="font-size:var(--r2k-text-90);"></i></span></div>'
+                + '<div class="d-flex align-items-center gap-2 mb-1"><div class="avatar avatar-xs"><span class="avatar-initial rounded bg-label-' + k.color + '"><i class="' + k.icon + '" style="font-size:var(--r2k-text-90);"></i></span></div>'
                 + '<span class="text-muted" style="font-size:var(--r2k-text-sm);">' + k.label + '</span></div>'
                 + '<div class="fw-bold text-' + k.color + '" style="font-size:.92rem;">' + k.value + '</div>'
                 + '<div class="text-muted" style="font-size:var(--r2k-text-70);">' + k.sub + '</div></div></div></div>';
@@ -1423,11 +1423,11 @@ $(function() {
 
         /* 6-month chart */
         html += '<div class="card border shadow-none"><div class="card-header py-2 px-3 bg-light d-flex align-items-center gap-2">'
-             + '<i class="bx bx-bar-chart-alt-2 text-warning"></i>'
+             + '<i class="ph ph-chart-bar text-warning"></i>'
              + '<span class="fw-semibold" style="font-size:var(--r2k-text-82);">PURCHASES — LAST 6 MONTHS</span>'
              + '</div><div class="card-body p-3">';
         if (!monthly.length) {
-            html += '<div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted" style="font-size:var(--r2k-text-82);"><i class="bx bx-bar-chart-alt fs-3 mb-1"></i>No purchase data in this period</div>';
+            html += '<div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted" style="font-size:var(--r2k-text-82);"><i class="ph ph-chart-bar fs-3 mb-1"></i>No purchase data in this period</div>';
         } else {
             var maxV = Math.max.apply(null, monthly.map(function(r){ return parseFloat(r.Total || 0); })) || 1;
             html += '<div class="d-flex align-items-flex-end gap-1 justify-content-between" style="height:100px;">';
@@ -1471,15 +1471,15 @@ $(function() {
 
             html += '<div class="accordion-item border mb-2 rounded overflow-hidden"><div class="cp-tx-acc-header"><h2 class="accordion-header flex-grow-1">';
             html += '<button class="accordion-button ' + (isOpen ? '' : 'collapsed') + ' py-2 px-3" type="button" data-bs-toggle="collapse" data-bs-target="#' + cid + '" style="font-size:var(--r2k-text-85);font-weight:600;">'
-                + '<i class="bx ' + _vpEsc(mod.icon || '') + ' me-2 text-warning"></i>' + _vpEsc(mod.label || '')
+                + '<i class="' + _vpEsc(mod.icon || '') + ' me-2 text-warning"></i>' + _vpEsc(mod.label || '')
                 + (rows.length ? ' <span class="badge bg-label-warning ms-2">' + rows.length + '</span>' : '')
                 + '<span class="ms-auto me-2 text-muted fw-normal" style="font-size:var(--r2k-text-sm);">' + (rows.length ? 'Recent ' + rows.length : 'No records') + '</span>'
                 + '</button></h2>';
-            if (createUrl) { html += '<a href="javascript:void(0);" class="btn btn-sm btn-outline-warning vp-tx-new-btn cp-tx-new-btn" data-route="' + _vpEsc(createUrl) + '" title="Create ' + _vpEsc(mod.label || '') + '"><i class="bx bx-plus me-1"></i>New</a>'; }
+            if (createUrl) { html += '<a href="javascript:void(0);" class="btn btn-sm btn-outline-warning vp-tx-new-btn cp-tx-new-btn" data-route="' + _vpEsc(createUrl) + '" title="Create ' + _vpEsc(mod.label || '') + '"><i class="ph ph-plus me-1"></i>New</a>'; }
             html += '</div>';
             html += '<div id="' + cid + '" class="accordion-collapse collapse ' + (isOpen ? 'show' : '') + '"><div class="accordion-body p-0">';
             if (!rows.length) {
-                html += '<div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted" style="font-size:var(--r2k-text-82);"><i class="bx bx-package fs-2 mb-1 opacity-50"></i>No ' + _vpEsc((mod.label || '').toLowerCase()) + ' found for this vendor.</div>';
+                html += '<div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted" style="font-size:var(--r2k-text-82);"><i class="ph ph-package fs-2 mb-1 opacity-50"></i>No ' + _vpEsc((mod.label || '').toLowerCase()) + ' found for this vendor.</div>';
             } else {
                 html += '<div class="table-responsive"><table class="table table-sm table-hover mb-0" style="font-size:var(--r2k-text-82);">'
                     + '<thead class="table-light"><tr><th class="px-3">Ref No</th><th>Date</th><th class="text-end">Amount</th><th class="text-end">Balance</th><th>Status</th></tr></thead><tbody>';
@@ -1494,7 +1494,7 @@ $(function() {
                         + '<td><span class="badge bg-label-' + bc + '">' + _vpEsc(st) + '</span></td></tr>';
                 });
                 html += '</tbody></table></div>';
-                if (modRoutes[mUID]) { html += '<div class="px-3 py-2 border-top text-end"><a href="' + global_base_url + modRoutes[mUID] + '?party=' + vendUID + '" class="text-warning" style="font-size:var(--r2k-text-78);" target="_blank">View all ' + _vpEsc((mod.label || '').toLowerCase()) + ' <i class="bx bx-link-external ms-1"></i></a></div>'; }
+                if (modRoutes[mUID]) { html += '<div class="px-3 py-2 border-top text-end"><a href="' + global_base_url + modRoutes[mUID] + '?party=' + vendUID + '" class="text-warning" style="font-size:var(--r2k-text-78);" target="_blank">View all ' + _vpEsc((mod.label || '').toLowerCase()) + ' <i class="ph ph-arrow-square-out ms-1"></i></a></div>'; }
             }
             html += '</div></div></div>';
         });
@@ -1533,8 +1533,8 @@ $(function() {
         var html = '<div class="px-3 pt-3 d-flex align-items-end gap-2 flex-wrap" id="vpStmtControls">'
             + '<div><label class="form-label mb-1 cp-stmt-label">From Date</label><input type="text" id="vpStmtFrom" class="form-control form-control-sm cp-stmt-input" placeholder="Select date" readonly></div>'
             + '<div><label class="form-label mb-1 cp-stmt-label">To Date</label><input type="text" id="vpStmtTo" class="form-control form-control-sm cp-stmt-input" placeholder="Select date" readonly></div>'
-            + '<button type="button" class="btn btn-sm btn-warning cp-stmt-btn" id="vpStmtApplyBtn"><i class="bx bx-filter-alt me-1"></i>Apply</button>'
-            + '<button type="button" class="btn btn-sm btn-outline-secondary ms-auto cp-stmt-btn" id="vpStmtPrintBtn"><i class="bx bx-printer me-1"></i>Print</button>'
+            + '<button type="button" class="btn btn-sm btn-warning cp-stmt-btn" id="vpStmtApplyBtn"><i class="ph ph-funnel me-1"></i>Apply</button>'
+            + '<button type="button" class="btn btn-sm btn-outline-secondary ms-auto cp-stmt-btn" id="vpStmtPrintBtn"><i class="ph ph-printer me-1"></i>Print</button>'
             + '</div>';
         html += '<div class="p-3" id="vpStmtPrintArea">';
         html += '<div class="stmt-header"><div class="stmt-header-left">';
@@ -1588,10 +1588,10 @@ $(function() {
     function _renderVPNotes(d) {
         var notes = d.Notes || [];
         var html  = '<div class="p-3 p-md-4"><div class="mb-4"><div id="vpNoteEditor" class="cp-note-quill-wrap"></div>'
-            + '<div class="d-flex justify-content-end mt-2"><button type="button" class="btn btn-sm btn-warning" id="vpNoteSaveBtn"><i class="bx bx-save me-1"></i>Save Note</button></div></div>'
+            + '<div class="d-flex justify-content-end mt-2"><button type="button" class="btn btn-sm btn-warning" id="vpNoteSaveBtn"><i class="ph ph-floppy-disk me-1"></i>Save Note</button></div></div>'
             + '<div id="vpNotesList">';
         if (!notes.length) {
-            html += '<div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted" id="vpNotesEmpty"><i class="bx bx-note fs-2 mb-2"></i><span>No notes yet. Add the first one above.</span></div>';
+            html += '<div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted" id="vpNotesEmpty"><i class="ph ph-note fs-2 mb-2"></i><span>No notes yet. Add the first one above.</span></div>';
         } else {
             notes.forEach(function(n) {
                 var author  = _vpEsc(((n.FirstName || '') + ' ' + (n.LastName || '')).trim() || 'Unknown');
@@ -1700,12 +1700,12 @@ $(function() {
                         _loadVPTab('notes');
                     } else {
                         showToastNotification(res && res.Message ? res.Message : 'Failed to save note.', 'error');
-                        $btn.prop('disabled', false).html('<i class="bx bx-save me-1"></i>Save Note');
+                        $btn.prop('disabled', false).html('<i class="ph ph-floppy-disk me-1"></i>Save Note');
                     }
                 },
                 error  : function () {
                     showToastNotification('Error saving note.', 'error');
-                    $btn.prop('disabled', false).html('<i class="bx bx-save me-1"></i>Save Note');
+                    $btn.prop('disabled', false).html('<i class="ph ph-floppy-disk me-1"></i>Save Note');
                 },
                 complete: function () { ajaxLoading(1); }
             });

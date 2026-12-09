@@ -1,4 +1,4 @@
-// ── Pro Forma Invoices list — module-specific JS ──────────────────────────────
+﻿// ── Pro Forma Invoices list — module-specific JS ──────────────────────────────
 // Shared utilities (debounce, initTooltips, generatePagination, timeAgo) are in common/core files
 
 // ── Select-all (Pattern 3) state ────────────────────────────────────────────
@@ -53,8 +53,8 @@ var _pfBadgeClass = {
     Expired: 'trans-badge-Expired', Cancelled: 'trans-badge-Cancelled'
 };
 var _pfStatusIcon = {
-    Draft: 'bx-pencil', Sent: 'bx-send', Converted: 'bx-transfer-alt',
-    Expired: 'bx-calendar-x', Cancelled: 'bx-x-circle'
+    Draft: 'ph ph-note-pencil', Sent: 'ph ph-paper-plane-tilt', Converted: 'ph ph-arrows-left-right',
+    Expired: 'ph ph-calendar-x', Cancelled: 'ph ph-x-circle'
 };
 var _pfTerminal = { Cancelled: true, Converted: true };
 
@@ -67,10 +67,10 @@ function _buildPfHtml(rows, offset) {
     if (!rows || !rows.length) {
         return '<tr class="r2k-empty-row"><td colspan="9">' +
             '<div class="r2k-list-empty"><div class="r2k-list-empty-inner">' +
-            '<div class="r2k-empty-icon icon-primary"><i class="bx bx-file-blank"></i></div>' +
+            '<div class="r2k-empty-icon icon-primary"><i class="ph ph-file"></i></div>' +
             '<div class="r2k-empty-title">No pro forma invoices yet</div>' +
             '<div class="r2k-empty-sub">Send a pro forma invoice to quote a customer before confirming an order.</div>' +
-            '<a href="' + global_base_url + 'proforma/create" class="btn btn-primary px-4"><i class="bx bx-plus me-1"></i> Create Pro Forma</a>' +
+            '<a href="' + global_base_url + 'proforma/create" class="btn btn-primary px-4"><i class="ph ph-plus me-1"></i> Create Pro Forma</a>' +
             '</div></div></td></tr>';
     }
 
@@ -86,7 +86,7 @@ function _buildPfHtml(rows, offset) {
         var isDraft    = status === 'Draft';
         var isTerminal = !!_pfTerminal[status];
         var badgeClass = _pfBadgeClass[status] || 'trans-badge-Draft';
-        var icon       = _pfStatusIcon[status]  || 'bx-pencil';
+        var icon       = _pfStatusIcon[status]  || 'ph ph-note-pencil';
 
         /* Due class for Valid Until */
         var dueClass = 'trans-due-normal';
@@ -129,7 +129,7 @@ function _buildPfHtml(rows, offset) {
         /* PF # */
         html += '<td>';
         if (isDraft || !r.UniqueNumber) {
-            html += '<span class="trans-doc-draft"><i class="bx bx-pencil me-1" style="font-size:var(--r2k-text-md);"></i>Draft</span>';
+            html += '<span class="trans-doc-draft"><i class="ph ph-note-pencil me-1" style="font-size:var(--r2k-text-md);"></i>Draft</span>';
             if (r.TransDate) {
                 html += '<div class="text-muted" style="font-size:var(--r2k-text-sm);">' + _pfEsc(r.TransDate) + '</div>';
             }
@@ -150,7 +150,7 @@ function _buildPfHtml(rows, offset) {
                         ' data-url="/transactions/getAttachments"' +
                         ' data-module-uid="' + parseInt(r.ModuleUID, 10) + '"' +
                         ' title="' + parseInt(r.AttachmentCount, 10) + ' attachment(s)"' +
-                        ' style="font-size:var(--r2k-text-82);line-height:1;color:#0d6efd;"><i class="bx bx-paperclip"></i></button>';
+                        ' style="font-size:var(--r2k-text-82);line-height:1;color:#0d6efd;"><i class="ph ph-paperclip"></i></button>';
             }
             html += '</div>';
         }
@@ -167,7 +167,7 @@ function _buildPfHtml(rows, offset) {
 
         /* Status badge */
         html += '<td><span class="trans-badge ' + badgeClass + '">' +
-                '<i class="bx ' + icon + '" style="font-size:var(--r2k-text-md);"></i> ' + _pfEsc(status) + '</span></td>';
+                '<i class="' + icon + '" style="font-size:var(--r2k-text-md);"></i> ' + _pfEsc(status) + '</span></td>';
 
         /* Customer */
         var initials = _pfPartyInitials(r.PartyName || '');
@@ -175,7 +175,7 @@ function _buildPfHtml(rows, offset) {
         html += '<div class="trans-party-avatar" style="background:var(--r2k-avatar-bg);color:var(--r2k-avatar-fg);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:var(--r2k-text-sm);font-weight:600;flex-shrink:0;">' + initials + '</div>';
         html += '<div><div class="trans-party-name">' + pName + '</div>';
         if (r.PartyArea) {
-            html += '<div style="font-size:var(--r2k-text-70);color:#888;margin-top:1px;"><i class="bx bx-map" style="font-size:var(--r2k-text-sm);"></i> ' + _pfEsc(r.PartyArea) + '</div>';
+            html += '<div style="font-size:var(--r2k-text-70);color:#888;margin-top:1px;"><i class="ph ph-map-pin" style="font-size:var(--r2k-text-sm);"></i> ' + _pfEsc(r.PartyArea) + '</div>';
         }
         if (hasMob) {
             html += '<div class="trans-party-mobile" style="font-size:var(--r2k-text-sm);color:#666;margin-top:1px;">' + (cc ? cc + ' ' : '') + mobile + '</div>';
@@ -184,12 +184,12 @@ function _buildPfHtml(rows, offset) {
         if (hasMob || hasEmail) {
             html += '<div class="inv-contact-icons">';
             if (hasMob) {
-                html += '<a href="javascript:void(0)" class="wa inv-wa-link" data-wa-url="https://wa.me/' + waNum + '?text=' + waMsg + '" data-bs-toggle="tooltip" data-bs-trigger="hover" title="WhatsApp"><i class="bx bxl-whatsapp"></i></a>';
+                html += '<a href="javascript:void(0)" class="wa inv-wa-link" data-wa-url="https://wa.me/' + waNum + '?text=' + waMsg + '" data-bs-toggle="tooltip" data-bs-trigger="hover" title="WhatsApp"><i class="ph ph-whatsapp-logo"></i></a>';
                 html += '<button class="comm-send-single sms" data-commtype="SMS" data-recipienttype="Customer"' +
                         ' data-uid="' + parseInt(r.PartyUID, 10) + '"' +
                         ' data-name="' + pName + '" data-mobile="' + mobile + '" data-email="' + email + '"' +
                         ' data-module-uid="' + parseInt(r.ModuleUID, 10) + '"' +
-                        ' data-bs-toggle="tooltip" data-bs-trigger="hover" title="Send SMS"><i class="bx bx-message-dots"></i></button>';
+                        ' data-bs-toggle="tooltip" data-bs-trigger="hover" title="Send SMS"><i class="ph ph-chat-dots"></i></button>';
             }
             if (hasEmail) {
                 html += '<button class="comm-send-single em" data-commtype="Email" data-recipienttype="Customer"' +
@@ -197,7 +197,7 @@ function _buildPfHtml(rows, offset) {
                         ' data-trans-uid="' + parseInt(r.TransUID, 10) + '"' +
                         ' data-name="' + pName + '" data-mobile="' + mobile + '" data-email="' + email + '"' +
                         ' data-module-uid="' + parseInt(r.ModuleUID, 10) + '"' +
-                        ' data-bs-toggle="tooltip" data-bs-trigger="hover" title="Send Email"><i class="bx bx-envelope"></i></button>';
+                        ' data-bs-toggle="tooltip" data-bs-trigger="hover" title="Send Email"><i class="ph ph-envelope"></i></button>';
             }
             html += '</div>';
         }
@@ -222,49 +222,49 @@ function _buildPfHtml(rows, offset) {
         /* Actions */
         html += '<td style="width:50px"><div class="d-flex align-items-center justify-content-end gap-1">';
         if (!isTerminal) {
-            html += '<a class="btn btn-icon btn-sm text-warning" href="/proforma/' + parseInt(r.TransUID, 10) + '/edit" title="Edit"><i class="bx bx-edit"></i></a>';
+            html += '<a class="btn btn-icon btn-sm text-warning" href="/proforma/' + parseInt(r.TransUID, 10) + '/edit" title="Edit"><i class="ph ph-note-pencil"></i></a>';
         }
-        html += '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bx bx-dots-vertical-rounded fs-5"></i></button>';
+        html += '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-dots-three-vertical fs-5"></i></button>';
         html += '<ul class="dropdown-menu dropdown-menu-end r2k-action-menu">';
         if (!isDraft) {
-            html += '<li><button class="dropdown-item a4PrintTransaction" data-uid="' + parseInt(r.TransUID, 10) + '" data-module="' + parseInt(r.ModuleUID, 10) + '"><i class="bx bx-printer me-2 text-primary"></i>Print / Download</button></li>';
-            html += '<li><button class="dropdown-item downloadPdfTransaction" data-uid="' + parseInt(r.TransUID, 10) + '" data-module="' + parseInt(r.ModuleUID, 10) + '"><i class="bx bx-download me-2 text-success"></i>Download PDF</button></li>';
-            html += '<li><button class="dropdown-item thermalPrintTransaction" data-uid="' + parseInt(r.TransUID, 10) + '" data-module="' + parseInt(r.ModuleUID, 10) + '"><i class="bx bx-receipt me-2 text-dark"></i>Thermal Print</button></li>';
+            html += '<li><button class="dropdown-item a4PrintTransaction" data-uid="' + parseInt(r.TransUID, 10) + '" data-module="' + parseInt(r.ModuleUID, 10) + '"><i class="ph ph-printer me-2 text-primary"></i>Print / Download</button></li>';
+            html += '<li><button class="dropdown-item downloadPdfTransaction" data-uid="' + parseInt(r.TransUID, 10) + '" data-module="' + parseInt(r.ModuleUID, 10) + '"><i class="ph ph-download me-2 text-success"></i>Download PDF</button></li>';
+            html += '<li><button class="dropdown-item thermalPrintTransaction" data-uid="' + parseInt(r.TransUID, 10) + '" data-module="' + parseInt(r.ModuleUID, 10) + '"><i class="ph ph-receipt me-2 text-dark"></i>Thermal Print</button></li>';
             html += '<li><hr class="dropdown-divider my-1"></li>';
         }
         if (status === 'Draft') {
-            html += '<li><button class="dropdown-item pf-status-update" data-uid="' + parseInt(r.TransUID, 10) + '" data-num="' + docNum + '" data-status="Sent"><i class="bx bx-send me-2 text-primary"></i>Send Pro Forma</button></li>';
+            html += '<li><button class="dropdown-item pf-status-update" data-uid="' + parseInt(r.TransUID, 10) + '" data-num="' + docNum + '" data-status="Sent"><i class="ph ph-paper-plane-tilt me-2 text-primary"></i>Send Pro Forma</button></li>';
         }
         if (status === 'Sent') {
-            html += '<li><button class="dropdown-item convertPFToInvoice" data-uid="' + parseInt(r.TransUID, 10) + '" data-num="' + docNum + '"><i class="bx bx-receipt me-2 text-success"></i>Convert to Invoice</button></li>';
-            html += '<li><button class="dropdown-item pf-status-update" data-uid="' + parseInt(r.TransUID, 10) + '" data-num="' + docNum + '" data-status="Expired"><i class="bx bx-calendar-x me-2 text-warning"></i>Mark as Expired</button></li>';
-            html += '<li><button class="dropdown-item pf-status-update" data-uid="' + parseInt(r.TransUID, 10) + '" data-num="' + docNum + '" data-status="Cancelled"><i class="bx bx-x-circle me-2 text-warning"></i>Cancel</button></li>';
+            html += '<li><button class="dropdown-item convertPFToInvoice" data-uid="' + parseInt(r.TransUID, 10) + '" data-num="' + docNum + '"><i class="ph ph-receipt me-2 text-success"></i>Convert to Invoice</button></li>';
+            html += '<li><button class="dropdown-item pf-status-update" data-uid="' + parseInt(r.TransUID, 10) + '" data-num="' + docNum + '" data-status="Expired"><i class="ph ph-calendar-x me-2 text-warning"></i>Mark as Expired</button></li>';
+            html += '<li><button class="dropdown-item pf-status-update" data-uid="' + parseInt(r.TransUID, 10) + '" data-num="' + docNum + '" data-status="Cancelled"><i class="ph ph-x-circle me-2 text-warning"></i>Cancel</button></li>';
         }
         if (status === 'Expired') {
-            html += '<li><button class="dropdown-item pf-status-update" data-uid="' + parseInt(r.TransUID, 10) + '" data-status="Sent"><i class="bx bx-refresh me-2 text-info"></i>Reactivate</button></li>';
+            html += '<li><button class="dropdown-item pf-status-update" data-uid="' + parseInt(r.TransUID, 10) + '" data-status="Sent"><i class="ph ph-arrows-clockwise me-2 text-info"></i>Reactivate</button></li>';
         }
         if (!isDraft && (hasMob || hasEmail)) {
             html += '<li><hr class="dropdown-divider my-1"></li>';
             if (hasMob) {
-                html += '<li><a class="dropdown-item inv-wa-link" href="javascript:void(0)" data-wa-url="https://wa.me/' + waNum + '?text=' + waMsg + '" style="color:#25d366;"><i class="bx bxl-whatsapp me-2"></i>Share via WhatsApp</a></li>';
+                html += '<li><a class="dropdown-item inv-wa-link" href="javascript:void(0)" data-wa-url="https://wa.me/' + waNum + '?text=' + waMsg + '" style="color:#25d366;"><i class="ph ph-whatsapp-logo me-2"></i>Share via WhatsApp</a></li>';
                 html += '<li><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="Customer"' +
                         ' data-uid="' + parseInt(r.PartyUID, 10) + '" data-name="' + pName + '" data-mobile="' + mobile + '" data-email="' + email + '"' +
-                        ' data-module-uid="' + parseInt(r.ModuleUID, 10) + '" style="color:#0097a7;"><i class="bx bx-message-dots me-2"></i>Send SMS</button></li>';
+                        ' data-module-uid="' + parseInt(r.ModuleUID, 10) + '" style="color:#0097a7;"><i class="ph ph-chat-dots me-2"></i>Send SMS</button></li>';
             }
             if (hasEmail) {
                 html += '<li><button class="dropdown-item comm-send-single" data-commtype="Email" data-recipienttype="Customer"' +
                         ' data-uid="' + parseInt(r.PartyUID, 10) + '" data-trans-uid="' + parseInt(r.TransUID, 10) + '"' +
                         ' data-name="' + pName + '" data-mobile="' + mobile + '" data-email="' + email + '"' +
-                        ' data-module-uid="' + parseInt(r.ModuleUID, 10) + '" style="color:#1565c0;"><i class="bx bx-envelope me-2"></i>Send Email</button></li>';
+                        ' data-module-uid="' + parseInt(r.ModuleUID, 10) + '" style="color:#1565c0;"><i class="ph ph-envelope me-2"></i>Send Email</button></li>';
             }
         }
         if (!isDraft) {
             html += '<li><hr class="dropdown-divider my-1"></li>';
-            html += '<li><button class="dropdown-item duplicateProForma" data-uid="' + parseInt(r.TransUID, 10) + '" data-num="' + docNum + '"><i class="bx bx-copy me-2 text-info"></i>Duplicate</button></li>';
+            html += '<li><button class="dropdown-item duplicateProForma" data-uid="' + parseInt(r.TransUID, 10) + '" data-num="' + docNum + '"><i class="ph ph-copy me-2 text-info"></i>Duplicate</button></li>';
         }
         if (!isTerminal) {
             html += '<li><hr class="dropdown-divider my-1"></li>';
-            html += '<li><button class="dropdown-item text-danger deleteProForma" data-uid="' + parseInt(r.TransUID, 10) + '" data-num="' + (docNum || 'Draft') + '"><i class="bx bx-trash me-2"></i>Delete</button></li>';
+            html += '<li><button class="dropdown-item text-danger deleteProForma" data-uid="' + parseInt(r.TransUID, 10) + '" data-num="' + (docNum || 'Draft') + '"><i class="ph ph-trash me-2"></i>Delete</button></li>';
         }
         html += '</ul></div></div></td>';
 

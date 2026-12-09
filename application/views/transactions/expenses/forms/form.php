@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php
 $isEdit     = isset($ExpenseData) && $ExpenseData !== null;
 $expense    = $ExpenseData ?? null;
@@ -93,10 +93,10 @@ if ($isEdit) {
                         </div>
                         <div class="d-flex align-items-center gap-2">
                             <button type="submit" class="btn btn-sm btn-primary px-4" id="submitBtn">
-                                <i class="bx bx-check me-1"></i><?php echo $isEdit ? t('btn_update', 'Update') : t('btn_save', 'Save'); ?>
+                                <i class="ph ph-check me-1"></i><?php echo $isEdit ? t('btn_update', 'Update') : t('btn_save', 'Save'); ?>
                             </button>
                             <a href="<?= site_url('expenses') ?>" class="btn btn-sm btn-outline-danger px-3">
-                                <i class="bx bx-x me-1"></i><?php echo t('cancel', 'Cancel'); ?>
+                                <i class="ph ph-x me-1"></i><?php echo t('cancel', 'Cancel'); ?>
                             </a>
                         </div>
                     </div>
@@ -131,21 +131,21 @@ if ($isEdit) {
                                                 <?php if ($isEdit): ?>
                                                 <label class="form-label">Vendor</label>
                                                 <div class="d-flex align-items-center gap-2 border rounded px-2 py-1 dc-cust-readonly">
-                                                    <i class="bx bx-buildings text-muted dc-cust-icon"></i>
+                                                    <i class="ph ph-buildings text-muted dc-cust-icon"></i>
                                                     <div class="dc-cust-body">
                                                         <div class="fw-semibold text-truncate dc-cust-name"><?php echo htmlspecialchars($vendorName); ?></div>
                                                     </div>
-                                                    <i class="bx bx-lock-alt text-muted dc-cust-lock" title="Vendor cannot be changed after saving"></i>
+                                                    <i class="ph ph-lock text-muted dc-cust-lock" title="Vendor cannot be changed after saving"></i>
                                                 </div>
                                                 <input type="hidden" id="vendorSearch" name="VendorUID" value="<?php echo $vendorUID; ?>">
                                                 <?php else: ?>
                                                 <label for="vendorSearch" class="form-label">Vendor <span class="text-danger">*</span></label>
                                                 <div class="input-group input-group-sm input-group-merge vendor-search-group" id="vendorGroup_vendorSearch">
-                                                    <span class="input-group-text p-2 cursor-pointer party-search-icon" id="openVendorSearchModal" style="background:#f0ebff;border-color:#d9d0ff;color:#6f42c1;"><i class="icon-base bx bx-search"></i></span>
+                                                    <span class="input-group-text p-2 cursor-pointer party-search-icon" id="openVendorSearchModal" style="background:#f0ebff;border-color:#d9d0ff;color:#6f42c1;"><i class="icon-base ph ph-magnifying-glass"></i></span>
                                                     <select class="form-select form-select-sm" id="vendorSearch" name="VendorUID">
                                                         <option value=""></option>
                                                     </select>
-                                                    <span class="party-edit-icon" id="editVendorBtn" title="Edit Vendor"><i class="bx bx-edit-alt"></i></span>
+                                                    <span class="party-edit-icon" id="editVendorBtn" title="Edit Vendor"><i class="ph ph-note-pencil"></i></span>
                                                 </div>
                                                 <?php endif; ?>
                                             </div>
@@ -154,7 +154,7 @@ if ($isEdit) {
                                             <div class="col-md-6">
                                                 <label for="expDate_disp" class="form-label"><?php echo t('lbl_expense_date', 'Expense Date'); ?> <span class="text-danger">*</span></label>
                                                 <div class="input-group input-group-merge">
-                                                    <span class="input-group-text"><i class="bx bx-calendar"></i></span>
+                                                    <span class="input-group-text"><i class="ph ph-calendar"></i></span>
                                                     <input type="text" class="form-control" id="expDate_disp"
                                                            value="<?php echo $expDateDisp; ?>" required readonly placeholder="Select date">
                                                     <input type="hidden" id="expDate" name="ExpenseDate" value="<?php echo $expDate; ?>">
@@ -163,7 +163,7 @@ if ($isEdit) {
                                             <div class="col-md-6 with-tax-field" style="display:<?php echo $taxApplicable ? 'block' : 'none'; ?>;">
                                                 <label for="supplierDate_disp" class="form-label"><?php echo t('lbl_supplier_invoice_date', 'Supplier Invoice Date'); ?> <span class="fw-normal text-muted">(Optional)</span></label>
                                                 <div class="input-group input-group-merge">
-                                                    <span class="input-group-text"><i class="bx bx-calendar"></i></span>
+                                                    <span class="input-group-text"><i class="ph ph-calendar"></i></span>
                                                     <input type="text" class="form-control" id="supplierDate_disp"
                                                            value="<?php echo $supplierDateDisp; ?>" readonly placeholder="Select date">
                                                     <input type="hidden" id="supplierDate" name="SupplierInvoiceDate" value="<?php echo $supplierDate; ?>">
@@ -190,7 +190,7 @@ if ($isEdit) {
                                                 <label class="form-label">
                                                     Category
                                                     <button type="button" class="btn btn-link p-0 ms-2 lh-1" id="addCategoryBtn" style="font-size:var(--r2k-text-75);vertical-align:baseline;">
-                                                        <i class="bx bx-plus-circle"></i> New
+                                                        <i class="ph ph-plus-circle"></i> New
                                                     </button>
                                                 </label>
                                                 <select class="form-select select2-expense-category" name="CategoryUID">
@@ -218,7 +218,7 @@ if ($isEdit) {
                                     <div class="card-header modal-header-center-sticky p-2 d-flex align-items-center justify-content-between">
                                         <h5 class="modal-title mb-0">Expense Items</h5>
                                         <button type="button" class="btn btn-sm btn-outline-primary" id="addItemRowBtn">
-                                            <i class="bx bx-plus me-1"></i>Add Item
+                                            <i class="ph ph-plus me-1"></i>Add Item
                                         </button>
                                     </div>
                                     <div class="card-body p-0">
@@ -292,7 +292,7 @@ if ($isEdit) {
                                                             </td>
                                                             <td class="tax-col" style="display:<?php echo $taxApplicable ? 'table-cell' : 'none'; ?>;">
                                                                 <div class="d-flex align-items-center gap-1">
-                                                                    <button type="button" class="item-del-btn flex-shrink-0" title="Remove"><i class="bx bx-trash me-2"></i></button>
+                                                                    <button type="button" class="item-del-btn flex-shrink-0" title="Remove"><i class="ph ph-trash me-2"></i></button>
                                                                     <span class="item-total fw-semibold flex-fill text-end" style="font-size:var(--r2k-text-82);"><?php echo number_format((float)$ei->TotalAmount, 2); ?></span>
                                                                 </div>
                                                             </td>
@@ -302,7 +302,7 @@ if ($isEdit) {
                                                     <tr id="expEmptyRow"<?php echo !empty($existItems) ? ' class="d-none"' : ''; ?>>
                                                         <td colspan="9" class="py-4">
                                                             <div class="exp-empty-state">
-                                                                <i class="bx bx-package exp-empty-icon"></i>
+                                                                <i class="ph ph-package exp-empty-icon"></i>
                                                                 <span>No items yet — click <strong>+ Add Item</strong> to add expense lines.</span>
                                                             </div>
                                                         </td>
@@ -346,7 +346,7 @@ if ($isEdit) {
                                     <div class="card-header modal-header-center-sticky p-2 mb-3 d-flex align-items-center justify-content-between">
                                         <h5 class="modal-title mb-0">
                                             <span class="d-flex align-items-center gap-2">
-                                                <i class="bx bx-paperclip" style="color:#6366f1;font-size:1.1rem;"></i>
+                                                <i class="ph ph-paperclip" style="color:#6366f1;font-size:1.1rem;"></i>
                                                 Attach Files
                                             </span>
                                         </h5>
@@ -356,7 +356,7 @@ if ($isEdit) {
                                     <div class="card-body px-3 pt-3 pb-3">
                                         <div id="transAttachZone" class="prod-attach-zone" onclick="_attachZoneTrigger('Transaction', event)">
                                             <div id="transAttachEmpty" class="prod-attach-empty">
-                                                <i class="bx bx-upload" id="transAttachIcon" style="font-size:1.4rem;color:#9ca3af;display:block;margin-bottom:3px;"></i>
+                                                <i class="ph ph-upload-simple" id="transAttachIcon" style="font-size:1.4rem;color:#9ca3af;display:block;margin-bottom:3px;"></i>
                                                 <div id="transAttachLabel" style="font-size:var(--r2k-text-78);font-weight:600;color:#6b7280;">Drag &amp; drop files here</div>
                                             </div>
                                         </div>
@@ -508,7 +508,7 @@ if ($isEdit) {
                                         <button type="button" id="markPaidBtn"
                                                 class="btn btn-sm btn-outline-secondary"
                                                 style="min-width:130px;">
-                                            <i class="bx bx-credit-card me-1"></i>Mark as Paid
+                                            <i class="ph ph-credit-card me-1"></i>Mark as Paid
                                         </button>
                                         <input type="hidden" name="IsPaid" id="isPaidHidden" value="0">
                                     </div>
@@ -519,7 +519,7 @@ if ($isEdit) {
                                             <div class="mb-3">
                                                 <label class="form-label">Payment Date</label>
                                                 <div class="input-group input-group-merge">
-                                                    <span class="input-group-text"><i class="bx bx-calendar"></i></span>
+                                                    <span class="input-group-text"><i class="ph ph-calendar"></i></span>
                                                     <input type="text" class="form-control" id="pmtDate_disp"
                                                            value="<?php echo $pmtDateDisp; ?>" readonly>
                                                     <input type="hidden" id="pmtDate" name="PaymentDate" value="<?php echo $pmtDate; ?>">
@@ -901,7 +901,7 @@ $(function () {
             + '<td class="tax-col sgst-col text-end pe-2" style="display:' + (isTaxOn && !isInterState ? 'table-cell' : 'none') + ';"><span class="item-sgst-amt text-muted" style="font-size:var(--r2k-text-82);">0.00</span></td>'
             + '<td class="tax-col" style="display:' + tShow + ';">'
             +   '<div class="d-flex align-items-center gap-1">'
-            +     '<button type="button" class="item-del-btn flex-shrink-0" title="Remove"><i class="bx bx-trash me-2"></i></button>'
+            +     '<button type="button" class="item-del-btn flex-shrink-0" title="Remove"><i class="ph ph-trash me-2"></i></button>'
             +     '<span class="item-total fw-semibold flex-fill text-end" style="font-size:var(--r2k-text-82);">0.00</span>'
             +   '</div>'
             + '</td>'
@@ -1009,7 +1009,7 @@ $(function () {
             if (!$('#' + _AMT_ERR_ID).length) {
                 var _c = '#dc3545';
                 var _h = '<div id="' + _AMT_ERR_ID + '" class="r2k-toast-notify" style="border-left-color:' + _c + ';">' +
-                    '<i class="bx bx-x-circle r2k-toast-icon" style="color:' + _c + ';"></i>' +
+                    '<i class="ph ph-x-circle r2k-toast-icon" style="color:' + _c + ';"></i>' +
                     '<span class="r2k-toast-msg">Amount cannot be less than ' + curSymbol + ' ' + fmt(minAmt) + ' (already paid).</span>' +
                     '<button class="r2k-toast-close" onclick="$(\'#' + _AMT_ERR_ID + '\').remove()">&times;</button>' +
                 '</div>';
@@ -1278,11 +1278,11 @@ $(function () {
         $('#isPaidHidden').val(isPaid ? 1 : 0);
         if (isPaid) {
             $(this).removeClass('btn-outline-secondary').addClass('btn-success')
-                   .html('<i class="bx bx-check me-1"></i>Paid');
+                   .html('<i class="ph ph-check me-1"></i>Paid');
             $('#paymentSection').slideDown(200);
         } else {
             $(this).removeClass('btn-success').addClass('btn-outline-secondary')
-                   .html('<i class="bx bx-credit-card me-1"></i>Mark as Paid');
+                   .html('<i class="ph ph-credit-card me-1"></i>Mark as Paid');
             $('#paymentSection').slideUp(200);
         }
     });
@@ -1517,7 +1517,7 @@ $(function () {
 
         var label = '<?php echo $isEdit ? 'Update' : 'Save'; ?>';
         var $btn  = $('#submitBtn').prop('disabled', true)
-                                   .html('<i class="bx bx-loader-alt bx-spin me-1"></i>Saving…');
+                                   .html('<i class="ph ph-spinner-gap ph-spin me-1"></i>Saving…');
         var fd    = new FormData(this);
         fd.append('orgId',    parseInt(JwtData.Org.OrgUID,    10));
         fd.append('userId',   parseInt(JwtData.User.UserUID,  10));
@@ -1533,7 +1533,7 @@ $(function () {
             success: function (resp) {
                 if (resp.Error) {
                     ajaxLoading(0);
-                    $btn.prop('disabled', false).html('<i class="bx bx-check me-1"></i>' + label);
+                    $btn.prop('disabled', false).html('<i class="ph ph-check me-1"></i>' + label);
                     showToastNotification(resp.Message, 'error');
                     return;
                 }
@@ -1544,7 +1544,7 @@ $(function () {
             },
             error: function () {
                 ajaxLoading(0);
-                $btn.prop('disabled', false).html('<i class="bx bx-check me-1"></i>' + label);
+                $btn.prop('disabled', false).html('<i class="ph ph-check me-1"></i>' + label);
                 showToastNotification('An error occurred. Please try again.', 'error');
             }
         });

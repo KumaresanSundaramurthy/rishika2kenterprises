@@ -242,10 +242,10 @@ $_sectorPlanUID = (int)($sub->SectorPlanUID ?? 0);
             <span><?php echo htmlspecialchars(getSiteConfiguration()->ShortName ?? 'App'); ?></span>
         </div>
         <div class="spay-org-pill">
-            <i class="bx bx-buildings"></i>
+            <i class="ph ph-buildings"></i>
             <?php echo htmlspecialchars($orgName ?? ''); ?>
         </div>
-        <a href="<?= site_url('logout') ?>" class="spay-logout-link"><i class="bx bx-log-out"></i> Sign out</a>
+        <a href="<?= site_url('logout') ?>" class="spay-logout-link"><i class="ph ph-sign-out"></i> Sign out</a>
     </div>
 
     <!-- Body -->
@@ -253,7 +253,7 @@ $_sectorPlanUID = (int)($sub->SectorPlanUID ?? 0);
 
         <!-- Back link -->
         <div class="spay-back">
-            <a href="<?= site_url('subscribe') ?>"><i class="bx bx-left-arrow-alt"></i> Change Plan</a>
+            <a href="<?= site_url('subscribe') ?>"><i class="ph ph-arrow-left"></i> Change Plan</a>
         </div>
 
         <!-- Payment card -->
@@ -282,17 +282,17 @@ $_sectorPlanUID = (int)($sub->SectorPlanUID ?? 0);
                 </div>
 
                 <div class="spay-trust">
-                    <i class="bx bx-lock-alt"></i>
+                    <i class="ph ph-lock"></i>
                     Payments are secured &amp; encrypted via Razorpay
                 </div>
 
                 <div class="spay-alert" id="spayAlert">
-                    <i class="bx bx-error-circle" style="flex-shrink:0;margin-top:1px;font-size:1rem;"></i>
+                    <i class="ph ph-warning-circle" style="flex-shrink:0;margin-top:1px;font-size:1rem;"></i>
                     <span id="spayAlertText"></span>
                 </div>
 
                 <button type="button" class="spay-btn" id="spayPayBtn" onclick="spayConfirmAndPay()">
-                    <i class="bx bx-credit-card" id="spayPayIcon"></i>
+                    <i class="ph ph-credit-card" id="spayPayIcon"></i>
                     <span id="spayPayLabel">Confirm &amp; Pay &#8377;<?php echo number_format($_total, 0); ?></span>
                     <span id="spayPaySpinner" style="display:none;"><span class="spay-spinner"></span></span>
                 </button>
@@ -305,11 +305,11 @@ $_sectorPlanUID = (int)($sub->SectorPlanUID ?? 0);
 
             <!-- Success screen -->
             <div class="spay-success" id="spaySuccess">
-                <div class="spay-success-icon"><i class="bx bx-check"></i></div>
+                <div class="spay-success-icon"><i class="ph ph-check"></i></div>
                 <div class="spay-success-title">You're all set!</div>
                 <p class="spay-success-msg">Your subscription is now active. Welcome aboard.</p>
                 <button type="button" class="spay-continue-btn" onclick="spayContinue()">
-                    Continue <i class="bx bx-right-arrow-alt"></i>
+                    Continue <i class="ph ph-arrow-right"></i>
                 </button>
             </div>
 

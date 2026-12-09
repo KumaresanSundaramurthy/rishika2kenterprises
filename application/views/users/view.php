@@ -25,35 +25,35 @@ $stats = $StaffStats ?? null;
                     <!-- ── Stats Strip ── -->
                     <div class="apex-stats-strip">
                         <a href="javascript:void(0);" class="apex-stat-item active" data-filter-status="All" style="--stat-color:#0ea5e9">
-                            <div class="apex-stat-icon" style="background:#e0f2fe"><i class="bx bxs-group" style="color:#0ea5e9"></i></div>
+                            <div class="apex-stat-icon" style="background:#e0f2fe"><i class="ph ph-users-three" style="color:#0ea5e9"></i></div>
                             <div class="apex-stat-body">
                                 <div class="apex-stat-label">Total Staff</div>
                                 <div class="apex-stat-bottom"><span class="apex-stat-count" id="statTotal"><?php echo number_format((int)($stats->Total ?? 0)); ?></span></div>
                             </div>
                         </a>
                         <a href="javascript:void(0);" class="apex-stat-item" data-filter-status="Active" style="--stat-color:#16a34a">
-                            <div class="apex-stat-icon" style="background:#dcfce7"><i class="bx bx-check-circle" style="color:#16a34a"></i></div>
+                            <div class="apex-stat-icon" style="background:#dcfce7"><i class="ph ph-check-circle" style="color:#16a34a"></i></div>
                             <div class="apex-stat-body">
                                 <div class="apex-stat-label">Active</div>
                                 <div class="apex-stat-bottom"><span class="apex-stat-count" id="statActive"><?php echo number_format((int)($stats->Active ?? 0)); ?></span></div>
                             </div>
                         </a>
                         <a href="javascript:void(0);" class="apex-stat-item" data-filter-status="Resigned" style="--stat-color:#f59e0b">
-                            <div class="apex-stat-icon" style="background:#fef3c7"><i class="bx bx-log-out" style="color:#f59e0b"></i></div>
+                            <div class="apex-stat-icon" style="background:#fef3c7"><i class="ph ph-sign-out" style="color:#f59e0b"></i></div>
                             <div class="apex-stat-body">
                                 <div class="apex-stat-label">Resigned</div>
                                 <div class="apex-stat-bottom"><span class="apex-stat-count" id="statResigned"><?php echo number_format((int)($stats->Resigned ?? 0)); ?></span></div>
                             </div>
                         </a>
                         <a href="javascript:void(0);" class="apex-stat-item" data-filter-status="Terminated" style="--stat-color:#dc2626">
-                            <div class="apex-stat-icon" style="background:#fee2e2"><i class="bx bx-x-circle" style="color:#dc2626"></i></div>
+                            <div class="apex-stat-icon" style="background:#fee2e2"><i class="ph ph-x-circle" style="color:#dc2626"></i></div>
                             <div class="apex-stat-body">
                                 <div class="apex-stat-label">Terminated</div>
                                 <div class="apex-stat-bottom"><span class="apex-stat-count" id="statTerminated"><?php echo number_format((int)($stats->Terminated ?? 0)); ?></span></div>
                             </div>
                         </a>
                         <a href="javascript:void(0);" class="apex-stat-item" data-filter-login="1" style="--stat-color:#7c3aed">
-                            <div class="apex-stat-icon" style="background:#ede9fe"><i class="bx bx-log-in-circle" style="color:#7c3aed"></i></div>
+                            <div class="apex-stat-icon" style="background:#ede9fe"><i class="ph ph-sign-in" style="color:#7c3aed"></i></div>
                             <div class="apex-stat-body">
                                 <div class="apex-stat-label">Login Users</div>
                                 <div class="apex-stat-bottom"><span class="apex-stat-count" id="statLogin"><?php echo number_format((int)($stats->LoginUsers ?? 0)); ?></span></div>
@@ -68,17 +68,17 @@ $stats = $StaffStats ?? null;
                         <!-- Filter Row -->
                         <div class="apex-filter-row">
                             <div class="r2k-search-wrap">
-                                <i class="bx bx-search r2k-si"></i>
+                                <i class="ph ph-magnifying-glass r2k-si"></i>
                                 <input type="text" id="searchStaffData" placeholder="Name, code, mobile...">
-                                <i class="bx bx-x r2k-clear d-none" id="clearStaffSearch"></i>
+                                <i class="ph ph-x r2k-clear d-none" id="clearStaffSearch"></i>
                             </div>
                             <a href="javascript:void(0);" id="deptFilterBtn" class="apex-filter-btn" title="Filter by Department">
-                                <i class="bx bx-building-house"></i>Department
+                                <i class="ph ph-buildings"></i>Department
                             </a>
                             <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" class="apex-filter-btn pageRefresh" title="Refresh"><i class="bx bx-refresh"></i></a>
+                            <a href="javascript:void(0);" class="apex-filter-btn pageRefresh" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
                             <button type="button" class="btn btn-primary btn-sm" id="addStaffBtn">
-                                <i class="bx bx-plus me-1"></i>Add User
+                                <i class="ph ph-plus me-1"></i>Add User
                             </button>
                         </div>
 
@@ -149,7 +149,7 @@ $stats = $StaffStats ?? null;
         'triggerId' => 'deptFilterBtn',
         'checkClass'=> 'dept-chk',
         'title'     => 'Department',
-        'icon'      => 'bx-building-house',
+        'icon'      => 'ph ph-house',
         'filterKey' => 'DeptUIDs',
         'items'     => array_map(function ($d) {
             return ['value' => (string)(int)$d->DepartmentUID, 'label' => $d->DepartmentName];
@@ -189,10 +189,10 @@ function _generateUsersHtml(data, serialStart) {
     if (!data || !data.length) {
         return '<tr class="r2k-empty-row"><td colspan="9">' +
                '<div class="r2k-list-empty"><div class="r2k-list-empty-inner">' +
-               '<div class="r2k-empty-icon icon-primary"><i class="bx bx-user-circle"></i></div>' +
+               '<div class="r2k-empty-icon icon-primary"><i class="ph ph-user-circle"></i></div>' +
                '<div class="r2k-empty-title">No staff members yet</div>' +
                '<div class="r2k-empty-sub">Add team members to manage roles, access permissions and HR information.</div>' +
-               '<button type="button" class="btn btn-primary px-4" id="addStaffBtnEmpty"><i class="bx bx-plus me-1"></i> Add User</button>' +
+               '<button type="button" class="btn btn-primary px-4" id="addStaffBtnEmpty"><i class="ph ph-plus me-1"></i> Add User</button>' +
                '</div></div></td></tr>';
     }
     var showSerial = (JwtData.GenSettings && parseInt(JwtData.GenSettings.SerialNoDisplay, 10) === 1);
@@ -240,10 +240,10 @@ function _generateUsersHtml(data, serialStart) {
         } else {
             html += '<div class="dropdown d-inline-block">' +
                     '<span class="badge ' + badgeCls + ' cursor-pointer" style="font-size:var(--r2k-text-sm);" data-bs-toggle="dropdown">' +
-                    empLabel + ' <i class="bx bx-chevron-down" style="font-size:var(--r2k-text-65);"></i></span>' +
+                    empLabel + ' <i class="ph-caret-down" style="font-size:var(--r2k-text-65);"></i></span>' +
                     '<ul class="dropdown-menu shadow-sm" style="min-width:150px;font-size:var(--r2k-text-82);">' +
                     '<li><button class="dropdown-item staff-status-toggle" data-uid="' + uid + '" data-newstatus="' + (isActive ? 0 : 1) + '">' +
-                    (isActive ? '<i class="bx bx-x-circle me-2 text-danger"></i>Mark Inactive' : '<i class="bx bx-check-circle me-2 text-success"></i>Mark Active') +
+                    (isActive ? '<i class="ph ph-x-circle me-2 text-danger"></i>Mark Inactive' : '<i class="ph ph-check-circle me-2 text-success"></i>Mark Active') +
                     '</button></li></ul></div>';
         }
         html += '</td>';
@@ -252,7 +252,7 @@ function _generateUsersHtml(data, serialStart) {
         /* Login Access */
         html += '<td>';
         if (hasLogin) {
-            html += '<span class="badge bg-label-primary" style="font-size:var(--r2k-text-70);" title="@' + _escA(r.UserName || '') + '"><i class="bx bx-log-in me-1"></i>Login</span>';
+            html += '<span class="badge bg-label-primary" style="font-size:var(--r2k-text-70);" title="@' + _escA(r.UserName || '') + '"><i class="ph ph-sign-in me-1"></i>Login</span>';
             if (r.RoleName) html += '<div class="text-muted" style="font-size:var(--r2k-text-70);">' + _esc(r.RoleName) + '</div>';
         } else {
             html += '<span class="badge bg-label-secondary" style="font-size:var(--r2k-text-70);">Staff Only</span>';
@@ -260,7 +260,7 @@ function _generateUsersHtml(data, serialStart) {
         html += '</td>';
         /* Actions */
         html += '<td style="width:60px"><div class="d-flex align-items-center justify-content-end gap-1">' +
-                '<button class="btn btn-icon btn-sm text-warning staffEditBtn" data-uid="' + uid + '" title="Edit"><i class="bx bx-edit"></i></button>' +
+                '<button class="btn btn-icon btn-sm text-warning staffEditBtn" data-uid="' + uid + '" title="Edit"><i class="ph ph-note-pencil"></i></button>' +
                 '</div></td>';
         html += '</tr>';
     });
@@ -797,7 +797,7 @@ $(function () {
             var fullUrl  = cdnUrl + (a.FilePath || '');
             var isImg    = /image\//i.test(a.FileType || '') || /\.(jpg|jpeg|png|gif|webp)$/i.test(name);
             var isPdf    = /pdf/i.test(a.FileType || '') || /\.pdf$/i.test(name);
-            var iconCls  = isImg ? 'bx-image-alt text-success' : (isPdf ? 'bxs-file-pdf text-danger' : 'bx-file text-secondary');
+            var iconCls  = isImg ? 'ph ph-image text-success' : (isPdf ? 'ph ph-file-pdf text-danger' : 'ph ph-file text-secondary');
             var ftype    = isImg ? 'img' : (isPdf ? 'pdf' : 'file');
             var encUrl   = encodeURIComponent(fullUrl);
             var docLabel = a.DocType ? ('<span class="badge bg-label-info me-1" style="font-size:var(--r2k-text-xs);">' + $('<span>').text(a.DocType).html() + '</span>') : '';
@@ -807,7 +807,7 @@ $(function () {
                 'data-uid' : uid,
                 'style'    : 'font-size:var(--r2k-text-82);'
             }).append(
-                $('<i>', { 'class': 'bx ' + iconCls, 'style': 'font-size:1.2rem;flex-shrink:0;cursor:pointer;' })
+                $('<i>', { 'class': iconCls, 'style': 'font-size:1.2rem;flex-shrink:0;cursor:pointer;' })
                     .on('click', function () { _openUserAttachPreview(encUrl, ftype, name); }),
                 $('<div>', { 'style': 'flex:1;min-width:0;' }).append(
                     $('<div>', { 'style': 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;', 'title': name })
@@ -819,7 +819,7 @@ $(function () {
                     'class'      : 'btn btn-icon btn-sm text-danger user-attach-delete-btn',
                     'title'      : 'Delete',
                     'data-uid'   : uid
-                }).html('<i class="bx bx-trash" style="font-size:.95rem;"></i>')
+                }).html('<i class="ph ph-trash" style="font-size:.95rem;"></i>')
             );
             $items.append($item);
         });
@@ -833,7 +833,7 @@ $(function () {
         } else if (type === 'pdf') {
             body = '<iframe src="' + url + '" style="width:100%;height:80vh;border:none;"></iframe>';
         } else {
-            body = '<div class="text-white text-center py-5"><i class="bx bx-download" style="font-size:3rem;"></i><br><a href="' + url + '" target="_blank" class="btn btn-light mt-3"><i class="bx bx-download me-1"></i>Download File</a></div>';
+            body = '<div class="text-white text-center py-5"><i class="ph ph-download-simple" style="font-size:3rem;"></i><br><a href="' + url + '" target="_blank" class="btn btn-light mt-3"><i class="ph ph-download-simple me-1"></i>Download File</a></div>';
         }
         $('#attachPreviewTitle').text(name || 'Preview');
         $('#attachPreviewBody').html(body);

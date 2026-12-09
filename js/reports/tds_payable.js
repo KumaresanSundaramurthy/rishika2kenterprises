@@ -71,7 +71,7 @@
 
         if (!rows || rows.length === 0) {
             $tbody.html('<tr><td colspan="13">' +
-                '<div class="rpt-empty"><i class="bx bx-minus-circle"></i>' +
+                '<div class="rpt-empty"><i class="ph ph-minus-circle"></i>' +
                 '<div class="rpt-empty-title">No TDS payable entries found</div>' +
                 '<div>No expenses with TDS deducted for selected date range</div></div></td></tr>');
             $tfoot.addClass('d-none');

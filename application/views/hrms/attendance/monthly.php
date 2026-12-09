@@ -30,9 +30,9 @@ $statusMap    = ['Present'=>'P','Absent'=>'A','HalfDay'=>'H','Leave'=>'L','Holid
                 <option value="<?php echo $y; ?>" <?php echo $y == $Year ? 'selected' : ''; ?>><?php echo $y; ?></option>
                 <?php endfor; ?>
               </select>
-              <button class="btn btn-sm btn-primary" type="submit"><i class="bx bx-search"></i></button>
+              <button class="btn btn-sm btn-primary" type="submit"><i class="ph ph-magnifying-glass"></i></button>
             </form>
-            <a href="<?= site_url('attendance') ?>" class="btn btn-sm btn-outline-secondary"><i class="bx bx-list-ul me-1"></i><?php echo t('btn_daily_view', 'Daily View'); ?></a>
+            <a href="<?= site_url('attendance') ?>" class="btn btn-sm btn-outline-secondary"><i class="ph ph-list-bullets me-1"></i><?php echo t('btn_daily_view', 'Daily View'); ?></a>
           </div>
 
           <!-- Legend -->

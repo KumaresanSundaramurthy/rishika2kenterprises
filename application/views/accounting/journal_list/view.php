@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $this->load->view('common/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -6,53 +6,47 @@ $this->load->view('common/header'); ?>
         <?php $this->load->view('common/menu_view'); ?>
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => 'Journal Entries',
-                    'pageDescription' => 'View all double-entry journal transactions',
-                    'pageIcon'        => 'bx-list-ul',
-                    'pageIconBg'      => '#ede9ff',
-                    'pageIconColor'   => '#7c3aed',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
 
                 <!-- ── Stats Strip ──────────────────────────────────────────── -->
                 <div class="apex-stats-strip">
                     <a href="javascript:void(0);" class="apex-stat-item jl-ref-filter active" data-ref="All" style="--stat-color:#7c3aed">
-                        <div class="apex-stat-icon" style="background:#ede9ff"><i class="bx bx-list-ul" style="color:#7c3aed"></i></div>
+                        <div class="apex-stat-icon" style="background:#ede9ff"><i class="ph ph-list" style="color:#7c3aed"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">All Journals</div>
                             <div class="apex-stat-bottom"><span class="apex-stat-count jl-s-total">0</span></div>
                         </div>
                     </a>
                     <a href="javascript:void(0);" class="apex-stat-item jl-ref-filter" data-ref="Invoice" style="--stat-color:#3b82f6">
-                        <div class="apex-stat-icon" style="background:#eff6ff"><i class="bx bx-receipt" style="color:#3b82f6"></i></div>
+                        <div class="apex-stat-icon" style="background:#eff6ff"><i class="ph ph-receipt" style="color:#3b82f6"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Invoices</div>
                             <div class="apex-stat-bottom"><span class="apex-stat-count jl-s-invoice">0</span></div>
                         </div>
                     </a>
                     <a href="javascript:void(0);" class="apex-stat-item jl-ref-filter" data-ref="Purchase" style="--stat-color:#f59e0b">
-                        <div class="apex-stat-icon" style="background:#fef3c7"><i class="bx bx-cart" style="color:#f59e0b"></i></div>
+                        <div class="apex-stat-icon" style="background:#fef3c7"><i class="ph ph-shopping-cart" style="color:#f59e0b"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Purchases</div>
                             <div class="apex-stat-bottom"><span class="apex-stat-count jl-s-purchase">0</span></div>
                         </div>
                     </a>
                     <a href="javascript:void(0);" class="apex-stat-item jl-ref-filter" data-ref="Payment" style="--stat-color:#10b981">
-                        <div class="apex-stat-icon" style="background:#dcfce7"><i class="bx bx-money" style="color:#10b981"></i></div>
+                        <div class="apex-stat-icon" style="background:#dcfce7"><i class="ph ph-money" style="color:#10b981"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Payments</div>
                             <div class="apex-stat-bottom"><span class="apex-stat-count jl-s-payment">0</span></div>
                         </div>
                     </a>
                     <a href="javascript:void(0);" class="apex-stat-item jl-ref-filter" data-ref="Reversal" style="--stat-color:#ef4444">
-                        <div class="apex-stat-icon" style="background:#fef2f2"><i class="bx bx-undo" style="color:#ef4444"></i></div>
+                        <div class="apex-stat-icon" style="background:#fef2f2"><i class="ph ph-arrow-counter-clockwise" style="color:#ef4444"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Reversals</div>
                             <div class="apex-stat-bottom"><span class="apex-stat-count jl-s-reversal">0</span></div>
                         </div>
                     </a>
                     <a href="javascript:void(0);" class="apex-stat-item jl-ref-filter" data-ref="Manual" style="--stat-color:#7c3aed">
-                        <div class="apex-stat-icon" style="background:#ede9ff"><i class="bx bx-pencil" style="color:#7c3aed"></i></div>
+                        <div class="apex-stat-icon" style="background:#ede9ff"><i class="ph ph-pencil" style="color:#7c3aed"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Manual</div>
                             <div class="apex-stat-bottom"><span class="apex-stat-count jl-s-manual">0</span></div>
@@ -66,15 +60,15 @@ $this->load->view('common/header'); ?>
                         <!-- Filter Row -->
                         <div class="apex-filter-row">
                             <div class="r2k-search-wrap">
-                                <i class="bx bx-search r2k-si"></i>
+                                <i class="ph ph-magnifying-glass r2k-si"></i>
                                 <input type="text" id="jlSearch" placeholder="Journal #, reference, narration...">
-                                <i class="bx bx-x r2k-clear d-none" id="jlSearchClear"></i>
+                                <i class="ph ph-x r2k-clear d-none" id="jlSearchClear"></i>
                             </div>
                             <?php $this->load->view('common/transactions/date_filter_btn'); ?>
                             <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" class="apex-icon-btn" id="jlRefresh" title="Refresh"><i class="bx bx-refresh"></i></a>
+                            <a href="javascript:void(0);" class="apex-icon-btn" id="jlRefresh" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
                             <button class="btn btn-primary btn-sm" id="jlNewManualBtn">
-                                <i class="bx bx-plus me-1"></i><?php echo t('btn_new_manual_journal', 'New Journal Entry'); ?>
+                                <i class="ph ph-plus me-1"></i><?php echo t('btn_new_manual_journal', 'New Journal Entry'); ?>
                             </button>
                         </div>
 
@@ -115,14 +109,14 @@ $this->load->view('common/header'); ?>
             <div class="vtm-banner" style="--vtm-color:#7c3aed;--vtm-bg:#ede9ff;--vtm-icon-bg:rgba(124,58,237,.12);">
                 <div class="vtm-banner-inner">
                     <div class="vtm-banner-left">
-                        <div class="vtm-banner-icon"><i class="bx bx-list-ul"></i></div>
+                        <div class="vtm-banner-icon"><i class="ph ph-list"></i></div>
                         <div>
                             <div class="vtm-doc-number" id="jlModalTitle">Journal Entry</div>
                             <div class="vtm-doc-meta" id="jlModalMeta">Double-entry details</div>
                         </div>
                     </div>
                     <div class="vtm-banner-right">
-                        <button type="button" class="vtm-close-btn" data-bs-dismiss="modal"><i class="bx bx-x"></i></button>
+                        <button type="button" class="vtm-close-btn" data-bs-dismiss="modal"><i class="ph ph-x"></i></button>
                     </div>
                 </div>
             </div>
@@ -143,14 +137,14 @@ $this->load->view('common/header'); ?>
             <div class="vtm-banner" style="--vtm-color:#7c3aed;--vtm-bg:#ede9ff;--vtm-icon-bg:rgba(124,58,237,.12);">
                 <div class="vtm-banner-inner">
                     <div class="vtm-banner-left">
-                        <div class="vtm-banner-icon"><i class="bx bx-pencil"></i></div>
+                        <div class="vtm-banner-icon"><i class="ph ph-pencil"></i></div>
                         <div>
                             <div class="vtm-doc-number"><?php echo t('modal_new_manual_journal', 'New Manual Journal Entry'); ?></div>
                             <div class="vtm-doc-meta"><?php echo t('modal_manual_journal_desc', 'Enter debit and credit lines — must balance before saving'); ?></div>
                         </div>
                     </div>
                     <div class="vtm-banner-right">
-                        <button type="button" class="vtm-close-btn" data-bs-dismiss="modal"><i class="bx bx-x"></i></button>
+                        <button type="button" class="vtm-close-btn" data-bs-dismiss="modal"><i class="ph ph-x"></i></button>
                     </div>
                 </div>
             </div>
@@ -196,7 +190,7 @@ $this->load->view('common/header'); ?>
                 </div>
 
                 <button class="btn btn-sm btn-label-secondary mt-3" id="mjAddRow">
-                    <i class="bx bx-plus me-1"></i><?php echo t('btn_add_row', 'Add Row'); ?>
+                    <i class="ph ph-plus me-1"></i><?php echo t('btn_add_row', 'Add Row'); ?>
                 </button>
             </div>
 
@@ -221,19 +215,19 @@ $this->load->view('common/header'); ?>
     var _page   = 1;
 
     var _jlRefBadge = {
-        'Invoice'          : ['bg-label-primary',  'bx-receipt'],
-        'Purchase'         : ['bg-label-warning',  'bx-cart'],
-        'Payment-In'       : ['bg-label-success',  'bx-money'],
-        'Payment-Out'      : ['bg-label-success',  'bx-money'],
-        'SalesReturn'      : ['bg-label-info',     'bx-undo'],
-        'PurchaseReturn'   : ['bg-label-info',     'bx-undo'],
-        'Expense'          : ['bg-label-warning',  'bx-wallet'],
-        'IndirectIncome'   : ['bg-label-success',  'bx-trending-up'],
-        'Reversal-Invoice' : ['bg-label-danger',   'bx-undo'],
-        'Reversal-Purchase': ['bg-label-danger',   'bx-undo'],
-        'Reversal-Manual'  : ['bg-label-danger',   'bx-undo'],
-        'Manual'           : ['bg-label-purple',   'bx-pencil'],
-        'Recurring'        : ['bg-label-info',     'bx-repeat'],
+        'Invoice'          : ['bg-label-primary',  'ph ph-receipt'],
+        'Purchase'         : ['bg-label-warning',  'ph ph-shopping-cart'],
+        'Payment-In'       : ['bg-label-success',  'ph ph-coins'],
+        'Payment-Out'      : ['bg-label-success',  'ph ph-coins'],
+        'SalesReturn'      : ['bg-label-info',     'ph ph-arrow-counter-clockwise'],
+        'PurchaseReturn'   : ['bg-label-info',     'ph ph-arrow-counter-clockwise'],
+        'Expense'          : ['bg-label-warning',  'ph ph-wallet'],
+        'IndirectIncome'   : ['bg-label-success',  'ph ph-trend-up'],
+        'Reversal-Invoice' : ['bg-label-danger',   'ph ph-arrow-counter-clockwise'],
+        'Reversal-Purchase': ['bg-label-danger',   'ph ph-arrow-counter-clockwise'],
+        'Reversal-Manual'  : ['bg-label-danger',   'ph ph-arrow-counter-clockwise'],
+        'Manual'           : ['bg-label-purple',   'ph ph-pencil-simple'],
+        'Recurring'        : ['bg-label-info',     'ph ph-arrows-clockwise'],
     };
 
     /**
@@ -253,7 +247,7 @@ $this->load->view('common/header'); ?>
         if (!rows || !rows.length) {
             return '<tr class="r2k-empty-row"><td colspan="9">' +
                 '<div class="r2k-list-empty"><div class="r2k-list-empty-inner">' +
-                '<div class="r2k-empty-icon icon-primary"><i class="bx bx-book-open"></i></div>' +
+                '<div class="r2k-empty-icon icon-primary"><i class="ph ph-book-open"></i></div>' +
                 '<div class="r2k-empty-title">No journal entries</div>' +
                 '<div class="r2k-empty-sub">Post your first journal entry to start recording financial transactions.</div>' +
                 '</div></div></td></tr>';
@@ -264,14 +258,14 @@ $this->load->view('common/header'); ?>
         $.each(rows, function (i, row) {
             var uid   = row.JournalUID || 0;
             var ref   = row.ReferenceType || '';
-            var badge = _jlRefBadge[ref] || ['bg-label-secondary', 'bx-file'];
+            var badge = _jlRefBadge[ref] || ['bg-label-secondary', 'ph ph-file'];
             var dr    = parseFloat(row.TotalDebit  || 0).toFixed(dec);
             var cr    = parseFloat(row.TotalCredit || 0).toFixed(dec);
             html += '<tr>';
             html += '<td class="text-muted" style="font-size:var(--r2k-text-78);">' + (offset + i + 1) + '</td>';
             html += '<td style="white-space:nowrap;font-size:var(--r2k-text-82);">' + _esc(row.JournalDate || '') + '</td>';
             html += '<td><code style="font-size:var(--r2k-text-78);color:#7c3aed;">' + _esc(row.JournalNo || '') + '</code></td>';
-            html += '<td><span class="badge ' + badge[0] + '" style="font-size:var(--r2k-text-70);"><i class="bx ' + badge[1] + ' me-1"></i>' + _esc(ref) + '</span>';
+            html += '<td><span class="badge ' + badge[0] + '" style="font-size:var(--r2k-text-70);"><i class="' + badge[1] + ' me-1"></i>' + _esc(ref) + '</span>';
             if (row.ReferenceNo) html += '<div class="text-muted" style="font-size:var(--r2k-text-sm);margin-top:2px;">' + _esc(row.ReferenceNo) + '</div>';
             html += '</td>';
             html += '<td class="text-muted" style="font-size:var(--r2k-text-md);">' + _esc(row.Narration || '—') + '</td>';
@@ -279,9 +273,9 @@ $this->load->view('common/header'); ?>
             html += '<td class="text-end fw-semibold text-danger"  style="font-size:var(--r2k-text-82);">' + cur + ' ' + cr + '</td>';
             html += '<td class="text-center"><span class="badge bg-label-secondary" style="font-size:var(--r2k-text-70);">' + (row.LineCount || 0) + '</span></td>';
             html += '<td class="text-center">';
-            html += '<button class="btn btn-icon btn-sm text-warning jl-view-btn" data-uid="' + uid + '" title="' + t('tooltip_view_details', 'View Details') + '"><i class="bx bx-show"></i></button>';
+            html += '<button class="btn btn-icon btn-sm text-warning jl-view-btn" data-uid="' + uid + '" title="' + t('tooltip_view_details', 'View Details') + '"><i class="ph ph-eye"></i></button>';
             if (ref === 'Manual') {
-                html += '<button class="btn btn-icon btn-sm text-danger jl-delete-manual-btn" data-uid="' + uid + '" data-num="' + _esc(row.JournalNo || '') + '" title="' + t('tooltip_delete_manual', 'Delete (posts reversal)') + '"><i class="bx bx-trash-alt"></i></button>';
+                html += '<button class="btn btn-icon btn-sm text-danger jl-delete-manual-btn" data-uid="' + uid + '" data-num="' + _esc(row.JournalNo || '') + '" title="' + t('tooltip_delete_manual', 'Delete (posts reversal)') + '"><i class="ph ph-trash"></i></button>';
             }
             html += '</td></tr>';
         });
@@ -496,8 +490,8 @@ $this->load->view('common/header'); ?>
         var balanced = diff < 0.01;
         html += '<div class="alert ' + (balanced ? 'alert-success' : 'alert-danger') + ' d-flex align-items-center py-2 px-3 mt-3 mb-0" style="font-size:var(--r2k-text-md);">';
         html += balanced
-            ? '<i class="bx bx-check-circle me-1"></i>Journal is balanced (Dr = Cr)'
-            : '<i class="bx bx-error me-1"></i>Journal is NOT balanced — Dr: ' + _fmtAmt(totDr) + ' / Cr: ' + _fmtAmt(totCr);
+            ? '<i class="ph ph-check-circle me-1"></i>Journal is balanced (Dr = Cr)'
+            : '<i class="ph ph-warning me-1"></i>Journal is NOT balanced — Dr: ' + _fmtAmt(totDr) + ' / Cr: ' + _fmtAmt(totCr);
         html += '</div>';
         return html;
     }
@@ -564,7 +558,7 @@ $this->load->view('common/header'); ?>
             '<td><input type="number" class="form-control form-control-sm text-end mj-dr" data-row="' + idx + '" min="0" step="0.01" placeholder="0.00"></td>' +
             '<td><input type="number" class="form-control form-control-sm text-end mj-cr" data-row="' + idx + '" min="0" step="0.01" placeholder="0.00"></td>' +
             '<td><input type="text" class="form-control form-control-sm mj-part" data-row="' + idx + '" maxlength="150" placeholder="Optional"></td>' +
-            '<td class="text-center"><button type="button" class="btn btn-icon btn-sm text-danger mj-remove-row" data-row="' + idx + '" title="Remove"><i class="bx bx-x"></i></button></td>' +
+            '<td class="text-center"><button type="button" class="btn btn-icon btn-sm text-danger mj-remove-row" data-row="' + idx + '" title="Remove"><i class="ph ph-x"></i></button></td>' +
             '</tr>';
     }
 
@@ -625,7 +619,7 @@ $this->load->view('common/header'); ?>
         var diff = Math.abs(dr - cr);
         if (diff < 0.01) {
             $badge.removeClass('bg-label-secondary bg-label-danger').addClass('bg-label-success')
-                  .html('<i class="bx bx-check me-1"></i>' + t('badge_balanced', 'Balanced ✓'));
+                  .html('<i class="ph ph-check me-1"></i>' + t('badge_balanced', 'Balanced ✓'));
             $saveBtn.prop('disabled', false);
         } else {
             $badge.removeClass('bg-label-secondary bg-label-success').addClass('bg-label-danger')

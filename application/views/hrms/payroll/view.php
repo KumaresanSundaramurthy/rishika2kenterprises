@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php $this->load->view('common/header'); ?>
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
   <div class="layout-container">
@@ -12,15 +12,15 @@
         <div class="container-xxl flex-grow-1 container-p-y">
 
           <div class="d-flex justify-content-end mb-3">
-            <a href="<?= site_url('payroll/process') ?>" class="btn btn-sm btn-primary"><i class="bx bx-plus me-1"></i><?php echo t('btn_process_payroll', 'Process Payroll'); ?></a>
+            <a href="<?= site_url('payroll/process') ?>" class="btn btn-sm btn-primary"><i class="ph ph-plus me-1"></i><?php echo t('btn_process_payroll', 'Process Payroll'); ?></a>
           </div>
 
           <!-- Stat cards -->
           <div class="row g-3 mb-3">
-            <div class="col-6 col-md"><div class="trans-stat-card stat-all"><div class="trans-stat-label"><?php echo t('stat_total_payrolls', 'Total Payrolls'); ?></div><div class="trans-stat-count" id="prlStatTotal">0</div><div class="trans-stat-amount">&nbsp;</div><i class="bx bx-layer trans-stat-icon"></i></div></div>
-            <div class="col-6 col-md"><div class="trans-stat-card stat-draft"><div class="trans-stat-label"><?php echo t('stat_draft', 'Draft'); ?></div><div class="trans-stat-count" id="prlStatDraft">0</div><div class="trans-stat-amount">&nbsp;</div><i class="bx bx-edit trans-stat-icon"></i></div></div>
-            <div class="col-6 col-md"><div class="trans-stat-card stat-active"><div class="trans-stat-label"><?php echo t('stat_processed', 'Processed'); ?></div><div class="trans-stat-count" id="prlStatProcessed">0</div><div class="trans-stat-amount">&nbsp;</div><i class="bx bx-check trans-stat-icon"></i></div></div>
-            <div class="col-6 col-md"><div class="trans-stat-card stat-converted"><div class="trans-stat-label"><?php echo t('stat_paid', 'Paid'); ?></div><div class="trans-stat-count" id="prlStatPaid">0</div><div class="trans-stat-amount" id="prlStatPaidAmt">&nbsp;</div><i class="bx bx-money trans-stat-icon"></i></div></div>
+            <div class="col-6 col-md"><div class="trans-stat-card stat-all"><div class="trans-stat-label"><?php echo t('stat_total_payrolls', 'Total Payrolls'); ?></div><div class="trans-stat-count" id="prlStatTotal">0</div><div class="trans-stat-amount">&nbsp;</div><i class="ph ph-stack trans-stat-icon"></i></div></div>
+            <div class="col-6 col-md"><div class="trans-stat-card stat-draft"><div class="trans-stat-label"><?php echo t('stat_draft', 'Draft'); ?></div><div class="trans-stat-count" id="prlStatDraft">0</div><div class="trans-stat-amount">&nbsp;</div><i class="ph ph-note-pencil trans-stat-icon"></i></div></div>
+            <div class="col-6 col-md"><div class="trans-stat-card stat-active"><div class="trans-stat-label"><?php echo t('stat_processed', 'Processed'); ?></div><div class="trans-stat-count" id="prlStatProcessed">0</div><div class="trans-stat-amount">&nbsp;</div><i class="ph ph-check trans-stat-icon"></i></div></div>
+            <div class="col-6 col-md"><div class="trans-stat-card stat-converted"><div class="trans-stat-label"><?php echo t('stat_paid', 'Paid'); ?></div><div class="trans-stat-count" id="prlStatPaid">0</div><div class="trans-stat-amount" id="prlStatPaidAmt">&nbsp;</div><i class="ph ph-money trans-stat-icon"></i></div></div>
           </div>
 
           <div class="card">
@@ -34,8 +34,8 @@
                 </ul>
               </div>
               <div class="trans-toolbar-actions">
-                <a href="#" class="r2k-icon-btn PageRefresh"><i class="bx bx-refresh"></i></a>
-                <div class="r2k-search-wrap"><i class="bx bx-search r2k-si"></i><input type="text" id="SearchDetails" placeholder="Search payroll…"><i class="bx bx-x r2k-clear d-none" id="clearSearch"></i></div>
+                <a href="#" class="r2k-icon-btn PageRefresh"><i class="ph ph-arrows-clockwise"></i></a>
+                <div class="r2k-search-wrap"><i class="ph ph-magnifying-glass r2k-si"></i><input type="text" id="SearchDetails" placeholder="Search payroll…"><i class="ph ph-x r2k-clear d-none" id="clearSearch"></i></div>
               </div>
             </div>
             <div class="table-responsive">

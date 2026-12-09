@@ -69,7 +69,7 @@ if ($_hM && $_hY) {
         <li><a href="#how">How it works</a></li>
     </ul>
     <div class="nav-ctas">
-        <button class="btn btn-enquiry" id="navEnquiryBtn"><i class="bx bx-envelope"></i> Enquiry</button>
+        <button class="btn btn-enquiry" id="navEnquiryBtn"><i class="ph ph-envelope"></i> Enquiry</button>
         <a href="<?= htmlspecialchars($_lu) ?>" class="btn btn-ghost">Sign In</a>
         <a href="<?= htmlspecialchars($_su) ?>" class="btn btn-pri">Start Free Trial</a>
     </div>
@@ -83,7 +83,7 @@ if ($_hM && $_hY) {
                 <div class="enq-title" id="enqModalTitle">Send an Enquiry</div>
                 <div class="enq-sub">We'll get back to you within 24 hours.</div>
             </div>
-            <button class="enq-close" id="enqCloseBtn" aria-label="Close"><i class="bx bx-x"></i></button>
+            <button class="enq-close" id="enqCloseBtn" aria-label="Close"><i class="ph ph-x"></i></button>
         </div>
         <form id="enqForm" novalidate autocomplete="off">
             <div class="enq-field">
@@ -120,7 +120,7 @@ if ($_hM && $_hY) {
             <div class="enq-footer">
                 <div class="enq-status" id="enqStatus"></div>
                 <button type="submit" class="enq-submit" id="enqSubmitBtn">
-                    <i class="bx bx-send"></i> Send Enquiry
+                    <i class="ph ph-paper-plane-tilt"></i> Send Enquiry
                 </button>
             </div>
         </form>
@@ -147,16 +147,16 @@ if ($_hM && $_hY) {
             </p>
             <div class="hero-ctas">
                 <a href="<?= htmlspecialchars($_su) ?>" class="btn btn-pri btn-lg">
-                    <i class="bx bx-rocket"></i> Start Free Trial
+                    <i class="ph ph-rocket"></i> Start Free Trial
                 </a>
                 <a href="#pricing" class="btn btn-out btn-lg">
-                    <i class="bx bx-tag"></i> See Pricing
+                    <i class="ph ph-tag"></i> See Pricing
                 </a>
             </div>
             <div class="hero-proof">
-                <div class="proof-item"><i class="bx bx-check-circle"></i> No credit card required</div>
-                <div class="proof-item"><i class="bx bx-check-circle"></i> GST compliant</div>
-                <div class="proof-item"><i class="bx bx-check-circle"></i> Setup in minutes</div>
+                <div class="proof-item"><i class="ph ph-check-circle"></i> No credit card required</div>
+                <div class="proof-item"><i class="ph ph-check-circle"></i> GST compliant</div>
+                <div class="proof-item"><i class="ph ph-check-circle"></i> Setup in minutes</div>
             </div>
         </div>
         <!-- App mockup -->
@@ -172,16 +172,16 @@ if ($_hM && $_hY) {
                     <div class="m-body">
                         <div class="m-side">
                             <div class="m-logo"><img src="/images/logo/favicon_io/android-chrome-512x512-1.png" alt="R2K"></div>
-                            <div class="m-ico m-ico-a"><i class="bx bx-receipt"></i></div>
-                            <div class="m-ico"><i class="bx bx-box"></i></div>
-                            <div class="m-ico"><i class="bx bx-group"></i></div>
-                            <div class="m-ico"><i class="bx bx-bar-chart-alt-2"></i></div>
-                            <div class="m-ico"><i class="bx bx-cog"></i></div>
+                            <div class="m-ico m-ico-a"><i class="ph ph-receipt"></i></div>
+                            <div class="m-ico"><i class="ph ph-cube"></i></div>
+                            <div class="m-ico"><i class="ph ph-users-three"></i></div>
+                            <div class="m-ico"><i class="ph ph-chart-bar"></i></div>
+                            <div class="m-ico"><i class="ph ph-gear"></i></div>
                         </div>
                         <div class="m-main">
                             <div class="m-hdr">
                                 <span class="m-pg-ttl">Invoices</span>
-                                <span class="m-btn-sm"><i class="bx bx-plus"></i> New Invoice</span>
+                                <span class="m-btn-sm"><i class="ph ph-plus"></i> New Invoice</span>
                             </div>
                             <div class="m-stats">
                                 <div class="m-st">
@@ -264,22 +264,22 @@ if ($_hM && $_hY) {
             <h2 class="feat-h">Create invoices in seconds, get paid faster</h2>
             <p class="feat-p">Generate GST-compliant invoices, track payment status in real time, and follow up on overdue receivables — all from one screen.</p>
             <ul class="feat-chk">
-                <li><i class="bx bx-check"></i>Auto-calculate CGST, SGST &amp; IGST based on party state</li>
-                <li><i class="bx bx-check"></i>Convert quotations and orders to invoices in one click</li>
-                <li><i class="bx bx-check"></i>Attach files, record payments, and send PDF via email</li>
-                <li><i class="bx bx-check"></i>Customer-wise outstanding and aging reports</li>
+                <li><i class="ph ph-check"></i>Auto-calculate CGST, SGST &amp; IGST based on party state</li>
+                <li><i class="ph ph-check"></i>Convert quotations and orders to invoices in one click</li>
+                <li><i class="ph ph-check"></i>Attach files, record payments, and send PDF via email</li>
+                <li><i class="ph ph-check"></i>Customer-wise outstanding and aging reports</li>
             </ul>
-            <a href="<?= htmlspecialchars($_su) ?>" class="btn btn-pri">Get Started <i class="bx bx-right-arrow-alt"></i></a>
+            <a href="<?= htmlspecialchars($_su) ?>" class="btn btn-pri">Get Started <i class="ph ph-arrow-right"></i></a>
         </div>
         <div class="feat-vis rv-r">
-            <div class="feat-ico-lg"><i class="bx bx-receipt"></i></div>
+            <div class="feat-ico-lg"><i class="ph ph-receipt"></i></div>
             <div class="feat-vis-ttl">Sales Workflow</div>
             <ul class="feat-mini">
-                <li><i class="bx bx-file"></i>Quotation <span class="feat-mini-tag tag-new">Draft</span></li>
-                <li><i class="bx bx-store"></i>Sales Order <span class="feat-mini-tag tag-auto">Auto</span></li>
-                <li><i class="bx bx-receipt"></i>Invoice <span class="feat-mini-tag tag-gst">GST</span></li>
-                <li><i class="bx bx-revision"></i>Credit Note <span class="feat-mini-tag tag-auto">Returns</span></li>
-                <li><i class="bx bx-money"></i>Payment Recording</li>
+                <li><i class="ph ph-file"></i>Quotation <span class="feat-mini-tag tag-new">Draft</span></li>
+                <li><i class="ph ph-storefront"></i>Sales Order <span class="feat-mini-tag tag-auto">Auto</span></li>
+                <li><i class="ph ph-receipt"></i>Invoice <span class="feat-mini-tag tag-gst">GST</span></li>
+                <li><i class="ph ph-arrow-counter-clockwise"></i>Credit Note <span class="feat-mini-tag tag-auto">Returns</span></li>
+                <li><i class="ph ph-money"></i>Payment Recording</li>
             </ul>
         </div>
     </div>
@@ -291,22 +291,22 @@ if ($_hM && $_hY) {
             <h2 class="feat-h">Never run out of stock again</h2>
             <p class="feat-p">Track every item across multiple branches in real time. Set reorder alerts, manage batches, and get stock valuation reports instantly.</p>
             <ul class="feat-chk">
-                <li><i class="bx bx-check"></i>Real-time stock levels across all branches</li>
-                <li><i class="bx bx-check"></i>Reorder point alerts and low-stock notifications</li>
-                <li><i class="bx bx-check"></i>Automatic stock updates on every transaction</li>
-                <li><i class="bx bx-check"></i>Product-wise profit margin tracking</li>
+                <li><i class="ph ph-check"></i>Real-time stock levels across all branches</li>
+                <li><i class="ph ph-check"></i>Reorder point alerts and low-stock notifications</li>
+                <li><i class="ph ph-check"></i>Automatic stock updates on every transaction</li>
+                <li><i class="ph ph-check"></i>Product-wise profit margin tracking</li>
             </ul>
-            <a href="<?= htmlspecialchars($_su) ?>" class="btn btn-pri">Get Started <i class="bx bx-right-arrow-alt"></i></a>
+            <a href="<?= htmlspecialchars($_su) ?>" class="btn btn-pri">Get Started <i class="ph ph-arrow-right"></i></a>
         </div>
         <div class="feat-vis rv-l">
-            <div class="feat-ico-lg"><i class="bx bx-package"></i></div>
+            <div class="feat-ico-lg"><i class="ph ph-package"></i></div>
             <div class="feat-vis-ttl">Stock at a Glance</div>
             <ul class="feat-mini">
-                <li><i class="bx bx-box"></i>Product Catalog &amp; Categories</li>
-                <li><i class="bx bx-transfer"></i>Purchase &amp; GRN Tracking <span class="feat-mini-tag tag-auto">Auto</span></li>
-                <li><i class="bx bx-trending-down"></i>Low Stock Alerts <span class="feat-mini-tag tag-new">Smart</span></li>
-                <li><i class="bx bx-building-house"></i>Multi-Branch Stock View</li>
-                <li><i class="bx bx-bar-chart-alt-2"></i>Stock Valuation Report</li>
+                <li><i class="ph ph-cube"></i>Product Catalog &amp; Categories</li>
+                <li><i class="ph ph-arrows-left-right"></i>Purchase &amp; GRN Tracking <span class="feat-mini-tag tag-auto">Auto</span></li>
+                <li><i class="ph ph-trend-down"></i>Low Stock Alerts <span class="feat-mini-tag tag-new">Smart</span></li>
+                <li><i class="ph ph-house"></i>Multi-Branch Stock View</li>
+                <li><i class="ph ph-chart-bar"></i>Stock Valuation Report</li>
             </ul>
         </div>
     </div>
@@ -318,22 +318,22 @@ if ($_hM && $_hY) {
             <h2 class="feat-h">Full accounting built right in</h2>
             <p class="feat-p">Double-entry accounting, bank reconciliation, P&amp;L, and balance sheet — no external accountant software needed.</p>
             <ul class="feat-chk">
-                <li><i class="bx bx-check"></i>Manual journal entries with multi-ledger support</li>
-                <li><i class="bx bx-check"></i>Bank reconciliation with statement upload</li>
-                <li><i class="bx bx-check"></i>Profit &amp; Loss, Balance Sheet, Cash Flow</li>
-                <li><i class="bx bx-check"></i>Recurring journal automation</li>
+                <li><i class="ph ph-check"></i>Manual journal entries with multi-ledger support</li>
+                <li><i class="ph ph-check"></i>Bank reconciliation with statement upload</li>
+                <li><i class="ph ph-check"></i>Profit &amp; Loss, Balance Sheet, Cash Flow</li>
+                <li><i class="ph ph-check"></i>Recurring journal automation</li>
             </ul>
-            <a href="<?= htmlspecialchars($_su) ?>" class="btn btn-pri">Get Started <i class="bx bx-right-arrow-alt"></i></a>
+            <a href="<?= htmlspecialchars($_su) ?>" class="btn btn-pri">Get Started <i class="ph ph-arrow-right"></i></a>
         </div>
         <div class="feat-vis rv-r">
-            <div class="feat-ico-lg"><i class="bx bx-line-chart"></i></div>
+            <div class="feat-ico-lg"><i class="ph ph-chart-line"></i></div>
             <div class="feat-vis-ttl">Finance Reports</div>
             <ul class="feat-mini">
-                <li><i class="bx bx-book-open"></i>Day Book &amp; Ledgers <span class="feat-mini-tag tag-gst">GST</span></li>
-                <li><i class="bx bx-building-house"></i>Bank Reconciliation <span class="feat-mini-tag tag-auto">Auto</span></li>
-                <li><i class="bx bx-trending-up"></i>Profit &amp; Loss Statement</li>
-                <li><i class="bx bx-stats"></i>Balance Sheet</li>
-                <li><i class="bx bx-transfer-alt"></i>Cash Flow Report</li>
+                <li><i class="ph ph-book-open"></i>Day Book &amp; Ledgers <span class="feat-mini-tag tag-gst">GST</span></li>
+                <li><i class="ph ph-house"></i>Bank Reconciliation <span class="feat-mini-tag tag-auto">Auto</span></li>
+                <li><i class="ph ph-trend-up"></i>Profit &amp; Loss Statement</li>
+                <li><i class="ph ph-chart-pie"></i>Balance Sheet</li>
+                <li><i class="ph ph-arrows-left-right"></i>Cash Flow Report</li>
             </ul>
         </div>
     </div>
@@ -347,21 +347,21 @@ if ($_hM && $_hY) {
         <p class="sec-sub">From first quotation to final report — every business process covered.</p>
     </div>
     <div class="mods-grid">
-        <div class="mod-card rv d1"><div class="mod-ico ico-pri"><i class="bx bx-receipt"></i></div><div class="mod-nm">Invoicing</div><div class="mod-ds">GST-compliant invoices with payment tracking.</div></div>
-        <div class="mod-card rv d2"><div class="mod-ico ico-amb"><i class="bx bx-file"></i></div><div class="mod-nm">Quotations</div><div class="mod-ds">Professional quotes, convert to order in one click.</div></div>
-        <div class="mod-card rv d3"><div class="mod-ico ico-grn"><i class="bx bx-store"></i></div><div class="mod-nm">Sales Orders</div><div class="mod-ds">Full order lifecycle from confirmation to delivery.</div></div>
-        <div class="mod-card rv d4"><div class="mod-ico ico-blu"><i class="bx bx-cart"></i></div><div class="mod-nm">Purchase Orders</div><div class="mod-ds">Raise POs, track vendor deliveries easily.</div></div>
-        <div class="mod-card rv d1"><div class="mod-ico ico-pur"><i class="bx bx-package"></i></div><div class="mod-nm">Purchase &amp; GRN</div><div class="mod-ds">Record purchases and goods receipt notes.</div></div>
-        <div class="mod-card rv d2"><div class="mod-ico ico-red"><i class="bx bx-revision"></i></div><div class="mod-nm">Sales Returns</div><div class="mod-ds">Credit notes and returns with stock update.</div></div>
-        <div class="mod-card rv d3"><div class="mod-ico ico-amb"><i class="bx bx-transfer"></i></div><div class="mod-nm">Purchase Returns</div><div class="mod-ds">Return goods to suppliers, track debit notes.</div></div>
-        <div class="mod-card rv d4"><div class="mod-ico ico-grn"><i class="bx bx-user-circle"></i></div><div class="mod-nm">Customers</div><div class="mod-ds">Profiles, balances, history and groups.</div></div>
-        <div class="mod-card rv d1"><div class="mod-ico ico-blu"><i class="bx bx-buildings"></i></div><div class="mod-nm">Vendors</div><div class="mod-ds">Directory, payables and outstanding amounts.</div></div>
-        <div class="mod-card rv d2"><div class="mod-ico ico-pri"><i class="bx bx-box"></i></div><div class="mod-nm">Products &amp; Stock</div><div class="mod-ds">Catalog, stock levels and reorder management.</div></div>
-        <div class="mod-card rv d3"><div class="mod-ico ico-pur"><i class="bx bx-line-chart"></i></div><div class="mod-nm">Accounting</div><div class="mod-ds">Journals, reconciliation, P&amp;L, balance sheet.</div></div>
-        <div class="mod-card rv d4"><div class="mod-ico ico-red"><i class="bx bx-money-withdraw"></i></div><div class="mod-nm">Expenses</div><div class="mod-ds">Record and categorise business expenses.</div></div>
-        <div class="mod-card rv d1"><div class="mod-ico ico-grn"><i class="bx bx-trending-up"></i></div><div class="mod-nm">Indirect Income</div><div class="mod-ds">Track rent, interest and other non-sale income.</div></div>
-        <div class="mod-card rv d2"><div class="mod-ico ico-amb"><i class="bx bx-group"></i></div><div class="mod-nm">HRMS</div><div class="mod-ds">Employees, roles, departments and access.</div></div>
-        <div class="mod-card rv d3"><div class="mod-ico ico-blu"><i class="bx bx-bar-chart-alt-2"></i></div><div class="mod-nm">Reports</div><div class="mod-ds">Comprehensive reports — PDF, Excel, CSV export.</div></div>
+        <div class="mod-card rv d1"><div class="mod-ico ico-pri"><i class="ph ph-receipt"></i></div><div class="mod-nm">Invoicing</div><div class="mod-ds">GST-compliant invoices with payment tracking.</div></div>
+        <div class="mod-card rv d2"><div class="mod-ico ico-amb"><i class="ph ph-file"></i></div><div class="mod-nm">Quotations</div><div class="mod-ds">Professional quotes, convert to order in one click.</div></div>
+        <div class="mod-card rv d3"><div class="mod-ico ico-grn"><i class="ph ph-storefront"></i></div><div class="mod-nm">Sales Orders</div><div class="mod-ds">Full order lifecycle from confirmation to delivery.</div></div>
+        <div class="mod-card rv d4"><div class="mod-ico ico-blu"><i class="ph ph-shopping-cart"></i></div><div class="mod-nm">Purchase Orders</div><div class="mod-ds">Raise POs, track vendor deliveries easily.</div></div>
+        <div class="mod-card rv d1"><div class="mod-ico ico-pur"><i class="ph ph-package"></i></div><div class="mod-nm">Purchase &amp; GRN</div><div class="mod-ds">Record purchases and goods receipt notes.</div></div>
+        <div class="mod-card rv d2"><div class="mod-ico ico-red"><i class="ph ph-arrow-counter-clockwise"></i></div><div class="mod-nm">Sales Returns</div><div class="mod-ds">Credit notes and returns with stock update.</div></div>
+        <div class="mod-card rv d3"><div class="mod-ico ico-amb"><i class="ph ph-arrows-left-right"></i></div><div class="mod-nm">Purchase Returns</div><div class="mod-ds">Return goods to suppliers, track debit notes.</div></div>
+        <div class="mod-card rv d4"><div class="mod-ico ico-grn"><i class="ph ph-user-circle"></i></div><div class="mod-nm">Customers</div><div class="mod-ds">Profiles, balances, history and groups.</div></div>
+        <div class="mod-card rv d1"><div class="mod-ico ico-blu"><i class="ph ph-buildings"></i></div><div class="mod-nm">Vendors</div><div class="mod-ds">Directory, payables and outstanding amounts.</div></div>
+        <div class="mod-card rv d2"><div class="mod-ico ico-pri"><i class="ph ph-cube"></i></div><div class="mod-nm">Products &amp; Stock</div><div class="mod-ds">Catalog, stock levels and reorder management.</div></div>
+        <div class="mod-card rv d3"><div class="mod-ico ico-pur"><i class="ph ph-chart-line"></i></div><div class="mod-nm">Accounting</div><div class="mod-ds">Journals, reconciliation, P&amp;L, balance sheet.</div></div>
+        <div class="mod-card rv d4"><div class="mod-ico ico-red"><i class="ph ph-money"></i></div><div class="mod-nm">Expenses</div><div class="mod-ds">Record and categorise business expenses.</div></div>
+        <div class="mod-card rv d1"><div class="mod-ico ico-grn"><i class="ph ph-trend-up"></i></div><div class="mod-nm">Indirect Income</div><div class="mod-ds">Track rent, interest and other non-sale income.</div></div>
+        <div class="mod-card rv d2"><div class="mod-ico ico-amb"><i class="ph ph-users-three"></i></div><div class="mod-nm">HRMS</div><div class="mod-ds">Employees, roles, departments and access.</div></div>
+        <div class="mod-card rv d3"><div class="mod-ico ico-blu"><i class="ph ph-chart-bar"></i></div><div class="mod-nm">Reports</div><div class="mod-ds">Comprehensive reports — PDF, Excel, CSV export.</div></div>
     </div>
 </section>
 
@@ -375,19 +375,19 @@ if ($_hM && $_hY) {
     <div class="proc-grid rv">
         <div class="proc-step">
             <div class="proc-n">01</div>
-            <div class="proc-ico"><i class="bx bx-user-plus"></i></div>
+            <div class="proc-ico"><i class="ph ph-user-plus"></i></div>
             <div class="proc-ttl">Create your account</div>
             <div class="proc-p">Sign up for free in under 2 minutes. Add your business name, GST number, and you're ready. No credit card required.</div>
         </div>
         <div class="proc-step">
             <div class="proc-n">02</div>
-            <div class="proc-ico"><i class="bx bx-customize"></i></div>
+            <div class="proc-ico"><i class="ph ph-sliders"></i></div>
             <div class="proc-ttl">Configure your workspace</div>
             <div class="proc-p">Set up your products, customers, and vendors. Import existing data from Excel. Our onboarding guide walks you through each step.</div>
         </div>
         <div class="proc-step">
             <div class="proc-n">03</div>
-            <div class="proc-ico"><i class="bx bx-rocket"></i></div>
+            <div class="proc-ico"><i class="ph ph-rocket"></i></div>
             <div class="proc-ttl">Start transacting</div>
             <div class="proc-p">Create your first invoice, purchase order, or expense. Every transaction updates your inventory, accounts, and reports automatically.</div>
         </div>
@@ -426,8 +426,8 @@ if ($_hM && $_hY) {
             <div class="plan-note">No credit card required</div>
             <?php $fmu = (int)($plan->MaxUsers ?? 0); $fmb = (int)($plan->MaxBranches ?? 0); ?>
             <div class="plan-lims">
-                <span class="plan-lim"><i class="bx bx-user"></i><?= $fmu > 0 ? $fmu . ' Users' : 'Unlimited Users' ?></span>
-                <span class="plan-lim"><i class="bx bx-building"></i><?= $fmb > 0 ? $fmb . ' Branches' : 'Unlimited Branches' ?></span>
+                <span class="plan-lim"><i class="ph ph-user"></i><?= $fmu > 0 ? $fmu . ' Users' : 'Unlimited Users' ?></span>
+                <span class="plan-lim"><i class="ph ph-buildings"></i><?= $fmb > 0 ? $fmb . ' Branches' : 'Unlimited Branches' ?></span>
             </div>
             <?php $featFree = json_decode($plan->FeaturedModules ?? '[]', true) ?: []; ?>
             <?php if (!empty($featFree)): ?>
@@ -435,9 +435,9 @@ if ($_hM && $_hY) {
             <ul class="plan-mods">
                 <?php foreach ($featFree as $fm): ?>
                     <?php if (!empty($fm['name'])): ?>
-                        <li><i class="bx bx-check-circle"></i><?= htmlspecialchars($fm['name']) ?></li>
+                        <li><i class="ph ph-check-circle"></i><?= htmlspecialchars($fm['name']) ?></li>
                     <?php elseif (!empty($fm['includes'])): ?>
-                        <li class="more"><i class="bx bx-plus-circle"></i>Everything in <?= htmlspecialchars($fm['includes']) ?></li>
+                        <li class="more"><i class="ph ph-plus-circle"></i>Everything in <?= htmlspecialchars($fm['includes']) ?></li>
                     <?php endif; ?>
                 <?php endforeach; ?>
             </ul>
@@ -473,8 +473,8 @@ if ($_hM && $_hY) {
             </div>
             <div class="plan-note">GST included &middot; <?= $durLabel ?></div>
             <div class="plan-lims">
-                <span class="plan-lim"><i class="bx bx-user"></i><?= $mu > 0 ? $mu . ' Users' : 'Unlimited Users' ?></span>
-                <span class="plan-lim"><i class="bx bx-building"></i><?= $mb > 0 ? $mb . ' Branches' : 'Unlimited Branches' ?></span>
+                <span class="plan-lim"><i class="ph ph-user"></i><?= $mu > 0 ? $mu . ' Users' : 'Unlimited Users' ?></span>
+                <span class="plan-lim"><i class="ph ph-buildings"></i><?= $mb > 0 ? $mb . ' Branches' : 'Unlimited Branches' ?></span>
             </div>
             <?php $featured = json_decode($plan->FeaturedModules ?? '[]', true) ?: []; ?>
             <?php if (!empty($featured)): ?>
@@ -482,9 +482,9 @@ if ($_hM && $_hY) {
             <ul class="plan-mods">
                 <?php foreach ($featured as $fm): ?>
                     <?php if (!empty($fm['name'])): ?>
-                        <li><i class="bx bx-check-circle"></i><?= htmlspecialchars($fm['name']) ?></li>
+                        <li><i class="ph ph-check-circle"></i><?= htmlspecialchars($fm['name']) ?></li>
                     <?php elseif (!empty($fm['includes'])): ?>
-                        <li class="more"><i class="bx bx-plus-circle"></i>Everything in <?= htmlspecialchars($fm['includes']) ?></li>
+                        <li class="more"><i class="ph ph-plus-circle"></i>Everything in <?= htmlspecialchars($fm['includes']) ?></li>
                     <?php endif; ?>
                 <?php endforeach; ?>
             </ul>
@@ -497,7 +497,7 @@ if ($_hM && $_hY) {
 
     </div>
     <?php else: ?>
-    <div class="no-plans rv"><i class="bx bx-tag"></i><p>Pricing plans coming soon. <a href="<?= htmlspecialchars($_su) ?>" class="link-pri">Contact us</a> for a quote.</p></div>
+    <div class="no-plans rv"><i class="ph ph-tag"></i><p>Pricing plans coming soon. <a href="<?= htmlspecialchars($_su) ?>" class="link-pri">Contact us</a> for a quote.</p></div>
     <?php endif; ?>
 </section>
 
@@ -509,7 +509,7 @@ if ($_hM && $_hY) {
     </div>
     <div class="testi-grid">
         <div class="testi-card rv d1">
-            <div class="testi-stars"><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i></div>
+            <div class="testi-stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
             <div class="testi-q">R2K ERP transformed how we manage invoicing and inventory. Everything is in one place and the GST reports save us hours every month.</div>
             <div class="testi-author">
                 <div class="testi-av av-a">RK</div>
@@ -517,7 +517,7 @@ if ($_hM && $_hY) {
             </div>
         </div>
         <div class="testi-card rv d2">
-            <div class="testi-stars"><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i></div>
+            <div class="testi-stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
             <div class="testi-q">The accounting module alone replaced our external software. Our team got comfortable with it in less than a week — very intuitive.</div>
             <div class="testi-author">
                 <div class="testi-av av-b">PS</div>
@@ -525,7 +525,7 @@ if ($_hM && $_hY) {
             </div>
         </div>
         <div class="testi-card rv d3">
-            <div class="testi-stars"><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i></div>
+            <div class="testi-stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
             <div class="testi-q">We run 3 branches and the multi-branch stock visibility is exceptional. We can see everything from one dashboard in real time.</div>
             <div class="testi-author">
                 <div class="testi-av av-c">AM</div>
@@ -542,7 +542,7 @@ if ($_hM && $_hY) {
     <div class="cta-ttl">Your business deserves better tools.</div>
     <div class="cta-sub">Start your free trial today. No credit card. No commitment.</div>
     <div class="cta-btns">
-        <a href="<?= htmlspecialchars($_su) ?>" class="btn btn-pri btn-lg"><i class="bx bx-rocket"></i> Start Free Trial</a>
+        <a href="<?= htmlspecialchars($_su) ?>" class="btn btn-pri btn-lg"><i class="ph ph-rocket"></i> Start Free Trial</a>
         <a href="<?= htmlspecialchars($_lu) ?>" class="btn btn-out btn-lg">Sign In</a>
     </div>
 </div>
@@ -587,9 +587,9 @@ if ($_hM && $_hY) {
     <div class="foot-btm">
         <div class="foot-copy">&copy; <?= date('Y') ?> R2K Enterprises. All rights reserved.</div>
         <div class="foot-badges">
-            <span class="foot-bdg"><i class="bx bx-shield-check"></i> GST Compliant</span>
-            <span class="foot-bdg"><i class="bx bx-lock-alt"></i> SSL Secured</span>
-            <span class="foot-bdg"><i class="bx bx-cloud"></i> 99.9% Uptime</span>
+            <span class="foot-bdg"><i class="ph ph-shield-check"></i> GST Compliant</span>
+            <span class="foot-bdg"><i class="ph ph-lock"></i> SSL Secured</span>
+            <span class="foot-bdg"><i class="ph ph-cloud"></i> 99.9% Uptime</span>
         </div>
     </div>
 </footer>
@@ -888,7 +888,7 @@ $(function () {
         }
         if (!valid) { return; }
 
-        $('#enqSubmitBtn').prop('disabled', true).html('<i class="bx bx-loader-alt bx-spin"></i> Sending...');
+        $('#enqSubmitBtn').prop('disabled', true).html('<i class="ph ph-spinner-gap ph-spin"></i> Sending...');
         $('#enqStatus').text('').removeClass('enq-status-ok enq-status-err');
 
         $.ajax({
@@ -912,7 +912,7 @@ $(function () {
                 $('#enqStatus').text('Something went wrong. Please try again.').addClass('enq-status-err');
             },
             complete: function () {
-                $('#enqSubmitBtn').prop('disabled', false).html('<i class="bx bx-send"></i> Send Enquiry');
+                $('#enqSubmitBtn').prop('disabled', false).html('<i class="ph ph-paper-plane-tilt"></i> Send Enquiry');
             }
         });
     });

@@ -34,15 +34,15 @@
                 <?php endfor; ?>
               </select>
             </div>
-            <div class="col-auto"><button class="btn btn-sm btn-outline-primary" id="btnPsFilter"><i class="bx bx-filter-alt me-1"></i><?php echo t('btn_filter', 'Filter'); ?></button></div>
+            <div class="col-auto"><button class="btn btn-sm btn-outline-primary" id="btnPsFilter"><i class="ph ph-funnel me-1"></i><?php echo t('btn_filter', 'Filter'); ?></button></div>
           </div>
 
           <div class="card">
             <div class="trans-toolbar">
               <div></div>
               <div class="trans-toolbar-actions">
-                <a href="#" class="r2k-icon-btn PageRefresh"><i class="bx bx-refresh"></i></a>
-                <div class="r2k-search-wrap"><i class="bx bx-search r2k-si"></i><input type="text" id="SearchDetails" placeholder="Employee…"><i class="bx bx-x r2k-clear d-none" id="clearSearch"></i></div>
+                <a href="#" class="r2k-icon-btn PageRefresh"><i class="ph ph-arrows-clockwise"></i></a>
+                <div class="r2k-search-wrap"><i class="ph ph-magnifying-glass r2k-si"></i><input type="text" id="SearchDetails" placeholder="Employee…"><i class="ph ph-x r2k-clear d-none" id="clearSearch"></i></div>
               </div>
             </div>
             <div class="table-responsive">

@@ -62,6 +62,9 @@ document.addEventListener("DOMContentLoaded", function() {
                     n && (t = window.Helpers.isCollapsed() ? "collapsed" : "expanded",
                     n.querySelector(`input[value="${t}"]`).click())
                 } catch (e) {}
+        window.Helpers.isCollapsed()
+            ? $('.layout-menu-toggle i').removeClass('ph-caret-left').addClass('ph-caret-right')
+            : $('.layout-menu-toggle i').removeClass('ph-caret-right').addClass('ph-caret-left');
         }
         )
     }
@@ -264,7 +267,7 @@ function initializeAutocomplete() {
                 var n;
                 e.isOpen ? (document.body.style.overflow = "hidden",
                 document.body.style.paddingRight = "var(--bs-scrollbar-width)",
-                (n = document.querySelector(".aa-DetachedCancelButton")) && (n.innerHTML = '<span class="text-body-secondary">[esc]</span> <span class="icon-base icon-md bx bx-x text-heading"></span>'),
+                (n = document.querySelector(".aa-DetachedCancelButton")) && (n.innerHTML = '<span class="text-body-secondary">[esc]</span> <span class="icon-base icon-md ph-duotone ph-x text-heading"></span>'),
                 window.autoCompletePS || (n = document.querySelector(".aa-Panel")) && (window.autoCompletePS = new PerfectScrollbar(n))) : ("idle" === e.status && e.query && t(""),
                 document.body.style.overflow = "auto",
                 document.body.style.paddingRight = "")
@@ -276,7 +279,7 @@ function initializeAutocomplete() {
             <div class="search-no-results-wrapper">
               <div class="d-flex justify-content-center align-items-center h-100">
                 <div class="text-center text-heading">
-                  <i class="icon-base bx bx-file text-body-secondary icon-48px mb-4"></i>
+                  <i class="icon-base ph-duotone ph-file text-body-secondary icon-48px mb-4"></i>
                   <h5>No results found</h5>
                 </div>
               </div>

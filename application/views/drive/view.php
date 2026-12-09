@@ -254,7 +254,7 @@ $this->load->view('common/transactions/header'); ?>
 
                             <?php if (!empty($IsAdmin) && !empty($OrgUsers)): ?>
                             <div class="d-flex align-items-center gap-1" style="flex-shrink:0;">
-                                <i class="bx bx-user" style="color:#64748b;font-size:var(--r2k-text-90);"></i>
+                                <i class="ph ph-user" style="color:#64748b;font-size:var(--r2k-text-90);"></i>
                                 <select id="driveUserPicker" class="form-select form-select-sm" style="min-width:155px;font-size:var(--r2k-text-78);">
                                     <?php foreach ($OrgUsers as $u): ?>
                                     <option value="<?php echo (int)$u->UserUID; ?>"
@@ -268,24 +268,24 @@ $this->load->view('common/transactions/header'); ?>
 
                             <div class="d-flex align-items-center gap-2 ms-auto">
                                 <button class="btn btn-sm btn-outline-secondary" id="driveNewFolderBtn">
-                                    <i class="bx bx-folder-plus me-1"></i>New Folder
+                                    <i class="ph ph-folder-plus me-1"></i>New Folder
                                 </button>
                                 <label class="btn btn-sm btn-primary mb-0" style="cursor:pointer;">
-                                    <i class="bx bx-upload me-1"></i>Upload
+                                    <i class="ph ph-upload-simple me-1"></i>Upload
                                     <input type="file" id="driveFileInput" multiple hidden>
                                 </label>
                                 <button class="btn btn-sm btn-outline-secondary px-2" id="driveRefreshBtn" title="Refresh">
-                                    <i class="bx bx-refresh"></i>
+                                    <i class="ph ph-arrows-clockwise"></i>
                                 </button>
                                 <button class="btn btn-sm btn-outline-secondary px-2" id="driveViewToggle" title="Toggle grid / list view">
-                                    <i class="bx bx-list-ul" id="driveViewIcon"></i>
+                                    <i class="ph ph-list" id="driveViewIcon"></i>
                                 </button>
                             </div>
                         </div>
 
                         <!-- Usage meter -->
                         <div class="drive-usage-row">
-                            <i class="bx bx-data" style="color:#0369a1;font-size:.95rem;flex-shrink:0;"></i>
+                            <i class="ph ph-database" style="color:#0369a1;font-size:.95rem;flex-shrink:0;"></i>
                             <div class="drive-usage-track">
                                 <div class="drive-usage-fill" id="driveUsageFill" style="width:0%;"></div>
                             </div>
@@ -301,7 +301,7 @@ $this->load->view('common/transactions/header'); ?>
                             <!-- Drop overlay -->
                             <div class="drive-drop-overlay" id="driveDropOverlay">
                                 <div class="drive-drop-label">
-                                    <i class="bx bx-cloud-upload" style="font-size:1.3rem;"></i>
+                                    <i class="ph ph-cloud-arrow-up" style="font-size:1.3rem;"></i>
                                     Drop files here to upload
                                 </div>
                             </div>
@@ -334,7 +334,7 @@ $this->load->view('common/transactions/header'); ?>
             <div class="modal-header py-2 px-3">
                 <div class="d-flex align-items-center gap-2">
                     <div style="width:30px;height:30px;border-radius:8px;background:#fef3c7;display:flex;align-items:center;justify-content:center;">
-                        <i class="bx bx-folder-plus" style="color:#f59e0b;"></i>
+                        <i class="ph ph-folder-plus" style="color:#f59e0b;"></i>
                     </div>
                     <h6 class="modal-title mb-0" style="font-size:var(--r2k-text-88);">New Folder</h6>
                 </div>
@@ -387,7 +387,7 @@ $this->load->view('common/transactions/header'); ?>
             <div class="modal-body px-0 py-0">
                 <div style="padding:7px 14px;border-bottom:1px solid var(--bs-border-color,#e2e8f0);display:flex;align-items:center;gap:8px;min-height:36px;">
                     <button class="btn btn-sm btn-link p-0 text-primary" id="moveFolderBackBtn" style="font-size:var(--r2k-text-78);display:none;">
-                        <i class="bx bx-arrow-back me-1"></i>Back
+                        <i class="ph ph-arrow-left me-1"></i>Back
                     </button>
                     <span style="font-size:var(--r2k-text-75);color:#64748b;" id="moveBcLabel">My Drive (root)</span>
                 </div>

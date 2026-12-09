@@ -8,7 +8,7 @@
                 <div class="vtm-banner-inner">
                     <div class="vtm-banner-left">
                         <div class="vtm-banner-icon">
-                            <i class="bx bx-history"></i>
+                            <i class="ph ph-clock-counter-clockwise"></i>
                         </div>
                         <div>
                             <div class="vtm-doc-number">Stock History</div>
@@ -17,7 +17,7 @@
                     </div>
                     <div class="vtm-banner-right">
                         <button type="button" class="vtm-close-btn" data-bs-dismiss="modal" aria-label="Close">
-                            <i class="bx bx-x"></i>
+                            <i class="ph ph-x"></i>
                         </button>
                     </div>
                 </div>
@@ -33,7 +33,7 @@
 
                 <!-- Empty state -->
                 <div id="tlEmpty" class="text-center py-5 d-none">
-                    <i class="bx bx-history text-muted" style="font-size:2.5rem;"></i>
+                    <i class="ph ph-clock-counter-clockwise text-muted" style="font-size:2.5rem;"></i>
                     <div class="text-muted mt-2" style="font-size:var(--r2k-text-85);">No stock movements found for this item.</div>
                 </div>
 

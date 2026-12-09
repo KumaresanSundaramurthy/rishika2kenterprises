@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $this->load->view('common/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -6,13 +6,7 @@ $this->load->view('common/header'); ?>
         <?php $this->load->view('common/menu_view'); ?>
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => 'Profit &amp; Loss',
-                    'pageDescription' => 'Income and expense summary for a selected period',
-                    'pageIcon'        => 'bx-trending-up',
-                    'pageIconBg'      => '#dcfce7',
-                    'pageIconColor'   => '#16a34a',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
 
                 <div class="container-xxl flex-grow-1">
 
@@ -32,12 +26,12 @@ $this->load->view('common/header'); ?>
                                 </div>
                                 <div class="col-md-auto">
                                     <button class="btn btn-success btn-sm" id="plLoadBtn">
-                                        <i class="bx bx-play me-1"></i>Load P&amp;L
+                                        <i class="ph ph-play me-1"></i>Load P&amp;L
                                     </button>
                                 </div>
                                 <div class="col-md-auto ms-auto">
                                     <button class="btn btn-outline-secondary btn-sm d-none" id="plPrintBtn">
-                                        <i class="bx bx-printer me-1"></i>Print
+                                        <i class="ph ph-printer me-1"></i>Print
                                     </button>
                                 </div>
                             </div>
@@ -50,7 +44,7 @@ $this->load->view('common/header'); ?>
                             <div class="card h-100">
                                 <div class="card-body p-3 d-flex align-items-center gap-3">
                                     <div class="pl-sum-icon" style="background:#dcfce7;">
-                                        <i class="bx bx-trending-up fs-4" style="color:#16a34a;"></i>
+                                        <i class="ph ph-trend-up fs-4" style="color:#16a34a;"></i>
                                     </div>
                                     <div>
                                         <div class="text-muted" style="font-size:var(--r2k-text-75);">Total Income</div>
@@ -63,7 +57,7 @@ $this->load->view('common/header'); ?>
                             <div class="card h-100">
                                 <div class="card-body p-3 d-flex align-items-center gap-3">
                                     <div class="pl-sum-icon" style="background:#fee2e2;">
-                                        <i class="bx bx-trending-down fs-4" style="color:#dc2626;"></i>
+                                        <i class="ph ph-trend-down fs-4" style="color:#dc2626;"></i>
                                     </div>
                                     <div>
                                         <div class="text-muted" style="font-size:var(--r2k-text-75);">Total Expenses</div>
@@ -76,7 +70,7 @@ $this->load->view('common/header'); ?>
                             <div class="card h-100">
                                 <div class="card-body p-3 d-flex align-items-center gap-3">
                                     <div class="pl-sum-icon" id="plSumNetIcon" style="background:#dcfce7;">
-                                        <i class="bx bx-money fs-4" id="plSumNetIco" style="color:#16a34a;"></i>
+                                        <i class="ph ph-money fs-4" id="plSumNetIco" style="color:#16a34a;"></i>
                                     </div>
                                     <div>
                                         <div class="text-muted" style="font-size:var(--r2k-text-75);" id="plSumNetLabel">Net Profit</div>
@@ -91,7 +85,7 @@ $this->load->view('common/header'); ?>
                     <div class="card">
                         <div class="card-body p-0" id="plStatementArea">
                             <div class="d-flex flex-column align-items-center py-5 text-muted" id="plEmptyState">
-                                <i class="bx bx-bar-chart-alt-2 fs-1 mb-2" style="color:#ccc;"></i>
+                                <i class="ph ph-chart-bar fs-1 mb-2" style="color:#ccc;"></i>
                                 <span style="font-size:var(--r2k-text-90);">Select a date range and click Load P&amp;L</span>
                             </div>
                         </div>
@@ -255,12 +249,12 @@ $this->load->view('common/header'); ?>
                 $('#plSumNet').text(_fmt(d.NetProfit)).css('color', isLoss ? '#dc2626' : '#16a34a');
                 $('#plSumNetLabel').text(isLoss ? 'Net Loss' : 'Net Profit');
                 $('#plSumNetIcon').css('background', isLoss ? '#fee2e2' : '#dcfce7');
-                $('#plSumNetIco').css('color', isLoss ? '#dc2626' : '#16a34a').attr('class', isLoss ? 'bx bx-trending-down fs-4' : 'bx bx-trending-up fs-4');
+                $('#plSumNetIco').css('color', isLoss ? '#dc2626' : '#16a34a').attr('class', isLoss ? 'ph ph-trend-down fs-4' : 'ph ph-trend-up fs-4');
                 $('#plStatementArea').html('<div class="p-4">' + _plBuildHtml(d) + '</div>');
                 $('#plPrintBtn').removeClass('d-none');
             },
             complete: function () {
-                $btn.prop('disabled', false).html('<i class="bx bx-play me-1"></i>Load P&amp;L');
+                $btn.prop('disabled', false).html('<i class="ph ph-play me-1"></i>Load P&amp;L');
                 ajaxLoading(0);
             }
         });

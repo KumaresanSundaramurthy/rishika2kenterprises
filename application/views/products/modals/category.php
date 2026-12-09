@@ -11,15 +11,15 @@
             <div class="modal-header bg-white border-bottom d-flex align-items-center justify-content-between px-3 py-2 modal-header-center-sticky trans-theme">
                 <div class="d-flex align-items-center gap-3">
                     <div class="modal-doc-icon bg-primary bg-opacity-10">
-                        <i class="bx bx-category text-primary modal-doc-icon-inner"></i>
+                        <i class="ph ph-squares-four text-primary modal-doc-icon-inner"></i>
                     </div>
                     <div>
                         <h5 class="modal-title mb-0" id="CatgModalTitle">Create Category</h5>
                     </div>
                 </div>
                 <div class="d-flex align-items-center gap-2">
-                    <button type="submit" class="btn btn-sm btn-primary CatgSaveButton"><i class="bx bx-check me-1"></i>Save</button>
-                    <button type="button" class="btn btn-sm btn-outline-danger" data-bs-dismiss="modal" aria-label="Close"><i class="bx bx-x me-1"></i>Close</button>
+                    <button type="submit" class="btn btn-sm btn-primary CatgSaveButton"><i class="ph ph-check me-1"></i>Save</button>
+                    <button type="button" class="btn btn-sm btn-outline-danger" data-bs-dismiss="modal" aria-label="Close"><i class="ph ph-x me-1"></i>Close</button>
                 </div>
             </div>
 
@@ -46,7 +46,7 @@
                             <!-- Drop zone — always visible, click or drag to add images -->
                             <div id="catgAttachZone" class="prod-attach-zone" onclick="catgAttachTrigger(event)">
                                 <div id="catgAttachEmpty" class="prod-attach-empty">
-                                    <i class="bx bx-image-add" id="catgAttachIcon" style="font-size:2rem;color:#9ca3af;display:block;margin-bottom:6px;"></i>
+                                    <i class="ph ph-image-square-plus" id="catgAttachIcon" style="font-size:2rem;color:#9ca3af;display:block;margin-bottom:6px;"></i>
                                     <div id="catgAttachLabel" style="font-size:var(--r2k-text-78);font-weight:600;color:#6b7280;">Drag &amp; drop images</div>
                                     <div id="catgAttachHint" style="font-size:var(--r2k-text-70);color:#9ca3af;margin-top:3px;">JPG, GIF or PNG · Max 3 · 3 MB total</div>
                                 </div>

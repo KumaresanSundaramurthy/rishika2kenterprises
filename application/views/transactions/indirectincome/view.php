@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $this->load->view('common/transactions/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -29,7 +29,7 @@ $this->load->view('common/transactions/header'); ?>
                 <?php if (($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)): ?>
                 <div class="apex-stats-strip">
                     <a href="javascript:void(0);" class="apex-stat-item active" data-status="All" data-stat-filter="All" style="--stat-color:#14b8a6">
-                        <div class="apex-stat-icon" style="background:#f0fdfa"><i class="bx bx-trending-up" style="color:#14b8a6"></i></div>
+                        <div class="apex-stat-icon" style="background:#f0fdfa"><i class="ph ph-trend-up" style="color:#14b8a6"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">All Income</div>
                             <div class="apex-stat-bottom">
@@ -39,7 +39,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                     </a>
                     <a href="javascript:void(0);" class="apex-stat-item" data-status="Pending" data-stat-filter="Pending" style="--stat-color:#f97316">
-                        <div class="apex-stat-icon" style="background:#fff7ed"><i class="bx bx-time" style="color:#f97316"></i></div>
+                        <div class="apex-stat-icon" style="background:#fff7ed"><i class="ph ph-clock" style="color:#f97316"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Pending</div>
                             <div class="apex-stat-bottom">
@@ -49,7 +49,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                     </a>
                     <a href="javascript:void(0);" class="apex-stat-item" data-status="Received" data-stat-filter="Received" style="--stat-color:#16a34a">
-                        <div class="apex-stat-icon" style="background:#dcfce7"><i class="bx bx-check-circle" style="color:#16a34a"></i></div>
+                        <div class="apex-stat-icon" style="background:#dcfce7"><i class="ph ph-check-circle" style="color:#16a34a"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Received</div>
                             <div class="apex-stat-bottom">
@@ -59,7 +59,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                     </a>
                     <a href="javascript:void(0);" class="apex-stat-item" data-status="Cancelled" data-stat-filter="Cancelled" style="--stat-color:#64748b">
-                        <div class="apex-stat-icon" style="background:#f1f5f9"><i class="bx bx-x-circle" style="color:#64748b"></i></div>
+                        <div class="apex-stat-icon" style="background:#f1f5f9"><i class="ph ph-x-circle" style="color:#64748b"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Cancelled</div>
                             <div class="apex-stat-bottom">
@@ -79,32 +79,32 @@ $this->load->view('common/transactions/header'); ?>
                         <!-- Filter Row -->
                         <div class="apex-filter-row">
                             <div class="r2k-search-wrap">
-                                <i class="bx bx-search r2k-si"></i>
+                                <i class="ph ph-magnifying-glass r2k-si"></i>
                                 <input type="text" id="searchIncomeData" placeholder="Income # or category...">
                             </div>
-                            <a href="javascript:void(0);" id="incCatFilterBtn" class="apex-filter-btn" title="Filter by Category"><i class="bx bx-category me-1"></i>Category</a>
-                            <a href="javascript:void(0);" id="incStatusFilterBtn" class="apex-filter-btn" title="Filter by Status"><i class="bx bx-transfer me-1"></i>Status</a>
-                            <a href="javascript:void(0);" id="incModeFilterBtn" class="apex-filter-btn" title="Filter by Mode"><i class="bx bx-credit-card me-1"></i>Mode</a>
+                            <a href="javascript:void(0);" id="incCatFilterBtn" class="apex-filter-btn" title="Filter by Category"><i class="ph ph-squares-four me-1"></i>Category</a>
+                            <a href="javascript:void(0);" id="incStatusFilterBtn" class="apex-filter-btn" title="Filter by Status"><i class="ph ph-arrows-left-right me-1"></i>Status</a>
+                            <a href="javascript:void(0);" id="incModeFilterBtn" class="apex-filter-btn" title="Filter by Mode"><i class="ph ph-credit-card me-1"></i>Mode</a>
                             <?php if (count($OrgUsers ?? []) > 1): ?>
-                            <a href="javascript:void(0);" id="incUserFilterBtn" class="apex-filter-btn" title="Filter by User"><i class="bx bx-user me-1"></i>Updated By</a>
+                            <a href="javascript:void(0);" id="incUserFilterBtn" class="apex-filter-btn" title="Filter by User"><i class="ph ph-user me-1"></i>Updated By</a>
                             <?php endif; ?>
                             <?php $this->load->view('common/transactions/date_filter_btn'); ?>
                             <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" class="apex-icon-btn pageRefresh" title="Refresh"><i class="bx bx-refresh"></i></a>
+                            <a href="javascript:void(0);" class="apex-icon-btn pageRefresh" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
                             <?php if (($RoleModuleActions['delete'] ?? 1) != 0): ?>
                             <div class="btn-group d-none" id="ActionsDD-Div">
-                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bx bx-slider-alt"></i></button>
+                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-sliders"></i></button>
                                 <ul class="dropdown-menu dropdown-menu-end r2k-export-menu r2k-actions-menu">
-                                    <li class="d-none" id="DeleteOption"><a class="dropdown-item text-danger" href="javascript:void(0);" id="btnDelete"><i class="bx bx-trash me-2"></i>Delete</a></li>
+                                    <li class="d-none" id="DeleteOption"><a class="dropdown-item text-danger" href="javascript:void(0);" id="btnDelete"><i class="ph ph-trash me-2"></i>Delete</a></li>
                                 </ul>
                             </div>
                             <?php endif; ?>
                             <button type="button" class="btn btn-sm btn-outline-secondary" id="incManageCatBtn">
-                                <i class="bx bx-category me-1"></i>Categories
+                                <i class="ph ph-squares-four me-1"></i>Categories
                             </button>
                             <?php if (($RoleModuleActions['create'] ?? 1) != 0): ?>
                             <button type="button" class="btn btn-primary" id="addIncomeBtn">
-                                <i class="bx bx-plus me-1"></i>Add Income
+                                <i class="ph ph-plus me-1"></i>Add Income
                             </button>
                             <?php endif; ?>
                         </div>
@@ -133,8 +133,8 @@ $this->load->view('common/transactions/header'); ?>
                                     <tr>
                                         <th style="width:36px"><div class="form-check mb-0"><input class="form-check-input table-chkbox incHeaderCheck" type="checkbox"></div></th>
                                         <th class="<?php echo $JwtData->GenSettings->SerialNoDisplay == 1 ? '' : 'd-none'; ?> table-serialno" style="width:44px">S.No</th>
-                                        <th class="col-sortable cursor-pointer user-select-none" data-sort="Number" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">Income # <i class="bx bx-sort-alt-2 ms-1 sort-icon" data-col="Number"></i></th>
-                                        <th class="col-sortable cursor-pointer user-select-none" data-sort="Amount" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">Amount <i class="bx bx-sort-alt-2 ms-1 sort-icon" data-col="Amount"></i></th>
+                                        <th class="col-sortable cursor-pointer user-select-none" data-sort="Number" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">Income # <i class="ph ph-arrows-down-up ms-1 sort-icon" data-col="Number"></i></th>
+                                        <th class="col-sortable cursor-pointer user-select-none" data-sort="Amount" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">Amount <i class="ph ph-arrows-down-up ms-1 sort-icon" data-col="Amount"></i></th>
                                         <th>Category / Notes</th>
                                         <th>Status</th>
                                         <th>Mode</th>
@@ -170,16 +170,16 @@ $this->load->view('common/transactions/header'); ?>
             <div class="modal-header bg-white border-bottom d-flex align-items-center justify-content-between px-3 py-2 modal-header-center-sticky trans-theme">
                 <div class="d-flex align-items-center gap-3">
                     <div class="modal-doc-icon" style="background:#d1fae5;">
-                        <i class="bx bx-trending-up modal-doc-icon-inner" style="color:#059669;"></i>
+                        <i class="ph ph-trend-up modal-doc-icon-inner" style="color:#059669;"></i>
                     </div>
                     <h5 class="modal-title mb-0" id="incModalTitle">Add Income</h5>
                 </div>
                 <div class="d-flex align-items-center gap-2">
                     <button type="button" class="btn btn-sm btn-primary" id="incSaveBtn">
-                        <i class="bx bx-check me-1"></i>Save
+                        <i class="ph ph-check me-1"></i>Save
                     </button>
                     <button type="button" class="btn btn-sm btn-outline-danger" data-bs-dismiss="modal">
-                        <i class="bx bx-x me-1"></i>Close
+                        <i class="ph ph-x me-1"></i>Close
                     </button>
                 </div>
             </div>
@@ -226,7 +226,7 @@ $this->load->view('common/transactions/header'); ?>
                                             Category
                                             <button type="button" class="btn btn-link p-0 ms-1 text-primary" id="imAddCategoryBtn"
                                                     style="font-size:var(--r2k-text-75);vertical-align:baseline;" title="Add new category">
-                                                <i class="bx bx-plus-circle"></i> New
+                                                <i class="ph ph-plus-circle"></i> New
                                             </button>
                                         </label>
                                         <select class="form-select" id="imCategory">
@@ -255,7 +255,7 @@ $this->load->view('common/transactions/header'); ?>
                             <div class="card-header modal-header-center-sticky p-2 mb-3 d-flex align-items-center justify-content-between">
                                 <h5 class="modal-title d-flex align-items-center gap-2 mb-0" style="font-size:.92rem;">
                                     <span class="d-flex align-items-center gap-2">
-                                        <i class="bx bx-paperclip" style="color:#6366f1;font-size:1.1rem;"></i>
+                                        <i class="ph ph-paperclip" style="color:#6366f1;font-size:1.1rem;"></i>
                                         Attach Files
                                     </span>
                                 </h5>
@@ -265,7 +265,7 @@ $this->load->view('common/transactions/header'); ?>
                             <div class="card-body px-3 pt-0 pb-3">
                                 <div id="transAttachZone" class="prod-attach-zone" onclick="_attachZoneTrigger('Transaction', event)">
                                     <div id="transAttachEmpty" class="prod-attach-empty">
-                                        <i class="bx bx-upload" id="transAttachIcon" style="font-size:1.4rem;color:#9ca3af;display:block;margin-bottom:3px;"></i>
+                                        <i class="ph ph-upload-simple" id="transAttachIcon" style="font-size:1.4rem;color:#9ca3af;display:block;margin-bottom:3px;"></i>
                                         <div id="transAttachLabel" style="font-size:var(--r2k-text-78);font-weight:600;color:#6b7280;">Drag &amp; drop files here</div>
                                     </div>
                                 </div>
@@ -288,7 +288,7 @@ $this->load->view('common/transactions/header'); ?>
                                     <h5 class="mb-0">Payment</h5>
                                     <button type="button" id="imMarkReceivedBtn"
                                             class="btn btn-sm btn-outline-secondary" style="min-width:140px;">
-                                        <i class="bx bx-credit-card me-1"></i>Mark as Received
+                                        <i class="ph ph-credit-card me-1"></i>Mark as Received
                                     </button>
                                 </div>
                             </div>
@@ -368,26 +368,26 @@ $this->load->view('common/transactions/header'); ?>
             <div class="modal-header bg-white border-bottom d-flex align-items-center justify-content-between px-3 py-2 trans-theme">
                 <div class="d-flex align-items-center gap-2">
                     <div class="modal-doc-icon" style="background:#dcfce7;">
-                        <i class="bx bx-category modal-doc-icon-inner" style="color:#059669;"></i>
+                        <i class="ph ph-squares-four modal-doc-icon-inner" style="color:#059669;"></i>
                     </div>
                     <h5 class="modal-title mb-0">Manage Categories</h5>
                 </div>
                 <div class="d-flex align-items-center gap-2">
                     <button type="button" class="btn btn-sm btn-outline-primary" id="incAddNewCatFromMgr">
-                        <i class="bx bx-plus me-1"></i>Add New
+                        <i class="ph ph-plus me-1"></i>Add New
                     </button>
                     <button type="button" class="btn btn-sm btn-outline-danger" data-bs-dismiss="modal">
-                        <i class="bx bx-x me-1"></i>Close
+                        <i class="ph ph-x me-1"></i>Close
                     </button>
                 </div>
             </div>
             <div class="modal-body p-0">
                 <div class="px-3 pt-3 pb-2">
                     <div class="input-group input-group-sm">
-                        <span class="input-group-text"><i class="bx bx-search"></i></span>
+                        <span class="input-group-text"><i class="ph ph-magnifying-glass"></i></span>
                         <input type="text" id="incCatMgrSearch" class="form-control" placeholder="Search categories...">
                         <button type="button" id="incCatMgrSearchClear" class="btn btn-outline-secondary d-none" title="Clear search">
-                            <i class="bx bx-x"></i>
+                            <i class="ph ph-x"></i>
                         </button>
                     </div>
                 </div>
@@ -406,8 +406,8 @@ $this->load->view('common/transactions/header'); ?>
 
 <?php
 $rpAccentColor = '#059669'; $rpAccentBg = '#d1fae5';
-$rpPartyIcon   = 'bx-trending-up'; $rpDocLabel = 'Income';
-$rpTotalIcon   = 'bx-trending-up'; $rpBtnLabel = 'Mark as Received';
+$rpPartyIcon   = 'ph-trend-up'; $rpDocLabel = 'Income';
+$rpTotalIcon   = 'ph-trend-up'; $rpBtnLabel = 'Mark as Received';
 $this->load->view('common/transactions/payment_modal');
 ?>
 
@@ -423,7 +423,7 @@ $this->load->view('common/transactions/payment_modal');
             <div class="modal-header border-bottom px-3 py-2" id="incDetailHeader" style="background:#f0fdf4;">
                 <div class="d-flex align-items-center gap-3 flex-grow-1">
                     <div class="modal-doc-icon" style="background:#dcfce7;">
-                        <i class="bx bx-trending-up modal-doc-icon-inner" style="color:#059669;"></i>
+                        <i class="ph ph-trend-up modal-doc-icon-inner" style="color:#059669;"></i>
                     </div>
                     <div>
                         <div class="fw-semibold" id="incDetailNum" style="font-size:1rem;color:#111;letter-spacing:.2px;"></div>
@@ -450,7 +450,7 @@ $this->load->view('common/transactions/payment_modal');
         'id'         => 'incStatusFilterBox',
         'triggerId'  => 'incStatusFilterBtn',
         'title'      => 'Status',
-        'icon'       => 'bx-check-circle',
+        'icon'       => 'ph ph-check-circle',
         'filterKey'  => 'StatusList',
         'checkClass' => 'inc-sf-chk',
         'items'      => [
@@ -468,7 +468,7 @@ $this->load->view('common/transactions/payment_modal');
         'id'         => 'incModeFilterBox',
         'triggerId'  => 'incModeFilterBtn',
         'title'      => 'Payment Mode',
-        'icon'       => 'bx-credit-card',
+        'icon'       => 'ph ph-credit-card',
         'filterKey'  => 'PaymentTypeUIDs',
         'checkClass' => 'inc-mf-chk',
         'items'      => array_map(function($t) {
@@ -495,7 +495,7 @@ $this->load->view('common/transactions/payment_modal');
     'id'         => 'incCatFilterBox',
     'triggerId'  => 'incCatFilterBtn',
     'title'      => 'Category',
-    'icon'       => 'bx-category',
+    'icon'       => 'ph ph-squares-four',
     'filterKey'  => 'CategoryUIDs',
     'checkClass' => 'inc-cf-chk',
     'items'      => array_map(function($c) {
@@ -771,11 +771,11 @@ $(function () {
             var tt = bootstrap.Tooltip.getInstance(this);
             if (tt) { tt.dispose(); new bootstrap.Tooltip(this); }
         });
-        $('.sort-icon').removeClass('bx-sort-up bx-sort-down').addClass('bx-sort-alt-2');
+        $('.sort-icon').removeClass('ph-arrow-up ph-arrow-down').addClass('ph-arrows-down-up');
         if (Filter.SortBy) {
-            var icon    = Filter.SortDir === 'ASC' ? 'bx-sort-up' : 'bx-sort-down';
+            var icon    = Filter.SortDir === 'ASC' ? 'ph-arrow-up' : 'ph-arrow-down';
             var tipText = Filter.SortDir === 'ASC' ? 'Click for descending order' : 'Click to remove sorting';
-            $('.sort-icon[data-col="' + col + '"]').removeClass('bx-sort-alt-2').addClass(icon);
+            $('.sort-icon[data-col="' + col + '"]').removeClass('ph-arrows-down-up').addClass(icon);
             $th.attr('data-bs-title', tipText);
             var tt = bootstrap.Tooltip.getInstance($th[0]);
             if (tt) { tt.dispose(); new bootstrap.Tooltip($th[0]); }
@@ -949,7 +949,7 @@ $(function () {
         if ($.fn.select2 && $('#imCategory').data('select2')) $('#imCategory').trigger('change');
         $('#imNotes').val('');
         $('#imMarkReceivedBtn').removeClass('btn-outline-secondary').addClass('btn-success')
-            .html('<i class="bx bx-check me-1"></i>Received');
+            .html('<i class="ph ph-check me-1"></i>Received');
         $('#imPaymentSection').show();
         if (fpIncPmtDate) fpIncPmtDate.setDate(_todayStr(), false); else $('#imPmtDate').val(_todayStr());
         $('#imPmtTypeUID').val('');
@@ -1035,11 +1035,11 @@ $(function () {
         isReceived = !isReceived;
         if (isReceived) {
             $(this).removeClass('btn-outline-secondary').addClass('btn-success')
-                   .html('<i class="bx bx-check me-1"></i>Received');
+                   .html('<i class="ph ph-check me-1"></i>Received');
             $('#imPaymentSection').slideDown(200);
         } else {
             $(this).removeClass('btn-success').addClass('btn-outline-secondary')
-                   .html('<i class="bx bx-credit-card me-1"></i>Mark as Received');
+                   .html('<i class="ph ph-credit-card me-1"></i>Mark as Received');
             $('#imPaymentSection').slideUp(200);
         }
     });
@@ -1087,7 +1087,7 @@ $(function () {
         $('#newIncomeCategoryName').removeClass('is-invalid');
         var uid    = parseInt($('#incCatModalUID').val()) || 0;
         var isEdit = uid > 0;
-        var $btn   = $(this).prop('disabled', true).html('<i class="bx bx-loader-alt bx-spin me-1"></i>' + (isEdit ? 'Saving…' : 'Adding…'));
+        var $btn   = $(this).prop('disabled', true).html('<i class="ph ph-spinner-gap ph-spin me-1"></i>' + (isEdit ? 'Saving…' : 'Adding…'));
 
         ajaxLoading(0);
         $.ajax({
@@ -1096,7 +1096,7 @@ $(function () {
             headers: { Authorization: 'Bearer ' + JwtToken },
             data   : _svcParams({ CategoryUID: uid, CategoryName: name }),
             success: function (resp) {
-                $btn.prop('disabled', false).html('<i class="bx bx-check me-1"></i><span id="incCatSaveBtnLabel">' + (isEdit ? 'Save' : 'Add') + '</span>');
+                $btn.prop('disabled', false).html('<i class="ph ph-check me-1"></i><span id="incCatSaveBtnLabel">' + (isEdit ? 'Save' : 'Add') + '</span>');
                 if (resp.Error) {
                     $('#incCatSaveError').text(resp.Message).show();
                     return;
@@ -1144,10 +1144,10 @@ $(function () {
             html += '</div>';
             html += '<div class="d-flex align-items-center gap-1">';
             if (!isSystem) {
-                html += '<button class="btn btn-icon btn-sm text-primary incCatEditBtn" data-uid="' + uid + '" data-name="' + eName + '" title="Edit"><i class="bx bx-edit" style="font-size:1rem;"></i></button>';
-                html += '<button class="btn btn-icon btn-sm text-danger incCatDeleteBtn" data-uid="' + uid + '" data-name="' + eName + '" title="Delete"><i class="bx bx-trash" style="font-size:1rem;"></i></button>';
+                html += '<button class="btn btn-icon btn-sm text-primary incCatEditBtn" data-uid="' + uid + '" data-name="' + eName + '" title="Edit"><i class="ph ph-note-pencil" style="font-size:1rem;"></i></button>';
+                html += '<button class="btn btn-icon btn-sm text-danger incCatDeleteBtn" data-uid="' + uid + '" data-name="' + eName + '" title="Delete"><i class="ph ph-trash" style="font-size:1rem;"></i></button>';
             } else {
-                html += '<span class="text-muted px-2" title="System category — cannot be modified"><i class="bx bx-lock-alt" style="font-size:.85rem;"></i></span>';
+                html += '<span class="text-muted px-2" title="System category — cannot be modified"><i class="ph ph-lock" style="font-size:.85rem;"></i></span>';
             }
             html += '</div></li>';
         });
@@ -1285,7 +1285,7 @@ $(function () {
             showToastNotification('Please select a payment type.', 'error'); return;
         }
 
-        $btn.prop('disabled', true).html('<i class="bx bx-loader-alt bx-spin me-1"></i>Saving…');
+        $btn.prop('disabled', true).html('<i class="ph ph-spinner-gap ph-spin me-1"></i>Saving…');
         ajaxLoading(1);
 
         var fd = new FormData();
@@ -1314,7 +1314,7 @@ $(function () {
             headers: { Authorization: 'Bearer ' + JwtToken },
             data: fd, processData: false, contentType: false,
             success: function (resp) {
-                $btn.prop('disabled', false).html('<i class="bx bx-check me-1"></i>Save');
+                $btn.prop('disabled', false).html('<i class="ph ph-check me-1"></i>Save');
                 if (resp.Error) { showToastNotification(resp.Message, 'error'); return; }
                 _imIsDirty      = false;
                 _imIsCreateMode = false;
@@ -1323,7 +1323,7 @@ $(function () {
                 showToastNotification(resp.Message, 'success');
             },
             error: function () {
-                $btn.prop('disabled', false).html('<i class="bx bx-check me-1"></i>Save');
+                $btn.prop('disabled', false).html('<i class="ph ph-check me-1"></i>Save');
                 showToastNotification('An error occurred. Please try again.', 'error');
             },
             complete: function() { ajaxLoading(1); }
@@ -1347,9 +1347,9 @@ $(function () {
         'Cancelled': 'trans-badge-Cancelled'
     };
     var _incDetailIconMap = {
-        'Pending':   'bx-time',
-        'Received':  'bx-check-circle',
-        'Cancelled': 'bx-x-circle'
+        'Pending':   'ph ph-clock',
+        'Received':  'ph ph-check-circle',
+        'Cancelled': 'ph ph-x-circle'
     };
 
     function _buildIncDetailBody(d) {
@@ -1362,14 +1362,14 @@ $(function () {
 
         var pmtHtml = '';
         if (d.PaymentTypeName) {
-            pmtHtml += '<div class="mb-2"><span class="badge bg-label-success" style="font-size:var(--r2k-text-75);padding:3px 10px;"><i class="bx bx-credit-card me-1"></i>' + esc(d.PaymentTypeName) + '</span></div>';
+            pmtHtml += '<div class="mb-2"><span class="badge bg-label-success" style="font-size:var(--r2k-text-75);padding:3px 10px;"><i class="ph ph-credit-card me-1"></i>' + esc(d.PaymentTypeName) + '</span></div>';
         }
         var pmtRows = [];
-        if (d.PaymentDate)      pmtRows.push('<i class="bx bx-calendar me-1" style="color:#94a3b8;"></i>' + esc(fmtDate(d.PaymentDate)));
-        if (d.BankName)         pmtRows.push('<i class="bx bx-building-house me-1" style="color:#94a3b8;font-size:var(--r2k-text-70);"></i>' + esc(d.BankName));
+        if (d.PaymentDate)      pmtRows.push('<i class="ph ph-calendar me-1" style="color:#94a3b8;"></i>' + esc(fmtDate(d.PaymentDate)));
+        if (d.BankName)         pmtRows.push('<i class="ph ph-bank me-1" style="color:#94a3b8;font-size:var(--r2k-text-70);"></i>' + esc(d.BankName));
         if (d.BankAccountName)  pmtRows.push('<span style="padding-left:14px;">' + esc(d.BankAccountName) + '</span>');
         if (d.AccountNumber)    pmtRows.push('<span style="padding-left:14px;font-family:monospace;letter-spacing:.05em;">' + esc(d.AccountNumber) + '</span>');
-        if (d.PaymentReference) pmtRows.push('<i class="bx bx-hash me-1" style="color:#94a3b8;"></i>Ref: <span style="font-weight:600;">' + esc(d.PaymentReference) + '</span>');
+        if (d.PaymentReference) pmtRows.push('<i class="ph ph-hash me-1" style="color:#94a3b8;"></i>Ref: <span style="font-weight:600;">' + esc(d.PaymentReference) + '</span>');
         if (pmtRows.length) pmtHtml += '<div style="font-size:var(--r2k-text-78);color:#475569;line-height:2.1;">' + pmtRows.join('<br>') + '</div>';
 
         var taxHtml = '';
@@ -1443,7 +1443,7 @@ $(function () {
                 var d = resp.Data;
                 var status = d.DocStatus || 'Pending';
                 var badgeClass = _incDetailBadgeMap[status] || 'trans-badge-Draft';
-                var icon = _incDetailIconMap[status] || 'bx-circle';
+                var icon = _incDetailIconMap[status] || 'ph ph-circle';
 
                 $('#incDetailNum').text(d.IncomeNumber || '—');
                 if (d.IncomeDate) {
@@ -1451,7 +1451,7 @@ $(function () {
                     $('#incDetailDate').text(dt.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }));
                 }
                 $('#incDetailBadge').attr('class', 'trans-badge ms-1 ' + badgeClass)
-                    .html('<i class="bx ' + icon + '" style="font-size:var(--r2k-text-md);"></i> ' + status);
+                    .html('<i class="' + icon + '" style="font-size:var(--r2k-text-md);"></i> ' + status);
 
                 $('#incDetailBody').html(_buildIncDetailBody(d));
             },

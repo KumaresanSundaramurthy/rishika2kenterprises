@@ -1,4 +1,4 @@
-/* global $, global_services_url, JwtData, JwtToken, RowLimit, currencySymbol, decimalPlaces, ajaxLoading, _transFormDateFormat, showToastNotification, t, Swal, flatpickr */
+﻿/* global $, global_services_url, JwtData, JwtToken, RowLimit, currencySymbol, decimalPlaces, ajaxLoading, _transFormDateFormat, showToastNotification, t, Swal, flatpickr */
 'use strict';
 (function () {
 
@@ -39,7 +39,7 @@
    */
   function _renderRows(rows, offset) {
     if (!rows || !rows.length) {
-      return '<tr><td colspan="9" class="text-center text-muted py-4"><i class="bx bx-money-withdraw me-1"></i>No salary advances found.</td></tr>';
+      return '<tr><td colspan="9" class="text-center text-muted py-4"><i class="ph ph-money me-1"></i>No salary advances found.</td></tr>';
     }
     var statusBadge = { Requested: 'primary', Approved: 'warning', Settled: 'success', Rejected: 'danger' };
     var html = '';
@@ -60,10 +60,10 @@
           + ' data-date="' + _esc(row.AdvanceDate || '') + '"'
           + ' data-amount="' + parseFloat(row.AdvanceAmount || 0).toFixed(decimalPlaces) + '"'
           + ' data-remarks="' + _esc(row.Reason || '') + '"'
-          + ' title="Edit"><i class="bx bx-edit"></i></button>';
-        actions += '<button class="btn btn-icon btn-sm text-success adv-approve-btn" data-uid="' + uid + '" title="Approve"><i class="bx bx-check-circle"></i></button>';
-        actions += '<button class="btn btn-icon btn-sm text-warning adv-reject-btn" data-uid="' + uid + '" title="Reject"><i class="bx bx-x-circle"></i></button>';
-        actions += '<button class="btn btn-icon btn-sm text-danger adv-delete-btn" data-uid="' + uid + '" title="Delete"><i class="bx bx-trash"></i></button>';
+          + ' title="Edit"><i class="ph ph-note-pencil"></i></button>';
+        actions += '<button class="btn btn-icon btn-sm text-success adv-approve-btn" data-uid="' + uid + '" title="Approve"><i class="ph ph-check-circle"></i></button>';
+        actions += '<button class="btn btn-icon btn-sm text-warning adv-reject-btn" data-uid="' + uid + '" title="Reject"><i class="ph ph-x-circle"></i></button>';
+        actions += '<button class="btn btn-icon btn-sm text-danger adv-delete-btn" data-uid="' + uid + '" title="Delete"><i class="ph ph-trash"></i></button>';
       }
 
       html += '<tr>'

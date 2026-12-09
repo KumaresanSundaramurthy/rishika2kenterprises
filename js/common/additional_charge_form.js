@@ -70,7 +70,7 @@
         $('#acModalSubtitle').text('Define a charge type for use in transactions');
         $('#saveAdditionalChargeBtn')
             .prop('disabled', false)
-            .html('<i class="bx bx-save me-1"></i>Save Charge');
+            .html('<i class="ph ph-floppy-disk me-1"></i>Save Charge');
     }
 
     // ── Auto-fill Name from DisplayName ──────────────────────────────────────
@@ -185,7 +185,7 @@
                 userId          : parseInt(JwtData.User.UserUID, 10),
             },
             success: function (resp) {
-                $btn.prop('disabled', false).html('<i class="bx bx-save me-1"></i>Save Charge');
+                $btn.prop('disabled', false).html('<i class="ph ph-floppy-disk me-1"></i>Save Charge');
                 if (resp.Error) {
                     showToastNotification(resp.Message, 'error');
                     return;
@@ -197,7 +197,7 @@
                 $(document).trigger('acFormSaved', [resp]);
             },
             error: function () {
-                $btn.prop('disabled', false).html('<i class="bx bx-save me-1"></i>Save Charge');
+                $btn.prop('disabled', false).html('<i class="ph ph-floppy-disk me-1"></i>Save Charge');
                 showToastNotification(t('swal_server_error', 'Server error. Please try again.'), 'error');
             },
         });

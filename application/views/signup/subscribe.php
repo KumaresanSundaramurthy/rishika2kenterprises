@@ -427,10 +427,10 @@
             <span><?php echo htmlspecialchars(getSiteConfiguration()->ShortName ?? 'App'); ?></span>
         </div>
         <div class="sub-org-pill">
-            <i class="bx bx-buildings"></i>
+            <i class="ph ph-buildings"></i>
             <?php echo htmlspecialchars($orgName ?? ''); ?>
         </div>
-        <a href="<?= site_url('logout') ?>" class="sub-logout-link"><i class="bx bx-log-out"></i> Sign out</a>
+        <a href="<?= site_url('logout') ?>" class="sub-logout-link"><i class="ph ph-sign-out"></i> Sign out</a>
     </div>
 
     <!-- Body -->
@@ -447,7 +447,7 @@
         $_f = $flow ?? 'signup';
         ?>
         <div class="sub-heading-wrap">
-            <div class="sub-eyebrow"><i class="bx bx-crown"></i> <?php echo $_flowLabel[$_f] ?? 'Activate Your Account'; ?></div>
+            <div class="sub-eyebrow"><i class="ph ph-crown"></i> <?php echo $_flowLabel[$_f] ?? 'Activate Your Account'; ?></div>
             <h1><?php echo $_flowHead[$_f] ?? 'Choose the right plan for you'; ?></h1>
             <p><?php echo $_flowSub[$_f] ?? ''; ?></p>
         </div>
@@ -459,7 +459,7 @@
                 <h2>Available Plans</h2>
                 <div id="subPlansList">
                     <div id="subPlansLoader" style="text-align:center;padding:2.5rem 0;color:#94a3b8;">
-                        <i class="bx bx-loader-alt bx-spin" style="font-size:1.6rem;"></i>
+                        <i class="ph ph-spinner-gap ph-spin" style="font-size:1.6rem;"></i>
                         <div style="margin-top:.5rem;font-size:.83rem;">Loading plans…</div>
                     </div>
                 </div>
@@ -493,21 +493,21 @@
 
                     <!-- Alert -->
                     <div class="sub-alert" id="subAlert">
-                        <i class="bx bx-error-circle" style="flex-shrink:0;margin-top:1px;font-size:1rem;"></i>
+                        <i class="ph ph-warning-circle" style="flex-shrink:0;margin-top:1px;font-size:1rem;"></i>
                         <span id="subAlertText"></span>
                     </div>
 
                     <hr class="sub-divider">
 
                     <div class="sub-trust-row">
-                        <i class="bx bx-lock-alt"></i>
+                        <i class="ph ph-lock"></i>
                         Secure &amp; encrypted payment via Razorpay
                     </div>
 
                     <?php $_isFreeDefault = ((float)($sub->Price ?? 0) <= 0); ?>
                     <button type="button" class="sub-pay-btn<?php echo $_isFreeDefault ? ' free-btn' : ''; ?>"
                             id="subPayBtn">
-                        <i class="bx <?php echo $_isFreeDefault ? 'bx-gift' : 'bx-right-arrow-alt'; ?>" id="subPayIcon"></i>
+                        <i class="<?php echo $_isFreeDefault ? 'ph ph-gift' : 'ph ph-arrow-right'; ?>" id="subPayIcon"></i>
                         <span id="subPayLabel">
                             <?php if (!$_isFreeDefault): ?>
                             Proceed to Pay &#8377;<?php echo number_format((float)$sub->Price, 0); ?>
@@ -604,10 +604,10 @@
         );
         if (cardFree) {
             $('#subPayBtn').addClass('free-btn').off('click').on('click', window.subActivateFree);
-            $('#subPayIcon').attr('class', 'bx bx-gift');
+            $('#subPayIcon').attr('class', 'ph ph-gift');
         } else {
             $('#subPayBtn').removeClass('free-btn').off('click').on('click', window.subGoToPayment);
-            $('#subPayIcon').attr('class', 'bx bx-right-arrow-alt');
+            $('#subPayIcon').attr('class', 'ph ph-arrow-right');
         }
     };
 
@@ -729,9 +729,9 @@
                 : (isFree ? '<span class="sub-plan-badge free">Free</span>' : '');
 
             var features = '';
-            if (maxUsers > 0)    features += '<span><i class="bx bx-user"></i> Up to ' + maxUsers + ' ' + (maxUsers === 1 ? 'user' : 'users') + '</span>';
-            if (maxBranches > 0) features += '<span><i class="bx bx-building"></i> Up to ' + maxBranches + ' ' + (maxBranches === 1 ? 'branch' : 'branches') + '</span>';
-            if (days > 0)        features += '<span><i class="bx bx-time"></i> ' + dLabel + '</span>';
+            if (maxUsers > 0)    features += '<span><i class="ph ph-user"></i> Up to ' + maxUsers + ' ' + (maxUsers === 1 ? 'user' : 'users') + '</span>';
+            if (maxBranches > 0) features += '<span><i class="ph ph-buildings"></i> Up to ' + maxBranches + ' ' + (maxBranches === 1 ? 'branch' : 'branches') + '</span>';
+            if (days > 0)        features += '<span><i class="ph ph-clock"></i> ' + dLabel + '</span>';
 
             var priceCol = isFree
                 ? '<div class="sub-plan-price free-price">Free</div>'

@@ -28,6 +28,7 @@
     <link rel="stylesheet" href="<?php echo _assetV('/assets/vendor/fonts/public-sans/public-sans.css'); ?>" />
 
     <link rel="stylesheet" href="<?php echo _assetV('/assets/vendor/fonts/boxicons.css'); ?>" />
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
 
     <link rel="stylesheet" href="<?php echo _assetV('/assets/vendor/libs/pickr/pickr-themes.css'); ?>">
     <link rel="stylesheet" href="<?php echo _assetV('/assets/vendor/css/core.css'); ?>" class="template-customizer-core-css" />

@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <?php $this->load->view('common/header'); ?>
 
@@ -20,12 +20,12 @@
                         <!-- Info bar -->
                         <div class="px-3 py-2 border-bottom justify-content-between d-flex align-items-center">
                             <span class="badge bg-label-secondary d-inline-flex align-items-center gap-1" style="font-size:var(--r2k-text-78);font-weight:500;">
-                                <i class="bx bx-info-circle"></i>
+                                <i class="ph ph-info"></i>
                                 One configuration per transaction type &nbsp;&bull;&nbsp; Max <span id="thermalMaxCount">...</span> records
                             </span>
                             <div class="ms-auto">
                                 <button class="btn btn-primary btn-sm px-3" id="btnAddThermalConfig">
-                                    <i class="bx bx-plus me-1"></i>Add Config
+                                    <i class="ph ph-plus me-1"></i>Add Config
                                 </button>
                             </div>
                         </div>
@@ -65,15 +65,15 @@
 
                         <div class="modal-header py-3">
                             <div>
-                                <h5 class="modal-title mb-0" id="thermalModalTitle"><i class="bx bx-printer me-2 text-primary"></i>Thermal Print Settings</h5>
+                                <h5 class="modal-title mb-0" id="thermalModalTitle"><i class="ph ph-printer me-2 text-primary"></i>Thermal Print Settings</h5>
                                 <small class="text-muted" id="thermalModalSubtitle">Add a new configuration</small>
                             </div>
                             <div class="d-flex align-items-center gap-2 ms-auto">
                                 <button type="button" class="btn btn-sm btn-primary" id="saveThermalConfigBtn">
-                                    <i class="bx bx-save me-1"></i><?php echo t('btn_save', 'Save'); ?>
+                                    <i class="ph ph-floppy-disk me-1"></i><?php echo t('btn_save', 'Save'); ?>
                                 </button>
                                 <button type="button" class="btn btn-sm btn-danger" data-bs-dismiss="modal">
-                                    <i class="bx bx-x me-1"></i><?php echo t('btn_cancel', 'Cancel'); ?>
+                                    <i class="ph ph-x me-1"></i><?php echo t('btn_cancel', 'Cancel'); ?>
                                 </button>
                             </div>
                         </div>
@@ -99,68 +99,68 @@
 
                                     <div class="col-6 thermal-toggle-cell border-end border-bottom">
                                         <div class="d-flex justify-content-between align-items-start gap-2 p-3">
-                                            <div><div class="thermal-setting-label"><i class="bx bx-file-blank me-1 text-secondary"></i>Terms</div><div class="thermal-setting-desc">Print terms &amp; conditions on receipt.</div></div>
+                                            <div><div class="thermal-setting-label"><i class="ph ph-file me-1 text-secondary"></i>Terms</div><div class="thermal-setting-desc">Print terms &amp; conditions on receipt.</div></div>
                                             <div class="form-check form-switch mb-0 mt-1 flex-shrink-0"><input class="form-check-input thermal-switch" type="checkbox" role="switch" id="ThermalShowTerms"></div>
                                         </div>
                                     </div>
                                     <div class="col-6 thermal-toggle-cell border-bottom">
                                         <div class="d-flex justify-content-between align-items-start gap-2 p-3">
-                                            <div><div class="thermal-setting-label"><i class="bx bx-buildings me-1 text-secondary"></i>Company Details</div><div class="thermal-setting-desc">Include company's details on receipt.</div></div>
+                                            <div><div class="thermal-setting-label"><i class="ph ph-buildings me-1 text-secondary"></i>Company Details</div><div class="thermal-setting-desc">Include company's details on receipt.</div></div>
                                             <div class="form-check form-switch mb-0 mt-1 flex-shrink-0"><input class="form-check-input thermal-switch" type="checkbox" role="switch" id="ThermalShowCompanyDetails" checked></div>
                                         </div>
                                     </div>
 
                                     <div class="col-6 thermal-toggle-cell border-end border-bottom" id="thermalItemDescCell">
                                         <div class="d-flex justify-content-between align-items-start gap-2 p-3">
-                                            <div><div class="thermal-setting-label"><i class="bx bx-list-ul me-1 text-secondary"></i>Item Description</div><div class="thermal-setting-desc">Print detailed product descriptions.</div></div>
+                                            <div><div class="thermal-setting-label"><i class="ph ph-list me-1 text-secondary"></i>Item Description</div><div class="thermal-setting-desc">Print detailed product descriptions.</div></div>
                                             <div class="form-check form-switch mb-0 mt-1 flex-shrink-0"><input class="form-check-input thermal-switch" type="checkbox" role="switch" id="ThermalShowItemDescription"></div>
                                         </div>
                                     </div>
                                     <div class="col-6 thermal-toggle-cell border-bottom" id="thermalTaxableAmtCell">
                                         <div class="d-flex justify-content-between align-items-start gap-2 p-3">
-                                            <div><div class="thermal-setting-label"><i class="bx bx-calculator me-1 text-secondary"></i>Taxable Amount</div><div class="thermal-setting-desc">Display taxable amount above tax line.</div></div>
+                                            <div><div class="thermal-setting-label"><i class="ph ph-calculator me-1 text-secondary"></i>Taxable Amount</div><div class="thermal-setting-desc">Display taxable amount above tax line.</div></div>
                                             <div class="form-check form-switch mb-0 mt-1 flex-shrink-0"><input class="form-check-input thermal-switch" type="checkbox" role="switch" id="ThermalShowTaxableAmount"></div>
                                         </div>
                                     </div>
 
                                     <div class="col-6 thermal-toggle-cell border-end border-bottom" id="thermalHSNCell">
                                         <div class="d-flex justify-content-between align-items-start gap-2 p-3">
-                                            <div><div class="thermal-setting-label"><i class="bx bx-barcode me-1 text-secondary"></i>Show Item HSN/SAC</div><div class="thermal-setting-desc">Show the HSN/SAC code on the receipt.</div></div>
+                                            <div><div class="thermal-setting-label"><i class="ph ph-barcode me-1 text-secondary"></i>Show Item HSN/SAC</div><div class="thermal-setting-desc">Show the HSN/SAC code on the receipt.</div></div>
                                             <div class="form-check form-switch mb-0 mt-1 flex-shrink-0"><input class="form-check-input thermal-switch" type="checkbox" role="switch" id="ThermalShowHSN" checked></div>
                                         </div>
                                     </div>
                                     <div class="col-6 thermal-toggle-cell border-bottom" id="thermalTaxBreakdownCell">
                                         <div class="d-flex justify-content-between align-items-start gap-2 p-3">
-                                            <div><div class="thermal-setting-label"><i class="bx bx-pie-chart-alt-2 me-1 text-secondary"></i>Tax Breakdown</div><div class="thermal-setting-desc">Show CGST / SGST / IGST split.</div></div>
+                                            <div><div class="thermal-setting-label"><i class="ph ph-chart-pie me-1 text-secondary"></i>Tax Breakdown</div><div class="thermal-setting-desc">Show CGST / SGST / IGST split.</div></div>
                                             <div class="form-check form-switch mb-0 mt-1 flex-shrink-0"><input class="form-check-input thermal-switch" type="checkbox" role="switch" id="ThermalShowTaxBreakdown" checked></div>
                                         </div>
                                     </div>
 
                                     <div class="col-6 thermal-toggle-cell border-end border-bottom">
                                         <div class="d-flex justify-content-between align-items-start gap-2 p-3">
-                                            <div><div class="thermal-setting-label"><i class="bx bx-id-card me-1 text-secondary"></i>Show GSTIN</div><div class="thermal-setting-desc">Display company GSTIN on receipt.</div></div>
+                                            <div><div class="thermal-setting-label"><i class="ph ph-identification-card me-1 text-secondary"></i>Show GSTIN</div><div class="thermal-setting-desc">Display company GSTIN on receipt.</div></div>
                                             <div class="form-check form-switch mb-0 mt-1 flex-shrink-0"><input class="form-check-input thermal-switch" type="checkbox" role="switch" id="ThermalShowGSTIN" checked></div>
                                         </div>
                                     </div>
                                     <div class="col-6 thermal-toggle-cell border-bottom">
                                         <div class="d-flex justify-content-between align-items-start gap-2 p-3">
-                                            <div><div class="thermal-setting-label"><i class="bx bx-phone me-1 text-secondary"></i>Show Mobile</div><div class="thermal-setting-desc">Display company mobile on receipt.</div></div>
+                                            <div><div class="thermal-setting-label"><i class="ph ph-phone me-1 text-secondary"></i>Show Mobile</div><div class="thermal-setting-desc">Display company mobile on receipt.</div></div>
                                             <div class="form-check form-switch mb-0 mt-1 flex-shrink-0"><input class="form-check-input thermal-switch" type="checkbox" role="switch" id="ThermalShowMobile" checked></div>
                                         </div>
                                     </div>
 
                                     <div class="col-6 thermal-toggle-cell border-end">
                                         <div class="d-flex justify-content-between align-items-start gap-2 p-3">
-                                            <div><div class="thermal-setting-label"><i class="bx bx-money me-1 text-secondary"></i>Show Cash Received</div><div class="thermal-setting-desc">Display amount received from customer.</div></div>
+                                            <div><div class="thermal-setting-label"><i class="ph ph-money me-1 text-secondary"></i>Show Cash Received</div><div class="thermal-setting-desc">Display amount received from customer.</div></div>
                                             <div class="form-check form-switch mb-0 mt-1 flex-shrink-0"><input class="form-check-input thermal-switch" type="checkbox" role="switch" id="ThermalShowCashReceived" checked></div>
                                         </div>
                                     </div>
                                     <div class="col-6 thermal-toggle-cell">
                                         <div class="d-flex justify-content-between align-items-start gap-2 p-3">
-                                            <div><div class="thermal-setting-label"><i class="bx bx-image me-1 text-secondary"></i>Company Logo</div><div class="thermal-setting-desc">(B&amp;W recommended) Logo on receipt.</div></div>
+                                            <div><div class="thermal-setting-label"><i class="ph ph-image me-1 text-secondary"></i>Company Logo</div><div class="thermal-setting-desc">(B&amp;W recommended) Logo on receipt.</div></div>
                                             <div class="d-flex align-items-center gap-2 mt-1 flex-shrink-0">
                                                 <div class="form-check form-switch mb-0"><input class="form-check-input thermal-switch" type="checkbox" role="switch" id="ThermalShowLogo"></div>
-                                                <label class="thermal-upload-btn" for="ThermalLogoUpload" title="Upload logo"><i class="bx bx-upload"></i><input type="file" id="ThermalLogoUpload" accept="image/*" class="d-none"></label>
+                                                <label class="thermal-upload-btn" for="ThermalLogoUpload" title="Upload logo"><i class="ph ph-upload"></i><input type="file" id="ThermalLogoUpload" accept="image/*" class="d-none"></label>
                                             </div>
                                         </div>
                                     </div>
@@ -182,13 +182,13 @@
                                 <div class="row g-0 border-top border-bottom">
                                     <div class="col-6 thermal-toggle-cell border-end">
                                         <div class="d-flex justify-content-between align-items-start gap-2 p-3">
-                                            <div><div class="thermal-setting-label"><i class="bx bxl-google me-1 text-secondary"></i>Google Reviews QR</div><div class="thermal-setting-desc">Print Google Reviews QR for customer feedback.</div></div>
+                                            <div><div class="thermal-setting-label"><i class="ph ph-google-logo me-1 text-secondary"></i>Google Reviews QR</div><div class="thermal-setting-desc">Print Google Reviews QR for customer feedback.</div></div>
                                             <div class="form-check form-switch mb-0 mt-1 flex-shrink-0"><input class="form-check-input thermal-switch" type="checkbox" role="switch" id="ThermalShowGoogleReviewQR"></div>
                                         </div>
                                     </div>
                                     <div class="col-6 thermal-toggle-cell">
                                         <div class="d-flex justify-content-between align-items-start gap-2 p-3">
-                                            <div><div class="thermal-setting-label"><i class="bx bx-qr me-1 text-secondary"></i>Payment QR</div><div class="thermal-setting-desc">Show UPI/payment QR on thermal printout.</div></div>
+                                            <div><div class="thermal-setting-label"><i class="ph ph-qr-code me-1 text-secondary"></i>Payment QR</div><div class="thermal-setting-desc">Show UPI/payment QR on thermal printout.</div></div>
                                             <div class="form-check form-switch mb-0 mt-1 flex-shrink-0"><input class="form-check-input thermal-switch" type="checkbox" role="switch" id="ThermalShowPaymentQR" checked></div>
                                         </div>
                                     </div>
@@ -224,7 +224,7 @@
                             <!-- ═══ RIGHT: Live Preview ═══ -->
                             <div class="thermal-preview-panel" id="thermalPreviewPanel">
                                 <div class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom">
-                                    <span class="fw-semibold small"><i class="bx bx-receipt me-1 text-secondary"></i>Receipt Preview</span>
+                                    <span class="fw-semibold small"><i class="ph ph-receipt me-1 text-secondary"></i>Receipt Preview</span>
                                     <span class="badge bg-label-secondary" id="thermalPreviewWidthBadge">80mm</span>
                                 </div>
                                 <div class="p-2 d-flex justify-content-center overflow-auto" style="flex:1;">
@@ -255,7 +255,7 @@
                         <div class="tprev-header">
                             <!-- Left: icon + title block -->
                             <div class="tprev-icon-wrap">
-                                <i class="bx bx-receipt"></i>
+                                <i class="ph ph-receipt"></i>
                             </div>
                             <div class="tprev-title-block">
                                 <div class="tprev-title" id="thermalPrevTitle">Receipt Preview</div>
@@ -265,10 +265,10 @@
                             <div class="tprev-header-actions">
                                 <span class="tprev-width-badge" id="thermalPrevWidthBadge">80mm</span>
                                 <button type="button" class="tprev-edit-btn" id="thermalPrevEditBtn">
-                                    <i class="bx bx-edit"></i> Edit
+                                    <i class="ph ph-note-pencil"></i> Edit
                                 </button>
                                 <button type="button" class="tprev-close-btn" data-bs-dismiss="modal" aria-label="Close">
-                                    <i class="bx bx-x"></i>
+                                    <i class="ph ph-x"></i>
                                 </button>
                             </div>
                         </div>
@@ -284,7 +284,7 @@
 
                         <!-- Footer hint -->
                         <div class="tprev-footer">
-                            <i class="bx bx-info-circle me-1"></i>
+                            <i class="ph ph-info me-1"></i>
                             This is a sample preview. Actual values will differ on real receipts.
                         </div>
 
@@ -306,7 +306,7 @@
 var CsrfName  = '<?php echo $this->security->get_csrf_token_name(); ?>';
 var CsrfToken = '<?php echo $this->security->get_csrf_hash(); ?>';
 
-window.addEventListener('load', function() {
+$(window).on('load', function() {
     'use strict';
 
     var thermalUsedTypes = [];
@@ -489,10 +489,10 @@ window.addEventListener('load', function() {
         if (!configs || !configs.length) {
             return '<tr class="r2k-empty-row"><td colspan="7">'
                  + '<div class="r2k-list-empty"><div class="r2k-list-empty-inner">'
-                 + '<div class="r2k-empty-icon icon-primary"><i class="bx bx-printer"></i></div>'
+                 + '<div class="r2k-empty-icon icon-primary"><i class="ph ph-printer"></i></div>'
                  + '<div class="r2k-empty-title">No thermal templates configured</div>'
                  + '<div class="r2k-empty-sub">Add a configuration to control how your thermal receipts are printed.</div>'
-                 + '<a href="javascript:void(0);" class="btn btn-primary px-4" id="btnAddThermalEmpty"><i class="bx bx-plus me-1"></i> Add Config</a>'
+                 + '<a href="javascript:void(0);" class="btn btn-primary px-4" id="btnAddThermalEmpty"><i class="ph ph-plus me-1"></i> Add Config</a>'
                  + '</div></div></td></tr>';
         }
         var html = '';
@@ -548,7 +548,7 @@ window.addEventListener('load', function() {
                 '<td class="align-middle">' +
                   '<a href="javascript:void(0);" class="PreviewThermalConfig fw-semibold link-body-emphasis text-decoration-none"' +
                   ' data-config="' + cfgAttr + '" title="Preview receipt template">' +
-                  escHtml(typeLabel) + ' <i class="bx bx-receipt ms-1 text-secondary" style="font-size:var(--r2k-text-md);vertical-align:middle;"></i>' +
+                  escHtml(typeLabel) + ' <i class="ph ph-receipt ms-1 text-secondary" style="font-size:var(--r2k-text-md);vertical-align:middle;"></i>' +
                   '</a></td>' +
                 '<td class="align-middle"><span class="badge bg-label-' + widthCls + '">' + escHtml(paperWidth) + '</span></td>' +
                 '<td class="align-middle" style="white-space:normal;max-width:220px;">' + badges + '</td>' +
@@ -563,7 +563,7 @@ window.addEventListener('load', function() {
                 '</td>' +
                 '<td class="text-center align-middle">' +
                   '<a href="javascript:void(0);" class="btn btn-icon btn-sm text-warning EditThermalConfig"' +
-                  ' data-config="' + cfgAttr + '" title="Edit"><i class="bx bx-edit"></i></a>' +
+                  ' data-config="' + cfgAttr + '" title="Edit"><i class="ph ph-note-pencil"></i></a>' +
                 '</td>' +
                 '</tr>';
         });
@@ -685,7 +685,7 @@ window.addEventListener('load', function() {
                 userId              : parseInt(JwtData.User.UserUID, 10),
             },
             success: function(resp) {
-                $btn.prop('disabled', false).html('<i class="bx bx-save me-1"></i>Save Config');
+                $btn.prop('disabled', false).html('<i class="ph ph-floppy-disk me-1"></i>Save Config');
                 if (resp.Error) {
                     showToastNotification(resp.Message, 'error');
                 } else {
@@ -695,7 +695,7 @@ window.addEventListener('load', function() {
                 }
             },
             error: function() {
-                $btn.prop('disabled', false).html('<i class="bx bx-save me-1"></i>Save Config');
+                $btn.prop('disabled', false).html('<i class="ph ph-floppy-disk me-1"></i>Save Config');
                 showToastNotification('Server error. Please try again.', 'error');
             }
         });
@@ -728,7 +728,7 @@ window.addEventListener('load', function() {
         $('#ThermalTransType').val('').prop('disabled', false);
         $('#thermalTransTypeRow').show();
         togglePaymentFields(0);
-        $('#thermalModalTitle').html('<i class="bx bx-printer me-2 text-primary"></i>Thermal Print Settings');
+        $('#thermalModalTitle').html('<i class="ph ph-printer me-2 text-primary"></i>Thermal Print Settings');
         $('#thermalModalSubtitle').text('Add a new configuration');
         $('#ThermalPaperWidthSelect').val('80mm');
         $('#ThermalFooterMessage').val('');

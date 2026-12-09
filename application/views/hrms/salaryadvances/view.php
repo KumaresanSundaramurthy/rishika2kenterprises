@@ -14,7 +14,7 @@
         <div class="apex-stats-strip">
 
           <a href="javascript:void(0);" class="apex-stat-item adv-stat-clickable active" data-filter="All" style="--stat-color:#7367f0">
-            <div class="apex-stat-icon" style="background:#ede9ff"><i class="bx bx-money" style="color:#7367f0"></i></div>
+            <div class="apex-stat-icon" style="background:#ede9ff"><i class="ph ph-money" style="color:#7367f0"></i></div>
             <div class="apex-stat-body">
               <div class="apex-stat-label"><?php echo t('stat_total_advances', 'Total Advances'); ?></div>
               <div class="apex-stat-bottom">
@@ -25,7 +25,7 @@
           </a>
 
           <a href="javascript:void(0);" class="apex-stat-item adv-stat-clickable" data-filter="Requested" style="--stat-color:#3b82f6">
-            <div class="apex-stat-icon" style="background:#eff6ff"><i class="bx bx-hourglass" style="color:#3b82f6"></i></div>
+            <div class="apex-stat-icon" style="background:#eff6ff"><i class="ph ph-hourglass" style="color:#3b82f6"></i></div>
             <div class="apex-stat-body">
               <div class="apex-stat-label"><?php echo t('stat_requested', 'Requested'); ?></div>
               <div class="apex-stat-bottom">
@@ -36,7 +36,7 @@
           </a>
 
           <a href="javascript:void(0);" class="apex-stat-item adv-stat-clickable" data-filter="Approved" style="--stat-color:#f59e0b">
-            <div class="apex-stat-icon" style="background:#fef3c7"><i class="bx bx-time" style="color:#f59e0b"></i></div>
+            <div class="apex-stat-icon" style="background:#fef3c7"><i class="ph ph-clock" style="color:#f59e0b"></i></div>
             <div class="apex-stat-body">
               <div class="apex-stat-label"><?php echo t('stat_approved_pending', 'Approved (Pending Recovery)'); ?></div>
               <div class="apex-stat-bottom">
@@ -47,7 +47,7 @@
           </a>
 
           <a href="javascript:void(0);" class="apex-stat-item adv-stat-clickable" data-filter="Settled" style="--stat-color:#10b981">
-            <div class="apex-stat-icon" style="background:#dcfce7"><i class="bx bx-check-circle" style="color:#10b981"></i></div>
+            <div class="apex-stat-icon" style="background:#dcfce7"><i class="ph ph-check-circle" style="color:#10b981"></i></div>
             <div class="apex-stat-body">
               <div class="apex-stat-label"><?php echo t('stat_settled', 'Settled'); ?></div>
               <div class="apex-stat-bottom">
@@ -66,15 +66,15 @@
             <!-- Filter Row -->
             <div class="apex-filter-row">
               <div class="r2k-search-wrap">
-                <i class="bx bx-search r2k-si"></i>
+                <i class="ph ph-magnifying-glass r2k-si"></i>
                 <input type="text" id="SearchDetails" placeholder="Employee, remarks…">
-                <i class="bx bx-x r2k-clear d-none" id="clearSearch"></i>
+                <i class="ph ph-x r2k-clear d-none" id="clearSearch"></i>
               </div>
               <div class="apex-filter-spacer"></div>
-              <a href="javascript:void(0);" class="apex-icon-btn PageRefresh" title="Refresh"><i class="bx bx-refresh"></i></a>
+              <a href="javascript:void(0);" class="apex-icon-btn PageRefresh" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
               <button class="btn btn-primary btn-sm" id="btnNewAdvance"
                       data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('btn_new_advance', 'New Advance'); ?>">
-                <i class="bx bx-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
+                <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
               </button>
             </div>
 
@@ -128,14 +128,14 @@
       <div class="vtm-banner" style="--vtm-color:#10b981;--vtm-bg:#ecfdf5;--vtm-icon-bg:rgba(16,185,129,.12);">
         <div class="vtm-banner-inner">
           <div class="vtm-banner-left">
-            <div class="vtm-banner-icon"><i class="bx bx-money-withdraw"></i></div>
+            <div class="vtm-banner-icon"><i class="ph ph-money"></i></div>
             <div>
               <div class="vtm-doc-number" id="advModalTitle"><?php echo t('lbl_new_salary_advance', 'New Salary Advance'); ?></div>
               <div class="vtm-doc-meta" id="advModalMeta">Fill in the advance details below</div>
             </div>
           </div>
           <div class="vtm-banner-right">
-            <button type="button" class="vtm-close-btn" data-bs-dismiss="modal" aria-label="Close"><i class="bx bx-x"></i></button>
+            <button type="button" class="vtm-close-btn" data-bs-dismiss="modal" aria-label="Close"><i class="ph ph-x"></i></button>
           </div>
         </div>
       </div>
@@ -166,7 +166,7 @@
         <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal"><?php echo t('btn_cancel', 'Cancel'); ?></button>
         <button type="button" class="btn btn-primary" id="btnSaveAdvance">
           <span class="spinner-border spinner-border-sm me-1 d-none" id="spinnerAdv"></span>
-          <i class="bx bx-save me-1" id="iconAdv"></i><?php echo t('btn_save', 'Save'); ?>
+          <i class="ph ph-floppy-disk me-1" id="iconAdv"></i><?php echo t('btn_save', 'Save'); ?>
         </button>
       </div>
     </div>

@@ -8,7 +8,7 @@
             <!-- Header -->
             <div class="gstin-confirm-head">
                 <span class="gstin-confirm-icon-box">
-                    <i class="bx bx-shield-quarter gstin-confirm-icon"></i>
+                    <i class="ph ph-shield-check gstin-confirm-icon"></i>
                 </span>
                 <div class="gstin-confirm-head-text">
                     <div class="gstin-confirm-title">GSTIN Verified</div>
@@ -26,10 +26,10 @@
             <!-- Footer -->
             <div class="gstin-confirm-foot">
                 <button type="button" class="btn btn-outline-secondary btn-sm px-4" id="gstin-confirm-cancel">
-                    <i class="bx bx-x me-1"></i>No, Skip
+                    <i class="ph ph-x me-1"></i>No, Skip
                 </button>
                 <button type="button" class="btn btn-success btn-sm px-4" id="gstin-confirm-accept">
-                    <i class="bx bx-check me-1"></i>Yes, Fill Details
+                    <i class="ph ph-check me-1"></i>Yes, Fill Details
                 </button>
             </div>
 

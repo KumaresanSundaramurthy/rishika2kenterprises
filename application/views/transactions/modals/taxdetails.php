@@ -10,7 +10,7 @@
                 <div class="vtm-banner-inner">
                     <div class="vtm-banner-left">
                         <div class="vtm-banner-icon">
-                            <i class="bx bx-receipt" style="font-size:1.5rem;color:var(--vtm-color);display:block;"></i>
+                            <i class="ph ph-receipt" style="font-size:1.5rem;color:var(--vtm-color);display:block;"></i>
                         </div>
                         <div>
                             <div class="vtm-doc-number">Tax Breakdown</div>
@@ -19,7 +19,7 @@
                     </div>
                     <div class="vtm-banner-right">
                         <button type="button" class="vtm-close-btn" data-bs-dismiss="modal" aria-label="Close">
-                            <i class="bx bx-x"></i>
+                            <i class="ph ph-x"></i>
                         </button>
                     </div>
                 </div>
@@ -43,7 +43,7 @@
                             <tr class="text-center text-muted">
                                 <td colspan="7">
                                     <div class="py-4">
-                                        <i class="bx bx-cart text-primary" style="font-size:2rem;"></i>
+                                        <i class="ph ph-shopping-cart text-primary" style="font-size:2rem;"></i>
                                         <p class="mt-2 mb-0">No items added yet</p>
                                         <small class="text-muted">Add products to see tax breakdown</small>
                                     </div>

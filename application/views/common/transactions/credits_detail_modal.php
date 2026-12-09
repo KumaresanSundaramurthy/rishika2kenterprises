@@ -7,7 +7,7 @@
             <div class="vtm-banner flex-shrink-0" style="--vtm-color:#856404;--vtm-bg:#fff8e1;--vtm-icon-bg:rgba(133,100,4,.12);">
                 <div class="vtm-banner-inner">
                     <div class="vtm-banner-left">
-                        <div class="vtm-banner-icon"><i class="bx bx-wallet"></i></div>
+                        <div class="vtm-banner-icon"><i class="ph ph-wallet"></i></div>
                         <div>
                             <div class="vtm-doc-number">Customer Credits</div>
                             <div class="vtm-doc-meta">On Account &amp; Advance payments available</div>
@@ -15,7 +15,7 @@
                     </div>
                     <div class="vtm-banner-right">
                         <button type="button" class="vtm-close-btn" data-bs-dismiss="modal">
-                            <i class="bx bx-x"></i>
+                            <i class="ph ph-x"></i>
                         </button>
                     </div>
                 </div>
@@ -32,7 +32,7 @@
 
                     <div class="px-3 pt-3 pb-2">
                         <div class="d-flex align-items-center gap-2 mb-2">
-                            <i class="bx bx-wallet" style="color:#856404;font-size:.95rem;"></i>
+                            <i class="ph ph-wallet" style="color:#856404;font-size:.95rem;"></i>
                             <span class="fw-semibold" style="font-size:.83rem;color:#856404;">On Account Credits</span>
                             <span class="badge ms-1" style="background:#fff3cd;color:#856404;border:1px solid #ffc107;font-weight:700;" id="credOaTotal">— 0.00</span>
                         </div>
@@ -55,7 +55,7 @@
 
                     <div class="px-3 pt-2 pb-3">
                         <div class="d-flex align-items-center gap-2 mb-2">
-                            <i class="bx bx-coin-stack" style="color:#856404;font-size:.95rem;"></i>
+                            <i class="ph ph-coins" style="color:#856404;font-size:.95rem;"></i>
                             <span class="fw-semibold" style="font-size:.83rem;color:#856404;">Advance Payments</span>
                             <span class="badge ms-1" style="background:#fff3cd;color:#856404;border:1px solid #ffc107;font-weight:700;" id="credAdvTotal">— 0.00</span>
                         </div>

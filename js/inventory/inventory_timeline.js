@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 
 var _tlFilter      = {};
 var _tlProdCache   = null;
@@ -25,7 +25,7 @@ function _generateTimelineHtml(rows) {
     if (!rows || !rows.length) {
         return '<tr class="r2k-empty-row"><td colspan="9">'
             + '<div class="r2k-list-empty"><div class="r2k-list-empty-inner">'
-            + '<div class="r2k-empty-icon icon-secondary"><i class="bx bx-history"></i></div>'
+            + '<div class="r2k-empty-icon icon-secondary"><i class="ph ph-clock-counter-clockwise"></i></div>'
             + '<div class="r2k-empty-title">No stock movements found</div>'
             + '<div class="r2k-empty-sub">No inventory transactions have been recorded for the selected period.</div>'
             + '</div></div></td></tr>';
@@ -64,7 +64,7 @@ function _generateTimelineHtml(rows) {
         // Item cell
         var itemHtml = '<div class="fw-semibold">' + escHtml(row.ItemName) + '</div>';
         if (row.SnapItemName && row.SnapItemName !== row.ItemName) {
-            itemHtml += '<div class="text-muted" style="font-size:var(--r2k-text-xs);"><i class="bx bx-history me-1" style="color:#94a3b8;"></i>At movement: ' + escHtml(row.SnapItemName) + '</div>';
+            itemHtml += '<div class="text-muted" style="font-size:var(--r2k-text-xs);"><i class="ph ph-clock-counter-clockwise me-1" style="color:#94a3b8;"></i>At movement: ' + escHtml(row.SnapItemName) + '</div>';
         }
         if (row.PartNumber) itemHtml += '<div class="text-muted" style="font-size:var(--r2k-text-70);">Part# ' + escHtml(row.PartNumber) + '</div>';
         itemHtml += '<div class="d-flex align-items-center flex-wrap gap-1 mt-1" style="font-size:var(--r2k-text-sm);">';
@@ -73,13 +73,13 @@ function _generateTimelineHtml(rows) {
             : '<span class="badge bg-label-primary" style="font-size:var(--r2k-text-65);">Product</span>';
         if (row.HSNSACCode) itemHtml += '<span class="text-muted" style="font-size:var(--r2k-text-xs);"><strong>HSN:</strong> ' + escHtml(row.HSNSACCode) + '</span>';
         if (row.PartNumber) {
-            itemHtml += '<span title="Barcode — ' + escHtml(row.PartNumber) + '" style="cursor:default;line-height:1;"><i class="bx bx-barcode text-primary" style="font-size:1.1rem;vertical-align:middle;"></i></span>'
-                + '<span title="QR Code — ' + escHtml(row.PartNumber) + '" style="cursor:default;line-height:1;"><i class="bx bx-qr text-info" style="font-size:.95rem;vertical-align:middle;"></i></span>';
+            itemHtml += '<span title="Barcode — ' + escHtml(row.PartNumber) + '" style="cursor:default;line-height:1;"><i class="ph ph-barcode text-primary" style="font-size:1.1rem;vertical-align:middle;"></i></span>'
+                + '<span title="QR Code — ' + escHtml(row.PartNumber) + '" style="cursor:default;line-height:1;"><i class="ph ph-qr-code text-info" style="font-size:.95rem;vertical-align:middle;"></i></span>';
         }
         if (row.Description) {
             var descPlain = row.Description.replace(/<[^>]+>/g, '');
             var descTip   = escHtml(descPlain.length > 160 ? descPlain.substring(0, 160) + '…' : descPlain);
-            itemHtml += '<i class="bx bx-info-circle text-warning" style="cursor:pointer;vertical-align:middle;"'
+            itemHtml += '<i class="ph ph-info text-warning" style="cursor:pointer;vertical-align:middle;"'
                 + ' data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="' + descTip + '" title="' + descTip + '"></i>';
         }
         itemHtml += '</div>';
@@ -130,7 +130,7 @@ function _generateTimelineHtml(rows) {
             + ' data-product-name="' + escHtml(row.ItemName) + '"'
             + ' data-qty="' + qty + '" data-unit="' + escHtml(row.UnitName || '') + '"'
             + ' data-notes="' + escHtml(remarks) + '" data-created-on="' + escHtml(createdOnDisplay) + '"'
-            + ' title="Edit Remarks"><i class="bx bx-edit"></i></button>';
+            + ' title="Edit Remarks"><i class="ph ph-note-pencil"></i></button>';
 
         html += '<tr>'
             + '<td>' + itemHtml + '</td>'
@@ -310,10 +310,10 @@ $(document).ready(function () {
             delete _tlFilter['SortBy'];
             delete _tlFilter['SortDir'];
         }
-        $('.tl-sortable .tl-sort-icon').removeClass('bx-sort-up bx-sort-down text-primary').addClass('bx-sort-alt-2').css('opacity', '.5');
+        $('.tl-sortable .tl-sort-icon').removeClass('ph-arrow-up ph-arrow-down text-primary').addClass('ph-arrows-down-up').css('opacity', '.5');
         if (_tlFilter['SortBy']) {
             var $icon = $(this).find('.tl-sort-icon');
-            $icon.removeClass('bx-sort-alt-2').addClass(_tlFilter['SortDir'] === 'ASC' ? 'bx-sort-up' : 'bx-sort-down').addClass('text-primary').css('opacity', '1');
+            $icon.removeClass('ph-arrows-down-up').addClass(_tlFilter['SortDir'] === 'ASC' ? 'ph-arrow-up' : 'ph-arrow-down').addClass('text-primary').css('opacity', '1');
         }
         tlLoadPage(1);
     });
@@ -381,7 +381,7 @@ $(document).ready(function () {
                 Swal.fire({ icon: 'error', text: 'Request failed. Please try again.' });
             },
             complete: function () {
-                $btn.prop('disabled', false).html('<i class="bx bx-edit me-1"></i>Save Changes');
+                $btn.prop('disabled', false).html('<i class="ph ph-note-pencil me-1"></i>Save Changes');
             }
         });
     });

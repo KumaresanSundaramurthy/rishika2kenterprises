@@ -1,4 +1,4 @@
-// ── Purchases list — module-specific JS ──────────────────────────────────────
+﻿// ── Purchases list — module-specific JS ──────────────────────────────────────
 
 var _purchSelectAllMode = false;
 var _purchTotalRecords  = 0;
@@ -56,10 +56,10 @@ function _buildPurchHtml(rows, offset) {
     if (!rows || !rows.length) {
         return '<tr class="r2k-empty-row"><td colspan="9">' +
             '<div class="r2k-list-empty"><div class="r2k-list-empty-inner">' +
-            '<div class="r2k-empty-icon icon-info"><i class="bx bx-cart"></i></div>' +
+            '<div class="r2k-empty-icon icon-info"><i class="ph ph-shopping-cart"></i></div>' +
             '<div class="r2k-empty-title">No purchase bills yet</div>' +
             '<div class="r2k-empty-sub">Record supplier bills here to track what you owe and manage your costs.</div>' +
-            '<a href="' + global_base_url + 'purchases/create" class="btn btn-primary px-4"><i class="bx bx-plus me-1"></i> Record Bill</a>' +
+            '<a href="' + global_base_url + 'purchases/create" class="btn btn-primary px-4"><i class="ph ph-plus me-1"></i> Record Bill</a>' +
             '</div></div></td></tr>';
     }
 
@@ -132,7 +132,7 @@ function _buildPurchHtml(rows, offset) {
         /* Bill Number */
         html += '<td>';
         if (isDraft || !r.UniqueNumber) {
-            html += '<span class="trans-doc-draft"><i class="bx bx-pencil me-1" style="font-size:var(--r2k-text-md);"></i>Draft</span>';
+            html += '<span class="trans-doc-draft"><i class="ph ph-note-pencil me-1" style="font-size:var(--r2k-text-md);"></i>Draft</span>';
             if (transDateFmt) { html += '<div class="text-muted" style="font-size:var(--r2k-text-sm);">' + _purchEsc(transDateFmt) + '</div>'; }
         } else {
             html += '<a href="javascript:void(0)" class="trans-doc-number viewTransaction"' +
@@ -153,7 +153,7 @@ function _buildPurchHtml(rows, offset) {
                     ' data-module-uid="' + purchModUID + '"' +
                     ' title="' + parseInt(r.AttachmentCount, 10) + ' attachment(s)"' +
                     ' style="font-size:var(--r2k-text-82);line-height:1;color:#6f42c1;">' +
-                    '<i class="bx bx-paperclip"></i></button>';
+                    '<i class="ph ph-paperclip"></i></button>';
             }
             html += '</div>';
             if (createdBy) {
@@ -178,7 +178,7 @@ function _buildPurchHtml(rows, offset) {
         html += '<td>' + payBadge;
         if ((paidAmt <= 0 || pendingAmt > 0.01) && !isDraft) {
             var daysPending = Math.floor((Date.now() - new Date(r.TransDate).getTime()) / 86400000);
-            html += '<div style="font-size:var(--r2k-text-xs);color:#e67e22;font-weight:600;margin-top:3px;"><i class="bx bx-time-five" style="font-size:var(--r2k-text-sm);"></i> since ' + daysPending + ' day' + (daysPending !== 1 ? 's' : '') + '</div>';
+            html += '<div style="font-size:var(--r2k-text-xs);color:#e67e22;font-weight:600;margin-top:3px;"><i class="ph ph-clock-countdown" style="font-size:var(--r2k-text-sm);"></i> since ' + daysPending + ' day' + (daysPending !== 1 ? 's' : '') + '</div>';
         }
         html += '</td>';
 
@@ -186,18 +186,18 @@ function _buildPurchHtml(rows, offset) {
         html += '<td>';
         if (payCount > 0 && firstMode) {
             var modeBadge = isDnMode ? 'bg-label-warning' : 'bg-label-primary';
-            var modeIcon  = isDnMode ? 'bx-transfer'      : 'bx-credit-card';
+            var modeIcon  = isDnMode ? 'ph ph-arrows-left-right'      : 'ph ph-credit-card';
             html += '<div class="pay-mode-cell' + (payCount > 1 ? ' pay-mode-clickable' : '') + '"' +
                 (payCount > 1 ? ' data-trans-uid="' + parseInt(r.TransUID, 10) + '" data-trans-num="' + _purchEsc(r.UniqueNumber || '') + '" style="cursor:pointer;"' : '') + '>';
             html += '<div class="d-flex align-items-center gap-1 flex-wrap">';
-            html += '<span class="badge ' + modeBadge + '" style="font-size:var(--r2k-text-xs);"><i class="bx ' + modeIcon + ' me-1"></i>' + _purchEsc(firstMode) + '</span>';
+            html += '<span class="badge ' + modeBadge + '" style="font-size:var(--r2k-text-xs);"><i class="' + modeIcon + ' me-1"></i>' + _purchEsc(firstMode) + '</span>';
             if (extraCnt > 0) {
                 html += '<span class="badge bg-label-secondary" style="font-size:var(--r2k-text-xs);">+' + extraCnt + '</span>';
             }
             html += '</div>';
             if (!isCashOnly && (payBankName || payAccNum)) {
                 html += '<div style="font-size:var(--r2k-text-xs);color:#6c757d;margin-top:3px;line-height:1.4;">';
-                if (payBankName) { html += '<div><i class="bx bx-building-house me-1" style="font-size:var(--r2k-text-70);"></i>' + payBankName + '</div>'; }
+                if (payBankName) { html += '<div><i class="ph ph-buildings me-1" style="font-size:var(--r2k-text-70);"></i>' + payBankName + '</div>'; }
                 if (payAccNum)   { html += '<div style="font-family:monospace;letter-spacing:.03em;">' + payAccNum + '</div>'; }
                 html += '</div>';
             }
@@ -211,7 +211,7 @@ function _buildPurchHtml(rows, offset) {
         html += '<td class="purcr-party-td"><div class="d-flex align-items-center gap-2">';
         html += '<div class="trans-party-avatar" style="background:var(--r2k-avatar-bg);color:var(--r2k-avatar-fg);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0;">' + _purchEsc(initials) + '</div>';
         html += '<div><div class="trans-party-name">' + _purchEsc(partyName) + '</div>';
-        if (area) { html += '<div style="font-size:var(--r2k-text-70);color:#888;margin-top:1px;"><i class="bx bx-map" style="font-size:var(--r2k-text-sm);"></i> ' + _purchEsc(area) + '</div>'; }
+        if (area) { html += '<div style="font-size:var(--r2k-text-70);color:#888;margin-top:1px;"><i class="ph ph-map-pin" style="font-size:var(--r2k-text-sm);"></i> ' + _purchEsc(area) + '</div>'; }
         if (mobile) { html += '<div class="trans-party-mobile" style="font-size:var(--r2k-text-sm);color:#666;margin-top:1px;">' + (cc ? _purchEsc(cc) + ' ' : '') + _purchEsc(mobile) + '</div>'; }
         html += '</div></div>';
         if (mobile || email) {
@@ -220,7 +220,7 @@ function _buildPurchHtml(rows, offset) {
                 html += '<a href="javascript:void(0)" class="wa purcr-wa-link"' +
                     ' data-wa-url="https://wa.me/' + waNum + '"' +
                     ' data-bs-toggle="tooltip" data-bs-trigger="hover" title="WhatsApp">' +
-                    '<i class="bx bxl-whatsapp"></i></a>';
+                    '<i class="ph ph-whatsapp-logo"></i></a>';
                 html += '<button class="comm-send-single sms"' +
                     ' data-commtype="SMS" data-recipienttype="Vendor"' +
                     ' data-uid="' + parseInt(r.PartyUID, 10) + '"' +
@@ -230,7 +230,7 @@ function _buildPurchHtml(rows, offset) {
                     ' data-email="' + _purchEsc(email) + '"' +
                     ' data-module-uid="' + purchModUID + '"' +
                     ' data-bs-toggle="tooltip" data-bs-trigger="hover" title="Send SMS">' +
-                    '<i class="bx bx-message-dots"></i></button>';
+                    '<i class="ph ph-chat-dots"></i></button>';
             }
             if (email) {
                 html += '<button class="comm-send-single em"' +
@@ -242,7 +242,7 @@ function _buildPurchHtml(rows, offset) {
                     ' data-email="' + _purchEsc(email) + '"' +
                     ' data-module-uid="' + purchModUID + '"' +
                     ' data-bs-toggle="tooltip" data-bs-trigger="hover" title="Send Email">' +
-                    '<i class="bx bx-envelope"></i></button>';
+                    '<i class="ph ph-envelope"></i></button>';
             }
             html += '</div>';
         }
@@ -273,11 +273,11 @@ function _buildPurchHtml(rows, offset) {
 
         if (!isCancelled) {
             html += '<a class="btn btn-icon btn-sm text-warning inv-row-action" href="/purchases/edit/' + parseInt(r.TransUID, 10) + '"' +
-                ' data-bs-toggle="tooltip" data-bs-trigger="hover" title="Edit"><i class="bx bx-edit"></i></a>';
+                ' data-bs-toggle="tooltip" data-bs-trigger="hover" title="Edit"><i class="ph ph-note-pencil"></i></a>';
         }
 
         html += '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">' +
-            '<i class="bx bx-dots-vertical-rounded fs-5"></i></button>' +
+            '<i class="ph ph-dots-three-vertical fs-5"></i></button>' +
             '<ul class="dropdown-menu dropdown-menu-end r2k-action-menu">';
 
         if (showPending) {
@@ -290,30 +290,30 @@ function _buildPurchHtml(rows, offset) {
                 ' data-total="' + netAmt + '"' +
                 ' data-paid="' + paidAmt + '"' +
                 ' data-pending="' + pendingAmt + '">' +
-                '<i class="bx bx-money-withdraw me-2 text-success"></i>Issue Payment</button></li>';
+                '<i class="ph ph-money-withdraw me-2 text-success"></i>Issue Payment</button></li>';
         }
 
         if (!isDraft) {
             if (showPending) { html += '<li><hr class="dropdown-divider my-1"></li>'; }
-            html += '<li><button class="dropdown-item a4PrintTransaction" data-uid="' + parseInt(r.TransUID, 10) + '" data-module="' + purchModUID + '"><i class="bx bx-printer me-2 text-primary"></i>Print / Download</button></li>';
-            html += '<li><button class="dropdown-item downloadPdfTransaction" data-uid="' + parseInt(r.TransUID, 10) + '" data-module="' + purchModUID + '"><i class="bx bx-download me-2 text-success"></i>Download PDF</button></li>';
-            html += '<li><button class="dropdown-item thermalPrintTransaction" data-uid="' + parseInt(r.TransUID, 10) + '" data-module="' + purchModUID + '"><i class="bx bx-receipt me-2 text-dark"></i>Thermal Print</button></li>';
+            html += '<li><button class="dropdown-item a4PrintTransaction" data-uid="' + parseInt(r.TransUID, 10) + '" data-module="' + purchModUID + '"><i class="ph ph-printer me-2 text-primary"></i>Print / Download</button></li>';
+            html += '<li><button class="dropdown-item downloadPdfTransaction" data-uid="' + parseInt(r.TransUID, 10) + '" data-module="' + purchModUID + '"><i class="ph ph-download me-2 text-success"></i>Download PDF</button></li>';
+            html += '<li><button class="dropdown-item thermalPrintTransaction" data-uid="' + parseInt(r.TransUID, 10) + '" data-module="' + purchModUID + '"><i class="ph ph-receipt me-2 text-dark"></i>Thermal Print</button></li>';
         }
 
         if (!isCancelled && !isDraft && (mobile || email)) {
             html += '<li><hr class="dropdown-divider my-1"></li>';
             if (mobile) {
-                html += '<li><a class="dropdown-item purcr-wa-link" href="javascript:void(0)" data-wa-url="https://wa.me/' + waNum + '" style="color:#25d366;"><i class="bx bxl-whatsapp me-2"></i>Share via WhatsApp</a></li>';
+                html += '<li><a class="dropdown-item purcr-wa-link" href="javascript:void(0)" data-wa-url="https://wa.me/' + waNum + '" style="color:#25d366;"><i class="ph ph-whatsapp-logo me-2"></i>Share via WhatsApp</a></li>';
                 html += '<li><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="Vendor"' +
                     ' data-uid="' + parseInt(r.PartyUID, 10) + '" data-trans-uid="' + parseInt(r.TransUID, 10) + '"' +
                     ' data-name="' + _purchEsc(partyName) + '" data-mobile="' + _purchEsc(mobile) + '" data-email="' + _purchEsc(email) + '"' +
-                    ' data-module-uid="' + purchModUID + '" style="color:#0097a7;"><i class="bx bx-message-dots me-2"></i>Send SMS</button></li>';
+                    ' data-module-uid="' + purchModUID + '" style="color:#0097a7;"><i class="ph ph-chat-dots me-2"></i>Send SMS</button></li>';
             }
             if (email) {
                 html += '<li><button class="dropdown-item comm-send-single" data-commtype="Email" data-recipienttype="Vendor"' +
                     ' data-uid="' + parseInt(r.PartyUID, 10) + '" data-trans-uid="' + parseInt(r.TransUID, 10) + '"' +
                     ' data-name="' + _purchEsc(partyName) + '" data-mobile="' + _purchEsc(mobile) + '" data-email="' + _purchEsc(email) + '"' +
-                    ' data-module-uid="' + purchModUID + '" style="color:#1565c0;"><i class="bx bx-envelope me-2"></i>Send Email</button></li>';
+                    ' data-module-uid="' + purchModUID + '" style="color:#1565c0;"><i class="ph ph-envelope me-2"></i>Send Email</button></li>';
             }
         }
 
@@ -325,18 +325,18 @@ function _buildPurchHtml(rows, offset) {
                     ' data-num="' + _purchEsc(r.UniqueNumber || 'Draft') + '"' +
                     ' data-paid="' + paidAmt + '"' +
                     ' data-debit-applied="' + debitApplied + '"' +
-                    ' data-status="Cancelled"><i class="bx bx-x-circle me-2"></i>Cancel Bill</button></li>';
+                    ' data-status="Cancelled"><i class="ph ph-x-circle me-2"></i>Cancel Bill</button></li>';
             }
             html += '<li><button class="dropdown-item duplicatePurchase"' +
                 ' data-uid="' + parseInt(r.TransUID, 10) + '"' +
                 ' data-num="' + _purchEsc(r.UniqueNumber || 'Draft') + '">' +
-                '<i class="bx bx-copy me-2 text-info"></i>Duplicate</button></li>';
+                '<i class="ph ph-copy me-2 text-info"></i>Duplicate</button></li>';
             html += '<li><button class="dropdown-item text-danger deletePurchase"' +
                 ' data-uid="' + parseInt(r.TransUID, 10) + '"' +
                 ' data-num="' + _purchEsc(r.UniqueNumber || 'Draft') + '"' +
                 ' data-paid="' + paidAmt + '"' +
                 ' data-debit-applied="' + debitApplied + '">' +
-                '<i class="bx bx-trash me-2"></i>Delete</button></li>';
+                '<i class="ph ph-trash me-2"></i>Delete</button></li>';
         }
 
         html += '</ul></div></div></td>';

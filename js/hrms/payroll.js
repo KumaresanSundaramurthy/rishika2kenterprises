@@ -1,4 +1,4 @@
-/* global $, global_base_url, global_services_url, JwtData, JwtToken, RowLimit, currencySymbol, decimalPlaces, ajaxLoading */
+﻿/* global $, global_base_url, global_services_url, JwtData, JwtToken, RowLimit, currencySymbol, decimalPlaces, ajaxLoading */
 'use strict';
 (function () {
 
@@ -23,7 +23,7 @@
    */
   function _renderRows(rows, offset) {
     if (!rows || !rows.length) {
-      return '<tr><td colspan="9" class="text-center text-muted py-4"><i class="bx bx-calculator me-1"></i>No payrolls found. <a href="' + global_base_url + 'payroll/process">Process your first payroll</a>.</td></tr>';
+      return '<tr><td colspan="9" class="text-center text-muted py-4"><i class="ph ph-calculator me-1"></i>No payrolls found. <a href="' + global_base_url + 'payroll/process">Process your first payroll</a>.</td></tr>';
     }
     var months     = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     var badgeClass = { Draft: 'secondary', Processed: 'primary', Paid: 'success' };
@@ -44,12 +44,12 @@
           processedOn = d.getDate() + ' ' + mon3[d.getMonth()] + ' ' + d.getFullYear();
         }
       }
-      var actions = '<a href="' + global_base_url + 'payroll/detail/' + uid + '" class="btn btn-icon btn-sm text-primary" title="View Detail"><i class="bx bx-show"></i></a>';
+      var actions = '<a href="' + global_base_url + 'payroll/detail/' + uid + '" class="btn btn-icon btn-sm text-primary" title="View Detail"><i class="ph ph-eye"></i></a>';
       if (status !== 'Paid') {
-        actions += '<a href="' + global_base_url + 'payroll/process?id=' + uid + '" class="btn btn-icon btn-sm text-warning" title="Edit/Reprocess"><i class="bx bx-edit"></i></a>';
+        actions += '<a href="' + global_base_url + 'payroll/process?id=' + uid + '" class="btn btn-icon btn-sm text-warning" title="Edit/Reprocess"><i class="ph ph-note-pencil"></i></a>';
       }
       if (status === 'Processed') {
-        actions += '<button class="btn btn-icon btn-sm text-success prl-mark-paid" data-uid="' + uid + '" title="Mark as Paid"><i class="bx bx-check-circle"></i></button>';
+        actions += '<button class="btn btn-icon btn-sm text-success prl-mark-paid" data-uid="' + uid + '" title="Mark as Paid"><i class="ph ph-check-circle"></i></button>';
       }
       html += '<tr>'
         + '<td class="text-muted">' + (offset + i + 1) + '</td>'
@@ -270,12 +270,12 @@
       data:     { orgId: parseInt(JwtData.Org.OrgUID, 10), Month: month, Year: year, WorkingDays: wdays },
       dataType: 'json',
       success: function (r) {
-        $(self).prop('disabled', false).html('<i class="bx bx-refresh me-1"></i>Load / Recalculate');
+        $(self).prop('disabled', false).html('<i class="ph ph-arrows-clockwise me-1"></i>Load / Recalculate');
         if (!r.Error) { renderLines(r.Data ? r.Data.Lines : []); }
         else toastr.error(r.Message || 'Error loading employees.');
       },
       error: function () {
-        $(self).prop('disabled', false).html('<i class="bx bx-refresh me-1"></i>Load / Recalculate');
+        $(self).prop('disabled', false).html('<i class="ph ph-arrows-clockwise me-1"></i>Load / Recalculate');
         toastr.error('Request failed. Please try again.');
       },
     });

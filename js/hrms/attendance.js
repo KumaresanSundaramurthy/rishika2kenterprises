@@ -28,7 +28,7 @@
    */
   function _renderRows(rows, offset) {
     if (!rows || !rows.length) {
-      return '<tr><td colspan="8" class="text-center text-muted py-4"><i class="bx bx-calendar-check me-1"></i>No employees found.</td></tr>';
+      return '<tr><td colspan="8" class="text-center text-muted py-4"><i class="ph ph-calendar-check me-1"></i>No employees found.</td></tr>';
     }
     var statusLabels  = { Present: 'Present', Absent: 'Absent', HalfDay: 'Half Day', Leave: 'Leave', Holiday: 'Holiday', WeekOff: 'Week Off' };
     var statusOptions = ['Present', 'Absent', 'HalfDay', 'Leave', 'Holiday', 'WeekOff'];

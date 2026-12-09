@@ -1,4 +1,4 @@
-/* global $, global_services_url, JwtData, JwtToken, RowLimit, ajaxLoading, showToastNotification, t, Swal */
+﻿/* global $, global_services_url, JwtData, JwtToken, RowLimit, ajaxLoading, showToastNotification, t, Swal */
 'use strict';
 (function () {
 
@@ -22,7 +22,7 @@
    */
   function _renderRows(rows, offset) {
     if (!rows || !rows.length) {
-      return '<tr><td colspan="5" class="text-center text-muted py-4"><i class="bx bx-badge me-1"></i>No designations found.</td></tr>';
+      return '<tr><td colspan="5" class="text-center text-muted py-4"><i class="ph ph-identification-badge me-1"></i>No designations found.</td></tr>';
     }
     var snoClass = (JwtData && JwtData.GenSettings && parseInt(JwtData.GenSettings.SerialNoDisplay || 0, 10) === 1) ? '' : 'd-none';
     var html = '';
@@ -39,8 +39,8 @@
         + ' data-uid="' + uid + '"'
         + ' data-name="' + _esc(row.DesignationName || '') + '"'
         + ' data-desc="' + _esc(row.Description || '') + '"'
-        + ' title="Edit"><i class="bx bx-edit"></i></button>'
-        + (isSystem ? '' : '<button class="btn btn-icon btn-sm text-danger desig-delete-btn" data-uid="' + uid + '" title="Delete"><i class="bx bx-trash"></i></button>')
+        + ' title="Edit"><i class="ph ph-note-pencil"></i></button>'
+        + (isSystem ? '' : '<button class="btn btn-icon btn-sm text-danger desig-delete-btn" data-uid="' + uid + '" title="Delete"><i class="ph ph-trash"></i></button>')
         + '</div></td>'
         + '</tr>';
     });

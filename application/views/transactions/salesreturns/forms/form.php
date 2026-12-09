@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php
 $isEdit      = isset($SRData);
 $isDraftEdit = $isEdit && ($SRData->DocStatus === 'Draft');
@@ -55,7 +55,7 @@ if ($isEdit) {
                             <div class="d-flex align-items-center gap-3" id="transHeaderInfo">
                                 <?php $this->load->view('transactions/partials/form_back_button'); ?>
                                 <div class="trans-doc-icon bg-danger bg-opacity-10">
-                                    <i class="bx bx-undo text-danger" style="font-size:1.1rem;"></i>
+                                    <i class="ph ph-arrow-counter-clockwise text-danger" style="font-size:1.1rem;"></i>
                                 </div>
                                 <div>
                                     <div class="d-flex align-items-center flex-wrap gap-2">
@@ -118,9 +118,9 @@ if ($isEdit) {
                                             <label for="customerSearch" class="trans-field-label mb-0">Customer <span class="text-danger">*</span></label>
                                         </div>
                                         <div class="input-group input-group-sm input-group-merge customer-search-group" id="customerGroup_customerSearch">
-                                            <span class="input-group-text p-2 cursor-pointer party-search-icon" id="openCustomerSearchModal" style="background:#f0efff;border-color:#d9d8ff;color:#696cff;"><i class="icon-base bx bx-search"></i></span>
+                                            <span class="input-group-text p-2 cursor-pointer party-search-icon" id="openCustomerSearchModal" style="background:#f0efff;border-color:#d9d8ff;color:#696cff;"><i class="icon-base ph ph-magnifying-glass"></i></span>
                                             <select id="customerSearch" name="customerSearch" class="form-select form-select-sm"></select>
-                                            <span class="party-edit-icon" id="editCustomerBtn" title="Edit Customer"><i class="bx bx-edit"></i></span>
+                                            <span class="party-edit-icon" id="editCustomerBtn" title="Edit Customer"><i class="ph ph-note-pencil"></i></span>
                                         </div>
                                     <?php endif; ?>
                                 </div>
@@ -143,13 +143,13 @@ if ($isEdit) {
                                     <?php if ($isEdit && !$isDraftEdit): ?>
                                         <input type="hidden" id="transDate" name="transDate" value="<?php echo htmlspecialchars(format_datedisplay($SRData->TransDate, 'Y-m-d')); ?>" />
                                         <div class="input-group input-group-sm input-group-merge">
-                                            <span class="input-group-text bg-white"><i class="icon-base bx bx-calendar"></i></span>
+                                            <span class="input-group-text bg-white"><i class="icon-base ph ph-calendar"></i></span>
                                             <input type="text" class="form-control form-control-sm bg-white text-muted" style="cursor:default;"
                                                 value="<?php echo htmlspecialchars(format_datedisplay($SRData->TransDate, $_fmt)); ?>" readonly tabindex="-1" />
                                         </div>
                                     <?php else: ?>
                                         <div class="input-group input-group-sm input-group-merge">
-                                            <span class="input-group-text bg-white"><i class="icon-base bx bx-calendar"></i></span>
+                                            <span class="input-group-text bg-white"><i class="icon-base ph ph-calendar"></i></span>
                                             <input type="text" class="form-control form-control-sm bg-white" id="transDate_disp" readonly="readonly"
                                                 value="<?php echo $isEdit ? format_datedisplay($SRData->TransDate, $_fmt) : format_datedisplay(time(), $_fmt); ?>"
                                                 required />
@@ -165,7 +165,7 @@ if ($isEdit) {
                                 </div>
                             </div>
 
-                            <div id="customerAddressBox" class="trans-addr-strip d-none"><i class="bx bx-map-pin"></i><span></span></div>
+                            <div id="customerAddressBox" class="trans-addr-strip d-none"><i class="ph ph-map-pin"></i><span></span></div>
                             <hr class="mt-3"/>
 
                             <?php $this->load->view('transactions/partials/form_products_add', [

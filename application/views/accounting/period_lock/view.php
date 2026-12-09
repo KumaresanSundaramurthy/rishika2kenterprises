@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $this->load->view('common/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -6,13 +6,7 @@ $this->load->view('common/header'); ?>
         <?php $this->load->view('common/menu_view'); ?>
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => 'Period Lock',
-                    'pageDescription' => 'Lock closed accounting periods to prevent back-dated journal entries',
-                    'pageIcon'        => 'bx-lock-alt',
-                    'pageIconBg'      => '#fef3c7',
-                    'pageIconColor'   => '#d97706',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
 
                 <div class="container-xxl flex-grow-1">
                     <div class="row justify-content-center">
@@ -23,7 +17,7 @@ $this->load->view('common/header'); ?>
                                 <div class="card-body p-4">
                                     <div class="d-flex align-items-center gap-3">
                                         <div class="pl-status-icon pl-icon-open" id="plStatusIcon">
-                                            <i class="bx bx-loader-alt bx-spin fs-3"></i>
+                                            <i class="ph ph-spinner-gap ph-spin fs-3"></i>
                                         </div>
                                         <div>
                                             <div class="fw-semibold" style="font-size:1rem;" id="plStatusTitle">Loading...</div>
@@ -33,7 +27,7 @@ $this->load->view('common/header'); ?>
                                     <div class="mt-3 pt-3 border-top d-flex align-items-center justify-content-between d-none" id="plLockMeta" style="font-size:var(--r2k-text-md);">
                                         <span class="text-muted" id="plLockedOnText"></span>
                                         <button type="button" class="btn btn-sm btn-outline-danger" id="plRemoveBtn">
-                                            <i class="bx bx-lock-open-alt me-1"></i>Remove Lock
+                                            <i class="ph ph-lock-open me-1"></i>Remove Lock
                                         </button>
                                     </div>
                                 </div>
@@ -43,7 +37,7 @@ $this->load->view('common/header'); ?>
                             <div class="card">
                                 <div class="card-header" style="background:transparent;border-bottom:1px solid var(--bs-border-color);">
                                     <h6 class="mb-0 fw-semibold">
-                                        <i class="bx bx-calendar-check me-2 text-warning"></i>
+                                        <i class="ph ph-calendar-check me-2 text-warning"></i>
                                         <span id="plCardAction">Lock a Period</span>
                                     </h6>
                                 </div>
@@ -59,12 +53,12 @@ $this->load->view('common/header'); ?>
                                             <input type="text" id="plLockDate" class="form-control" readonly placeholder="Select date">
                                         </div>
                                         <button type="button" class="btn btn-warning" id="plSaveBtn">
-                                            <i class="bx bx-lock-alt me-1"></i><span id="plSaveBtnText">Lock Period</span>
+                                            <i class="ph ph-lock-simple me-1"></i><span id="plSaveBtnText">Lock Period</span>
                                         </button>
                                     </div>
 
                                     <div class="mt-3 p-3 rounded" style="background:#fef9ee;border:1px solid #fde68a;font-size:var(--r2k-text-78);" id="plWarningBox">
-                                        <i class="bx bx-info-circle me-1 text-warning"></i>
+                                        <i class="ph ph-info me-1 text-warning"></i>
                                         <strong>Important:</strong> Once a period is locked, no journal can be posted or reversed
                                         within that period — including invoices, payments, expenses, and manual entries.
                                         Only remove the lock if a correction is genuinely required.
@@ -101,7 +95,7 @@ $this->load->view('common/header'); ?>
         _isLocked = !!(data && data.IsLocked);
         var $icon = $('#plStatusIcon');
         if (_isLocked) {
-            $icon.attr('class', 'pl-status-icon pl-icon-locked').html('<i class="bx bx-lock-alt fs-3"></i>');
+            $icon.attr('class', 'pl-status-icon pl-icon-locked').html('<i class="ph ph-lock-simple fs-3"></i>');
             $('#plStatusTitle').text('Books Locked');
             $('#plStatusDesc').html('All journal entries on or before <strong>' + (data.LockDisplay || data.LockedUpTo || '') + '</strong> are blocked from editing or posting.');
             $('#plLockedOnText').text('Locked on ' + (data.LockedOnDisplay || data.LockedOn || ''));
@@ -111,7 +105,7 @@ $this->load->view('common/header'); ?>
             if (_fp && data.MinDate) _fp.set('minDate', data.MinDate);
             if (data.LockedBy) $('#plLockHistoryNote').text('Lock was set by user #' + data.LockedBy + '.').removeClass('d-none');
         } else {
-            $icon.attr('class', 'pl-status-icon pl-icon-open').html('<i class="bx bx-lock-open-alt fs-3"></i>');
+            $icon.attr('class', 'pl-status-icon pl-icon-open').html('<i class="ph ph-lock-open fs-3"></i>');
             $('#plStatusTitle').text('No Lock Active');
             $('#plStatusDesc').text('All periods are open. Anyone can post journal entries to any date.');
             $('#plLockMeta').addClass('d-none');
@@ -167,13 +161,13 @@ $this->load->view('common/header'); ?>
                 data:     { LockDate: lockDate, orgId: parseInt(JwtData.Org.OrgUID, 10), userId: parseInt(JwtData.User.UserUID, 10) },
                 dataType: 'json',
                 success: function (d) {
-                    $btn.prop('disabled', false).html('<i class="bx bx-lock-alt me-1"></i><span id="plSaveBtnText">' + (_isLocked ? 'Advance Lock' : 'Lock Period') + '</span>');
+                    $btn.prop('disabled', false).html('<i class="ph ph-lock-simple me-1"></i><span id="plSaveBtnText">' + (_isLocked ? 'Advance Lock' : 'Lock Period') + '</span>');
                     if (d.Error) { showAlertMessageSwal('error', '', d.Message); return; }
                     Swal.fire({ icon: 'success', title: 'Period Locked', text: d.Message, timer: 2000, showConfirmButton: false })
                         .then(function () { _loadStatus(); if (_fp) _fp.clear(); });
                 },
                 error: function () {
-                    $btn.prop('disabled', false).html('<i class="bx bx-lock-alt me-1"></i><span id="plSaveBtnText">' + (_isLocked ? 'Advance Lock' : 'Lock Period') + '</span>');
+                    $btn.prop('disabled', false).html('<i class="ph ph-lock-simple me-1"></i><span id="plSaveBtnText">' + (_isLocked ? 'Advance Lock' : 'Lock Period') + '</span>');
                     showToastNotification('Request failed.', 'error');
                 }
             });

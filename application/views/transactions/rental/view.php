@@ -18,7 +18,7 @@ $this->load->view('common/transactions/header'); ?>
                 <?php if (($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)): ?>
                 <div class="apex-stats-strip">
                     <a href="javascript:void(0);" class="apex-stat-item active" data-status="All" data-stat-filter="All" style="--stat-color:#696cff">
-                        <div class="apex-stat-icon" style="background:#eef2ff"><i class="bx bx-list-ul" style="color:#696cff"></i></div>
+                        <div class="apex-stat-icon" style="background:#eef2ff"><i class="ph ph-list" style="color:#696cff"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Total Rentals</div>
                             <div class="apex-stat-bottom">
@@ -28,7 +28,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                     </a>
                     <a href="javascript:void(0);" class="apex-stat-item" data-status="Active" data-stat-filter="Active" style="--stat-color:#10b981">
-                        <div class="apex-stat-icon" style="background:#dcfce7"><i class="bx bx-current-location" style="color:#10b981"></i></div>
+                        <div class="apex-stat-icon" style="background:#dcfce7"><i class="ph ph-map-pin" style="color:#10b981"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Currently Active</div>
                             <div class="apex-stat-bottom">
@@ -38,7 +38,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                     </a>
                     <a href="javascript:void(0);" class="apex-stat-item" data-status="Closed" data-stat-filter="Closed" style="--stat-color:#3b82f6">
-                        <div class="apex-stat-icon" style="background:#eff6ff"><i class="bx bx-check-circle" style="color:#3b82f6"></i></div>
+                        <div class="apex-stat-icon" style="background:#eff6ff"><i class="ph ph-check-circle" style="color:#3b82f6"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Closed / Returned</div>
                             <div class="apex-stat-bottom">
@@ -48,7 +48,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                     </a>
                     <div class="apex-stat-item" style="--stat-color:#d97706;cursor:default;pointer-events:none">
-                        <div class="apex-stat-icon" style="background:#fef3c7"><i class="bx bx-wallet" style="color:#d97706"></i></div>
+                        <div class="apex-stat-icon" style="background:#fef3c7"><i class="ph ph-wallet" style="color:#d97706"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Outstanding Balance</div>
                             <div class="apex-stat-bottom">
@@ -67,14 +67,14 @@ $this->load->view('common/transactions/header'); ?>
                         <!-- Filter Row -->
                         <div class="apex-filter-row">
                             <div class="r2k-search-wrap">
-                                <i class="bx bx-search r2k-si"></i>
+                                <i class="ph ph-magnifying-glass r2k-si"></i>
                                 <input type="text" id="rntSearchInput" placeholder="Rental #, customer...">
                             </div>
                             <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" class="apex-icon-btn pageRefresh" title="Refresh"><i class="bx bx-refresh"></i></a>
+                            <a href="javascript:void(0);" class="apex-icon-btn pageRefresh" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
                             <button type="button" class="btn btn-primary" id="rntNewBtn"
                                     data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_rental', 'Create Rental'); ?>">
-                                <i class="bx bx-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
+                                <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
                             </button>
                         </div>
 
@@ -132,9 +132,9 @@ $this->load->view('common/transactions/header'); ?>
 <?php
 $rpAccentColor = '#7c3aed';
 $rpAccentBg    = '#ede9fe';
-$rpPartyIcon   = 'bx-user';
+$rpPartyIcon   = 'ph-user';
 $rpDocLabel    = 'Rental';
-$rpTotalIcon   = 'bx-cycling';
+$rpTotalIcon   = 'ph-bicycle';
 $rpBtnLabel    = 'Record Payment';
 $this->load->view('common/transactions/payment_modal');
 ?>

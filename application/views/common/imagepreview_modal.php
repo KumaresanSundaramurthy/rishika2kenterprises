@@ -16,12 +16,12 @@
 
             <!-- Header bar -->
             <div class="d-flex align-items-center gap-2 px-3 flex-shrink-0" style="background:rgba(0,0,0,.55);height:46px;">
-                <i class="bx bx-image text-white" style="font-size:1rem;flex-shrink:0;"></i>
+                <i class="ph ph-image text-white" style="font-size:1rem;flex-shrink:0;"></i>
                 <span id="imgPreviewTitle" style="font-size:var(--r2k-text-88);font-weight:600;color:#e2e8f0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;">Image Preview</span>
                 <span id="imgPreviewCounter" style="font-size:var(--r2k-text-78);color:#94a3b8;flex-shrink:0;white-space:nowrap;"></span>
                 <button type="button" data-bs-dismiss="modal" aria-label="Close"
                     style="flex-shrink:0;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:6px;color:#fff;width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;">
-                    <i class="bx bx-x" style="font-size:1.3rem;line-height:1;"></i>
+                    <i class="ph ph-x" style="font-size:1.3rem;line-height:1;"></i>
                 </button>
             </div>
 
@@ -31,7 +31,7 @@
                 <!-- Prev button -->
                 <button id="imgPreviewPrev" onclick="imgGalleryNav(-1)"
                     style="position:absolute;left:10px;top:50%;transform:translateY(-50%);z-index:10;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s;">
-                    <i class="bx bx-chevron-left" style="font-size:1.4rem;"></i>
+                    <i class="ph-caret-left" style="font-size:1.4rem;"></i>
                 </button>
 
                 <img id="imagePreviewTarget" src="" alt=""
@@ -40,7 +40,7 @@
                 <!-- Next button -->
                 <button id="imgPreviewNext" onclick="imgGalleryNav(1)"
                     style="position:absolute;right:10px;top:50%;transform:translateY(-50%);z-index:10;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s;">
-                    <i class="bx bx-chevron-right" style="font-size:1.4rem;"></i>
+                    <i class="ph-caret-right" style="font-size:1.4rem;"></i>
                 </button>
 
             </div>
@@ -60,11 +60,11 @@
 
             <!-- Header bar -->
             <div class="d-flex align-items-center gap-2 px-3 flex-shrink-0" style="background:rgba(0,0,0,.55);height:46px;">
-                <i class="bx bxs-file-pdf" style="font-size:1.1rem;color:#f87171;flex-shrink:0;"></i>
+                <i class="ph ph-file-pdf" style="font-size:1.1rem;color:#f87171;flex-shrink:0;"></i>
                 <span id="pdfPreviewTitle" style="font-size:var(--r2k-text-88);font-weight:600;color:#e2e8f0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;">PDF Preview</span>
                 <button type="button" data-bs-dismiss="modal" aria-label="Close"
                     style="flex-shrink:0;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:6px;color:#fff;width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;">
-                    <i class="bx bx-x" style="font-size:1.3rem;line-height:1;"></i>
+                    <i class="ph ph-x" style="font-size:1.3rem;line-height:1;"></i>
                 </button>
             </div>
 

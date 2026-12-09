@@ -64,10 +64,10 @@ $_custArea   = htmlspecialchars($Cust->Area ?? '');
                placeholder="Select date" readonly>
     </div>
     <button type="button" class="btn btn-sm btn-primary cp-stmt-btn" id="cpStmtApplyBtn">
-        <i class="bx bx-filter-alt me-1"></i>Apply
+        <i class="ph ph-funnel me-1"></i>Apply
     </button>
     <button type="button" class="btn btn-sm btn-outline-secondary ms-auto cp-stmt-btn" id="cpStmtPrintBtn">
-        <i class="bx bx-printer me-1"></i>Print
+        <i class="ph ph-printer me-1"></i>Print
     </button>
 </div>
 

@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php
 $isEdit      = isset($PurchData);
 $isDraftEdit = $isEdit && ($PurchData->DocStatus === 'Draft');
@@ -66,7 +66,7 @@ if ($isEdit) {
                             <div class="d-flex align-items-center gap-3" id="transHeaderInfo">
                                 <?php $this->load->view('transactions/partials/form_back_button'); ?>
                                 <div class="trans-doc-icon" style="background-color:#f0ebff;">
-                                    <i class="bx bx-cart" style="font-size:1.1rem;color:#6f42c1;"></i>
+                                    <i class="ph ph-shopping-cart" style="font-size:1.1rem;color:#6f42c1;"></i>
                                 </div>
                                 <div>
                                     <div class="d-flex align-items-center flex-wrap gap-2">
@@ -140,7 +140,7 @@ if ($isEdit) {
                                     <?php else: ?>
                                         <div class="d-flex align-items-center justify-content-between mb-2">
                                             <label for="vendorSearch" class="trans-field-label mb-0">Vendor <span class="text-danger">*</span></label>
-                                            <button type="button" id="addTransVendor" class="trans-add-btn btn btn-outline-primary btn-sm" style="font-size:var(--r2k-text-sm);white-space:nowrap;" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('tooltip_create_vendor', 'Create Vendor'); ?>"><i class="bx bx-plus-circle me-1"></i><?php echo t('btn_add_vendor', 'Add Vendor'); ?></button>
+                                            <button type="button" id="addTransVendor" class="trans-add-btn btn btn-outline-primary btn-sm" style="font-size:var(--r2k-text-sm);white-space:nowrap;" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('tooltip_create_vendor', 'Create Vendor'); ?>"><i class="ph ph-plus-circle me-1"></i><?php echo t('btn_add_vendor', 'Add Vendor'); ?></button>
                                         </div>
                                         <select id="vendorSearch" name="vendorSearch" class="form-select form-select-sm"></select>
                                     <?php endif; ?>
@@ -150,7 +150,7 @@ if ($isEdit) {
                                 <div class="col-auto" style="min-width:160px;">
                                     <label for="transDate" class="trans-field-label">
                                         <?php echo t('lbl_supplier_invoice_date', 'Supplier Invoice Date'); ?> <span class="text-danger">*</span>
-                                        <i class="bx bx-help-circle ms-1 text-muted" style="font-size:var(--r2k-text-82);cursor:pointer;"
+                                        <i class="ph ph-question ms-1 text-muted" style="font-size:var(--r2k-text-82);cursor:pointer;"
                                            data-bs-toggle="tooltip" data-bs-placement="top"
                                            title="The date printed on the supplier's invoice. Used for GST reporting and payment tracking."></i>
                                     </label>
@@ -158,12 +158,12 @@ if ($isEdit) {
                                     <?php if ($isEdit && !$isDraftEdit): ?>
                                         <input type="hidden" id="transDate" name="transDate" value="<?php echo htmlspecialchars(format_datedisplay($PurchData->TransDate, 'Y-m-d')); ?>" />
                                         <div class="input-group input-group-sm input-group-merge">
-                                            <span class="input-group-text bg-white"><i class="icon-base bx bx-calendar"></i></span>
+                                            <span class="input-group-text bg-white"><i class="icon-base ph ph-calendar"></i></span>
                                             <input type="text" class="form-control form-control-sm bg-white text-muted" style="cursor:default;" value="<?php echo htmlspecialchars(format_datedisplay($PurchData->TransDate, $_fmt)); ?>" readonly tabindex="-1" />
                                         </div>
                                     <?php else: ?>
                                         <div class="input-group input-group-sm input-group-merge">
-                                            <span class="input-group-text bg-white"><i class="icon-base bx bx-calendar"></i></span>
+                                            <span class="input-group-text bg-white"><i class="icon-base ph ph-calendar"></i></span>
                                             <input type="text" class="form-control form-control-sm bg-white" id="transDate_disp" readonly="readonly"
                                                 value="<?php echo $isEdit ? format_datedisplay($PurchData->TransDate, $_fmt) : format_datedisplay(time(), $_fmt); ?>"
                                                 required />
@@ -176,12 +176,12 @@ if ($isEdit) {
                                 <div class="col-auto" style="min-width:150px;">
                                     <label for="billDueDate" class="trans-field-label">
                                         Payment By
-                                        <i class="bx bx-help-circle ms-1 text-muted" style="font-size:var(--r2k-text-82);cursor:pointer;"
+                                        <i class="ph ph-question ms-1 text-muted" style="font-size:var(--r2k-text-82);cursor:pointer;"
                                            data-bs-toggle="tooltip" data-bs-placement="top"
                                            title="The deadline by which you must pay your vendor."></i>
                                     </label>
                                     <div class="input-group input-group-sm input-group-merge">
-                                        <span class="input-group-text bg-white"><i class="icon-base bx bx-calendar"></i></span>
+                                        <span class="input-group-text bg-white"><i class="icon-base ph ph-calendar"></i></span>
                                         <input type="text" class="form-control form-control-sm bg-white" id="billDueDate_disp" readonly="readonly"
                                             value="<?php echo ($isEdit && !empty($PurchData->ValidityDate)) ? format_datedisplay($PurchData->ValidityDate, $_fmt) : format_datedisplay(date('Y-m-d'), $_fmt); ?>" />
                                         <input type="hidden" id="billDueDate" name="billDueDate" value="<?php echo ($isEdit && !empty($PurchData->ValidityDate)) ? htmlspecialchars(format_datedisplay($PurchData->ValidityDate, 'Y-m-d')) : date('Y-m-d'); ?>" />
@@ -200,7 +200,7 @@ if ($isEdit) {
                                 <div class="col">
                                     <label for="referenceDetails" class="trans-field-label">
                                         <?php echo t('lbl_reference_po', 'Reference / PO No.'); ?>
-                                        <i class="bx bx-help-circle ms-1 text-muted" style="font-size:var(--r2k-text-82);cursor:pointer;"
+                                        <i class="ph ph-question ms-1 text-muted" style="font-size:var(--r2k-text-82);cursor:pointer;"
                                            data-bs-toggle="tooltip" data-bs-placement="top"
                                            title="Link the bill to a PO number, shipment reference, or sales person name."></i>
                                     </label>
@@ -224,8 +224,8 @@ if ($isEdit) {
                             }
                             ?>
                             <div id="vendorAddressBox" class="trans-addr-strip <?php echo !empty($_vAddrText) ? '' : 'd-none'; ?>">
-                                <i class="bx bx-map-pin"></i>
-                                <span><?php echo htmlspecialchars($_vAddrText); ?></span><button type="button" id="btnEditVendAddr" class="trans-addr-edit-btn" title="Edit billing address"><i class="bx bx-edit"></i></button>
+                                <i class="ph ph-map-pin"></i>
+                                <span><?php echo htmlspecialchars($_vAddrText); ?></span><button type="button" id="btnEditVendAddr" class="trans-addr-edit-btn" title="Edit billing address"><i class="ph ph-note-pencil"></i></button>
                             </div>
                             <hr id="vendorAddrDivider" class="mt-3 d-none"/>
 

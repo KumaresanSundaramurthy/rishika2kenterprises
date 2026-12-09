@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $this->load->view('common/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -6,13 +6,7 @@ $this->load->view('common/header'); ?>
         <?php $this->load->view('common/menu_view'); ?>
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => 'Financial Ratios',
-                    'pageDescription' => 'Liquidity, profitability, activity and leverage ratios at a glance',
-                    'pageIcon'        => 'bx-analyse',
-                    'pageIconBg'      => '#f5f3ff',
-                    'pageIconColor'   => '#7c3aed',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
 
                 <div class="container-xxl flex-grow-1">
 
@@ -38,18 +32,18 @@ $this->load->view('common/header'); ?>
                                 <div class="col-md-auto">
                                     <button class="btn btn-sm btn-primary" id="ratioLoadBtn"
                                             style="background:#7c3aed;border-color:#7c3aed;">
-                                        <i class="bx bx-play me-1"></i>Compute Ratios
+                                        <i class="ph ph-play me-1"></i>Compute Ratios
                                     </button>
                                 </div>
                                 <div class="col-md-auto ms-auto">
                                     <button class="btn btn-outline-secondary btn-sm d-none" id="ratioPrintBtn">
-                                        <i class="bx bx-printer me-1"></i>Print
+                                        <i class="ph ph-printer me-1"></i>Print
                                     </button>
                                 </div>
                             </div>
                             <div class="mt-2">
                                 <small class="text-muted">
-                                    <i class="bx bx-info-circle me-1"></i>
+                                    <i class="ph ph-info me-1"></i>
                                     Balance sheet date determines assets/liabilities snapshot.
                                     P&amp;L period is used for income-based ratios (margin, ROA, ROE, DRO, DPO).
                                 </small>
@@ -60,7 +54,7 @@ $this->load->view('common/header'); ?>
                     <!-- ── Dashboard Area ─────────────────────────────────── -->
                     <div id="ratioDashArea">
                         <div class="d-flex flex-column align-items-center py-5 text-muted" id="ratioEmptyState">
-                            <i class="bx bx-analyse fs-1 mb-2" style="color:#ccc;"></i>
+                            <i class="ph ph-chart-line fs-1 mb-2" style="color:#ccc;"></i>
                             <span style="font-size:var(--r2k-text-90);">Select dates and click Compute Ratios</span>
                         </div>
                     </div>
@@ -160,14 +154,14 @@ $this->load->view('common/header'); ?>
 
         /* ── Summary KPI cards ── */
         var kpis = [
-            { label: 'Total Assets',      val: _fmtN(r.totalAssets),  icon: 'bx-building-house', col: '#1d4ed8' },
-            { label: 'Total Liabilities', val: _fmtN(r.totalLiab),    icon: 'bx-credit-card',    col: '#dc2626' },
-            { label: 'Equity',            val: _fmtN(r.equity),       icon: 'bx-dollar-circle',  col: eqColor  },
-            { label: 'Net Profit',        val: _fmtN(r.netProfit),    icon: 'bx-trending-up',    col: npColor  },
+            { label: 'Total Assets',      val: _fmtN(r.totalAssets),  icon: 'ph ph-house',             col: '#1d4ed8' },
+            { label: 'Total Liabilities', val: _fmtN(r.totalLiab),    icon: 'ph ph-credit-card',       col: '#dc2626' },
+            { label: 'Equity',            val: _fmtN(r.equity),       icon: 'ph ph-currency-dollar',   col: eqColor  },
+            { label: 'Net Profit',        val: _fmtN(r.netProfit),    icon: 'ph ph-trend-up',          col: npColor  },
         ];
         $.each(kpis, function (i, k) {
             html += '<div class="col-md-3"><div class="card ratio-summary-card"><div class="card-body p-3 d-flex align-items-center gap-2">'
-                + '<i class="bx ' + k.icon + ' fs-3" style="color:' + k.col + ';"></i>'
+                + '<i class="' + k.icon + ' fs-3" style="color:' + k.col + ';"></i>'
                 + '<div><div class="text-muted" style="font-size:var(--r2k-text-sm);">' + k.label + '</div>'
                 + '<div class="fw-bold" style="font-size:var(--r2k-text-90);color:' + k.col + ';">' + k.val + '</div>'
                 + '</div></div></div></div>';
@@ -183,7 +177,7 @@ $this->load->view('common/header'); ?>
          * @returns {string}
          */
         function _ratioCard(title, headCls, icon, rows) {
-            var t = '<div class="col-md-6"><div class="card h-100"><div class="card-header ratio-group-head ' + headCls + '"><i class="bx ' + icon + ' me-2"></i>' + title + '</div>'
+            var t = '<div class="col-md-6"><div class="card h-100"><div class="card-header ratio-group-head ' + headCls + '"><i class="' + icon + ' me-2"></i>' + title + '</div>'
                 + '<div class="card-body p-0"><table class="table table-sm ratio-tbl mb-0">'
                 + '<thead><tr class="ratio-col-head"><th>Ratio</th><th class="text-end">Value</th><th class="text-center">Signal</th><th class="text-muted ratio-bench-col">Benchmark</th><th class="ratio-explain-col">Explanation</th></tr></thead><tbody>';
             $.each(rows, function (i, row) {
@@ -197,27 +191,27 @@ $this->load->view('common/header'); ?>
             return t;
         }
 
-        html += _ratioCard('Liquidity Ratios', 'ratio-liquidity-head', 'bx-water', [
+        html += _ratioCard('Liquidity Ratios', 'ratio-liquidity-head', 'ph ph-drop', [
             { name: 'Current Ratio',  val: _ratioVal(r.currentRatio),         badge: _ratioBadge(r.currentRatio, 2.0, 1.0),         bench: '≥ 2.0',   explain: 'Assets ÷ Liabilities. >2 = strong buffer.' },
             { name: 'Quick Ratio',    val: _ratioVal(r.quickRatio),           badge: _ratioBadge(r.quickRatio, 1.0, 0.5),           bench: '≥ 1.0',   explain: '(Cash+Receivables) ÷ Liabilities. Excludes stock.' },
             { name: 'Cash Ratio',     val: _ratioVal(r.cashRatio),            badge: _ratioBadge(r.cashRatio, 0.5, 0.2),            bench: '≥ 0.5',   explain: 'Cash &amp; Bank ÷ Liabilities. Most conservative.' },
         ]);
-        html += _ratioCard('Profitability Ratios', 'ratio-profit-head', 'bx-line-chart', [
+        html += _ratioCard('Profitability Ratios', 'ratio-profit-head', 'ph ph-chart-line', [
             { name: 'Net Profit Margin',       val: _ratioVal(r.netProfitMargin, 1, '%'), badge: _ratioBadge(r.netProfitMargin, 10.0, 5.0),  bench: '≥ 10%', explain: 'Net Profit ÷ Revenue × 100.' },
             { name: 'Return on Assets (ROA)',  val: _ratioVal(r.roa, 1, '%'),            badge: _ratioBadge(r.roa, 5.0, 2.0),               bench: '≥ 5%',  explain: 'Net Profit ÷ Total Assets × 100.' },
             { name: 'Return on Equity (ROE)',  val: _ratioVal(r.roe, 1, '%'),            badge: _ratioBadge(r.roe, 15.0, 8.0),              bench: '≥ 15%', explain: 'Net Profit ÷ Equity × 100.' },
         ]);
-        html += _ratioCard('Activity Ratios', 'ratio-activity-head', 'bx-refresh', [
+        html += _ratioCard('Activity Ratios', 'ratio-activity-head', 'ph ph-arrows-clockwise', [
             { name: 'Receivables Days (DRO)', val: _ratioVal(r.receivablesDays, 0, ' days'), badge: _ratioBadge(r.receivablesDays, 30.0, 60.0, false), bench: '≤ 30 days', explain: 'Avg days to collect from customers.' },
             { name: 'Payables Days (DPO)',    val: _ratioVal(r.payablesDays, 0, ' days'),    badge: _ratioBadge(r.payablesDays, 45.0, 30.0, false),   bench: '≥ 30 days', explain: 'Avg days before paying vendors.' },
         ]);
-        html += _ratioCard('Leverage Ratios', 'ratio-leverage-head', 'bx-buildings', [
+        html += _ratioCard('Leverage Ratios', 'ratio-leverage-head', 'ph ph-buildings', [
             { name: 'Debt to Equity', val: _ratioVal(r.debtToEquity),          badge: _ratioBadge(r.debtToEquity, 1.0, 2.0, false),  bench: '≤ 1.0',   explain: 'Total Liabilities ÷ Equity. Lower = less leveraged.' },
             { name: 'Equity Ratio',   val: _ratioVal(r.equityRatio, 1, '%'),   badge: _ratioBadge(r.equityRatio, 50.0, 30.0),        bench: '≥ 50%',   explain: 'Equity ÷ Total Assets × 100.' },
         ]);
 
         html += '</div>'
-            + '<div class="text-muted mb-3 ratio-footnote"><i class="bx bx-info-circle me-1"></i>Benchmarks are general industry guidelines. Actual targets vary by sector and business model. Receivables and Payables ratios use annualised P&amp;L income/expense figures.</div>'
+            + '<div class="text-muted mb-3 ratio-footnote"><i class="ph ph-info me-1"></i>Benchmarks are general industry guidelines. Actual targets vary by sector and business model. Receivables and Payables ratios use annualised P&amp;L income/expense figures.</div>'
             + '</div>';
 
         return html;
@@ -247,7 +241,7 @@ $this->load->view('common/header'); ?>
                 $('#ratioPrintBtn').removeClass('d-none');
             },
             complete: function () {
-                $btn.prop('disabled', false).html('<i class="bx bx-play me-1"></i>Compute Ratios');
+                $btn.prop('disabled', false).html('<i class="ph ph-play me-1"></i>Compute Ratios');
                 ajaxLoading(0);
             }
         });

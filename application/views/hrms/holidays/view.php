@@ -27,9 +27,9 @@
                 </select>
               </div>
               <div class="trans-toolbar-actions">
-                <a href="#" class="r2k-icon-btn PageRefresh"><i class="bx bx-refresh"></i></a>
-                <div class="r2k-search-wrap"><i class="bx bx-search r2k-si"></i><input type="text" id="SearchDetails" placeholder="Search…"><i class="bx bx-x r2k-clear d-none" id="clearSearch"></i></div>
-                <button class="btn btn-sm btn-primary" id="btnNewHoliday" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('btn_add_holiday', 'Add Holiday'); ?>"><i class="bx bx-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></button>
+                <a href="#" class="r2k-icon-btn PageRefresh"><i class="ph ph-arrows-clockwise"></i></a>
+                <div class="r2k-search-wrap"><i class="ph ph-magnifying-glass r2k-si"></i><input type="text" id="SearchDetails" placeholder="Search…"><i class="ph ph-x r2k-clear d-none" id="clearSearch"></i></div>
+                <button class="btn btn-sm btn-primary" id="btnNewHoliday" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('btn_add_holiday', 'Add Holiday'); ?>"><i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></button>
               </div>
             </div>
             <div class="table-responsive">
@@ -57,16 +57,16 @@
       <div class="modal-header border-bottom d-flex align-items-center justify-content-between px-3 py-2 trans-theme">
         <div class="d-flex align-items-center gap-3">
           <div class="modal-doc-icon bg-primary bg-opacity-10">
-            <i class="bx bx-calendar-star text-primary modal-doc-icon-inner"></i>
+            <i class="ph ph-calendar-star text-primary modal-doc-icon-inner"></i>
           </div>
           <h5 class="modal-title mb-0" id="holidayModalTitle">Add Holiday</h5>
         </div>
         <div class="d-flex align-items-center gap-2">
           <button type="button" class="btn btn-sm btn-primary" id="btnSaveHoliday">
-            <i class="bx bx-check me-1"></i><?php echo t('btn_save', 'Save'); ?>
+            <i class="ph ph-check me-1"></i><?php echo t('btn_save', 'Save'); ?>
           </button>
           <button type="button" class="btn btn-sm btn-outline-danger" data-bs-dismiss="modal">
-            <i class="bx bx-x me-1"></i><?php echo t('btn_cancel', 'Close'); ?>
+            <i class="ph ph-x me-1"></i><?php echo t('btn_cancel', 'Close'); ?>
           </button>
         </div>
       </div>

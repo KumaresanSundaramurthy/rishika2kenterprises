@@ -1,4 +1,4 @@
-// ── Session-level in-memory cache ────────────────────────────────────────────
+﻿// ── Session-level in-memory cache ────────────────────────────────────────────
 // Keyed by UPPER ISO2 for states, by "{country_lower}-{state_lower}" for cities.
 // Prevents repeat Upstash calls for the same country/state within one page load.
 var _stateSessionCache = {};
@@ -11,8 +11,8 @@ var delAddrDetailFlag = 0;
 var delAddrData       = [];
 
 var _addrEmptyHtml = {
-    billing : '<div class="r2k-addr-empty"><i class="bx bx-map-alt r2k-addr-empty-icon"></i><div class="r2k-addr-empty-text">No Billing Address added</div></div>',
-    shipping: '<div class="r2k-addr-empty"><i class="bx bx-map-alt r2k-addr-empty-icon"></i><div class="r2k-addr-empty-text">No Shipping Address added</div></div>',
+    billing : '<div class="r2k-addr-empty"><i class="ph ph-map-pin r2k-addr-empty-icon"></i><div class="r2k-addr-empty-text">No Billing Address added</div></div>',
+    shipping: '<div class="r2k-addr-empty"><i class="ph ph-map-pin r2k-addr-empty-icon"></i><div class="r2k-addr-empty-text">No Shipping Address added</div></div>',
 };
 
 function resetAddrData() {
@@ -233,8 +233,8 @@ function renderAddrSummary(addrType, data) {
     var html = '<div class="border rounded p-3 d-flex justify-content-between align-items-start gap-2">'
              +   '<div class="small text-muted lh-base">' + textHtml + '</div>'
              +   '<div class="d-flex gap-1 flex-shrink-0">'
-             +     '<button type="button" class="btn btn-sm btn-outline-primary editAddrBtn" data-addrtype="' + addrType + '" title="Edit"><i class="bx bx-edit-alt"></i></button>'
-             +     '<button type="button" class="btn btn-sm btn-outline-danger deleteAddrBtn" data-addrtype="' + addrType + '" title="Delete"><i class="bx bx-trash"></i></button>'
+             +     '<button type="button" class="btn btn-sm btn-outline-primary editAddrBtn" data-addrtype="' + addrType + '" title="Edit"><i class="ph ph-note-pencil"></i></button>'
+             +     '<button type="button" class="btn btn-sm btn-outline-danger deleteAddrBtn" data-addrtype="' + addrType + '" title="Delete"><i class="ph ph-trash"></i></button>'
              +   '</div>'
              + '</div>';
 

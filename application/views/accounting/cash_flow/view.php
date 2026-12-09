@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $this->load->view('common/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -6,13 +6,7 @@ $this->load->view('common/header'); ?>
         <?php $this->load->view('common/menu_view'); ?>
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => 'Cash Flow Statement',
-                    'pageDescription' => 'Direct-method view of cash inflows and outflows for a period',
-                    'pageIcon'        => 'bx-transfer-alt',
-                    'pageIconBg'      => '#ecfdf5',
-                    'pageIconColor'   => '#059669',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
 
                 <div class="container-xxl flex-grow-1">
 
@@ -32,12 +26,12 @@ $this->load->view('common/header'); ?>
                                 </div>
                                 <div class="col-md-auto">
                                     <button class="btn btn-success btn-sm" id="cfLoadBtn">
-                                        <i class="bx bx-play me-1"></i>Load Statement
+                                        <i class="ph ph-play me-1"></i>Load Statement
                                     </button>
                                 </div>
                                 <div class="col-md-auto ms-auto">
                                     <button class="btn btn-outline-secondary btn-sm d-none" id="cfPrintBtn">
-                                        <i class="bx bx-printer me-1"></i>Print
+                                        <i class="ph ph-printer me-1"></i>Print
                                     </button>
                                 </div>
                             </div>
@@ -49,7 +43,7 @@ $this->load->view('common/header'); ?>
                         <div class="col-md-3">
                             <div class="card h-100">
                                 <div class="card-body p-3 d-flex align-items-center gap-3">
-                                    <div class="cf-sum-icon cf-icon-open"><i class="bx bx-wallet fs-4"></i></div>
+                                    <div class="cf-sum-icon cf-icon-open"><i class="ph ph-wallet fs-4"></i></div>
                                     <div>
                                         <div class="text-muted" style="font-size:var(--r2k-text-75);">Opening Cash &amp; Bank</div>
                                         <div class="fw-bold" style="font-size:1rem;" id="cfSumOpen">—</div>
@@ -60,7 +54,7 @@ $this->load->view('common/header'); ?>
                         <div class="col-md-3">
                             <div class="card h-100">
                                 <div class="card-body p-3 d-flex align-items-center gap-3">
-                                    <div class="cf-sum-icon cf-icon-in"><i class="bx bx-trending-up fs-4"></i></div>
+                                    <div class="cf-sum-icon cf-icon-in"><i class="ph ph-trend-up fs-4"></i></div>
                                     <div>
                                         <div class="text-muted" style="font-size:var(--r2k-text-75);">Total Inflows</div>
                                         <div class="fw-bold text-success" style="font-size:1rem;" id="cfSumIn">—</div>
@@ -71,7 +65,7 @@ $this->load->view('common/header'); ?>
                         <div class="col-md-3">
                             <div class="card h-100">
                                 <div class="card-body p-3 d-flex align-items-center gap-3">
-                                    <div class="cf-sum-icon cf-icon-out"><i class="bx bx-trending-down fs-4"></i></div>
+                                    <div class="cf-sum-icon cf-icon-out"><i class="ph ph-trend-down fs-4"></i></div>
                                     <div>
                                         <div class="text-muted" style="font-size:var(--r2k-text-75);">Total Outflows</div>
                                         <div class="fw-bold text-danger" style="font-size:1rem;" id="cfSumOut">—</div>
@@ -82,7 +76,7 @@ $this->load->view('common/header'); ?>
                         <div class="col-md-3">
                             <div class="card h-100">
                                 <div class="card-body p-3 d-flex align-items-center gap-3">
-                                    <div class="cf-sum-icon cf-icon-close" id="cfSumCloseIcon"><i class="bx bx-wallet-alt fs-4"></i></div>
+                                    <div class="cf-sum-icon cf-icon-close" id="cfSumCloseIcon"><i class="ph ph-wallet fs-4"></i></div>
                                     <div>
                                         <div class="text-muted" style="font-size:var(--r2k-text-75);">Closing Cash &amp; Bank</div>
                                         <div class="fw-bold" style="font-size:1rem;" id="cfSumClose">—</div>
@@ -96,7 +90,7 @@ $this->load->view('common/header'); ?>
                     <div class="card">
                         <div class="card-body p-0" id="cfStatementArea">
                             <div class="d-flex flex-column align-items-center py-5 text-muted" id="cfEmptyState">
-                                <i class="bx bx-transfer-alt fs-1 mb-2" style="color:#ccc;"></i>
+                                <i class="ph ph-arrows-left-right fs-1 mb-2" style="color:#ccc;"></i>
                                 <span style="font-size:var(--r2k-text-90);">Select dates and click Load Statement</span>
                             </div>
                         </div>
@@ -182,7 +176,7 @@ $this->load->view('common/header'); ?>
             + '</div>';
 
         if (!accounts.length) {
-            html += '<div class="text-center text-muted py-4"><i class="bx bx-wallet fs-3 d-block mb-2"></i>No Cash or Bank accounts found.</div>';
+            html += '<div class="text-center text-muted py-4"><i class="ph ph-wallet fs-3 d-block mb-2"></i>No Cash or Bank accounts found.</div>';
         } else {
             $.each(accounts, function (i, acc) {
                 var inflows  = acc.Inflows  || {};
@@ -194,7 +188,7 @@ $this->load->view('common/header'); ?>
 
                 html += '<div class="cf-account-block mb-4">'
                     + '<div class="cf-account-header d-flex align-items-center justify-content-between">'
-                    + '<div class="d-flex align-items-center gap-2"><i class="bx ' + (isCash ? 'bx-money' : 'bx-bank') + ' fs-5"></i>'
+                    + '<div class="d-flex align-items-center gap-2"><i class="ph ' + (isCash ? 'ph-money' : 'ph-bank') + ' fs-5"></i>'
                     + '<span class="fw-semibold">' + _esc(acc.LedgerName) + '</span>'
                     + '<span class="badge bg-label-secondary" style="font-size:var(--r2k-text-65);">' + _esc(acc.LedgerType) + '</span></div>'
                     + '<div class="text-end"><div class="text-muted" style="font-size:var(--r2k-text-sm);">Net Change</div>'
@@ -306,7 +300,7 @@ $this->load->view('common/header'); ?>
                 $('#cfPrintBtn').removeClass('d-none');
             },
             complete: function () {
-                $btn.prop('disabled', false).html('<i class="bx bx-play me-1"></i>Load Statement');
+                $btn.prop('disabled', false).html('<i class="ph ph-play me-1"></i>Load Statement');
                 ajaxLoading(0);
             }
         });

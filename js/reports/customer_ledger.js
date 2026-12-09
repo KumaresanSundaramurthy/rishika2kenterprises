@@ -49,15 +49,15 @@
      */
     function _typeChip(txType) {
         var map = {
-            'Invoice':          ['cl-type-invoice',  'bx-receipt',      'Invoice'],
-            'Sales Return':     ['cl-type-return',   'bx-arrow-back',   'Sales Return'],
-            'Payment Received': ['cl-type-payment',  'bx-money',        'Payment Received'],
-            'Opening Balance':  ['',                 'bx-wallet',       'Opening Balance']
+            'Invoice':          ['cl-type-invoice',  'ph-receipt',                'Invoice'],
+            'Sales Return':     ['cl-type-return',   'ph-arrow-counter-clockwise','Sales Return'],
+            'Payment Received': ['cl-type-payment',  'ph-money',                  'Payment Received'],
+            'Opening Balance':  ['',                 'ph-wallet',                 'Opening Balance']
         };
-        var info = map[txType] || ['', 'bx-circle', _esc(txType)];
+        var info = map[txType] || ['', 'ph-circle', _esc(txType)];
         var chipCls = info[0] ? 'cl-type-chip ' + info[0] : '';
         return chipCls
-            ? '<span class="' + chipCls + '"><i class="bx ' + info[1] + '"></i>' + _esc(info[2]) + '</span>'
+            ? '<span class="' + chipCls + '"><i class="ph ' + info[1] + '"></i>' + _esc(info[2]) + '</span>'
             : '<span style="font-size:var(--r2k-text-78);color:#64748b">' + _esc(info[2]) + '</span>';
     }
 
@@ -67,10 +67,10 @@
      * @returns {void}
      */
     function _render(rows, opening) {
-        var tbody  = document.getElementById('clTableBody');
-        var tfoot  = document.getElementById('clTableFoot');
-        var footer = document.getElementById('clTblFooter');
-        var statsRow = document.getElementById('clStatsRow');
+        var $tbody   = $('#clTableBody');
+        var $tfoot   = $('#clTableFoot');
+        var $footer  = $('#clTblFooter');
+        var $statsRow = $('#clStatsRow');
 
         var obDebit  = parseFloat(opening.debit  || 0);
         var obCredit = parseFloat(opening.credit || 0);
@@ -94,10 +94,10 @@
 
         if (!rows || rows.length === 0) {
             if (rowNum === 0) {
-                tbody.innerHTML = '<tr><td colspan="7"><div class="rpt-empty"><i class="bx bx-info-circle"></i><div class="rpt-empty-title">No transactions found</div><div style="font-size:var(--r2k-text-82)">Try a different date range</div></div></td></tr>';
-                tfoot.classList.add('d-none');
-                footer.classList.add('d-none');
-                statsRow.style.setProperty('display', 'none', 'important');
+                $tbody.html('<tr><td colspan="7"><div class="rpt-empty"><i class="ph ph-info"></i><div class="rpt-empty-title">No transactions found</div><div style="font-size:var(--r2k-text-82)">Try a different date range</div></div></td></tr>');
+                $tfoot.addClass('d-none');
+                $footer.addClass('d-none');
+                $statsRow[0].style.setProperty('display', 'none', 'important');
                 _updateStats(obDebit, obCredit, 0, 0, runBal);
                 return;
             }
@@ -124,19 +124,19 @@
             html += '</tr>';
         });
 
-        tbody.innerHTML = html;
+        $tbody.html(html);
 
-        document.getElementById('clFtDebit').textContent   = _fmt(totDebit);
-        document.getElementById('clFtCredit').textContent  = _fmt(totCredit);
-        document.getElementById('clFtBalance').textContent = _fmt(Math.abs(runBal)) + (runBal < 0 ? ' Cr' : ' Dr');
-        tfoot.classList.remove('d-none');
+        $('#clFtDebit').text(_fmt(totDebit));
+        $('#clFtCredit').text(_fmt(totCredit));
+        $('#clFtBalance').text(_fmt(Math.abs(runBal)) + (runBal < 0 ? ' Cr' : ' Dr'));
+        $tfoot.removeClass('d-none');
 
-        document.getElementById('clRowCount').textContent       = (rows ? rows.length : 0) + ' transaction' + ((rows && rows.length !== 1) ? 's' : '');
-        document.getElementById('clFooterDebit').textContent    = _fmt(totDebit);
-        document.getElementById('clFooterBalance').textContent  = _fmt(Math.abs(runBal)) + (runBal < 0 ? ' Cr' : ' Dr');
-        footer.classList.remove('d-none');
+        $('#clRowCount').text((rows ? rows.length : 0) + ' transaction' + ((rows && rows.length !== 1) ? 's' : ''));
+        $('#clFooterDebit').text(_fmt(totDebit));
+        $('#clFooterBalance').text(_fmt(Math.abs(runBal)) + (runBal < 0 ? ' Cr' : ' Dr'));
+        $footer.removeClass('d-none');
 
-        statsRow.style.removeProperty('display');
+        $statsRow[0].style.removeProperty('display');
         _updateStats(obDebit, obCredit, totDebit, totCredit, runBal);
     }
 
@@ -151,12 +151,12 @@
     function _updateStats(obDebit, obCredit, totDebit, totCredit, closing) {
         var obAbs  = Math.abs(obDebit - obCredit);
         var obSide = (obDebit - obCredit) >= 0 ? ' Dr' : ' Cr';
-        document.getElementById('clStatOpening').textContent = _fmt(obAbs) + obSide;
-        document.getElementById('clStatDebit').textContent   = _fmt(totDebit);
-        document.getElementById('clStatCredit').textContent  = _fmt(totCredit);
+        $('#clStatOpening').text(_fmt(obAbs) + obSide);
+        $('#clStatDebit').text(_fmt(totDebit));
+        $('#clStatCredit').text(_fmt(totCredit));
         var closingAbs  = Math.abs(closing);
         var closingSide = closing >= 0 ? ' Dr' : ' Cr';
-        document.getElementById('clStatClosing').textContent = _fmt(closingAbs) + closingSide;
+        $('#clStatClosing').text(_fmt(closingAbs) + closingSide);
     }
 
     /**
@@ -207,7 +207,7 @@
     function _clShowCustDropdown(term) {
         var $drop  = $('#clCustDropdown');
         var lcTerm = (term || '').toLowerCase();
-        $drop.html('<div class="cl-cust-loading"><i class="bx bx-loader-alt bx-spin"></i></div>').show();
+        $drop.html('<div class="cl-cust-loading"><i class="ph ph-spinner-gap ph-spin"></i></div>').show();
 
         /** @param {Array} list @returns {void} */
         function _render(list) {

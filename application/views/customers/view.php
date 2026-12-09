@@ -21,7 +21,7 @@
                 <!-- ── Stats Strip ───────────────────────────────────────────── -->
                 <div class="apex-stats-strip">
                     <a href="javascript:void(0);" class="apex-stat-item active" data-status="All" data-stat-filter="All" style="--stat-color:#db2777">
-                        <div class="apex-stat-icon" style="background:#fce7f3"><i class="bx bxs-group" style="color:#db2777"></i></div>
+                        <div class="apex-stat-icon" style="background:#fce7f3"><i class="ph ph-users-three" style="color:#db2777"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Total Customers</div>
                             <div class="apex-stat-bottom">
@@ -31,7 +31,7 @@
                         </div>
                     </a>
                     <a href="javascript:void(0);" class="apex-stat-item" data-status="Active" data-stat-filter="Active" style="--stat-color:#10b981">
-                        <div class="apex-stat-icon" style="background:#dcfce7"><i class="bx bx-check-circle" style="color:#10b981"></i></div>
+                        <div class="apex-stat-icon" style="background:#dcfce7"><i class="ph ph-check-circle" style="color:#10b981"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Active</div>
                             <div class="apex-stat-bottom">
@@ -41,7 +41,7 @@
                         </div>
                     </a>
                     <a href="javascript:void(0);" class="apex-stat-item" data-status="ToCollect" data-stat-filter="ToCollect" style="--stat-color:#3b82f6">
-                        <div class="apex-stat-icon" style="background:#eff6ff"><i class="bx bx-arrow-to-bottom" style="color:#3b82f6"></i></div>
+                        <div class="apex-stat-icon" style="background:#eff6ff"><i class="ph ph-arrow-fat-line-down" style="color:#3b82f6"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">To Collect</div>
                             <div class="apex-stat-bottom">
@@ -51,7 +51,7 @@
                         </div>
                     </a>
                     <a href="javascript:void(0);" class="apex-stat-item" data-status="ToPay" data-stat-filter="ToPay" style="--stat-color:#f97316">
-                        <div class="apex-stat-icon" style="background:#fff7ed"><i class="bx bx-arrow-from-bottom" style="color:#f97316"></i></div>
+                        <div class="apex-stat-icon" style="background:#fff7ed"><i class="ph ph-arrow-fat-line-up" style="color:#f97316"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">To Pay</div>
                             <div class="apex-stat-bottom">
@@ -61,7 +61,7 @@
                         </div>
                     </a>
                     <div class="apex-stat-item" style="--stat-color:#94a3b8;cursor:default;pointer-events:none">
-                        <div class="apex-stat-icon" style="background:#f8fafc"><i class="bx bx-bar-chart-alt-2" style="color:#94a3b8"></i></div>
+                        <div class="apex-stat-icon" style="background:#f8fafc"><i class="ph ph-chart-bar" style="color:#94a3b8"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Combined Stats</div>
                             <div class="apex-stat-bottom" style="gap:8px">
@@ -85,44 +85,44 @@
                         <?php $initIsGroups = ($InitTab ?? 'All') === 'Groups'; ?>
                         <div class="apex-filter-row">
                             <div class="r2k-search-wrap<?php echo !empty($InitSearch) ? ' is-expanded r2k-search-active' : ''; ?>">
-                                <i class="bx bx-search r2k-si"></i>
+                                <i class="ph ph-magnifying-glass r2k-si"></i>
                                 <input type="text" id="SearchDetails" placeholder="<?php echo $initIsGroups ? 'Group name, code, type...' : 'Name, mobile, GSTIN...'; ?>" value="<?php echo htmlspecialchars($InitSearch ?? ''); ?>">
-                                <i class="bx bx-x r2k-clear<?php echo !empty($InitSearch) ? '' : ' d-none'; ?>" id="clearSearch"></i>
+                                <i class="ph ph-x r2k-clear<?php echo !empty($InitSearch) ? '' : ' d-none'; ?>" id="clearSearch"></i>
                             </div>
                             <a href="javascript:void(0);" id="custTagFilterBtn" class="apex-filter-btn cust-only-ctrl d-none" title="Filter by Tag">
-                                <i class="bx bx-purchase-tag"></i>Tags
+                                <i class="ph ph-tag"></i>Tags
                             </a>
                             <a href="javascript:void(0);" id="custTypeFilterBtn" class="apex-filter-btn cust-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>" title="Filter by Customer Type">
-                                <i class="bx bx-user-pin me-1"></i>Customer Type
+                                <i class="ph ph-identification-badge me-1"></i>Customer Type
                             </a>
                             <?php if ($showUserBtn): ?>
                             <a href="javascript:void(0);" id="custUserFilterBtn" class="apex-filter-btn cust-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>" title="Filter by User">
-                                <i class="bx bx-user"></i>Updated By
+                                <i class="ph ph-user"></i>Updated By
                             </a>
                             <?php endif; ?>
                             <a href="javascript:void(0);" id="custStatusFilterBtn" class="apex-filter-btn cust-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>" title="Filter by Status">
-                                <i class="bx bx-toggle-left me-1"></i>Status
+                                <i class="ph ph-toggle-left me-1"></i>Status
                             </a>
                             <!-- Group-only filter chips -->
                             <a href="javascript:void(0);" id="grpTypeFilterBtn" class="apex-filter-btn grp-only-ctrl<?php echo $initIsGroups ? '' : ' d-none'; ?>" title="Filter by Group Type">
-                                <i class="bx bx-category"></i> Group Type
+                                <i class="ph ph-squares-four"></i> Group Type
                             </a>
                             <a href="javascript:void(0);" id="grpCustomerFilterBtn" class="apex-filter-btn grp-only-ctrl<?php echo $initIsGroups ? '' : ' d-none'; ?>" title="Filter by Customer">
-                                <i class="bx bx-user"></i> Customer
+                                <i class="ph ph-user"></i> Customer
                             </a>
                             <div class="apex-filter-spacer"></div>
                             <!-- Customer-only controls -->
-                            <a href="javascript:void(0);" class="apex-filter-btn cust-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>" id="btnSyncCustomersCache" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('sync_cache', 'Sync Cache'); ?>"><i class="bx bx-planet"></i></a>
+                            <a href="javascript:void(0);" class="apex-filter-btn cust-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>" id="btnSyncCustomersCache" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('sync_cache', 'Sync Cache'); ?>"><i class="ph ph-cloud-arrow-up"></i></a>
                             <!-- Group-only sync -->
-                            <a href="javascript:void(0);" class="apex-filter-btn grp-only-ctrl<?php echo $initIsGroups ? '' : ' d-none'; ?>" id="btnSyncCustomerGroupsCache" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('sync_groups_cache', 'Sync Groups Cache'); ?>"><i class="bx bx-planet"></i></a>
-                            <a href="javascript:void(0);" class="apex-filter-btn PageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('page_refresh', 'Page Refresh'); ?>"><i class="bx bx-refresh"></i></a>
+                            <a href="javascript:void(0);" class="apex-filter-btn grp-only-ctrl<?php echo $initIsGroups ? '' : ' d-none'; ?>" id="btnSyncCustomerGroupsCache" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('sync_groups_cache', 'Sync Groups Cache'); ?>"><i class="ph ph-cloud-arrow-up"></i></a>
+                            <a href="javascript:void(0);" class="apex-filter-btn PageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('page_refresh', 'Page Refresh'); ?>"><i class="ph ph-arrows-clockwise"></i></a>
                             <?php if (($RoleModuleActions['delete'] ?? 1) != 0): ?>
                             <div class="btn-group d-none cust-only-ctrl" id="ActionsDD-Div">
                                 <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="actionsDropdown" data-bs-toggle="dropdown" aria-expanded="false" title="<?php echo t('lbl_actions', 'Actions'); ?>">
-                                    <i class="bx bx-menu"></i>
+                                    <i class="ph ph-dots-three-vertical"></i>
                                 </button>
                                 <ul class="dropdown-menu dropdown-menu-end r2k-export-menu r2k-actions-menu" aria-labelledby="actionsDropdown">
-                                    <li class="d-none" id="DeleteOption"><a class="dropdown-item text-danger" href="javascript:void(0);" id="btnDelete"><i class="bx bx-trash me-2"></i><?php echo t('delete', 'Delete'); ?></a></li>
+                                    <li class="d-none" id="DeleteOption"><a class="dropdown-item text-danger" href="javascript:void(0);" id="btnDelete"><i class="ph ph-trash me-2"></i><?php echo t('delete', 'Delete'); ?></a></li>
                                 </ul>
                             </div>
                             <?php endif; ?>
@@ -137,13 +137,13 @@
                             <?php if (($RoleModuleActions['create'] ?? 1) != 0): ?>
                             <a href="javascript:void(0);" class="btn btn-primary cust-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>" id="btnCreateCustomerHeader"
                                data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_customer', 'Create Customer'); ?>">
-                                <i class="bx bx-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
+                                <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
                             </a>
                             <?php endif; ?>
                             <!-- Group-only button -->
                             <button type="button" id="btnNewGroup" class="btn btn-primary grp-only-ctrl<?php echo $initIsGroups ? '' : ' d-none'; ?>"
                                     data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_item_group', 'Create Group'); ?>">
-                                <i class="bx bx-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
+                                <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
                             </button>
                         </div>
 
@@ -176,7 +176,7 @@
                         <div id="custTableSection"<?php echo ($InitTab ?? 'All') === 'Groups' ? ' style="display:none;"' : ''; ?>>
                         <!-- Select-all banner (Pattern 3) -->
                         <div id="custSelectAllBanner" class="r2k-select-all-banner d-none">
-                            <i class="bx bx-info-circle"></i>
+                            <i class="ph ph-info"></i>
                             <span id="custSelectAllMsg"></span>
                             <a href="javascript:void(0);" id="custSelectAllLink" class="r2k-sal-link"></a>
                             <a href="javascript:void(0);" id="custSelectAllClear" class="r2k-sal-clear d-none"><?php echo t('lbl_clear_selection', 'Clear selection'); ?></a>
@@ -192,12 +192,12 @@
                                         </th>
                                         <th class="th-sno <?php echo $JwtData->GenSettings->SerialNoDisplay == 1 ? '' : 'd-none'; ?>" style="width:44px">#</th>
                                         <th class="cust-name-sortable cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                            <span class="sort-label"><?php echo t('col_customer', 'Customer'); ?> <i class="bx bx-sort-alt-2 sort-icon ms-1"></i></span>
+                                            <span class="sort-label"><?php echo t('col_customer', 'Customer'); ?> <i class="ph-arrows-down-up sort-icon ms-1"></i></span>
                                         </th>
-                                        <th class="cust-area-sortable cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo t('col_area', 'Area'); ?> <i class="bx bx-sort-alt-2 sort-icon ms-1"></i></th>
+                                        <th class="cust-area-sortable cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo t('col_area', 'Area'); ?> <i class="ph-arrows-down-up sort-icon ms-1"></i></th>
                                         <th><?php echo t('col_mobile', 'Mobile'); ?></th>
                                         <th><?php echo t('col_gstin', 'GSTIN / Company'); ?></th>
-                                        <th class="cust-bal-sortable cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo t('col_balance', 'Balance'); ?> <i class="bx bx-sort-alt-2 sort-icon ms-1"></i></th>
+                                        <th class="cust-bal-sortable cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo t('col_balance', 'Balance'); ?> <i class="ph-arrows-down-up sort-icon ms-1"></i></th>
                                         <th><?php echo t('col_customer_type', 'Customer Type'); ?></th>
                                         <th><?php echo t('col_last_updated', 'Last Updated'); ?></th>
                                         <th class="th-act" style="width:80px"><?php echo t('col_actions', 'Actions'); ?></th>
@@ -266,7 +266,7 @@
         'triggerId'         => 'custTagFilterBtn',
         'checkClass'        => 'cust-tag-chk',
         'title'             => 'Tag Filter',
-        'icon'              => 'bx-purchase-tag',
+        'icon'              => 'ph ph-tag',
         'searchPlaceholder' => 'Search tags...',
         'items'             => [], // populated by JS via services
     ],
@@ -277,7 +277,7 @@
         'triggerId'         => 'custTypeFilterBtn',
         'checkClass'        => 'cust-type-chk',
         'title'             => 'Customer Type',
-        'icon'              => 'bx-user-pin',
+        'icon'              => 'ph ph-identification-badge',
         'searchPlaceholder' => 'Search types...',
         'items'             => [],
     ],
@@ -299,7 +299,7 @@
         'triggerId'         => 'grpTypeFilterBtn',
         'checkClass'        => 'grp-type-chk',
         'title'             => 'Group Type',
-        'icon'              => 'bx-category',
+        'icon'              => 'ph ph-squares-four',
         'searchPlaceholder' => 'Search types...',
         'items'             => [],
     ],
@@ -308,7 +308,7 @@
     'ColPartyFilterConfig' => [
         'id'    => 'grpCustomerFilterBox',
         'title' => 'Filter by Customer',
-        'icon'  => 'bx-user',
+        'icon'  => 'ph ph-user',
     ],
 ]); ?>
 <?php $this->load->view('common/filter_panels/col_filter_box', [
@@ -317,7 +317,7 @@
         'triggerId'         => 'custStatusFilterBtn',
         'checkClass'        => 'cust-status-chk',
         'title'             => 'Status',
-        'icon'              => 'bx-toggle-left',
+        'icon'              => 'ph ph-toggle-left',
         'searchPlaceholder' => 'Search...',
         'items'             => [
             ['value' => '1', 'label' => 'Active'],
@@ -335,7 +335,7 @@
             <div class="modal-header py-3 px-4" id="grpDetailModalHeader" style="border-bottom:1px solid var(--bs-border-color);flex-wrap:nowrap;overflow:hidden;">
                 <div class="d-flex align-items-center gap-3" style="min-width:0;flex:1 1 0;overflow:hidden;">
                     <div id="grpDetailIconWrap" style="width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                        <i class="bx bxs-layer" style="font-size:1.5rem;"></i>
+                        <i class="ph ph-stack" style="font-size:1.5rem;"></i>
                     </div>
                     <div style="min-width:0;overflow:hidden;">
                         <div class="fw-bold" id="grpDetailTitle" style="font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Customer Group</div>
@@ -344,10 +344,10 @@
                 </div>
                 <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:12px;">
                     <button type="button" class="btn btn-sm btn-outline-primary" id="grpDetailEditBtn" style="display:none;white-space:nowrap;">
-                        <i class="bx bx-edit me-1"></i>Edit
+                        <i class="ph ph-note-pencil me-1"></i>Edit
                     </button>
                     <button type="button" class="btn btn-sm btn-icon btn-outline-secondary" data-bs-dismiss="modal" aria-label="Close">
-                        <i class="bx bx-x fs-5"></i>
+                        <i class="ph ph-x fs-5"></i>
                     </button>
                 </div>
             </div>
@@ -364,7 +364,7 @@
 </div>
 
 <script>
-document.addEventListener('DOMContentLoaded', function () {
+$(function () {
     'use strict';
 
     var _grpDetailUID = 0;
@@ -710,7 +710,7 @@ $(function () {
     // ── Sync customers to Upstash cache ───────────────────────────────────────
     $(document).on('click', '#btnSyncCustomersCache', function () {
         var $btn = $(this);
-        $btn.find('i').removeClass('bx-planet').addClass('bx-loader-alt bx-spin');
+        $btn.find('i').removeClass('ph-cloud-arrow-up').addClass('ph-spinner-gap ph-spin');
         ajaxLoading(0);
         $.ajax({
             url     : global_services_url + 'api/customers/syncCustomersCache',
@@ -719,7 +719,7 @@ $(function () {
             data    : { orgId: JwtData.Org.OrgUID },
             dataType: 'json',
             success: function (resp) {
-                $btn.find('i').removeClass('bx-loader-alt bx-spin').addClass('bx-planet');
+                $btn.find('i').removeClass('ph-spinner-gap ph-spin').addClass('ph-cloud-arrow-up');
                 if (resp.Error) {
                     showToastNotification(resp.Message, 'error');
                 } else {
@@ -727,7 +727,7 @@ $(function () {
                 }
             },
             error: function () {
-                $btn.find('i').removeClass('bx-loader-alt bx-spin').addClass('bx-planet');
+                $btn.find('i').removeClass('ph-spinner-gap ph-spin').addClass('ph-cloud-arrow-up');
                 showToastNotification('Sync failed. Please try again.', 'error');
             },
             complete: function() { ajaxLoading(1); }
@@ -736,7 +736,7 @@ $(function () {
     // ── Sync customer groups to Upstash cache ────────────────────────────────
     $(document).on('click', '#btnSyncCustomerGroupsCache', function () {
         var $btn = $(this);
-        $btn.find('i').removeClass('bx-planet').addClass('bx-loader-alt bx-spin');
+        $btn.find('i').removeClass('ph-cloud-arrow-up').addClass('ph-spinner-gap ph-spin');
         ajaxLoading(0);
         $.ajax({
             url     : global_services_url + 'api/customers/syncCustomerGroupsCache',
@@ -745,7 +745,7 @@ $(function () {
             data    : { orgId: JwtData.Org.OrgUID },
             dataType: 'json',
             success: function (resp) {
-                $btn.find('i').removeClass('bx-loader-alt bx-spin').addClass('bx-planet');
+                $btn.find('i').removeClass('ph-spinner-gap ph-spin').addClass('ph-cloud-arrow-up');
                 if (resp.Error) {
                     showToastNotification(resp.Message, 'error');
                 } else {
@@ -753,7 +753,7 @@ $(function () {
                 }
             },
             error: function () {
-                $btn.find('i').removeClass('bx-loader-alt bx-spin').addClass('bx-planet');
+                $btn.find('i').removeClass('ph-spinner-gap ph-spin').addClass('ph-cloud-arrow-up');
                 showToastNotification('Sync failed. Please try again.', 'error');
             },
             complete: function() { ajaxLoading(1); }
@@ -997,22 +997,22 @@ $(function () {
         if (nameSortState !== 0) {
             areaSortState = 0; balSortState = 0;
             delete Filter['AreaSorting']; delete Filter['BalanceSorting'];
-            $('.cust-area-sortable .sort-icon, .cust-bal-sortable .sort-icon').removeClass('bx-sort-up bx-sort-down text-primary').addClass('bx-sort-alt-2');
+            $('.cust-area-sortable .sort-icon, .cust-bal-sortable .sort-icon').removeClass('ph-arrow-up ph-arrow-down text-primary').addClass('ph-arrows-down-up');
             $('.cust-area-sortable').attr('data-bs-title', 'Click for ascending order');
             $('.cust-bal-sortable').attr('data-bs-title', 'Click for ascending order');
         }
         var icon = $(this).find('.sort-icon');
-        icon.removeClass('bx-sort-alt-2 bx-sort-up bx-sort-down text-primary');
+        icon.removeClass('ph-arrows-down-up ph-arrow-up ph-arrow-down text-primary');
         if (nameSortState === 1) {
-            icon.addClass('bx-sort-up text-primary');
+            icon.addClass('ph-arrow-up text-primary');
             $(this).attr('data-bs-title', 'Click for descending order');
             Filter['NameSorting'] = 1;
         } else if (nameSortState === 2) {
-            icon.addClass('bx-sort-down text-primary');
+            icon.addClass('ph-arrow-down text-primary');
             $(this).attr('data-bs-title', 'Click to remove sorting');
             Filter['NameSorting'] = 2;
         } else {
-            icon.addClass('bx-sort-alt-2');
+            icon.addClass('ph-arrows-down-up');
             $(this).attr('data-bs-title', 'Click for ascending order');
             delete Filter['NameSorting'];
         }
@@ -1028,22 +1028,22 @@ $(function () {
         if (balSortState !== 0) {
             nameSortState = 0; areaSortState = 0;
             delete Filter['NameSorting']; delete Filter['AreaSorting'];
-            $('.cust-name-sortable .sort-icon, .cust-area-sortable .sort-icon').removeClass('bx-sort-up bx-sort-down text-primary').addClass('bx-sort-alt-2');
+            $('.cust-name-sortable .sort-icon, .cust-area-sortable .sort-icon').removeClass('ph-arrow-up ph-arrow-down text-primary').addClass('ph-arrows-down-up');
             $('.cust-name-sortable').attr('data-bs-title', 'Click for ascending order');
             $('.cust-area-sortable').attr('data-bs-title', 'Click for ascending order');
         }
         var icon = $(this).find('.sort-icon');
-        icon.removeClass('bx-sort-alt-2 bx-sort-up bx-sort-down text-primary');
+        icon.removeClass('ph-arrows-down-up ph-arrow-up ph-arrow-down text-primary');
         if (balSortState === 1) {
-            icon.addClass('bx-sort-up text-primary');
+            icon.addClass('ph-arrow-up text-primary');
             $(this).attr('data-bs-title', 'Click for descending order');
             Filter['BalanceSorting'] = 1;
         } else if (balSortState === 2) {
-            icon.addClass('bx-sort-down text-primary');
+            icon.addClass('ph-arrow-down text-primary');
             $(this).attr('data-bs-title', 'Click to remove sorting');
             Filter['BalanceSorting'] = 2;
         } else {
-            icon.addClass('bx-sort-alt-2');
+            icon.addClass('ph-arrows-down-up');
             $(this).attr('data-bs-title', 'Click for ascending order');
             delete Filter['BalanceSorting'];
         }
@@ -1059,22 +1059,22 @@ $(function () {
         if (areaSortState !== 0) {
             nameSortState = 0; balSortState = 0;
             delete Filter['NameSorting']; delete Filter['BalanceSorting'];
-            $('.cust-name-sortable .sort-icon, .cust-bal-sortable .sort-icon').removeClass('bx-sort-up bx-sort-down text-primary').addClass('bx-sort-alt-2');
+            $('.cust-name-sortable .sort-icon, .cust-bal-sortable .sort-icon').removeClass('ph-arrow-up ph-arrow-down text-primary').addClass('ph-arrows-down-up');
             $('.cust-name-sortable').attr('data-bs-title', 'Click for ascending order');
             $('.cust-bal-sortable').attr('data-bs-title', 'Click for ascending order');
         }
         var icon = $(this).find('.sort-icon');
-        icon.removeClass('bx-sort-alt-2 bx-sort-up bx-sort-down text-primary');
+        icon.removeClass('ph-arrows-down-up ph-arrow-up ph-arrow-down text-primary');
         if (areaSortState === 1) {
-            icon.addClass('bx-sort-up text-primary');
+            icon.addClass('ph-arrow-up text-primary');
             $(this).attr('data-bs-title', 'Click for descending order');
             Filter['AreaSorting'] = 1;
         } else if (areaSortState === 2) {
-            icon.addClass('bx-sort-down text-primary');
+            icon.addClass('ph-arrow-down text-primary');
             $(this).attr('data-bs-title', 'Click to remove sorting');
             Filter['AreaSorting'] = 2;
         } else {
-            icon.addClass('bx-sort-alt-2');
+            icon.addClass('ph-arrows-down-up');
             $(this).attr('data-bs-title', 'Click for ascending order');
             delete Filter['AreaSorting'];
         }
@@ -1683,28 +1683,28 @@ $(function () {
         html += '<div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">';
         html += '<div class="d-flex align-items-center gap-2">';
         html += '<span class="badge bg-' + _cpEsc(healthColor) + ' px-3 py-2" style="font-size:var(--r2k-text-md);">'
-             +  '<i class="bx bx-heart-circle me-1"></i>' + _cpEsc(String(healthScore)) + '</span>';
+             +  '<i class="ph ph-heart me-1"></i>' + _cpEsc(String(healthScore)) + '</span>';
         if (overdueCount > 0) {
             html += '<span class="badge bg-label-danger" style="font-size:var(--r2k-text-sm);">'
-                 +  '<i class="bx bx-error-circle me-1"></i>' + overdueCount + ' overdue</span>';
+                 +  '<i class="ph ph-warning-circle me-1"></i>' + overdueCount + ' overdue</span>';
         }
         if (collectionRate > 0 && collectionRate < 100) {
             html += '<span class="text-muted" style="font-size:.74rem;">' + collectionRate + '% collected</span>';
         }
         html += '</div>';
-        html += '<span class="text-muted" style="font-size:.74rem;"><i class="bx bx-time-five me-1"></i>' + lastActiv + '</span>';
+        html += '<span class="text-muted" style="font-size:.74rem;"><i class="ph ph-clock me-1"></i>' + lastActiv + '</span>';
         html += '</div>';
 
         /* contact info card */
         var contactRows = '';
         if (mobile) contactRows += _cpField('Mobile', (ccode ? '<span class="text-muted">' + _cpEsc(ccode) + '</span> ' : '') + _cpEsc(mobile)
-            + '<a href="https://wa.me/' + (ccode + mobile).replace(/\D/g,'') + '?text=Hi" target="_blank" class="ms-1 text-success" title="WhatsApp"><i class="bx bxl-whatsapp"></i></a>', true);
+            + '<a href="https://wa.me/' + (ccode + mobile).replace(/\D/g,'') + '?text=Hi" target="_blank" class="ms-1 text-success" title="WhatsApp"><i class="ph ph-whatsapp-logo"></i></a>', true);
         if (email)  contactRows += _cpField('Email',          '<div class="fw-semibold text-truncate">' + _cpEsc(email) + '</div>', true);
         if (c.CompanyName  || c.companyName)  contactRows += _cpField('Company',        _cpEsc(c.CompanyName  || c.companyName), false);
         if (c.Area         || c.area)         contactRows += _cpField('Area',            _cpEsc(c.Area         || c.area), false);
         if (c.ContactPerson|| c.contactPerson)contactRows += _cpField('Contact Person',  _cpEsc(c.ContactPerson|| c.contactPerson), false);
         if (c.DateOfBirth  || c.dateOfBirth)  contactRows += _cpField('Date of Birth',   _cpFmtDate(c.DateOfBirth || c.dateOfBirth), false);
-        html += _cpCard('bx-user', 'text-primary', 'CONTACT INFORMATION', '<div class="row g-2" style="font-size:.83rem;">' + contactRows + '</div>');
+        html += _cpCard('ph ph-user', 'text-primary', 'CONTACT INFORMATION', '<div class="row g-2" style="font-size:.83rem;">' + contactRows + '</div>');
 
         /* GST & financial card */
         var finRows = '';
@@ -1724,7 +1724,7 @@ $(function () {
             finRows += _cpField('Opening Balance',
                 '<div class="' + obCls + '">' + _cpFmt(obVal) + ' <span class="badge bg-label-secondary ms-1" style="font-size:var(--r2k-text-65);">' + obLbl + '</span></div>', true);
         }
-        html += _cpCard('bx-buildings', 'text-warning', 'GST & FINANCIAL', '<div class="row g-2" style="font-size:.83rem;">' + finRows + '</div>');
+        html += _cpCard('ph ph-buildings', 'text-warning', 'GST & FINANCIAL', '<div class="row g-2" style="font-size:.83rem;">' + finRows + '</div>');
 
         /* address card */
         if (billing || shipping) {
@@ -1741,20 +1741,20 @@ $(function () {
                           shipping.Pincode || shipping.pincode].filter(Boolean).join(', ');
                 addrRows += _cpField('Shipping Address', _cpEsc(sp), false);
             }
-            html += _cpCard('bx-map', 'text-danger', 'ADDRESS', '<div class="row g-3" style="font-size:var(--r2k-text-82);">' + addrRows + '</div>');
+            html += _cpCard('ph ph-map-pin', 'text-danger', 'ADDRESS', '<div class="row g-3" style="font-size:var(--r2k-text-82);">' + addrRows + '</div>');
         }
 
         /* tags / type / group */
         var badges = '';
-        if (c.CustomerTypeName || c.customerTypeName) badges += '<span class="badge bg-label-primary"><i class="bx bx-user-pin me-1"></i>' + _cpEsc(c.CustomerTypeName || c.customerTypeName) + '</span>';
-        if (group && (group.GroupName || group.groupName)) badges += '<span class="badge bg-label-info"><i class="bx bxs-group me-1"></i>' + _cpEsc(group.GroupName || group.groupName) + '</span>';
+        if (c.CustomerTypeName || c.customerTypeName) badges += '<span class="badge bg-label-primary"><i class="ph ph-identification-badge me-1"></i>' + _cpEsc(c.CustomerTypeName || c.customerTypeName) + '</span>';
+        if (group && (group.GroupName || group.groupName)) badges += '<span class="badge bg-label-info"><i class="ph ph-users-three me-1"></i>' + _cpEsc(group.GroupName || group.groupName) + '</span>';
         tags.forEach(function(t){ badges += '<span class="badge bg-label-secondary">' + _cpEsc(t) + '</span>'; });
         if (badges) html += '<div class="d-flex flex-wrap gap-2 align-items-center">' + badges + '</div>';
 
         /* notes blurb */
         if (c.Notes || c.notes) {
             html += '<div class="mt-3 p-3 rounded" style="background:#fffbe6;border:1px solid #ffe58f;font-size:var(--r2k-text-82);">'
-                 +  '<i class="bx bx-info-circle text-warning me-1"></i>' + _cpEsc(c.Notes || c.notes) + '</div>';
+                 +  '<i class="ph ph-info text-warning me-1"></i>' + _cpEsc(c.Notes || c.notes) + '</div>';
         }
         html += '</div>'; /* end left col */
 
@@ -1765,16 +1765,16 @@ $(function () {
         var balClass = closingBalance === 0 ? 'secondary' : (closingBalType === 'Debit' ? 'success' : 'danger');
         var balLabel = closingBalance === 0 ? 'No Balance'  : (closingBalType === 'Debit' ? 'To Collect' : 'To Pay');
         var kpiCards = [
-            { label:'Outstanding',    value:_cpFmt(closingBalance),  icon:'bx-wallet',         color:balClass, sub:balLabel },
-            { label:'Total Invoiced', value:_cpFmt(totalInvoiced),   icon:'bx-receipt',        color:'primary', sub:'Lifetime' },
-            { label:'Total Received', value:_cpFmt(totalReceived),   icon:'bx-down-arrow-alt', color:'success', sub:'Payments in' },
-            { label:'Total Returns',  value:_cpFmt(totalReturned),   icon:'bx-undo',           color:'warning', sub:'Sales returns' },
+            { label:'Outstanding',    value:_cpFmt(closingBalance),  icon:'ph ph-wallet',           color:balClass, sub:balLabel },
+            { label:'Total Invoiced', value:_cpFmt(totalInvoiced),   icon:'ph ph-receipt',          color:'primary', sub:'Lifetime' },
+            { label:'Total Received', value:_cpFmt(totalReceived),   icon:'ph ph-arrow-fat-line-down', color:'success', sub:'Payments in' },
+            { label:'Total Returns',  value:_cpFmt(totalReturned),   icon:'ph ph-arrow-u-up-left',  color:'warning', sub:'Sales returns' },
         ];
         html += '<div class="row g-2 mb-3">';
         kpiCards.forEach(function(k){
             html += '<div class="col-6"><div class="card border shadow-none h-100"><div class="card-body p-3">'
                  +  '<div class="d-flex align-items-center gap-2 mb-1">'
-                 +  '<div class="avatar avatar-xs"><span class="avatar-initial rounded bg-label-' + k.color + '"><i class="bx ' + k.icon + '" style="font-size:var(--r2k-text-90);"></i></span></div>'
+                 +  '<div class="avatar avatar-xs"><span class="avatar-initial rounded bg-label-' + k.color + '"><i class="' + k.icon + '" style="font-size:var(--r2k-text-90);"></i></span></div>'
                  +  '<span class="text-muted" style="font-size:var(--r2k-text-sm);">' + k.label + '</span></div>'
                  +  '<div class="fw-bold text-' + k.color + '" style="font-size:.92rem;">' + k.value + '</div>'
                  +  '<div class="text-muted" style="font-size:var(--r2k-text-70);">' + k.sub + '</div>'
@@ -1791,7 +1791,7 @@ $(function () {
             var mrgColor = pMargin >= 20 ? 'success' : (pMargin >= 10 ? 'warning' : 'danger');
             html += '<div class="card border shadow-none mb-3">'
                  +  '<div class="card-header py-2 px-3 bg-light d-flex align-items-center gap-2">'
-                 +  '<i class="bx bx-trending-up text-success"></i>'
+                 +  '<i class="ph ph-trend-up text-success"></i>'
                  +  '<span class="fw-semibold" style="font-size:var(--r2k-text-82);">PROFITABILITY</span>'
                  +  '<span class="badge bg-label-' + mrgColor + ' ms-auto" style="font-size:var(--r2k-text-70);">' + pMargin + '% margin</span>'
                  +  '</div><div class="card-body p-3"><div class="row g-2 text-center" style="font-size:var(--r2k-text-md);">'
@@ -1803,12 +1803,12 @@ $(function () {
 
         /* monthly sales bar chart */
         html += '<div class="card border shadow-none"><div class="card-header py-2 px-3 bg-light d-flex align-items-center gap-2">'
-             +  '<i class="bx bx-bar-chart-alt-2 text-primary"></i>'
+             +  '<i class="ph ph-chart-bar text-primary"></i>'
              +  '<span class="fw-semibold" style="font-size:var(--r2k-text-82);">SALES — LAST 6 MONTHS</span>'
              +  '</div><div class="card-body p-3">';
         if (!monthly.length) {
             html += '<div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted" style="font-size:var(--r2k-text-82);">'
-                 +  '<i class="bx bx-bar-chart-alt fs-3 mb-1"></i>No invoice data in this period</div>';
+                 +  '<i class="ph ph-chart-bar fs-3 mb-1"></i>No invoice data in this period</div>';
         } else {
             var maxVal = Math.max.apply(null, monthly.map(function(r){ return parseFloat(r.Total || r.total || 0); })) || 1;
             html += '<div class="d-flex align-items-flex-end gap-1 justify-content-between" style="height:100px;">';
@@ -1842,7 +1842,7 @@ $(function () {
             ];
             html += '<div class="card border shadow-none mt-3">'
                  +  '<div class="card-header py-2 px-3 bg-light d-flex align-items-center gap-2">'
-                 +  '<i class="bx bx-time text-danger"></i>'
+                 +  '<i class="ph ph-clock-countdown text-danger"></i>'
                  +  '<span class="fw-semibold" style="font-size:var(--r2k-text-82);">OUTSTANDING AGEING</span>'
                  +  '<span class="text-muted ms-auto" style="font-size:var(--r2k-text-70);">Total: ' + _cpFmt(ageingTotal) + '</span>'
                  +  '</div><div class="card-body p-2"><div class="row g-1 text-center" style="font-size:.74rem;">';
@@ -1886,7 +1886,7 @@ $(function () {
             html += '<button class="accordion-button ' + (isOpen ? '' : 'collapsed') + ' py-2 px-3" type="button"'
                  +  ' data-bs-toggle="collapse" data-bs-target="#' + cId + '"'
                  +  ' style="font-size:var(--r2k-text-85);font-weight:600;">'
-                 +  '<i class="bx ' + _cpEsc(mod.icon || mod.Icon || '') + ' me-2 text-primary"></i>'
+                 +  '<i class="' + _cpEsc(mod.icon || mod.Icon || '') + ' me-2 text-primary"></i>'
                  +  '<span class="flex-grow-1 d-flex align-items-center">'
                  +  _cpEsc(mod.label || mod.Label || '')
                  +  (rows.length ? '<span class="badge bg-label-primary ms-2">' + rows.length + '</span>' : '')
@@ -1896,14 +1896,14 @@ $(function () {
                  +  '</button></h2>';
             if (createUrl) {
                 html += '<a href="javascript:void(0);" class="btn btn-sm btn-outline-primary cp-tx-new-btn" data-route="' + createUrl + '">'
-                     +  '<i class="bx bx-plus me-1"></i>New</a>';
+                     +  '<i class="ph ph-plus me-1"></i>New</a>';
             }
             html += '</div>';
             html += '<div id="' + cId + '" class="accordion-collapse collapse ' + (isOpen ? 'show' : '') + '">';
             html += '<div class="accordion-body p-0">';
             if (!rows.length) {
                 html += '<div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted" style="font-size:var(--r2k-text-82);">'
-                     +  '<i class="bx bx-file fs-2 mb-1 opacity-50"></i>No ' + _cpEsc((mod.label || mod.Label || '').toLowerCase()) + ' found for this customer.</div>';
+                     +  '<i class="ph ph-file fs-2 mb-1 opacity-50"></i>No ' + _cpEsc((mod.label || mod.Label || '').toLowerCase()) + ' found for this customer.</div>';
             } else {
                 html += '<div class="table-responsive"><table class="table table-sm table-hover mb-0" style="font-size:var(--r2k-text-82);">'
                      +  '<thead class="table-light"><tr><th class="px-3">Ref No</th><th>Date</th><th class="text-end">Amount</th><th class="text-end">Balance</th><th>Status</th></tr></thead><tbody>';
@@ -1923,7 +1923,7 @@ $(function () {
                 if (moduleRoutes[mUID]) {
                     html += '<div class="px-3 py-2 border-top text-end">'
                          +  '<a href="' + moduleRoutes[mUID] + '?party=' + custUID + '" class="text-primary" style="font-size:var(--r2k-text-78);" target="_blank">'
-                         +  'View all ' + _cpEsc((mod.label || mod.Label || '').toLowerCase()) + ' <i class="bx bx-link-external ms-1"></i></a></div>';
+                         +  'View all ' + _cpEsc((mod.label || mod.Label || '').toLowerCase()) + ' <i class="ph ph-arrow-square-out ms-1"></i></a></div>';
                 }
             }
             html += '</div></div></div>';
@@ -1944,15 +1944,15 @@ $(function () {
                  + '<input type="text" id="cpStmtFrom" class="form-control form-control-sm cp-stmt-input" placeholder="Select date" readonly></div>'
                  + '<div><label class="form-label mb-1 cp-stmt-label">To Date</label>'
                  + '<input type="text" id="cpStmtTo" class="form-control form-control-sm cp-stmt-input" placeholder="Select date" readonly></div>'
-                 + '<button type="button" class="btn btn-sm btn-primary cp-stmt-btn" id="cpStmtApplyBtn"><i class="bx bx-filter-alt me-1"></i>Apply</button>'
+                 + '<button type="button" class="btn btn-sm btn-primary cp-stmt-btn" id="cpStmtApplyBtn"><i class="ph ph-funnel me-1"></i>Apply</button>'
                  + '<div class="dropdown ms-auto">'
-                 + '<button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle cp-stmt-btn" data-bs-toggle="dropdown" data-bs-auto-close="true" aria-expanded="false" title="Export"><i class="bx bx-export me-1"></i>Export</button>'
+                 + '<button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle cp-stmt-btn" data-bs-toggle="dropdown" data-bs-auto-close="true" aria-expanded="false" title="Export"><i class="ph ph-export me-1"></i>Export</button>'
                  + '<ul class="dropdown-menu dropdown-menu-end r2k-export-menu" style="min-width:260px;font-size:.83rem;">'
-                 + '<li><a class="dropdown-item" id="cpStmtPrintBtn" href="javascript:void(0);"><i class="bx bx-printer me-2 text-secondary"></i>Print Preview<small class="text-muted ms-1">(Preview before printing)</small></a></li>'
+                 + '<li><a class="dropdown-item" id="cpStmtPrintBtn" href="javascript:void(0);"><i class="ph ph-printer me-2 text-secondary"></i>Print Preview<small class="text-muted ms-1">(Preview before printing)</small></a></li>'
                  + '<li><hr class="dropdown-divider my-1"></li>'
-                 + '<li><a class="dropdown-item" id="cpStmtCsvBtn" href="javascript:void(0);"><i class="bx bx-file me-2 text-success"></i>CSV<small class="text-muted ms-1">(Comma Separated, opens in any spreadsheet)</small></a></li>'
-                 + '<li><a class="dropdown-item" id="cpStmtExcelBtn" href="javascript:void(0);"><i class="bx bxs-file-export me-2 text-success"></i>Excel<small class="text-muted ms-1">(Microsoft Excel .xlsx format)</small></a></li>'
-                 + '<li><a class="dropdown-item" id="cpStmtPdfBtn" href="javascript:void(0);"><i class="bx bxs-file-pdf me-2 text-danger"></i>PDF<small class="text-muted ms-1">(Fixed layout, best for sharing)</small></a></li>'
+                 + '<li><a class="dropdown-item" id="cpStmtCsvBtn" href="javascript:void(0);"><i class="ph ph-file-csv me-2 text-success"></i>CSV<small class="text-muted ms-1">(Comma Separated, opens in any spreadsheet)</small></a></li>'
+                 + '<li><a class="dropdown-item" id="cpStmtExcelBtn" href="javascript:void(0);"><i class="ph ph-microsoft-excel-logo me-2 text-success"></i>Excel<small class="text-muted ms-1">(Microsoft Excel .xlsx format)</small></a></li>'
+                 + '<li><a class="dropdown-item" id="cpStmtPdfBtn" href="javascript:void(0);"><i class="ph ph-file-pdf me-2 text-danger"></i>PDF<small class="text-muted ms-1">(Fixed layout, best for sharing)</small></a></li>'
                  + '</ul></div>'
                  + '</div>';
         html += '<div class="p-3" id="cpStmtPrintArea">' + _renderCPStatementBody(d, cur, d.OrgInfo || d.orgInfo || null) + '</div>';
@@ -2068,13 +2068,13 @@ $(function () {
         /* add note editor */
         html += '<div class="mb-3"><div class="cp-note-editor-wrap mb-2"><div id="cpNoteEditor"></div></div>'
              +  '<div class="text-end"><button type="button" class="btn btn-sm btn-primary" id="cpSaveNoteBtn">'
-             +  '<i class="bx bx-save me-1"></i>Add Note</button></div></div>';
+             +  '<i class="ph ph-floppy-disk me-1"></i>Add Note</button></div></div>';
 
         /* notes list */
         html += '<div id="cpNotesList">';
         if (!notes.length) {
             html += '<div class="d-flex flex-column align-items-center justify-content-center py-5 text-muted cp-note-empty" id="cpNoNotes">'
-                 +  '<i class="bx bx-note fs-2 mb-2"></i>No notes yet. Add the first note above.</div>';
+                 +  '<i class="ph ph-note fs-2 mb-2"></i>No notes yet. Add the first note above.</div>';
         } else {
             notes.forEach(function(note) {
                 var uname    = _cpEsc(note.UserName  || note.userName  || 'Unknown');
@@ -2130,7 +2130,7 @@ $(function () {
     function _cpCard(icon, iconCls, heading, bodyHtml) {
         return '<div class="card border shadow-none mb-3">'
              + '<div class="card-header py-2 px-3 bg-light d-flex align-items-center gap-2">'
-             + '<i class="bx ' + icon + ' ' + iconCls + '"></i>'
+             + '<i class="' + icon + ' ' + iconCls + '"></i>'
              + '<span class="fw-semibold" style="font-size:var(--r2k-text-82);">' + heading + '</span>'
              + '</div><div class="card-body p-3">' + bodyHtml + '</div></div>';
     }
@@ -2409,12 +2409,12 @@ $(function () {
                         _loadCPTab('notes'); // reload tab — new Quill instance created fresh
                     } else {
                         showToastNotification(res && res.Message ? res.Message : 'Failed to save note.', 'error');
-                        $btn.prop('disabled', false).html('<i class="bx bx-save me-1"></i>Add Note');
+                        $btn.prop('disabled', false).html('<i class="ph ph-floppy-disk me-1"></i>Add Note');
                     }
                 },
                 error  : function () {
                     showToastNotification('Error saving note.', 'error');
-                    $btn.prop('disabled', false).html('<i class="bx bx-save me-1"></i>Add Note');
+                    $btn.prop('disabled', false).html('<i class="ph ph-floppy-disk me-1"></i>Add Note');
                 },
                 complete: function () { ajaxLoading(1); }
             });

@@ -44,15 +44,15 @@
      */
     function _typeChip(txType) {
         var map = {
-            'Purchase Bill':    ['sl-type-bill',    'bx-receipt',    'Purchase Bill'],
-            'Purchase Return':  ['sl-type-return',  'bx-arrow-back', 'Purchase Return'],
-            'Payment Made':     ['sl-type-payment', 'bx-money',      'Payment Made'],
-            'Opening Balance':  ['',                'bx-wallet',     'Opening Balance']
+            'Purchase Bill':    ['sl-type-bill',    'ph-receipt',                'Purchase Bill'],
+            'Purchase Return':  ['sl-type-return',  'ph-arrow-counter-clockwise','Purchase Return'],
+            'Payment Made':     ['sl-type-payment', 'ph-money',                  'Payment Made'],
+            'Opening Balance':  ['',                'ph-wallet',                 'Opening Balance']
         };
-        var info   = map[txType] || ['', 'bx-circle', _esc(txType)];
+        var info   = map[txType] || ['', 'ph-circle', _esc(txType)];
         var chipCls = info[0] ? 'sl-type-chip ' + info[0] : '';
         return chipCls
-            ? '<span class="' + chipCls + '"><i class="bx ' + info[1] + '"></i>' + _esc(info[2]) + '</span>'
+            ? '<span class="' + chipCls + '"><i class="ph ' + info[1] + '"></i>' + _esc(info[2]) + '</span>'
             : '<span style="font-size:var(--r2k-text-78);color:#64748b">' + _esc(info[2]) + '</span>';
     }
 
@@ -95,7 +95,7 @@
 
         if (!rows || rows.length === 0) {
             if (rowNum === 0) {
-                $tbody.html('<tr><td colspan="7"><div class="rpt-empty"><i class="bx bx-info-circle"></i><div class="rpt-empty-title">No transactions found</div><div style="font-size:var(--r2k-text-82)">Try a different date range</div></div></td></tr>');
+                $tbody.html('<tr><td colspan="7"><div class="rpt-empty"><i class="ph ph-info"></i><div class="rpt-empty-title">No transactions found</div><div style="font-size:var(--r2k-text-82)">Try a different date range</div></div></td></tr>');
                 $tfoot.addClass('d-none');
                 $footer.addClass('d-none');
                 $statsRow.addClass('d-none');

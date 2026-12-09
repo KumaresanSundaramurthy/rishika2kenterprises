@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $cur = htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? 'â‚¹');
 $this->load->view('common/header'); ?>
 
@@ -7,13 +7,7 @@ $this->load->view('common/header'); ?>
         <?php $this->load->view('common/menu_view'); ?>
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => 'Aged Payables',
-                    'pageDescription' => 'Vendor outstanding balances bucketed by overdue age',
-                    'pageIcon'        => 'bx-credit-card',
-                    'pageIconBg'      => '#fef3c7',
-                    'pageIconColor'   => '#92400e',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
 
                 <div class="container-xxl flex-grow-1">
 
@@ -28,12 +22,12 @@ $this->load->view('common/header'); ?>
                                 </div>
                                 <div class="col-md-auto">
                                     <button class="btn btn-warning btn-sm" id="apLoadBtn">
-                                        <i class="bx bx-play me-1"></i>Load Report
+                                        <i class="ph ph-play me-1"></i>Load Report
                                     </button>
                                 </div>
                                 <div class="col-md-auto ms-auto">
                                     <button class="btn btn-outline-secondary btn-sm d-none" id="apPrintBtn">
-                                        <i class="bx bx-printer me-1"></i>Print
+                                        <i class="ph ph-printer me-1"></i>Print
                                     </button>
                                 </div>
                             </div>
@@ -46,7 +40,7 @@ $this->load->view('common/header'); ?>
                             <div class="card h-100">
                                 <div class="card-body p-3 d-flex align-items-center gap-3">
                                     <div class="aged-sum-icon" style="background:#fef3c7;color:#92400e;">
-                                        <i class="bx bx-dollar-circle fs-4"></i>
+                                        <i class="ph ph-currency-dollar fs-4"></i>
                                     </div>
                                     <div>
                                         <div class="text-muted" style="font-size:var(--r2k-text-75);">Total Outstanding</div>
@@ -59,7 +53,7 @@ $this->load->view('common/header'); ?>
                             <div class="card h-100">
                                 <div class="card-body p-3 d-flex align-items-center gap-3">
                                     <div class="aged-sum-icon aged-icon-current">
-                                        <i class="bx bx-time fs-4"></i>
+                                        <i class="ph ph-clock fs-4"></i>
                                     </div>
                                     <div>
                                         <div class="text-muted" style="font-size:var(--r2k-text-75);">Current (0â€“30 days)</div>
@@ -72,7 +66,7 @@ $this->load->view('common/header'); ?>
                             <div class="card h-100">
                                 <div class="card-body p-3 d-flex align-items-center gap-3">
                                     <div class="aged-sum-icon aged-icon-warn">
-                                        <i class="bx bx-alarm-exclamation fs-4"></i>
+                                        <i class="ph ph-warning fs-4"></i>
                                     </div>
                                     <div>
                                         <div class="text-muted" style="font-size:var(--r2k-text-75);">31â€“90 days</div>
@@ -85,7 +79,7 @@ $this->load->view('common/header'); ?>
                             <div class="card h-100">
                                 <div class="card-body p-3 d-flex align-items-center gap-3">
                                     <div class="aged-sum-icon aged-icon-overdue">
-                                        <i class="bx bx-error-circle fs-4"></i>
+                                        <i class="ph ph-warning-circle fs-4"></i>
                                     </div>
                                     <div>
                                         <div class="text-muted" style="font-size:var(--r2k-text-75);">90+ days overdue</div>
@@ -100,7 +94,7 @@ $this->load->view('common/header'); ?>
                     <div class="card">
                         <div class="card-body p-0" id="apStatementArea">
                             <div class="d-flex flex-column align-items-center py-5 text-muted" id="apEmptyState">
-                                <i class="bx bx-credit-card fs-1 mb-2" style="color:#ccc;"></i>
+                                <i class="ph ph-credit-card fs-1 mb-2" style="color:#ccc;"></i>
                                 <span style="font-size:var(--r2k-text-90);">Select a date and click Load Report</span>
                             </div>
                         </div>
@@ -164,7 +158,7 @@ $this->load->view('common/header'); ?>
                 $('#apPrintBtn').removeClass('d-none');
             },
             complete: function () {
-                $btn.prop('disabled', false).html('<i class="bx bx-play me-1"></i>Load Report');
+                $btn.prop('disabled', false).html('<i class="ph ph-play me-1"></i>Load Report');
                 ajaxLoading(0);
             }
         });

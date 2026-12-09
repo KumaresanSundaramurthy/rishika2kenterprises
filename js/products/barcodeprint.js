@@ -100,10 +100,10 @@ $(document).on('click', '.BarcodeOnlyBtn, .QROnlyBtn', function () {
 
     // Header
     if (_bcMode === 'barcode') {
-        $('#bcModalIcon').attr('class', 'bx bx-barcode fs-4 text-primary');
+        $('#bcModalIcon').attr('class', 'ph ph-barcode fs-4 text-primary');
         $('#bcModalTitle').text('Barcode');
     } else {
-        $('#bcModalIcon').attr('class', 'bx bx-qr fs-4 text-info');
+        $('#bcModalIcon').attr('class', 'ph ph-qr-code fs-4 text-info');
         $('#bcModalTitle').text('QR Code');
     }
     $('#barcodeProductSubtitle').text(
@@ -117,7 +117,7 @@ $(document).on('click', '.BarcodeOnlyBtn, .QROnlyBtn', function () {
     _bcLayout = BC_LAYOUTS[0];
 
     // Show loading
-    $('#bcPreviewArea').html('<div class="text-muted small d-flex align-items-center gap-2 p-3"><i class="bx bx-loader-alt bx-spin"></i> Generating preview...</div>');
+    $('#bcPreviewArea').html('<div class="text-muted small d-flex align-items-center gap-2 p-3"><i class="ph ph-spinner-gap ph-spin"></i> Generating preview...</div>');
     $('#bcPreviewNote').text('');
 
     $('#barcodePrintModal').modal('show');

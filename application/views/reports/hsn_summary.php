@@ -1,12 +1,12 @@
-<?php defined('BASEPATH') OR exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') OR exit('No direct script access allowed');
 $_from = $this->pageData['_from'] ?? date('Y-m-01');
 $_to   = $this->pageData['_to']   ?? date('Y-m-d');
 $this->load->view('common/transactions/header'); ?>
 
 <style>
-.rpt-filter-bar{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid #e2e8f0}
-.rpt-filter-group{display:flex;flex-direction:column;gap:4px}
-.rpt-filter-label{font-size:var(--r2k-text-sm);font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.03em}
+.rpt-filter-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid #e2e8f0}
+.rpt-filter-group{display:flex;flex-direction:row;align-items:center;gap:8px}
+.rpt-filter-label{font-size:var(--r2k-text-sm);font-weight:600;color:#64748b;white-space:nowrap}
 .rpt-filter-date{width:150px}
 .rpt-stat-card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:12px}
 .rpt-stat-icon{width:40px;height:40px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
@@ -56,7 +56,6 @@ $this->load->view('common/transactions/header'); ?>
                 <?php $this->load->view('common/apex/page_header', [
                     'pageTitle'       => 'HSN / SAC Summary',
                     'pageDescription' => 'Outward Supplies Grouped by HSN Code and Tax Rate',
-                    'pageIcon'        => 'bx-barcode',
                     'pageIconBg'      => '#ccfbf1',
                     'pageIconColor'   => '#0d9488',
                     'pageBackUrl'     => '/reports',
@@ -76,43 +75,38 @@ $this->load->view('common/transactions/header'); ?>
                                 <input type="text" id="hsnToDisplay" class="form-control rpt-filter-date" placeholder="To date" readonly>
                                 <input type="hidden" id="hsnTo" value="<?php echo htmlspecialchars($_to); ?>">
                             </div>
-                            <div class="rpt-filter-group">
-                                <div class="rpt-filter-label">&nbsp;</div>
-                                <button class="btn btn-primary" id="hsnApplyBtn"><i class="bx bx-search me-1"></i>Apply</button>
-                            </div>
-                            <div class="rpt-filter-group ms-auto">
-                                <div class="rpt-filter-label">&nbsp;</div>
-                                <button class="btn btn-outline-secondary" id="hsnRefreshBtn" title="Refresh"><i class="bx bx-refresh"></i></button>
-                            </div>
-                            <div class="rpt-filter-group">
-                                <div class="rpt-filter-label">&nbsp;</div>
+                            <button class="btn btn-primary" id="hsnApplyBtn"><i class="ph ph-magnifying-glass me-1"></i>Apply</button>
+
+                            <div class="ms-auto d-flex align-items-center gap-2">
+                                <button class="btn btn-outline-secondary" id="hsnRefreshBtn" title="Refresh"><i class="ph ph-arrows-clockwise"></i></button>
                                 <?php $this->load->view('common/partials/export_btn'); ?>
                             </div>
                         </div>
                     </div>
 
+                    <div class="px-3">
                     <div class="row g-3 mb-3">
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-teal"><i class="bx bx-barcode"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-teal"><i class="ph ph-barcode"></i></div>
                                 <div class="rpt-stat-body"><div class="rpt-stat-label">HSN Codes</div><div class="rpt-stat-val" id="hsnStatCodes">—</div></div>
                             </div>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-blue"><i class="bx bx-package"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-blue"><i class="ph ph-package"></i></div>
                                 <div class="rpt-stat-body"><div class="rpt-stat-label">Total Quantity</div><div class="rpt-stat-val" id="hsnStatQty">—</div></div>
                             </div>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-orange"><i class="bx bx-rupee"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-orange"><i class="ph ph-currency-inr"></i></div>
                                 <div class="rpt-stat-body"><div class="rpt-stat-label">Total Taxable</div><div class="rpt-stat-val" id="hsnStatTaxable">—</div></div>
                             </div>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-green"><i class="bx bx-coin-stack"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-green"><i class="ph ph-coins"></i></div>
                                 <div class="rpt-stat-body"><div class="rpt-stat-label">Total Tax</div><div class="rpt-stat-val" id="hsnStatTax">—</div></div>
                             </div>
                         </div>
@@ -146,6 +140,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                     </div>
 
+                    </div><!-- /px-3 -->
                 </div>
                 <?php $this->load->view('common/footer.php'); ?>
             </div>

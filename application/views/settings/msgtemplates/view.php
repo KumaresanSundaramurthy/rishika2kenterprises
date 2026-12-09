@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <?php $this->load->view('common/header'); ?>
 
@@ -20,7 +20,7 @@
                         <div class="px-3 py-2 border-bottom d-flex align-items-center">
                             <div class="ms-auto">
                                 <button class="btn btn-primary btn-sm" id="btnAddMsgTemplate">
-                                    <i class="bx bx-plus me-1"></i><?php echo t('btn_add_template', 'Add Template'); ?>
+                                    <i class="ph ph-plus me-1"></i><?php echo t('btn_add_template', 'Add Template'); ?>
                                 </button>
                             </div>
                         </div>
@@ -55,7 +55,7 @@
                 <div class="modal-dialog modal-xl modal-dialog-centered">
                     <div class="modal-content">
                         <div class="modal-header py-3">
-                            <h5 class="modal-title" id="msgTemplateModalTitle"><i class="bx bx-message-square-edit me-2 text-primary"></i>Message Template</h5>
+                            <h5 class="modal-title" id="msgTemplateModalTitle"><i class="ph ph-chat-text me-2 text-primary"></i>Message Template</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                         </div>
                         <hr class="my-0">
@@ -107,7 +107,7 @@
                                 <!-- Right: Live Preview -->
                                 <div class="p-4" style="flex:0 0 50%;background:var(--bs-tertiary-bg,#f8f9fa);overflow-y:auto;">
                                     <div class="fw-semibold mb-3" style="font-size:var(--r2k-text-82);color:#888;text-transform:uppercase;letter-spacing:.4px;">
-                                        <i class="bx bx-show me-1"></i>Live Preview
+                                        <i class="ph ph-eye me-1"></i>Live Preview
                                     </div>
                                     <div id="msgPreviewBox"
                                          style="background:#fff;border:1px solid var(--bs-border-color);border-radius:8px;padding:16px;min-height:200px;font-size:var(--r2k-text-85);line-height:1.6;">
@@ -123,7 +123,7 @@
                         <div class="modal-footer py-3">
                             <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal"><?php echo t('btn_cancel', 'Cancel'); ?></button>
                             <button type="button" class="btn btn-primary" id="btnSaveMsgTemplate">
-                                <i class="bx bx-save me-1"></i><?php echo t('btn_save', 'Save'); ?>
+                                <i class="ph ph-floppy-disk me-1"></i><?php echo t('btn_save', 'Save'); ?>
                             </button>
                         </div>
                     </div>
@@ -241,15 +241,15 @@ window.addEventListener('load', function() {
      */
     function _renderMsgTemplateRows(templates, modules) {
         var channels = [
-            { key: 'Email',    icon: 'bx-envelope',     cls: 'mt-tpl-ch-email',    label: 'Email' },
-            { key: 'WhatsApp', icon: 'bxl-whatsapp',    cls: 'mt-tpl-ch-whatsapp', label: 'WhatsApp' },
-            { key: 'SMS',      icon: 'bx-message-dots', cls: 'mt-tpl-ch-sms',      label: 'SMS' },
+            { key: 'Email',    icon: 'ph ph-envelope',  cls: 'mt-tpl-ch-email',    label: 'Email' },
+            { key: 'WhatsApp', icon: 'ph ph-whatsapp-logo',    cls: 'mt-tpl-ch-whatsapp', label: 'WhatsApp' },
+            { key: 'SMS',      icon: 'ph ph-chat-dots',  cls: 'mt-tpl-ch-sms',      label: 'SMS' },
         ];
 
         if (!templates || !templates.length) {
             return '<tr><td colspan="4">' +
                 '<div class="mt-tpl-empty-wrap">' +
-                '<div class="mt-tpl-empty-icon"><i class="bx bx-message-square-edit"></i></div>' +
+                '<div class="mt-tpl-empty-icon"><i class="ph ph-chat-text"></i></div>' +
                 '<div class="mt-tpl-empty-title">No templates configured yet</div>' +
                 '<div class="mt-tpl-empty-sub">Click <strong>+ Add Template</strong> to create your first message template.</div>' +
                 '</div></td></tr>';
@@ -272,7 +272,7 @@ window.addEventListener('load', function() {
             /* Module header */
             html += '<tr class="mt-tpl-module-row"><td colspan="4">' +
                 '<div class="mt-tpl-module-hdr">' +
-                '<div class="mt-tpl-module-icon-wrap"><i class="bx bx-transfer-alt"></i></div>' +
+                '<div class="mt-tpl-module-icon-wrap"><i class="ph ph-arrows-left-right"></i></div>' +
                 '<div class="mt-tpl-module-name">' + _esc(moduleName) + '</div>' +
                 '<span class="mt-tpl-module-badge">' + configuredCt + '/' + channels.length + ' configured</span>' +
                 '</div></td></tr>';
@@ -284,7 +284,7 @@ window.addEventListener('load', function() {
 
                 var channelCell = '<td class="mt-tpl-ch-cell">' +
                     '<div class="mt-tpl-ch-badge ' + ch.cls + '">' +
-                    '<i class="bx ' + ch.icon + '"></i>' + ch.label + '</div></td>';
+                    '<i class="' + ch.icon + '"></i>' + ch.label + '</div></td>';
 
                 var previewCell;
                 if (row) {
@@ -310,12 +310,12 @@ window.addEventListener('load', function() {
                 } else {
                     previewCell = '<td class="mt-tpl-preview-cell">' +
                         '<div class="mt-tpl-empty-state">' +
-                        '<span class="mt-tpl-not-set"><i class="bx bx-minus-circle"></i>Not configured</span>' +
+                        '<span class="mt-tpl-not-set"><i class="ph ph-minus-circle"></i>Not configured</span>' +
                         '<a href="javascript:void(0);" class="mt-tpl-add-btn AddMsgTemplate"' +
                         ' data-module-uid="' + parseInt(moduleUID, 10) + '"' +
                         ' data-module-name="' + _esc(moduleName) + '"' +
                         ' data-channel="' + ch.key + '">' +
-                        '<i class="bx bx-plus"></i>Set up</a>' +
+                        '<i class="ph ph-plus"></i>Set up</a>' +
                         '</div></td>';
                 }
 
@@ -327,10 +327,10 @@ window.addEventListener('load', function() {
                 var actionsCell = row
                     ? '<td class="mt-tpl-action-cell"><div class="d-flex align-items-center justify-content-center gap-1">' +
                       '<a href="javascript:void(0);" class="btn btn-icon btn-sm text-warning EditMsgTemplate"' +
-                      ' data-uid="' + parseInt(row.TemplateUID, 10) + '" title="Edit"><i class="bx bx-edit"></i></a>' +
+                      ' data-uid="' + parseInt(row.TemplateUID, 10) + '" title="Edit"><i class="ph ph-note-pencil"></i></a>' +
                       '<a href="javascript:void(0);" class="btn btn-icon btn-sm text-danger DeleteMsgTemplate"' +
                       ' data-uid="' + parseInt(row.TemplateUID, 10) + '"' +
-                      ' data-label="' + _esc(moduleName + ' — ' + ch.key) + '" title="Delete"><i class="bx bx-trash"></i></a>' +
+                      ' data-label="' + _esc(moduleName + ' — ' + ch.key) + '" title="Delete"><i class="ph ph-trash"></i></a>' +
                       '</div></td>'
                     : '<td class="mt-tpl-action-cell"></td>';
 
@@ -539,7 +539,7 @@ window.addEventListener('load', function() {
                 userId      : parseInt(JwtData.User.UserUID, 10),
             },
             success: function(resp) {
-                $btn.prop('disabled', false).html('<i class="bx bx-save me-1"></i>Save Template');
+                $btn.prop('disabled', false).html('<i class="ph ph-floppy-disk me-1"></i>Save Template');
                 if (!resp.Error) {
                     $('#msgTemplateModal').modal('hide');
                     showToastNotification(resp.Message, 'success');
@@ -549,7 +549,7 @@ window.addEventListener('load', function() {
                 }
             },
             error: function() {
-                $btn.prop('disabled', false).html('<i class="bx bx-save me-1"></i>Save Template');
+                $btn.prop('disabled', false).html('<i class="ph ph-floppy-disk me-1"></i>Save Template');
                 showToastNotification('Server error.', 'error');
             }
         });

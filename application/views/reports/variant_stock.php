@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 
 $_listFmt = $JwtData->GenSettings->ListDateFormat ?? 'd M Y';
 $this->load->view('common/transactions/header'); ?>
@@ -63,7 +63,6 @@ $this->load->view('common/transactions/header'); ?>
                 <?php $this->load->view('common/apex/page_header', [
                     'pageTitle'       => 'Variant Stock',
                     'pageDescription' => 'Current stock position per brand and size variant',
-                    'pageIcon'        => 'bx-git-branch',
                     'pageIconBg'      => '#dbeafe',
                     'pageIconColor'   => '#2563eb',
                     'pageBackUrl'     => '/reports',
@@ -74,7 +73,7 @@ $this->load->view('common/transactions/header'); ?>
                     <div class="row g-3 mb-3">
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-blue"><i class="bx bx-git-branch"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-blue"><i class="ph ph-git-branch"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Total Variants</div>
                                     <div class="rpt-stat-val" id="vsStatVariants">—</div>
@@ -83,7 +82,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-green"><i class="bx bx-check-circle"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-green"><i class="ph ph-check-circle"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">In Stock</div>
                                     <div class="rpt-stat-val" id="vsStatInStock">—</div>
@@ -92,7 +91,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-red"><i class="bx bx-x-circle"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-red"><i class="ph ph-x-circle"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Out of Stock</div>
                                     <div class="rpt-stat-val" id="vsStatOutOfStock">—</div>
@@ -101,7 +100,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-teal"><i class="bx bx-money"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-teal"><i class="ph ph-money"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Total Stock Value</div>
                                     <div class="rpt-stat-val" id="vsStatValue">—</div>
@@ -111,7 +110,7 @@ $this->load->view('common/transactions/header'); ?>
                     </div>
 
                     <div class="d-flex justify-content-end gap-2 mb-2">
-                        <button class="btn btn-outline-secondary" id="vsRefreshBtn" title="Refresh"><i class="bx bx-refresh"></i></button>
+                        <button class="btn btn-outline-secondary" id="vsRefreshBtn" title="Refresh"><i class="ph ph-arrows-clockwise"></i></button>
                         <?php $this->load->view('common/partials/export_btn'); ?>
                     </div>
 
@@ -148,7 +147,7 @@ $this->load->view('common/transactions/header'); ?>
                         <div class="rpt-tbl-footer d-none" id="vsTblFooter">
                             <div class="rpt-footer-left"><span id="vsRowCount"></span></div>
                             <div class="d-flex align-items-center gap-2">
-                                <span class="rpt-footer-chip rpt-footer-chip-green"><i class="bx bx-money"></i>Stock Value: <span id="vsFooterValue"></span></span>
+                                <span class="rpt-footer-chip rpt-footer-chip-green"><i class="ph ph-money"></i>Stock Value: <span id="vsFooterValue"></span></span>
                             </div>
                         </div>
                     </div>

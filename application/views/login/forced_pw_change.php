@@ -260,7 +260,7 @@
             <p class="lr-brand-sub">Billing Management System</p>
 
             <div class="lr-illus">
-                <i class="bx bx-time-five"></i>
+                <i class="ph ph-clock"></i>
             </div>
             <div class="lr-illus-text">
                 <h4>Password Expired</h4>
@@ -281,7 +281,7 @@
             </div>
 
             <div class="lr-expiry-notice">
-                <i class="bx bx-error-circle"></i>
+                <i class="ph ph-warning-circle"></i>
                 <p>
                     <strong>Password Expired</strong>
                     Your password has not been changed in over 180 days. Update it now to continue.
@@ -304,9 +304,9 @@
                 <div class="lr-input-wrap">
                     <input type="password" id="NewPassword" name="NewPassword"
                            placeholder="Enter new password" autocomplete="new-password" required />
-                    <i class="bx bx-lock-alt lr-input-icon"></i>
+                    <i class="ph ph-lock-simple lr-input-icon"></i>
                     <button type="button" class="lr-pw-toggle" id="pwT1" aria-label="Toggle">
-                        <i class="bx bx-hide" id="pwI1"></i>
+                        <i class="ph ph-eye-slash" id="pwI1"></i>
                     </button>
                 </div>
                 <div class="lr-strength" id="strengthWrap" style="display:none">
@@ -320,9 +320,9 @@
                 <div class="lr-input-wrap">
                     <input type="password" id="ConfirmPassword" name="ConfirmPassword"
                            placeholder="Re-enter new password" autocomplete="new-password" required />
-                    <i class="bx bx-lock-alt lr-input-icon"></i>
+                    <i class="ph ph-lock-simple lr-input-icon"></i>
                     <button type="button" class="lr-pw-toggle" id="pwT2" aria-label="Toggle">
-                        <i class="bx bx-hide" id="pwI2"></i>
+                        <i class="ph ph-eye-slash" id="pwI2"></i>
                     </button>
                 </div>
                 <div class="lr-match" id="matchMsg"></div>
@@ -330,7 +330,7 @@
 
             <button type="submit" class="lr-btn" id="saveBtn" disabled>
                 <span>
-                    <i class="bx bx-check-shield" style="font-size:18px"></i>
+                    <i class="ph ph-shield-check" style="font-size:18px"></i>
                     Update Password
                 </span>
             </button>
@@ -356,9 +356,9 @@
         if (!btn) return;
         btn.addEventListener('click', function () {
             if (inp.type === 'password') {
-                inp.type = 'text'; icon.className = 'bx bx-show';
+                inp.type = 'text'; icon.className = 'ph ph-eye';
             } else {
-                inp.type = 'password'; icon.className = 'bx bx-hide';
+                inp.type = 'password'; icon.className = 'ph ph-eye-slash';
             }
         });
     }
@@ -404,10 +404,10 @@
         if (cf.length > 0) {
             if (pw === cf) {
                 matchEl.className = 'lr-match ok';
-                matchEl.innerHTML = '<i class="bx bx-check"></i> Passwords match';
+                matchEl.innerHTML = '<i class="ph ph-check"></i> Passwords match';
             } else {
                 matchEl.className = 'lr-match err';
-                matchEl.innerHTML = '<i class="bx bx-x"></i> Passwords do not match';
+                matchEl.innerHTML = '<i class="ph ph-x"></i> Passwords do not match';
             }
         } else {
             matchEl.textContent = '';

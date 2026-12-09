@@ -76,7 +76,7 @@
             processData : false,
             contentType : false,
             success: function (response) {
-                $btn.prop('disabled', false).html('<i class="bx bx-check me-1"></i>Save');
+                $btn.prop('disabled', false).html('<i class="ph ph-check me-1"></i>Save');
                 if (response.NewCsrfToken && typeof CsrfToken !== 'undefined') CsrfToken = response.NewCsrfToken;
                 if (response.Error) {
                     showAlertMessageSwal('error', '', response.Message);
@@ -90,7 +90,7 @@
                 }
             },
             error: function () {
-                $btn.prop('disabled', false).html('<i class="bx bx-check me-1"></i>Save');
+                $btn.prop('disabled', false).html('<i class="ph ph-check me-1"></i>Save');
                 showAlertMessageSwal('error', '', 'Failed to save category.');
             }
         });

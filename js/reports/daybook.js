@@ -514,7 +514,7 @@
         if (entries.length === 0) {
             tbody.innerHTML =
                 '<tr><td colspan="7"><div class="db-empty">' +
-                '<i class="bx bx-calendar-x"></i>' +
+                '<i class="ph ph-calendar-x"></i>' +
                 '<div class="db-empty-title">No entries found</div>' +
                 '<div class="db-empty-sub">No transactions recorded for this date matching your filters.</div>' +
                 '</div></td></tr>';
@@ -560,12 +560,12 @@
 
         var isCustomer  = e.PartyType === 'C';
         var ptypeCell   = isCustomer
-            ? '<span class="db-ptype-c"><i class="bx bx-user"></i>Customer</span>'
-            : '<span class="db-ptype-s"><i class="bx bx-store"></i>Vendor</span>';
+            ? '<span class="db-ptype-c"><i class="ph ph-user"></i>Customer</span>'
+            : '<span class="db-ptype-s"><i class="ph ph-storefront"></i>Vendor</span>';
 
         var partyCell = '<div class="db-party-name">' + escHtml(e.PartyName || '—') + '</div>';
-        if (e.PartyArea)    partyCell += '<div class="db-party-sub"><i class="bx bx-map"></i>' + escHtml(e.PartyArea) + '</div>';
-        if (e.MobileNumber) partyCell += '<div class="db-party-sub"><i class="bx bx-phone"></i>' + escHtml(e.MobileNumber) + '</div>';
+        if (e.PartyArea)    partyCell += '<div class="db-party-sub"><i class="ph ph-map-pin"></i>' + escHtml(e.PartyArea) + '</div>';
+        if (e.MobileNumber) partyCell += '<div class="db-party-sub"><i class="ph ph-phone"></i>' + escHtml(e.MobileNumber) + '</div>';
 
         return '<tr>' +
             '<td class="db-col-time">'                        + fmtTime(e.EntryTime) + '</td>' +
@@ -718,7 +718,7 @@
     function showError(msg) {
         document.getElementById('dbTableBody').innerHTML =
             '<tr><td colspan="7"><div class="db-empty">' +
-            '<i class="bx bx-error-circle" style="color:#ef4444;"></i>' +
+            '<i class="ph ph-warning-circle" style="color:#ef4444;"></i>' +
             '<div class="db-empty-title">Failed to load</div>' +
             '<div class="db-empty-sub">' + escHtml(msg) + '</div>' +
             '</div></td></tr>';

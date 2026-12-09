@@ -13,15 +13,15 @@
 
           <div class="d-flex justify-content-end mb-3 gap-2">
             <input type="text" class="form-control form-control-sm flatpickr-date" id="attendanceDatePicker" value="<?php echo date('Y-m-d'); ?>" style="width:140px;">
-            <a href="<?= site_url('attendance/monthly') ?>" class="btn btn-sm btn-outline-secondary"><i class="bx bx-calendar me-1"></i><?php echo t('btn_monthly_view', 'Monthly View'); ?></a>
+            <a href="<?= site_url('attendance/monthly') ?>" class="btn btn-sm btn-outline-secondary"><i class="ph ph-calendar-blank me-1"></i><?php echo t('btn_monthly_view', 'Monthly View'); ?></a>
           </div>
 
           <!-- Stat cards -->
           <div class="row g-3 mb-3">
-            <div class="col-6 col-md"><div class="trans-stat-card stat-all"><div class="trans-stat-label"><?php echo t('att_present', 'Present'); ?></div><div class="trans-stat-count" id="statPresent">0</div><div class="trans-stat-amount">&nbsp;</div><i class="bx bx-check-circle trans-stat-icon"></i></div></div>
-            <div class="col-6 col-md"><div class="trans-stat-card stat-draft"><div class="trans-stat-label"><?php echo t('att_absent', 'Absent'); ?></div><div class="trans-stat-count" id="statAbsent">0</div><div class="trans-stat-amount">&nbsp;</div><i class="bx bx-x-circle trans-stat-icon"></i></div></div>
-            <div class="col-6 col-md"><div class="trans-stat-card stat-active"><div class="trans-stat-label"><?php echo t('att_halfday', 'Half Day'); ?></div><div class="trans-stat-count" id="statHalfDay">0</div><div class="trans-stat-amount">&nbsp;</div><i class="bx bx-adjust trans-stat-icon"></i></div></div>
-            <div class="col-6 col-md"><div class="trans-stat-card stat-converted"><div class="trans-stat-label"><?php echo t('att_leave', 'Leave'); ?></div><div class="trans-stat-count" id="statLeave">0</div><div class="trans-stat-amount">&nbsp;</div><i class="bx bx-calendar-minus trans-stat-icon"></i></div></div>
+            <div class="col-6 col-md"><div class="trans-stat-card stat-all"><div class="trans-stat-label"><?php echo t('att_present', 'Present'); ?></div><div class="trans-stat-count" id="statPresent">0</div><div class="trans-stat-amount">&nbsp;</div><i class="ph ph-check-circle trans-stat-icon"></i></div></div>
+            <div class="col-6 col-md"><div class="trans-stat-card stat-draft"><div class="trans-stat-label"><?php echo t('att_absent', 'Absent'); ?></div><div class="trans-stat-count" id="statAbsent">0</div><div class="trans-stat-amount">&nbsp;</div><i class="ph ph-x-circle trans-stat-icon"></i></div></div>
+            <div class="col-6 col-md"><div class="trans-stat-card stat-active"><div class="trans-stat-label"><?php echo t('att_halfday', 'Half Day'); ?></div><div class="trans-stat-count" id="statHalfDay">0</div><div class="trans-stat-amount">&nbsp;</div><i class="ph ph-circle-half trans-stat-icon"></i></div></div>
+            <div class="col-6 col-md"><div class="trans-stat-card stat-converted"><div class="trans-stat-label"><?php echo t('att_leave', 'Leave'); ?></div><div class="trans-stat-count" id="statLeave">0</div><div class="trans-stat-amount">&nbsp;</div><i class="ph ph-calendar-minus trans-stat-icon"></i></div></div>
           </div>
 
           <div class="card">
@@ -36,10 +36,10 @@
                 </ul>
               </div>
               <div class="trans-toolbar-actions">
-                <button class="btn btn-sm btn-success" id="btnSaveAttendance" style="display:none;"><i class="bx bx-save me-1"></i><?php echo t('btn_save', 'Save Changes'); ?></button>
-                <button class="btn btn-sm btn-outline-primary" id="btnMarkAllPresent"><i class="bx bx-check-double me-1"></i><?php echo t('btn_mark_all_present', 'Mark All Present'); ?></button>
-                <a href="#" class="r2k-icon-btn PageRefresh"><i class="bx bx-refresh"></i></a>
-                <div class="r2k-search-wrap"><i class="bx bx-search r2k-si"></i><input type="text" id="SearchDetails" placeholder="Search employee…"><i class="bx bx-x r2k-clear d-none" id="clearSearch"></i></div>
+                <button class="btn btn-sm btn-success" id="btnSaveAttendance" style="display:none;"><i class="ph ph-floppy-disk me-1"></i><?php echo t('btn_save', 'Save Changes'); ?></button>
+                <button class="btn btn-sm btn-outline-primary" id="btnMarkAllPresent"><i class="ph ph-checks me-1"></i><?php echo t('btn_mark_all_present', 'Mark All Present'); ?></button>
+                <a href="#" class="r2k-icon-btn PageRefresh"><i class="ph ph-arrows-clockwise"></i></a>
+                <div class="r2k-search-wrap"><i class="ph ph-magnifying-glass r2k-si"></i><input type="text" id="SearchDetails" placeholder="Search employee…"><i class="ph ph-x r2k-clear d-none" id="clearSearch"></i></div>
               </div>
             </div>
             <div class="table-responsive">

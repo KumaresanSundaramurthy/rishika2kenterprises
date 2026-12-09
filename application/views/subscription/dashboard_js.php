@@ -167,7 +167,7 @@ $(function() {
         if (!orders || orders.length === 0) {
             $('#billingHistoryWrap').html(
                 '<div class="sdb-empty-state">' +
-                '<div class="sdb-empty-icon"><i class="bx bx-receipt"></i></div>' +
+                '<div class="sdb-empty-icon"><i class="ph ph-receipt"></i></div>' +
                 '<div style="font-weight:600;margin-bottom:.3rem;">No billing history</div>' +
                 '<div style="font-size:.82rem;color:var(--bs-secondary-color,#888);">Your invoices will appear here once you have a subscription.</div>' +
                 '</div>'
@@ -194,8 +194,8 @@ $(function() {
             var dlBtn    = '';
             var regenBtn = '';
             if (o.InvoiceUID) {
-                dlBtn    = '<button class="btn btn-sm btn-outline-secondary btn-invoice-dl" style="padding:.2rem .5rem;font-size:.75rem;" data-invoice-uid="' + _esc(o.InvoiceUID) + '" data-invoice-number="' + _esc(o.InvoiceNumber || '') + '" title="Download PDF"><i class="bx bx-download"></i></button>';
-                regenBtn = '<button class="btn btn-sm btn-outline-secondary btn-invoice-regen" style="padding:.2rem .5rem;font-size:.75rem;" data-invoice-uid="' + _esc(o.InvoiceUID) + '" title="Regenerate PDF"><i class="bx bx-refresh"></i></button>';
+                dlBtn    = '<button class="btn btn-sm btn-outline-secondary btn-invoice-dl" style="padding:.2rem .5rem;font-size:.75rem;" data-invoice-uid="' + _esc(o.InvoiceUID) + '" data-invoice-number="' + _esc(o.InvoiceNumber || '') + '" title="Download PDF"><i class="ph ph-download-simple"></i></button>';
+                regenBtn = '<button class="btn btn-sm btn-outline-secondary btn-invoice-regen" style="padding:.2rem .5rem;font-size:.75rem;" data-invoice-uid="' + _esc(o.InvoiceUID) + '" title="Regenerate PDF"><i class="ph ph-arrows-clockwise"></i></button>';
             }
 
             var amount = o.NetAmount != null ? '&#8377;&nbsp;' + Number(o.NetAmount).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '—';
@@ -301,7 +301,7 @@ $(function() {
     /* ── Invoice regenerate ── */
     $(document).on('click', '.btn-invoice-regen', function() {
         var $btn       = $(this).prop('disabled', true);
-        var $icon      = $btn.find('i').removeClass('bx-refresh').addClass('bx-loader-alt bx-spin');
+        var $icon      = $btn.find('i').removeClass('ph-arrows-clockwise').addClass('ph-spinner ph-spin');
         var invoiceUID = $btn.data('invoice-uid');
 
         $.ajax({
@@ -323,7 +323,7 @@ $(function() {
                 showToastNotification('Network error. Please try again.', 'error');
             },
             complete: function() {
-                $icon.removeClass('bx-loader-alt bx-spin').addClass('bx-refresh');
+                $icon.removeClass('ph-spinner ph-spin').addClass('ph-arrows-clockwise');
                 $btn.prop('disabled', false);
             }
         });

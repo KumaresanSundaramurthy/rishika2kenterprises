@@ -1,12 +1,12 @@
-<?php defined('BASEPATH') OR exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') OR exit('No direct script access allowed');
 $_month = $this->pageData['_gstrMonth'] ?? (int)date('n');
 $_year  = $this->pageData['_gstrYear']  ?? (int)date('Y');
 $this->load->view('common/transactions/header'); ?>
 
 <style>
-.rpt-filter-bar{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid #e2e8f0}
-.rpt-filter-group{display:flex;flex-direction:column;gap:4px}
-.rpt-filter-label{font-size:var(--r2k-text-sm);font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.03em}
+.rpt-filter-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid #e2e8f0}
+.rpt-filter-group{display:flex;flex-direction:row;align-items:center;gap:8px}
+.rpt-filter-label{font-size:var(--r2k-text-sm);font-weight:600;color:#64748b;white-space:nowrap}
 .rpt-select{min-width:130px}
 /* GSTR-3B form-style layout */
 .g3b-section{border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;margin-bottom:0}
@@ -53,7 +53,6 @@ $this->load->view('common/transactions/header'); ?>
                 <?php $this->load->view('common/apex/page_header', [
                     'pageTitle'       => 'GSTR-3B',
                     'pageDescription' => 'Monthly Consolidated Tax Return — Outward Supplies and ITC Summary',
-                    'pageIcon'        => 'bx-spreadsheet',
                     'pageIconBg'      => '#eef2ff',
                     'pageIconColor'   => '#4338ca',
                     'pageBackUrl'     => '/reports',
@@ -76,21 +75,16 @@ $this->load->view('common/transactions/header'); ?>
                                     <?php for($y=date('Y');$y>=2020;$y--){ $sel=$y===$_year?'selected':''; echo "<option value='$y' $sel>$y</option>"; } ?>
                                 </select>
                             </div>
-                            <div class="rpt-filter-group">
-                                <div class="rpt-filter-label">&nbsp;</div>
-                                <button class="btn btn-primary" id="g3ApplyBtn"><i class="bx bx-search me-1"></i>Fetch Report</button>
-                            </div>
-                            <div class="rpt-filter-group ms-auto">
-                                <div class="rpt-filter-label">&nbsp;</div>
-                                <button class="btn btn-outline-secondary" id="g3RefreshBtn" title="Refresh"><i class="bx bx-refresh"></i></button>
-                            </div>
-                            <div class="rpt-filter-group">
-                                <div class="rpt-filter-label">&nbsp;</div>
+                            <button class="btn btn-primary" id="g3ApplyBtn"><i class="ph ph-magnifying-glass me-1"></i>Fetch Report</button>
+
+                            <div class="ms-auto d-flex align-items-center gap-2">
+                                <button class="btn btn-outline-secondary" id="g3RefreshBtn" title="Refresh"><i class="ph ph-arrows-clockwise"></i></button>
                                 <?php $this->load->view('common/partials/export_btn'); ?>
                             </div>
                         </div>
                     </div>
 
+                    <div class="px-3">
                     <div class="row g-4">
                         <!-- 3.1 Outward Supplies -->
                         <div class="col-12 col-lg-6">
@@ -144,6 +138,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                     </div>
 
+                    </div><!-- /px-3 -->
                 </div>
                 <?php $this->load->view('common/footer.php'); ?>
             </div>

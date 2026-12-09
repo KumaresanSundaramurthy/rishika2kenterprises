@@ -154,7 +154,7 @@
 
         <!-- Home pill — top left -->
         <a href="<?php echo $_homeUrl; ?>" class="lr-home-link" title="Back to homepage">
-            <i class="bx bx-arrow-back"></i>
+            <i class="ph ph-arrow-left"></i>
             Home
         </a>
 
@@ -162,7 +162,7 @@
         <div class="lr-lang-switch" id="lrLangSwitch">
             <button class="lr-lang-trigger" id="lrLangTrigger" type="button" aria-label="Switch language">
                 <span id="lrLangLabel">En</span>
-                <i class="bx bx-chevron-down lr-lang-chevron"></i>
+                <i class="ph-caret-down lr-lang-chevron"></i>
             </button>
             <div class="lr-lang-dropdown" id="lrLangDropdown">
                 <button class="lr-lang-opt lr-lang-active" data-lang="en" type="button">&#127760; English</button>
@@ -207,7 +207,7 @@
                         </div>
                         <div id="lrRenewWrap">
                             <a id="lrRenewBtn" href="#" class="lr-renew-btn">
-                                <i class="bx bx-refresh"></i> Renew Subscription
+                                <i class="ph ph-arrows-clockwise"></i> Renew Subscription
                             </a>
                         </div>
                     </div>
@@ -218,13 +218,13 @@
                     <div class="lr-input-wrap">
                         <input type="text" id="UserName" name="UserName" placeholder="Enter your username"
                                autocomplete="username" />
-                        <i class="bx bx-user lr-input-icon"></i>
+                        <i class="ph ph-user lr-input-icon"></i>
                     </div>
                 </div>
 
                 <button type="button" class="lr-btn" id="lrContinueBtn">
                     <span>
-                        <i class="bx bx-right-arrow-circle"></i>
+                        <i class="ph ph-arrow-circle-right"></i>
                         Continue
                     </span>
                 </button>
@@ -254,7 +254,7 @@
                 <!-- Confirmed-user card -->
                 <div class="lr-user-card" id="lrUserCard">
                     <div class="lr-user-avatar">
-                        <i class="bx bx-user-circle"></i>
+                        <i class="ph ph-user-circle"></i>
                     </div>
                     <div class="lr-user-info">
                         <div class="lr-user-name" id="lrWelcomeName"></div>
@@ -265,10 +265,10 @@
                 <!-- Tab switcher -->
                 <div class="lr-step2-tabs" id="lrStep2Tabs">
                     <button type="button" class="lr-step2-tab lr-step2-tab--active" id="tabOtp" data-panel="lrOtpPanel">
-                        <i class="bx bx-envelope"></i> Sign in with OTP
+                        <i class="ph ph-envelope"></i> Sign in with OTP
                     </button>
                     <button type="button" class="lr-step2-tab" id="tabPw" data-panel="lrPwPanel">
-                        <i class="bx bx-lock-alt"></i> Password
+                        <i class="ph ph-lock-simple"></i> Password
                     </button>
                 </div>
 
@@ -280,7 +280,7 @@
                     <div id="lrOtpSendWrap">
                         <p class="lr-otp-desc">We'll send a 6-digit OTP to your registered email address. Valid for 5&nbsp;minutes.</p>
                         <button type="button" class="lr-btn" id="lrSendOtpBtn">
-                            <span><i class="bx bx-send"></i> Send OTP</span>
+                            <span><i class="ph ph-paper-plane-tilt"></i> Send OTP</span>
                         </button>
                     </div>
                     <div id="lrOtpVerifyWrap" style="display:none;">
@@ -290,7 +290,7 @@
                             <div class="lr-input-wrap">
                                 <input type="text" id="OtpInput" placeholder="6-digit code"
                                        maxlength="6" inputmode="numeric" autocomplete="one-time-code" />
-                                <i class="bx bx-key lr-input-icon"></i>
+                                <i class="ph ph-key lr-input-icon"></i>
                             </div>
                         </div>
                         <div id="lrOtpError" class="lr-alerts" style="display:none;">
@@ -301,7 +301,7 @@
                             <button type="button" class="lr-link-btn" id="lrResendOtpBtn" disabled>Resend OTP</button>
                         </div>
                         <button type="button" class="lr-btn" id="lrVerifyOtpBtn">
-                            <span><i class="bx bx-check-circle"></i> Verify OTP</span>
+                            <span><i class="ph ph-check-circle"></i> Verify OTP</span>
                         </button>
                     </div>
                 </div>
@@ -318,9 +318,9 @@
                         <div class="lr-input-wrap">
                             <input type="password" id="UserPassword" name="UserPassword"
                                    placeholder="Enter your password" autocomplete="current-password" required />
-                            <i class="bx bx-lock-alt lr-input-icon"></i>
+                            <i class="ph ph-lock-simple lr-input-icon"></i>
                             <button type="button" class="lr-pw-toggle" id="pwToggle" aria-label="Toggle password visibility">
-                                <i class="bx bx-hide" id="pwIcon"></i>
+                                <i class="ph ph-eye-slash" id="pwIcon"></i>
                             </button>
                         </div>
                     </div>
@@ -331,7 +331,7 @@
 
                     <button type="submit" class="lr-btn" id="lrSubmit">
                         <span>
-                            <i class="bx bx-log-in-circle"></i>
+                            <i class="ph ph-sign-in"></i>
                             Sign In
                         </span>
                     </button>
@@ -367,7 +367,7 @@
                 <label for="UserName">Username or Email</label>
                 <div class="lr-input-wrap">
                     <input type="text" id="UserName" name="UserName" placeholder="Enter your username" autocomplete="username" required />
-                    <i class="bx bx-user lr-input-icon"></i>
+                    <i class="ph ph-user lr-input-icon"></i>
                 </div>
             </div>
 
@@ -375,9 +375,9 @@
                 <label for="UserPassword">Password</label>
                 <div class="lr-input-wrap">
                     <input type="password" id="UserPassword" name="UserPassword" placeholder="Enter your password" autocomplete="current-password" required />
-                    <i class="bx bx-lock-alt lr-input-icon"></i>
+                    <i class="ph ph-lock-simple lr-input-icon"></i>
                     <button type="button" class="lr-pw-toggle" id="pwToggle" aria-label="Toggle password visibility">
-                        <i class="bx bx-hide" id="pwIcon"></i>
+                        <i class="ph ph-eye-slash" id="pwIcon"></i>
                     </button>
                 </div>
             </div>
@@ -388,7 +388,7 @@
 
             <button type="submit" class="lr-btn" id="lrSubmit">
                 <span>
-                    <i class="bx bx-log-in-circle"></i>
+                    <i class="ph ph-sign-in"></i>
                     Sign In
                 </span>
             </button>
@@ -448,10 +448,10 @@
         $pwToggle.on('click', function () {
             if ($pwInput.attr('type') === 'password') {
                 $pwInput.attr('type', 'text');
-                $pwIcon.attr('class', 'bx bx-show');
+                $pwIcon.attr('class', 'ph ph-eye');
             } else {
                 $pwInput.attr('type', 'password');
-                $pwIcon.attr('class', 'bx bx-hide');
+                $pwIcon.attr('class', 'ph ph-eye-slash');
             }
         });
     }
@@ -495,7 +495,7 @@
     /* @param {jQuery|Element} btn  @param {string} iconClass  @param {string} label  @returns {void} */
     function resetBtn(btn, iconClass, label) {
         $(btn).prop('disabled', false)
-              .html('<span><i class="bx ' + iconClass + '"></i> ' + label + '</span>')
+              .html('<span><i class="' + iconClass + '"></i> ' + label + '</span>')
               .removeClass('lr-btn--loading');
     }
 
@@ -741,14 +741,14 @@
                 data    : data,
                 dataType: 'json'
             }).done(function () {
-                resetBtn($('#lrSendOtpBtn'), 'bx-send', 'Send OTP');
+                resetBtn($('#lrSendOtpBtn'), 'ph ph-paper-plane-tilt', 'Send OTP');
                 setSocialDisabled(false);
                 $('#lrOtpSendWrap').hide();
                 $('#lrOtpVerifyWrap').show();
                 startOtpCountdown();
                 setTimeout(function () { $('#OtpInput').trigger('focus'); }, 100);
             }).fail(function (xhr) {
-                resetBtn($('#lrSendOtpBtn'), 'bx-send', 'Send OTP');
+                resetBtn($('#lrSendOtpBtn'), 'ph ph-paper-plane-tilt', 'Send OTP');
                 setSocialDisabled(false);
                 var err = xhr.responseJSON;
                 var msg = err && err.message ? (Array.isArray(err.message) ? err.message.join(', ') : err.message) : 'Failed to send OTP. Please try again.';
@@ -814,12 +814,12 @@
                     spinBtn($('#lrVerifyOtpBtn'), 'Signing in...');
                     window.location.href = resp.redirectUrl || '/dashboard';
                 } else {
-                    resetBtn($('#lrVerifyOtpBtn'), 'bx-check-circle', 'Verify OTP');
+                    resetBtn($('#lrVerifyOtpBtn'), 'ph ph-check-circle', 'Verify OTP');
                     setSocialDisabled(false);
                     showOtpError(resp.message || 'Verification failed. Please try again.');
                 }
             }).fail(function (xhr) {
-                resetBtn($('#lrVerifyOtpBtn'), 'bx-check-circle', 'Verify OTP');
+                resetBtn($('#lrVerifyOtpBtn'), 'ph ph-check-circle', 'Verify OTP');
                 setSocialDisabled(false);
                 var err = xhr.responseJSON;
                 var msg = err && err.message ? (Array.isArray(err.message) ? err.message.join(', ') : err.message) : 'Verification failed. Please try again.';
@@ -860,10 +860,11 @@
             $('#lrOtpVerifyWrap').hide();
             $('#OtpInput').val('');
             $('#lrOtpError').hide();
-            switchStep2Tab('tabOtp');
+            switchStep2Tab('tabPw');
 
             $step1Panel.css('animation', 'none').hide();
             $step2Panel.css('animation', '').show();
+            setTimeout(function () { $('#UserPassword').trigger('focus'); }, 150);
         }
 
         /* @returns {void} */
@@ -896,11 +897,11 @@
                 data       : JSON.stringify({ identifier: username }),
                 dataType   : 'json'
             }).done(function (resp) {
-                resetBtn($continueBtn, 'bx-right-arrow-circle', 'Continue');
+                resetBtn($continueBtn, 'ph ph-arrow-circle-right', 'Continue');
                 setSocialDisabled(false);
                 goToStep2(resp.displayName || resp.username, resp.username || username, resp.imageUrl || '', resp.avatarLetter || '', resp.loginToken || '');
             }).fail(function (xhr) {
-                resetBtn($continueBtn, 'bx-right-arrow-circle', 'Continue');
+                resetBtn($continueBtn, 'ph ph-arrow-circle-right', 'Continue');
                 setSocialDisabled(false);
                 var err = xhr.responseJSON;
                 if (!err) { showStep1Error('Connection failed. Please try again.', false); return; }
@@ -978,7 +979,7 @@
         /* Re-enable on back/bfcache */
         $(window).on('pageshow', function (e) {
             if (e.originalEvent.persisted) {
-                resetBtn($lrBtn, 'bx-log-in-circle', 'Sign In');
+                resetBtn($lrBtn, 'ph ph-sign-in', 'Sign In');
                 $('.lr-social-btn').css({'pointer-events': '', 'opacity': ''});
             }
         });
@@ -1084,7 +1085,7 @@
 
             /* X button — removes the saved Google account */
             var $removeBtn = $('<button>').attr('type', 'button').addClass('lr-gacct-remove')
-                .html('<i class="bx bx-x"></i>');
+                .html('<i class="ph ph-x"></i>');
             $removeBtn.on('click', function (e) {
                 e.preventDefault();
                 e.stopPropagation();

@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <?php $this->load->view('common/header'); ?>
 
@@ -10,9 +10,6 @@
         <div class="layout-page">
             <div class="content-wrapper apex-content">
                 <?php $this->load->view('common/apex/page_header', [
-                    'pageIcon'      => !empty($PageIcon)      ? $PageIcon      : 'bx-credit-card-alt',
-                    'pageIconBg'    => !empty($PageIconBg)    ? $PageIconBg    : '#eff6ff',
-                    'pageIconColor' => !empty($PageIconColor) ? $PageIconColor : '#1d4ed8',
                 ]); ?>
                 <div class="container-xxl flex-grow-1 container-p-y">
 
@@ -23,10 +20,10 @@
                             <span class="text-muted small">Manage your organisation's bank accounts used in transactions and payments.</span>
                             <div class="d-flex gap-2">
                                 <button class="btn btn-outline-secondary btn-sm px-3" id="btnTransferFunds">
-                                    <i class="bx bx-transfer me-1"></i><?php echo t('btn_transfer_funds', 'Transfer Funds'); ?>
+                                    <i class="ph ph-arrows-left-right me-1"></i><?php echo t('btn_transfer_funds', 'Transfer Funds'); ?>
                                 </button>
                                 <button class="btn btn-primary btn-sm px-3" id="btnAddBank">
-                                    <i class="bx bx-plus me-1"></i><?php echo t('btn_add_bank', 'Add Bank Account'); ?>
+                                    <i class="ph ph-plus me-1"></i><?php echo t('btn_add_bank', 'Add Bank Account'); ?>
                                 </button>
                             </div>
                         </div>
@@ -34,7 +31,7 @@
                         <!-- Info Note -->
                         <div class="px-3 pt-3 pb-2">
                             <div class="alert alert-warning d-flex gap-2 mb-0 py-2 px-3" style="font-size:var(--r2k-text-82);border-left:3px solid #f59e0b;background:#fffbeb;border-radius:6px;">
-                                <i class="bx bx-info-circle mt-1 flex-shrink-0" style="color:#d97706;font-size:1rem;"></i>
+                                <i class="ph ph-info mt-1 flex-shrink-0" style="color:#d97706;font-size:1rem;"></i>
                                 <div>
                                     <div class="fw-semibold mb-1" style="color:#92400e;">Before you edit a bank account, please read this:</div>
                                     <ul class="mb-0 ps-3" style="color:#78350f;line-height:1.7;">
@@ -68,7 +65,7 @@
 
                         <div class="modal-header pb-3">
                             <h5 class="modal-title" id="bankModalTitle">
-                                <i class="bx bxs-credit-card me-1 text-primary"></i>Add Bank Account
+                                <i class="ph ph-credit-card me-1 text-primary"></i>Add Bank Account
                             </h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                         </div>
@@ -184,7 +181,7 @@
 
                         <div class="modal-header py-3">
                             <div>
-                                <h5 class="modal-title mb-0"><i class="bx bx-transfer me-2 text-primary"></i>Transfer Funds</h5>
+                                <h5 class="modal-title mb-0"><i class="ph ph-arrows-left-right me-2 text-primary"></i>Transfer Funds</h5>
                                 <small class="text-muted">Move money between your bank accounts</small>
                             </div>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -202,7 +199,7 @@
                                 </div>
 
                                 <div class="col-12 text-center">
-                                    <i class="bx bx-down-arrow-alt text-muted" style="font-size:1.5rem;"></i>
+                                    <i class="ph ph-arrow-down text-muted" style="font-size:1.5rem;"></i>
                                 </div>
 
                                 <div class="col-12">
@@ -239,7 +236,7 @@
                         <div class="modal-footer py-3">
                             <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Cancel</button>
                             <button type="button" class="btn btn-primary" id="saveTransferBtn">
-                                <i class="bx bx-transfer me-1"></i>Transfer
+                                <i class="ph ph-arrows-left-right me-1"></i>Transfer
                             </button>
                         </div>
 
@@ -283,10 +280,10 @@ window.addEventListener('load', function() {
     function _renderBankCards(banks) {
         if (!banks || banks.length === 0) {
             return '<div class="card text-center py-5 border-0"><div class="card-body">' +
-                       '<i class="bx bx-credit-card-alt display-4 text-muted mb-3"></i>' +
+                       '<i class="ph ph-credit-card display-4 text-muted mb-3"></i>' +
                        '<h5 class="text-muted">No bank accounts found.</h5>' +
                        '<p class="text-muted small">Add your bank account details to use them in transactions and generate payment QR codes.</p>' +
-                       '<button class="btn btn-primary mt-2" id="btnAddBankEmpty"><i class="bx bx-plus me-1"></i>Add Bank Account</button>' +
+                       '<button class="btn btn-primary mt-2" id="btnAddBankEmpty"><i class="ph ph-plus me-1"></i>Add Bank Account</button>' +
                    '</div></div>';
         }
         var sym = (JwtData.GenSettings && JwtData.GenSettings.CurrenySymbol) ? JwtData.GenSettings.CurrenySymbol : currencySymbol;
@@ -309,24 +306,24 @@ window.addEventListener('load', function() {
                             '<div class="d-flex align-items-center justify-content-between mb-2">' +
                                 '<div class="d-flex align-items-center gap-2">' +
                                     '<div style="background:linear-gradient(135deg,#ff9f43,#f7b731);border-radius:8px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">' +
-                                        '<i class="bx bx-money text-white" style="font-size:1.1rem;"></i>' +
+                                        '<i class="ph ph-money text-white" style="font-size:1.1rem;"></i>' +
                                     '</div>' +
                                     '<span class="fw-bold" style="font-size:1rem;">Cash</span>' +
                                 '</div>' +
-                                (isDefault ? '<span class="badge bg-label-success" style="font-size:var(--r2k-text-70);"><i class="bx bx-check-circle me-1"></i>Default</span>' : '') +
+                                (isDefault ? '<span class="badge bg-label-success" style="font-size:var(--r2k-text-70);"><i class="ph ph-check-circle me-1"></i>Default</span>' : '') +
                             '</div>' +
                             '<p class="text-muted mb-0" style="font-size:var(--r2k-text-78);">Cash payments collected directly from customers or paid to vendors.</p>' +
                         '</div>' +
                         '<div class="px-3 pb-2">' +
                             '<div class="bank-balance-row d-flex align-items-center justify-content-between py-1 px-2 rounded" style="background:#fffbf0;border:1px dashed #f59e0b;cursor:pointer;" data-uid="' + uid + '" title="Click to reveal balance">' +
-                                '<span class="text-muted" style="font-size:var(--r2k-text-75);"><i class="bx bx-wallet me-1" style="color:#f59e0b;"></i>Current Balance</span>' +
+                                '<span class="text-muted" style="font-size:var(--r2k-text-75);"><i class="ph ph-wallet me-1" style="color:#f59e0b;"></i>Current Balance</span>' +
                                 '<span class="bank-balance-val" style="font-size:var(--r2k-text-82);font-weight:600;text-decoration:line-through;color:#aaa;">' + sym + ' ••••••</span>' +
                             '</div>' +
                         '</div>' +
                         '<div class="card-footer bg-transparent py-2 px-3">' +
                             (!isDefault
-                                ? '<button class="btn btn-sm btn-link text-muted p-0 setDefaultBankBtn" data-uid="' + uid + '" title="Set as default"><i class="bx bx-radio-circle me-1"></i><span style="font-size:var(--r2k-text-78);">Set as Default</span></button>'
-                                : '<span class="text-success small"><i class="bx bx-radio-circle-marked me-1"></i>Default</span>'
+                                ? '<button class="btn btn-sm btn-link text-muted p-0 setDefaultBankBtn" data-uid="' + uid + '" title="Set as default"><i class="ph ph-circle me-1"></i><span style="font-size:var(--r2k-text-78);">Set as Default</span></button>'
+                                : '<span class="text-success small"><i class="ph ph-check-circle me-1"></i>Default</span>'
                             ) +
                         '</div>' +
                     '</div>';
@@ -337,23 +334,23 @@ window.addEventListener('load', function() {
                             '<div class="d-flex align-items-start justify-content-between mb-3">' +
                                 '<div class="d-flex align-items-center gap-2">' +
                                     '<div style="background:linear-gradient(135deg,#696cff,#4a4fc4);border-radius:8px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">' +
-                                        '<i class="bx bx-bank text-white" style="font-size:1.1rem;"></i>' +
+                                        '<i class="ph ph-bank text-white" style="font-size:1.1rem;"></i>' +
                                     '</div>' +
                                     '<div>' +
                                         '<div class="fw-bold text-dark" style="font-size:var(--r2k-text-90);">' + e(bank.BankName) + '</div>' +
                                         (bank.BranchName ? '<div class="text-muted" style="font-size:var(--r2k-text-75);">' + e(bank.BranchName) + '</div>' : '') +
                                     '</div>' +
                                 '</div>' +
-                                (isDefault ? '<span class="badge bg-label-primary" style="font-size:var(--r2k-text-70);"><i class="bx bx-check-circle me-1"></i>Default</span>' : '') +
+                                (isDefault ? '<span class="badge bg-label-primary" style="font-size:var(--r2k-text-70);"><i class="ph ph-check-circle me-1"></i>Default</span>' : '') +
                             '</div>' +
                             '<div class="mb-2"><div class="text-muted small">Account Holder</div><div class="fw-semibold" style="font-size:0.875rem;">' + e(bank.AccountName) + '</div></div>' +
                             '<div class="mb-2"><div class="text-muted small">Account Number</div><div class="fw-semibold font-monospace" style="font-size:0.875rem;letter-spacing:0.05em;">' + e(masked) + '</div></div>' +
                             (bank.IFSC    ? '<div class="mb-2"><div class="text-muted small">IFSC Code</div><div class="fw-semibold" style="font-size:0.875rem;">' + e(bank.IFSC) + '</div></div>' : '') +
-                            (bank.UPIId   ? '<div class="mb-2"><div class="text-muted small">UPI ID</div><div class="fw-semibold text-success" style="font-size:var(--r2k-text-md);"><i class="bx bx-qr-scan me-1"></i>' + e(bank.UPIId) + '</div></div>' : '') +
+                            (bank.UPIId   ? '<div class="mb-2"><div class="text-muted small">UPI ID</div><div class="fw-semibold text-success" style="font-size:var(--r2k-text-md);"><i class="ph ph-qr-code me-1"></i>' + e(bank.UPIId) + '</div></div>' : '') +
                         '</div>' +
                         '<div class="px-3 pb-2">' +
                             '<div class="bank-balance-row d-flex align-items-center justify-content-between py-1 px-2 rounded" style="background:#f0f4ff;border:1px dashed #696cff;cursor:pointer;" data-uid="' + uid + '" title="Click to reveal balance">' +
-                                '<span class="text-muted" style="font-size:var(--r2k-text-75);"><i class="bx bx-wallet me-1" style="color:#696cff;"></i>Current Balance</span>' +
+                                '<span class="text-muted" style="font-size:var(--r2k-text-75);"><i class="ph ph-wallet me-1" style="color:#696cff;"></i>Current Balance</span>' +
                                 '<span class="bank-balance-val" style="font-size:var(--r2k-text-82);font-weight:600;text-decoration:line-through;color:#aaa;">' + sym + ' ••••••</span>' +
                             '</div>' +
                         '</div>' +
@@ -361,13 +358,13 @@ window.addEventListener('load', function() {
                             '<div class="d-flex align-items-center justify-content-between">' +
                                 '<div>' +
                                     (!isDefault
-                                        ? '<button class="btn btn-sm btn-link text-muted p-0 setDefaultBankBtn" data-uid="' + uid + '" title="Set as default"><i class="bx bx-radio-circle me-1"></i><span style="font-size:var(--r2k-text-78);">Set as Default</span></button>'
-                                        : '<span class="text-primary small"><i class="bx bx-radio-circle-marked me-1"></i>Default</span>'
+                                        ? '<button class="btn btn-sm btn-link text-muted p-0 setDefaultBankBtn" data-uid="' + uid + '" title="Set as default"><i class="ph ph-circle me-1"></i><span style="font-size:var(--r2k-text-78);">Set as Default</span></button>'
+                                        : '<span class="text-primary small"><i class="ph ph-check-circle me-1"></i>Default</span>'
                                     ) +
                                 '</div>' +
                                 '<div class="d-flex gap-1">' +
-                                    '<button class="btn btn-icon btn-sm text-warning editBankBtn" data-uid="' + uid + '" title="Edit"><i class="bx bx-edit"></i></button>' +
-                                    (!isDefault ? '<button class="btn btn-icon btn-sm text-danger deleteBankBtn" data-uid="' + uid + '" data-name="' + e((bank.BankName || '') + ' (' + (bank.AccountName || '') + ')') + '" title="Delete"><i class="bx bx-trash"></i></button>' : '') +
+                                    '<button class="btn btn-icon btn-sm text-warning editBankBtn" data-uid="' + uid + '" title="Edit"><i class="ph ph-note-pencil"></i></button>' +
+                                    (!isDefault ? '<button class="btn btn-icon btn-sm text-danger deleteBankBtn" data-uid="' + uid + '" data-name="' + e((bank.BankName || '') + ' (' + (bank.AccountName || '') + ')') + '" title="Delete"><i class="ph ph-trash"></i></button>' : '') +
                                 '</div>' +
                             '</div>' +
                         '</div>' +
@@ -454,7 +451,7 @@ window.addEventListener('load', function() {
 
     $(document).on('click', '#btnAddBank, #btnAddBankEmpty', function() {
         resetBankForm();
-        $('#bankModalTitle').html('<i class="bx bxs-credit-card me-1 text-primary"></i>Add Bank Account');
+        $('#bankModalTitle').html('<i class="ph ph-credit-card me-1 text-primary"></i>Add Bank Account');
         $('#confirmAccWrap').show();
         $('#bankDetailModal').modal('show');
     });
@@ -462,7 +459,7 @@ window.addEventListener('load', function() {
     $(document).on('click', '.editBankBtn', function() {
         var uid = $(this).data('uid');
         resetBankForm();
-        $('#bankModalTitle').html('<i class="bx bx-edit me-1 text-primary"></i>Edit Bank Account');
+        $('#bankModalTitle').html('<i class="ph ph-note-pencil me-1 text-primary"></i>Edit Bank Account');
         $('#confirmAccWrap').hide();
         $('#bankUID').val(uid);
         $.ajax({
@@ -695,7 +692,7 @@ window.addEventListener('load', function() {
                 userId       : parseInt(JwtData.User.UserUID, 10),
             },
             success: function(resp) {
-                $btn.prop('disabled', false).html('<i class="bx bx-transfer me-1"></i>Transfer');
+                $btn.prop('disabled', false).html('<i class="ph ph-arrows-left-right me-1"></i>Transfer');
                 if (resp.Error) {
                     showToastNotification(resp.Message || 'Transfer failed.', 'error');
                 } else {
@@ -704,7 +701,7 @@ window.addEventListener('load', function() {
                 }
             },
             error: function() {
-                $btn.prop('disabled', false).html('<i class="bx bx-transfer me-1"></i>Transfer');
+                $btn.prop('disabled', false).html('<i class="ph ph-arrows-left-right me-1"></i>Transfer');
                 Swal.fire({ icon:'error', text:'Server error. Please try again.' });
             }
         });

@@ -1,4 +1,4 @@
-﻿<?php defined('BASEPATH') OR exit('No direct script access allowed'); ?>
+<?php defined('BASEPATH') OR exit('No direct script access allowed'); ?>
 <?php $this->load->view('common/reader'); ?>
 
 <?php
@@ -27,7 +27,7 @@
                                 <div class="card-body">
                                     <div class="d-flex align-items-center gap-2 mb-3">
                                         <div class="avatar avatar-sm bg-label-primary">
-                                            <i class="bx bx-package fs-5"></i>
+                                            <i class="ph ph-package fs-5"></i>
                                         </div>
                                         <span class="fw-semibold text-muted tinysmall text-uppercase">Product</span>
                                     </div>
@@ -45,7 +45,7 @@
                                 <div class="card-body">
                                     <div class="d-flex align-items-center gap-2 mb-3">
                                         <div class="avatar avatar-sm bg-label-warning">
-                                            <i class="bx bx-store fs-5"></i>
+                                            <i class="ph ph-storefront fs-5"></i>
                                         </div>
                                         <span class="fw-semibold text-muted tinysmall text-uppercase">Vendor</span>
                                     </div>
@@ -62,7 +62,7 @@
                                 <div class="card-body">
                                     <div class="d-flex align-items-center gap-2 mb-3">
                                         <div class="avatar avatar-sm bg-label-success">
-                                            <i class="bx bx-rupee fs-5"></i>
+                                            <i class="ph ph-currency-inr fs-5"></i>
                                         </div>
                                         <span class="fw-semibold text-muted tinysmall text-uppercase">Latest Price</span>
                                     </div>
@@ -85,7 +85,7 @@
                                 <span class="badge text-bg-light border ms-2" id="pplDetailCount"></span>
                             </div>
                             <div class="trans-toolbar-actions">
-                                <a href="#" class="r2k-icon-btn PageRefresh" title="Refresh"><i class="bx bx-refresh"></i></a>
+                                <a href="#" class="r2k-icon-btn PageRefresh" title="Refresh"><i class="ph ph-arrow-clockwise"></i></a>
                             </div>
                         </div>
 
@@ -256,7 +256,7 @@
      */
     function _buildHtml(rows, offset) {
         if (!rows || !rows.length) {
-            return '<tr><td colspan="8" class="text-center py-5 text-muted"><i class="bx bx-history fs-3 d-block mb-2"></i>No purchase history found.</td></tr>';
+            return '<tr><td colspan="8" class="text-center py-5 text-muted"><i class="ph ph-clock-counter-clockwise fs-3 d-block mb-2"></i>No purchase history found.</td></tr>';
         }
         var html = '';
         $.each(rows, function (i, r) {
@@ -270,9 +270,9 @@
 
             var dirBadge;
             if (dir === 'up') {
-                dirBadge = '<span class="badge bg-label-danger"><i class="bx bx-up-arrow-alt me-1"></i>' + Math.abs(pct).toFixed(2) + '%</span>';
+                dirBadge = '<span class="badge bg-label-danger"><i class="ph ph-arrow-up me-1"></i>' + Math.abs(pct).toFixed(2) + '%</span>';
             } else if (dir === 'down') {
-                dirBadge = '<span class="badge bg-label-success"><i class="bx bx-down-arrow-alt me-1"></i>' + Math.abs(pct).toFixed(2) + '%</span>';
+                dirBadge = '<span class="badge bg-label-success"><i class="ph ph-arrow-down me-1"></i>' + Math.abs(pct).toFixed(2) + '%</span>';
             } else {
                 dirBadge = '<span class="badge bg-label-secondary">New</span>';
             }
@@ -284,7 +284,7 @@
             var unitSpan = r.Unit ? ' <span class="text-muted tinysmall">/ ' + _esc(r.Unit) + '</span>' : '';
 
             var billHtml = txUID > 0
-                ? '<a href="/purchases/view/' + txUID + '" class="text-primary fw-semibold small" target="_blank"><i class="bx bx-link-external me-1"></i>View Bill</a>'
+                ? '<a href="/purchases/view/' + txUID + '" class="text-primary fw-semibold small" target="_blank"><i class="ph ph-arrow-square-out me-1"></i>View Bill</a>'
                 : '<span class="text-muted">—</span>';
             if (r.Source) { billHtml += '<div class="tinysmall text-muted">' + _esc(r.Source) + '</div>'; }
 

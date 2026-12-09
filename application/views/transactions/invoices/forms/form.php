@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php
 $isEdit      = isset($InvData);
 $isDraftEdit = $isEdit && ($InvData->DocStatus === 'Draft');
@@ -62,7 +62,7 @@ if ($isEdit) {
                             <div class="d-flex align-items-center gap-3" id="transHeaderInfo">
                                 <?php $this->load->view('transactions/partials/form_back_button'); ?>
                                 <div class="trans-doc-icon bg-primary bg-opacity-10">
-                                    <i class="bx bx-receipt text-primary" style="font-size:1.1rem;"></i>
+                                    <i class="ph ph-receipt text-primary" style="font-size:1.1rem;"></i>
                                 </div>
                                 <div>
                                     <div class="d-flex align-items-center flex-wrap gap-2">
@@ -134,19 +134,19 @@ if ($isEdit) {
                                         <label class="trans-field-label mb-1">Customer</label>
                                         <div class="input-group input-group-sm input-group-merge customer-search-group party-has-selection" id="customerGroup_customerSearch">
                                             <select id="customerSearch" name="customerSearch" class="form-select form-select-sm"></select>
-                                            <span class="party-edit-icon" id="editCustomerBtn" title="Edit Customer"><i class="bx bx-edit"></i></span>
+                                            <span class="party-edit-icon" id="editCustomerBtn" title="Edit Customer"><i class="ph ph-note-pencil"></i></span>
                                         </div>
                                     <?php else: ?>
                                         <div class="d-flex align-items-center justify-content-between mb-2">
                                             <label for="customerSearch" class="trans-field-label mb-0">Customer <span class="text-danger">*</span></label>
                                             <button type="button" id="addTransCustomer" class="trans-add-btn btn btn-outline-primary btn-sm" style="font-size:var(--r2k-text-sm);white-space:nowrap;" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('tooltip_create_customer', 'Create Customer'); ?>">
-                                                <i class="bx bx-plus-circle me-1"></i><?php echo t('btn_add_customer', 'Add Customer'); ?>
+                                                <i class="ph ph-plus-circle me-1"></i><?php echo t('btn_add_customer', 'Add Customer'); ?>
                                             </button>
                                         </div>
                                         <div class="input-group input-group-sm input-group-merge customer-search-group" id="customerGroup_customerSearch">
-                                            <span class="input-group-text p-2 cursor-pointer party-search-icon" id="openCustomerSearchModal" style="background:#f0efff;border-color:#d9d8ff;color:#696cff;"><i class="icon-base bx bx-search"></i></span>
+                                            <span class="input-group-text p-2 cursor-pointer party-search-icon" id="openCustomerSearchModal" style="background:#f0efff;border-color:#d9d8ff;color:#696cff;"><i class="icon-base ph ph-magnifying-glass"></i></span>
                                             <select id="customerSearch" name="customerSearch" class="form-select form-select-sm"></select>
-                                            <span class="party-edit-icon" id="editCustomerBtn" title="Edit Customer"><i class="bx bx-edit"></i></span>
+                                            <span class="party-edit-icon" id="editCustomerBtn" title="Edit Customer"><i class="ph ph-note-pencil"></i></span>
                                         </div>
                                     <?php endif; ?>
                                 </div>
@@ -158,12 +158,12 @@ if ($isEdit) {
                                     <?php if ($isEdit && !$isDraftEdit): ?>
                                         <input type="hidden" name="transDate" value="<?php echo htmlspecialchars(format_datedisplay($InvData->TransDate, 'Y-m-d')); ?>" />
                                         <div class="input-group input-group-sm input-group-merge">
-                                            <span class="input-group-text bg-white"><i class="icon-base bx bx-calendar"></i></span>
+                                            <span class="input-group-text bg-white"><i class="icon-base ph ph-calendar"></i></span>
                                             <input type="text" class="form-control form-control-sm bg-white text-muted" style="cursor:default;" value="<?php echo htmlspecialchars(format_datedisplay($InvData->TransDate, $_fmt)); ?>" readonly tabindex="-1" />
                                         </div>
                                     <?php else: ?>
                                         <div class="input-group input-group-sm input-group-merge">
-                                            <span class="input-group-text bg-white"><i class="icon-base bx bx-calendar"></i></span>
+                                            <span class="input-group-text bg-white"><i class="icon-base ph ph-calendar"></i></span>
                                             <input type="text" class="form-control form-control-sm bg-white" id="transDate_disp" readonly="readonly" value="<?php echo $isEdit ? format_datedisplay($InvData->TransDate, $_fmt) : format_datedisplay(time(), $_fmt); ?>" required />
                                             <input type="hidden" id="transDate" name="transDate" value="<?php echo $isEdit ? htmlspecialchars(format_datedisplay($InvData->TransDate, 'Y-m-d')) : format_datedisplay(time(), 'Y-m-d'); ?>" />
                                         </div>
@@ -174,7 +174,7 @@ if ($isEdit) {
                                 <div class="col-auto" style="min-width:145px;">
                                     <label for="dueDate" class="trans-field-label"><?php echo t('lbl_due_date', 'Due Date'); ?></label>
                                     <div class="input-group input-group-sm input-group-merge">
-                                        <span class="input-group-text bg-white"><i class="icon-base bx bx-calendar"></i></span>
+                                        <span class="input-group-text bg-white"><i class="icon-base ph ph-calendar"></i></span>
                                         <input type="text" class="form-control form-control-sm bg-white" id="dueDate_disp" readonly="readonly" value="<?php echo ($isEdit && !empty($InvData->ValidityDate)) ? format_datedisplay($InvData->ValidityDate, $_fmt) : format_datedisplay(date('Y-m-d'), $_fmt); ?>" />
                                         <input type="hidden" id="dueDate" name="dueDate" value="<?php echo ($isEdit && !empty($InvData->ValidityDate)) ? htmlspecialchars(format_datedisplay($InvData->ValidityDate, 'Y-m-d')) : date('Y-m-d'); ?>" />
                                     </div>
@@ -190,7 +190,7 @@ if ($isEdit) {
 
                             </div>
 
-                            <div id="customerAddressBox" class="trans-addr-strip d-none"><i class="bx bx-map-pin"></i><span></span><button type="button" id="btnEditCustAddr" class="trans-addr-edit-btn" title="Edit billing address"><i class="bx bx-edit"></i></button></div>
+                            <div id="customerAddressBox" class="trans-addr-strip d-none"><i class="ph ph-map-pin"></i><span></span><button type="button" id="btnEditCustAddr" class="trans-addr-edit-btn" title="Edit billing address"><i class="ph ph-note-pencil"></i></button></div>
                             <hr class="mt-3"/>
 
                             <?php $this->load->view('transactions/partials/form_products_add', [

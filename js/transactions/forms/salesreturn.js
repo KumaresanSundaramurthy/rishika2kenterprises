@@ -172,7 +172,7 @@ $(function () {
                         '<td>' +
                             '<div class="fw-semibold' + (inCart ? ' text-muted' : '') + '" style="' + (inCart ? '' : 'color:#696cff;') + '">' + item.ProductName + '</div>' +
                             (item.PartNumber ? '<div class="small text-muted">Part#: ' + item.PartNumber + '</div>' : '') +
-                            (inCart ? '<div class="small text-success"><i class="bx bx-check-circle me-1"></i>Added to cart</div>' : '') +
+                            (inCart ? '<div class="small text-success"><i class="ph ph-check-circle me-1"></i>Added to cart</div>' : '') +
                         '</td>' +
                         '<td class="text-center">' + smartDecimal(item.RemainingQty) + ' ' + (item.PrimaryUnitName || '') + '</td>' +
                         '<td class="text-end">' + cur + ' ' + smartDecimal(item.UnitPrice, 2, true) + '</td>' +
@@ -268,7 +268,7 @@ $(function () {
                             .css('cursor', 'not-allowed')
                             .attr('title', t('tooltip_compliment_locked', 'Compliment locked (from invoice)'));
                         $chk.closest('label')
-                            .append('<i class="bx bx-lock-alt" style="font-size:var(--r2k-text-70);color:#adb5bd;"></i>');
+                            .append('<i class="ph ph-lock-simple" style="font-size:var(--r2k-text-70);color:#adb5bd;"></i>');
                         // Seed _priceBeforeCompliment from catalog price
                         if (typeof _priceBeforeCompliment !== 'undefined') {
                             _priceBeforeCompliment[parseInt(productData.id, 10)] = productData.catalogSellingPrice || 0;

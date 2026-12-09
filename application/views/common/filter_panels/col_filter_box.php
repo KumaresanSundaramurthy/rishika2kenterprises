@@ -10,7 +10,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
  *   'id'          => string   Unique DOM id for the box div  e.g. 'invPayStatusFilterBox'
  *   'triggerId'   => string   DOM id of the <a> icon that opens it  e.g. 'invPayStatusFilter'
  *   'title'       => string   Header label  e.g. 'Payment Status'
- *   'icon'        => string   Boxicons class for header  e.g. 'bx-wallet-alt'
+ *   'icon'        => string   Phosphor icon class for header  e.g. 'ph ph-funnel'
  *   'checkClass'  => string   CSS class applied to each checkbox  e.g. 'inv-pay-status-chk'
  *   'items'       => array    [ ['value' => '', 'label' => '', 'icon' => '', 'color' => ''] ]
  *
@@ -25,7 +25,7 @@ $cfg       = $ColFilterConfig ?? [];
 $boxId     = htmlspecialchars($cfg['id']                ?? 'colFilterBox');
 $triggerId = htmlspecialchars($cfg['triggerId']         ?? 'colFilterTrigger');
 $title     = htmlspecialchars($cfg['title']             ?? 'Filter');
-$icon      = htmlspecialchars($cfg['icon']              ?? 'bx-filter-alt');
+$icon      = htmlspecialchars($cfg['icon'] ?? 'ph ph-funnel');
 $chkClass  = htmlspecialchars($cfg['checkClass']        ?? 'col-filter-chk');
 $items     = $cfg['items']                              ?? [];
 $filterKey = $cfg['filterKey']                          ?? '';
@@ -36,7 +36,7 @@ $searchPh  = $cfg['searchPlaceholder']                  ?? ('Search ' . strtolow
     <!-- Header -->
     <div class="catg-filter-header">
         <span class="catg-filter-title">
-            <i class="bx <?php echo $icon; ?> me-1"></i><?php echo $title; ?>
+            <i class="<?php echo $icon; ?> me-1"></i><?php echo $title; ?>
         </span>
         <div class="d-flex align-items-center gap-2">
             <?php if (!empty($items)): ?>
@@ -54,7 +54,7 @@ $searchPh  = $cfg['searchPlaceholder']                  ?? ('Search ' . strtolow
             <input type="text" class="form-control form-control-sm tcf-search-input"
                    placeholder="Search <?php echo strtolower($title); ?>...">
             <button type="button" class="catg-search-clear" title="Clear" style="display:none;">
-                <i class="bx bx-x"></i>
+                <i class="ph ph-x"></i>
             </button>
         </div>
     </div>
@@ -84,16 +84,16 @@ $searchPh  = $cfg['searchPlaceholder']                  ?? ('Search ' . strtolow
     <!-- Footer -->
     <div class="catg-filter-footer">
         <button type="button" class="btn btn-primary btn-sm tcf-apply-btn">
-            <i class="bx bx-check me-1"></i>Apply
+            <i class="ph ph-check me-1"></i>Apply
         </button>
         <button type="button" class="btn btn-outline-secondary btn-sm tcf-reset-btn">
-            <i class="bx bx-reset me-1"></i>Reset
+            <i class="ph ph-arrow-counter-clockwise me-1"></i>Reset
         </button>
     </div>
 
     <?php else: ?>
     <div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted">
-        <i class="bx bx-info-circle fs-2 mb-2"></i>
+        <i class="ph ph-info fs-2 mb-2"></i>
         <span style="font-size:var(--r2k-text-md);">No items found</span>
     </div>
     <?php endif; ?>

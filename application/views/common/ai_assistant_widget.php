@@ -41,7 +41,7 @@ $_aiOrgName  = htmlspecialchars($JwtData->Org->OrgName ?? '', ENT_QUOTES, 'UTF-8
                 </div>
             </div>
             <button id="aiAssistantClose" type="button" class="ai-close-btn" aria-label="Close AI assistant">
-                <i class="bx bx-x"></i>
+                <i class="ph ph-x"></i>
             </button>
         </div>
 
@@ -69,7 +69,7 @@ $_aiOrgName  = htmlspecialchars($JwtData->Org->OrgName ?? '', ENT_QUOTES, 'UTF-8
                 autocomplete="off"
             ></textarea>
             <button id="aiSendBtn" type="button" class="ai-send-btn" aria-label="Send message" disabled>
-                <i class="bx bx-send"></i>
+                <i class="ph ph-paper-plane-tilt"></i>
             </button>
         </div>
 

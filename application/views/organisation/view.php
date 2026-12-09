@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <?php $this->load->view('common/header'); ?>
 
@@ -8,14 +8,8 @@
         <?php $this->load->view('common/menu_view'); ?>
 
         <div class="layout-page">
-            <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageIcon'        => 'bx-buildings',
-                    'pageIconBg'      => '#eff6ff',
-                    'pageIconColor'   => '#2563eb',
-                    'pageTitle'       => $PageTitle       ?? 'Organisation',
-                    'pageDescription' => $PageDescription ?? '',
-                ]); ?>
+            <div class="content-wrapper apex-content r2k-form-body">
+                <?php $this->load->view('common/apex/page_header'); ?>
 
                 <div class="container-xxl flex-grow-1 container-p-y pt-2">
 
@@ -69,7 +63,7 @@
                                         <input type="hidden" name="CountryISO2" value="IN" />
                                         <div class="org-country-frozen" title="Country is fixed and cannot be changed">
                                             <span class="org-country-code">🇮🇳 +91</span>
-                                            <i class="bx bx-lock-alt org-country-lock"></i>
+                                            <i class="ph ph-lock-simple org-country-lock"></i>
                                         </div>
                                         <input type="number" id="MobileNumber" name="MobileNumber" class="form-control" placeholder="9790 000 0000" value="<?php echo isset($EditOrgData->MobileNumber) ? $EditOrgData->MobileNumber : ''; ?>" maxLength="20" onkeypress="return (event.charCode !=8 && event.charCode ==0 || (event.charCode >= 48 && event.charCode <= 57))" oninput="this.value=this.value.slice(0,this.maxLength)" pattern="[0-9]*" />
                                     </div>
@@ -210,11 +204,11 @@
                                 <div class="d-flex align-items-center gap-2">
                                     <span class="fw-semibold small text-muted text-uppercase">Billing Address</span>
                                     <a href="javascript:void(0)" class="btn btn-sm btn-outline-warning" id="addBillingAddress">
-                                        <i class="bx bx-plus-circle"></i>
+                                        <i class="ph ph-plus-circle"></i>
                                     </a>
                                 </div>
                                 <button type="button" class="btn btn-sm btn-outline-secondary d-none" id="copyToShippingBtn">
-                                    <i class="bx bx-copy-alt me-1"></i>Copy to Shipping
+                                    <i class="ph ph-copy me-1"></i>Copy to Shipping
                                 </button>
                             </div>
                             <div id="appendBillingAddress"></div>
@@ -243,9 +237,9 @@
                                             ?>
                                         </div>
                                         <div class="d-flex gap-1 flex-shrink-0">
-                                            <button type="button" class="btn btn-sm btn-outline-primary" onclick="_openOrgShipModal(<?php echo $loop; ?>)" title="Edit"><i class="bx bx-edit-alt"></i></button>
+                                            <button type="button" class="btn btn-sm btn-outline-primary" onclick="_openOrgShipModal(<?php echo $loop; ?>)" title="Edit"><i class="ph ph-note-pencil"></i></button>
                                             <?php if (count($ShipOrgAddrList) > 1): ?>
-                                            <button type="button" class="btn btn-sm btn-outline-danger" onclick="_deleteOrgShip(<?php echo $loop; ?>)" title="Delete"><i class="bx bx-trash"></i></button>
+                                            <button type="button" class="btn btn-sm btn-outline-danger" onclick="_deleteOrgShip(<?php echo $loop; ?>)" title="Delete"><i class="ph ph-trash"></i></button>
                                             <?php endif; ?>
                                         </div>
                                     </div>
@@ -254,7 +248,7 @@
                             </div>
                             <div class="mt-3">
                                 <button type="button" class="btn btn-outline-warning btn-sm <?php echo count($ShipOrgAddrList ?? []) >= $MaxShippingAddr ? 'd-none' : ''; ?>" id="btnAddOrgShip">
-                                    <i class="bx bx-plus-circle me-1"></i>Add Shipping Address
+                                    <i class="ph ph-plus-circle me-1"></i>Add Shipping Address
                                 </button>
                             </div>
                         </div>
@@ -530,14 +524,14 @@ $(function() {
             if (loc) lines.push(loc);
             var txt = lines.map(function (l) { return '<div>' + $('<div>').text(l).html() + '</div>'; }).join('');
             var delBtn = canDel
-                ? '<button type="button" class="btn btn-sm btn-outline-danger" onclick="_deleteOrgShip(' + idx + ')" title="Delete"><i class="bx bx-trash"></i></button>'
+                ? '<button type="button" class="btn btn-sm btn-outline-danger" onclick="_deleteOrgShip(' + idx + ')" title="Delete"><i class="ph ph-trash"></i></button>'
                 : '';
             $c.append(
                 '<div class="col-md-4">' +
                   '<div class="org-ship-bg border rounded p-3 d-flex justify-content-between align-items-start gap-2 h-100">' +
                     '<div class="small lh-base">' + txt + '</div>' +
                     '<div class="d-flex gap-1 flex-shrink-0">' +
-                      '<button type="button" class="btn btn-sm btn-outline-primary" onclick="_openOrgShipModal(' + idx + ')" title="Edit"><i class="bx bx-edit-alt"></i></button>' +
+                      '<button type="button" class="btn btn-sm btn-outline-primary" onclick="_openOrgShipModal(' + idx + ')" title="Edit"><i class="ph ph-note-pencil"></i></button>' +
                       delBtn +
                     '</div>' +
                   '</div>' +

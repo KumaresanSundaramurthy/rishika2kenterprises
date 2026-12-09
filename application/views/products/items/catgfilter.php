@@ -2,7 +2,7 @@
 
 <!-- Header -->
 <div class="catg-filter-header">
-    <span class="catg-filter-title"><i class="bx bx-layer me-1"></i> Category Filter</span>
+    <span class="catg-filter-title"><i class="ph ph-stack me-1"></i> Category Filter</span>
     <div class="d-flex align-items-center gap-2">
         <?php if(sizeof($Categories) > 0): ?>
             <span class="badge"><?php echo count($Categories); ?></span>
@@ -16,7 +16,7 @@
     <!-- Search -->
     <div class="catg-filter-search-wrap">
         <div class="input-group input-group-sm">
-            <span class="input-group-text"><i class="bx bx-search"></i></span>
+            <span class="input-group-text"><i class="ph ph-magnifying-glass"></i></span>
             <input type="text" id="categorySearch" class="form-control" placeholder="Search categories...">
         </div>
     </div>
@@ -39,14 +39,14 @@
 
     <!-- Footer -->
     <div class="catg-filter-footer">
-        <button type="button" class="btn btn-primary" onclick="applyCategoryFilter()"><i class="bx bx-check me-1"></i>Apply</button>
-        <button type="button" class="btn btn-outline-secondary" onclick="resetCategoryFilter()"><i class="bx bx-reset me-1"></i>Reset</button>
+        <button type="button" class="btn btn-primary" onclick="applyCategoryFilter()"><i class="ph ph-check me-1"></i>Apply</button>
+        <button type="button" class="btn btn-outline-secondary" onclick="resetCategoryFilter()"><i class="ph ph-arrow-counter-clockwise me-1"></i>Reset</button>
     </div>
 
 <?php else: ?>
 
     <div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted">
-        <i class="bx bx-info-circle fs-2 mb-2"></i>
+        <i class="ph ph-info fs-2 mb-2"></i>
         <span style="font-size:var(--r2k-text-md);">No categories found</span>
     </div>
 

@@ -43,7 +43,7 @@
         var $footer = $('#caTblFooter');
 
         if (!rows || rows.length === 0) {
-            $tbody.html('<tr><td colspan="9"><div class="rpt-empty"><i class="bx bx-info-circle"></i><div class="rpt-empty-title">No overdue invoices</div><div style="font-size:var(--r2k-text-82)">All customers are up to date</div></div></td></tr>');
+            $tbody.html('<tr><td colspan="9"><div class="rpt-empty"><i class="ph ph-info"></i><div class="rpt-empty-title">No overdue invoices</div><div style="font-size:var(--r2k-text-82)">All customers are up to date</div></div></td></tr>');
             $tfoot.addClass('d-none');
             $footer.addClass('d-none');
             _updateStats(0, 0, 0, 0);

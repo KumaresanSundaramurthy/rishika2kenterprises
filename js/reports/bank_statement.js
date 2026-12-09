@@ -71,7 +71,7 @@
 
         if (!rows.length) {
             $tbody.html('<tr><td colspan="9">'
-                + '<div class="rpt-empty"><i class="bx bx-bank"></i>'
+                + '<div class="rpt-empty"><i class="ph ph-bank"></i>'
                 + '<div class="rpt-empty-title">No transactions found</div>'
                 + '<div>Try adjusting the date range or account filter</div></div></td></tr>');
             $tfoot.addClass('d-none');
@@ -99,12 +99,12 @@
             }
 
             var dirHtml = isIn
-                ? '<span class="bs-dir-in"><i class="bx bx-arrow-to-bottom"></i>In</span>'
-                : '<span class="bs-dir-out"><i class="bx bx-arrow-to-top"></i>Out</span>';
+                ? '<span class="bs-dir-in"><i class="ph ph-arrow-down"></i>In</span>'
+                : '<span class="bs-dir-out"><i class="ph ph-arrow-up"></i>Out</span>';
 
             var modeHtml = isCash
-                ? '<span class="pay-mode-chip pay-mode-cash"><i class="bx bx-wallet"></i>' + (r.PaymentMode || 'Cash') + '</span>'
-                : '<span class="pay-mode-chip"><i class="bx bx-credit-card"></i>' + (r.PaymentMode || '—') + '</span>';
+                ? '<span class="pay-mode-chip pay-mode-cash"><i class="ph ph-wallet"></i>' + (r.PaymentMode || 'Cash') + '</span>'
+                : '<span class="pay-mode-chip"><i class="ph ph-credit-card"></i>' + (r.PaymentMode || '—') + '</span>';
 
             var acctHtml = isCash ? '—' : (r.AccountName || '—');
             var refHtml  = r.ReferenceNo ? ('<span class="text-muted">' + r.ReferenceNo + '</span>') : '—';

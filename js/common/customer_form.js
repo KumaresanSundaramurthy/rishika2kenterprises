@@ -673,7 +673,7 @@
         $('#CustomerFormSaveBtn').prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span>Saving...');
 
         var onDone = function (response) {
-            $('#CustomerFormSaveBtn').prop('disabled', false).html('<i class="bx bx-check me-1"></i>Save');
+            $('#CustomerFormSaveBtn').prop('disabled', false).html('<i class="ph ph-check me-1"></i>Save');
             if (response.Error) {
                 if (response.FieldErrors && Object.keys(response.FieldErrors).length) {
                     _showFieldErrors(response.FieldErrors);

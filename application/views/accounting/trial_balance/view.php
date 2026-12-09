@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $this->load->view('common/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -6,13 +6,7 @@ $this->load->view('common/header'); ?>
         <?php $this->load->view('common/menu_view'); ?>
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => 'Trial Balance',
-                    'pageDescription' => 'Summary of all ledger account balances for a financial year',
-                    'pageIcon'        => 'bx-bar-chart-alt-2',
-                    'pageIconBg'      => '#ede9ff',
-                    'pageIconColor'   => '#7c3aed',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
 
                 <div class="container-xxl flex-grow-1">
 
@@ -28,12 +22,12 @@ $this->load->view('common/header'); ?>
                                 <div class="col-md-2">
                                     <button class="btn btn-primary btn-sm w-100" id="btnViewTB">
                                         <span class="spinner-border spinner-border-sm me-1 d-none" id="tbSpinner"></span>
-                                        <i class="bx bx-search me-1" id="tbIcon"></i>Generate
+                                        <i class="ph ph-magnifying-glass me-1" id="tbIcon"></i>Generate
                                     </button>
                                 </div>
                                 <div class="col-md-2">
                                     <button class="btn btn-outline-secondary btn-sm w-100 d-none" id="btnTBPrint">
-                                        <i class="bx bx-printer me-1"></i>Print
+                                        <i class="ph ph-printer me-1"></i>Print
                                     </button>
                                 </div>
                                 <div class="col-md-5 text-end" id="tbBalanceAlert" style="display:none!important;"></div>
@@ -82,7 +76,7 @@ $this->load->view('common/header'); ?>
 
                     <!-- ── Empty state ──────────────────────────────────── -->
                     <div id="tbEmptyState" class="text-center py-5">
-                        <i class="bx bx-bar-chart-alt-2 d-block mx-auto mb-3" style="font-size:4rem;color:#d0d0e8;"></i>
+                        <i class="ph ph-chart-bar d-block mx-auto mb-3" style="font-size:4rem;color:#d0d0e8;"></i>
                         <p class="text-muted" style="font-size:var(--r2k-text-88);">Select a financial year and click <strong>Generate</strong></p>
                     </div>
 
@@ -218,8 +212,8 @@ $this->load->view('common/header'); ?>
         html += '<tr class="' + (isBalanced ? 'table-success' : 'table-danger') + '">'
             + '<td colspan="10" class="text-center py-2" style="font-size:var(--r2k-text-82);font-weight:600;">';
         html += isBalanced
-            ? '<i class="bx bx-check-circle me-1 text-success"></i>Trial Balance is <strong>BALANCED</strong> — Total Debit equals Total Credit'
-            : '<i class="bx bx-error me-1 text-danger"></i>Trial Balance is <strong>UNBALANCED</strong> — Difference: ' + _tbFmtAlways(diff);
+            ? '<i class="ph ph-check-circle me-1 text-success"></i>Trial Balance is <strong>BALANCED</strong> — Total Debit equals Total Credit'
+            : '<i class="ph ph-warning me-1 text-danger"></i>Trial Balance is <strong>UNBALANCED</strong> — Difference: ' + _tbFmtAlways(diff);
         html += '</td></tr></tfoot></table>';
         return html;
     }
@@ -285,9 +279,9 @@ $this->load->view('common/header'); ?>
                 $('#tbStatDr').text(_fmt(r.GrandDebit));
                 $('#tbStatCr').text(_fmt(r.GrandCredit));
                 if (r.IsBalanced) {
-                    $('#tbStatStatus').html('<span class="text-success"><i class="bx bx-check-circle me-1"></i>Balanced</span>');
+                    $('#tbStatStatus').html('<span class="text-success"><i class="ph ph-check-circle me-1"></i>Balanced</span>');
                 } else {
-                    $('#tbStatStatus').html('<span class="text-danger"><i class="bx bx-error me-1"></i>Unbalanced</span>');
+                    $('#tbStatStatus').html('<span class="text-danger"><i class="ph ph-warning me-1"></i>Unbalanced</span>');
                 }
                 $('#tbStatsWrap').removeClass('d-none');
 

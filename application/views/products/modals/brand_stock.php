@@ -8,7 +8,7 @@
             <div class="modal-header bg-white border-bottom d-flex align-items-center justify-content-between px-3 py-3">
                 <div class="d-flex align-items-center gap-3">
                     <div class="modal-doc-icon bg-primary bg-opacity-10">
-                        <i class="bx bx-grid-alt text-primary modal-doc-icon-inner"></i>
+                        <i class="ph ph-grid-four text-primary modal-doc-icon-inner"></i>
                     </div>
                     <div class="min-w-0">
                         <h5 class="modal-title mb-0 fw-bold">Variant Stock</h5>
@@ -40,7 +40,7 @@
             <div class="modal-body p-0">
                 <div id="bsmList" class="bsm-list">
                     <div class="bsm-loading">
-                        <i class="bx bx-loader-alt bx-spin me-2"></i>Loading variant stock…
+                        <i class="ph ph-spinner-gap ph-spin me-2"></i>Loading variant stock…
                     </div>
                 </div>
             </div>

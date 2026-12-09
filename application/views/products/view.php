@@ -26,7 +26,7 @@
                 <!-- ── Stats Strip ───────────────────────────────────────────── -->
                 <div class="apex-stats-strip<?php echo ($ActiveTabData == 'group' || $ActiveTabData == 'pricelist' || $ActiveTabData == 'size') ? ' d-none' : ''; ?>" id="ProductStatsRow">
                     <div class="apex-stat-item" style="--stat-color:#059669;cursor:default;pointer-events:none">
-                        <div class="apex-stat-icon" style="background:#ecfdf5"><i class="bx bx-package" style="color:#059669"></i></div>
+                        <div class="apex-stat-icon" style="background:#ecfdf5"><i class="ph ph-package" style="color:#059669"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Total Products</div>
                             <div class="apex-stat-bottom">
@@ -40,7 +40,7 @@
                         </div>
                     </div>
                     <div class="apex-stat-item" style="--stat-color:#0ea5e9;cursor:default;pointer-events:none">
-                        <div class="apex-stat-icon" style="background:#e0f2fe"><i class="bx bx-rupee" style="color:#0ea5e9"></i></div>
+                        <div class="apex-stat-icon" style="background:#e0f2fe"><i class="ph ph-currency-inr" style="color:#0ea5e9"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Stock Value</div>
                             <div class="apex-stat-bottom">
@@ -50,7 +50,7 @@
                         </div>
                     </div>
                     <div class="apex-stat-item" style="--stat-color:#8b5cf6;cursor:default;pointer-events:none">
-                        <div class="apex-stat-icon" style="background:#ede9fe"><i class="bx bx-calendar-plus" style="color:#8b5cf6"></i></div>
+                        <div class="apex-stat-icon" style="background:#ede9fe"><i class="ph ph-calendar-plus" style="color:#8b5cf6"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Added</div>
                             <div class="apex-stat-bottom" style="gap:8px">
@@ -61,7 +61,7 @@
                         </div>
                     </div>
                     <div class="apex-stat-item" style="--stat-color:#ef4444;cursor:default;pointer-events:none">
-                        <div class="apex-stat-icon" style="background:#fee2e2"><i class="bx bx-error" style="color:#ef4444"></i></div>
+                        <div class="apex-stat-icon" style="background:#fee2e2"><i class="ph ph-warning-circle" style="color:#ef4444"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Low Stock</div>
                             <div class="apex-stat-bottom">
@@ -71,7 +71,7 @@
                         </div>
                     </div>
                     <div class="apex-stat-item" style="--stat-color:#64748b;cursor:default;pointer-events:none">
-                        <div class="apex-stat-icon" style="background:#f1f5f9"><i class="bx bx-block" style="color:#64748b"></i></div>
+                        <div class="apex-stat-icon" style="background:#f1f5f9"><i class="ph ph-prohibit" style="color:#64748b"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Not For Sale</div>
                             <div class="apex-stat-bottom">
@@ -90,41 +90,41 @@
                         <!-- Filter Row -->
                         <div class="apex-filter-row">
                             <div class="r2k-search-wrap<?php echo !empty($InitSearch) ? ' is-expanded r2k-search-active' : ''; ?>">
-                                <i class="bx bx-search r2k-si"></i>
+                                <i class="ph ph-magnifying-glass r2k-si"></i>
                                 <?php
                                 $searchPlaceholderMap = ['item' => 'Search items...', 'group' => 'Search groups...', 'pricelist' => 'Search price lists...', 'category' => 'Search categories...', 'brand' => 'Search brands...', 'size' => 'Search sizes...'];
                                 $searchPlaceholder = $searchPlaceholderMap[$ActiveTabData] ?? 'Search items...';
                                 ?>
                                 <input type="text" class="SearchDetails" id="SearchDetails" placeholder="<?php echo $searchPlaceholder; ?>" value="<?php echo htmlspecialchars($InitSearch ?? ''); ?>">
-                                <i class="bx bx-x r2k-clear<?php echo !empty($InitSearch) ? '' : ' d-none'; ?>" id="clearSearch"></i>
+                                <i class="ph ph-x r2k-clear<?php echo !empty($InitSearch) ? '' : ' d-none'; ?>" id="clearSearch"></i>
                             </div>
-                            <a href="javascript:void(0);" id="productTypeFilter" class="apex-filter-btn <?php echo $ActiveTabData == 'item' ? '' : 'd-none'; ?>" title="Filter by Product Type"><i class="bx bx-box me-1"></i>Type</a>
-                            <a href="javascript:void(0);" id="statusFilter" class="apex-filter-btn <?php echo ($ActiveTabData == 'item' || $ActiveTabData == 'group') ? '' : 'd-none'; ?>" title="Filter by Status"><i class="bx bx-transfer me-1"></i>Status</a>
-                            <a href="javascript:void(0);" id="taxFilter" class="apex-filter-btn <?php echo ($ActiveTabData == 'item' || $ActiveTabData == 'group') ? '' : 'd-none'; ?>" title="Filter by Tax"><i class="bx bx-receipt me-1"></i>Tax</a>
-                            <a href="javascript:void(0);" id="categoryFilter" class="apex-filter-btn <?php echo $ActiveTabData == 'item' ? '' : 'd-none'; ?>" title="Filter by Category"><i class="bx bx-layer me-1"></i>Category</a>
-                            <a href="javascript:void(0);" id="plStatusFilter" class="apex-filter-btn <?php echo $ActiveTabData == 'pricelist' ? '' : 'd-none'; ?>" title="Filter by Status"><i class="bx bx-transfer me-1"></i>Status</a>
-                            <a href="javascript:void(0);" id="plAssignedToFilter" class="apex-filter-btn <?php echo $ActiveTabData == 'pricelist' ? '' : 'd-none'; ?>" title="Filter by Assigned To"><i class="bx bx-group me-1"></i>Assigned To</a>
-                            <a href="javascript:void(0);" id="plScopeFilter" class="apex-filter-btn <?php echo $ActiveTabData == 'pricelist' ? '' : 'd-none'; ?>" title="Filter by Scope"><i class="bx bx-list-ul me-1"></i>Scope</a>
-                            <a href="javascript:void(0);" id="productCatgFilter" class="apex-filter-btn <?php echo $ActiveTabData == 'category' ? '' : 'd-none'; ?>" title="Filter by Product"><i class="bx bx-package me-1"></i>Product</a>
-                            <a href="javascript:void(0);" id="brandProductFilter" class="apex-filter-btn <?php echo $ActiveTabData == 'brand' ? '' : 'd-none'; ?>" title="Filter by Product"><i class="bx bx-package me-1"></i>Product</a>
+                            <a href="javascript:void(0);" id="productTypeFilter" class="apex-filter-btn <?php echo $ActiveTabData == 'item' ? '' : 'd-none'; ?>" title="Filter by Product Type"><i class="ph ph-cube me-1"></i>Type</a>
+                            <a href="javascript:void(0);" id="statusFilter" class="apex-filter-btn <?php echo ($ActiveTabData == 'item' || $ActiveTabData == 'group') ? '' : 'd-none'; ?>" title="Filter by Status"><i class="ph ph-arrows-left-right me-1"></i>Status</a>
+                            <a href="javascript:void(0);" id="taxFilter" class="apex-filter-btn <?php echo ($ActiveTabData == 'item' || $ActiveTabData == 'group') ? '' : 'd-none'; ?>" title="Filter by Tax"><i class="ph ph-receipt me-1"></i>Tax</a>
+                            <a href="javascript:void(0);" id="categoryFilter" class="apex-filter-btn <?php echo $ActiveTabData == 'item' ? '' : 'd-none'; ?>" title="Filter by Category"><i class="ph ph-stack me-1"></i>Category</a>
+                            <a href="javascript:void(0);" id="plStatusFilter" class="apex-filter-btn <?php echo $ActiveTabData == 'pricelist' ? '' : 'd-none'; ?>" title="Filter by Status"><i class="ph ph-arrows-left-right me-1"></i>Status</a>
+                            <a href="javascript:void(0);" id="plAssignedToFilter" class="apex-filter-btn <?php echo $ActiveTabData == 'pricelist' ? '' : 'd-none'; ?>" title="Filter by Assigned To"><i class="ph ph-users me-1"></i>Assigned To</a>
+                            <a href="javascript:void(0);" id="plScopeFilter" class="apex-filter-btn <?php echo $ActiveTabData == 'pricelist' ? '' : 'd-none'; ?>" title="Filter by Scope"><i class="ph ph-list-bullets me-1"></i>Scope</a>
+                            <a href="javascript:void(0);" id="productCatgFilter" class="apex-filter-btn <?php echo $ActiveTabData == 'category' ? '' : 'd-none'; ?>" title="Filter by Product"><i class="ph ph-package me-1"></i>Product</a>
+                            <a href="javascript:void(0);" id="brandProductFilter" class="apex-filter-btn <?php echo $ActiveTabData == 'brand' ? '' : 'd-none'; ?>" title="Filter by Product"><i class="ph ph-package me-1"></i>Product</a>
                             <?php if (is_array($OrgUsers) && count($OrgUsers) > 1): ?>
-                            <a href="javascript:void(0);" id="lastUpdatedFilter" class="apex-filter-btn" title="Filter by Last Updated"><i class="bx bx-user me-1"></i>Last Updated</a>
+                            <a href="javascript:void(0);" id="lastUpdatedFilter" class="apex-filter-btn" title="Filter by Last Updated"><i class="ph ph-user me-1"></i>Last Updated</a>
                             <?php endif; ?>
                             <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" class="apex-filter-btn PageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('page_refresh', 'Page Refresh'); ?>"><i class="bx bx-refresh"></i></a>
-                            <a href="javascript:void(0);" class="apex-filter-btn <?php echo ($ActiveTabData == 'item' || $ActiveTabData == 'group') ? '' : 'd-none'; ?>" id="btnSyncProductsCache" title="Sync Items Cache"><i class="bx bx-planet"></i></a>
-                            <a href="javascript:void(0);" class="apex-filter-btn <?php echo $ActiveTabData == 'category' ? '' : 'd-none'; ?>" id="btnSyncCategoriesCache" title="Sync Categories Cache"><i class="bx bx-planet"></i></a>
-                            <a href="javascript:void(0);" class="apex-filter-btn <?php echo $ActiveTabData == 'pricelist' ? '' : 'd-none'; ?>" id="btnSyncPriceListCache" title="Sync Price List Cache"><i class="bx bx-planet"></i></a>
-                            <a href="javascript:void(0);" class="apex-filter-btn <?php echo $ActiveTabData == 'brand' ? '' : 'd-none'; ?>" id="btnSyncBrandsCache" title="Sync Brands Cache"><i class="bx bx-planet"></i></a>
-                            <a href="javascript:void(0);" class="apex-filter-btn <?php echo $ActiveTabData == 'size' ? '' : 'd-none'; ?>" id="btnSyncSizesCache" title="Sync Sizes Cache"><i class="bx bx-planet"></i></a>
+                            <a href="javascript:void(0);" class="apex-filter-btn PageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('page_refresh', 'Page Refresh'); ?>"><i class="ph ph-arrows-clockwise"></i></a>
+                            <a href="javascript:void(0);" class="apex-filter-btn <?php echo ($ActiveTabData == 'item' || $ActiveTabData == 'group') ? '' : 'd-none'; ?>" id="btnSyncProductsCache" title="Sync Items Cache"><i class="ph ph-cloud-arrow-up"></i></a>
+                            <a href="javascript:void(0);" class="apex-filter-btn <?php echo $ActiveTabData == 'category' ? '' : 'd-none'; ?>" id="btnSyncCategoriesCache" title="Sync Categories Cache"><i class="ph ph-cloud-arrow-up"></i></a>
+                            <a href="javascript:void(0);" class="apex-filter-btn <?php echo $ActiveTabData == 'pricelist' ? '' : 'd-none'; ?>" id="btnSyncPriceListCache" title="Sync Price List Cache"><i class="ph ph-cloud-arrow-up"></i></a>
+                            <a href="javascript:void(0);" class="apex-filter-btn <?php echo $ActiveTabData == 'brand' ? '' : 'd-none'; ?>" id="btnSyncBrandsCache" title="Sync Brands Cache"><i class="ph ph-cloud-arrow-up"></i></a>
+                            <a href="javascript:void(0);" class="apex-filter-btn <?php echo $ActiveTabData == 'size' ? '' : 'd-none'; ?>" id="btnSyncSizesCache" title="Sync Sizes Cache"><i class="ph ph-cloud-arrow-up"></i></a>
                             <?php if (($RoleModuleActions['delete'] ?? 1) != 0): ?>
                             <div class="btn-group d-none" id="ActionsDD-Div">
                                 <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="actionsDropdown" data-bs-toggle="dropdown" aria-expanded="false" title="<?php echo t('lbl_actions', 'Actions'); ?>">
-                                    <i class="bx bx-menu"></i>
+                                    <i class="ph ph-dots-three-vertical"></i>
                                 </button>
                                 <ul class="dropdown-menu dropdown-menu-end r2k-export-menu r2k-actions-menu" aria-labelledby="actionsDropdown">
                                     <li class="d-none" id="DeleteOption">
-                                        <a class="dropdown-item text-danger" href="javascript:void(0);" id="btnDelete"><i class="bx bx-trash me-2"></i><?php echo t('delete', 'Delete'); ?></a>
+                                        <a class="dropdown-item text-danger" href="javascript:void(0);" id="btnDelete"><i class="ph ph-trash me-2"></i><?php echo t('delete', 'Delete'); ?></a>
                                     </li>
                                 </ul>
                             </div>
@@ -133,13 +133,13 @@
                             <?php $this->load->view('common/partials/export_btn'); ?>
                             <?php endif; ?>
                             <?php if (($RoleModuleActions['create'] ?? 1) != 0): ?>
-                            <a href="javascript:void(0);" class="btn btn-primary btn-sm addItem <?php echo $ActiveTabData == 'item' ? '' : 'd-none'; ?>" id="NewItem" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_item', 'Create Item'); ?>"><i class="bx bx-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
+                            <a href="javascript:void(0);" class="btn btn-primary btn-sm addItem <?php echo $ActiveTabData == 'item' ? '' : 'd-none'; ?>" id="NewItem" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_item', 'Create Item'); ?>"><i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
                             <?php endif; ?>
-                            <a href="javascript:void(0);" class="btn btn-primary btn-sm <?php echo $ActiveTabData == 'group' ? '' : 'd-none'; ?>" id="NewComboItem" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_item_group', 'Create Group'); ?>"><i class="bx bx-git-merge me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
-                            <a href="javascript:void(0);" class="btn btn-primary btn-sm <?php echo $ActiveTabData == 'pricelist' ? '' : 'd-none'; ?>" id="NewPriceList" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_price_list', 'Create Price List'); ?>"><i class="bx bx-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
-                            <a href="javascript:void(0);" class="btn btn-primary btn-sm addCategory <?php echo $ActiveTabData == 'category' ? '' : 'd-none'; ?>" id="NewCategory" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_category', 'Create Category'); ?>"><i class="bx bx-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
-                            <a href="javascript:void(0);" class="btn btn-primary btn-sm addBrand <?php echo $ActiveTabData == 'brand' ? '' : 'd-none'; ?>" id="NewBrand" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_brand', 'Create Brand'); ?>"><i class="bx bx-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
-                            <a href="javascript:void(0);" class="btn btn-primary btn-sm addSize <?php echo $ActiveTabData == 'size' ? '' : 'd-none'; ?>" id="NewSize" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Create Size"><i class="bx bx-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
+                            <a href="javascript:void(0);" class="btn btn-primary btn-sm <?php echo $ActiveTabData == 'group' ? '' : 'd-none'; ?>" id="NewComboItem" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_item_group', 'Create Group'); ?>"><i class="ph ph-git-merge me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
+                            <a href="javascript:void(0);" class="btn btn-primary btn-sm <?php echo $ActiveTabData == 'pricelist' ? '' : 'd-none'; ?>" id="NewPriceList" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_price_list', 'Create Price List'); ?>"><i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
+                            <a href="javascript:void(0);" class="btn btn-primary btn-sm addCategory <?php echo $ActiveTabData == 'category' ? '' : 'd-none'; ?>" id="NewCategory" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_category', 'Create Category'); ?>"><i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
+                            <a href="javascript:void(0);" class="btn btn-primary btn-sm addBrand <?php echo $ActiveTabData == 'brand' ? '' : 'd-none'; ?>" id="NewBrand" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_brand', 'Create Brand'); ?>"><i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
+                            <a href="javascript:void(0);" class="btn btn-primary btn-sm addSize <?php echo $ActiveTabData == 'size' ? '' : 'd-none'; ?>" id="NewSize" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Create Size"><i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
                         </div>
 
                         <!-- Tabs Row -->
@@ -148,7 +148,7 @@
                                 <?php if (empty($RoleTabs) || ($RoleTabs['items'] ?? 0) == 1): ?>
                                 <li class="nav-item">
                                     <a class="nav-link <?php echo $ActiveTabData == 'item' ? 'active' : ''; ?> TabPane" data-id="Item" data-status="Item" data-url-tab="items" role="tab" data-bs-toggle="tab" data-bs-target="#NavItemPage" href="javascript:void(0);">
-                                        <i class="bx bx-package me-1"></i> Items
+                                        <i class="ph ph-package me-1"></i> Items
                                         <span class="trans-tab-count d-none" id="productTotalCount"></span>
                                     </a>
                                 </li>
@@ -156,7 +156,7 @@
                                 <?php if (empty($RoleTabs) || ($RoleTabs['groups'] ?? 0) == 1): ?>
                                 <li class="nav-item">
                                     <a class="nav-link <?php echo $ActiveTabData == 'group' ? 'active' : ''; ?> TabPane" data-id="Groups" data-status="Groups" data-url-tab="groups" role="tab" data-bs-toggle="tab" data-bs-target="#NavGroupsPage" href="javascript:void(0);">
-                                        <i class="bx bx-git-merge me-1"></i> Groups
+                                        <i class="ph ph-git-merge me-1"></i> Groups
                                         <span class="trans-tab-count d-none" id="groupTotalCount"></span>
                                     </a>
                                 </li>
@@ -164,7 +164,7 @@
                                 <?php if (empty($RoleTabs) || ($RoleTabs['pricelists'] ?? 0) == 1): ?>
                                 <li class="nav-item">
                                     <a class="nav-link <?php echo $ActiveTabData == 'pricelist' ? 'active' : ''; ?> TabPane" data-id="PriceLists" data-status="PriceLists" data-url-tab="pricelists" role="tab" data-bs-toggle="tab" data-bs-target="#NavPriceListPage" href="javascript:void(0);">
-                                        <i class="bx bx-purchase-tag me-1"></i> Price Lists
+                                        <i class="ph ph-tag me-1"></i> Price Lists
                                         <span class="trans-tab-count d-none" id="priceListTotalCount"></span>
                                     </a>
                                 </li>
@@ -172,7 +172,7 @@
                                 <?php if (empty($RoleTabs) || ($RoleTabs['categories'] ?? 0) == 1): ?>
                                 <li class="nav-item">
                                     <a class="nav-link <?php echo $ActiveTabData == 'category' ? 'active' : ''; ?> TabPane" data-id="Categories" data-status="Categories" data-url-tab="categories" role="tab" data-bs-toggle="tab" data-bs-target="#NavCategoriesPage" href="javascript:void(0);">
-                                        <i class="bx bx-layer me-1"></i> Categories
+                                        <i class="ph ph-stack me-1"></i> Categories
                                         <span class="trans-tab-count d-none" id="categoryTotalCount"></span>
                                     </a>
                                 </li>
@@ -180,7 +180,7 @@
                                 <?php if (empty($RoleTabs) || ($RoleTabs['brands'] ?? 0) == 1): ?>
                                 <li class="nav-item">
                                     <a class="nav-link <?php echo $ActiveTabData == 'brand' ? 'active' : ''; ?> TabPane" data-id="Brands" data-status="Brands" data-url-tab="brands" role="tab" data-bs-toggle="tab" data-bs-target="#NavBrandsPage" href="javascript:void(0);">
-                                        <i class="bx bx-purchase-tag me-1"></i> Brands
+                                        <i class="ph ph-tag me-1"></i> Brands
                                         <span class="trans-tab-count d-none" id="brandTotalCount"></span>
                                     </a>
                                 </li>
@@ -188,7 +188,7 @@
                                 <?php if (empty($RoleTabs) || ($RoleTabs['sizes'] ?? 0) == 1): ?>
                                 <li class="nav-item">
                                     <a class="nav-link <?php echo $ActiveTabData == 'size' ? 'active' : ''; ?> TabPane" data-id="Sizes" data-status="Sizes" data-url-tab="sizes" role="tab" data-bs-toggle="tab" data-bs-target="#NavSizesPage" href="javascript:void(0);">
-                                        <i class="bx bx-ruler me-1"></i> Sizes
+                                        <i class="ph ph-ruler me-1"></i> Sizes
                                         <span class="trans-tab-count d-none" id="sizeTotalCount"></span>
                                     </a>
                                 </li>
@@ -218,18 +218,18 @@
                                                         </th>
                                                         <th class="table-serialno <?php echo $JwtData->GenSettings->SerialNoDisplay == 1 ? '' : 'd-none'; ?>"><?php echo t('col_sno', 'S.No'); ?></th>
                                                         <th class="name-sortable position-relative" id="sortName" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                                            <span class="sort-label cursor-pointer"><?php echo t('col_item', 'Item'); ?> <i class="bx bx-sort-alt-2 sort-icon ms-1"></i></span>
+                                                            <span class="sort-label cursor-pointer"><?php echo t('col_item', 'Item'); ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></span>
                                                         </th>
                                                         <th class="col-sortable cursor-pointer position-relative" data-filterkey="StatusSorting" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                                            <?php echo t('col_status', 'Status'); ?> <i class="bx bx-sort-alt-2 sort-icon ms-1"></i>
+                                                            <?php echo t('col_status', 'Status'); ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i>
                                                         </th>
                                                         <th class="col-sortable cursor-pointer position-relative" data-filterkey="CategorySorting" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                                            <?php echo t('col_category', 'Category'); ?> <i class="bx bx-sort-alt-2 sort-icon ms-1"></i>
+                                                            <?php echo t('col_category', 'Category'); ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i>
                                                         </th>
-                                                        <th class="col-sortable cursor-pointer" data-filterkey="QtySorting" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo t('col_qty', 'Qty'); ?> <i class="bx bx-sort-alt-2 sort-icon ms-1"></i></th>
-                                                        <th class="col-sortable cursor-pointer" data-filterkey="MRPSorting" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo t('col_mrp', 'MRP'); ?> <i class="bx bx-sort-alt-2 sort-icon ms-1"></i></th>
-                                                        <th class="col-sortable cursor-pointer" data-filterkey="SellingPriceSorting" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo t('col_selling_price', 'Selling Price'); ?> <i class="bx bx-sort-alt-2 sort-icon ms-1"></i></th>
-                                                        <th class="col-sortable cursor-pointer" data-filterkey="PurchasePriceSorting" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo t('col_purchase_price', 'Purchase Price'); ?> <i class="bx bx-sort-alt-2 sort-icon ms-1"></i></th>
+                                                        <th class="col-sortable cursor-pointer" data-filterkey="QtySorting" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo t('col_qty', 'Qty'); ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></th>
+                                                        <th class="col-sortable cursor-pointer" data-filterkey="MRPSorting" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo t('col_mrp', 'MRP'); ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></th>
+                                                        <th class="col-sortable cursor-pointer" data-filterkey="SellingPriceSorting" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo t('col_selling_price', 'Selling Price'); ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></th>
+                                                        <th class="col-sortable cursor-pointer" data-filterkey="PurchasePriceSorting" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo t('col_purchase_price', 'Purchase Price'); ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></th>
                                                         <th><?php echo t('col_last_updated', 'Last Updated'); ?></th>
                                                         <th class="text-center"><?php echo t('col_actions', 'Actions'); ?></th>
                                                     </tr>
@@ -254,17 +254,17 @@
                                                         </th>
                                                         <th class="table-serialno <?php echo $JwtData->GenSettings->SerialNoDisplay == 1 ? '' : 'd-none'; ?>"><?php echo t('col_sno', 'S.No'); ?></th>
                                                         <th class="name-sortable position-relative" id="sortGroupName" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                                            <span class="sort-label cursor-pointer"><?php echo t('col_item', 'Item'); ?> <i class="bx bx-sort-alt-2 sort-icon ms-1"></i></span>
+                                                            <span class="sort-label cursor-pointer"><?php echo t('col_item', 'Item'); ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></span>
                                                         </th>
                                                         <th class="col-sortable cursor-pointer position-relative" data-filterkey="StatusSorting" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                                            <?php echo t('col_status', 'Status'); ?> <i class="bx bx-sort-alt-2 sort-icon ms-1"></i>
+                                                            <?php echo t('col_status', 'Status'); ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i>
                                                         </th>
                                                         <th><?php echo t('col_unit', 'Unit'); ?></th>
                                                         <th class="col-sortable cursor-pointer position-relative" data-filterkey="MRPSorting" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                                            <?php echo t('col_mrp', 'MRP'); ?> <i class="bx bx-sort-alt-2 sort-icon ms-1"></i>
+                                                            <?php echo t('col_mrp', 'MRP'); ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i>
                                                         </th>
                                                         <th class="col-sortable cursor-pointer position-relative" data-filterkey="SellingPriceSorting" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                                            <?php echo t('col_selling_price', 'Selling Price'); ?> <i class="bx bx-sort-alt-2 sort-icon ms-1"></i>
+                                                            <?php echo t('col_selling_price', 'Selling Price'); ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i>
                                                         </th>
                                                         <th><?php echo t('col_last_updated', 'Last Updated'); ?></th>
                                                         <th class="text-center"><?php echo t('col_actions', 'Actions'); ?></th>
@@ -290,14 +290,14 @@
                                                         </th>
                                                         <th class="table-serialno <?php echo $JwtData->GenSettings->SerialNoDisplay == 1 ? '' : 'd-none'; ?>"><?php echo t('col_sno', 'S.No'); ?></th>
                                                         <th class="name-sortable position-relative" id="sortPLName" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                                            <span class="sort-label cursor-pointer"><?php echo t('col_name', 'Name'); ?> <i class="bx bx-sort-alt-2 sort-icon ms-1"></i></span>
+                                                            <span class="sort-label cursor-pointer"><?php echo t('col_name', 'Name'); ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></span>
                                                         </th>
                                                         <th><?php echo t('col_applies_to', 'Applies To'); ?></th>
                                                         <th><?php echo t('col_discount_type', 'Discount Type'); ?></th>
                                                         <th><?php echo t('col_valid_from', 'Valid From'); ?></th>
                                                         <th><?php echo t('col_valid_to', 'Valid To'); ?></th>
                                                         <th class="col-sortable cursor-pointer position-relative" data-filterkey="StatusSorting" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                                            <?php echo t('col_status', 'Status'); ?> <i class="bx bx-sort-alt-2 sort-icon ms-1"></i>
+                                                            <?php echo t('col_status', 'Status'); ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i>
                                                         </th>
                                                         <th><?php echo t('col_last_updated', 'Last Updated'); ?></th>
                                                         <th class="text-center"><?php echo t('col_actions', 'Actions'); ?></th>
@@ -323,7 +323,7 @@
                                                         </th>
                                                         <th class="table-serialno <?php echo $JwtData->GenSettings->SerialNoDisplay == 1 ? '' : 'd-none'; ?>"><?php echo t('col_sno', 'S.No'); ?></th>
                                                         <th class="name-sortable position-relative" id="sortCatgName" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                                            <span class="sort-label cursor-pointer"><?php echo t('col_name', 'Name'); ?> <i class="bx bx-sort-alt-2 sort-icon ms-1"></i></span>
+                                                            <span class="sort-label cursor-pointer"><?php echo t('col_name', 'Name'); ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></span>
                                                         </th>
                                                         <th><?php echo t('col_products', 'Products'); ?></th>
                                                         <th><?php echo t('col_last_updated', 'Last Updated'); ?></th>
@@ -350,7 +350,7 @@
                                                         </th>
                                                         <th class="table-serialno <?php echo $JwtData->GenSettings->SerialNoDisplay == 1 ? '' : 'd-none'; ?>"><?php echo t('col_sno', 'S.No'); ?></th>
                                                         <th class="name-sortable position-relative" id="sortBrandName" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                                            <span class="sort-label cursor-pointer"><?php echo t('col_name', 'Name'); ?> <i class="bx bx-sort-alt-2 sort-icon ms-1"></i></span>
+                                                            <span class="sort-label cursor-pointer"><?php echo t('col_name', 'Name'); ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></span>
                                                         </th>
                                                         <th><?php echo t('col_products', 'Products'); ?></th>
                                                         <th><?php echo t('col_last_updated', 'Last Updated'); ?></th>
@@ -377,7 +377,7 @@
                                                         </th>
                                                         <th class="table-serialno <?php echo $JwtData->GenSettings->SerialNoDisplay == 1 ? '' : 'd-none'; ?>"><?php echo t('col_sno', 'S.No'); ?></th>
                                                         <th class="name-sortable position-relative" id="sortSizeName" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                                            <span class="sort-label cursor-pointer"><?php echo t('col_name', 'Name'); ?> <i class="bx bx-sort-alt-2 sort-icon ms-1"></i></span>
+                                                            <span class="sort-label cursor-pointer"><?php echo t('col_name', 'Name'); ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></span>
                                                         </th>
                                                         <th>Dimensions</th>
                                                         <th><?php echo t('col_products', 'Products'); ?></th>
@@ -446,7 +446,7 @@
         'id'         => 'productTypeFilterBox',
         'triggerId'  => 'productTypeFilter',
         'title'      => 'Product Type',
-        'icon'       => 'bx-box',
+        'icon'       => 'ph ph-cube',
         'filterKey'  => 'ProductType',
         'checkClass' => 'ptype-checkbox',
         'items'      => [
@@ -460,7 +460,7 @@
         'id'         => 'statusFilterBox',
         'triggerId'  => 'statusFilter',
         'title'      => 'Status',
-        'icon'       => 'bx-transfer',
+        'icon'       => 'ph ph-arrows-left-right',
         'filterKey'  => 'StatusFilter',
         'checkClass' => 'status-checkbox',
         'items'      => [
@@ -475,7 +475,7 @@
         'id'         => 'taxFilterBox',
         'triggerId'  => 'taxFilter',
         'title'      => 'Tax',
-        'icon'       => 'bx-receipt',
+        'icon'       => 'ph ph-receipt',
         'filterKey'  => 'Tax',
         'checkClass' => 'tax-checkbox',
         'items'      => [],
@@ -494,7 +494,7 @@
         'id'         => 'plStatusFilterBox',
         'triggerId'  => 'plStatusFilter',
         'title'      => 'Status',
-        'icon'       => 'bx-transfer',
+        'icon'       => 'ph ph-arrows-left-right',
         'filterKey'  => 'StatusFilter',
         'checkClass' => 'pl-status-checkbox',
         'items'      => [
@@ -508,7 +508,7 @@
         'id'         => 'plAssignedToFilterBox',
         'triggerId'  => 'plAssignedToFilter',
         'title'      => 'Assigned To',
-        'icon'       => 'bx-group',
+        'icon'       => 'ph ph-users',
         'filterKey'  => 'AssignedToFilter',
         'checkClass' => 'pl-assignedto-checkbox',
         'items'      => [
@@ -523,7 +523,7 @@
         'id'         => 'plScopeFilterBox',
         'triggerId'  => 'plScopeFilter',
         'title'      => 'Scope',
-        'icon'       => 'bx-list-ul',
+        'icon'       => 'ph ph-list-bullets',
         'filterKey'  => 'ScopeFilter',
         'checkClass' => 'pl-scope-checkbox',
         'items'      => [
@@ -539,7 +539,7 @@
         'id'         => 'productCatgFilterBox',
         'triggerId'  => 'productCatgFilter',
         'title'      => 'Product',
-        'icon'       => 'bx-package',
+        'icon'       => 'ph ph-package',
         'filterKey'  => 'ProductFilter',
         'checkClass' => 'prod-catg-chk',
         'items'      => [],
@@ -552,7 +552,7 @@
         'id'         => 'brandProductFilterBox',
         'triggerId'  => 'brandProductFilter',
         'title'      => 'Product',
-        'icon'       => 'bx-package',
+        'icon'       => 'ph ph-package',
         'filterKey'  => 'ProductFilter',
         'checkClass' => 'brand-prod-chk',
         'items'      => [],
@@ -694,7 +694,7 @@ $(function() {
             Filter = {};
             // Reset all sort visual states
             sortState = 0; catgSortState = 0; brandSortState = 0; sizeSortState = 0; groupSortState = 0; plNameSortState = 0; colSortStates = {};
-            $('.name-sortable .sort-icon, .col-sortable .sort-icon').removeClass('bx-sort-up bx-sort-down text-primary').addClass('bx-sort-alt-2');
+            $('.name-sortable .sort-icon, .col-sortable .sort-icon').removeClass('ph-arrow-up ph-arrow-down text-primary').addClass('ph-arrows-down-up');
             $('.name-sortable, .col-sortable').removeClass('col-active').attr('data-bs-title', 'Click for ascending order');
             $('.mp-filterbox').hide();
             $('#categoryFilter, #productTypeFilter, #statusFilter, #taxFilter').removeClass('text-primary');
@@ -925,17 +925,17 @@ $(function() {
             defFieldName = '#sortSizeName';
         }
         const icon = $(this).find('.sort-icon');
-        icon.removeClass('bx-sort-alt-2 bx-sort-up bx-sort-down text-primary');
+        icon.removeClass('ph-arrows-down-up ph-arrow-up ph-arrow-down text-primary');
         if (defSortState == 1) {
-            icon.addClass('bx-sort-up text-primary');
+            icon.addClass('ph-arrow-up text-primary');
             $(this).attr('data-bs-title', 'Click for descending order');
             Filter['NameSorting'] = 1;
         } else if (defSortState === 2) {
-            icon.addClass('bx-sort-down text-primary');
+            icon.addClass('ph-arrow-down text-primary');
             $(this).attr('data-bs-title', 'Click to remove sorting');
             Filter['NameSorting'] = 2;
         } else {
-            icon.addClass('bx-sort-alt-2');
+            icon.addClass('ph-arrows-down-up');
             $(this).attr('data-bs-title', 'Click for ascending order');
             delete Filter['NameSorting'];
         }
@@ -955,17 +955,17 @@ $(function() {
         colSortStates[filterKey] = ((colSortStates[filterKey] || 0) + 1) % 3;
         const state = colSortStates[filterKey];
         const icon = $(this).find('.sort-icon');
-        icon.removeClass('bx-sort-alt-2 bx-sort-up bx-sort-down text-primary');
+        icon.removeClass('ph-arrows-down-up ph-arrow-up ph-arrow-down text-primary');
         if (state === 1) {
-            icon.addClass('bx-sort-up text-primary');
+            icon.addClass('ph-arrow-up text-primary');
             $(this).attr('data-bs-title', 'Click for descending order');
             Filter[filterKey] = 1;
         } else if (state === 2) {
-            icon.addClass('bx-sort-down text-primary');
+            icon.addClass('ph-arrow-down text-primary');
             $(this).attr('data-bs-title', 'Click to remove sorting');
             Filter[filterKey] = 2;
         } else {
-            icon.addClass('bx-sort-alt-2');
+            icon.addClass('ph-arrows-down-up');
             $(this).attr('data-bs-title', 'Click for ascending order');
             delete Filter[filterKey];
         }
@@ -1084,7 +1084,7 @@ $(function() {
         var uid       = $(this).data('uid');
         var newStatus = $(this).data('newstatus');
         var label     = newStatus == 1 ? 'Active' : 'In-Active';
-        var icon      = newStatus == 1 ? 'bx-check-circle' : 'bx-x-circle';
+        var icon      = newStatus == 1 ? 'ph ph-check-circle' : 'ph ph-x-circle';
         var color     = newStatus == 1 ? '#198754' : '#dc3545';
         Swal.fire({
             title: 'Change Status?',
@@ -1788,7 +1788,7 @@ $(function() {
     $('#btnSyncSizesCache').click(function(e) {
         e.preventDefault();
         var $icon = $(this).find('i');
-        $icon.removeClass('bx-planet').addClass('bx-loader-alt bx-spin');
+        $icon.removeClass('ph-cloud-arrow-up').addClass('ph-spinner-gap ph-spin');
         $.ajax({
             url    : global_services_url + 'api/products/syncSizesCache',
             method : 'POST',
@@ -1802,7 +1802,7 @@ $(function() {
                 showToastNotification('Failed to sync sizes cache.', 'error');
             },
             complete: function() {
-                $icon.removeClass('bx-loader-alt bx-spin').addClass('bx-planet');
+                $icon.removeClass('ph-spinner-gap ph-spin').addClass('ph-cloud-arrow-up');
             }
         });
     });
@@ -2356,7 +2356,7 @@ function _plAddTierRow($tbody, tierData) {
         +     ' onblur="var v=parseInt(this.value,10);if(isNaN(v)||v<=0)this.value=\'\';">'
         + '</td>'
         + priceCells
-        + '<td class="text-center"><button type="button" class="btn btn-sm btn-link text-danger pl-remove-tier-btn p-0" title="Remove tier"><i class="bx bx-minus-circle"></i></button></td>'
+        + '<td class="text-center"><button type="button" class="btn btn-sm btn-link text-danger pl-remove-tier-btn p-0" title="Remove tier"><i class="ph ph-minus-circle"></i></button></td>'
         + '</tr>'
     );
 }
@@ -2383,7 +2383,7 @@ function _activateVariantMode($block, variants) {
             + '<div class="pl-var-section-header d-flex align-items-center justify-content-between px-2 py-1">'
             +   '<span class="fw-semibold small text-muted">' + labelHtml + '</span>'
             +   '<button type="button" class="btn btn-sm btn-outline-primary pl-add-tier-btn py-0">'
-            +     '<i class="bx bx-plus me-1"></i>Add Tier'
+            +     '<i class="ph ph-plus me-1"></i>Add Tier'
             +   '</button>'
             + '</div>'
             + '<div class="table-responsive">'
@@ -2439,13 +2439,13 @@ function plAddProductBlock(data) {
         +   '<input type="hidden" class="pl-prod-uid" value="' + (d.ProductUID || 0) + '">'
         +   '<span class="pl-prod-name fw-semibold flex-grow-1 text-truncate">' + nameHtml + '</span>'
         +   '<button type="button" class="btn btn-sm btn-outline-secondary pl-pick-product-btn flex-shrink-0" title="Change product">'
-        +     '<i class="bx bx-pencil"></i>'
+        +     '<i class="ph ph-note-pencil"></i>'
         +   '</button>'
         +   '<button type="button" class="btn btn-sm btn-outline-primary pl-add-tier-btn flex-shrink-0">'
-        +     '<i class="bx bx-plus me-1"></i>Add Tier'
+        +     '<i class="ph ph-plus me-1"></i>Add Tier'
         +   '</button>'
         +   '<button type="button" class="btn btn-sm btn-link text-danger p-0 pl-remove-block-btn flex-shrink-0" title="Remove product">'
-        +     '<i class="bx bx-trash"></i>'
+        +     '<i class="ph ph-trash"></i>'
         +   '</button>'
         + '</div>'
         + '<div class="pl-tier-table-wrap table-responsive">'
@@ -2578,7 +2578,7 @@ function _openPLProductSearch(target) {
         _renderPLSearchResults('');
     } else {
         $('#plProdSearchResults').html(
-            '<tr><td colspan="2" class="text-center py-4 text-muted"><i class="bx bx-loader-alt bx-spin me-1"></i>Loading products…</td></tr>'
+            '<tr><td colspan="2" class="text-center py-4 text-muted"><i class="ph ph-spinner-gap ph-spin me-1"></i>Loading products…</td></tr>'
         );
         $('#plProdSearchPageInfo').text('');
         _loadPlProducts(function () { _renderPLSearchResults(''); });
@@ -2912,7 +2912,7 @@ $(document).on('click', '.editPriceList', function () {
     var uid = parseInt($(this).data('uid'), 10);
     if (!uid) return;
 
-    var $btn = $(this).prop('disabled', true).html('<i class="bx bx-loader-alt bx-spin"></i>');
+    var $btn = $(this).prop('disabled', true).html('<i class="ph ph-spinner-gap ph-spin"></i>');
 
     $.ajax({
         url    : global_services_url + 'api/products/getPriceListForEdit',
@@ -2925,7 +2925,7 @@ $(document).on('click', '.editPriceList', function () {
             langCode: (JwtData.User && JwtData.User.LangCode) ? JwtData.User.LangCode : 'en',
         },
         success: function (r) {
-            $btn.prop('disabled', false).html('<i class="bx bx-edit"></i>');
+            $btn.prop('disabled', false).html('<i class="ph ph-note-pencil"></i>');
             if (r.Error) { showToastNotification(r.Message || 'Failed to load price list.', 'error'); return; }
             openPriceListModal();
             $('#PLModalTitle').text('Edit Price List');
@@ -2933,7 +2933,7 @@ $(document).on('click', '.editPriceList', function () {
             _fillPriceListForm(r.Data);
         },
         error: function () {
-            $btn.prop('disabled', false).html('<i class="bx bx-edit"></i>');
+            $btn.prop('disabled', false).html('<i class="ph ph-note-pencil"></i>');
             showToastNotification('Failed to load price list data. Please try again.', 'error');
         }
     });
@@ -3270,14 +3270,14 @@ function savePriceListForm() {
             cache  : false,
             headers: { Authorization: 'Bearer ' + JwtToken },
             success: function (r) {
-                $btn.prop('disabled', false).html('<i class="bx bx-check me-1"></i>Save');
+                $btn.prop('disabled', false).html('<i class="ph ph-check me-1"></i>Save');
                 if (r.Error) { showToastNotification(r.Message, 'error'); return; }
                 $('#priceListModal').modal('hide');
                 showToastNotification(r.Message, 'success');
                 _applyPLResponse(r);
             },
             error: function () {
-                $btn.prop('disabled', false).html('<i class="bx bx-check me-1"></i>Save');
+                $btn.prop('disabled', false).html('<i class="ph ph-check me-1"></i>Save');
                 showToastNotification('Server error. Please try again.', 'error');
             }
         });
@@ -3355,11 +3355,11 @@ $(document).on('click', '.catg-prod-count-btn', function () {
         '<div style="background:#e8f0fe;border-left:4px solid #0d6efd;padding:14px 20px;">'
         + '<div class="d-flex align-items-center gap-3">'
         + '<div style="background:#0d6efd22;border-radius:10px;padding:9px 11px;">'
-        + '<i class="bx bx-layer" style="font-size:1.7rem;color:#0d6efd;display:block;"></i></div>'
+        + '<i class="ph ph-stack" style="font-size:1.7rem;color:#0d6efd;display:block;"></i></div>'
         + '<div>'
         + '<div style="font-size:1.05rem;font-weight:800;color:#0d6efd;">' + $('<span>').text(catgName).html() + '</div>'
         + '<div style="font-size:.77rem;color:#6c757d;margin-top:3px;">'
-        + '<i class="bx bx-package me-1"></i>' + prodCount + ' active product' + (prodCount !== 1 ? 's' : '')
+        + '<i class="ph ph-package me-1"></i>' + prodCount + ' active product' + (prodCount !== 1 ? 's' : '')
         + '</div></div></div></div>'
         // skeleton summary cards
         + '<div style="padding:14px 20px;border-bottom:1px solid #e9ecef;">'
@@ -3394,7 +3394,7 @@ $(document).on('click', '.catg-prod-count-btn', function () {
             }
             function _secHdr(icon, label, color) {
                 return '<div class="d-flex align-items-center gap-2" style="padding:4px 0 10px;">'
-                    + '<i class="bx ' + icon + '" style="font-size:1.05rem;color:' + color + ';"></i>'
+                    + '<i class="' + icon + '" style="font-size:1.05rem;color:' + color + ';"></i>'
                     + '<span style="font-size:var(--r2k-text-70);font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:' + color + ';">' + label + '</span></div>';
             }
 
@@ -3403,16 +3403,16 @@ $(document).on('click', '.catg-prod-count-btn', function () {
             var html = '<div style="background:#e8f0fe;border-left:4px solid #0d6efd;padding:14px 20px;">'
                 + '<div class="d-flex align-items-center gap-3">'
                 + '<div style="background:#0d6efd22;border-radius:10px;padding:9px 11px;">'
-                + '<i class="bx bx-layer" style="font-size:1.7rem;color:#0d6efd;display:block;"></i></div>'
+                + '<i class="ph ph-stack" style="font-size:1.7rem;color:#0d6efd;display:block;"></i></div>'
                 + '<div>'
                 + '<div style="font-size:1.05rem;font-weight:800;color:#0d6efd;">' + _esc(catgName) + '</div>'
                 + '<div style="font-size:.77rem;color:#6c757d;margin-top:3px;">'
-                + '<i class="bx bx-package me-1"></i>' + realCount + ' active product' + (realCount !== 1 ? 's' : '')
+                + '<i class="ph ph-package me-1"></i>' + realCount + ' active product' + (realCount !== 1 ? 's' : '')
                 + '</div></div></div></div>';
 
             if (res.Error || !res.Products || res.Products.length === 0) {
                 html += '<div class="d-flex flex-column align-items-center py-5 text-muted">'
-                    + '<i class="bx bx-package" style="font-size:2.5rem;color:#dee2e6;"></i>'
+                    + '<i class="ph ph-package" style="font-size:2.5rem;color:#dee2e6;"></i>'
                     + '<p class="mt-2 mb-0" style="font-size:var(--r2k-text-88);">No active products in this category.</p>'
                     + '</div>';
                 $('#catgProductsModalBody').html(html);
@@ -3424,12 +3424,12 @@ $(document).on('click', '.catg-prod-count-btn', function () {
             res.Products.forEach(function(p) {
                 totalStockVal += parseFloat(p.AvailableQuantity || 0) * parseFloat(p.PurchasePrice || 0);
             });
-            var card1 = '<div style="font-size:var(--r2k-text-xs);font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#6c757d;margin-bottom:5px;"><i class="bx bx-package me-1"></i>Total Items</div>'
+            var card1 = '<div style="font-size:var(--r2k-text-xs);font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#6c757d;margin-bottom:5px;"><i class="ph ph-package me-1"></i>Total Items</div>'
                 + '<div style="font-size:1.3rem;font-weight:800;color:#0d6efd;">' + res.Products.length + '</div>';
-            var card2 = '<div style="font-size:var(--r2k-text-xs);font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#6c757d;margin-bottom:5px;"><i class="bx bx-rupee me-1"></i>Stock Value</div>'
+            var card2 = '<div style="font-size:var(--r2k-text-xs);font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#6c757d;margin-bottom:5px;"><i class="ph ph-currency-inr me-1"></i>Stock Value</div>'
                 + '<div style="font-size:1.1rem;font-weight:800;color:#198754;">' + sym + ' ' + totalStockVal.toFixed(dec) + '</div>';
             html += '<div style="padding:14px 20px;border-bottom:1px solid #e9ecef;">'
-                + _secHdr('bx-bar-chart-alt-2', 'Summary', '#6c757d')
+                + _secHdr('ph ph-chart-bar', 'Summary', '#6c757d')
                 + '<div class="row g-2">'
                 + '<div class="col-6">' + _infoCard(card1, '#0d6efd') + '</div>'
                 + '<div class="col-6">' + _infoCard(card2, '#198754') + '</div>'
@@ -3455,7 +3455,7 @@ $(document).on('click', '.catg-prod-count-btn', function () {
                     + '</tr>';
             });
             html += '<div style="padding:14px 20px;">'
-                + _secHdr('bx-package', 'Product List', '#fd7e14')
+                + _secHdr('ph ph-package', 'Product List', '#fd7e14')
                 + '<div class="table-responsive">'
                 + '<table class="table table-sm table-hover mb-0" style="font-size:var(--r2k-text-82);">'
                 + '<thead><tr style="background:#fff3e0;">'
@@ -3492,19 +3492,19 @@ $(window).on('popstate', function () {
 // Sync Items Cache
 $(document).on('click', '#btnSyncProductsCache', function () {
     var $btn = $(this);
-    $btn.find('i').removeClass('bx-planet').addClass('bx-loader-alt bx-spin');
+    $btn.find('i').removeClass('ph-cloud-arrow-up').addClass('ph-spinner-gap ph-spin');
     $.ajax({
         url    : global_services_url + 'api/products/syncProductsCache',
         method : 'POST',
         headers: { Authorization: 'Bearer ' + JwtToken },
         data   : { orgId: parseInt(JwtData.Org.OrgUID, 10) },
         success: function (resp) {
-            $btn.find('i').removeClass('bx-loader-alt bx-spin').addClass('bx-planet');
+            $btn.find('i').removeClass('ph-spinner-gap ph-spin').addClass('ph-cloud-arrow-up');
             if (resp.Error) { showToastNotification(resp.Message, 'error'); }
             else { showToastNotification(resp.Message, 'success'); }
         },
         error: function () {
-            $btn.find('i').removeClass('bx-loader-alt bx-spin').addClass('bx-planet');
+            $btn.find('i').removeClass('ph-spinner-gap ph-spin').addClass('ph-cloud-arrow-up');
             showToastNotification('Sync failed. Please try again.', 'error');
         }
     });
@@ -3513,19 +3513,19 @@ $(document).on('click', '#btnSyncProductsCache', function () {
 // Sync Categories Cache
 $(document).on('click', '#btnSyncCategoriesCache', function () {
     var $btn = $(this);
-    $btn.find('i').removeClass('bx-planet').addClass('bx-loader-alt bx-spin');
+    $btn.find('i').removeClass('ph-cloud-arrow-up').addClass('ph-spinner-gap ph-spin');
     $.ajax({
         url    : global_services_url + 'api/products/syncCategoriesCache',
         method : 'POST',
         headers: { Authorization: 'Bearer ' + JwtToken },
         data   : { orgId: parseInt(JwtData.Org.OrgUID, 10) },
         success: function (resp) {
-            $btn.find('i').removeClass('bx-loader-alt bx-spin').addClass('bx-planet');
+            $btn.find('i').removeClass('ph-spinner-gap ph-spin').addClass('ph-cloud-arrow-up');
             if (resp.Error) { showToastNotification(resp.Message, 'error'); }
             else { showToastNotification(resp.Message, 'success'); }
         },
         error: function () {
-            $btn.find('i').removeClass('bx-loader-alt bx-spin').addClass('bx-planet');
+            $btn.find('i').removeClass('ph-spinner-gap ph-spin').addClass('ph-cloud-arrow-up');
             showToastNotification('Sync failed. Please try again.', 'error');
         }
     });
@@ -3534,19 +3534,19 @@ $(document).on('click', '#btnSyncCategoriesCache', function () {
 // Sync Price List Cache
 $(document).on('click', '#btnSyncPriceListCache', function () {
     var $btn = $(this);
-    $btn.find('i').removeClass('bx-planet').addClass('bx-loader-alt bx-spin');
+    $btn.find('i').removeClass('ph-cloud-arrow-up').addClass('ph-spinner-gap ph-spin');
     $.ajax({
         url    : global_services_url + 'api/products/syncPriceListCache',
         method : 'POST',
         headers: { Authorization: 'Bearer ' + JwtToken },
         data   : { orgId: parseInt(JwtData.Org.OrgUID, 10) },
         success: function (resp) {
-            $btn.find('i').removeClass('bx-loader-alt bx-spin').addClass('bx-planet');
+            $btn.find('i').removeClass('ph-spinner-gap ph-spin').addClass('ph-cloud-arrow-up');
             if (resp.Error) { showToastNotification(resp.Message, 'error'); }
             else { showToastNotification(resp.Message, 'success'); }
         },
         error: function () {
-            $btn.find('i').removeClass('bx-loader-alt bx-spin').addClass('bx-planet');
+            $btn.find('i').removeClass('ph-spinner-gap ph-spin').addClass('ph-cloud-arrow-up');
             showToastNotification('Sync failed. Please try again.', 'error');
         }
     });
@@ -3693,34 +3693,34 @@ function _initPPTxShell($pane) {
             '<div class="pp-tx-filters">' +
                 '<select class="form-select pp-tx-filter-sel" id="ppTxModuleFilter">' + modOpts + '</select>' +
                 '<select class="form-select pp-tx-filter-sel" id="ppTxStatusFilter">' + stOpts + '</select>' +
-                '<button class="btn btn-primary btn-sm" id="ppTxFilterBtn"><i class="bx bx-filter-alt me-1"></i>Filter</button>' +
+                '<button class="btn btn-primary btn-sm" id="ppTxFilterBtn"><i class="ph ph-funnel me-1"></i>Filter</button>' +
                 '<span class="pp-tx-reset" id="ppTxResetBtn">Reset</span>' +
             '</div>' +
             '<div class="pp-tx-actions">' +
                 '<span class="pp-tx-count" id="ppTxVisibleCount">Loading…</span>' +
                 '<div class="dropdown">' +
                     '<button class="pp-tx-export-btn" data-bs-toggle="dropdown" disabled>' +
-                        '<i class="bx bx-download"></i>' +
+                        '<i class="ph ph-download-simple"></i>' +
                         '<span>Export</span>' +
-                        '<i class="bx bx-chevron-down pp-tx-export-caret"></i>' +
+                        '<i class="ph ph-caret-down pp-tx-export-caret"></i>' +
                     '</button>' +
                     '<ul class="dropdown-menu dropdown-menu-end pp-tx-export-menu">' +
                         '<li class="pp-tx-export-section">Print</li>' +
                         '<li><a class="pp-tx-export-item" id="ppTxExportPrint" href="#">' +
-                            '<span class="pp-tx-export-icon pp-tx-ei-print"><i class="bx bx-printer"></i></span>' +
+                            '<span class="pp-tx-export-icon pp-tx-ei-print"><i class="ph ph-printer"></i></span>' +
                             '<span class="pp-tx-export-label"><strong>Print Preview</strong><small>Opens print dialog</small></span>' +
                         '</a></li>' +
                         '<li><a class="pp-tx-export-item" id="ppTxExportPdf" href="#">' +
-                            '<span class="pp-tx-export-icon pp-tx-ei-pdf"><i class="bx bxs-file-pdf"></i></span>' +
+                            '<span class="pp-tx-export-icon pp-tx-ei-pdf"><i class="ph ph-file-pdf"></i></span>' +
                             '<span class="pp-tx-export-label"><strong>PDF</strong><small>Save as PDF file</small></span>' +
                         '</a></li>' +
                         '<li class="pp-tx-export-section">Download</li>' +
                         '<li><a class="pp-tx-export-item" id="ppTxExportCsv" href="#">' +
-                            '<span class="pp-tx-export-icon pp-tx-ei-csv"><i class="bx bx-table"></i></span>' +
+                            '<span class="pp-tx-export-icon pp-tx-ei-csv"><i class="ph ph-table"></i></span>' +
                             '<span class="pp-tx-export-label"><strong>CSV</strong><small>Comma-separated values</small></span>' +
                         '</a></li>' +
                         '<li><a class="pp-tx-export-item" id="ppTxExportExcel" href="#">' +
-                            '<span class="pp-tx-export-icon pp-tx-ei-xls"><i class="bx bxs-spreadsheet"></i></span>' +
+                            '<span class="pp-tx-export-icon pp-tx-ei-xls"><i class="ph ph-microsoft-excel-logo"></i></span>' +
                             '<span class="pp-tx-export-label"><strong>Excel</strong><small>Microsoft Excel (.xls)</small></span>' +
                         '</a></li>' +
                     '</ul>' +
@@ -3791,7 +3791,7 @@ function _renderPPTxGrid(rows) {
     var tbody = _ppTxAllRows.length
         ? _ppTxAllRows.map(function(r) { return _buildPPTxRow(r, hasVariants); }).join('')
         : '<tr><td colspan="' + (hasVariants ? 8 : 7) + '" class="text-center py-5">' +
-          '<div class="pp-tx-empty"><i class="bx bx-receipt"></i>' +
+          '<div class="pp-tx-empty"><i class="ph ph-receipt"></i>' +
           '<div class="pp-tx-empty-title">No transactions found for this product</div></div></td></tr>';
 
     var tableHtml =
@@ -4099,12 +4099,12 @@ function _renderPPOverview(d) {
 
     if (d.IsLowStock) {
         html += '<div class="alert alert-warning py-2 px-3 mx-3 mt-3 mb-0" role="alert">' +
-                '<i class="bx bx-error-alt me-1"></i> Low stock — only <strong>' + _ppFmtNum(d.CurrentStock) + '</strong> ' + _ppEsc(d.UnitName || 'units') + ' remaining (threshold: ' + _ppFmtNum(d.LowStockLevel) + ').' +
+                '<i class="ph ph-warning me-1"></i> Low stock — only <strong>' + _ppFmtNum(d.CurrentStock) + '</strong> ' + _ppEsc(d.UnitName || 'units') + ' remaining (threshold: ' + _ppFmtNum(d.LowStockLevel) + ').' +
                 '</div>';
     }
     if (d.NotForSale) {
         html += '<div class="alert alert-secondary py-2 px-3 mx-3 mt-3 mb-0" role="alert">' +
-                '<i class="bx bx-block me-1"></i> This product is marked as <strong>Not For Sale</strong>.' +
+                '<i class="ph ph-prohibit me-1"></i> This product is marked as <strong>Not For Sale</strong>.' +
                 '</div>';
     }
 
@@ -4231,7 +4231,7 @@ function _renderPPHistory(d) {
     if (!rows.length) {
         $('#ppTabContent_history').html(
             '<div class="d-flex flex-column align-items-center justify-content-center py-5 text-muted">' +
-            '<i class="bx bx-history fs-1 mb-2 opacity-50"></i><div>No history records found.</div></div>'
+            '<i class="ph ph-clock-counter-clockwise fs-1 mb-2 opacity-50"></i><div>No history records found.</div></div>'
         );
         return;
     }

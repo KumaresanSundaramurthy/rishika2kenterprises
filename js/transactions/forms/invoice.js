@@ -242,7 +242,7 @@ $(function () {
 
         if (_paidAmount > 0) {
             var $_paidWarn = $('<div id="r2kPaidAmtWarn" class="r2k-paid-warn-header d-none">' +
-                '<i class="bx bx-error-circle"></i><span id="r2kPaidAmtWarnMsg"></span>' +
+                '<i class="ph ph-warning-circle"></i><span id="r2kPaidAmtWarnMsg"></span>' +
             '</div>');
             $('#transHeaderInfo').after($_paidWarn);
 

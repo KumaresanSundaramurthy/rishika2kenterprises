@@ -15,17 +15,17 @@ if (!isset($BranchesList))    { $BranchesList    = []; }
             <div class="modal-header bg-white border-bottom d-flex align-items-center justify-content-between px-3 py-2 trans-theme">
                 <div class="d-flex align-items-center gap-2">
                     <div class="modal-doc-icon" style="background:#ede9fe;">
-                        <i class="bx bx-user modal-doc-icon-inner" style="color:#7c3aed;"></i>
+                        <i class="ph ph-user modal-doc-icon-inner" style="color:#7c3aed;"></i>
                     </div>
                     <h5 class="modal-title mb-0" id="userModalTitle">Add User</h5>
                 </div>
                 <div class="d-flex align-items-center gap-2">
                     <button type="button" class="btn btn-sm btn-primary" id="saveUserBtn">
                         <span class="spinner-border spinner-border-sm me-1 d-none" id="saveUserSpinner"></span>
-                        <i class="bx bx-check me-1" id="saveUserIcon"></i>Save
+                        <i class="ph ph-check me-1" id="saveUserIcon"></i>Save
                     </button>
                     <button type="button" class="btn btn-sm btn-outline-danger" data-bs-dismiss="modal">
-                        <i class="bx bx-x me-1"></i>Close
+                        <i class="ph ph-x me-1"></i>Close
                     </button>
                 </div>
             </div>
@@ -37,39 +37,39 @@ if (!isset($BranchesList))    { $BranchesList    = []; }
                 <ul class="nav nav-tabs border-0 gap-1" id="staffFormTabs" role="tablist">
                     <li class="nav-item">
                         <a class="nav-link active px-3 py-2" data-bs-toggle="tab" data-bs-target="#tabPersonal" href="#">
-                            <i class="bx bx-user me-1"></i>Personal
+                            <i class="ph ph-user me-1"></i>Personal
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link px-3 py-2" data-bs-toggle="tab" data-bs-target="#tabEmployment" href="#">
-                            <i class="bx bx-briefcase me-1"></i>Employment
+                            <i class="ph ph-briefcase me-1"></i>Employment
                         </a>
                     </li>
                     <?php if ($CanSeeSalary): ?>
                     <li class="nav-item">
                         <a class="nav-link px-3 py-2" data-bs-toggle="tab" data-bs-target="#tabSalary" href="#">
-                            <i class="bx bx-money me-1"></i>Salary
+                            <i class="ph ph-money me-1"></i>Salary
                         </a>
                     </li>
                     <?php endif; ?>
                     <li class="nav-item">
                         <a class="nav-link px-3 py-2" data-bs-toggle="tab" data-bs-target="#tabAddress" href="#">
-                            <i class="bx bx-map me-1"></i>Address
+                            <i class="ph ph-map-pin me-1"></i>Address
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link px-3 py-2" data-bs-toggle="tab" data-bs-target="#tabLogin" href="#">
-                            <i class="bx bx-lock me-1"></i>Login Access
+                            <i class="ph ph-lock-simple me-1"></i>Login Access
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link px-3 py-2" data-bs-toggle="tab" data-bs-target="#tabBranchAccess" href="#">
-                            <i class="bx bx-buildings me-1"></i>Branch Access
+                            <i class="ph ph-buildings me-1"></i>Branch Access
                         </a>
                     </li>
                     <li class="nav-item d-none" id="attachTabNavItem">
                         <a class="nav-link px-3 py-2" data-bs-toggle="tab" data-bs-target="#tabAttachments" href="#">
-                            <i class="bx bx-paperclip me-1"></i>Attachments <span class="badge bg-label-secondary ms-1 d-none" id="attachTabCount" style="font-size:var(--r2k-text-70);"></span>
+                            <i class="ph ph-paperclip me-1"></i>Attachments <span class="badge bg-label-secondary ms-1 d-none" id="attachTabCount" style="font-size:var(--r2k-text-70);"></span>
                         </a>
                     </li>
                 </ul>
@@ -231,7 +231,7 @@ if (!isset($BranchesList))    { $BranchesList    = []; }
                             <!-- Gross summary hint -->
                             <div class="col-12">
                                 <div class="alert alert-light py-2 px-3 mb-0 border" style="font-size:var(--r2k-text-md);">
-                                    <i class="bx bx-info-circle me-1 text-primary"></i>
+                                    <i class="ph ph-info me-1 text-primary"></i>
                                     Gross = Basic + Allowances + Incentives &nbsp;|&nbsp; Net = Gross − Fixed Deductions − Absent Deductions − Advance Recovery
                                 </div>
                             </div>
@@ -249,11 +249,11 @@ if (!isset($BranchesList))    { $BranchesList    = []; }
                                     <div class="d-flex align-items-center gap-2">
                                         <span class="fw-semibold text-muted text-uppercase" style="font-size:.76rem;letter-spacing:.04em;">Current Address</span>
                                         <a href="javascript:void(0)" class="btn btn-sm btn-outline-warning py-0 px-1" id="addBillingAddress" title="Add Current Address">
-                                            <i class="bx bx-plus-circle fs-5"></i>
+                                            <i class="ph ph-plus-circle fs-5"></i>
                                         </a>
                                     </div>
                                     <button type="button" class="btn btn-sm btn-outline-secondary d-none" id="copyToShippingBtn">
-                                        <i class="bx bx-copy-alt me-1"></i>Copy to Permanent
+                                        <i class="ph ph-copy me-1"></i>Copy to Permanent
                                     </button>
                                 </div>
                                 <div id="appendBillingAddress"></div>
@@ -265,11 +265,11 @@ if (!isset($BranchesList))    { $BranchesList    = []; }
                                     <div class="d-flex align-items-center gap-2">
                                         <span class="fw-semibold text-muted text-uppercase" style="font-size:.76rem;letter-spacing:.04em;">Permanent Address</span>
                                         <a href="javascript:void(0)" class="btn btn-sm btn-outline-warning py-0 px-1" id="addShippingAddress" title="Add Permanent Address">
-                                            <i class="bx bx-plus-circle fs-5"></i>
+                                            <i class="ph ph-plus-circle fs-5"></i>
                                         </a>
                                     </div>
                                     <button type="button" class="btn btn-sm btn-outline-secondary d-none" id="copyToBillingBtn">
-                                        <i class="bx bx-copy-alt me-1"></i>Copy to Current
+                                        <i class="ph ph-copy me-1"></i>Copy to Current
                                     </button>
                                 </div>
                                 <div id="appendShippingAddress"></div>
@@ -352,7 +352,7 @@ if (!isset($BranchesList))    { $BranchesList    = []; }
                                     <div class="input-group">
                                         <input type="text" class="form-control" id="UserLoginExpiry" placeholder="No expiry (permanent)" autocomplete="off" readonly>
                                         <button type="button" class="btn btn-outline-secondary" id="UserLoginExpiryClear" title="Clear expiry (permanent access)">
-                                            <i class="bx bx-x"></i>
+                                            <i class="ph ph-x"></i>
                                         </button>
                                     </div>
                                     <div class="text-muted" style="font-size:var(--r2k-text-75);">After this date the user cannot sign in. Leave blank for permanent access.</div>
@@ -362,7 +362,7 @@ if (!isset($BranchesList))    { $BranchesList    = []; }
                                 <div class="col-md-6 d-none d-md-block"></div>
                                 <div class="col-12" id="pwdSetupInfo">
                                     <div class="alert alert-info py-2 px-3 mb-0" style="font-size:var(--r2k-text-md);line-height:1.5;">
-                                        <i class="bx bx-envelope me-1"></i>
+                                        <i class="ph ph-envelope-simple me-1"></i>
                                         A password setup link will be emailed to the user after the account is created.
                                     </div>
                                 </div>
@@ -383,11 +383,11 @@ if (!isset($BranchesList))    { $BranchesList    = []; }
                     <div class="tab-pane fade" id="tabBranchAccess">
                         <?php if (empty($BranchesList)): ?>
                         <div class="text-muted text-center py-4" style="font-size:.83rem;">
-                            <i class="bx bx-buildings me-1"></i>No active branches found. Add branches in <strong>Settings &gt; Branches</strong> first.
+                            <i class="ph ph-buildings me-1"></i>No active branches found. Add branches in <strong>Settings &gt; Branches</strong> first.
                         </div>
                         <?php else: ?>
                         <div class="text-muted mb-3" style="font-size:var(--r2k-text-78);">
-                            <i class="bx bx-info-circle me-1"></i>Select which branches this staff member can access. Mark one branch as the default login branch.
+                            <i class="ph ph-info me-1"></i>Select which branches this staff member can access. Mark one branch as the default login branch.
                         </div>
                         <div id="branchAccessList">
                             <?php foreach ($BranchesList as $b): ?>
@@ -425,20 +425,20 @@ if (!isset($BranchesList))    { $BranchesList    = []; }
                                 <option value="Other">Other</option>
                             </select>
                             <label class="btn btn-sm btn-outline-primary mb-0" for="userAttachFile" style="cursor:pointer;">
-                                <i class="bx bx-upload me-1"></i>Choose File
+                                <i class="ph ph-upload-simple me-1"></i>Choose File
                             </label>
                             <input type="file" id="userAttachFile" class="d-none" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx">
                             <span id="userAttachFileName" class="text-muted" style="font-size:var(--r2k-text-md);">No file chosen</span>
                             <button type="button" class="btn btn-sm btn-success d-none" id="btnUploadAttach">
                                 <span class="spinner-border spinner-border-sm me-1 d-none" id="uploadAttachSpinner"></span>
-                                <i class="bx bx-check me-1" id="uploadAttachIcon"></i>Upload
+                                <i class="ph ph-check me-1" id="uploadAttachIcon"></i>Upload
                             </button>
                         </div>
 
                         <!-- Existing attachment list -->
                         <div id="userAttachList">
                             <div class="text-muted py-3 text-center" id="userAttachEmpty" style="font-size:var(--r2k-text-82);">
-                                <i class="bx bx-paperclip me-1"></i>No attachments yet.
+                                <i class="ph ph-paperclip me-1"></i>No attachments yet.
                             </div>
                             <div id="userAttachItems"></div>
                         </div>

@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <!-- ── Vendor Profile Modal ─────────────────────────────────────────────────── -->
 <div class="modal fade" id="vendorProfileModal" tabindex="-1"
@@ -27,32 +27,32 @@
                                     id="vpTxDropdown"
                                     data-bs-toggle="dropdown"
                                     aria-expanded="false">
-                                <i class="bx bx-plus me-1"></i>Transaction
+                                <i class="ph ph-plus me-1"></i>Transaction
                             </button>
                             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="vpTxDropdown">
                                 <li><h6 class="dropdown-header" style="font-size:var(--r2k-text-xs);letter-spacing:.04em;">PURCHASES</h6></li>
                                 <li><a class="dropdown-item vp-tx-dd-item" href="javascript:void(0);" data-route="/purchases/create">
-                                    <i class="bx bx-package me-2 text-warning"></i>Purchase</a></li>
+                                    <i class="ph ph-package me-2 text-warning"></i>Purchase</a></li>
                                 <li><a class="dropdown-item vp-tx-dd-item" href="javascript:void(0);" data-route="/purchaseorders/create">
-                                    <i class="bx bx-cart-alt me-2 text-info"></i>Purchase Order</a></li>
+                                    <i class="ph ph-shopping-cart me-2 text-info"></i>Purchase Order</a></li>
                                 <li><hr class="dropdown-divider"></li>
                                 <li><a class="dropdown-item vp-tx-dd-item" href="javascript:void(0);" data-route="/payments/create">
-                                    <i class="bx bx-dollar-circle me-2 text-success"></i>Pay Vendor</a></li>
+                                    <i class="ph ph-currency-circle-dollar me-2 text-success"></i>Pay Vendor</a></li>
                                 <li><hr class="dropdown-divider"></li>
                                 <li><a class="dropdown-item vp-tx-dd-item" href="javascript:void(0);" data-route="/purchasereturns/create">
-                                    <i class="bx bx-undo me-2 text-danger"></i>Purchase Return</a></li>
+                                    <i class="ph ph-arrow-u-up-left me-2 text-danger"></i>Purchase Return</a></li>
                                 <li><a class="dropdown-item vp-tx-dd-item" href="javascript:void(0);" data-route="/debitnotes/create">
-                                    <i class="bx bx-file-blank me-2 text-secondary"></i>Debit Note</a></li>
+                                    <i class="ph ph-file me-2 text-secondary"></i>Debit Note</a></li>
                             </ul>
                         </div>
                         <?php if (($RoleModuleActions['edit'] ?? 1) != 0): ?>
                         <div class="cp-qa-sep"></div>
                         <button type="button" class="vtm-edit-btn" id="vpBtnEdit">
-                            <i class="bx bx-edit"></i>Edit
+                            <i class="ph ph-note-pencil"></i>Edit
                         </button>
                         <?php endif; ?>
                         <button type="button" class="vtm-close-btn" data-bs-dismiss="modal" aria-label="Close">
-                            <i class="bx bx-x"></i>
+                            <i class="ph ph-x"></i>
                         </button>
                     </div>
                 </div>
@@ -65,25 +65,25 @@
                     <li class="nav-item">
                         <a class="nav-link vp-tab-link active px-3" id="vpTab_overview"
                            data-tab="overview" href="javascript:void(0);">
-                            <i class="bx bx-store me-1"></i>Overview
+                            <i class="ph ph-storefront me-1"></i>Overview
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link vp-tab-link px-3" id="vpTab_transactions"
                            data-tab="transactions" href="javascript:void(0);">
-                            <i class="bx bx-receipt me-1"></i>Transactions
+                            <i class="ph ph-receipt me-1"></i>Transactions
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link vp-tab-link px-3" id="vpTab_statement"
                            data-tab="statement" href="javascript:void(0);">
-                            <i class="bx bx-file me-1"></i>Statement
+                            <i class="ph ph-file me-1"></i>Statement
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link vp-tab-link px-3" id="vpTab_notes"
                            data-tab="notes" href="javascript:void(0);">
-                            <i class="bx bx-note me-1"></i>Notes
+                            <i class="ph ph-note me-1"></i>Notes
                         </a>
                     </li>
                 </ul>

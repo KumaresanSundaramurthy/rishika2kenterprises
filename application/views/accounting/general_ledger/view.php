@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $this->load->view('common/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -6,13 +6,7 @@ $this->load->view('common/header'); ?>
         <?php $this->load->view('common/menu_view'); ?>
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => 'General Ledger',
-                    'pageDescription' => 'View account-wise transaction history with running balance',
-                    'pageIcon'        => 'bx-book-open',
-                    'pageIconBg'      => '#ede9ff',
-                    'pageIconColor'   => '#7c3aed',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
 
                 <div class="container-xxl flex-grow-1">
 
@@ -37,12 +31,12 @@ $this->load->view('common/header'); ?>
                                 <div class="col-md-2">
                                     <button class="btn btn-primary btn-sm w-100" id="btnViewLedger">
                                         <span class="spinner-border spinner-border-sm me-1 d-none" id="glSpinner"></span>
-                                        <i class="bx bx-search me-1" id="glIcon"></i>View Ledger
+                                        <i class="ph ph-magnifying-glass me-1" id="glIcon"></i>View Ledger
                                     </button>
                                 </div>
                                 <div class="col-md-2">
                                     <button class="btn btn-outline-secondary btn-sm w-100 d-none" id="btnGlPrint">
-                                        <i class="bx bx-printer me-1"></i>Print
+                                        <i class="ph ph-printer me-1"></i>Print
                                     </button>
                                 </div>
                             </div>
@@ -91,7 +85,7 @@ $this->load->view('common/header'); ?>
 
                     <!-- ── Empty state (before search) ──────────────────── -->
                     <div id="glEmptyState" class="text-center py-5">
-                        <i class="bx bx-book-open d-block mx-auto mb-3" style="font-size:4rem;color:#d0d0e8;"></i>
+                        <i class="ph ph-book-open d-block mx-auto mb-3" style="font-size:4rem;color:#d0d0e8;"></i>
                         <p class="text-muted" style="font-size:var(--r2k-text-88);">Select a ledger account and date range, then click <strong>View Ledger</strong></p>
                     </div>
 

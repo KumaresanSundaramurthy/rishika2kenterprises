@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 // Shared product section (search bar, bill table, notes/terms, summary) for all transaction forms.
 // Required (from controller pageData): $JwtData
 // Optional variables (pass via load->view second arg):
@@ -28,9 +28,9 @@ $_showCompliment = !empty($transShowCompliment);
 <div class="card-header modal-header-center-sticky p-1 mb-3 d-flex align-items-center justify-content-between">
     <!-- Left: title + add button -->
     <div class="d-flex align-items-center gap-2">
-        <h5 class="modal-title mb-0"><i class="bx bx-cart-add me-1"></i> <?php echo $_secTitle; ?></h5>
+        <h5 class="modal-title mb-0"><i class="ph ph-shopping-cart-simple me-1"></i> <?php echo $_secTitle; ?></h5>
         <?php if (!$_hideAddProd): ?>
-        <button type="button" class="trans-add-btn btn btn-outline-primary" id="addTransProduct" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('tooltip_create_product', 'Create Product'); ?>"><i class="bx bx-plus-circle me-1"></i><?php echo t('btn_add_product', 'Product'); ?></button>
+        <button type="button" class="trans-add-btn btn btn-outline-primary" id="addTransProduct" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('tooltip_create_product', 'Create Product'); ?>"><i class="ph ph-plus-circle me-1"></i><?php echo t('btn_add_product', 'Product'); ?></button>
         <?php endif; ?>
     </div>
     <!-- Right: controls -->
@@ -47,7 +47,7 @@ $_showCompliment = !empty($transShowCompliment);
             <label class="form-check-label small" for="chkReverseOrder" style="cursor:pointer;"><?php echo t('lbl_reverse_order', 'Reverse Order'); ?></label>
         </div>
         <button type="button" class="btn btn-sm btn-outline-danger d-none" id="btnClearCart" style="font-size:var(--r2k-text-75);">
-            <i class="bx bx-trash me-1"></i>Clear All
+            <i class="ph ph-trash me-1"></i>Clear All
         </button>
     </div>
 </div>
@@ -63,7 +63,7 @@ $_showCompliment = !empty($transShowCompliment);
             </div>
             <div style="width: 35%;">
                 <div class="input-group input-group-sm input-group-merge" id="searchProductGroup">
-                    <span class="input-group-text p-2 cursor-pointer" id="openProdSearchModal" style="background:#f0efff !important;border-color:#d9d8ff;color:#696cff;"><i class="icon-base bx bx-search"></i></span>
+                    <span class="input-group-text p-2 cursor-pointer" id="openProdSearchModal" style="background:#f0efff !important;border-color:#d9d8ff;color:#696cff;"><i class="icon-base ph ph-magnifying-glass"></i></span>
                     <select id="searchProductInfo" name="searchProductInfo" class="form-select form-select-sm">
                         <option label="-- Select Product --"></option>
                     </select>
@@ -77,7 +77,7 @@ $_showCompliment = !empty($transShowCompliment);
                 </div>
             </div>
             <div style="width: 10%;">
-                <button type="button" class="btn btn-success w-100" id="transAddToCartForm"><i class="bx bx-cart-add"></i> Add to Bill</button>
+                <button type="button" class="btn btn-success w-100" id="transAddToCartForm"><i class="ph ph-shopping-cart-simple"></i> Add to Bill</button>
             </div>
         </div>
     </div>
@@ -92,7 +92,7 @@ $_showCompliment = !empty($transShowCompliment);
                         <th style="width:30%;">Product Name</th>
                         <th style="width:10%;">Quantity</th>
                         <th style="width:15%;">Unit Price</th>
-                        <th style="width:15%;"><?php echo t('lbl_price_with_tax', 'Price with Tax'); ?> <i class="bx bx-info-circle ms-1 fs-6 text-primary" style="cursor:pointer;" data-bs-toggle="tooltip" title="Click to view tax breakdown" onclick="showTaxDetails()"></i></th>
+                        <th style="width:15%;"><?php echo t('lbl_price_with_tax', 'Price with Tax'); ?> <i class="ph ph-info ms-1 fs-6 text-primary" style="cursor:pointer;" data-bs-toggle="tooltip" title="Click to view tax breakdown" onclick="showTaxDetails()"></i></th>
                         <th style="width:15%;">
                             <div class="d-flex align-items-center gap-1 justify-content-center">
                                 <span class="fw-semibold text-nowrap">Discount on</span>
@@ -159,7 +159,7 @@ $_showCompliment = !empty($transShowCompliment);
                     ?>
                     <tr data-id="<?php echo $prePid; ?>" data-sr-locked="<?php echo $preSrLocked; ?>">
                         <td class="drag-handle" style="width:20px;padding:4px 2px;vertical-align:middle;text-align:center;cursor:grab;" title="Drag to reorder">
-                            <i class="bx bx-grid-vertical" style="font-size:1.1rem;color:#c0c7cf;"></i>
+                            <i class="ph ph-dots-six-vertical" style="font-size:1.1rem;color:#c0c7cf;"></i>
                         </td>
                         <td>
                             <div class="d-flex align-items-center justify-content-between">
@@ -172,11 +172,11 @@ $_showCompliment = !empty($transShowCompliment);
                                            <?php echo $preIsCompliment ? 'checked' : ''; ?>
                                            <?php echo $preCompLocked   ? 'disabled' : ''; ?>
                                            style="cursor:<?php echo $preCompLocked ? 'not-allowed' : 'pointer'; ?>;margin-top:0;width:0.85rem;height:0.85rem;"/>
-                                    <i class="bx bx-help-circle compliment-tip"
+                                    <i class="ph ph-question compliment-tip"
                                        data-bs-toggle="tooltip" data-bs-placement="top"
                                        title="<?php echo $preCompLocked ? t('tooltip_compliment_locked', 'Compliment locked (from invoice)') : t('tooltip_compliment', 'Compliment'); ?>"
                                        style="font-size:1rem;color:#adb5bd;cursor:default;"></i>
-                                    <?php if ($preCompLocked): ?><i class="bx bx-lock-alt" style="font-size:var(--r2k-text-70);color:#adb5bd;"></i><?php endif; ?>
+                                    <?php if ($preCompLocked): ?><i class="ph ph-lock-simple" style="font-size:var(--r2k-text-70);color:#adb5bd;"></i><?php endif; ?>
                                 </label>
                                 <?php endif; ?>
                             </div>
@@ -187,7 +187,7 @@ $_showCompliment = !empty($transShowCompliment);
                             <div class="bill-desc-wrap d-flex align-items-start gap-1 mt-1">
                                 <button type="button" class="btn p-0 editable-description" data-id="<?php echo $prePid; ?>"
                                         title="Edit description"
-                                        style="flex-shrink:0;color:#8592a3;font-size:12px;line-height:1;margin-top:2px;"><i class="bx bx-edit-alt"></i></button>
+                                        style="flex-shrink:0;color:#8592a3;font-size:12px;line-height:1;margin-top:2px;"><i class="ph ph-note-pencil"></i></button>
                                 <span class="bill-desc-text transtext-small text-muted"
                                       style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-style:italic;line-height:1.4;word-break:break-word;"
                                       title="<?php echo htmlspecialchars($preDesc); ?>"><?php echo htmlspecialchars($preDesc); ?></span>
@@ -196,7 +196,7 @@ $_showCompliment = !empty($transShowCompliment);
                             <div class="bill-desc-wrap d-flex align-items-start gap-1 mt-1">
                                 <button type="button" class="btn p-0 editable-description" data-id="<?php echo $prePid; ?>"
                                         title="Add description"
-                                        style="flex-shrink:0;color:#adb5bd;font-size:12px;line-height:1;margin-top:2px;"><i class="bx bx-plus-circle"></i></button>
+                                        style="flex-shrink:0;color:#adb5bd;font-size:12px;line-height:1;margin-top:2px;"><i class="ph ph-plus-circle"></i></button>
                                 <span class="bill-desc-text transtext-small" style="color:#adb5bd;font-style:italic;">Add description</span>
                             </div>
                             <?php endif; ?>
@@ -218,13 +218,13 @@ $_showCompliment = !empty($transShowCompliment);
                             <?php if ($preIsBrand === 1): ?>
                                 <?php if ($preVariantUID > 0): ?>
                                 <div class="mt-1 d-flex align-items-center flex-wrap gap-1">
-                                    <span class="variant-chip selected" data-id="<?php echo $prePid; ?>"><i class="bx bx-layer me-1"></i><?php echo $preVariantLabel; ?></span>
+                                    <span class="variant-chip selected" data-id="<?php echo $prePid; ?>"><i class="ph ph-stack me-1"></i><?php echo $preVariantLabel; ?></span>
                                     <?php if ($preVarPartNo): ?><span class="bill-partno-badge"><?php echo $preVarPartNo; ?></span><?php endif; ?>
                                 </div>
                                 <?php elseif ($preBrandUID > 0): ?>
-                                <div class="mt-1"><span class="brand-chip selected" data-id="<?php echo $prePid; ?>"><i class="bx bx-purchase-tag-alt me-1"></i><?php echo $preBrandName; ?></span></div>
+                                <div class="mt-1"><span class="brand-chip selected" data-id="<?php echo $prePid; ?>"><i class="ph ph-tag me-1"></i><?php echo $preBrandName; ?></span></div>
                                 <?php else: ?>
-                                <div class="mt-1"><span class="variant-chip empty" data-id="<?php echo $prePid; ?>"><i class="bx bx-layer me-1"></i><?php echo t('lbl_select_variant', 'Select Variant'); ?></span></div>
+                                <div class="mt-1"><span class="variant-chip empty" data-id="<?php echo $prePid; ?>"><i class="ph ph-stack me-1"></i><?php echo t('lbl_select_variant', 'Select Variant'); ?></span></div>
                                 <?php endif; ?>
                             <?php endif; ?>
                         </td>
@@ -265,9 +265,9 @@ $_showCompliment = !empty($transShowCompliment);
                             <div class="d-flex align-items-center justify-content-between h-100">
                                 <div class="flex-shrink-0 me-3">
                                     <?php if ($preSrLocked): ?>
-                                    <button type="button" class="btn btn-sm btn-outline-secondary" disabled title="Cannot remove — a sales return exists for this item"><i class="bx bx-trash"></i></button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" disabled title="Cannot remove — a sales return exists for this item"><i class="ph ph-trash"></i></button>
                                     <?php else: ?>
-                                    <button type="button" class="btn btn-sm btn-outline-danger deleteBillItem" data-id="<?php echo $prePid; ?>" title="Remove item"><i class="bx bx-trash"></i></button>
+                                    <button type="button" class="btn btn-sm btn-outline-danger deleteBillItem" data-id="<?php echo $prePid; ?>" title="Remove item"><i class="ph ph-trash"></i></button>
                                     <?php endif; ?>
                                 </div>
                                 <div class="text-end flex-grow-1">
@@ -282,7 +282,7 @@ $_showCompliment = !empty($transShowCompliment);
                     <tr class="text-center text-muted">
                         <td colspan="7">
                             <div class="py-4">
-                                <i class="bx bx-cart text-primary" style="font-size:2rem;"></i>
+                                <i class="ph ph-shopping-cart text-primary" style="font-size:2rem;"></i>
                                 <p class="mt-2 mb-0">No items added yet</p>
                                 <small class="text-muted">Click "Add Product" or search above to get started</small>
                             </div>
@@ -304,7 +304,7 @@ $_showCompliment = !empty($transShowCompliment);
                         <label for="globalDiscount" class="form-label fw-semibold mb-0"><?php echo t('lbl_apply_discount', 'Apply Discount (%) to all items in the cart'); ?></label>
                         <div class="input-group input-group-merge input-group-sm mt-1 w-50">
                             <input type="text" inputmode="decimal" class="form-control form-control-sm" name="globalDiscount" id="globalDiscount" min="0" step="0.01" max="50" placeholder="Discount (%)" onkeydown="return handleDotOnly(event)" oninput="this.value=this.value.slice(0,this.maxLength); validatePriceInput(this, 18, 8)" maxLength="28" pattern="^\d{1,18}(\.\d{0,8})?$" onpaste="handlePricePaste(event, 18, 8)" ondrop="handlePriceDrop(event, 18, 8)" value="0" />
-                            <button class="btn btn-sm btn-outline-danger" type="button" id="clearGlobalDiscount"><i class="bx bx-x"></i></button>
+                            <button class="btn btn-sm btn-outline-danger" type="button" id="clearGlobalDiscount"><i class="ph ph-x"></i></button>
                         </div>
                         <div class="form-text transtext-small text-danger small mt-1">This discount will be applied to all items. Individual discounts will be overridden.</div>
                     </div>
@@ -336,7 +336,7 @@ $_showCompliment = !empty($transShowCompliment);
                 <div class="d-flex align-items-center gap-2">
                     <span class="d-flex align-items-center justify-content-center rounded-2"
                           style="width:28px;height:28px;background:#ede9fe;">
-                        <i class="bx bx-paperclip" style="color:#6366f1;font-size:1rem;"></i>
+                        <i class="ph ph-paperclip" style="color:#6366f1;font-size:1rem;"></i>
                     </span>
                     <span style="font-weight:600;font-size:.875rem;color:#374151;">Attach Files</span>
                     <span id="transAttachBadge" class="badge rounded-pill d-none"
@@ -348,7 +348,7 @@ $_showCompliment = !empty($transShowCompliment);
             <div class="card-body px-3 pt-0 pb-3">
                 <div id="transAttachZone" class="prod-attach-zone" onclick="_attachZoneTrigger('Transaction', event)">
                     <div id="transAttachEmpty" class="prod-attach-empty">
-                        <i class="bx bx-upload" id="transAttachIcon" style="font-size:1.4rem;color:#9ca3af;display:block;margin-bottom:3px;"></i>
+                        <i class="ph ph-upload-simple" id="transAttachIcon" style="font-size:1.4rem;color:#9ca3af;display:block;margin-bottom:3px;"></i>
                         <div id="transAttachLabel" style="font-size:var(--r2k-text-78);font-weight:600;color:#6b7280;">Drag &amp; drop files here</div>
                     </div>
                 </div>
@@ -368,7 +368,7 @@ $_showCompliment = !empty($transShowCompliment);
 
                     <!-- Header strip -->
                     <div class="d-flex align-items-center gap-2 px-3 py-2" style="background:#0284c7;">
-                        <i class="bx bx-receipt" style="color:#fff;font-size:1rem;"></i>
+                        <i class="ph ph-receipt" style="color:#fff;font-size:1rem;"></i>
                         <span style="font-size:var(--r2k-text-78);font-weight:700;color:#fff;letter-spacing:.4px;text-transform:uppercase;">Tax Breakdown</span>
                     </div>
 
@@ -465,7 +465,7 @@ $_showCompliment = !empty($transShowCompliment);
                     </div>
                     <div id="totalTaxSummaryRow" class="d-flex align-items-center justify-content-end mt-2">
                         <div class="d-flex justify-content-end w-70">
-                            <label class="form-label small fw-semibold">Total Tax <button type="button" class="btn btn-sm btn-link p-0 border-0" id="taxBreakupToggle"><i id="showHideTaxBreakUp" class="bx bxs-show tax-toggle-icon ms-1 fs-6 d-none"></i></button></label>
+                            <label class="form-label small fw-semibold">Total Tax <button type="button" class="btn btn-sm btn-link p-0 border-0" id="taxBreakupToggle"><i id="showHideTaxBreakUp" class="ph ph-eye tax-toggle-icon ms-1 fs-6 d-none"></i></button></label>
                         </div>
                         <div class="d-flex justify-content-end w-70 me-1"><span class="me-1"><?php echo $JwtData->GenSettings->CurrenySymbol; ?></span><span class="bill_tot_tax_amt"><?php echo smartDecimal(0); ?></span></div>
                     </div>
@@ -520,14 +520,14 @@ $_showCompliment = !empty($transShowCompliment);
             <div class="modal-header py-3 pe-3" style="border-bottom:1px solid #e8e5ff;border-left:4px solid #7c3aed;background:linear-gradient(135deg,#faf8ff 0%,#fff 65%);">
                 <div class="d-flex align-items-center gap-3 flex-grow-1">
                     <div style="width:40px;height:40px;border-radius:10px;background:#f0edff;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                        <i class="bx bx-package" style="color:#7c3aed;font-size:1.2rem;"></i>
+                        <i class="ph ph-package" style="color:#7c3aed;font-size:1.2rem;"></i>
                     </div>
                     <div>
                         <div class="d-flex align-items-center gap-2 flex-wrap">
                             <span style="font-size:.6rem;font-weight:700;letter-spacing:.5px;padding:2px 7px;border-radius:4px;background:#f0edff;color:#7c3aed;border:1px solid #d9d0ff;">COMBO</span>
                             <span id="comboBOMModalProductName" class="fw-bold" style="font-size:.94rem;color:#2d3748;"></span>
                         </div>
-                        <div style="font-size:var(--r2k-text-sm);color:#94a3b8;margin-top:2px;"><i class="bx bx-edit-alt me-1"></i>Edit component prices · totals update live</div>
+                        <div style="font-size:var(--r2k-text-sm);color:#94a3b8;margin-top:2px;"><i class="ph ph-note-pencil me-1"></i>Edit component prices · totals update live</div>
                     </div>
                 </div>
                 <button type="button" class="btn-close ms-2" data-bs-dismiss="modal"></button>
@@ -553,7 +553,7 @@ $_showCompliment = !empty($transShowCompliment);
                         <tfoot>
                             <tr style="background:#f3f0ff;border-top:2px solid #d9d0ff;">
                                 <td colspan="4" class="ps-4 py-3" style="font-size:var(--r2k-text-88);font-weight:700;color:#7c3aed;">
-                                    <i class="bx bx-calculator me-1" style="vertical-align:middle;"></i>Combo Total
+                                    <i class="ph ph-calculator me-1" style="vertical-align:middle;"></i>Combo Total
                                 </td>
                                 <td class="text-end pe-4 py-3" style="font-size:1rem;font-weight:700;color:#7c3aed;" id="comboBOMTotal">0.00</td>
                             </tr>
@@ -561,7 +561,7 @@ $_showCompliment = !empty($transShowCompliment);
                     </table>
                 </div>
                 <div class="px-4 py-2 d-flex align-items-center gap-2" style="background:#fffbeb;border-top:1px solid #fde68a;font-size:.73rem;color:#92400e;">
-                    <i class="bx bx-bulb" style="font-size:15px;flex-shrink:0;color:#d97706;"></i>
+                    <i class="ph ph-lightbulb" style="font-size:15px;flex-shrink:0;color:#d97706;"></i>
                     Change any component's selling price — the <strong>Combo Total</strong> updates instantly. Click <strong>Apply to Bill</strong> to save changes back to the bill row.
                 </div>
             </div>
@@ -570,7 +570,7 @@ $_showCompliment = !empty($transShowCompliment);
             <div class="modal-footer py-2 px-3" style="border-top:1px solid #e2e8f0;background:#fafafa;">
                 <button type="button" class="btn btn-outline-secondary btn-sm px-3" data-bs-dismiss="modal">Cancel</button>
                 <button type="button" class="btn btn-primary btn-sm px-4" id="comboBOMSubmitBtn">
-                    <i class="bx bx-check me-1"></i>Apply to Bill
+                    <i class="ph ph-check me-1"></i>Apply to Bill
                 </button>
             </div>
 

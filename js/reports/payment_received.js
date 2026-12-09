@@ -55,7 +55,7 @@
 
         if (!rows.length) {
             $tbody.html('<tr><td colspan="7">'
-                + '<div class="rpt-empty"><i class="bx bx-receipt"></i>'
+                + '<div class="rpt-empty"><i class="ph ph-receipt"></i>'
                 + '<div class="rpt-empty-title">No receipts found</div>'
                 + '<div>Try adjusting the date range</div></div></td></tr>');
             $tfoot.addClass('d-none');
@@ -76,8 +76,8 @@
             if (isCash) { cashAmt += amt; } else { bankAmt += amt; }
 
             var modeHtml = isCash
-                ? '<span class="pay-mode-chip pay-mode-cash"><i class="bx bx-wallet"></i>' + r.PaymentMode + '</span>'
-                : '<span class="pay-mode-chip"><i class="bx bx-credit-card"></i>' + r.PaymentMode + '</span>';
+                ? '<span class="pay-mode-chip pay-mode-cash"><i class="ph ph-wallet"></i>' + r.PaymentMode + '</span>'
+                : '<span class="pay-mode-chip"><i class="ph ph-credit-card"></i>' + r.PaymentMode + '</span>';
 
             var onAccTag = parseInt(r.IsOnAccount, 10) === 1
                 ? '<span class="pay-onaccount">On Acct</span>' : '';

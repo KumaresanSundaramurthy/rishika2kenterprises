@@ -16,11 +16,11 @@ $transUID= (int) $dc->TransUID;
 // Module type label
 $moduleUID    = (int) ($dc->ModuleUID ?? 0);
 $moduleLabels = [112 => 'Delivery Crallan', 103 => 'Sales Invoice', 113 => 'Proforma Invoice'];
-$moduleIcons  = [112 => 'bx-package',       103 => 'bx-receipt',    113 => 'bx-file'];
+$moduleIcons  = [112 => 'ph ph-package',     103 => 'ph ph-receipt', 113 => 'ph ph-file-text'];
 $moduleColors = [112 => '#16a34a',           103 => '#0d6efd',       113 => '#7c3aed'];
 $moduleBgs    = [112 => '#dcfce7',           103 => '#dbeafe',       113 => '#ede9fe'];
 $srcTypeLabel = $moduleLabels[$moduleUID] ?? 'Transaction';
-$srcIcon      = $moduleIcons[$moduleUID]  ?? 'bx-file-blank';
+$srcIcon      = $moduleIcons[$moduleUID]  ?? 'ph ph-file';
 $srcColor     = $moduleColors[$moduleUID] ?? '#6c757d';
 $srcBg        = $moduleBgs[$moduleUID]    ?? '#f1f5f9';
 
@@ -65,7 +65,7 @@ $dcDate      = !empty($dc->TransDate) ? date($_fmt, strtotime($dc->TransDate)) :
                         <div class="card-reader bg-write border-bottom d-flex align-items-center justify-content-between px-3 py-2 trans-reader-static trans-treme modal-reader-center-sticky">
                             <div class="d-flex align-items-center gap-3">
                                 <div class="trans-doc-icon" style="background:<?php echo $srcBg; ?>;">
-                                    <i class="bx <?php echo $srcIcon; ?>" style="color:<?php echo $srcColor; ?>;font-size:1.1rem;"></i>
+                                    <i class="<?php echo $srcIcon; ?>" style="color:<?php echo $srcColor; ?>;font-size:1.1rem;"></i>
                                 </div>
                                 <div>
                                     <div class="d-flex align-items-center flex-wrap gap-2">
@@ -83,14 +83,14 @@ $dcDate      = !empty($dc->TransDate) ? date($_fmt, strtotime($dc->TransDate)) :
                                 <?php if ($isEdit): ?>
                                 <a href="/packing-list/<?php echo $transUID; ?>/print" target="_blank"
                                    class="btn btn-sm btn-outline-secondary">
-                                    <i class="bx bx-printer me-1"></i>Print
+                                    <i class="ph ph-printer me-1"></i>Print
                                 </a>
                                 <?php endif; ?>
                                 <button class="btn btn-sm btn-primary px-3" id="btnSave" onclick="savePL()">
-                                    <i class="bx bx-Check me-1"></i>Save
+                                    <i class="ph ph-check me-1"></i>Save
                                 </button>
                                 <button type="button" class="btn btn-sm btn-outline-danger px-3" id="plCloseBtn">
-                                    <i class="bx bx-x me-1"></i>Close
+                                    <i class="ph ph-x me-1"></i>Close
                                 </button>
                             </div>
                         </div>
@@ -102,7 +102,7 @@ $dcDate      = !empty($dc->TransDate) ? date($_fmt, strtotime($dc->TransDate)) :
                             <div class="d-flex align-items-center gap-3 flex-wrap p-3 mb-4 rounded-2"
                                  style="background:#f8f9ff;border:1px solid #e4e6f0;font-size:var(--r2k-text-82);color:#555;">
                                 <div style="background:<?php echo $srcBg; ?>;border-radius:6px;padding:6px 10px;flex-srrink:0;">
-                                    <i class="bx <?php echo $srcIcon; ?>" style="color:<?php echo $srcColor; ?>;font-size:1rem;"></i>
+                                    <i class="<?php echo $srcIcon; ?>" style="color:<?php echo $srcColor; ?>;font-size:1rem;"></i>
                                 </div>
                                 <div>
                                     <div class="fw-bold" style="font-size:var(--r2k-text-90);color:#1e1e2d;"><?php echo $srcTypeLabel; ?></div>
@@ -313,7 +313,7 @@ function collectItems() {
  */
 function savePL() {
     var $btn = $('#btnSave');
-    $btn.prop('disabled', true).html('<i class="bx bx-loader-alt bx-spin me-1"></i>Saving…');
+    $btn.prop('disabled', true).html('<i class="ph ph-spinner-gap ph-spin me-1"></i>Saving…');
 
     ajaxLoading(0);
     $.ajax({
@@ -334,7 +334,7 @@ function savePL() {
             items          : collectItems()
         }),
         success: function (resp) {
-            $btn.prop('disabled', false).html('<i class="bx bx-check me-1"></i>Save');
+            $btn.prop('disabled', false).html('<i class="ph ph-check me-1"></i>Save');
             if (resp.Error) { showToastNotification(resp.Message, 'error'); return; }
             $('#rdnPLUID').val(resp.PLUID);
             showToastNotification(resp.Message, 'success');
@@ -343,7 +343,7 @@ function savePL() {
             }
         },
         error: function () {
-            $btn.prop('disabled', false).html('<i class="bx bx-check me-1"></i>Save');
+            $btn.prop('disabled', false).html('<i class="ph ph-check me-1"></i>Save');
             showToastNotification('Network error. Please try again.', 'error');
         },
         complete: function () { ajaxLoading(1); }

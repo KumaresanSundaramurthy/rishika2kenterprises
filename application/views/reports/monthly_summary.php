@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 
 $_today       = date('Y-m-d');
 $_listFmt     = $JwtData->GenSettings->ListDateFormat ?? 'd M Y';
@@ -91,7 +91,6 @@ $this->load->view('common/transactions/header'); ?>
                 <?php $this->load->view('common/apex/page_header', [
                     'pageTitle'       => 'Monthly Summary',
                     'pageDescription' => 'Combined income and expense by month',
-                    'pageIcon'        => 'bx-calendar-check',
                     'pageIconBg'      => '#ede9fe',
                     'pageIconColor'   => '#7c3aed',
                     'pageBackUrl'     => '/reports',
@@ -103,7 +102,7 @@ $this->load->view('common/transactions/header'); ?>
                     <div class="row g-3 mb-3">
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-green"><i class="bx bx-trending-up"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-green"><i class="ph ph-trend-up"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Net Sales</div>
                                     <div class="rpt-stat-val" id="msStatSales">—</div>
@@ -112,7 +111,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-orange"><i class="bx bx-trending-down"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-orange"><i class="ph ph-trend-down"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Net Purchase</div>
                                     <div class="rpt-stat-val" id="msStatPur">—</div>
@@ -121,7 +120,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-blue"><i class="bx bx-bar-chart-alt-2"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-blue"><i class="ph ph-chart-bar"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Net Balance</div>
                                     <div class="rpt-stat-val" id="msStatBalance">—</div>
@@ -130,7 +129,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-purple"><i class="bx bx-star"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-purple"><i class="ph ph-star"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Best Month</div>
                                     <div class="rpt-stat-val" id="msStatBest">—</div>
@@ -145,10 +144,10 @@ $this->load->view('common/transactions/header'); ?>
                         <!-- Filter Row -->
                         <div class="apex-filter-row">
                             <div class="ms-year-wrap">
-                                <button class="ms-year-btn" id="msYearPrev" title="Previous year"><i class="bx bx-chevron-left"></i></button>
+                                <button class="ms-year-btn" id="msYearPrev" title="Previous year"><i class="ph-caret-left"></i></button>
                                 <span class="ms-year-label" id="msYearLabel"><?php echo $_initYear; ?></span>
                                 <input type="hidden" id="msYear" value="<?php echo $_initYear; ?>" />
-                                <button class="ms-year-btn" id="msYearNext" title="Next year"><i class="bx bx-chevron-right"></i></button>
+                                <button class="ms-year-btn" id="msYearNext" title="Next year"><i class="ph-caret-right"></i></button>
                             </div>
                             <div class="apex-filter-spacer"></div>
                             <?php $this->load->view('common/partials/export_btn'); ?>
@@ -190,7 +189,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
 
                         <div class="rpt-tbl-footer d-none" id="msTblFooter">
-                            <div class="rpt-footer-left"><span class="rpt-count-badge"><i class="bx bx-calendar"></i><span id="msFooterNote">12 months</span></span></div>
+                            <div class="rpt-footer-left"><span class="rpt-count-badge"><i class="ph ph-calendar-blank"></i><span id="msFooterNote">12 months</span></span></div>
                         </div>
 
                     </div>

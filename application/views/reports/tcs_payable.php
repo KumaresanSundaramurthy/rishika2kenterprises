@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') OR exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') OR exit('No direct script access allowed');
 $this->load->view('common/transactions/header'); ?>
 
 <style>
@@ -9,8 +9,8 @@ $this->load->view('common/transactions/header'); ?>
 .rpt-info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;max-width:600px;width:100%;text-align:left}
 .rpt-info-item{display:flex;align-items:flex-start;gap:8px;font-size:var(--r2k-text-82);color:#64748b;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px}
 .rpt-info-item i{font-size:1rem;flex-shrink:0;margin-top:1px}
-.rpt-info-item i.bx-check-circle{color:#7c3aed}
-.rpt-info-item i.bx-info-circle{color:#2563eb}
+.rpt-info-item i.ph-check-circle{color:#7c3aed}
+.rpt-info-item i.ph-info{color:#2563eb}
 @media(prefers-color-scheme:dark){
     .rpt-empty-title{color:#f1f5f9}
     .rpt-empty-desc{color:#94a3b8}
@@ -28,7 +28,6 @@ $this->load->view('common/transactions/header'); ?>
                 <?php $this->load->view('common/apex/page_header', [
                     'pageTitle'       => 'TCS Payable',
                     'pageDescription' => 'Tax Collected at Source — Payable to Government (Section 206C)',
-                    'pageIcon'        => 'bx-building-house',
                     'pageIconBg'      => '#ede9fe',
                     'pageIconColor'   => '#7c3aed',
                     'pageBackUrl'     => '/reports',
@@ -37,7 +36,7 @@ $this->load->view('common/transactions/header'); ?>
                 <div class="container-xxl flex-grow-1">
                     <div class="card">
                         <div class="rpt-empty-lg">
-                            <i class="bx bx-building-house rpt-empty-icon-purple"></i>
+                            <i class="ph ph-house-line rpt-empty-icon-purple"></i>
                             <div class="rpt-empty-title">TCS Payable — Not Yet Configured</div>
                             <div class="rpt-empty-desc">
                                 TCS Payable represents tax you have collected from buyers that must be remitted to the
@@ -45,10 +44,10 @@ $this->load->view('common/transactions/header'); ?>
                                 against your invoice transactions.
                             </div>
                             <div class="rpt-info-grid">
-                                <div class="rpt-info-item"><i class="bx bx-check-circle"></i><span>TCS collected must be remitted by 7th of the following month</span></div>
-                                <div class="rpt-info-item"><i class="bx bx-check-circle"></i><span>Filed quarterly in Form 27EQ (TCS return)</span></div>
-                                <div class="rpt-info-item"><i class="bx bx-check-circle"></i><span>TAN (Tax Deduction &amp; Collection Account No.) is mandatory</span></div>
-                                <div class="rpt-info-item"><i class="bx bx-info-circle"></i><span>Contact support to enable TCS remittance tracking</span></div>
+                                <div class="rpt-info-item"><i class="ph ph-check-circle"></i><span>TCS collected must be remitted by 7th of the following month</span></div>
+                                <div class="rpt-info-item"><i class="ph ph-check-circle"></i><span>Filed quarterly in Form 27EQ (TCS return)</span></div>
+                                <div class="rpt-info-item"><i class="ph ph-check-circle"></i><span>TAN (Tax Deduction &amp; Collection Account No.) is mandatory</span></div>
+                                <div class="rpt-info-item"><i class="ph ph-info"></i><span>Contact support to enable TCS remittance tracking</span></div>
                             </div>
                         </div>
                     </div>

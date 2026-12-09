@@ -1,4 +1,4 @@
-/* ── Services helpers ─────────────────────────────────────────────────────
+﻿/* ── Services helpers ─────────────────────────────────────────────────────
    Every call goes straight to the services API (api/storage); the Authorization header is added by the
    global AJAX prefilter. The list rows and pagination are built here (formerly storage/list/storage_list.php). */
 
@@ -80,7 +80,7 @@ function _buildStorageRows(rows, startFrom) {
             + '<td>' + _storageEsc(r.StorageTypeName || '—') + '</td>'
             + '<td class="r2k-col-date">' + _storageListDate(r.UpdatedOn) + '</td>'
             + '<td class="text-center"><div class="dropdown">'
-            +   '<button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown"><i class="bx bx-dots-vertical-rounded"></i></button>'
+            +   '<button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown"><i class="ph ph-dots-three-vertical"></i></button>'
             +   '<div class="dropdown-menu">'
             +     '<a class="dropdown-item editStorage cursor-pointer" data-uid="' + uid + '"'
             +       ' data-name="' + _storageB64(r.Name) + '"'
@@ -88,8 +88,8 @@ function _buildStorageRows(rows, startFrom) {
             +       ' data-description="' + _storageB64(r.Description) + '"'
             +       ' data-image="' + _storageB64(img) + '"'
             +       ' data-storagetypeuid="' + _storageB64(parseInt(r.StorageTypeUID, 10) || 0) + '">'
-            +       '<i class="bx bx-edit-alt me-1"></i> Edit</a>'
-            +     '<a class="dropdown-item DeleteStorage cursor-pointer" data-storageuid="' + uid + '"><i class="bx bx-trash me-1"></i> Delete</a>'
+            +       '<i class="ph ph-note-pencil me-1"></i> Edit</a>'
+            +     '<a class="dropdown-item DeleteStorage cursor-pointer" data-storageuid="' + uid + '"><i class="ph ph-trash me-1"></i> Delete</a>'
             +   '</div></div></td>'
             + '</tr>';
     }).join('');

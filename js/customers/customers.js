@@ -1,4 +1,4 @@
-// ── Select-all (Pattern 3) state ──────────────────────────────────────────
+﻿// ── Select-all (Pattern 3) state ──────────────────────────────────────────
 var _custSelectAllMode = false;
 var _custTotalRecords  = 0;
 var _custPageCount     = 0;
@@ -251,10 +251,10 @@ function generateCustomersHtml(data, serialStart) {
         var cols = $(ModuleTable + ' thead tr:first th:visible').length || 6;
         return '<tr class="r2k-empty-row"><td colspan="' + cols + '">' +
             '<div class="r2k-list-empty"><div class="r2k-list-empty-inner">' +
-            '<div class="r2k-empty-icon icon-primary"><i class="bx bx-group"></i></div>' +
+            '<div class="r2k-empty-icon icon-primary"><i class="ph ph-users-three"></i></div>' +
             '<div class="r2k-empty-title">No customers yet</div>' +
             '<div class="r2k-empty-sub">Add your first customer to start managing sales, contacts and payment history.</div>' +
-            '<a href="javascript:void(0);" class="btn btn-primary px-4" id="btnCreateCustomerEmpty"><i class="bx bx-plus me-1"></i> Add Customer</a>' +
+            '<a href="javascript:void(0);" class="btn btn-primary px-4" id="btnCreateCustomerEmpty"><i class="ph ph-plus me-1"></i> Add Customer</a>' +
             '</div></div></td></tr>';
     }
 
@@ -286,8 +286,8 @@ function generateCustomersHtml(data, serialStart) {
         var badgeText  = isActive ? 'Active' : 'In-Active';
         var toggleSt   = isActive ? 0 : 1;
         var toggleIcon = isActive
-            ? '<i class="bx bx-x-circle me-2 text-danger"></i>Mark In-Active'
-            : '<i class="bx bx-check-circle me-2 text-success"></i>Mark Active';
+            ? '<i class="ph ph-x-circle me-2 text-danger"></i>Mark In-Active'
+            : '<i class="ph ph-check-circle me-2 text-success"></i>Mark Active';
 
         var partyHtml = '<span class="chc-trigger" style="cursor:default;"'
             + ' data-name="'   + _escHtmlAttr(list.Name || '')        + '"'
@@ -305,7 +305,7 @@ function generateCustomersHtml(data, serialStart) {
             mobileHtml = '<div class="d-flex align-items-center gap-1">'
                 + '<span class="copy-mobile cursor-pointer" data-mobile="' + _escHtmlAttr(list.MobileNumber) + '" data-bs-toggle="tooltip" data-bs-placement="top" title="Click to copy mobile number" style="font-size:var(--r2k-text-82);">'
                 + _escHtml(fullMobile) + '</span></div>'
-                + '<a href="https://wa.me/' + _escHtmlAttr(waNum) + '?text=Hi" target="_blank" class="text-success" style="font-size:var(--r2k-text-75);"><i class="bx bxl-whatsapp me-1"></i>WhatsApp</a>';
+                + '<a href="https://wa.me/' + _escHtmlAttr(waNum) + '?text=Hi" target="_blank" class="text-success" style="font-size:var(--r2k-text-75);"><i class="ph ph-whatsapp-logo me-1"></i>WhatsApp</a>';
         } else {
             mobileHtml = '<span class="text-muted">—</span>';
         }
@@ -345,15 +345,15 @@ function generateCustomersHtml(data, serialStart) {
         var emailItem = '';
         if (list.MobileNumber) {
             var waMobileNum = list.MobileNumber.replace(/[^0-9]/g, '');
-            waItem = '<li><a class="dropdown-item" href="https://wa.me/' + _escHtmlAttr(waMobileNum) + '?text=Hi" target="_blank"><i class="bx bxl-whatsapp me-2 text-success"></i>Send WhatsApp</a></li>'
+            waItem = '<li><a class="dropdown-item" href="https://wa.me/' + _escHtmlAttr(waMobileNum) + '?text=Hi" target="_blank"><i class="ph ph-whatsapp-logo me-2 text-success"></i>Send WhatsApp</a></li>'
                    + '<li><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="Customer"'
                    + ' data-uid="' + uid + '" data-name="' + _escHtmlAttr(list.Name || '') + '" data-mobile="' + _escHtmlAttr(list.MobileNumber || '') + '" data-email="' + _escHtmlAttr(list.EmailAddress || '') + '">'
-                   + '<i class="bx bx-message-rounded me-2 text-info"></i>Send SMS</button></li>';
+                   + '<i class="ph ph-chat-circle me-2 text-info"></i>Send SMS</button></li>';
         }
         if (list.EmailAddress) {
             emailItem = '<li><button class="dropdown-item comm-send-single" data-commtype="Email" data-recipienttype="Customer"'
                       + ' data-uid="' + uid + '" data-name="' + _escHtmlAttr(list.Name || '') + '" data-mobile="' + _escHtmlAttr(list.MobileNumber || '') + '" data-email="' + _escHtmlAttr(list.EmailAddress || '') + '">'
-                      + '<i class="bx bx-envelope me-2 text-primary"></i>Send Email</button></li>';
+                      + '<i class="ph ph-envelope me-2 text-primary"></i>Send Email</button></li>';
         }
 
         html += '<tr>'
@@ -365,7 +365,7 @@ function generateCustomersHtml(data, serialStart) {
             +     '<div>'
             +       '<a href="javascript:void(0);" class="cust-profile-link r2k-profile-link fw-semibold text-body text-decoration-none" data-uid="' + uid + '" title="View Profile">' + partyHtml + '</a>'
             +       '<div class="mt-1"><div class="dropdown d-inline-block">'
-            +         '<span class="badge ' + badgeClass + ' cursor-pointer" style="font-size:var(--r2k-text-xs);" data-bs-toggle="dropdown">' + badgeText + ' <i class="bx bx-chevron-down" style="font-size:var(--r2k-text-65);"></i></span>'
+            +         '<span class="badge ' + badgeClass + ' cursor-pointer" style="font-size:var(--r2k-text-xs);" data-bs-toggle="dropdown">' + badgeText + ' <i class="ph-caret-down" style="font-size:var(--r2k-text-65);"></i></span>'
             +         '<ul class="dropdown-menu r2k-action-menu"><li><button class="dropdown-item cust-status-toggle" data-uid="' + uid + '" data-newstatus="' + toggleSt + '">' + toggleIcon + '</button></li></ul>'
             +       '</div></div>'
             +     '</div>'
@@ -379,15 +379,15 @@ function generateCustomersHtml(data, serialStart) {
             + '<td>' + dateHtml + '</td>'
             + '<td>'
             +   '<div class="d-flex align-items-center justify-content-end gap-1">'
-            +     '<button class="btn btn-icon btn-sm text-warning cust-edit-btn" data-uid="' + uid + '" title="Edit"><i class="bx bx-edit"></i></button>'
+            +     '<button class="btn btn-icon btn-sm text-warning cust-edit-btn" data-uid="' + uid + '" title="Edit"><i class="ph ph-note-pencil"></i></button>'
             +     '<div class="dropdown">'
-            +       '<button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bx bx-dots-vertical-rounded fs-5"></i></button>'
+            +       '<button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-dots-three-vertical fs-5"></i></button>'
             +       '<ul class="dropdown-menu dropdown-menu-end r2k-action-menu">'
-            +         '<li><button class="dropdown-item cust-clone-btn" data-uid="' + uid + '"><i class="bx bx-copy me-2 text-secondary"></i>Clone</button></li>'
+            +         '<li><button class="dropdown-item cust-clone-btn" data-uid="' + uid + '"><i class="ph ph-copy me-2 text-secondary"></i>Clone</button></li>'
             +         waItem
             +         emailItem
             +         '<li><hr class="dropdown-divider my-1"></li>'
-            +         '<li><button class="dropdown-item text-danger DeleteCustomer" data-customeruid="' + uid + '" data-name="' + _escHtmlAttr(name) + '"><i class="bx bx-trash me-2"></i>Delete</button></li>'
+            +         '<li><button class="dropdown-item text-danger DeleteCustomer" data-customeruid="' + uid + '" data-name="' + _escHtmlAttr(name) + '"><i class="ph ph-trash me-2"></i>Delete</button></li>'
             +       '</ul>'
             +     '</div>'
             +   '</div>'
@@ -421,10 +421,10 @@ function generateGroupsHtml(data, serialStart) {
     if (!Array.isArray(data) || !data.length) {
         return '<tr class="r2k-empty-row"><td colspan="9">' +
             '<div class="r2k-list-empty"><div class="r2k-list-empty-inner">' +
-            '<div class="r2k-empty-icon icon-warning"><i class="bx bxs-layer"></i></div>' +
+            '<div class="r2k-empty-icon icon-warning"><i class="ph ph-stack"></i></div>' +
             '<div class="r2k-empty-title">No customer groups yet</div>' +
             '<div class="r2k-empty-sub">Create groups to organise customers by business relationship, territory or account type.</div>' +
-            '<button type="button" class="btn btn-primary px-4 btn-new-group"><i class="bx bx-plus me-1"></i> Create Group</button>' +
+            '<button type="button" class="btn btn-primary px-4 btn-new-group"><i class="ph ph-plus me-1"></i> Create Group</button>' +
             '</div></div></td></tr>';
     }
 
@@ -482,7 +482,7 @@ function generateGroupsHtml(data, serialStart) {
                 '<div class="fw-semibold">' +
                     '<button type="button" class="btn btn-link p-0 text-body fw-semibold grp-view-btn" data-uid="' + uid + '" style="text-decoration:none;font-size:inherit;">' + name + '</button>' +
                 '</div>' +
-                (primary ? '<div class="text-muted" style="font-size:.74rem;"><i class="bx bx-star" style="color:#f59e0b;font-size:var(--r2k-text-sm);"></i> ' + primary + '</div>' : '') +
+                (primary ? '<div class="text-muted" style="font-size:.74rem;"><i class="ph ph-star" style="color:#f59e0b;font-size:var(--r2k-text-sm);"></i> ' + primary + '</div>' : '') +
             '</td>' +
             '<td>' + (code ? '<span style="font-size:var(--r2k-text-md);font-family:monospace;">' + code + '</span>' : '<span class="text-muted">—</span>') + '</td>' +
             '<td><span class="badge" style="background:' + tc.bg + ';color:' + tc.c + ';font-size:var(--r2k-text-sm);font-weight:600;">' + groupType + '</span></td>' +
@@ -492,23 +492,23 @@ function generateGroupsHtml(data, serialStart) {
             '<td>' +
                 '<div class="dropdown d-inline-block">' +
                     '<span class="badge ' + (isActive ? 'bg-label-success' : 'bg-label-danger') + ' cursor-pointer" style="font-size:var(--r2k-text-xs);" data-bs-toggle="dropdown">' +
-                        (isActive ? 'Active' : 'Inactive') + ' <i class="bx bx-chevron-down" style="font-size:var(--r2k-text-65);"></i>' +
+                        (isActive ? 'Active' : 'Inactive') + ' <i class="ph-caret-down" style="font-size:var(--r2k-text-65);"></i>' +
                     '</span>' +
                     '<ul class="dropdown-menu shadow-sm" style="min-width:150px;font-size:var(--r2k-text-82);">' +
                         '<li><button class="dropdown-item grp-status-toggle" data-uid="' + uid + '" data-newstatus="' + (isActive ? 0 : 1) + '">' +
-                            (isActive ? '<i class="bx bx-x-circle me-2 text-danger"></i>Mark Inactive' : '<i class="bx bx-check-circle me-2 text-success"></i>Mark Active') +
+                            (isActive ? '<i class="ph ph-x-circle me-2 text-danger"></i>Mark Inactive' : '<i class="ph ph-check-circle me-2 text-success"></i>Mark Active') +
                         '</button></li>' +
                     '</ul>' +
                 '</div>' +
             '</td>' +
             '<td>' +
                 '<div class="d-flex align-items-center gap-1">' +
-                    '<button type="button" class="btn btn-icon btn-sm text-info grp-view-btn" data-uid="' + uid + '" title="View Detail"><i class="bx bx-show"></i></button>' +
-                    '<button type="button" class="btn btn-icon btn-sm text-warning grp-edit-btn" data-uid="' + uid + '" title="Edit"><i class="bx bx-edit"></i></button>' +
+                    '<button type="button" class="btn btn-icon btn-sm text-info grp-view-btn" data-uid="' + uid + '" title="View Detail"><i class="ph ph-eye"></i></button>' +
+                    '<button type="button" class="btn btn-icon btn-sm text-warning grp-edit-btn" data-uid="' + uid + '" title="Edit"><i class="ph ph-note-pencil"></i></button>' +
                     '<div class="dropdown">' +
-                        '<button type="button" class="btn btn-icon btn-sm text-secondary" data-bs-toggle="dropdown" aria-expanded="false" title="More options"><i class="bx bx-dots-vertical-rounded"></i></button>' +
+                        '<button type="button" class="btn btn-icon btn-sm text-secondary" data-bs-toggle="dropdown" aria-expanded="false" title="More options"><i class="ph ph-dots-three-vertical"></i></button>' +
                         '<ul class="dropdown-menu dropdown-menu-end shadow-sm" style="min-width:140px;font-size:var(--r2k-text-82);">' +
-                            '<li><button class="dropdown-item text-danger grp-delete-btn" data-uid="' + uid + '"><i class="bx bx-trash me-2"></i>Delete</button></li>' +
+                            '<li><button class="dropdown-item text-danger grp-delete-btn" data-uid="' + uid + '"><i class="ph ph-trash me-2"></i>Delete</button></li>' +
                         '</ul>' +
                     '</div>' +
                 '</div>' +

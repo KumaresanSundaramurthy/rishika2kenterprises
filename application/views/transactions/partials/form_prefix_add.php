@@ -129,7 +129,7 @@ $initialPrefixSeg = buildTransInitialPrefixSegment($defaultPrefixConfig);
             <option value="">No prefixes configured</option>
         <?php } ?>
         </select>
-        <a href="<?php echo base_url('settings/prefixconfig'); ?>" class="btn btn-sm btn-outline-secondary" title="Manage Prefix Configuration" target="_blank"><i class="bx bx-cog"></i></a>
+        <a href="<?php echo base_url('settings/prefixconfig'); ?>" class="btn btn-sm btn-outline-secondary" title="Manage Prefix Configuration" target="_blank"><i class="ph ph-gear"></i></a>
     </div>
     <div class="input-group input-group-sm w-auto position-relative">
         <span class="input-group-text cursor-pointer fw-semibold text-primary" id="appendPrefixVal"><?php echo htmlspecialchars($initialPrefixSeg); ?></span>
@@ -150,16 +150,10 @@ $initialPrefixSeg = buildTransInitialPrefixSegment($defaultPrefixConfig);
 <script>
 (function () {
     var MAX_TRANS_NUM = 2147483647;
-    document.addEventListener('DOMContentLoaded', function () {
-        var numEl = document.getElementById('transNumber');
-        if (!numEl) return;
-        numEl.addEventListener('input', function () {
-            var v = parseInt(this.value, 10) || 0;
-            if (v > MAX_TRANS_NUM) {
-                this.classList.add('is-invalid');
-            } else {
-                this.classList.remove('is-invalid');
-            }
+    $(function () {
+        $('#transNumber').on('input', function () {
+            var v = parseInt($(this).val(), 10) || 0;
+            $(this).toggleClass('is-invalid', v > MAX_TRANS_NUM);
         });
     });
 }());
@@ -175,7 +169,7 @@ $initialPrefixSeg = buildTransInitialPrefixSegment($defaultPrefixConfig);
 
             <div style="background:linear-gradient(135deg,#f59e0b,#d97706);padding:32px 28px 24px;text-align:center;">
                 <div style="width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.2);display:inline-flex;align-items:center;justify-content:center;margin-bottom:14px;">
-                    <i class="bx bx-error-circle" style="font-size:2.6rem;color:#fff;"></i>
+                    <i class="ph ph-warning-circle" style="font-size:2.6rem;color:#fff;"></i>
                 </div>
                 <h5 id="noPrefixBlockModalLabel" style="color:#fff;font-weight:700;font-size:1.25rem;margin:0;letter-spacing:.2px;">
                     Prefix Not Configured
@@ -188,7 +182,7 @@ $initialPrefixSeg = buildTransInitialPrefixSegment($defaultPrefixConfig);
             <div class="modal-body px-4 pt-4 pb-3">
                 <div class="text-center mb-3">
                     <span style="display:inline-flex;align-items:center;gap:6px;background:#fff8e1;color:#92400e;font-size:var(--r2k-text-78);font-weight:600;padding:5px 14px;border-radius:20px;border:1px solid #fcd34d;">
-                        <i class="bx bx-layer" style="font-size:.95rem;"></i>
+                        <i class="ph ph-stack" style="font-size:.95rem;"></i>
                         <?php echo $_moduleName; ?>
                     </span>
                 </div>
@@ -198,7 +192,7 @@ $initialPrefixSeg = buildTransInitialPrefixSegment($defaultPrefixConfig);
                 </p>
                 <div style="background:#f3f4f6;border-radius:10px;padding:14px 16px;margin-bottom:14px;">
                     <p style="font-size:var(--r2k-text-md);font-weight:700;color:#374151;margin:0 0 8px;letter-spacing:.3px;">
-                        <i class="bx bx-info-circle me-1" style="color:#6366f1;"></i>WHAT IS A PREFIX?
+                        <i class="ph ph-info me-1" style="color:#6366f1;"></i>WHAT IS A PREFIX?
                     </p>
                     <p style="font-size:var(--r2k-text-82);color:#6b7280;line-height:1.65;margin:0;">
                         A prefix auto-generates unique, sequential transaction numbers — for example
@@ -209,7 +203,7 @@ $initialPrefixSeg = buildTransInitialPrefixSegment($defaultPrefixConfig);
                 </div>
                 <div style="background:#fffbeb;border-left:4px solid #f59e0b;border-radius:0 8px 8px 0;padding:11px 14px;">
                     <p style="font-size:var(--r2k-text-82);color:#78350f;line-height:1.6;margin:0;">
-                        <i class="bx bx-wrench me-1"></i>
+                        <i class="ph ph-wrench me-1"></i>
                         Go to <strong>Settings → Prefix Configuration</strong>, add a prefix for
                         <strong><?php echo $_moduleName; ?></strong>, then return to this page to create transactions.
                     </p>
@@ -220,7 +214,7 @@ $initialPrefixSeg = buildTransInitialPrefixSegment($defaultPrefixConfig);
                 <a href="<?php echo base_url('settings/prefixconfig'); ?>"
                    class="btn btn-lg fw-semibold"
                    style="background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border:none;border-radius:10px;padding:10px 36px;letter-spacing:.3px;box-shadow:0 4px 14px rgba(245,158,11,.45);">
-                    <i class="bx bx-cog me-2"></i>Go to Prefix Configuration
+                    <i class="ph ph-gear me-2"></i>Go to Prefix Configuration
                 </a>
                 <p style="font-size:var(--r2k-text-75);color:#9ca3af;margin:4px 0 0;text-align:center;width:100%;">
                     You will be taken to the Settings page. Come back after adding a prefix.
@@ -232,14 +226,14 @@ $initialPrefixSeg = buildTransInitialPrefixSegment($defaultPrefixConfig);
 </div>
 
 <script>
-document.addEventListener('DOMContentLoaded', function () {
-    var modalEl = document.getElementById('noPrefixBlockModal');
-    document.body.appendChild(modalEl);
-    var _npModal = new bootstrap.Modal(modalEl, { backdrop: 'static', keyboard: false });
+$(function () {
+    var $modalEl = $('#noPrefixBlockModal');
+    $('body').append($modalEl);
+    var _npModal = new bootstrap.Modal($modalEl[0], { backdrop: 'static', keyboard: false });
     _npModal.show();
-    document.addEventListener('keydown', function (e) {
+    $(document).on('keydown', function (e) {
         if (e.key === 'Escape' || e.keyCode === 27) { e.preventDefault(); e.stopImmediatePropagation(); return false; }
-    }, true);
+    });
 });
 </script>
 <?php endif; ?>
@@ -254,7 +248,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             <div style="background:linear-gradient(135deg,#ef4444,#dc2626);padding:32px 28px 24px;text-align:center;">
                 <div style="width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.2);display:inline-flex;align-items:center;justify-content:center;margin-bottom:14px;">
-                    <i class="bx bx-block" style="font-size:2.6rem;color:#fff;"></i>
+                    <i class="ph ph-prohibit" style="font-size:2.6rem;color:#fff;"></i>
                 </div>
                 <h5 id="seriesExhaustedModalLabel" style="color:#fff;font-weight:700;font-size:1.25rem;margin:0;letter-spacing:.2px;">
                     Prefix Series Full
@@ -267,7 +261,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="modal-body px-4 pt-4 pb-3">
                 <div class="text-center mb-3">
                     <span style="display:inline-flex;align-items:center;gap:6px;background:#fee2e2;color:#991b1b;font-size:var(--r2k-text-78);font-weight:600;padding:5px 14px;border-radius:20px;border:1px solid #fca5a5;">
-                        <i class="bx bx-layer" style="font-size:.95rem;"></i>
+                        <i class="ph ph-stack" style="font-size:.95rem;"></i>
                         <?php echo $_moduleName; ?>
                     </span>
                 </div>
@@ -277,7 +271,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 </p>
                 <div style="background:#fef2f2;border-left:4px solid #ef4444;border-radius:0 8px 8px 0;padding:11px 14px;">
                     <p style="font-size:var(--r2k-text-82);color:#7f1d1d;line-height:1.6;margin:0;">
-                        <i class="bx bx-wrench me-1"></i>
+                        <i class="ph ph-wrench me-1"></i>
                         Go to <strong>Settings → Prefix Configuration</strong> and add a new prefix series for
                         <strong><?php echo $_moduleName; ?></strong>, then return to this page.
                     </p>
@@ -288,7 +282,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 <a href="<?php echo base_url('settings/prefixconfig'); ?>"
                    class="btn btn-lg fw-semibold"
                    style="background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;border:none;border-radius:10px;padding:10px 36px;letter-spacing:.3px;box-shadow:0 4px 14px rgba(239,68,68,.45);">
-                    <i class="bx bx-cog me-2"></i>Go to Prefix Configuration
+                    <i class="ph ph-gear me-2"></i>Go to Prefix Configuration
                 </a>
                 <p style="font-size:var(--r2k-text-75);color:#9ca3af;margin:4px 0 0;text-align:center;width:100%;">
                     You will be taken to the Settings page. Come back after adding a new prefix.
@@ -300,14 +294,14 @@ document.addEventListener('DOMContentLoaded', function () {
 </div>
 
 <script>
-document.addEventListener('DOMContentLoaded', function () {
-    var modalEl = document.getElementById('seriesExhaustedModal');
-    document.body.appendChild(modalEl);
-    var _seModal = new bootstrap.Modal(modalEl, { backdrop: 'static', keyboard: false });
+$(function () {
+    var $modalEl = $('#seriesExhaustedModal');
+    $('body').append($modalEl);
+    var _seModal = new bootstrap.Modal($modalEl[0], { backdrop: 'static', keyboard: false });
     _seModal.show();
-    document.addEventListener('keydown', function (e) {
+    $(document).on('keydown', function (e) {
         if (e.key === 'Escape' || e.keyCode === 27) { e.preventDefault(); e.stopImmediatePropagation(); return false; }
-    }, true);
+    });
 });
 </script>
 <?php endif; ?>

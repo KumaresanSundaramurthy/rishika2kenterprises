@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $this->load->view('common/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -6,13 +6,7 @@ $this->load->view('common/header'); ?>
         <?php $this->load->view('common/menu_view'); ?>
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => 'Comparative P&amp;L',
-                    'pageDescription' => 'Side-by-side profit &amp; loss for two periods with variance analysis',
-                    'pageIcon'        => 'bx-columns',
-                    'pageIconBg'      => '#eff6ff',
-                    'pageIconColor'   => '#1d4ed8',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
 
                 <div class="container-xxl flex-grow-1">
 
@@ -36,7 +30,7 @@ $this->load->view('common/header'); ?>
                                            placeholder="End date">
                                 </div>
                                 <div class="col-md-1 d-flex align-items-end justify-content-center pb-1">
-                                    <i class="bx bx-transfer-alt fs-4 text-muted"></i>
+                                    <i class="ph ph-arrows-left-right fs-4 text-muted"></i>
                                 </div>
                                 <div class="col-md-2">
                                     <label class="form-label small fw-semibold">Period 2 Label</label>
@@ -57,12 +51,12 @@ $this->load->view('common/header'); ?>
                             <div class="row g-3 mt-1 align-items-end">
                                 <div class="col-md-auto">
                                     <button class="btn btn-primary btn-sm" id="cmpLoadBtn">
-                                        <i class="bx bx-play me-1"></i>Load Report
+                                        <i class="ph ph-play me-1"></i>Load Report
                                     </button>
                                 </div>
                                 <div class="col-md-auto ms-auto">
                                     <button class="btn btn-outline-secondary btn-sm d-none" id="cmpPrintBtn">
-                                        <i class="bx bx-printer me-1"></i>Print
+                                        <i class="ph ph-printer me-1"></i>Print
                                     </button>
                                 </div>
                             </div>
@@ -74,7 +68,7 @@ $this->load->view('common/header'); ?>
                         <div class="col-md-3">
                             <div class="card h-100">
                                 <div class="card-body p-3 d-flex align-items-center gap-3">
-                                    <div class="comp-sum-icon comp-icon-inc"><i class="bx bx-trending-up fs-4"></i></div>
+                                    <div class="comp-sum-icon comp-icon-inc"><i class="ph ph-trend-up fs-4"></i></div>
                                     <div>
                                         <div class="text-muted" style="font-size:var(--r2k-text-75);">Income Variance</div>
                                         <div class="fw-bold" style="font-size:1rem;" id="cmpSumIncVar">—</div>
@@ -86,7 +80,7 @@ $this->load->view('common/header'); ?>
                         <div class="col-md-3">
                             <div class="card h-100">
                                 <div class="card-body p-3 d-flex align-items-center gap-3">
-                                    <div class="comp-sum-icon comp-icon-exp"><i class="bx bx-trending-down fs-4"></i></div>
+                                    <div class="comp-sum-icon comp-icon-exp"><i class="ph ph-trend-down fs-4"></i></div>
                                     <div>
                                         <div class="text-muted" style="font-size:var(--r2k-text-75);">Expense Variance</div>
                                         <div class="fw-bold" style="font-size:1rem;" id="cmpSumExpVar">—</div>
@@ -98,7 +92,7 @@ $this->load->view('common/header'); ?>
                         <div class="col-md-3">
                             <div class="card h-100">
                                 <div class="card-body p-3 d-flex align-items-center gap-3">
-                                    <div class="comp-sum-icon comp-icon-net" id="cmpSumNetIcon"><i class="bx bx-money fs-4"></i></div>
+                                    <div class="comp-sum-icon comp-icon-net" id="cmpSumNetIcon"><i class="ph ph-money fs-4"></i></div>
                                     <div>
                                         <div class="text-muted" style="font-size:var(--r2k-text-75);">Period 1 Net</div>
                                         <div class="fw-bold" style="font-size:1rem;" id="cmpSumNet1">—</div>
@@ -110,7 +104,7 @@ $this->load->view('common/header'); ?>
                         <div class="col-md-3">
                             <div class="card h-100">
                                 <div class="card-body p-3 d-flex align-items-center gap-3">
-                                    <div class="comp-sum-icon comp-icon-var" id="cmpSumVarIcon"><i class="bx bx-transfer fs-4"></i></div>
+                                    <div class="comp-sum-icon comp-icon-var" id="cmpSumVarIcon"><i class="ph ph-arrows-left-right fs-4"></i></div>
                                     <div>
                                         <div class="text-muted" style="font-size:var(--r2k-text-75);">Net Variance</div>
                                         <div class="fw-bold" style="font-size:1rem;" id="cmpSumNetVar">—</div>
@@ -125,7 +119,7 @@ $this->load->view('common/header'); ?>
                     <div class="card">
                         <div class="card-body p-0" id="cmpReportArea">
                             <div class="d-flex flex-column align-items-center py-5 text-muted" id="cmpEmptyState">
-                                <i class="bx bx-columns fs-1 mb-2" style="color:#ccc;"></i>
+                                <i class="ph ph-columns fs-1 mb-2" style="color:#ccc;"></i>
                                 <span style="font-size:var(--r2k-text-90);">Enter period dates and click Load Report</span>
                             </div>
                         </div>
@@ -302,7 +296,7 @@ $this->load->view('common/header'); ?>
             + '<td class="text-end fw-bold" style="font-size:var(--r2k-text-88);width:120px;">' + _cmpVar(t.netVar || 0, true) + '</td>'
             + '<td class="text-center" style="width:80px;">' + _cmpPct(t.netPct, true) + '</td>'
             + '</tr></tbody></table>'
-            + '<div class="comp-footnote mt-2 text-muted"><i class="bx bx-info-circle me-1"></i>Variance = ' + p2Label + ' minus ' + p1Label + '. Positive variance on income is favourable; positive variance on expenses is unfavourable.</div>'
+            + '<div class="comp-footnote mt-2 text-muted"><i class="ph ph-info me-1"></i>Variance = ' + p2Label + ' minus ' + p1Label + '. Positive variance on income is favourable; positive variance on expenses is unfavourable.</div>'
             + '</div>';
 
         return html;
@@ -349,7 +343,7 @@ $this->load->view('common/header'); ?>
                 $('#cmpPrintBtn').removeClass('d-none');
             },
             complete: function () {
-                $btn.prop('disabled', false).html('<i class="bx bx-play me-1"></i>Load Report');
+                $btn.prop('disabled', false).html('<i class="ph ph-play me-1"></i>Load Report');
                 ajaxLoading(0);
             }
         });

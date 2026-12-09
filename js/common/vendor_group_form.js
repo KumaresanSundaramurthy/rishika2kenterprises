@@ -298,7 +298,7 @@
     function _renderAddrBox() {
         var $box = $('#VG_AddrBox');
         if (!_vgAddrData || !_vgAddrData.Line1) {
-            $box.html('<span style="color:#adb5bd;"><i class="bx bx-map-pin me-1"></i>Click to add address...</span>');
+            $box.html('<span style="color:#adb5bd;"><i class="ph ph-map-pin me-1"></i>Click to add address...</span>');
             return;
         }
         var parts = [_vgAddrData.Line1];
@@ -306,7 +306,7 @@
         if (_vgAddrData.CityName)  parts.push(_vgAddrData.CityName);
         if (_vgAddrData.StateName) parts.push(_vgAddrData.StateName);
         if (_vgAddrData.Pincode)   parts.push(_vgAddrData.Pincode);
-        $box.html('<i class="bx bx-map-pin me-1 text-primary"></i>' + _esc(parts.join(', ')));
+        $box.html('<i class="ph ph-map-pin me-1 text-primary"></i>' + _esc(parts.join(', ')));
     }
 
     // ── Vendor lookup for member search (Upstash cache → per-query AJAX) ────────
@@ -443,7 +443,7 @@
         if (!_members.length) {
             $('#VG_MembersBox').html(
                 '<div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted">' +
-                '<i class="bx bx-user-plus fs-2 mb-2"></i>' +
+                '<i class="ph ph-user-plus fs-2 mb-2"></i>' +
                 '<div style="font-size:var(--r2k-text-85);">No members yet. Search and add vendors above.</div></div>'
             );
             return;
@@ -460,9 +460,9 @@
                 '<td class="text-center"><button type="button" class="btn btn-sm btn-icon ' +
                 (isPri ? 'text-warning' : 'text-secondary') +
                 ' vg-set-primary" data-uid="' + m.uid + '" title="' + (isPri ? 'Primary contact' : 'Set as primary') + '">' +
-                '<i class="bx ' + (isPri ? 'bxs-star' : 'bx-star') + ' fs-5"></i></button></td>' +
+                '<i class="' + (isPri ? 'ph ph-star' : 'ph ph-star') + ' fs-5"></i></button></td>' +
                 '<td><button type="button" class="btn btn-sm btn-icon text-danger vg-remove-member" ' +
-                'data-uid="' + m.uid + '" title="Remove"><i class="bx bx-trash fs-5"></i></button></td>' +
+                'data-uid="' + m.uid + '" title="Remove"><i class="ph ph-trash fs-5"></i></button></td>' +
             '</tr>';
         }).join('');
 

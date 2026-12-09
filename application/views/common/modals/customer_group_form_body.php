@@ -94,7 +94,7 @@ $_orgCISO2 = $CI->pageData['JwtData']->Org->OrgCISO2 ?? 'IN';
                     <div class="invalid-feedback" id="CG_GSTErr">Enter a valid 15-character GSTIN (e.g. 33XXXXX...).</div>
                 </div>
                 <div id="CG_GSTINValidatedMsg" class="gstin-validated-msg">
-                    <i class="bx bx-check-circle"></i> GSTIN is validated
+                    <i class="ph ph-check-circle"></i> GSTIN is validated
                 </div>
                 <input type="hidden" name="GSTINValidated" id="CG_GSTINValidated" value="0">
             </div>
@@ -104,7 +104,7 @@ $_orgCISO2 = $CI->pageData['JwtData']->Org->OrgCISO2 ?? 'IN';
                 <label class="form-label">Address</label>
                 <div id="CG_AddrBox" class="form-control"
                      style="cursor:pointer;min-height:58px;display:flex;align-items:center;font-size:.875rem;line-height:1.4;user-select:none;">
-                    <span style="color:#adb5bd;"><i class="bx bx-map-pin me-1"></i>Click to add address...</span>
+                    <span style="color:#adb5bd;"><i class="ph ph-map-pin me-1"></i>Click to add address...</span>
                 </div>
             </div>
 
@@ -124,7 +124,7 @@ $_orgCISO2 = $CI->pageData['JwtData']->Org->OrgCISO2 ?? 'IN';
         <div class="card-header modal-header-center-sticky p-1 mb-3 d-flex align-items-center justify-content-between">
             <h5 class="modal-title mb-0">Group Members</h5>
             <small class="text-muted">
-                <i class="bx bx-star" style="color:#f59e0b;"></i> marks primary contact
+                <i class="ph ph-star" style="color:#f59e0b;"></i> marks primary contact
             </small>
         </div>
 
@@ -142,7 +142,7 @@ $_orgCISO2 = $CI->pageData['JwtData']->Org->OrgCISO2 ?? 'IN';
             </div>
             <div class="col-md-3">
                 <button type="button" class="btn btn-outline-primary w-100" id="CG_BtnAddMember">
-                    <i class="bx bx-user-plus me-1"></i>Add
+                    <i class="ph ph-user-plus me-1"></i>Add
                 </button>
             </div>
         </div>
@@ -151,7 +151,7 @@ $_orgCISO2 = $CI->pageData['JwtData']->Org->OrgCISO2 ?? 'IN';
 
         <div id="CG_MembersBox">
             <div class="text-center py-4 text-muted">
-                <i class="bx bx-user-plus fs-2 d-block mb-2"></i>
+                <i class="ph ph-user-plus fs-2 d-block mb-2"></i>
                 <div style="font-size:var(--r2k-text-85);">No members yet. Search and add customers above.</div>
             </div>
         </div>

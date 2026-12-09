@@ -27,7 +27,7 @@ function _buildRntRows(rows, offset) {
         return '<tr><td colspan="11"><div class="d-flex flex-column align-items-center py-5">'
             + '<span class="text-muted" style="font-size:var(--r2k-text-90);">No rentals found</span>'
             + '<button type="button" class="btn btn-primary btn-sm px-4 mt-3" id="rntNewBtnEmpty">'
-            + '<i class="bx bx-plus me-1"></i>New Rental</button></div></td></tr>';
+            + '<i class="ph ph-plus me-1"></i>New Rental</button></div></td></tr>';
     }
     var showSerial = typeof JwtData !== 'undefined' && JwtData.GenSettings && JwtData.GenSettings.SerialNoDisplay == 1;
     var dec = RntDecimals || 2;
@@ -72,7 +72,7 @@ function _buildRntRows(rows, offset) {
                         + ' data-item-name="' + _rntEsc(m.ItemName || '') + '"'
                         + ' data-item-status="' + _rntEsc(m.ItemStatus || '') + '"'
                         + ' title="Process Return" style="padding:0 4px;">'
-                        + '<i class="bx bx-undo text-primary" style="font-size:1rem;"></i></button>';
+                        + '<i class="ph ph-arrow-counter-clockwise text-primary" style="font-size:1rem;"></i></button>';
                 } else if (isReturned) {
                     machHtml += '<span class="badge bg-label-secondary ms-1" style="font-size:var(--r2k-text-70);">Returned</span>';
                 }
@@ -84,17 +84,17 @@ function _buildRntRows(rows, offset) {
 
         var actHtml = '<div class="dropdown">'
             + '<button type="button" class="btn btn-icon btn-sm dropdown-toggle hide-arrow" data-bs-toggle="dropdown" aria-expanded="false">'
-            + '<i class="bx bx-dots-vertical-rounded fs-5"></i></button>'
+            + '<i class="ph ph-dots-three-vertical fs-5"></i></button>'
             + '<ul class="dropdown-menu dropdown-menu-end">';
         if (!isClosed) {
             actHtml += '<li><a class="dropdown-item rntRecordPayBtn" href="javascript:void(0);"'
                 + ' data-uid="' + rentalUID + '" data-num="' + rentalNum + '"'
                 + ' data-date="' + _rntEsc(startDate) + '" data-customer="' + custName + '"'
                 + ' data-total="' + grandTotal + '" data-paid="' + totalPaid + '" data-balance="' + balance + '">'
-                + '<i class="bx bx-wallet me-2"></i>Record Payment</a></li>';
+                + '<i class="ph ph-wallet me-2"></i>Record Payment</a></li>';
             actHtml += '<li><a class="dropdown-item rntCancelBtn text-danger" href="javascript:void(0);"'
                 + ' data-uid="' + rentalUID + '" data-num="' + rentalNum + '">'
-                + '<i class="bx bx-x-circle me-2"></i>Cancel Rental</a></li>';
+                + '<i class="ph ph-x-circle me-2"></i>Cancel Rental</a></li>';
         }
         actHtml += '</ul></div>';
 
@@ -216,7 +216,7 @@ function rntOpenCreate() {
     $('#rntDepositBankUID').val('');
     $('#rntMachineRows').html(
         '<tr id="rntNoMachinesRow"><td colspan="6" class="text-center text-muted py-4" style="font-size:var(--r2k-text-85);">' +
-        '<i class="bx bx-cycling fs-4 d-block mb-2"></i>Click "Add Machine" to add rentable equipment</td></tr>'
+        '<i class="ph ph-bicycle fs-4 d-block mb-2"></i>Click "Add Machine" to add rentable equipment</td></tr>'
     );
     rntCalcSummary();
 
@@ -355,7 +355,7 @@ function rntAddMachineRow(product) {
         +   '</span>'
         + '</td>'
         + '<td style="padding:.4rem .5rem;text-align:center;">'
-        +   '<button type="button" class="btn btn-icon btn-sm text-danger rntRemoveMachine" data-idx="' + idx + '" title="Remove"><i class="bx bx-x fs-5"></i></button>'
+        +   '<button type="button" class="btn btn-icon btn-sm text-danger rntRemoveMachine" data-idx="' + idx + '" title="Remove"><i class="ph ph-x fs-5"></i></button>'
         + '</td>'
         + '</tr>';
 
@@ -474,7 +474,7 @@ function rntSubmitCreate() {
             Swal.fire({ icon: 'error', text: 'Request failed. Please try again.' });
         },
         complete: function () {
-            $btn.prop('disabled', false).html('<i class="bx bx-check me-1"></i>Create Rental');
+            $btn.prop('disabled', false).html('<i class="ph ph-check me-1"></i>Create Rental');
         }
     });
 }
@@ -642,7 +642,7 @@ function rntSubmitReturn() {
             Swal.fire({ icon: 'error', text: 'Request failed. Please try again.' });
         },
         complete: function () {
-            $btn.prop('disabled', false).html('<i class="bx bx-undo me-1"></i>Record Return');
+            $btn.prop('disabled', false).html('<i class="ph ph-arrow-counter-clockwise me-1"></i>Record Return');
         }
     });
 }
@@ -669,7 +669,7 @@ $(document).ready(function () {
         if ($('#rntMachineRows tr').length === 0) {
             $('#rntMachineRows').html(
                 '<tr id="rntNoMachinesRow"><td colspan="6" class="text-center text-muted py-4" style="font-size:var(--r2k-text-85);">' +
-                '<i class="bx bx-cycling fs-4 d-block mb-2"></i>Click "Add Machine" to add rentable equipment</td></tr>'
+                '<i class="ph ph-bicycle fs-4 d-block mb-2"></i>Click "Add Machine" to add rentable equipment</td></tr>'
             );
         }
         rntCalcSummary();

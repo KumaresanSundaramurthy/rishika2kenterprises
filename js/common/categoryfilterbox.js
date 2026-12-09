@@ -103,7 +103,7 @@ window.CategoryFilterBox = (function () {
         if (!_cache || !_cache.length) {
             $box.html(
                 '<div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted">' +
-                '<i class="bx bx-info-circle fs-2 mb-2"></i>' +
+                '<i class="ph ph-info fs-2 mb-2"></i>' +
                 '<span style="font-size:var(--r2k-text-md);">No categories found</span></div>'
             );
             return;
@@ -123,7 +123,7 @@ window.CategoryFilterBox = (function () {
 
         $box.html(
             '<div class="catg-filter-header">' +
-                '<span class="catg-filter-title"><i class="bx bx-layer me-1"></i> Category Filter</span>' +
+                '<span class="catg-filter-title"><i class="ph ph-stack me-1"></i> Category Filter</span>' +
                 '<div class="d-flex align-items-center gap-2">' +
                     '<span class="badge">' + _cache.length + '</span>' +
                     '<button type="button" class="catg-filter-close-btn cfb-close-btn" data-box="' + boxSel + '" title="Close">&times;</button>' +
@@ -141,8 +141,8 @@ window.CategoryFilterBox = (function () {
             '</div>' +
             '<div class="catg-list cfb-list" style="max-height:180px;">' + listHtml + '</div>' +
             '<div class="catg-filter-footer">' +
-                '<button type="button" class="btn btn-primary" onclick="' + cfg.applyFn + '()"><i class="bx bx-check me-1"></i>Apply</button>' +
-                '<button type="button" class="btn btn-outline-secondary" onclick="' + cfg.resetFn + '()"><i class="bx bx-reset me-1"></i>Reset</button>' +
+                '<button type="button" class="btn btn-primary" onclick="' + cfg.applyFn + '()"><i class="ph ph-check me-1"></i>Apply</button>' +
+                '<button type="button" class="btn btn-outline-secondary" onclick="' + cfg.resetFn + '()"><i class="ph ph-arrows-clockwise me-1"></i>Reset</button>' +
             '</div>'
         );
     }

@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 
 $_today    = date('Y-m-d');
 $_listFmt  = $JwtData->GenSettings->ListDateFormat ?? 'd M Y';
@@ -80,7 +80,6 @@ $this->load->view('common/transactions/header'); ?>
                 <?php $this->load->view('common/apex/page_header', [
                     'pageTitle'       => 'P&L Statement',
                     'pageDescription' => 'Profit and Loss for a period',
-                    'pageIcon'        => 'bx-bar-chart-alt-2',
                     'pageIconBg'      => '#fee2e2',
                     'pageIconColor'   => '#ef4444',
                     'pageBackUrl'     => '/reports',
@@ -91,7 +90,7 @@ $this->load->view('common/transactions/header'); ?>
                     <div class="row g-3 mb-3">
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-green"><i class="bx bx-trending-up"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-green"><i class="ph ph-trend-up"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Total Revenue</div>
                                     <div class="rpt-stat-val" id="plStatRevenue">—</div>
@@ -100,7 +99,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-red"><i class="bx bx-trending-down"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-red"><i class="ph ph-trend-down"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Total Expenses</div>
                                     <div class="rpt-stat-val" id="plStatExpenses">—</div>
@@ -109,7 +108,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-blue"><i class="bx bx-bar-chart-alt-2"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-blue"><i class="ph ph-chart-bar"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Net Profit / Loss</div>
                                     <div class="rpt-stat-val" id="plStatNet">—</div>
@@ -118,7 +117,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-purple"><i class="bx bx-line-chart"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-purple"><i class="ph ph-chart-line"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Net Margin</div>
                                     <div class="rpt-stat-val" id="plStatMargin">—</div>
@@ -132,7 +131,7 @@ $this->load->view('common/transactions/header'); ?>
                             <div class="rpt-date-group">
                                 <span class="rpt-date-label">From</span>
                                 <div class="rpt-date-input-wrap">
-                                    <i class="bx bx-calendar"></i>
+                                    <i class="ph ph-calendar-blank"></i>
                                     <input type="text" id="plFromDisplay" class="rpt-fp-input" readonly />
                                     <input type="hidden" id="plFrom" value="<?php echo htmlspecialchars($_initFrom, ENT_QUOTES); ?>" />
                                 </div>
@@ -140,13 +139,13 @@ $this->load->view('common/transactions/header'); ?>
                             <div class="rpt-date-group">
                                 <span class="rpt-date-label">To</span>
                                 <div class="rpt-date-input-wrap">
-                                    <i class="bx bx-calendar"></i>
+                                    <i class="ph ph-calendar-blank"></i>
                                     <input type="text" id="plToDisplay" class="rpt-fp-input" readonly />
                                     <input type="hidden" id="plTo" value="<?php echo htmlspecialchars($_initTo, ENT_QUOTES); ?>" />
                                 </div>
                             </div>
                             <button class="btn btn-sm btn-primary" id="plApplyBtn">
-                                <i class="bx bx-search me-1"></i>Apply
+                                <i class="ph ph-magnifying-glass me-1"></i>Apply
                             </button>
                             <div class="apex-filter-spacer"></div>
                             <?php $this->load->view('common/partials/export_btn'); ?>

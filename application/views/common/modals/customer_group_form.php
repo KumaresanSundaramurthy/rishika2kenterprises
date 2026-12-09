@@ -11,16 +11,16 @@
             <div class="modal-header bg-white border-bottom d-flex align-items-center justify-content-between px-3 py-2 trans-theme">
                 <div class="d-flex align-items-center gap-3">
                     <div class="modal-doc-icon bg-opacity-10" style="background:#f3e8ff;">
-                        <i class="bx bxs-layer modal-doc-icon-inner" style="color:#9333ea;"></i>
+                        <i class="ph ph-stack modal-doc-icon-inner" style="color:#9333ea;"></i>
                     </div>
                     <h5 class="modal-title mb-0" id="CGroupModalTitle">Customer Group</h5>
                 </div>
                 <div class="d-flex align-items-center gap-2">
                     <button type="button" class="btn btn-sm btn-primary" id="CGroupSaveBtn">
-                        <i class="bx bx-check me-1"></i><span id="CGroupSaveBtnLabel"><?php echo t('save', 'Save'); ?></span>
+                        <i class="ph ph-check me-1"></i><span id="CGroupSaveBtnLabel"><?php echo t('save', 'Save'); ?></span>
                     </button>
                     <button type="button" class="btn btn-sm btn-outline-danger" data-bs-dismiss="modal">
-                        <i class="bx bx-x me-1"></i><?php echo t('close', 'Close'); ?>
+                        <i class="ph ph-x me-1"></i><?php echo t('close', 'Close'); ?>
                     </button>
                 </div>
             </div>

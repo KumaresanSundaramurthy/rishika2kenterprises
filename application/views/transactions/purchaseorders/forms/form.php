@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php
 $isEdit      = isset($POData);
 $isDraftEdit = $isEdit && ($POData->DocStatus === 'Draft');
@@ -46,7 +46,7 @@ $editPrefixSeg    = $_prefix['seg'];
                             <div class="d-flex align-items-center gap-3" id="transHeaderInfo">
                                 <?php $this->load->view('transactions/partials/form_back_button'); ?>
                                 <div class="trans-doc-icon" style="background-color:#e0f5f2;">
-                                    <i class="bx bx-purchase-tag-alt" style="font-size:1.1rem;color:#0f766e;"></i>
+                                    <i class="ph ph-tag" style="font-size:1.1rem;color:#0f766e;"></i>
                                 </div>
                                 <div>
                                     <div class="d-flex align-items-center flex-wrap gap-2">
@@ -100,7 +100,7 @@ $editPrefixSeg    = $_prefix['seg'];
                                     <?php else: ?>
                                         <div class="d-flex align-items-center justify-content-between mb-2">
                                             <label for="vendorSearch" class="trans-field-label mb-0">Vendor <span class="text-danger">*</span></label>
-                                            <button type="button" id="addTransVendor" class="trans-add-btn btn btn-outline-primary btn-sm" style="font-size:var(--r2k-text-sm);white-space:nowrap;" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('tooltip_create_vendor', 'Create Vendor'); ?>"><i class="bx bx-plus-circle me-1"></i><?php echo t('btn_add_vendor', 'Add Vendor'); ?></button>
+                                            <button type="button" id="addTransVendor" class="trans-add-btn btn btn-outline-primary btn-sm" style="font-size:var(--r2k-text-sm);white-space:nowrap;" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('tooltip_create_vendor', 'Create Vendor'); ?>"><i class="ph ph-plus-circle me-1"></i><?php echo t('btn_add_vendor', 'Add Vendor'); ?></button>
                                         </div>
                                         <select id="vendorSearch" name="vendorSearch" class="form-select form-select-sm"></select>
                                     <?php endif; ?>
@@ -110,7 +110,7 @@ $editPrefixSeg    = $_prefix['seg'];
                                 <div class="col-auto" style="min-width:160px;">
                                     <label for="transDate" class="trans-field-label"><?php echo t('lbl_po_date', 'PO Date'); ?> <span class="text-danger">*</span></label>
                                     <div class="input-group input-group-sm input-group-merge">
-                                        <span class="input-group-text bg-white"><i class="icon-base bx bx-calendar"></i></span>
+                                        <span class="input-group-text bg-white"><i class="icon-base ph ph-calendar"></i></span>
                                         <?php $_fmt = $JwtData->GenSettings->FormDateFormat ?? 'd-m-Y'; ?>
                                         <input type="text" class="form-control form-control-sm bg-white" id="transDate_disp" readonly="readonly"
                                             value="<?php echo $isEdit ? format_datedisplay($POData->TransDate, $_fmt) : format_datedisplay(time(), $_fmt); ?>"
@@ -123,7 +123,7 @@ $editPrefixSeg    = $_prefix['seg'];
                                 <div class="col-auto" style="min-width:160px;">
                                     <label for="expectedDate" class="trans-field-label"><?php echo t('lbl_expected_delivery_date', 'Expected Delivery Date'); ?></label>
                                     <div class="input-group input-group-sm input-group-merge">
-                                        <span class="input-group-text bg-white"><i class="icon-base bx bx-calendar"></i></span>
+                                        <span class="input-group-text bg-white"><i class="icon-base ph ph-calendar"></i></span>
                                         <input type="text" class="form-control form-control-sm bg-white" id="expectedDate_disp" readonly="readonly"
                                             value="<?php echo ($isEdit && !empty($POData->ValidityDate)) ? format_datedisplay($POData->ValidityDate, $_fmt) : format_datedisplay(date('Y-m-d'), $_fmt); ?>" />
                                         <input type="hidden" id="expectedDate" name="expectedDate" value="<?php echo ($isEdit && !empty($POData->ValidityDate)) ? htmlspecialchars(format_datedisplay($POData->ValidityDate, 'Y-m-d')) : date('Y-m-d'); ?>" />
@@ -156,8 +156,8 @@ $editPrefixSeg    = $_prefix['seg'];
                             <div class="row g-2 mb-3">
                                 <div class="col-md-4">
                                     <div id="vendorAddressBox" class="trans-addr-strip <?php echo !empty($_vAddrText) ? '' : 'd-none'; ?>">
-                                        <i class="bx bx-map-pin"></i>
-                                        <span><?php echo htmlspecialchars($_vAddrText); ?></span><button type="button" id="btnEditVendAddr" class="trans-addr-edit-btn" title="Edit billing address"><i class="bx bx-edit"></i></button>
+                                        <i class="ph ph-map-pin"></i>
+                                        <span><?php echo htmlspecialchars($_vAddrText); ?></span><button type="button" id="btnEditVendAddr" class="trans-addr-edit-btn" title="Edit billing address"><i class="ph ph-note-pencil"></i></button>
                                     </div>
                                 </div>
                             </div>

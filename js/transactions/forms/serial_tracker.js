@@ -83,7 +83,7 @@ var SerialTracker = (function ($) {
                 '<button type="button"' +
                     ' class="btn btn-sm btn-link text-danger bm-serial-remove-btn p-0"' +
                     ' data-id="' + productId + '" title="Remove">' +
-                    '<i class="bx bx-x"></i>' +
+                    '<i class="ph ph-x"></i>' +
                 '</button>' +
             '</div>';
         $('#bm_' + productId + '_serialInputs').append(html);
@@ -100,7 +100,7 @@ var SerialTracker = (function ($) {
      */
     function addSelectInput(productId) {
         var $btn = $('[data-id="' + productId + '"].bm-serial-add-btn[data-mode="select"]');
-        $btn.prop('disabled', true).find('i').attr('class', 'bx bx-loader-alt bx-spin');
+        $btn.prop('disabled', true).find('i').attr('class', 'ph ph-spinner-gap ph-spin');
 
         /**
          * Build and append the select row from a list of serials.
@@ -108,7 +108,7 @@ var SerialTracker = (function ($) {
          * @returns {void}
          */
         function _appendRow(serials) {
-            $btn.prop('disabled', false).find('i').attr('class', 'bx bx-plus-circle');
+            $btn.prop('disabled', false).find('i').attr('class', 'ph ph-plus-circle');
 
             // Serials already chosen in this panel
             var used = [];
@@ -133,7 +133,7 @@ var SerialTracker = (function ($) {
                     '<button type="button"' +
                         ' class="btn btn-sm btn-link text-danger bm-serial-remove-btn p-0"' +
                         ' data-id="' + productId + '" title="Remove">' +
-                        '<i class="bx bx-x"></i>' +
+                        '<i class="ph ph-x"></i>' +
                     '</button>' +
                 '</div>';
             $('#bm_' + productId + '_serialInputs').append(html);
@@ -159,14 +159,14 @@ var SerialTracker = (function ($) {
                     _availableCache[productId] = resp.Serials || [];
                     _appendRow(_availableCache[productId]);
                 } else {
-                    $btn.prop('disabled', false).find('i').attr('class', 'bx bx-plus-circle');
+                    $btn.prop('disabled', false).find('i').attr('class', 'ph ph-plus-circle');
                     if (typeof showFormError === 'function') {
                         showFormError('Could not load available serials: ' + (resp ? resp.Message : 'Server error'));
                     }
                 }
             },
             error: function () {
-                $btn.prop('disabled', false).find('i').attr('class', 'bx bx-plus-circle');
+                $btn.prop('disabled', false).find('i').attr('class', 'ph ph-plus-circle');
             }
         });
     }

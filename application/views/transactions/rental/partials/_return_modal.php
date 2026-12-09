@@ -7,7 +7,7 @@
             <div class="modal-header" style="background:#f8fafc;border-bottom:1px solid #e2e8f0;">
                 <div class="d-flex align-items-center gap-2">
                     <div style="width:34px;height:34px;border-radius:50%;background:#dbeafe;display:flex;align-items:center;justify-content:center;">
-                        <i class="bx bx-undo text-primary fs-5"></i>
+                        <i class="ph ph-arrow-counter-clockwise text-primary fs-5"></i>
                     </div>
                     <div>
                         <h6 class="mb-0 fw-semibold">Record Machine Return</h6>
@@ -58,7 +58,7 @@
                 <!-- Extra Charges -->
                 <div class="card mt-3 mb-2" style="border-color:#fee2e2;">
                     <div class="card-header py-2" style="background:#fff8f8;border-bottom-color:#fee2e2;">
-                        <h6 class="mb-0" style="font-size:var(--r2k-text-82);color:#dc2626;"><i class="bx bx-calculator me-1"></i>Extra Charges (if any)</h6>
+                        <h6 class="mb-0" style="font-size:var(--r2k-text-82);color:#dc2626;"><i class="ph ph-calculator me-1"></i>Extra Charges (if any)</h6>
                     </div>
                     <div class="card-body py-2">
                         <div class="row g-2">
@@ -95,7 +95,7 @@
             <div class="modal-footer" style="background:#f8fafc;border-top:1px solid #e2e8f0;">
                 <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
                 <button type="button" class="btn btn-primary btn-sm" id="rtnSubmitBtn">
-                    <i class="bx bx-undo me-1"></i>Record Return
+                    <i class="ph ph-arrow-counter-clockwise me-1"></i>Record Return
                 </button>
             </div>
 

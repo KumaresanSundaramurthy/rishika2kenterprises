@@ -344,7 +344,7 @@ function _buildPaymentPanelHtml(payments, accentHex) {
             html += '  </div>';
         }
         html += '  </div>';
-        html += '  <a href="/payments" class="btn btn-icon btn-sm" style="color:' + accentHex + ';flex-shrink:0;" title="' + t('vm_view_payments', 'View Payments') + '"><i class="bx bx-show fs-6"></i></a>';
+        html += '  <a href="/payments" class="btn btn-icon btn-sm" style="color:' + accentHex + ';flex-shrink:0;" title="' + t('vm_view_payments', 'View Payments') + '"><i class="ph ph-eye fs-6"></i></a>';
         html += '</div>';
     });
     return html;

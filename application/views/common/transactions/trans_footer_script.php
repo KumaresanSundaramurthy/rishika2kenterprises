@@ -46,7 +46,7 @@ var _orgStateCode = '<?php echo addslashes($JwtData->Org->StateCode ?? ''); ?>';
 const emptyTableTrInfo = `<tr class="text-center text-muted">
                                 <td colspan="7">
                                     <div class="py-4">
-                                        <i class="bx bx-cart text-muted text-primary" style="font-size: 2rem;"></i>
+                                        <i class="ph ph-shopping-cart text-muted text-primary" style="font-size: 2rem;"></i>
                                         <p class="mt-2 mb-0">No items added yet</p>
                                         <small class="text-muted">Click "Add Product" or search above to get started</small>
                                     </div>
@@ -199,7 +199,7 @@ $(function() {
                 var waNum   = (code + mobile).replace(/\D/g, '');
                 mobileHtml  = '<div class="chc-mobile">' + _esc(display) +
                     ' <a href="https://wa.me/' + waNum + '?text=Hi" target="_blank" rel="noopener" onclick="event.stopPropagation()">' +
-                    '<i class="bx bxl-whatsapp chc-wa"></i></a></div>';
+                    '<i class="ph ph-whatsapp-logo chc-wa"></i></a></div>';
             }
 
             var areaHtml = area ? '<div class="chc-area">' + _esc(area) + '</div>' : '';

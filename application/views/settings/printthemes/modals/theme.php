@@ -22,16 +22,16 @@
 
             <div class="modal-header py-2 border-bottom">
                 <h5 class="modal-title mb-0 d-flex align-items-center gap-2" id="themeModalTitle">
-                    <i class="bx bx-palette"></i>
+                    <i class="ph ph-palette"></i>
                     <span>Add Print Theme</span>
                 </h5>
                 <div class="d-flex align-items-center gap-2 ms-auto">
                     <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">
-                        <i class="bx bx-x me-1"></i>Cancel
+                        <i class="ph ph-x me-1"></i>Cancel
                     </button>
                     <button type="button" class="btn btn-primary btn-sm px-4" id="saveThemeBtn">
                         <span class="spinner-border spinner-border-sm me-1 d-none" id="saveThemeSpinner"></span>
-                        <i class="bx bx-save me-1"></i>Save Theme
+                        <i class="ph ph-floppy-disk me-1"></i>Save Theme
                     </button>
                 </div>
             </div>
@@ -76,7 +76,7 @@
                                                width:26px;height:26px;border-radius:50%;border:1px solid #ccc;
                                                background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15);
                                                display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;">
-                                    <i class="bx bx-chevron-left" style="font-size:1rem;color:#555;"></i>
+                                    <i class="ph ph-caret-left" style="font-size:1rem;color:#555;"></i>
                                 </button>
 
                                 <div id="tplCarouselTrack"
@@ -89,7 +89,7 @@
                                                width:26px;height:26px;border-radius:50%;border:1px solid #ccc;
                                                background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15);
                                                display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;">
-                                    <i class="bx bx-chevron-right" style="font-size:1rem;color:#555;"></i>
+                                    <i class="ph ph-caret-right" style="font-size:1rem;color:#555;"></i>
                                 </button>
                             </div>
 
@@ -108,7 +108,7 @@
                                     <div id="tplPreviewBox" style="border:1px solid #ddd;border-radius:4px;overflow:hidden;"></div>
                                     <div class="text-end mt-2">
                                         <button type="button" id="tplPreviewSelect" class="btn btn-primary btn-sm">
-                                            <i class="bx bx-check me-1"></i>Use this template
+                                            <i class="ph ph-check me-1"></i>Use this template
                                         </button>
                                     </div>
                                 </div>
@@ -232,7 +232,7 @@
                     <div class="col-md-7 p-0 d-flex flex-column h-100" style="overflow:hidden;">
                         <div class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom bg-white flex-shrink-0">
                             <div class="fw-semibold small text-muted text-uppercase" style="letter-spacing:.7px;">
-                                <i class="bx bx-show me-1"></i>Live Preview
+                                <i class="ph ph-eye me-1"></i>Live Preview
                             </div>
                             <div class="d-flex align-items-center gap-2">
                                 <span class="badge bg-label-primary small" id="previewThemeLabel">Sample Preview</span>

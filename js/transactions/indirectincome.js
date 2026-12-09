@@ -1,4 +1,4 @@
-// ── Indirect Income list — module-specific JS ──────────────────────────────────
+﻿// ── Indirect Income list — module-specific JS ──────────────────────────────────
 // Shared utilities (debounce, initTooltips, ajaxLoading) are in common.js
 
 // ── Select-all (Pattern 3) state ────────────────────────────────────────────
@@ -14,10 +14,10 @@ var _incBadgeClass = {
     Cancelled: 'trans-badge-Cancelled',
 };
 var _incStatusIcon = {
-    Pending:   'bx-time',
-    Partial:   'bx-adjust',
-    Received:  'bx-check-circle',
-    Cancelled: 'bx-x-circle',
+    Pending:   'ph ph-clock',
+    Partial:   'ph ph-circle-half',
+    Received:  'ph ph-check-circle',
+    Cancelled: 'ph ph-x-circle',
 };
 
 // ── HTML helpers ─────────────────────────────────────────────────────────────
@@ -103,10 +103,10 @@ function _generateIncomeHtml(data, serialStart) {
     if (!data || data.length === 0) {
         return '<tr class="r2k-empty-row"><td colspan="9">' +
                '<div class="r2k-list-empty"><div class="r2k-list-empty-inner">' +
-               '<div class="r2k-empty-icon icon-success"><i class="bx bx-trending-up"></i></div>' +
+               '<div class="r2k-empty-icon icon-success"><i class="ph ph-trend-up"></i></div>' +
                '<div class="r2k-empty-title">No income recorded</div>' +
                '<div class="r2k-empty-sub">Log non-sales income such as commissions, interest or other earnings.</div>' +
-               '<button type="button" class="btn btn-primary px-4" id="addIncomeBtn"><i class="bx bx-plus me-1"></i> Add Income</button>' +
+               '<button type="button" class="btn btn-primary px-4" id="addIncomeBtn"><i class="ph ph-plus me-1"></i> Add Income</button>' +
                '</div></div></td></tr>';
     }
 
@@ -120,7 +120,7 @@ function _generateIncomeHtml(data, serialStart) {
         var uid        = parseInt(r.IncomeUID, 10);
         var status     = r.DocStatus || 'Pending';
         var badge      = _incBadgeClass[status] || 'trans-badge-Pending';
-        var icon       = _incStatusIcon[status]  || 'bx-circle';
+        var icon       = _incStatusIcon[status]  || 'ph ph-circle';
         var netAmt     = parseFloat(r.NetAmount  || 0);
         var paidAmt    = parseFloat(r.PaidAmount || 0);
         var pendingAmt = Math.max(0, Math.round((netAmt - paidAmt) * 100) / 100);
@@ -138,7 +138,7 @@ function _generateIncomeHtml(data, serialStart) {
         // ── Income number + date ─────────────────────────────────────────────
         row += '<td>';
         if (!incNum) {
-            row += '<span class="trans-doc-draft"><i class="bx bx-pencil me-1" style="font-size:var(--r2k-text-md);"></i>—</span>';
+            row += '<span class="trans-doc-draft"><i class="ph ph-note-pencil me-1" style="font-size:var(--r2k-text-md);"></i>—</span>';
         } else {
             row += '<a href="javascript:void(0);" class="trans-doc-number fw-semibold incViewDetail"'
                  + ' data-uid="' + uid + '"'
@@ -157,7 +157,7 @@ function _generateIncomeHtml(data, serialStart) {
                  + ' data-uid="' + uid + '" data-num="' + _incAttr(incNum) + '"'
                  + ' data-module-uid="115" data-color="#059669"'
                  + ' title="' + parseInt(r.AttachCount, 10) + ' attachment(s)"'
-                 + ' style="font-size:var(--r2k-text-82);line-height:1;color:#059669;"><i class="bx bx-paperclip"></i></button>';
+                 + ' style="font-size:var(--r2k-text-82);line-height:1;color:#059669;"><i class="ph ph-paperclip"></i></button>';
         }
         row += '</div>';
         var createdBy = (r.CreatedByName || '').trim();
@@ -183,7 +183,7 @@ function _generateIncomeHtml(data, serialStart) {
         row += '</td>';
 
         // ── Status badge ─────────────────────────────────────────────────────
-        row += '<td><span class="trans-badge ' + badge + '"><i class="bx ' + icon + '" style="font-size:var(--r2k-text-md);"></i> ' + _incEsc(status) + '</span></td>';
+        row += '<td><span class="trans-badge ' + badge + '"><i class="' + icon + '" style="font-size:var(--r2k-text-md);"></i> ' + _incEsc(status) + '</span></td>';
 
         // ── Payment mode ─────────────────────────────────────────────────────
         var payCount     = parseInt(r.PaymentCount || 0, 10);
@@ -200,19 +200,19 @@ function _generateIncomeHtml(data, serialStart) {
             row += '<div class="pay-mode-cell' + (payCount > 1 ? ' pay-mode-clickable' : '') + '"'
                  + (payCount > 1 ? ' data-trans-uid="' + uid + '" data-trans-num="' + _incAttr(incNum) + '" style="cursor:pointer;"' : '') + '>';
             row += '<div class="d-flex align-items-center gap-1 flex-wrap">';
-            row += '<span class="badge bg-label-success" style="font-size:var(--r2k-text-xs);"><i class="bx bx-credit-card me-1"></i>' + _incEsc(firstMode) + '</span>';
+            row += '<span class="badge bg-label-success" style="font-size:var(--r2k-text-xs);"><i class="ph ph-credit-card me-1"></i>' + _incEsc(firstMode) + '</span>';
             if (extraCnt > 0) row += '<span class="badge bg-label-secondary" style="font-size:var(--r2k-text-xs);">+' + extraCnt + '</span>';
             if (hasPayAttach) {
                 row += '<button type="button" class="btn btn-link p-0 transPayAttachBtn"'
                      + ' data-uid="' + uid + '" data-num="' + _incAttr(incNum) + '"'
                      + ' data-url="' + global_services_url + 'api/indirectincome/getPaymentAttachments"'
                      + ' title="' + parseInt(r.PaymentAttachmentCount, 10) + ' payment attachment(s)"'
-                     + ' style="font-size:var(--r2k-text-82);line-height:1;color:#059669;"><i class="bx bx-paperclip"></i></button>';
+                     + ' style="font-size:var(--r2k-text-82);line-height:1;color:#059669;"><i class="ph ph-paperclip"></i></button>';
             }
             row += '</div>';
             if (!isCashOnly && (bankName || accNum)) {
                 row += '<div style="font-size:var(--r2k-text-xs);color:#6c757d;margin-top:3px;line-height:1.4;">';
-                if (bankName) row += '<div><i class="bx bx-building-house me-1" style="font-size:var(--r2k-text-70);"></i>' + _incEsc(bankName) + '</div>';
+                if (bankName) row += '<div><i class="ph ph-buildings me-1" style="font-size:var(--r2k-text-70);"></i>' + _incEsc(bankName) + '</div>';
                 if (accNum)   row += '<div style="font-family:monospace;letter-spacing:.03em;">' + _incEsc(accNum) + '</div>';
                 row += '</div>';
             }
@@ -239,21 +239,21 @@ function _generateIncomeHtml(data, serialStart) {
                  + ' title="Record Payment">' + _incEsc(sym) + '</button>';
         }
         if (status !== 'Cancelled') {
-            row += '<button class="btn btn-icon btn-sm text-warning incEdit" data-uid="' + uid + '" title="Edit"><i class="bx bx-edit"></i></button>';
+            row += '<button class="btn btn-icon btn-sm text-warning incEdit" data-uid="' + uid + '" title="Edit"><i class="ph ph-note-pencil"></i></button>';
         }
-        row += '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bx bx-dots-vertical-rounded fs-5"></i></button>';
+        row += '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-dots-three-vertical fs-5"></i></button>';
         row += '<ul class="dropdown-menu dropdown-menu-end r2k-action-menu">';
         if (showPending) {
-            row += '<li><button class="dropdown-item incMarkReceived" data-uid="' + uid + '" data-num="' + _incAttr(incNum) + '" data-date="' + _incAttr(incDate) + '" data-total="' + netAmt + '" data-paid="' + paidAmt + '" data-pending="' + pendingAmt + '"><i class="bx bx-wallet me-2 text-success"></i>Record Payment</button></li>';
-            row += '<li><button class="dropdown-item incCancel" data-uid="' + uid + '" data-num="' + _incAttr(incNum) + '"><i class="bx bx-x-circle me-2 text-warning"></i>Cancel Income</button></li>';
+            row += '<li><button class="dropdown-item incMarkReceived" data-uid="' + uid + '" data-num="' + _incAttr(incNum) + '" data-date="' + _incAttr(incDate) + '" data-total="' + netAmt + '" data-paid="' + paidAmt + '" data-pending="' + pendingAmt + '"><i class="ph ph-wallet me-2 text-success"></i>Record Payment</button></li>';
+            row += '<li><button class="dropdown-item incCancel" data-uid="' + uid + '" data-num="' + _incAttr(incNum) + '"><i class="ph ph-x-circle me-2 text-warning"></i>Cancel Income</button></li>';
             row += '<li><hr class="dropdown-divider my-1"></li>';
-            row += '<li><button class="dropdown-item text-danger incDelete" data-uid="' + uid + '" data-num="' + _incAttr(incNum) + '"><i class="bx bx-trash me-2"></i>Delete</button></li>';
+            row += '<li><button class="dropdown-item text-danger incDelete" data-uid="' + uid + '" data-num="' + _incAttr(incNum) + '"><i class="ph ph-trash me-2"></i>Delete</button></li>';
         } else if (status === 'Received') {
-            row += '<li><button class="dropdown-item incCancel" data-uid="' + uid + '" data-num="' + _incAttr(incNum) + '"><i class="bx bx-x-circle me-2 text-warning"></i>Cancel Income</button></li>';
+            row += '<li><button class="dropdown-item incCancel" data-uid="' + uid + '" data-num="' + _incAttr(incNum) + '"><i class="ph ph-x-circle me-2 text-warning"></i>Cancel Income</button></li>';
             row += '<li><hr class="dropdown-divider my-1"></li>';
-            row += '<li><button class="dropdown-item text-danger incDelete" data-uid="' + uid + '" data-num="' + _incAttr(incNum) + '"><i class="bx bx-trash me-2"></i>Delete</button></li>';
+            row += '<li><button class="dropdown-item text-danger incDelete" data-uid="' + uid + '" data-num="' + _incAttr(incNum) + '"><i class="ph ph-trash me-2"></i>Delete</button></li>';
         } else if (status === 'Cancelled') {
-            row += '<li><button class="dropdown-item text-muted" disabled><i class="bx bx-lock-alt me-2"></i>Cancelled — No Actions</button></li>';
+            row += '<li><button class="dropdown-item text-muted" disabled><i class="ph ph-lock me-2"></i>Cancelled — No Actions</button></li>';
         }
         row += '</ul></div>';
         row += '</div></td>';

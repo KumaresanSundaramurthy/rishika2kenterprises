@@ -37,7 +37,7 @@ window.CountryPicker = (function ($) {
             '<div id="cpOverlay">' +
                 '<div id="cpBox">' +
                     '<div id="cpHeader">' +
-                        '<span id="cpTitle"><i class="bx bx-globe"></i> Select Country</span>' +
+                        '<span id="cpTitle"><i class="ph ph-globe"></i> Select Country</span>' +
                         '<button type="button" id="cpClose" aria-label="Close">&times;</button>' +
                     '</div>' +
                     '<div id="cpBody">' +
@@ -187,7 +187,7 @@ window.CountryPicker = (function ($) {
         _$wrap.data('activeISO2', iso2);
 
         $('#cpSearch').val('');
-        $('#cpList').html('<p class="cp-loading"><i class="bx bx-loader-alt bx-spin"></i></p>');
+        $('#cpList').html('<p class="cp-loading"><i class="ph ph-spinner-gap ph-spin"></i></p>');
         _$wrap.css('display', 'flex');
 
         _load(function (countries) {

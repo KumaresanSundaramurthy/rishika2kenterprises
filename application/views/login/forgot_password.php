@@ -357,7 +357,7 @@ body { overflow: hidden; }
             <p class="lr-brand-sub">Billing Management System</p>
 
             <div class="lr-illus">
-                <i class="bx bx-lock-open-alt"></i>
+                <i class="ph ph-lock-open"></i>
             </div>
             <div class="lr-illus-text">
                 <h4>Account Recovery</h4>
@@ -378,7 +378,7 @@ body { overflow: hidden; }
             </div>
 
             <a href="<?= site_url('login') ?>" class="lr-back">
-                <i class="bx bx-arrow-back"></i> Back to Sign In
+                <i class="ph ph-arrow-left"></i> Back to Sign In
             </a>
 
             <div class="lr-form-head">
@@ -390,7 +390,7 @@ body { overflow: hidden; }
             <?php $tokenErr = $this->session->flashdata('token_error'); ?>
             <?php if ($tokenErr === 'expired'): ?>
             <div class="lr-token-err">
-                <i class="bx bx-time-five"></i>
+                <i class="ph ph-clock"></i>
                 <div>
                     <strong>Reset link expired.</strong><br>
                     Your password reset link has expired (15-minute window). Please request a new one below.
@@ -398,7 +398,7 @@ body { overflow: hidden; }
             </div>
             <?php elseif ($tokenErr === 'invalid'): ?>
             <div class="lr-token-err">
-                <i class="bx bx-error-circle"></i>
+                <i class="ph ph-warning-circle"></i>
                 <div>
                     <strong>Invalid reset link.</strong><br>
                     This link is not recognised. It may have already been used. Please request a new one below.
@@ -418,13 +418,13 @@ body { overflow: hidden; }
                     <input type="email" id="EmailAddress" name="EmailAddress"
                            placeholder="you@example.com" autocomplete="off" required
                            value="<?php echo set_value('EmailAddress'); ?>" />
-                    <i class="bx bx-envelope lr-input-icon"></i>
+                    <i class="ph ph-envelope lr-input-icon"></i>
                 </div>
             </div>
 
             <button type="submit" class="lr-btn" id="fpBtn">
                 <span>
-                    <i class="bx bx-send" style="font-size:18px"></i>
+                    <i class="ph ph-paper-plane-tilt" style="font-size:18px"></i>
                     Send Reset Link
                 </span>
             </button>
@@ -437,7 +437,7 @@ body { overflow: hidden; }
 
             <!-- Shown after a successful send -->
             <div class="lr-sent-panel" id="fpSentPanel">
-                <div class="lr-sent-icon"><i class="bx bx-mail-send"></i></div>
+                <div class="lr-sent-icon"><i class="ph ph-envelope-simple"></i></div>
                 <h4>Check your inbox</h4>
                 <p>We sent a reset link to <span class="lr-sent-email" id="fpSentEmail"></span>.<br>It expires in 15 minutes.</p>
                 <p class="lr-signin-link"><a href="<?= site_url('login') ?>">Back to Sign In</a></p>
@@ -506,7 +506,7 @@ body { overflow: hidden; }
          */
         function unlockForm() {
             $btn.prop('disabled', false)
-                .html('<span><i class="bx bx-send" style="font-size:18px"></i> Send Reset Link</span>')
+                .html('<span><i class="ph ph-paper-plane-tilt" style="font-size:18px"></i> Send Reset Link</span>')
                 .css({ opacity: '', cursor: '' });
             $email.prop('readonly', false).css('opacity', '');
             $link.css({ 'pointer-events': '', opacity: '' });

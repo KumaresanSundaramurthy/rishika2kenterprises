@@ -7,7 +7,7 @@
             <div class="vtm-banner" style="--vtm-color:#696cff;--vtm-bg:#f0efff;--vtm-icon-bg:rgba(105,108,255,.13);border-radius:10px 10px 0 0;">
                 <div class="vtm-banner-inner">
                     <div class="vtm-banner-left">
-                        <div class="vtm-banner-icon"><i class="bx bx-purchase-tag"></i></div>
+                        <div class="vtm-banner-icon"><i class="ph ph-tag"></i></div>
                         <div>
                             <div class="vtm-doc-number">Select Price List</div>
                             <div class="vtm-doc-meta" id="plSelectMeta"></div>

@@ -347,7 +347,7 @@
     function _renderAddrBox() {
         var $box = $('#CG_AddrBox');
         if (!_cgAddrData || !_cgAddrData.Line1) {
-            $box.html('<span style="color:#adb5bd;"><i class="bx bx-map-pin me-1"></i>Click to add address...</span>');
+            $box.html('<span style="color:#adb5bd;"><i class="ph ph-map-pin me-1"></i>Click to add address...</span>');
             return;
         }
         var parts = [_cgAddrData.Line1];
@@ -355,7 +355,7 @@
         if (_cgAddrData.CityName)  parts.push(_cgAddrData.CityName);
         if (_cgAddrData.StateName) parts.push(_cgAddrData.StateName);
         if (_cgAddrData.Pincode)   parts.push(_cgAddrData.Pincode);
-        $box.html('<i class="bx bx-map-pin me-1 text-primary"></i>' + _esc(parts.join(', ')));
+        $box.html('<i class="ph ph-map-pin me-1 text-primary"></i>' + _esc(parts.join(', ')));
     }
 
     // ── Customer lookup for member search (Upstash cache → per-query AJAX) ──────
@@ -495,7 +495,7 @@
         if (!_members.length) {
             $('#CG_MembersBox').html(
                 '<div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted">' +
-                '<i class="bx bx-user-plus fs-2 mb-2"></i>' +
+                '<i class="ph ph-user-plus fs-2 mb-2"></i>' +
                 '<div style="font-size:var(--r2k-text-85);">No members yet. Search and add customers above.</div></div>'
             );
             return;
@@ -512,9 +512,9 @@
                 '<td class="text-center">' +
                     '<button type="button" class="btn btn-sm btn-icon ' + (isPri ? 'text-warning' : 'text-secondary') +
                     ' cg-set-primary" data-uid="' + m.uid + '" title="' + (isPri ? 'Primary contact' : 'Set as primary') + '">' +
-                    '<i class="bx ' + (isPri ? 'bxs-star' : 'bx-star') + ' fs-5"></i></button></td>' +
+                    '<i class="' + (isPri ? 'ph ph-star' : 'ph ph-star') + ' fs-5"></i></button></td>' +
                 '<td><button type="button" class="btn btn-sm btn-icon text-danger cg-remove-member" ' +
-                    'data-uid="' + m.uid + '" title="Remove"><i class="bx bx-trash fs-5"></i></button></td>' +
+                    'data-uid="' + m.uid + '" title="Remove"><i class="ph ph-trash fs-5"></i></button></td>' +
             '</tr>';
         }).join('');
 

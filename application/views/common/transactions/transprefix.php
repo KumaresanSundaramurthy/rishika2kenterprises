@@ -34,7 +34,7 @@ $_fyLong  = $_fyStart . '-' . ($_fyStart + 1);
             <div class="modal-header modal-header-center-sticky d-flex justify-content-between align-items-center p-3">
                 <div>
                     <h5 class="modal-title mb-0">
-                        <i class="bx bx-cog me-1 text-primary"></i>
+                        <i class="ph ph-gear me-1 text-primary"></i>
                         Configure <?php echo htmlspecialchars($_transType); ?> Number Preferences
                     </h5>
                     <small class="text-muted" id="prefixModalSubtitle">
@@ -43,12 +43,12 @@ $_fyLong  = $_fyStart . '-' . ($_fyStart + 1);
                 </div>
                 <div class="d-flex align-items-center">
                     <button type="button" class="btn btn-primary me-2" id="showAddPrefixFormBtn">
-                        <i class="bx bx-plus me-1"></i> Add New Prefix
+                        <i class="ph ph-plus me-1"></i> Add New Prefix
                     </button>
                     <button type="button" class="btn btn-outline-danger" data-bs-dismiss="modal"><?php echo t('close', 'Close'); ?></button>
                     <!-- <button type="button" class="btn btn-outline-danger btn-icon-square"
                             data-bs-dismiss="modal" aria-label="Close">
-                        <i class="bx bx-x fs-4"></i>
+                        <i class="ph ph-x fs-4"></i>
                     </button> -->
                 </div>
             </div>
@@ -62,7 +62,7 @@ $_fyLong  = $_fyStart . '-' . ($_fyStart + 1);
 
                     <!-- Info banner -->
                     <div class="alert alert-primary border-0 d-flex align-items-start gap-2 py-2 mb-3" role="alert">
-                        <i class="bx bx-info-circle fs-5 mt-1 flex-shrink-0"></i>
+                        <i class="ph ph-info fs-5 mt-1 flex-shrink-0"></i>
                         <div class="small">
                             Your <?php echo htmlspecialchars($_transType); ?> numbers are <strong>auto-generated</strong>.
                             Each prefix below defines a complete numbering style — including financial year,
@@ -81,7 +81,7 @@ $_fyLong  = $_fyStart . '-' . ($_fyStart + 1);
 
                         <!-- Empty state -->
                         <div id="prefixEmptyState" class="text-center py-5 d-none">
-                            <i class="bx bx-tag-alt fs-1 text-muted"></i>
+                            <i class="ph ph-tag fs-1 text-muted"></i>
                             <p class="text-muted mt-2 mb-0">No prefixes yet.</p>
                             <p class="text-muted small">Click <strong>Add New Prefix</strong> to get started.</p>
                         </div>
@@ -238,7 +238,7 @@ $_fyLong  = $_fyStart . '-' . ($_fyStart + 1);
                     <!-- ── Live Preview ─────────────────────────────── -->
                     <div>
                         <label class="form-label fw-semibold">
-                            <i class="bx bx-show me-1"></i> Live Preview
+                            <i class="ph ph-eye me-1"></i> Live Preview
                         </label>
 
                         <!-- Block-style component display -->
@@ -261,12 +261,12 @@ $_fyLong  = $_fyStart . '-' . ($_fyStart + 1);
 
                 <div class="modal-footer p-3 d-flex justify-content-between">
                     <button type="button" class="btn btn-outline-secondary" id="backToListBtn">
-                        <i class="bx bx-arrow-back me-1"></i> Back to List
+                        <i class="ph ph-arrow-left me-1"></i> Back to List
                     </button>
                     <div class="d-flex gap-2">
                         <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal"><?php echo t('close', 'Close'); ?></button>
                         <button type="submit" class="btn btn-primary" id="savePrefixBtn">
-                            <i class="bx bx-save me-1"></i> Save Prefix
+                            <i class="ph ph-floppy-disk me-1"></i> Save Prefix
                         </button>
                     </div>
                 </div>

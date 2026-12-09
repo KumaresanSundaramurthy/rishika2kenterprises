@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 
 $_today          = date('Y-m-d');
 $_listFmt        = $JwtData->GenSettings->ListDateFormat ?? 'd M Y';
@@ -86,7 +86,6 @@ $this->load->view('common/transactions/header'); ?>
                 <?php $this->load->view('common/apex/page_header', [
                     'pageTitle'       => 'Bank Statement',
                     'pageDescription' => 'Bank and cash account-wise statement',
-                    'pageIcon'        => 'bx-bank',
                     'pageIconBg'      => '#ede9fe',
                     'pageIconColor'   => '#8b5cf6',
                     'pageBackUrl'     => '/reports',
@@ -97,7 +96,7 @@ $this->load->view('common/transactions/header'); ?>
                     <div class="row g-3 mb-3">
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-green"><i class="bx bx-down-arrow-circle"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-green"><i class="ph ph-arrow-circle-down"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Total Credits (In)</div>
                                     <div class="rpt-stat-val" id="bsStatIn">—</div>
@@ -106,7 +105,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-red"><i class="bx bx-up-arrow-circle"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-red"><i class="ph ph-arrow-circle-up"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Total Debits (Out)</div>
                                     <div class="rpt-stat-val" id="bsStatOut">—</div>
@@ -115,7 +114,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-blue"><i class="bx bx-bar-chart-alt-2"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-blue"><i class="ph ph-chart-bar"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Net Balance</div>
                                     <div class="rpt-stat-val" id="bsStatBalance">—</div>
@@ -124,7 +123,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-purple"><i class="bx bx-transfer"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-purple"><i class="ph ph-arrows-left-right"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Transactions</div>
                                     <div class="rpt-stat-count-val" id="bsStatCount">—</div>
@@ -153,7 +152,7 @@ $this->load->view('common/transactions/header'); ?>
                             <div class="rpt-date-group">
                                 <span class="rpt-date-label">From</span>
                                 <div class="rpt-date-input-wrap">
-                                    <i class="bx bx-calendar"></i>
+                                    <i class="ph ph-calendar-blank"></i>
                                     <input type="text" id="bsFromDisplay" class="rpt-fp-input" readonly />
                                     <input type="hidden" id="bsFrom" value="<?php echo htmlspecialchars($_initFrom, ENT_QUOTES); ?>" />
                                 </div>
@@ -161,13 +160,13 @@ $this->load->view('common/transactions/header'); ?>
                             <div class="rpt-date-group">
                                 <span class="rpt-date-label">To</span>
                                 <div class="rpt-date-input-wrap">
-                                    <i class="bx bx-calendar"></i>
+                                    <i class="ph ph-calendar-blank"></i>
                                     <input type="text" id="bsToDisplay" class="rpt-fp-input" readonly />
                                     <input type="hidden" id="bsTo" value="<?php echo htmlspecialchars($_initTo, ENT_QUOTES); ?>" />
                                 </div>
                             </div>
                             <button class="btn btn-sm btn-primary" id="bsApplyBtn">
-                                <i class="bx bx-search me-1"></i>Apply
+                                <i class="ph ph-magnifying-glass me-1"></i>Apply
                             </button>
                             <div class="apex-filter-spacer"></div>
                             <?php $this->load->view('common/partials/export_btn'); ?>
@@ -205,11 +204,11 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
 
                         <div class="rpt-tbl-footer d-none" id="bsTblFooter">
-                            <div class="rpt-footer-left"><span class="rpt-count-badge"><i class="bx bx-transfer-alt"></i><span id="bsRowCount">—</span></span></div>
+                            <div class="rpt-footer-left"><span class="rpt-count-badge"><i class="ph ph-arrows-left-right"></i><span id="bsRowCount">—</span></span></div>
                             <div class="d-flex align-items-center gap-2 flex-wrap">
-                                <span class="rpt-footer-chip rpt-footer-chip-green"><i class="bx bx-down-arrow-circle"></i>Credit: <span id="bsFooterIn"></span></span>
-                                <span class="rpt-footer-chip rpt-footer-chip-red"><i class="bx bx-up-arrow-circle"></i>Debit: <span id="bsFooterOut"></span></span>
-                                <span class="rpt-footer-chip rpt-footer-chip-blue"><i class="bx bx-bar-chart-alt-2"></i>Net: <span id="bsFooterBalance"></span></span>
+                                <span class="rpt-footer-chip rpt-footer-chip-green"><i class="ph ph-arrow-circle-down"></i>Credit: <span id="bsFooterIn"></span></span>
+                                <span class="rpt-footer-chip rpt-footer-chip-red"><i class="ph ph-arrow-circle-up"></i>Debit: <span id="bsFooterOut"></span></span>
+                                <span class="rpt-footer-chip rpt-footer-chip-blue"><i class="ph ph-chart-bar"></i>Net: <span id="bsFooterBalance"></span></span>
                             </div>
                         </div>
                     </div>

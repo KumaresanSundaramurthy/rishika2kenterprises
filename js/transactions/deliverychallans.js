@@ -1,4 +1,4 @@
-// ── Delivery Challans list — module-specific JS ───────────────────────────────
+﻿// ── Delivery Challans list — module-specific JS ───────────────────────────────
 // Shared utilities (loadTransactionList, debounce, initTooltips) are in common.js
 
 // ── Select-all (Pattern 3) state ────────────────────────────────────────────
@@ -142,11 +142,11 @@ function _dcPartyAvatar(name, imagePath) {
 function _dcEmptyRow(msg) {
     return '<tr class="r2k-empty-row"><td colspan="10">' +
         '<div class="r2k-list-empty"><div class="r2k-list-empty-inner">' +
-        '<div class="r2k-empty-icon icon-info"><i class="bx bx-truck"></i></div>' +
+        '<div class="r2k-empty-icon icon-info"><i class="ph ph-truck"></i></div>' +
         '<div class="r2k-empty-title">No delivery challans yet</div>' +
         '<div class="r2k-empty-sub">Create delivery challans to track goods dispatched to customers.</div>' +
         '<a href="' + global_base_url + 'deliverychallan/create" class="btn btn-primary px-4">' +
-        '<i class="bx bx-plus me-1"></i> Create Delivery Challan</a>' +
+        '<i class="ph ph-plus me-1"></i> Create Delivery Challan</a>' +
         '</div></div></td></tr>';
 }
 
@@ -163,7 +163,7 @@ function _buildDCRows(rows, offset) {
     var dec          = parseInt(JwtData.GenSettings.DecimalPoints || 2);
     var terminalSt   = ['Cancelled', 'Converted'];
     var statusBadge  = { Draft: 'trans-badge-Draft', Dispatched: 'trans-badge-Dispatched', Delivered: 'trans-badge-Delivered', 'Partially Returned': 'trans-badge-PartiallyReturned', Converted: 'trans-badge-Converted', Cancelled: 'trans-badge-Cancelled' };
-    var statusIco    = { Draft: 'bx-pencil', Dispatched: 'bx-time', Delivered: 'bx-check-circle', 'Partially Returned': 'bx-adjust', Converted: 'bx-transfer', Cancelled: 'bx-x-circle' };
+    var statusIco    = { Draft: 'ph ph-note-pencil', Dispatched: 'ph ph-clock', Delivered: 'ph ph-check-circle', 'Partially Returned': 'ph ph-circle-half', Converted: 'ph ph-arrows-left-right', Cancelled: 'ph ph-x-circle' };
     var typeBadge    = { Returnable: 'badge text-bg-warning', 'Non-Returnable': 'badge text-bg-secondary', 'Job Work': 'badge text-bg-info' };
     var now          = Date.now();
     var html         = '';
@@ -174,7 +174,7 @@ function _buildDCRows(rows, offset) {
         var isDraft     = status === 'Draft';
         var isTerminal  = terminalSt.indexOf(status) !== -1;
         var badgeCls    = statusBadge[status]  || 'trans-badge-Draft';
-        var ico         = statusIco[status]    || 'bx-circle';
+        var ico         = statusIco[status]    || 'ph ph-circle';
         var challanType = r.DocType || 'Non-Returnable';
         var typeBadgeCls = typeBadge[challanType] || 'badge text-bg-secondary';
         var isReturnType = (challanType === 'Returnable' || challanType === 'Job Work');
@@ -211,7 +211,7 @@ function _buildDCRows(rows, offset) {
         // Challan number column
         var numHtml;
         if (isDraft || !r.UniqueNumber) {
-            numHtml = '<span class="trans-doc-draft"><i class="bx bx-pencil me-1" style="font-size:var(--r2k-text-md);"></i>Draft</span>';
+            numHtml = '<span class="trans-doc-draft"><i class="ph ph-note-pencil me-1" style="font-size:var(--r2k-text-md);"></i>Draft</span>';
             if (r.TransDate) { numHtml += '<div class="text-muted" style="font-size:var(--r2k-text-sm);">' + _dcFmtDate(r.TransDate) + '</div>'; }
         } else {
             numHtml = '<a href="javascript:void(0)" class="trans-doc-number viewTransaction"' +
@@ -226,7 +226,7 @@ function _buildDCRows(rows, offset) {
                     ' data-uid="' + (r.TransUID | 0) + '" data-num="' + _dcEsc(r.UniqueNumber || '') + '"' +
                     ' data-url="/transactions/getAttachments" data-module-uid="' + (r.ModuleUID | 0) + '"' +
                     ' title="' + parseInt(r.AttachmentCount) + ' attachment(s)"' +
-                    ' style="font-size:var(--r2k-text-82);line-height:1;color:#0d6efd;"><i class="bx bx-paperclip"></i></button>';
+                    ' style="font-size:var(--r2k-text-82);line-height:1;color:#0d6efd;"><i class="ph ph-paperclip"></i></button>';
             }
             numHtml += '</div>';
             if (r.CreatedBy) { numHtml += '<div style="font-size:var(--r2k-text-xs);color:#bbb;">by ' + _dcEsc(r.CreatedBy) + '</div>'; }
@@ -256,17 +256,17 @@ function _buildDCRows(rows, offset) {
         // Customer column
         var custHtml = '<div class="d-flex align-items-center gap-2">' + _dcPartyAvatar(partyName, r.PartyImage) + '<div>';
         custHtml += '<div class="trans-party-name">' + _dcEsc(partyName) + '</div>';
-        if (r.PartyArea)  { custHtml += '<div style="font-size:var(--r2k-text-70);color:#888;margin-top:1px;"><i class="bx bx-map" style="font-size:var(--r2k-text-sm);"></i> ' + _dcEsc(r.PartyArea) + '</div>'; }
+        if (r.PartyArea)  { custHtml += '<div style="font-size:var(--r2k-text-70);color:#888;margin-top:1px;"><i class="ph ph-map-pin" style="font-size:var(--r2k-text-sm);"></i> ' + _dcEsc(r.PartyArea) + '</div>'; }
         if (hasMobile)    { custHtml += '<div class="trans-party-mobile" style="font-size:var(--r2k-text-sm);color:#666;margin-top:1px;">' + (countryCode ? _dcEsc(countryCode) + ' ' : '') + _dcEsc(mobileNum) + '</div>'; }
         custHtml += '</div></div>';
         if (hasMobile || hasEmail) {
             custHtml += '<div class="inv-contact-icons">';
             if (hasMobile) {
-                custHtml += '<a href="javascript:void(0)" class="wa inv-wa-link" data-wa-url="https://wa.me/' + waNum + '?text=' + waMsg + '" data-bs-toggle="tooltip" data-bs-trigger="hover" title="WhatsApp"><i class="bx bxl-whatsapp"></i></a>';
-                custHtml += '<button class="comm-send-single sms" data-commtype="SMS" data-recipienttype="Customer" data-uid="' + (r.PartyUID | 0) + '" data-name="' + _dcEsc(partyName) + '" data-mobile="' + _dcEsc(mobileNum) + '" data-email="' + _dcEsc(partyEmail) + '" data-module-uid="' + (r.ModuleUID | 0) + '" data-bs-toggle="tooltip" data-bs-trigger="hover" title="Send SMS"><i class="bx bx-message-dots"></i></button>';
+                custHtml += '<a href="javascript:void(0)" class="wa inv-wa-link" data-wa-url="https://wa.me/' + waNum + '?text=' + waMsg + '" data-bs-toggle="tooltip" data-bs-trigger="hover" title="WhatsApp"><i class="ph ph-whatsapp-logo"></i></a>';
+                custHtml += '<button class="comm-send-single sms" data-commtype="SMS" data-recipienttype="Customer" data-uid="' + (r.PartyUID | 0) + '" data-name="' + _dcEsc(partyName) + '" data-mobile="' + _dcEsc(mobileNum) + '" data-email="' + _dcEsc(partyEmail) + '" data-module-uid="' + (r.ModuleUID | 0) + '" data-bs-toggle="tooltip" data-bs-trigger="hover" title="Send SMS"><i class="ph ph-chat-dots"></i></button>';
             }
             if (hasEmail) {
-                custHtml += '<button class="comm-send-single em" data-commtype="Email" data-recipienttype="Customer" data-uid="' + (r.PartyUID | 0) + '" data-trans-uid="' + (r.TransUID | 0) + '" data-name="' + _dcEsc(partyName) + '" data-mobile="' + _dcEsc(mobileNum) + '" data-email="' + _dcEsc(partyEmail) + '" data-module-uid="' + (r.ModuleUID | 0) + '" data-bs-toggle="tooltip" data-bs-trigger="hover" title="Send Email"><i class="bx bx-envelope"></i></button>';
+                custHtml += '<button class="comm-send-single em" data-commtype="Email" data-recipienttype="Customer" data-uid="' + (r.PartyUID | 0) + '" data-trans-uid="' + (r.TransUID | 0) + '" data-name="' + _dcEsc(partyName) + '" data-mobile="' + _dcEsc(mobileNum) + '" data-email="' + _dcEsc(partyEmail) + '" data-module-uid="' + (r.ModuleUID | 0) + '" data-bs-toggle="tooltip" data-bs-trigger="hover" title="Send Email"><i class="ph ph-envelope"></i></button>';
             }
             custHtml += '</div>';
         }
@@ -274,50 +274,50 @@ function _buildDCRows(rows, offset) {
         // Actions
         var actHtml = '<div class="d-flex align-items-center justify-content-end gap-1">';
         if (!isTerminal && (isDraft || status === 'Dispatched')) {
-            actHtml += '<a class="btn btn-icon btn-sm text-warning" href="' + global_base_url + 'deliverychallan/' + (r.TransUID | 0) + '/edit" title="Edit"><i class="bx bx-edit"></i></a>';
+            actHtml += '<a class="btn btn-icon btn-sm text-warning" href="' + global_base_url + 'deliverychallan/' + (r.TransUID | 0) + '/edit" title="Edit"><i class="ph ph-note-pencil"></i></a>';
         }
-        actHtml += '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bx bx-dots-vertical-rounded fs-5"></i></button>';
+        actHtml += '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-dots-three-vertical fs-5"></i></button>';
         actHtml += '<ul class="dropdown-menu dropdown-menu-end r2k-action-menu">';
         if (!isDraft) {
-            actHtml += '<li><button class="dropdown-item a4PrintTransaction" data-uid="' + (r.TransUID | 0) + '" data-module="' + (r.ModuleUID | 0) + '"><i class="bx bx-printer me-2 text-primary"></i>Print / Download</button></li>';
-            actHtml += '<li><button class="dropdown-item downloadPdfTransaction" data-uid="' + (r.TransUID | 0) + '" data-module="' + (r.ModuleUID | 0) + '"><i class="bx bx-download me-2 text-success"></i>Download PDF</button></li>';
-            actHtml += '<li><button class="dropdown-item thermalPrintTransaction" data-uid="' + (r.TransUID | 0) + '" data-module="' + (r.ModuleUID | 0) + '"><i class="bx bx-receipt me-2 text-dark"></i>Thermal Print</button></li>';
+            actHtml += '<li><button class="dropdown-item a4PrintTransaction" data-uid="' + (r.TransUID | 0) + '" data-module="' + (r.ModuleUID | 0) + '"><i class="ph ph-printer me-2 text-primary"></i>Print / Download</button></li>';
+            actHtml += '<li><button class="dropdown-item downloadPdfTransaction" data-uid="' + (r.TransUID | 0) + '" data-module="' + (r.ModuleUID | 0) + '"><i class="ph ph-download me-2 text-success"></i>Download PDF</button></li>';
+            actHtml += '<li><button class="dropdown-item thermalPrintTransaction" data-uid="' + (r.TransUID | 0) + '" data-module="' + (r.ModuleUID | 0) + '"><i class="ph ph-receipt me-2 text-dark"></i>Thermal Print</button></li>';
         }
         if (!isDraft && (hasMobile || hasEmail)) {
             actHtml += '<li><hr class="dropdown-divider my-1"></li>';
             if (hasMobile) {
-                actHtml += '<li><a class="dropdown-item inv-wa-link" href="javascript:void(0)" data-wa-url="https://wa.me/' + waNum + '?text=' + waMsg + '" style="color:#25d366;"><i class="bx bxl-whatsapp me-2"></i>Share via WhatsApp</a></li>';
-                actHtml += '<li><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="Customer" data-uid="' + (r.PartyUID | 0) + '" data-name="' + _dcEsc(partyName) + '" data-mobile="' + _dcEsc(mobileNum) + '" data-email="' + _dcEsc(partyEmail) + '" data-module-uid="' + (r.ModuleUID | 0) + '" style="color:#0097a7;"><i class="bx bx-message-dots me-2"></i>Send SMS</button></li>';
+                actHtml += '<li><a class="dropdown-item inv-wa-link" href="javascript:void(0)" data-wa-url="https://wa.me/' + waNum + '?text=' + waMsg + '" style="color:#25d366;"><i class="ph ph-whatsapp-logo me-2"></i>Share via WhatsApp</a></li>';
+                actHtml += '<li><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="Customer" data-uid="' + (r.PartyUID | 0) + '" data-name="' + _dcEsc(partyName) + '" data-mobile="' + _dcEsc(mobileNum) + '" data-email="' + _dcEsc(partyEmail) + '" data-module-uid="' + (r.ModuleUID | 0) + '" style="color:#0097a7;"><i class="ph ph-chat-dots me-2"></i>Send SMS</button></li>';
             }
             if (hasEmail) {
-                actHtml += '<li><button class="dropdown-item comm-send-single" data-commtype="Email" data-recipienttype="Customer" data-uid="' + (r.PartyUID | 0) + '" data-trans-uid="' + (r.TransUID | 0) + '" data-name="' + _dcEsc(partyName) + '" data-mobile="' + _dcEsc(mobileNum) + '" data-email="' + _dcEsc(partyEmail) + '" data-module-uid="' + (r.ModuleUID | 0) + '" style="color:#1565c0;"><i class="bx bx-envelope me-2"></i>Send Email</button></li>';
+                actHtml += '<li><button class="dropdown-item comm-send-single" data-commtype="Email" data-recipienttype="Customer" data-uid="' + (r.PartyUID | 0) + '" data-trans-uid="' + (r.TransUID | 0) + '" data-name="' + _dcEsc(partyName) + '" data-mobile="' + _dcEsc(mobileNum) + '" data-email="' + _dcEsc(partyEmail) + '" data-module-uid="' + (r.ModuleUID | 0) + '" style="color:#1565c0;"><i class="ph ph-envelope me-2"></i>Send Email</button></li>';
             }
         }
         if (!isDraft) {
             actHtml += '<li><hr class="dropdown-divider my-1"></li>';
             if (status !== 'Cancelled') {
-                actHtml += '<li><a class="dropdown-item" href="' + global_base_url + 'packing-list/' + (r.TransUID | 0) + '"><i class="bx bx-list-ul me-2 text-secondary"></i>Packing List</a></li>';
+                actHtml += '<li><a class="dropdown-item" href="' + global_base_url + 'packing-list/' + (r.TransUID | 0) + '"><i class="ph ph-list-bullets me-2 text-secondary"></i>Packing List</a></li>';
             }
             if ((status === 'Dispatched' || status === 'Partially Returned') && isReturnType) {
-                actHtml += '<li><button class="dropdown-item dc-partial-return-btn" data-uid="' + (r.TransUID | 0) + '" data-num="' + _dcEsc(r.UniqueNumber || '') + '"><i class="bx bx-adjust me-2 text-info"></i>Partial / Full Return</button></li>';
+                actHtml += '<li><button class="dropdown-item dc-partial-return-btn" data-uid="' + (r.TransUID | 0) + '" data-num="' + _dcEsc(r.UniqueNumber || '') + '"><i class="ph ph-circle-half me-2 text-info"></i>Partial / Full Return</button></li>';
             }
             if (status === 'Dispatched' && !isReturnType) {
-                actHtml += '<li><button class="dropdown-item dc-status-update" data-uid="' + (r.TransUID | 0) + '" data-num="' + _dcEsc(r.UniqueNumber || '') + '" data-status="Delivered"><i class="bx bx-check-circle me-2 text-success"></i>Mark as Delivered</button></li>';
+                actHtml += '<li><button class="dropdown-item dc-status-update" data-uid="' + (r.TransUID | 0) + '" data-num="' + _dcEsc(r.UniqueNumber || '') + '" data-status="Delivered"><i class="ph ph-check-circle me-2 text-success"></i>Mark as Delivered</button></li>';
             }
             if (status === 'Delivered') {
-                actHtml += '<li><button class="dropdown-item convertChallanToInvoice" data-uid="' + (r.TransUID | 0) + '" data-num="' + _dcEsc(r.UniqueNumber || '') + '"><i class="bx bx-receipt me-2 text-success"></i>Convert to Invoice</button></li>';
+                actHtml += '<li><button class="dropdown-item convertChallanToInvoice" data-uid="' + (r.TransUID | 0) + '" data-num="' + _dcEsc(r.UniqueNumber || '') + '"><i class="ph ph-receipt me-2 text-success"></i>Convert to Invoice</button></li>';
             }
         }
         if (!isDraft) {
             actHtml += '<li><hr class="dropdown-divider my-1"></li>';
-            actHtml += '<li><button class="dropdown-item duplicateDeliveryChallan" data-uid="' + (r.TransUID | 0) + '" data-num="' + _dcEsc(r.UniqueNumber || '') + '"><i class="bx bx-copy me-2 text-info"></i>Clone</button></li>';
+            actHtml += '<li><button class="dropdown-item duplicateDeliveryChallan" data-uid="' + (r.TransUID | 0) + '" data-num="' + _dcEsc(r.UniqueNumber || '') + '"><i class="ph ph-copy me-2 text-info"></i>Clone</button></li>';
         }
         if (!isTerminal) {
             if (!isDraft) { actHtml += '<li><hr class="dropdown-divider my-1"></li>'; }
             if (!isDraft && status !== 'Partially Returned') {
-                actHtml += '<li><button class="dropdown-item text-warning dc-status-update" data-uid="' + (r.TransUID | 0) + '" data-num="' + _dcEsc(r.UniqueNumber || '') + '" data-status="Cancelled"><i class="bx bx-x-circle me-2"></i>Cancel</button></li>';
+                actHtml += '<li><button class="dropdown-item text-warning dc-status-update" data-uid="' + (r.TransUID | 0) + '" data-num="' + _dcEsc(r.UniqueNumber || '') + '" data-status="Cancelled"><i class="ph ph-x-circle me-2"></i>Cancel</button></li>';
             }
-            actHtml += '<li><button class="dropdown-item text-danger deleteDeliveryChallan" data-uid="' + (r.TransUID | 0) + '" data-num="' + _dcEsc(r.UniqueNumber || 'Draft') + '"><i class="bx bx-trash me-2"></i>Delete</button></li>';
+            actHtml += '<li><button class="dropdown-item text-danger deleteDeliveryChallan" data-uid="' + (r.TransUID | 0) + '" data-num="' + _dcEsc(r.UniqueNumber || 'Draft') + '"><i class="ph ph-trash me-2"></i>Delete</button></li>';
         }
         actHtml += '</ul></div></div>';
 
@@ -326,7 +326,7 @@ function _buildDCRows(rows, offset) {
         html += '<td class="' + (showSerial ? '' : 'd-none') + ' table-serialno" style="width:44px"><span class="text-muted" style="font-size:var(--r2k-text-78);">' + serialNo + '</span></td>';
         html += '<td>' + numHtml + '</td>';
         html += '<td>' + amtHtml + '</td>';
-        html += '<td><span class="trans-badge ' + badgeCls + '"><i class="bx ' + ico + '" style="font-size:var(--r2k-text-md);"></i> ' + _dcEsc(status) + '</span></td>';
+        html += '<td><span class="trans-badge ' + badgeCls + '"><i class="' + ico + '" style="font-size:var(--r2k-text-md);"></i> ' + _dcEsc(status) + '</span></td>';
         html += '<td><span class="' + typeBadgeCls + '" style="font-size:var(--r2k-text-xs);">' + _dcEsc(challanType) + '</span></td>';
         html += '<td class="inv-party-td">' + custHtml + '</td>';
         html += '<td class="' + dueClass + '">' + expHtml + '</td>';

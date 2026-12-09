@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php
 $isEdit      = isset($PRData);
 $isDraftEdit = $isEdit && ($PRData->DocStatus === 'Draft');
@@ -53,7 +53,7 @@ if ($isEdit) {
                             <div class="d-flex align-items-center gap-3" id="transHeaderInfo">
                                 <?php $this->load->view('transactions/partials/form_back_button'); ?>
                                 <div class="trans-doc-icon" style="background-color:#e8f5e9;">
-                                    <i class="bx bx-undo" style="font-size:1.1rem;color:#28a745;"></i>
+                                    <i class="ph ph-arrow-counter-clockwise" style="font-size:1.1rem;color:#28a745;"></i>
                                 </div>
                                 <div>
                                     <div class="d-flex align-items-center flex-wrap gap-2">
@@ -148,12 +148,12 @@ if ($isEdit) {
                                     <?php if ($isEdit && !$isDraftEdit): ?>
                                         <input type="hidden" name="transDate" value="<?php echo htmlspecialchars(format_datedisplay($PRData->TransDate, 'Y-m-d')); ?>" />
                                         <div class="input-group input-group-sm input-group-merge">
-                                            <span class="input-group-text bg-white"><i class="icon-base bx bx-calendar"></i></span>
+                                            <span class="input-group-text bg-white"><i class="icon-base ph ph-calendar"></i></span>
                                             <input type="text" class="form-control form-control-sm bg-white text-muted" style="cursor:default;" value="<?php echo htmlspecialchars(format_datedisplay($PRData->TransDate, $_fmt)); ?>" readonly tabindex="-1" />
                                         </div>
                                     <?php else: ?>
                                         <div class="input-group input-group-sm input-group-merge">
-                                            <span class="input-group-text bg-white"><i class="icon-base bx bx-calendar"></i></span>
+                                            <span class="input-group-text bg-white"><i class="icon-base ph ph-calendar"></i></span>
                                             <input type="text" class="form-control form-control-sm bg-white" id="transDate_disp" readonly="readonly"
                                                 value="<?php echo $isEdit ? format_datedisplay($PRData->TransDate, $_fmt) : format_datedisplay(time(), $_fmt); ?>"
                                                 required />
@@ -188,8 +188,8 @@ if ($isEdit) {
                             <div class="row g-2 mb-3">
                                 <div class="col-md-4">
                                     <div id="vendorAddressBox" class="trans-addr-strip <?php echo !empty($_vAddrText) ? '' : 'd-none'; ?>">
-                                        <i class="bx bx-map-pin"></i>
-                                        <span><?php echo htmlspecialchars($_vAddrText); ?></span><button type="button" id="btnEditVendAddr" class="trans-addr-edit-btn" title="Edit billing address"><i class="bx bx-edit"></i></button>
+                                        <i class="ph ph-map-pin"></i>
+                                        <span><?php echo htmlspecialchars($_vAddrText); ?></span><button type="button" id="btnEditVendAddr" class="trans-addr-edit-btn" title="Edit billing address"><i class="ph ph-note-pencil"></i></button>
                                     </div>
                                 </div>
                             </div>

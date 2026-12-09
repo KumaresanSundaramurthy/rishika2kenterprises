@@ -58,7 +58,7 @@ function _generateInventoryHtml(rows, serialStart) {
     if (!rows || !rows.length) {
         return '<tr class="r2k-empty-row"><td colspan="10">'
             + '<div class="r2k-list-empty"><div class="r2k-list-empty-inner">'
-            + '<div class="r2k-empty-icon icon-info"><i class="bx bx-store"></i></div>'
+            + '<div class="r2k-empty-icon icon-info"><i class="ph ph-storefront"></i></div>'
             + '<div class="r2k-empty-title">No inventory items found</div>'
             + '<div class="r2k-empty-sub">Your stock ledger is empty. Products will appear here once inventory is recorded.</div>'
             + '</div></div></td></tr>';
@@ -71,11 +71,11 @@ function _generateInventoryHtml(rows, serialStart) {
         var threshold = parseFloat(row.LowStockAlertAt   || 0);
         var statusClass, statusIcon, statusLabel, qtyColor;
         if (qty <= 0) {
-            statusClass = 'trans-badge-Cancelled'; statusIcon = 'bx-x-circle';    statusLabel = 'Out of Stock';
+            statusClass = 'trans-badge-Cancelled'; statusIcon = 'ph-x-circle';    statusLabel = 'Out of Stock';
         } else if (qty <= threshold) {
-            statusClass = 'trans-badge-Pending';   statusIcon = 'bx-error-circle'; statusLabel = 'Low Stock';
+            statusClass = 'trans-badge-Pending';   statusIcon = 'ph-warning-circle'; statusLabel = 'Low Stock';
         } else {
-            statusClass = 'trans-badge-Paid';      statusIcon = 'bx-check-circle'; statusLabel = 'In Stock';
+            statusClass = 'trans-badge-Paid';      statusIcon = 'ph-check-circle'; statusLabel = 'In Stock';
         }
         qtyColor = qty <= 0 ? 'color:#dc2626;' : (qty <= threshold ? 'color:#d97706;' : 'color:#16a34a;');
 
@@ -90,13 +90,13 @@ function _generateInventoryHtml(rows, serialStart) {
             : '<span class="badge bg-label-primary" style="font-size:var(--r2k-text-65);">Product</span>';
         if (row.HSNSACCode) itemHtml += '<span class="text-muted" style="font-size:var(--r2k-text-xs);">HSN: ' + escHtml(row.HSNSACCode) + '</span>';
         if (row.PartNumber) {
-            itemHtml += '<span title="Barcode — ' + escHtml(row.PartNumber) + '" style="cursor:default;line-height:1;"><i class="bx bx-barcode text-primary" style="font-size:1.1rem;vertical-align:middle;"></i></span>'
-                + '<span title="QR Code — ' + escHtml(row.PartNumber) + '" style="cursor:default;line-height:1;"><i class="bx bx-qr text-info" style="font-size:.95rem;vertical-align:middle;"></i></span>';
+            itemHtml += '<span title="Barcode — ' + escHtml(row.PartNumber) + '" style="cursor:default;line-height:1;"><i class="ph ph-barcode text-primary" style="font-size:1.1rem;vertical-align:middle;"></i></span>'
+                + '<span title="QR Code — ' + escHtml(row.PartNumber) + '" style="cursor:default;line-height:1;"><i class="ph ph-qr-code text-info" style="font-size:.95rem;vertical-align:middle;"></i></span>';
         }
         if (row.Description) {
             var descPlain = row.Description.replace(/<[^>]+>/g, '');
             var descTip   = escHtml(descPlain.length > 160 ? descPlain.substring(0, 160) + '…' : descPlain);
-            itemHtml += '<i class="bx bx-info-circle text-warning inv-desc-btn"'
+            itemHtml += '<i class="ph ph-info text-warning inv-desc-btn"'
                 + ' style="font-size:.95rem;cursor:pointer;vertical-align:middle;"'
                 + ' data-name="' + escHtml(row.ItemName) + '" data-desc="' + escHtml(row.Description) + '"'
                 + ' data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="' + descTip + '" title="' + descTip + '"></i>';
@@ -113,7 +113,7 @@ function _generateInventoryHtml(rows, serialStart) {
             + '</div>';
         if (threshold > 0) qtyHtml += '<div class="text-muted" style="font-size:var(--r2k-text-xs);">Alert at ' + invSmartQty(threshold) + '</div>';
 
-        var statusHtml = '<span class="trans-badge ' + statusClass + '"><i class="bx ' + statusIcon + '" style="font-size:var(--r2k-text-md);"></i> ' + statusLabel + '</span>';
+        var statusHtml = '<span class="trans-badge ' + statusClass + '"><i class="ph ' + statusIcon + '" style="font-size:var(--r2k-text-md);"></i> ' + statusLabel + '</span>';
 
         var purchHtml = '<div>' + InvCurrency + ' ' + parseFloat(row.PurchasePrice || 0).toFixed(InvDecimals) + '</div>';
         if (parseFloat(row.TaxPercentage || 0) > 0) purchHtml += '<div class="text-muted" style="font-size:var(--r2k-text-70);">' + row.TaxPercentage + '% tax</div>';
@@ -130,19 +130,19 @@ function _generateInventoryHtml(rows, serialStart) {
             + '<button class="btn btn-sm btn-success invStockInBtn px-2 py-1"'
             + ' data-uid="' + (row.ProductUID | 0) + '" data-name="' + escHtml(row.ItemName) + '"'
             + ' data-unit="' + escHtml(row.UnitName || '') + '" data-purchase-price="' + parseFloat(row.PurchasePrice || 0) + '"'
-            + ' title="Stock In" style="font-size:var(--r2k-text-75);"><i class="bx bx-plus me-1"></i>In</button>'
+            + ' title="Stock In" style="font-size:var(--r2k-text-75);"><i class="ph ph-plus me-1"></i>In</button>'
             + '<button class="btn btn-sm btn-outline-danger invStockOutBtn px-2 py-1"'
             + ' data-uid="' + (row.ProductUID | 0) + '" data-name="' + escHtml(row.ItemName) + '"'
             + ' data-unit="' + escHtml(row.UnitName || '') + '" data-selling-price="' + parseFloat(row.SellingPrice || 0) + '"'
-            + ' title="Stock Out" style="font-size:var(--r2k-text-75);"><i class="bx bx-minus me-1"></i>Out</button>';
+            + ' title="Stock Out" style="font-size:var(--r2k-text-75);"><i class="ph ph-minus me-1"></i>Out</button>';
         if (parseInt(row.IsBrandApplicable || 0) === 1) {
             actHtml += '<button class="btn btn-icon btn-sm text-secondary invVariantStockBtn"'
                 + ' data-uid="' + (row.ProductUID | 0) + '" data-name="' + escHtml(row.ItemName) + '"'
-                + ' title="View Variant Stock"><i class="bx bx-layer"></i></button>';
+                + ' title="View Variant Stock"><i class="ph ph-stack"></i></button>';
         }
         actHtml += '<button class="btn btn-icon btn-sm text-primary invTimelineBtn"'
             + ' data-uid="' + (row.ProductUID | 0) + '" data-name="' + escHtml(row.ItemName) + '"'
-            + ' title="View History"><i class="bx bx-history"></i></button>'
+            + ' title="View History"><i class="ph ph-clock-counter-clockwise"></i></button>'
             + '</div>';
 
         html += '<tr>'
@@ -413,7 +413,7 @@ function invSubmitStockIn() {
             Swal.fire({ icon: 'error', text: 'Request failed. Please try again.' });
         },
         complete: function () {
-            $btn.prop('disabled', false).html('<i class="bx bx-plus me-1"></i>Add Quantity');
+            $btn.prop('disabled', false).html('<i class="ph ph-plus me-1"></i>Add Quantity');
         }
     });
 }
@@ -456,7 +456,7 @@ function invSubmitStockOut() {
             Swal.fire({ icon: 'error', text: 'Request failed. Please try again.' });
         },
         complete: function () {
-            $btn.prop('disabled', false).html('<i class="bx bx-minus me-1"></i>Remove Quantity');
+            $btn.prop('disabled', false).html('<i class="ph ph-minus me-1"></i>Remove Quantity');
         }
     });
 }
@@ -841,12 +841,12 @@ $(document).ready(function () {
             var tt = bootstrap.Tooltip.getInstance(this);
             if (tt) { tt.dispose(); new bootstrap.Tooltip(this); }
         });
-        $('.inv-sort-icon').removeClass('bx-sort-up bx-sort-down text-primary').addClass('bx-sort-alt-2');
+        $('.inv-sort-icon').removeClass('ph-arrow-up ph-arrow-down text-primary').addClass('ph-arrows-down-up');
         // Update active column
         if (_invFilter['SortBy']) {
-            var icon    = _invFilter['SortDir'] === 'ASC' ? 'bx-sort-up' : 'bx-sort-down';
+            var icon    = _invFilter['SortDir'] === 'ASC' ? 'ph-arrow-up' : 'ph-arrow-down';
             var tipText = _invFilter['SortDir'] === 'ASC' ? 'Click for descending order' : 'Click to remove sorting';
-            $('.inv-sort-icon[data-col="' + col + '"]').removeClass('bx-sort-alt-2').addClass(icon + ' text-primary');
+            $('.inv-sort-icon[data-col="' + col + '"]').removeClass('ph-arrows-down-up').addClass(icon + ' text-primary');
             $th.attr('data-bs-title', tipText);
             var tt = bootstrap.Tooltip.getInstance($th[0]);
             if (tt) { tt.dispose(); new bootstrap.Tooltip($th[0]); }

@@ -206,7 +206,7 @@
             '<td class="text-center">' +
               '<button type="button" class="btn btn-icon btn-sm text-danger ac-remove-btn p-0"' +
               ' title="Remove charge" data-charge-uid="' + uid + '">' +
-                '<i class="bx bx-trash fs-5"></i>' +
+                '<i class="ph ph-trash fs-5"></i>' +
               '</button>' +
             '</td>' +
           '</tr>';
@@ -267,7 +267,7 @@
         var $section = $('#additionalChargesSection');
         if ($section.is(':visible')) {
             $section.slideUp(200, function () {
-                $('#acToggleChevron').removeClass('bx-chevron-up').addClass('bx-chevron-down');
+                $('#acToggleChevron').removeClass('ph-caret-up').addClass('ph-caret-down');
             });
         }
     }
@@ -362,8 +362,8 @@
         $section.slideToggle(200, function () {
             var open = $section.is(':visible');
             $('#acToggleChevron')
-                .toggleClass('bx-chevron-up', open)
-                .toggleClass('bx-chevron-down', !open);
+                .toggleClass('ph-caret-up', open)
+                .toggleClass('ph-caret-down', !open);
         });
     });
 
@@ -403,7 +403,7 @@
         syncTableVisibility();
         if (!$('#additionalChargesSection').is(':visible')) {
             $('#additionalChargesSection').show();
-            $('#acToggleChevron').removeClass('bx-chevron-down').addClass('bx-chevron-up');
+            $('#acToggleChevron').removeClass('ph-caret-down').addClass('ph-caret-up');
         }
         var $newRow = $('#additionalChargesBody .ac-charge-row[data-charge-uid="' + charge.ChargeUID + '"]');
         populateRowTax($newRow, parseInt(defaultTaxUID || charge.DefaultTaxUID || 0, 10));
@@ -647,7 +647,7 @@
         syncTableVisibility();
         if (!$('#additionalChargesSection').is(':visible')) {
             $('#additionalChargesSection').show();
-            $('#acToggleChevron').removeClass('bx-chevron-down').addClass('bx-chevron-up');
+            $('#acToggleChevron').removeClass('ph-caret-down').addClass('ph-caret-up');
         }
     }
 

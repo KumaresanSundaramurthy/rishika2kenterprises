@@ -618,7 +618,7 @@ $defaultCycle = (($subscription->BillingCycle ?? 'Monthly') === 'Yearly') ? 'Yea
 
     <!-- Back to Login — fixed top-right -->
     <button type="button" class="sr-back" id="srBackBtn">
-        <i class="bx bx-arrow-back" style="font-size:14px;"></i> Back to Login
+        <i class="ph ph-arrow-left" style="font-size:14px;"></i> Back to Login
     </button>
 
     <!-- Header -->
@@ -750,17 +750,17 @@ $defaultCycle = (($subscription->BillingCycle ?? 'Monthly') === 'Yearly') ? 'Yea
             ?>
             <div class="sr-stats-row">
                 <div class="sr-stat-tile">
-                    <i class="bx bx-user sr-stat-icon"></i>
+                    <i class="ph ph-user sr-stat-icon"></i>
                     <span class="sr-stat-val"><?php echo $userVal; ?></span>
                     <span class="sr-stat-lbl">Users</span>
                 </div>
                 <div class="sr-stat-tile">
-                    <i class="bx bx-store sr-stat-icon"></i>
+                    <i class="ph ph-storefront sr-stat-icon"></i>
                     <span class="sr-stat-val"><?php echo $branchVal; ?></span>
                     <span class="sr-stat-lbl">Branches</span>
                 </div>
                 <div class="sr-stat-tile">
-                    <i class="bx bx-calendar-check sr-stat-icon"></i>
+                    <i class="ph ph-calendar-check sr-stat-icon"></i>
                     <span class="sr-stat-val"><?php echo $daysVal; ?></span>
                     <span class="sr-stat-lbl">Days</span>
                 </div>
@@ -784,7 +784,7 @@ $defaultCycle = (($subscription->BillingCycle ?? 'Monthly') === 'Yearly') ? 'Yea
 
             <?php if ($isCurrent): ?>
             <div class="sr-prev-plan-strip">
-                <i class="bx bx-history"></i> Your Previous Plan
+                <i class="ph ph-clock-counter-clockwise"></i> Your Previous Plan
             </div>
             <?php endif; ?>
 
@@ -913,34 +913,34 @@ function showPlanModal($btn) {
 
     if (type === 'downgrade') {
         /* ── Downgrade modal ───────────────────────────── */
-        $hero.attr('class', 'sr-modal-hero sr-modal-hero--warn').html('<i class="bx bx-error-alt"></i>');
+        $hero.attr('class', 'sr-modal-hero sr-modal-hero--warn').html('<i class="ph ph-warning"></i>');
         $title.text('Downgrading Your Plan');
         $lead.text('You are switching to a plan with lower limits. Some features and data may become restricted.');
 
         var items = [
             {
-                icon : 'bx bx-store',
+                icon : 'ph ph-storefront',
                 label: 'Branches',
                 from : _fmtLimit(_currentMaxBranches),
                 to   : _fmtLimit(newBranches),
                 note : 'Extra branches may become inaccessible.'
             },
             {
-                icon : 'bx bx-user',
+                icon : 'ph ph-user',
                 label: 'Users',
                 from : _fmtLimit(_currentMaxUsers),
                 to   : _fmtLimit(newUsers),
                 note : 'Extra team members may lose access.'
             },
             {
-                icon : 'bx bx-calendar-check',
+                icon : 'ph ph-calendar-check',
                 label: 'Duration',
                 from : _currentDurationDays + ' days',
                 to   : newDuration + ' days',
                 note : ''
             },
             {
-                icon : 'bx bx-lock-open',
+                icon : 'ph ph-lock-open',
                 label: 'Modules',
                 from : null,
                 to   : null,
@@ -973,15 +973,15 @@ function showPlanModal($btn) {
 
     } else {
         /* ── Upgrade modal (also covers free→paid first-time renewal) ── */
-        $hero.attr('class', 'sr-modal-hero sr-modal-hero--up').html('<i class="bx bx-rocket"></i>');
+        $hero.attr('class', 'sr-modal-hero sr-modal-hero--up').html('<i class="ph ph-rocket-launch"></i>');
         $title.text('Upgrading to ' + planName);
         $lead.text('Great choice! Here\'s what you\'ll get with your new plan:');
 
         var gainItems = [
-            { icon: 'bx bx-store',          text: 'Up to <b>' + _fmtLimit(newBranches) + '</b> branches' },
-            { icon: 'bx bx-user',            text: 'Up to <b>' + _fmtLimit(newUsers)   + '</b> users' },
-            { icon: 'bx bx-calendar-check',  text: '<b>' + newDuration + ' days</b> of access' },
-            { icon: 'bx bx-check-shield',    text: 'All modules unlocked for this plan' }
+            { icon: 'ph ph-storefront',    text: 'Up to <b>' + _fmtLimit(newBranches) + '</b> branches' },
+            { icon: 'ph ph-user',          text: 'Up to <b>' + _fmtLimit(newUsers)   + '</b> users' },
+            { icon: 'ph ph-calendar-check', text: '<b>' + newDuration + ' days</b> of access' },
+            { icon: 'ph ph-shield-check',  text: 'All modules unlocked for this plan' }
         ];
 
         $.each(gainItems, function(_, item) {

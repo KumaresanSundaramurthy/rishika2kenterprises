@@ -71,7 +71,7 @@
 
         if (!rows || rows.length === 0) {
             $tbody.html('<tr><td colspan="10">' +
-                '<div class="rpt-empty"><i class="bx bx-wallet-alt"></i>' +
+                '<div class="rpt-empty"><i class="ph ph-wallet"></i>' +
                 '<div class="rpt-empty-title">No expenses found</div>' +
                 '<div>Try adjusting the date range</div></div></td></tr>');
             $tfoot.addClass('d-none');

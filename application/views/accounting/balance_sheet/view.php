@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $this->load->view('common/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -6,13 +6,7 @@ $this->load->view('common/header'); ?>
         <?php $this->load->view('common/menu_view'); ?>
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => 'Balance Sheet',
-                    'pageDescription' => 'Assets, liabilities and equity at a point in time',
-                    'pageIcon'        => 'bx-equalizer',
-                    'pageIconBg'      => '#eff6ff',
-                    'pageIconColor'   => '#1d4ed8',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
 
                 <div class="container-xxl flex-grow-1">
 
@@ -35,12 +29,12 @@ $this->load->view('common/header'); ?>
                                 </div>
                                 <div class="col-md-auto">
                                     <button class="btn btn-primary btn-sm" id="bsLoadBtn">
-                                        <i class="bx bx-play me-1"></i>Load Balance Sheet
+                                        <i class="ph ph-play me-1"></i>Load Balance Sheet
                                     </button>
                                 </div>
                                 <div class="col-md-auto ms-auto">
                                     <button class="btn btn-outline-secondary btn-sm d-none" id="bsPrintBtn">
-                                        <i class="bx bx-printer me-1"></i>Print
+                                        <i class="ph ph-printer me-1"></i>Print
                                     </button>
                                 </div>
                             </div>
@@ -53,7 +47,7 @@ $this->load->view('common/header'); ?>
                             <div class="card h-100">
                                 <div class="card-body p-3 d-flex align-items-center gap-3">
                                     <div class="pl-sum-icon" style="background:#eff6ff;">
-                                        <i class="bx bx-building fs-4" style="color:#1d4ed8;"></i>
+                                        <i class="ph ph-buildings fs-4" style="color:#1d4ed8;"></i>
                                     </div>
                                     <div>
                                         <div class="text-muted" style="font-size:var(--r2k-text-75);">Total Assets</div>
@@ -66,7 +60,7 @@ $this->load->view('common/header'); ?>
                             <div class="card h-100">
                                 <div class="card-body p-3 d-flex align-items-center gap-3">
                                     <div class="pl-sum-icon" style="background:#fff7ed;">
-                                        <i class="bx bx-receipt fs-4" style="color:#9a3412;"></i>
+                                        <i class="ph ph-receipt fs-4" style="color:#9a3412;"></i>
                                     </div>
                                     <div>
                                         <div class="text-muted" style="font-size:var(--r2k-text-75);">Total Liabilities</div>
@@ -79,7 +73,7 @@ $this->load->view('common/header'); ?>
                             <div class="card h-100">
                                 <div class="card-body p-3 d-flex align-items-center gap-3">
                                     <div class="pl-sum-icon" id="bsSumNetIcon" style="background:#dcfce7;">
-                                        <i class="bx bx-money fs-4" id="bsSumNetIco" style="color:#16a34a;"></i>
+                                        <i class="ph ph-money fs-4" id="bsSumNetIco" style="color:#16a34a;"></i>
                                     </div>
                                     <div>
                                         <div class="text-muted" style="font-size:var(--r2k-text-75);" id="bsSumNetLabel">Net Profit</div>
@@ -100,7 +94,7 @@ $this->load->view('common/header'); ?>
                     <div class="card">
                         <div class="card-body p-0" id="bsStatementArea">
                             <div class="d-flex flex-column align-items-center py-5 text-muted" id="bsEmptyState">
-                                <i class="bx bx-equalizer fs-1 mb-2" style="color:#ccc;"></i>
+                                <i class="ph ph-sliders fs-1 mb-2" style="color:#ccc;"></i>
                                 <span style="font-size:var(--r2k-text-90);">Select dates and click Load Balance Sheet</span>
                             </div>
                         </div>
@@ -247,8 +241,8 @@ $this->load->view('common/header'); ?>
         /* Balance check */
         html += '<div class="mt-3 py-3 px-4 rounded ' + (balanced ? 'bs-balanced' : 'bs-unbalanced') + '">'
             + (balanced
-                ? '<i class="bx bx-check-circle me-2"></i><strong>BALANCED</strong> — Total Assets equals Total Liabilities + Net Profit'
-                : '<i class="bx bx-error me-2"></i><strong>UNBALANCED</strong> — Difference of ' + _fmt(diff) + '. Check if all transactions are posted through this system.')
+                ? '<i class="ph ph-check-circle me-2"></i><strong>BALANCED</strong> — Total Assets equals Total Liabilities + Net Profit'
+                : '<i class="ph ph-warning me-2"></i><strong>UNBALANCED</strong> — Difference of ' + _fmt(diff) + '. Check if all transactions are posted through this system.')
             + '</div></div>';
 
         return html;
@@ -290,7 +284,7 @@ $this->load->view('common/header'); ?>
                 $('#bsPrintBtn').removeClass('d-none');
             },
             complete: function () {
-                $btn.prop('disabled', false).html('<i class="bx bx-play me-1"></i>Load Balance Sheet');
+                $btn.prop('disabled', false).html('<i class="ph ph-play me-1"></i>Load Balance Sheet');
                 ajaxLoading(0);
             }
         });

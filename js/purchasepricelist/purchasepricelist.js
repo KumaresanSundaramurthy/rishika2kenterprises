@@ -73,7 +73,7 @@
         if (!rows || !rows.length) {
             return '<tr><td colspan="10" class="py-5 text-muted">'
                 + '<div class="text-center">'
-                + '<i class="bx bx-purchase-tag fs-3 mb-2 d-block"></i>'
+                + '<i class="ph ph-tag fs-3 mb-2 d-block"></i>'
                 + 'No purchase price records found.'
                 + '</div></td></tr>';
         }

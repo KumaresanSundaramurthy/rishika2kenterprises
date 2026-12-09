@@ -4,6 +4,10 @@
    No inline styles. All custom CSS lives here.
    ============================================================================= */
 
+/* Phosphor icon spin animation */
+@keyframes ph-spin-anim { to { transform: rotate(360deg); } }
+.ph-spin { display: inline-block; animation: ph-spin-anim 1s linear infinite; }
+
 /* ── Product section — search toolbar, table header & footer ─────────────── */
 
 /* Search toolbar row (Select Category / Search product / Qty / Add to Bill) */
@@ -1052,12 +1056,12 @@ input[type="number"] {
     width: 100%;
     box-sizing: border-box;
 }
-.trans-addr-warn .bx-info-circle {
+.trans-addr-warn .ph-info {
     color: #f59e0b;
     font-size: .9rem;
     flex-shrink: 0;
 }
-.trans-addr-warn span .bx {
+.trans-addr-warn span .ph-note-pencil {
     font-size: .85rem;
     vertical-align: middle;
     color: #7a5100;

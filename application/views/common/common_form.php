@@ -27,7 +27,7 @@
                 <div class="vtm-banner-inner">
                     <div class="vtm-banner-left">
                         <div class="vtm-banner-icon">
-                            <i class="bx bx-lock-alt"></i>
+                            <i class="ph ph-lock-simple"></i>
                         </div>
                         <div>
                             <div class="vtm-doc-number">Change Password</div>
@@ -36,7 +36,7 @@
                     </div>
                     <div class="vtm-banner-right">
                         <button type="button" class="vtm-close-btn" data-bs-dismiss="modal" aria-label="Close">
-                            <i class="bx bx-x"></i>
+                            <i class="ph ph-x"></i>
                         </button>
                     </div>
                 </div>
@@ -68,11 +68,11 @@
                         </div>
                         <div class="cp-strength-lbl" id="cpStrengthLbl"></div>
                         <ul class="cp-criteria" id="cpCriteria" hidden>
-                            <li class="cp-crit" id="cpCritLen"><i class="bx bx-minus"></i>Min 8 characters, max 64</li>
-                            <li class="cp-crit" id="cpCritUpper"><i class="bx bx-minus"></i>At least 1 uppercase letter (A–Z)</li>
-                            <li class="cp-crit" id="cpCritLower"><i class="bx bx-minus"></i>At least 1 lowercase letter (a–z)</li>
-                            <li class="cp-crit" id="cpCritNum"><i class="bx bx-minus"></i>At least 1 number (0–9)</li>
-                            <li class="cp-crit" id="cpCritSpecial"><i class="bx bx-minus"></i>At least 1 special character (!&nbsp;@&nbsp;#&nbsp;$&nbsp;%&nbsp;^&nbsp;&amp;&nbsp;*)</li>
+                            <li class="cp-crit" id="cpCritLen"><i class="ph ph-minus"></i>Min 8 characters, max 64</li>
+                            <li class="cp-crit" id="cpCritUpper"><i class="ph ph-minus"></i>At least 1 uppercase letter (A–Z)</li>
+                            <li class="cp-crit" id="cpCritLower"><i class="ph ph-minus"></i>At least 1 lowercase letter (a–z)</li>
+                            <li class="cp-crit" id="cpCritNum"><i class="ph ph-minus"></i>At least 1 number (0–9)</li>
+                            <li class="cp-crit" id="cpCritSpecial"><i class="ph ph-minus"></i>At least 1 special character (!&nbsp;@&nbsp;#&nbsp;$&nbsp;%&nbsp;^&nbsp;&amp;&nbsp;*)</li>
                         </ul>
                     </div>
                 </div>
@@ -119,11 +119,11 @@ $(function () {
         var $el = $('#' + id);
         if (!$el.length) return;
         if (pass === null) {
-            $el.attr('class', 'cp-crit').find('i').attr('class', 'bx bx-minus');
+            $el.attr('class', 'cp-crit').find('i').attr('class', 'ph ph-minus');
         } else if (pass) {
-            $el.attr('class', 'cp-crit cp-pass').find('i').attr('class', 'bx bx-check');
+            $el.attr('class', 'cp-crit cp-pass').find('i').attr('class', 'ph ph-check');
         } else {
-            $el.attr('class', 'cp-crit cp-fail').find('i').attr('class', 'bx bx-x');
+            $el.attr('class', 'cp-crit cp-fail').find('i').attr('class', 'ph ph-x');
         }
     }
 
@@ -179,9 +179,9 @@ $(function () {
         var cf = $cfInp.val();
         if (!cf) { $matchEl.text('').attr('class', 'cp-match'); return; }
         if (pw === cf) {
-            $matchEl.attr('class', 'cp-match cp-ok').html('<i class="bx bx-check"></i> Passwords match');
+            $matchEl.attr('class', 'cp-match cp-ok').html('<i class="ph ph-check"></i> Passwords match');
         } else {
-            $matchEl.attr('class', 'cp-match cp-err').html('<i class="bx bx-x"></i> Passwords do not match');
+            $matchEl.attr('class', 'cp-match cp-err').html('<i class="ph ph-x"></i> Passwords do not match');
         }
     }
 
@@ -226,7 +226,7 @@ $(function () {
 
             <div class="modal-body text-center py-5 mb-5">
                 <div class="text-primary mb-3">
-                    <i class="bx bx-select-multiple bx-lg"></i>
+                    <i class="ph ph-list-checks" style="font-size:3rem;"></i>
                 </div>
                 <h4 class="mb-3">Bulk Selection</h4>
                 <p class="mb-4 px-3">
@@ -235,13 +235,13 @@ $(function () {
 
                 <div class="d-grid gap-2 col-10 mx-auto">
                     <button type="button" class="btn btn-outline-primary btn-lg" id="selectThisPageBtn">
-                        <i class="bx bx-grid-small me-2"></i> This Page Only
+                        <i class="ph ph-grid-nine me-2"></i> This Page Only
                     </button>
                     <button type="button" class="btn btn-primary btn-lg" id="selectAllPagesBtn">
-                        <i class="bx bx-layer me-2"></i> All Pages
+                        <i class="ph ph-stack me-2"></i> All Pages
                     </button>
                     <button type="button" class="btn btn-outline-danger btn-lg" id="clearSelectAllClose">
-                        <i class="bx bx-reset me-2"></i> Clear & Close
+                        <i class="ph ph-arrows-clockwise me-2"></i> Clear & Close
                     </button>
                 </div>
             </div>
@@ -261,7 +261,7 @@ $(function () {
 
             <div class="modal-body text-center py-5">
                 <div class="text-danger mb-3">
-                    <i class="bx bx-unlink bx-lg"></i>
+                    <i class="ph ph-link-break" style="font-size:3rem;"></i>
                 </div>
                 <h4 class="mb-3">Cancel Bulk Selection</h4>
                 <p class="mb-4 px-3">
@@ -269,10 +269,10 @@ $(function () {
                 </p>
                 <div class="d-grid gap-2 col-10 mx-auto">
                     <button type="button" class="btn btn-outline-primary btn-lg" id="unselectThisPageBtn">
-                        <i class="bx bx-grid-small me-2"></i> This Page Only
+                        <i class="ph ph-grid-nine me-2"></i> This Page Only
                     </button>
                     <button type="button" class="btn btn-primary btn-lg" id="unselectAllPagesBtn">
-                        <i class="bx bx-layer me-2"></i> All Pages
+                        <i class="ph ph-stack me-2"></i> All Pages
                     </button>
                 </div>
             </div>
@@ -295,7 +295,7 @@ $(function () {
 
             <div class="modal-body text-center py-5">
                 <div class="text-danger mb-3">
-                    <i class="bx bx-unlink bx-lg"></i>
+                    <i class="ph ph-link-break" style="font-size:3rem;"></i>
                 </div>
                 <h4 class="mb-3">Export Bulk Selection</h4>
                 <p class="mb-4 px-3">
@@ -303,16 +303,16 @@ $(function () {
                 </p>
                 <div class="d-grid gap-2 col-10 mx-auto">
                     <button type="button" class="btn btn-outline-warning btn-lg" id="exportSelectedItemsBtn">
-                        <i class="bx bx-check-square me-2"></i> Selected Items Only
+                        <i class="ph ph-check-square me-2"></i> Selected Items Only
                     </button>
                     <button type="button" class="btn btn-outline-primary btn-lg" id="exportThisPageBtn">
-                        <i class="bx bx-grid-small me-2"></i> This Page Only
+                        <i class="ph ph-grid-nine me-2"></i> This Page Only
                     </button>
                     <button type="button" class="btn btn-outline-success btn-lg" id="exportAllPagesBtn">
-                        <i class="bx bx-layer me-2"></i> All Pages
+                        <i class="ph ph-stack me-2"></i> All Pages
                     </button>
                     <button type="button" class="btn btn-outline-danger btn-lg" id="clearExportClose">
-                        <i class="bx bx-reset me-2"></i> Clear & Close
+                        <i class="ph ph-arrows-clockwise me-2"></i> Clear & Close
                     </button>
                 </div>
             </div>

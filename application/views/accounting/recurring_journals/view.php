@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $this->load->view('common/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -6,39 +6,33 @@ $this->load->view('common/header'); ?>
         <?php $this->load->view('common/menu_view'); ?>
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => 'Recurring Journals',
-                    'pageDescription' => 'Automate journal entries on a defined schedule',
-                    'pageIcon'        => 'bx-repeat',
-                    'pageIconBg'      => '#e0f2fe',
-                    'pageIconColor'   => '#0284c7',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
 
                 <!-- ── Stats Strip ──────────────────────────────────────────── -->
                 <div class="apex-stats-strip">
                     <a href="javascript:void(0);" class="apex-stat-item rj-stat-filter active" data-filter="All" style="--stat-color:#0284c7">
-                        <div class="apex-stat-icon" style="background:#e0f2fe"><i class="bx bx-repeat" style="color:#0284c7"></i></div>
+                        <div class="apex-stat-icon" style="background:#e0f2fe"><i class="ph ph-repeat" style="color:#0284c7"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">All Journals</div>
                             <div class="apex-stat-bottom"><span class="apex-stat-count rj-s-total">0</span></div>
                         </div>
                     </a>
                     <a href="javascript:void(0);" class="apex-stat-item rj-stat-filter" data-filter="Active" style="--stat-color:#10b981">
-                        <div class="apex-stat-icon" style="background:#dcfce7"><i class="bx bx-check-circle" style="color:#10b981"></i></div>
+                        <div class="apex-stat-icon" style="background:#dcfce7"><i class="ph ph-check-circle" style="color:#10b981"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Active</div>
                             <div class="apex-stat-bottom"><span class="apex-stat-count rj-s-active">0</span></div>
                         </div>
                     </a>
                     <a href="javascript:void(0);" class="apex-stat-item rj-stat-filter" data-filter="Due" style="--stat-color:#f59e0b">
-                        <div class="apex-stat-icon" style="background:#fef3c7"><i class="bx bx-bell" style="color:#f59e0b"></i></div>
+                        <div class="apex-stat-icon" style="background:#fef3c7"><i class="ph ph-bell" style="color:#f59e0b"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Due / Overdue</div>
                             <div class="apex-stat-bottom"><span class="apex-stat-count rj-s-due">0</span></div>
                         </div>
                     </a>
                     <a href="javascript:void(0);" class="apex-stat-item rj-stat-filter" data-filter="Paused" style="--stat-color:#64748b">
-                        <div class="apex-stat-icon" style="background:#f1f5f9"><i class="bx bx-pause-circle" style="color:#64748b"></i></div>
+                        <div class="apex-stat-icon" style="background:#f1f5f9"><i class="ph ph-pause-circle" style="color:#64748b"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Paused</div>
                             <div class="apex-stat-bottom"><span class="apex-stat-count rj-s-paused">0</span></div>
@@ -52,17 +46,17 @@ $this->load->view('common/header'); ?>
                         <!-- Filter Row -->
                         <div class="apex-filter-row">
                             <div class="r2k-search-wrap">
-                                <i class="bx bx-search r2k-si"></i>
+                                <i class="ph ph-magnifying-glass r2k-si"></i>
                                 <input type="text" id="rjSearch" placeholder="Search by title or narration...">
-                                <i class="bx bx-x r2k-clear d-none" id="rjSearchClear"></i>
+                                <i class="ph ph-x r2k-clear d-none" id="rjSearchClear"></i>
                             </div>
                             <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" class="apex-icon-btn" id="rjRefresh" title="Refresh"><i class="bx bx-refresh"></i></a>
+                            <a href="javascript:void(0);" class="apex-icon-btn" id="rjRefresh" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
                             <button class="btn btn-sm btn-outline-warning" id="rjPostAllBtn">
-                                <i class="bx bx-play-circle me-1"></i>Post All Due
+                                <i class="ph ph-play-circle me-1"></i>Post All Due
                             </button>
                             <button class="btn btn-primary btn-sm" id="rjNewBtn">
-                                <i class="bx bx-plus me-1"></i>New Recurring Journal
+                                <i class="ph ph-plus me-1"></i>New Recurring Journal
                             </button>
                         </div>
 
@@ -102,7 +96,7 @@ $this->load->view('common/header'); ?>
         <div class="modal-content">
             <div class="modal-header vtm-banner" style="background:linear-gradient(135deg,#0284c7,#0ea5e9);">
                 <div class="d-flex align-items-center gap-2">
-                    <i class="bx bx-repeat fs-4 text-white"></i>
+                    <i class="ph ph-repeat fs-4 text-white"></i>
                     <span class="fw-semibold text-white" id="rjModalTitle">New Recurring Journal</span>
                 </div>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
@@ -144,7 +138,7 @@ $this->load->view('common/header'); ?>
                 <div class="d-flex align-items-center justify-content-between mb-2">
                     <span class="fw-semibold" style="font-size:var(--r2k-text-85);">Journal Lines</span>
                     <button type="button" class="btn btn-sm btn-outline-primary" id="rjAddRowBtn">
-                        <i class="bx bx-plus me-1"></i>Add Line
+                        <i class="ph ph-plus me-1"></i>Add Line
                     </button>
                 </div>
                 <div class="table-responsive mb-3">
@@ -176,7 +170,7 @@ $this->load->view('common/header'); ?>
             <div class="modal-footer">
                 <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
                 <button type="button" class="btn btn-primary" id="rjSaveBtn">
-                    <i class="bx bx-save me-1"></i>Save
+                    <i class="ph ph-floppy-disk me-1"></i>Save
                 </button>
             </div>
         </div>
@@ -220,7 +214,7 @@ $this->load->view('common/header'); ?>
         if (!rows || !rows.length) {
             return '<tr class=”r2k-empty-row”><td colspan=”8”>' +
                 '<div class=”r2k-list-empty”><div class=”r2k-list-empty-inner”>' +
-                '<div class=”r2k-empty-icon icon-secondary”><i class=”bx bx-refresh”></i></div>' +
+                '<div class=”r2k-empty-icon icon-secondary”><i class=”ph ph-arrows-clockwise”></i></div>' +
                 '<div class=”r2k-empty-title”>No recurring journals</div>' +
                 '<div class=”r2k-empty-sub”>Schedule recurring journal entries to automate periodic financial transactions.</div>' +
                 '</div></div></td></tr>';
@@ -265,15 +259,15 @@ $this->load->view('common/header'); ?>
             html += '<td><span class=”badge ' + sCls + '” style=”font-size:var(--r2k-text-70);”>' + status + '</span></td>';
             html += '<td class=”text-center”><div class=”d-flex align-items-center justify-content-center gap-1”>';
             if (isDue) {
-                html += '<button class=”btn btn-icon btn-sm text-warning rj-post-btn” data-uid=”' + uid + '” data-title=”' + _esc(row.Title || '') + '” title=”Post Now”><i class=”bx bx-play-circle”></i></button>';
+                html += '<button class=”btn btn-icon btn-sm text-warning rj-post-btn” data-uid=”' + uid + '” data-title=”' + _esc(row.Title || '') + '” title=”Post Now”><i class=”ph ph-play-circle”></i></button>';
             }
-            html += '<button class=”btn btn-icon btn-sm text-primary rj-edit-btn” data-uid=”' + uid + '” title=”Edit”><i class=”bx bx-edit”></i></button>';
+            html += '<button class=”btn btn-icon btn-sm text-primary rj-edit-btn” data-uid=”' + uid + '” title=”Edit”><i class=”ph ph-note-pencil”></i></button>';
             if (isActive) {
-                html += '<button class=”btn btn-icon btn-sm text-warning rj-toggle-btn” data-uid=”' + uid + '” data-active=”1” title=”Pause”><i class=”bx bx-pause-circle”></i></button>';
+                html += '<button class=”btn btn-icon btn-sm text-warning rj-toggle-btn” data-uid=”' + uid + '” data-active=”1” title=”Pause”><i class=”ph ph-pause-circle”></i></button>';
             } else {
-                html += '<button class=”btn btn-icon btn-sm text-success rj-toggle-btn” data-uid=”' + uid + '” data-active=”0” title=”Resume”><i class=”bx bx-play-circle”></i></button>';
+                html += '<button class=”btn btn-icon btn-sm text-success rj-toggle-btn” data-uid=”' + uid + '” data-active=”0” title=”Resume”><i class=”ph ph-play-circle”></i></button>';
             }
-            html += '<button class=”btn btn-icon btn-sm text-danger rj-delete-btn” data-uid=”' + uid + '” data-title=”' + _esc(row.Title || '') + '” title=”Delete”><i class=”bx bx-trash-alt”></i></button>';
+            html += '<button class=”btn btn-icon btn-sm text-danger rj-delete-btn” data-uid=”' + uid + '” data-title=”' + _esc(row.Title || '') + '” title=”Delete”><i class=”ph ph-trash”></i></button>';
             html += '</div></td></tr>';
         });
         return html;
@@ -356,7 +350,7 @@ $this->load->view('common/header'); ?>
             '<td><input type=”number” class=”form-control form-control-sm rj-dr” min=”0” step=”0.01” placeholder=”0.00” data-idx=”' + idx + '”></td>' +
             '<td><input type=”number” class=”form-control form-control-sm rj-cr” min=”0” step=”0.01” placeholder=”0.00” data-idx=”' + idx + '”></td>' +
             '<td><input type=”text” class=”form-control form-control-sm rj-part” placeholder=”Particulars (optional)” data-idx=”' + idx + '”></td>' +
-            '<td class=”text-center”><button type=”button” class=”btn btn-icon btn-sm text-danger rj-remove-row” data-idx=”' + idx + '” title=”Remove”><i class=”bx bx-minus-circle”></i></button></td>' +
+            '<td class=”text-center”><button type=”button” class=”btn btn-icon btn-sm text-danger rj-remove-row” data-idx=”' + idx + '” title=”Remove”><i class=”ph ph-minus-circle”></i></button></td>' +
         '</tr>';
     }
 
@@ -547,14 +541,14 @@ $this->load->view('common/header'); ?>
             data:     payload,
             dataType: 'json',
             success: function (d) {
-                $btn.prop('disabled', false).html('<i class=”bx bx-save me-1”></i>Save');
+                $btn.prop('disabled', false).html('<i class=”ph ph-floppy-disk me-1”></i>Save');
                 if (d.Error) { showAlertMessageSwal('error', '', d.Message); return; }
                 $('#recurJournalModal').modal('hide');
                 Swal.fire({ icon: 'success', title: d.Message, timer: 1800, showConfirmButton: false })
                     .then(function () { _rjLoad(1); });
             },
             error: function () {
-                $btn.prop('disabled', false).html('<i class=”bx bx-save me-1”></i>Save');
+                $btn.prop('disabled', false).html('<i class=”ph ph-floppy-disk me-1”></i>Save');
                 showToastNotification('Request failed.', 'error');
             }
         });

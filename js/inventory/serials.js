@@ -64,10 +64,10 @@
     // ── Row generator ─────────────────────────────────────────────────────────
 
     var SN_STATUS_CONFIG = {
-        Available: { label: 'Available', cls: 'bg-label-success', icon: 'bx-check-circle' },
-        Sold     : { label: 'Sold',      cls: 'bg-label-primary', icon: 'bx-shopping-bag' },
-        Returned : { label: 'Returned',  cls: 'bg-label-info',    icon: 'bx-undo'         },
-        Damaged  : { label: 'Damaged',   cls: 'bg-label-danger',  icon: 'bx-error-circle' },
+        Available: { label: 'Available', cls: 'bg-label-success', icon: 'ph-check-circle' },
+        Sold     : { label: 'Sold',      cls: 'bg-label-primary', icon: 'ph-shopping-bag' },
+        Returned : { label: 'Returned',  cls: 'bg-label-info',    icon: 'ph-arrow-counter-clockwise' },
+        Damaged  : { label: 'Damaged',   cls: 'bg-label-danger',  icon: 'ph-warning-circle' },
     };
 
     /**
@@ -78,7 +78,7 @@
     function _generateSerialsHtml(rows, serialStart) {
         if (!rows || !rows.length) {
             return '<tr><td colspan="8"><div class="d-flex flex-column align-items-center justify-content-center py-5 text-muted">'
-                + '<i class="bx bx-barcode" style="font-size:2.5rem;opacity:.3;margin-bottom:8px;"></i>'
+                + '<i class="ph ph-barcode" style="font-size:2.5rem;opacity:.3;margin-bottom:8px;"></i>'
                 + '<div style="font-size:var(--r2k-text-85);font-weight:600;color:#64748b;">No serial numbers found</div>'
                 + '<div style="font-size:var(--r2k-text-75);margin-top:4px;">Add a serial number using the + Add Serial button above.</div>'
                 + '</div></td></tr>';
@@ -93,7 +93,7 @@
             sno++;
             var uid     = parseInt(row.SerialUID, 10);
             var status  = row.Status || 'Available';
-            var cfg     = SN_STATUS_CONFIG[status] || { label: status, cls: 'bg-label-secondary', icon: 'bx-circle' };
+            var cfg     = SN_STATUS_CONFIG[status] || { label: status, cls: 'bg-label-secondary', icon: 'ph-circle' };
             var isManual = row.SourceType === 'Manual';
             var canEdit  = status === 'Available' || status === 'Damaged';
 
@@ -111,39 +111,39 @@
             }
 
             var snCell = '<div class="fw-semibold" style="font-size:var(--r2k-text-88);font-family:monospace;letter-spacing:.03em;">' + _esc(row.SerialNumber) + '</div>';
-            if (row.Notes) snCell += '<div class="text-muted" style="font-size:var(--r2k-text-sm);margin-top:2px;"><i class="bx bx-note me-1"></i>' + _esc(row.Notes) + '</div>';
+            if (row.Notes) snCell += '<div class="text-muted" style="font-size:var(--r2k-text-sm);margin-top:2px;"><i class="ph ph-note me-1"></i>' + _esc(row.Notes) + '</div>';
 
             var prodCell = '<div class="fw-medium" style="font-size:.83rem;">' + _esc(row.ItemName) + '</div>';
             if (row.PartNumber) prodCell += '<div class="text-muted" style="font-size:var(--r2k-text-70);">Part# ' + _esc(row.PartNumber) + '</div>';
 
-            var statusCell = '<span class="badge ' + cfg.cls + '" style="font-size:var(--r2k-text-70);"><i class="bx ' + cfg.icon + ' me-1"></i>' + cfg.label + '</span>';
+            var statusCell = '<span class="badge ' + cfg.cls + '" style="font-size:var(--r2k-text-70);"><i class="ph ' + cfg.icon + ' me-1"></i>' + cfg.label + '</span>';
 
             var sourceCell;
             if (isManual) {
-                sourceCell = '<span class="badge bg-label-secondary" style="font-size:var(--r2k-text-70);"><i class="bx bx-pencil me-1"></i>Manual</span>';
+                sourceCell = '<span class="badge bg-label-secondary" style="font-size:var(--r2k-text-70);"><i class="ph ph-pencil me-1"></i>Manual</span>';
             } else {
-                sourceCell = '<span class="badge bg-label-success" style="font-size:var(--r2k-text-70);"><i class="bx bx-shopping-bag me-1"></i>Purchase</span>';
+                sourceCell = '<span class="badge bg-label-success" style="font-size:var(--r2k-text-70);"><i class="ph ph-shopping-bag me-1"></i>Purchase</span>';
                 if (row.PurchaseTransNo) sourceCell += '<div class="text-muted" style="font-size:var(--r2k-text-70);margin-top:2px;">' + _esc(row.PurchaseTransNo) + '</div>';
             }
 
             var txCell;
             if (row.SaleTransNo) {
-                txCell = '<span class="text-danger" style="font-size:var(--r2k-text-78);font-weight:600;"><i class="bx bx-receipt me-1"></i>' + _esc(row.SaleTransNo) + '</span>';
+                txCell = '<span class="text-danger" style="font-size:var(--r2k-text-78);font-weight:600;"><i class="ph ph-receipt me-1"></i>' + _esc(row.SaleTransNo) + '</span>';
             } else if (row.ReturnTransNo) {
-                txCell = '<span class="text-info" style="font-size:var(--r2k-text-78);font-weight:600;"><i class="bx bx-undo me-1"></i>' + _esc(row.ReturnTransNo) + '</span>';
+                txCell = '<span class="text-info" style="font-size:var(--r2k-text-78);font-weight:600;"><i class="ph ph-arrow-counter-clockwise me-1"></i>' + _esc(row.ReturnTransNo) + '</span>';
             } else {
                 txCell = '<span class="text-muted">—</span>';
             }
 
             var dateCell = '<div style="font-size:var(--r2k-text-78);">' + createdDate + '</div>';
-            if (createdTime) dateCell += '<div class="text-muted" style="font-size:var(--r2k-text-sm);margin-top:1px;"><i class="bx bx-time-five me-1" style="font-size:var(--r2k-text-70);"></i>' + createdTime + '</div>';
+            if (createdTime) dateCell += '<div class="text-muted" style="font-size:var(--r2k-text-sm);margin-top:1px;"><i class="ph ph-clock me-1" style="font-size:var(--r2k-text-70);"></i>' + createdTime + '</div>';
 
             var actCell;
             if (canEdit) {
-                actCell = '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bx bx-dots-vertical-rounded fs-5"></i></button>'
+                actCell = '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-dots-three-vertical fs-5"></i></button>'
                     + '<ul class="dropdown-menu dropdown-menu-end r2k-action-menu">';
-                if (status === 'Available') actCell += '<li><button class="dropdown-item sn-mark-damaged" data-uid="' + uid + '" data-status="Damaged"><i class="bx bx-error-circle me-2 text-danger"></i>Mark Damaged</button></li>';
-                if (status === 'Damaged')   actCell += '<li><button class="dropdown-item sn-mark-available" data-uid="' + uid + '" data-status="Available"><i class="bx bx-check-circle me-2 text-success"></i>Mark Available</button></li>';
+                if (status === 'Available') actCell += '<li><button class="dropdown-item sn-mark-damaged" data-uid="' + uid + '" data-status="Damaged"><i class="ph ph-warning-circle me-2 text-danger"></i>Mark Damaged</button></li>';
+                if (status === 'Damaged')   actCell += '<li><button class="dropdown-item sn-mark-available" data-uid="' + uid + '" data-status="Available"><i class="ph ph-check-circle me-2 text-success"></i>Mark Available</button></li>';
                 actCell += '</ul></div>';
             } else {
                 actCell = '<span class="text-muted" style="font-size:var(--r2k-text-75);">—</span>';

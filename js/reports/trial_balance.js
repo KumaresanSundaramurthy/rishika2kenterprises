@@ -79,7 +79,7 @@
 
         if (!rows.length) {
             $tbody.html('<tr><td colspan="9"><div class="rpt-empty">'
-                + '<i class="bx bx-transfer-alt"></i>'
+                + '<i class="ph ph-arrows-left-right"></i>'
                 + '<div class="rpt-empty-title">No data for this period</div>'
                 + '<div>No ledger accounts with activity in this date range</div>'
                 + '</div></td></tr>');
@@ -148,8 +148,8 @@
         $('#tbFooterDr').text(_fmt(grandCloseDr));
         $('#tbFooterCr').text(_fmt(grandCloseCr));
         $('#tbFooterBalanced').html(isBalanced
-            ? '<span class="tb-balanced-ok"><i class="bx bx-check"></i>Balanced</span>'
-            : '<span class="tb-balanced-off"><i class="bx bx-x"></i>Difference: ' + _fmt(Math.abs(grandCloseDr - grandCloseCr)) + '</span>');
+            ? '<span class="tb-balanced-ok"><i class="ph ph-check"></i>Balanced</span>'
+            : '<span class="tb-balanced-off"><i class="ph ph-x"></i>Difference: ' + _fmt(Math.abs(grandCloseDr - grandCloseCr)) + '</span>');
         $footer.removeClass('d-none');
 
         _updateStats(rows.length, grandCloseDr, grandCloseCr, isBalanced);
@@ -167,8 +167,8 @@
         $('#tbStatDebit').text(_fmt(totalDr));
         $('#tbStatCredit').text(_fmt(totalCr));
         $('#tbStatBalanced').html(balanced
-            ? '<span class="tb-balanced-ok"><i class="bx bx-check"></i>Yes</span>'
-            : '<span class="tb-balanced-off"><i class="bx bx-x"></i>No</span>');
+            ? '<span class="tb-balanced-ok"><i class="ph ph-check"></i>Yes</span>'
+            : '<span class="tb-balanced-off"><i class="ph ph-x"></i>No</span>');
     }
 
     /** Fetch data from server and render. */

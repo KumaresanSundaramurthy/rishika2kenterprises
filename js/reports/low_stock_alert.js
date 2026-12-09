@@ -27,12 +27,12 @@
      */
     function _severityBadge(available, threshold) {
         if (available <= 0) {
-            return '<span class="ls-severity-badge ls-sev-out"><i class="bx bx-x-circle"></i>Out of Stock</span>';
+            return '<span class="ls-severity-badge ls-sev-out"><i class="ph ph-x-circle"></i>Out of Stock</span>';
         }
         if (available <= threshold * 0.5) {
-            return '<span class="ls-severity-badge ls-sev-critical"><i class="bx bx-alarm-exclamation"></i>Critical</span>';
+            return '<span class="ls-severity-badge ls-sev-critical"><i class="ph ph-warning"></i>Critical</span>';
         }
-        return '<span class="ls-severity-badge ls-sev-low"><i class="bx bx-time"></i>Low</span>';
+        return '<span class="ls-severity-badge ls-sev-low"><i class="ph ph-clock"></i>Low</span>';
     }
 
     /**
@@ -55,7 +55,7 @@
         var $footer = $('#lsTblFooter');
 
         if (!rows || rows.length === 0) {
-            $tbody.html('<tr><td colspan="9"><div class="rpt-empty"><i class="bx bx-check-circle" style="color:#16a34a"></i><div class="rpt-empty-title">All products are well stocked</div><div style="font-size:var(--r2k-text-82)">No items below their minimum threshold</div></div></td></tr>');
+            $tbody.html('<tr><td colspan="9"><div class="rpt-empty"><i class="ph ph-check-circle" style="color:#16a34a"></i><div class="rpt-empty-title">All products are well stocked</div><div style="font-size:var(--r2k-text-82)">No items below their minimum threshold</div></div></td></tr>');
             $footer.addClass('d-none');
             _updateStats(0, 0, 0, 0);
             return;

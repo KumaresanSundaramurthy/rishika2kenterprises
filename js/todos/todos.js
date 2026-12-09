@@ -1,4 +1,4 @@
-/* global $, Swal, flatpickr, CsrfName, CsrfToken, _todoMyUID, _todoInitStats, ajaxLoading, global_base_url, global_services_url, JwtData, RowLimit */
+﻿/* global $, Swal, flatpickr, CsrfName, CsrfToken, _todoMyUID, _todoInitStats, ajaxLoading, global_base_url, global_services_url, JwtData, RowLimit */
 (function () {
     'use strict';
 
@@ -97,8 +97,8 @@
         var d      = new Date(dueDate);
         var fmt    = d.getDate() + ' ' + mon[d.getMonth()] + ' ' + d.getFullYear();
         if (isDone)               return '<span class="text-muted">' + fmt + '</span>';
-        if (dueDate < todayStr)   return '<span class="todo-due-overdue"><i class="bx bx-error-circle me-1"></i>' + fmt + '</span>';
-        if (dueDate === todayStr) return '<span class="todo-due-today"><i class="bx bx-calendar-event me-1"></i>Today</span>';
+        if (dueDate < todayStr)   return '<span class="todo-due-overdue"><i class="ph ph-warning-circle me-1"></i>' + fmt + '</span>';
+        if (dueDate === todayStr) return '<span class="todo-due-today"><i class="ph ph-calendar me-1"></i>Today</span>';
         var diff = Math.round((new Date(dueDate) - new Date(todayStr)) / 86400000);
         if (diff <= 3) return '<span class="todo-due-soon">' + fmt + '</span>';
         return '<span>' + fmt + '</span>';
@@ -111,7 +111,7 @@
      */
     function _renderRows(rows, todayStr) {
         if (!rows || !rows.length) {
-            return '<tr><td colspan="7"><div class="rpt-empty"><i class="bx bx-task-x"></i>'
+            return '<tr><td colspan="7"><div class="rpt-empty"><i class="ph ph-clipboard-x"></i>'
                 + '<div class="rpt-empty-title">No tasks found</div>'
                 + '<div class="text-muted" style="font-size:.80rem">Create your first task using the New button above.</div>'
                 + '</div></td></tr>';
@@ -126,15 +126,15 @@
                          || (parseInt(row.AssignedToUID || 0, 10) === parseInt(_todoMyUID, 10));
 
             var checkCell = isDone
-                ? '<i class="bx bx-check-circle text-success" style="font-size:1rem"></i>'
+                ? '<i class="ph ph-check-circle text-success" style="font-size:1rem"></i>'
                 : '<input type="checkbox" class="todo-done-cb" data-uid="' + uid + '" title="Mark as completed">';
 
             var titleHtml = '<span class="todo-title' + (isDone ? ' todo-title-done' : '') + '">'
                 + _esc(row.Title || '')
-                + (isPrivate ? '<i class="bx bx-lock ms-1 text-muted" title="Private" style="font-size:var(--r2k-text-75)"></i>' : '')
+                + (isPrivate ? '<i class="ph ph-lock-simple ms-1 text-muted" title="Private" style="font-size:var(--r2k-text-75)"></i>' : '')
                 + '</span>';
             if (row.RefLabel && row.RefType !== 'General') {
-                titleHtml += '<span class="todo-ref-chip"><i class="bx bx-link-alt me-1"></i>' + _esc(row.RefType + ': ' + row.RefLabel) + '</span>';
+                titleHtml += '<span class="todo-ref-chip"><i class="ph ph-link me-1"></i>' + _esc(row.RefType + ': ' + row.RefLabel) + '</span>';
             }
             if (row.Description) {
                 titleHtml += '<span class="todo-desc">' + _esc(String(row.Description).substring(0, 80)) + '</span>';
@@ -157,11 +157,11 @@
 
             var actions = '';
             if (isOwner) {
-                actions += '<a href="#" class="r2k-icon-btn todo-edit-btn" data-uid="' + uid + '" title="Edit"><i class="bx bx-edit-alt"></i></a>';
+                actions += '<a href="#" class="r2k-icon-btn todo-edit-btn" data-uid="' + uid + '" title="Edit"><i class="ph ph-note-pencil"></i></a>';
                 if (isDone) {
-                    actions += '<a href="#" class="r2k-icon-btn todo-reopen-btn" data-uid="' + uid + '" title="Reopen"><i class="bx bx-refresh"></i></a>';
+                    actions += '<a href="#" class="r2k-icon-btn todo-reopen-btn" data-uid="' + uid + '" title="Reopen"><i class="ph ph-arrows-clockwise"></i></a>';
                 }
-                actions += '<a href="#" class="r2k-icon-btn text-danger todo-delete-btn" data-uid="' + uid + '" title="Delete"><i class="bx bx-trash"></i></a>';
+                actions += '<a href="#" class="r2k-icon-btn text-danger todo-delete-btn" data-uid="' + uid + '" title="Delete"><i class="ph ph-trash"></i></a>';
             } else {
                 actions = '<span class="text-muted" style="font-size:var(--r2k-text-75)">View only</span>';
             }

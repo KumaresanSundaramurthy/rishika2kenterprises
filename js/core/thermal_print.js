@@ -5,12 +5,12 @@ var _thermalPmtData = null;
 
 // ── Type config (mirrors viewmodal.js) ───────────────────────────────────
 var _thermalTypeConfig = {
-    103: { icon: 'bx-receipt',           color: '#0d6efd', bg: '#e8f0fe', label: t('type_invoice', 'Invoice')        },
-    101: { icon: 'bx-file-blank',        color: '#0891b2', bg: '#e0f5fb', label: t('type_quotation', 'Quotation')       },
-    102: { icon: 'bx-store-alt',         color: '#d97706', bg: '#fff8e1', label: t('type_sales_order', 'Sales Order')     },
-    104: { icon: 'bx-cart',              color: '#6f42c1', bg: '#f0ebff', label: t('type_purchase_bill', 'Purchase Bill')   },
-    105: { icon: 'bx-purchase-tag-alt',  color: '#0f766e', bg: '#e0f5f2', label: t('type_purchase_order', 'Purchase Order')  },
-    110: { icon: 'bx-wallet',            color: '#198754', bg: '#e8f5ee', label: t('type_payment', 'Payment')         },
+    103: { icon: 'ph ph-receipt',       color: '#0d6efd', bg: '#e8f0fe', label: t('type_invoice', 'Invoice')        },
+    101: { icon: 'ph ph-file',          color: '#0891b2', bg: '#e0f5fb', label: t('type_quotation', 'Quotation')       },
+    102: { icon: 'ph ph-storefront',    color: '#d97706', bg: '#fff8e1', label: t('type_sales_order', 'Sales Order')     },
+    104: { icon: 'ph ph-shopping-cart', color: '#6f42c1', bg: '#f0ebff', label: t('type_purchase_bill', 'Purchase Bill')   },
+    105: { icon: 'ph ph-tag',           color: '#0f766e', bg: '#e0f5f2', label: t('type_purchase_order', 'Purchase Order')  },
+    110: { icon: 'ph ph-wallet',        color: '#198754', bg: '#e8f5ee', label: t('type_payment', 'Payment')         },
 };
 
 function _thermalSetBanner(icon, color, bg, title, meta, status) {
@@ -18,7 +18,7 @@ function _thermalSetBanner(icon, color, bg, title, meta, status) {
     $hdr[0].style.setProperty('--vtm-color', color);
     $hdr[0].style.setProperty('--vtm-bg',    bg);
     $hdr[0].style.setProperty('--vtm-icon-bg', color + '22');
-    $('#thermalPrintHeaderIcon').attr('class', 'bx ' + icon).css('color', color);
+    $('#thermalPrintHeaderIcon').attr('class', icon).css('color', color);
     $('#thermalPrintHeaderTitle').text(title);
     $('#thermalPrintHeaderMeta').html(meta || '');
     // Status badge
@@ -40,12 +40,12 @@ function _thermalSetBanner(icon, color, bg, title, meta, status) {
 $(document).on('click', '.thermalPrintTransaction', function () {
     var uid       = $(this).data('uid');
     var moduleUID = parseInt($(this).data('module'), 10);
-    var cfg       = _thermalTypeConfig[moduleUID] || { icon: 'bx-receipt', color: '#696cff', bg: '#e8f0fe', label: 'Receipt' };
+    var cfg       = _thermalTypeConfig[moduleUID] || { icon: 'ph ph-receipt', color: '#696cff', bg: '#e8f0fe', label: 'Receipt' };
     _thermalData    = null;
     _thermalPmtData = null;
 
     // Set banner immediately with module info
-    _thermalSetBanner(cfg.icon, cfg.color, cfg.bg, cfg.label + ' — Thermal Print', '<i class="bx bx-loader-alt bx-spin me-1"></i>Loading...', '');
+    _thermalSetBanner(cfg.icon, cfg.color, cfg.bg, cfg.label + ' — Thermal Print', '<i class="ph ph-spinner-gap ph-spin me-1"></i>Loading...', '');
 
     $('#thermalPrintBtn').addClass('d-none').off('click.thermal').on('click.thermal', function () {
         if (!_thermalData) return;
@@ -70,10 +70,10 @@ $(document).on('click', '.thermalPrintTransaction', function () {
             var h = resp.Header || {};
             var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
             var meta = '';
-            if (h.UniqueNumber) meta += '<i class="bx bx-hash me-1"></i>' + _esc(h.UniqueNumber);
+            if (h.UniqueNumber) meta += '<i class="ph ph-hash me-1"></i>' + _esc(h.UniqueNumber);
             if (h.TransDate) {
                 var p = String(h.TransDate).split(/[-T ]/);
-                if (p.length >= 3) meta += (meta ? ' &nbsp;&middot;&nbsp; ' : '') + '<i class="bx bx-calendar me-1"></i>' + parseInt(p[2],10) + ' ' + (months[parseInt(p[1],10)-1]||'') + ' ' + p[0];
+                if (p.length >= 3) meta += (meta ? ' &nbsp;&middot;&nbsp; ' : '') + '<i class="ph ph-calendar me-1"></i>' + parseInt(p[2],10) + ' ' + (months[parseInt(p[1],10)-1]||'') + ' ' + p[0];
             }
             _thermalSetBanner(cfg.icon, cfg.color, cfg.bg, cfg.label + ' — Thermal Print', meta, h.DocStatus || '');
             $('#thermalPrintBody').html(_buildThermalHtml(resp, 0));
@@ -94,7 +94,7 @@ $(document).on('click', '.pmtThermalPrint', function () {
     _thermalData    = null;
     _thermalPmtData = null;
 
-    _thermalSetBanner(cfg.icon, cfg.color, cfg.bg, 'Payment Receipt — Thermal Print', '<i class="bx bx-loader-alt bx-spin me-1"></i>Loading...', '');
+    _thermalSetBanner(cfg.icon, cfg.color, cfg.bg, 'Payment Receipt — Thermal Print', '<i class="ph ph-spinner-gap ph-spin me-1"></i>Loading...', '');
 
     $('#thermalPrintBtn').addClass('d-none').off('click.thermal').on('click.thermal', function () {
         if (!_thermalPmtData) return;
@@ -119,10 +119,10 @@ $(document).on('click', '.pmtThermalPrint', function () {
             var p = resp.Payment || {};
             var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
             var meta = '';
-            if (p.UniqueNumber) meta += '<i class="bx bx-hash me-1"></i>' + _esc(p.UniqueNumber);
+            if (p.UniqueNumber) meta += '<i class="ph ph-hash me-1"></i>' + _esc(p.UniqueNumber);
             if (p.PaymentDate || p.CreatedOn) {
                 var dt = String(p.PaymentDate || p.CreatedOn).split(/[-T ]/);
-                if (dt.length >= 3) meta += (meta ? ' &nbsp;&middot;&nbsp; ' : '') + '<i class="bx bx-calendar me-1"></i>' + parseInt(dt[2],10) + ' ' + (months[parseInt(dt[1],10)-1]||'') + ' ' + dt[0];
+                if (dt.length >= 3) meta += (meta ? ' &nbsp;&middot;&nbsp; ' : '') + '<i class="ph ph-calendar me-1"></i>' + parseInt(dt[2],10) + ' ' + (months[parseInt(dt[1],10)-1]||'') + ' ' + dt[0];
             }
             _thermalSetBanner(cfg.icon, cfg.color, cfg.bg, 'Payment Receipt — Thermal Print', meta, '');
             $('#thermalPrintBody').html(_buildPmtThermalHtml(resp, 0));
@@ -165,11 +165,11 @@ function _pmtLoadPrintData(paymentUID, printType, cb) {
  * @returns {void}
  */
 function openThermalPrintByUID(transUID, moduleUID, afterCloseCb) {
-    var cfg = _thermalTypeConfig[moduleUID] || { icon: 'bx-receipt', color: '#696cff', bg: '#e8f0fe', label: 'Receipt' };
+    var cfg = _thermalTypeConfig[moduleUID] || { icon: 'ph ph-receipt', color: '#696cff', bg: '#e8f0fe', label: 'Receipt' };
     _thermalData    = null;
     _thermalPmtData = null;
 
-    _thermalSetBanner(cfg.icon, cfg.color, cfg.bg, cfg.label + ' — Thermal Print', '<i class="bx bx-loader-alt bx-spin me-1"></i>Loading...', '');
+    _thermalSetBanner(cfg.icon, cfg.color, cfg.bg, cfg.label + ' — Thermal Print', '<i class="ph ph-spinner-gap ph-spin me-1"></i>Loading...', '');
 
     $('#thermalPrintBtn').addClass('d-none').off('click.thermal').on('click.thermal', function () {
         if (!_thermalData) return;
@@ -194,10 +194,10 @@ function openThermalPrintByUID(transUID, moduleUID, afterCloseCb) {
             var h = resp.Header || {};
             var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
             var meta = '';
-            if (h.UniqueNumber) meta += '<i class="bx bx-hash me-1"></i>' + _esc(h.UniqueNumber);
+            if (h.UniqueNumber) meta += '<i class="ph ph-hash me-1"></i>' + _esc(h.UniqueNumber);
             if (h.TransDate) {
                 var p = String(h.TransDate).split(/[-T ]/);
-                if (p.length >= 3) meta += (meta ? ' &nbsp;&middot;&nbsp; ' : '') + '<i class="bx bx-calendar me-1"></i>' + parseInt(p[2], 10) + ' ' + (months[parseInt(p[1], 10) - 1] || '') + ' ' + p[0];
+                if (p.length >= 3) meta += (meta ? ' &nbsp;&middot;&nbsp; ' : '') + '<i class="ph ph-calendar me-1"></i>' + parseInt(p[2], 10) + ' ' + (months[parseInt(p[1], 10) - 1] || '') + ' ' + p[0];
             }
             _thermalSetBanner(cfg.icon, cfg.color, cfg.bg, cfg.label + ' — Thermal Print', meta, h.DocStatus || '');
             $('#thermalPrintBody').html(_buildThermalHtml(resp, 0));

@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php
 $isEdit      = isset($PFData);
 $isDraftEdit = $isEdit && ($PFData->DocStatus === 'Draft');
@@ -67,7 +67,7 @@ $_addrLines = buildDispatchAddressLines($DispatchAddress ?? null);
                             <div class="d-flex align-items-center gap-3" id="transHeaderInfo">
                                 <?php $this->load->view('transactions/partials/form_back_button'); ?>
                                 <div class="trans-doc-icon" style="background:#ede9fe;">
-                                    <i class="bx bx-file-blank" style="color:#7c3aed;font-size:1.1rem;"></i>
+                                    <i class="ph ph-file" style="color:#7c3aed;font-size:1.1rem;"></i>
                                 </div>
                                 <div>
                                     <div class="d-flex align-items-center flex-wrap gap-2">
@@ -121,26 +121,26 @@ $_addrLines = buildDispatchAddressLines($DispatchAddress ?? null);
                                     <label class="trans-field-label mb-1">Customer</label>
                                     <div class="input-group input-group-sm input-group-merge customer-search-group party-has-selection" id="customerGroup_customerSearch">
                                         <select id="customerSearch" name="customerSearch" class="form-select form-select-sm"></select>
-                                        <span class="party-edit-icon" id="editCustomerBtn" title="Edit Customer"><i class="bx bx-edit"></i></span>
+                                        <span class="party-edit-icon" id="editCustomerBtn" title="Edit Customer"><i class="ph ph-note-pencil"></i></span>
                                     </div>
                                     <?php else: ?>
                                     <div class="d-flex align-items-center justify-content-between mb-1">
                                         <label for="customerSearch" class="trans-field-label mb-0">Select Customer <span class="text-danger">*</span></label>
                                         <?php if (!$isEdit): ?>
-                                        <button type="button" id="addTransCustomer" class="trans-add-btn btn btn-outline-primary btn-sm" style="font-size:var(--r2k-text-sm);white-space:nowrap;" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('tooltip_create_customer', 'Create Customer'); ?>"><i class="bx bx-plus-circle me-1"></i><?php echo t('btn_add_customer', 'Add Customer'); ?></button>
+                                        <button type="button" id="addTransCustomer" class="trans-add-btn btn btn-outline-primary btn-sm" style="font-size:var(--r2k-text-sm);white-space:nowrap;" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('tooltip_create_customer', 'Create Customer'); ?>"><i class="ph ph-plus-circle me-1"></i><?php echo t('btn_add_customer', 'Add Customer'); ?></button>
                                         <?php endif; ?>
                                     </div>
                                     <div class="input-group input-group-sm input-group-merge customer-search-group" id="customerGroup_customerSearch">
-                                        <span class="input-group-text p-2 cursor-pointer party-search-icon" id="openCustomerSearchModal" style="background:#f0efff;border-color:#d9d8ff;color:#696cff;"><i class="icon-base bx bx-search"></i></span>
+                                        <span class="input-group-text p-2 cursor-pointer party-search-icon" id="openCustomerSearchModal" style="background:#f0efff;border-color:#d9d8ff;color:#696cff;"><i class="icon-base ph ph-magnifying-glass"></i></span>
                                         <select id="customerSearch" name="customerSearch" class="form-select form-select-sm"></select>
-                                        <span class="party-edit-icon" id="editCustomerBtn" title="Edit Customer"><i class="bx bx-edit"></i></span>
+                                        <span class="party-edit-icon" id="editCustomerBtn" title="Edit Customer"><i class="ph ph-note-pencil"></i></span>
                                     </div>
                                     <?php endif; ?>
                                 </div>
                                 <div class="col-md-2">
                                     <label class="form-label small fw-semibold"><?php echo t('lbl_proforma_date', 'Pro Forma Date'); ?> <span class="text-danger">*</span></label>
                                     <div class="input-group input-group-merge">
-                                        <span class="input-group-text"><i class="icon-base bx bx-calendar"></i></span>
+                                        <span class="input-group-text"><i class="icon-base ph ph-calendar"></i></span>
                                         <input type="text" class="form-control form-control-sm" id="transDate_disp" readonly="readonly"
                                             value="<?php echo $isEdit ? format_datedisplay($PFData->TransDate, $_fmt) : format_datedisplay(time(), $_fmt); ?>"
                                             required />
@@ -150,7 +150,7 @@ $_addrLines = buildDispatchAddressLines($DispatchAddress ?? null);
                                 <div class="col-md-2">
                                     <label class="form-label small fw-semibold">Valid Until</label>
                                     <div class="input-group input-group-merge">
-                                        <span class="input-group-text"><i class="icon-base bx bx-calendar"></i></span>
+                                        <span class="input-group-text"><i class="icon-base ph ph-calendar"></i></span>
                                         <input type="text" class="form-control form-control-sm" id="validityDate_disp" readonly="readonly"
                                             value="<?php echo $_validityDisp; ?>" />
                                         <input type="hidden" id="validityDate" name="validityDate" value="<?php echo $_validityDate; ?>" />
@@ -163,7 +163,7 @@ $_addrLines = buildDispatchAddressLines($DispatchAddress ?? null);
                                         value="<?php echo $isEdit ? htmlspecialchars($PFData->Reference ?? '') : ''; ?>" />
                                 </div>
                             </div>
-                            <div id="customerAddressBox" class="trans-addr-strip d-none"><i class="bx bx-map-pin"></i><span></span><button type="button" id="btnEditCustAddr" class="trans-addr-edit-btn" title="Edit billing address"><i class="bx bx-edit"></i></button></div>
+                            <div id="customerAddressBox" class="trans-addr-strip d-none"><i class="ph ph-map-pin"></i><span></span><button type="button" id="btnEditCustAddr" class="trans-addr-edit-btn" title="Edit billing address"><i class="ph ph-note-pencil"></i></button></div>
                             <hr class="mt-3"/>
 
                             <?php $this->load->view('transactions/partials/form_products_add', [

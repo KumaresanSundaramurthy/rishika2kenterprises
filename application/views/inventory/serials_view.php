@@ -1,4 +1,4 @@
-﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
+<?php defined('BASEPATH') or exit('No direct script access allowed');
 $this->load->view('common/transactions/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -23,7 +23,7 @@ $this->load->view('common/transactions/header'); ?>
                 <!-- Stats Strip -->
                 <div class="apex-stats-strip" id="snStatsSection">
                     <div class="apex-stat-item" style="cursor:default;pointer-events:none;--stat-color:#16a34a">
-                        <div class="apex-stat-icon" style="background:#dcfce7"><i class="bx bx-check-circle" style="color:#16a34a"></i></div>
+                        <div class="apex-stat-icon" style="background:#dcfce7"><i class="ph ph-check-circle" style="color:#16a34a"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Available</div>
                             <div class="apex-stat-bottom">
@@ -32,7 +32,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                     </div>
                     <div class="apex-stat-item" style="cursor:default;pointer-events:none;--stat-color:#696cff">
-                        <div class="apex-stat-icon" style="background:#e8e8ff"><i class="bx bx-shopping-bag" style="color:#696cff"></i></div>
+                        <div class="apex-stat-icon" style="background:#e8e8ff"><i class="ph ph-shopping-bag" style="color:#696cff"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Sold</div>
                             <div class="apex-stat-bottom">
@@ -41,7 +41,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                     </div>
                     <div class="apex-stat-item" style="cursor:default;pointer-events:none;--stat-color:#0891b2">
-                        <div class="apex-stat-icon" style="background:#cffafe"><i class="bx bx-undo" style="color:#0891b2"></i></div>
+                        <div class="apex-stat-icon" style="background:#cffafe"><i class="ph ph-arrow-counter-clockwise" style="color:#0891b2"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Returned</div>
                             <div class="apex-stat-bottom">
@@ -50,7 +50,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                     </div>
                     <div class="apex-stat-item" style="cursor:default;pointer-events:none;--stat-color:#dc2626">
-                        <div class="apex-stat-icon" style="background:#fee2e2"><i class="bx bx-error-circle" style="color:#dc2626"></i></div>
+                        <div class="apex-stat-icon" style="background:#fee2e2"><i class="ph ph-warning-circle" style="color:#dc2626"></i></div>
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Damaged</div>
                             <div class="apex-stat-bottom">
@@ -67,13 +67,13 @@ $this->load->view('common/transactions/header'); ?>
                         <!-- Filter Row -->
                         <div class="apex-filter-row">
                             <div class="r2k-search-wrap">
-                                <i class="bx bx-search r2k-si"></i>
+                                <i class="ph ph-magnifying-glass r2k-si"></i>
                                 <input type="text" id="snSearchInput" placeholder="Search serial number or product..." value="<?php echo htmlspecialchars($InitSearch ?? ''); ?>">
                             </div>
                             <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" class="apex-icon-btn pageRefresh" title="Refresh"><i class="bx bx-refresh"></i></a>
+                            <a href="javascript:void(0);" class="apex-icon-btn pageRefresh" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
                             <button type="button" class="btn btn-sm btn-primary" id="btnAddSerial">
-                                <i class="bx bx-plus me-1"></i>Add Serial
+                                <i class="ph ph-plus me-1"></i>Add Serial
                             </button>
                         </div>
 
@@ -139,15 +139,15 @@ $this->load->view('common/transactions/header'); ?>
             <div class="modal-header bg-white border-bottom d-flex align-items-center justify-content-between px-3 py-2 trans-theme">
                 <div class="d-flex align-items-center gap-3">
                     <div class="modal-doc-icon bg-primary bg-opacity-10">
-                        <i class="bx bx-barcode text-primary modal-doc-icon-inner"></i>
+                        <i class="ph ph-barcode text-primary modal-doc-icon-inner"></i>
                     </div>
                     <div>
                         <h5 class="modal-title mb-0">Add Serial Number</h5>
                     </div>
                 </div>
                 <div class="d-flex align-items-center gap-2">
-                    <button type="button" class="btn btn-sm btn-primary" id="btnSaveSerial"><i class="bx bx-check me-1"></i>Save</button>
-                    <button type="button" class="btn btn-sm btn-outline-danger" data-bs-dismiss="modal" aria-label="Close"><i class="bx bx-x me-1"></i>Close</button>
+                    <button type="button" class="btn btn-sm btn-primary" id="btnSaveSerial"><i class="ph ph-check me-1"></i>Save</button>
+                    <button type="button" class="btn btn-sm btn-outline-danger" data-bs-dismiss="modal" aria-label="Close"><i class="ph ph-x me-1"></i>Close</button>
                 </div>
             </div>
 

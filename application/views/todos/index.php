@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $_stats    = $this->pageData['TodoStats']  ?? ['total' => 0, 'active' => 0, 'overdue' => 0, 'today' => 0, 'completed' => 0];
 $_userList = $this->pageData['UserList']   ?? [];
 $_myUID    = (int)($this->pageData['JwtData']->User->UserUID ?? 0);
@@ -70,13 +70,7 @@ $_myUID    = (int)($this->pageData['JwtData']->User->UserUID ?? 0);
         <?php $this->load->view('common/menu_view'); ?>
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => t('todo_page_title', 'My Tasks'),
-                    'pageDescription' => t('todo_page_desc', 'Manage and track your work tasks'),
-                    'pageIcon'        => 'bx-task',
-                    'pageIconBg'      => '#e0e7ff',
-                    'pageIconColor'   => '#4f46e5',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
 
                 <div class="container-xxl flex-grow-1 container-p-y">
 
@@ -84,7 +78,7 @@ $_myUID    = (int)($this->pageData['JwtData']->User->UserUID ?? 0);
                     <div class="row g-3 mb-3">
                         <div class="col-6 col-md-3">
                             <div class="todo-stat-card">
-                                <div class="todo-stat-icon todo-stat-icon-indigo"><i class="bx bx-list-ul"></i></div>
+                                <div class="todo-stat-icon todo-stat-icon-indigo"><i class="ph ph-list-bullets"></i></div>
                                 <div class="todo-stat-body">
                                     <div class="todo-stat-label"><?php echo t('todo_stat_active', 'Active'); ?></div>
                                     <div class="todo-stat-val" id="tStatActive"><?php echo (int)$_stats['active']; ?></div>
@@ -93,7 +87,7 @@ $_myUID    = (int)($this->pageData['JwtData']->User->UserUID ?? 0);
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="todo-stat-card">
-                                <div class="todo-stat-icon todo-stat-icon-orange"><i class="bx bx-time-five"></i></div>
+                                <div class="todo-stat-icon todo-stat-icon-orange"><i class="ph ph-clock"></i></div>
                                 <div class="todo-stat-body">
                                     <div class="todo-stat-label"><?php echo t('todo_stat_overdue', 'Overdue'); ?></div>
                                     <div class="todo-stat-val" id="tStatOverdue"><?php echo (int)$_stats['overdue']; ?></div>
@@ -102,7 +96,7 @@ $_myUID    = (int)($this->pageData['JwtData']->User->UserUID ?? 0);
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="todo-stat-card">
-                                <div class="todo-stat-icon todo-stat-icon-blue"><i class="bx bx-calendar-check"></i></div>
+                                <div class="todo-stat-icon todo-stat-icon-blue"><i class="ph ph-calendar-check"></i></div>
                                 <div class="todo-stat-body">
                                     <div class="todo-stat-label"><?php echo t('todo_stat_today', 'Due Today'); ?></div>
                                     <div class="todo-stat-val" id="tStatToday"><?php echo (int)$_stats['today']; ?></div>
@@ -111,7 +105,7 @@ $_myUID    = (int)($this->pageData['JwtData']->User->UserUID ?? 0);
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="todo-stat-card">
-                                <div class="todo-stat-icon todo-stat-icon-green"><i class="bx bx-check-circle"></i></div>
+                                <div class="todo-stat-icon todo-stat-icon-green"><i class="ph ph-check-circle"></i></div>
                                 <div class="todo-stat-body">
                                     <div class="todo-stat-label"><?php echo t('todo_stat_completed', 'Completed'); ?></div>
                                     <div class="todo-stat-val" id="tStatCompleted"><?php echo (int)$_stats['completed']; ?></div>
@@ -148,14 +142,14 @@ $_myUID    = (int)($this->pageData['JwtData']->User->UserUID ?? 0);
                                 </div>
                             </div>
                             <div class="trans-toolbar-actions">
-                                <a href="#" class="r2k-icon-btn PageRefresh"><i class="bx bx-refresh"></i></a>
+                                <a href="#" class="r2k-icon-btn PageRefresh"><i class="ph ph-arrow-clockwise"></i></a>
                                 <div class="r2k-search-wrap">
-                                    <i class="bx bx-search r2k-si"></i>
+                                    <i class="ph ph-magnifying-glass r2k-si"></i>
                                     <input type="text" id="tSearch" placeholder="<?php echo t('todo_search_ph', 'Search tasks…'); ?>">
-                                    <i class="bx bx-x r2k-clear d-none" id="tClearSearch"></i>
+                                    <i class="ph ph-x r2k-clear d-none" id="tClearSearch"></i>
                                 </div>
                                 <button class="btn btn-sm btn-primary" id="btnNewTodo">
-                                    <i class="bx bx-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
+                                    <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
                                 </button>
                             </div>
                         </div>
@@ -199,16 +193,16 @@ $_myUID    = (int)($this->pageData['JwtData']->User->UserUID ?? 0);
             <div class="modal-header border-bottom d-flex align-items-center justify-content-between px-3 py-2 trans-theme">
                 <div class="d-flex align-items-center gap-3">
                     <div class="modal-doc-icon bg-primary bg-opacity-10">
-                        <i class="bx bx-task text-primary modal-doc-icon-inner"></i>
+                        <i class="ph ph-clipboard-text text-primary modal-doc-icon-inner"></i>
                     </div>
                     <h5 class="modal-title mb-0" id="todoModalTitle"><?php echo t('todo_new_task', 'New Task'); ?></h5>
                 </div>
                 <div class="d-flex align-items-center gap-2">
                     <button type="button" class="btn btn-sm btn-primary" id="btnSaveTodo">
-                        <i class="bx bx-check me-1"></i><?php echo t('btn_save', 'Save'); ?>
+                        <i class="ph ph-check me-1"></i><?php echo t('btn_save', 'Save'); ?>
                     </button>
                     <button type="button" class="btn btn-sm btn-outline-danger" data-bs-dismiss="modal">
-                        <i class="bx bx-x me-1"></i><?php echo t('btn_cancel', 'Close'); ?>
+                        <i class="ph ph-x me-1"></i><?php echo t('btn_cancel', 'Close'); ?>
                     </button>
                 </div>
             </div>

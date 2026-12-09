@@ -1,12 +1,12 @@
-<?php defined('BASEPATH') OR exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') OR exit('No direct script access allowed');
 $_from = $this->pageData['_from'] ?? date('Y-m-01');
 $_to   = $this->pageData['_to']   ?? date('Y-m-d');
 $this->load->view('common/transactions/header'); ?>
 
 <style>
-.rpt-filter-bar{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid #e2e8f0}
-.rpt-filter-group{display:flex;flex-direction:column;gap:4px}
-.rpt-filter-label{font-size:var(--r2k-text-sm);font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.03em}
+.rpt-filter-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid #e2e8f0}
+.rpt-filter-group{display:flex;flex-direction:row;align-items:center;gap:8px}
+.rpt-filter-label{font-size:var(--r2k-text-sm);font-weight:600;color:#64748b;white-space:nowrap}
 .rpt-filter-date{width:150px}
 .rpt-stat-card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:12px}
 .rpt-stat-icon{width:40px;height:40px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
@@ -65,7 +65,6 @@ $this->load->view('common/transactions/header'); ?>
                 <?php $this->load->view('common/apex/page_header', [
                     'pageTitle'       => 'TDS Receivable',
                     'pageDescription' => 'Invoices where customers may deduct TDS before payment',
-                    'pageIcon'        => 'bx-file-blank',
                     'pageIconBg'      => '#dbeafe',
                     'pageIconColor'   => '#2563eb',
                     'pageBackUrl'     => '/reports',
@@ -85,48 +84,43 @@ $this->load->view('common/transactions/header'); ?>
                                 <input type="text" id="tdrToDisplay" class="form-control rpt-filter-date" placeholder="To date" readonly>
                                 <input type="hidden" id="tdrTo" value="<?php echo htmlspecialchars($_to); ?>">
                             </div>
-                            <div class="rpt-filter-group">
-                                <div class="rpt-filter-label">&nbsp;</div>
-                                <button class="btn btn-primary" id="tdrApplyBtn"><i class="bx bx-search me-1"></i>Apply</button>
-                            </div>
-                            <div class="rpt-filter-group ms-auto">
-                                <div class="rpt-filter-label">&nbsp;</div>
-                                <button class="btn btn-outline-secondary" id="tdrRefreshBtn" title="Refresh"><i class="bx bx-refresh"></i></button>
-                            </div>
-                            <div class="rpt-filter-group">
-                                <div class="rpt-filter-label">&nbsp;</div>
+                            <button class="btn btn-primary" id="tdrApplyBtn"><i class="ph ph-magnifying-glass me-1"></i>Apply</button>
+
+                            <div class="ms-auto d-flex align-items-center gap-2">
+                                <button class="btn btn-outline-secondary" id="tdrRefreshBtn" title="Refresh"><i class="ph ph-arrows-clockwise"></i></button>
                                 <?php $this->load->view('common/partials/export_btn'); ?>
                             </div>
                         </div>
                     </div>
 
                     <div class="tdr-info-bar">
-                        <i class="bx bx-info-circle"></i>
+                        <i class="ph ph-info"></i>
                         <div>Shows sales invoices &ge; &#8377;30,000 where customers may deduct income tax (TDS) before payment. Estimated TDS shown at 2% for reference. Actual TDS is confirmed via customer's Form 26AS / TDS certificate.</div>
                     </div>
 
+                    <div class="px-3">
                     <div class="row g-3 mb-3">
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-blue"><i class="bx bx-file-blank"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-blue"><i class="ph ph-file"></i></div>
                                 <div class="rpt-stat-body"><div class="rpt-stat-label">Qualifying Invoices</div><div class="rpt-stat-val" id="tdrStatCount">—</div></div>
                             </div>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-teal"><i class="bx bx-user-check"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-teal"><i class="ph ph-user-check"></i></div>
                                 <div class="rpt-stat-body"><div class="rpt-stat-label">Customers</div><div class="rpt-stat-val" id="tdrStatCustomers">—</div></div>
                             </div>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-orange"><i class="bx bx-rupee"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-orange"><i class="ph ph-currency-inr"></i></div>
                                 <div class="rpt-stat-body"><div class="rpt-stat-label">Total Invoice Value</div><div class="rpt-stat-val" id="tdrStatNet">—</div></div>
                             </div>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-yellow"><i class="bx bx-calculator"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-yellow"><i class="ph ph-calculator"></i></div>
                                 <div class="rpt-stat-body"><div class="rpt-stat-label">Est. TDS @ 2%</div><div class="rpt-stat-val" id="tdrStatEst">—</div></div>
                             </div>
                         </div>
@@ -157,7 +151,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                     </div>
 
-                </div>
+                    </div><!-- /px-3 -->
                 <?php $this->load->view('common/footer.php'); ?>
             </div>
         </div>

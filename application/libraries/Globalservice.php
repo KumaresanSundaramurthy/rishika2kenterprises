@@ -29,8 +29,9 @@ Class Globalservice {
                 return $sm->ParentSubMenuUID == $subMenu->SubMenuUID;
             });
 
-            $iconHtml = !empty($subMenu->SubMenuIcon)
-                ? '<i class="menu-icon tf-icons ' . htmlspecialchars($subMenu->SubMenuIcon) . '"></i>'
+            $_smIcon  = $subMenu->SubMenuPhosphorIcon ?? '';
+            $iconHtml = !empty($_smIcon)
+                ? '<i class="menu-icon tf-icons ' . htmlspecialchars($_smIcon) . '"></i>'
                 : '';
 
             if (!empty($subMenu->IsParent)) {

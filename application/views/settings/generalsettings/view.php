@@ -33,7 +33,7 @@
                                         data-bs-toggle="tab" data-bs-target="#toptab-general-settings"
                                         role="tab" aria-controls="toptab-general-settings" aria-selected="true"
                                         href="javascript:void(0);">
-                                        <i class="bx bx-cog me-1"></i> <?php echo t('tab_general', 'General'); ?>
+                                        <i class="ph ph-gear me-1"></i> <?php echo t('tab_general', 'General'); ?>
                                     </a>
                                 </li>
 
@@ -42,7 +42,7 @@
                                         data-bs-toggle="tab" data-bs-target="#toptab-transaction-settings"
                                         role="tab" aria-controls="toptab-transaction-settings" aria-selected="false"
                                         href="javascript:void(0);">
-                                        <i class="bx bx-transfer me-1"></i> <?php echo t('tab_transaction', 'Transaction'); ?>
+                                        <i class="ph ph-arrows-left-right me-1"></i> <?php echo t('tab_transaction', 'Transaction'); ?>
                                     </a>
                                 </li>
 
@@ -68,14 +68,14 @@
                                                 data-bs-toggle="pill" data-bs-target="#tab-general"
                                                 role="tab" aria-controls="tab-general" aria-selected="true"
                                                 href="javascript:void(0);">
-                                                <i class="bx bx-slider-alt me-2"></i>General
+                                                <i class="ph ph-sliders me-2"></i>General
                                             </a>
 
                                             <a class="nav-link gs-tab-link px-4 py-3" id="tab-product-tab"
                                                 data-bs-toggle="pill" data-bs-target="#tab-product"
                                                 role="tab" aria-controls="tab-product" aria-selected="false"
                                                 href="javascript:void(0);">
-                                                <i class="bx bx-box me-2"></i>Product
+                                                <i class="ph ph-cube me-2"></i>Product
                                             </a>
 
                                         </div>
@@ -170,7 +170,7 @@
                                                 ══════════════════════════════════════════════════ -->
                                                 <div class="border border-warning rounded p-3 mb-3" style="background:rgba(255,193,7,.07);">
                                                     <div class="d-flex align-items-center gap-2 mb-2">
-                                                        <i class="bx bx-calendar-alt" style="font-size:1.15rem;color:#b45309;"></i>
+                                                        <i class="ph ph-calendar" style="font-size:1.15rem;color:#b45309;"></i>
                                                         <span class="fw-bold" style="font-size:.92rem;">Financial Year</span>
                                                         <span class="badge bg-label-warning ms-1" style="font-size:var(--r2k-text-xs);letter-spacing:.3px;">Critical Setting</span>
                                                     </div>
@@ -249,7 +249,7 @@
                                                 <!-- Date Formats sub-group -->
                                                 <div class="border rounded p-3 mb-3">
                                                     <div class="d-flex align-items-center gap-2 gs-group-label">
-                                                        <i class="bx bx-calendar text-primary"></i>Date Formats
+                                                        <i class="ph ph-calendar text-primary"></i>Date Formats
                                                     </div>
                                                     <div class="row g-3">
                                                         <div class="col-md-4">
@@ -285,7 +285,7 @@
                                                 <!-- Date & Time Formats sub-group -->
                                                 <div class="border rounded p-3 mb-3">
                                                     <div class="d-flex align-items-center gap-2 gs-group-label">
-                                                        <i class="bx bx-time-five text-primary"></i>Date &amp; Time Formats
+                                                        <i class="ph ph-clock text-primary"></i>Date &amp; Time Formats
                                                     </div>
                                                     <div class="row g-3">
                                                         <div class="col-md-4">
@@ -417,7 +417,7 @@
                                                 <?php $gsTwoStep = !empty($gs->TwoStepLogin); ?>
                                                 <div class="border rounded p-3 mb-3">
                                                     <div class="d-flex align-items-center gap-2 mb-3">
-                                                        <i class="bx bx-shield-alt-2 text-primary" style="font-size:1rem;"></i>
+                                                        <i class="ph ph-shield-check text-primary" style="font-size:1rem;"></i>
                                                         <span class="fw-semibold" style="font-size:var(--r2k-text-82);">Login Security</span>
                                                     </div>
                                                     <div class="row g-3">
@@ -442,7 +442,7 @@
 
                                                 <div class="border rounded p-3 mb-4">
                                                     <div class="d-flex align-items-center gap-2 mb-1">
-                                                        <i class="bx bx-id-card text-primary" style="font-size:1rem;"></i>
+                                                        <i class="ph ph-identification-card text-primary" style="font-size:1rem;"></i>
                                                         <span class="fw-semibold" style="font-size:var(--r2k-text-88);">Employee Code Format</span>
                                                     </div>
                                                     <p class="text-muted mb-3" style="font-size:var(--r2k-text-78);">Define how auto-generated employee codes are structured. The code is built as <strong>Prefix + Separator + Number</strong>.</p>
@@ -602,49 +602,49 @@
                                                 data-bs-toggle="pill" data-bs-target="#tab-txn-general"
                                                 role="tab" aria-controls="tab-txn-general" aria-selected="true"
                                                 href="javascript:void(0);">
-                                                <i class="bx bx-slider-alt me-2"></i>General
+                                                <i class="ph ph-sliders me-2"></i>General
                                             </a>
 
                                             <a class="nav-link gs-tab-link px-4 py-3" id="tab-invoice-settings-tab"
                                                 data-bs-toggle="pill" data-bs-target="#tab-invoice-settings"
                                                 role="tab" aria-controls="tab-invoice-settings" aria-selected="false"
                                                 href="javascript:void(0);">
-                                                <i class="bx bx-receipt me-2"></i>Invoice
+                                                <i class="ph ph-receipt me-2"></i>Invoice
                                             </a>
 
                                             <a class="nav-link gs-tab-link px-4 py-3" id="tab-sales-return-settings-tab"
                                                 data-bs-toggle="pill" data-bs-target="#tab-sales-return-settings"
                                                 role="tab" aria-controls="tab-sales-return-settings" aria-selected="false"
                                                 href="javascript:void(0);">
-                                                <i class="bx bx-undo me-2"></i>Sales Return
+                                                <i class="ph ph-arrow-counter-clockwise me-2"></i>Sales Return
                                             </a>
 
                                             <a class="nav-link gs-tab-link px-4 py-3" id="tab-purchase-return-settings-tab"
                                                 data-bs-toggle="pill" data-bs-target="#tab-purchase-return-settings"
                                                 role="tab" aria-controls="tab-purchase-return-settings" aria-selected="false"
                                                 href="javascript:void(0);">
-                                                <i class="bx bx-undo me-2"></i>Purchase Return
+                                                <i class="ph ph-arrow-counter-clockwise me-2"></i>Purchase Return
                                             </a>
 
                                             <a class="nav-link gs-tab-link px-4 py-3" id="tab-purchase-settings-tab"
                                                 data-bs-toggle="pill" data-bs-target="#tab-purchase-settings"
                                                 role="tab" aria-controls="tab-purchase-settings" aria-selected="false"
                                                 href="javascript:void(0);">
-                                                <i class="bx bx-cart me-2"></i>Purchase
+                                                <i class="ph ph-shopping-cart me-2"></i>Purchase
                                             </a>
 
                                             <a class="nav-link gs-tab-link px-4 py-3" id="tab-dc-settings-tab"
                                                 data-bs-toggle="pill" data-bs-target="#tab-dc-settings"
                                                 role="tab" aria-controls="tab-dc-settings" aria-selected="false"
                                                 href="javascript:void(0);">
-                                                <i class="bx bx-package me-2"></i>Delivery Challans
+                                                <i class="ph ph-package me-2"></i>Delivery Challans
                                             </a>
 
                                             <a class="nav-link gs-tab-link px-4 py-3" id="tab-quotation-settings-tab"
                                                 data-bs-toggle="pill" data-bs-target="#tab-quotation-settings"
                                                 role="tab" aria-controls="tab-quotation-settings" aria-selected="false"
                                                 href="javascript:void(0);">
-                                                <i class="bx bx-file me-2"></i>Quotation
+                                                <i class="ph ph-file me-2"></i>Quotation
                                             </a>
 
                                         </div>
@@ -739,7 +739,7 @@
                                                             <div class="d-flex align-items-start gap-3">
                                                                 <div class="flex-shrink-0 mt-1">
                                                                     <span class="badge rounded-pill bg-label-secondary p-2">
-                                                                        <i class="bx bx-save fs-5"></i>
+                                                                        <i class="ph ph-floppy-disk fs-5"></i>
                                                                     </span>
                                                                 </div>
                                                                 <div class="flex-grow-1">
@@ -759,7 +759,7 @@
                                                                     <div class="row g-2">
                                                                         <div class="col-md-6">
                                                                             <div class="d-flex align-items-start gap-2 p-2 rounded bg-label-success">
-                                                                                <i class="bx bx-check-circle text-success mt-1"></i>
+                                                                                <i class="ph ph-check-circle text-success mt-1"></i>
                                                                                 <div>
                                                                                     <div class="fw-semibold small text-success">When Enabled</div>
                                                                                     <div class="small text-muted">Draft is auto-saved every 30 seconds. A restore prompt appears the next time a new form is opened.</div>
@@ -768,7 +768,7 @@
                                                                         </div>
                                                                         <div class="col-md-6">
                                                                             <div class="d-flex align-items-start gap-2 p-2 rounded bg-label-secondary">
-                                                                                <i class="bx bx-x-circle text-secondary mt-1"></i>
+                                                                                <i class="ph ph-x-circle text-secondary mt-1"></i>
                                                                                 <div>
                                                                                     <div class="fw-semibold small">When Disabled</div>
                                                                                     <div class="small text-muted">No draft is saved. Unsaved data is permanently lost if you leave the form before submitting.</div>
@@ -1192,7 +1192,7 @@
                                                                 <div class="d-flex align-items-center gap-2 mb-2">
                                                                     <input class="form-check-input mt-0 flex-shrink-0" type="radio" name="PurchaseCancelAction" id="pca_ask" value="ask" <?php echo $purchaseCancelAction === 'ask' ? 'checked' : ''; ?>>
                                                                     <div class="d-flex align-items-center gap-2 flex-wrap">
-                                                                        <label class="fw-semibold mb-0" for="pca_ask" style="cursor:pointer;"><i class="bx bx-help-circle me-1 text-primary"></i>Always Ask</label>
+                                                                        <label class="fw-semibold mb-0" for="pca_ask" style="cursor:pointer;"><i class="ph ph-question me-1 text-primary"></i>Always Ask</label>
                                                                         <span class="badge bg-label-secondary">User Decides</span>
                                                                     </div>
                                                                 </div>
@@ -1205,7 +1205,7 @@
                                                                 <div class="d-flex align-items-center gap-2 mb-2">
                                                                     <input class="form-check-input mt-0 flex-shrink-0" type="radio" name="PurchaseCancelAction" id="pca_debit_note" value="debit_note" <?php echo $purchaseCancelAction === 'debit_note' ? 'checked' : ''; ?>>
                                                                     <div class="d-flex align-items-center gap-2 flex-wrap">
-                                                                        <label class="fw-semibold mb-0" for="pca_debit_note" style="cursor:pointer;"><i class="bx bx-receipt me-1 text-warning"></i>Convert to Debit Note</label>
+                                                                        <label class="fw-semibold mb-0" for="pca_debit_note" style="cursor:pointer;"><i class="ph ph-receipt me-1 text-warning"></i>Convert to Debit Note</label>
                                                                         <span class="badge bg-label-warning">Vendor Owes You</span>
                                                                     </div>
                                                                 </div>
@@ -1218,7 +1218,7 @@
                                                                 <div class="d-flex align-items-center gap-2 mb-2">
                                                                     <input class="form-check-input mt-0 flex-shrink-0" type="radio" name="PurchaseCancelAction" id="pca_refund" value="refund" <?php echo $purchaseCancelAction === 'refund' ? 'checked' : ''; ?>>
                                                                     <div class="d-flex align-items-center gap-2 flex-wrap">
-                                                                        <label class="fw-semibold mb-0" for="pca_refund" style="cursor:pointer;"><i class="bx bx-transfer me-1 text-success"></i>Mark as Refund</label>
+                                                                        <label class="fw-semibold mb-0" for="pca_refund" style="cursor:pointer;"><i class="ph ph-arrows-left-right me-1 text-success"></i>Mark as Refund</label>
                                                                         <span class="badge bg-label-success">Cash Returned</span>
                                                                     </div>
                                                                 </div>

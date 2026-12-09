@@ -1,4 +1,4 @@
-// ── Expenses list — module-specific JS ────────────────────────────────────────
+﻿// ── Expenses list — module-specific JS ────────────────────────────────────────
 // Shared utilities (debounce, initTooltips, ajaxLoading) are in common.js
 
 // ── Select-all (Pattern 3) state ────────────────────────────────────────────
@@ -14,10 +14,10 @@ var _expBadgeClass = {
     Cancelled: 'trans-badge-Cancelled',
 };
 var _expStatusIcon = {
-    Pending:   'bx-time',
-    Partial:   'bx-adjust',
-    Paid:      'bx-check-circle',
-    Cancelled: 'bx-x-circle',
+    Pending:   'ph ph-clock',
+    Partial:   'ph ph-circle-half',
+    Paid:      'ph ph-check-circle',
+    Cancelled: 'ph ph-x-circle',
 };
 
 // ── HTML helpers ─────────────────────────────────────────────────────────────
@@ -103,10 +103,10 @@ function _generateExpensesHtml(data, serialStart) {
     if (!data || data.length === 0) {
         return '<tr class="r2k-empty-row"><td colspan="9">' +
                '<div class="r2k-list-empty"><div class="r2k-list-empty-inner">' +
-               '<div class="r2k-empty-icon icon-warning"><i class="bx bx-wallet"></i></div>' +
+               '<div class="r2k-empty-icon icon-warning"><i class="ph ph-wallet"></i></div>' +
                '<div class="r2k-empty-title">No expenses logged</div>' +
                '<div class="r2k-empty-sub">Track your business expenses here — from operational costs to one-time spends.</div>' +
-               '<button type="button" class="btn btn-primary px-4 addExpenseBtn"><i class="bx bx-plus me-1"></i> Add Expense</button>' +
+               '<button type="button" class="btn btn-primary px-4 addExpenseBtn"><i class="ph ph-plus me-1"></i> Add Expense</button>' +
                '</div></div></td></tr>';
     }
 
@@ -120,7 +120,7 @@ function _generateExpensesHtml(data, serialStart) {
         var uid        = parseInt(r.ExpenseUID, 10);
         var status     = r.DocStatus || 'Pending';
         var badge      = _expBadgeClass[status] || 'trans-badge-Pending';
-        var icon       = _expStatusIcon[status] || 'bx-circle';
+        var icon       = _expStatusIcon[status] || 'ph ph-circle';
         var netAmt     = parseFloat(r.NetAmount  || 0);
         var paidAmt    = parseFloat(r.PaidAmount || 0);
         var pendingAmt = Math.max(0, Math.round((netAmt - paidAmt) * 100) / 100);
@@ -139,7 +139,7 @@ function _generateExpensesHtml(data, serialStart) {
         // ── Expense number + date ────────────────────────────────────────────
         row += '<td>';
         if (!expNum) {
-            row += '<span class="trans-doc-draft"><i class="bx bx-pencil me-1" style="font-size:var(--r2k-text-md);"></i>—</span>';
+            row += '<span class="trans-doc-draft"><i class="ph ph-note-pencil me-1" style="font-size:var(--r2k-text-md);"></i>—</span>';
         } else {
             row += '<a href="javascript:void(0);" class="trans-doc-number fw-semibold expViewDetail"'
                  + ' data-uid="' + uid + '"'
@@ -159,7 +159,7 @@ function _generateExpensesHtml(data, serialStart) {
                  + ' data-uid="' + uid + '" data-num="' + _expAttr(expNum) + '"'
                  + ' data-module-uid="114" data-color="#d97706"'
                  + ' title="' + parseInt(r.AttachCount, 10) + ' attachment(s)"'
-                 + ' style="font-size:var(--r2k-text-82);line-height:1;color:#d97706;"><i class="bx bx-paperclip"></i></button>';
+                 + ' style="font-size:var(--r2k-text-82);line-height:1;color:#d97706;"><i class="ph ph-paperclip"></i></button>';
         }
         row += '</div>';
         var createdBy = (r.CreatedByName || '').trim();
@@ -185,7 +185,7 @@ function _generateExpensesHtml(data, serialStart) {
         row += '</td>';
 
         // ── Status badge ─────────────────────────────────────────────────────
-        row += '<td><span class="trans-badge ' + badge + '"><i class="bx ' + icon + '" style="font-size:var(--r2k-text-md);"></i> ' + _expEsc(status) + '</span></td>';
+        row += '<td><span class="trans-badge ' + badge + '"><i class="' + icon + '" style="font-size:var(--r2k-text-md);"></i> ' + _expEsc(status) + '</span></td>';
 
         // ── Payment mode ─────────────────────────────────────────────────────
         var payCount  = parseInt(r.PaymentCount || 0, 10);
@@ -202,19 +202,19 @@ function _generateExpensesHtml(data, serialStart) {
             row += '<div class="pay-mode-cell' + (payCount > 1 ? ' pay-mode-clickable' : '') + '"'
                  + (payCount > 1 ? ' data-trans-uid="' + uid + '" data-trans-num="' + _expAttr(expNum) + '" style="cursor:pointer;"' : '') + '>';
             row += '<div class="d-flex align-items-center gap-1 flex-wrap">';
-            row += '<span class="badge bg-label-primary" style="font-size:var(--r2k-text-xs);"><i class="bx bx-credit-card me-1"></i>' + _expEsc(firstMode) + '</span>';
+            row += '<span class="badge bg-label-primary" style="font-size:var(--r2k-text-xs);"><i class="ph ph-credit-card me-1"></i>' + _expEsc(firstMode) + '</span>';
             if (extraCnt > 0) row += '<span class="badge bg-label-secondary" style="font-size:var(--r2k-text-xs);">+' + extraCnt + '</span>';
             if (hasPayAttach) {
                 row += '<button type="button" class="btn btn-link p-0 transPayAttachBtn"'
                      + ' data-uid="' + uid + '" data-num="' + _expAttr(expNum) + '"'
                      + ' data-url="/expenses/getPaymentAttachments"'
                      + ' title="' + parseInt(r.PaymentAttachmentCount, 10) + ' payment attachment(s)"'
-                     + ' style="font-size:var(--r2k-text-82);line-height:1;color:#d97706;"><i class="bx bx-paperclip"></i></button>';
+                     + ' style="font-size:var(--r2k-text-82);line-height:1;color:#d97706;"><i class="ph ph-paperclip"></i></button>';
             }
             row += '</div>';
             if (!isCashOnly && (bankName || accNum)) {
                 row += '<div style="font-size:var(--r2k-text-xs);color:#6c757d;margin-top:3px;line-height:1.4;">';
-                if (bankName) row += '<div><i class="bx bx-building-house me-1" style="font-size:var(--r2k-text-70);"></i>' + _expEsc(bankName) + '</div>';
+                if (bankName) row += '<div><i class="ph ph-buildings me-1" style="font-size:var(--r2k-text-70);"></i>' + _expEsc(bankName) + '</div>';
                 if (accNum)   row += '<div style="font-family:monospace;letter-spacing:.03em;">' + _expEsc(accNum) + '</div>';
                 row += '</div>';
             }
@@ -241,22 +241,22 @@ function _generateExpensesHtml(data, serialStart) {
                  + ' title="Record Payment">' + _expEsc(sym) + '</button>';
         }
         if (status !== 'Cancelled') {
-            row += '<button class="btn btn-icon btn-sm text-warning expEdit" data-uid="' + uid + '" title="Edit"><i class="bx bx-edit"></i></button>';
+            row += '<button class="btn btn-icon btn-sm text-warning expEdit" data-uid="' + uid + '" title="Edit"><i class="ph ph-note-pencil"></i></button>';
         }
-        row += '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bx bx-dots-vertical-rounded fs-5"></i></button>';
+        row += '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-dots-three-vertical fs-5"></i></button>';
         row += '<ul class="dropdown-menu dropdown-menu-end r2k-action-menu">';
         if (showPending) {
-            row += '<li><button class="dropdown-item expMarkPaid" data-uid="' + uid + '" data-num="' + _expAttr(expNum) + '" data-date="' + _expAttr(expDate) + '" data-total="' + netAmt + '" data-paid="' + paidAmt + '" data-pending="' + pendingAmt + '"><i class="bx bx-wallet me-2 text-success"></i>Record Payment</button></li>';
-            row += '<li><button class="dropdown-item expCancel" data-uid="' + uid + '" data-num="' + _expAttr(expNum) + '"><i class="bx bx-x-circle me-2 text-warning"></i>Cancel Expense</button></li>';
+            row += '<li><button class="dropdown-item expMarkPaid" data-uid="' + uid + '" data-num="' + _expAttr(expNum) + '" data-date="' + _expAttr(expDate) + '" data-total="' + netAmt + '" data-paid="' + paidAmt + '" data-pending="' + pendingAmt + '"><i class="ph ph-wallet me-2 text-success"></i>Record Payment</button></li>';
+            row += '<li><button class="dropdown-item expCancel" data-uid="' + uid + '" data-num="' + _expAttr(expNum) + '"><i class="ph ph-x-circle me-2 text-warning"></i>Cancel Expense</button></li>';
             row += '<li><hr class="dropdown-divider my-1"></li>';
-            row += '<li><button class="dropdown-item text-danger expDelete" data-uid="' + uid + '" data-num="' + _expAttr(expNum) + '"><i class="bx bx-trash me-2"></i>Delete</button></li>';
+            row += '<li><button class="dropdown-item text-danger expDelete" data-uid="' + uid + '" data-num="' + _expAttr(expNum) + '"><i class="ph ph-trash me-2"></i>Delete</button></li>';
         } else if (status === 'Paid') {
-            row += '<li><button class="dropdown-item expClone" data-uid="' + uid + '" data-num="' + _expAttr(expNum) + '"><i class="bx bx-git-branch me-2 text-info"></i>Clone</button></li>';
+            row += '<li><button class="dropdown-item expClone" data-uid="' + uid + '" data-num="' + _expAttr(expNum) + '"><i class="ph ph-git-branch me-2 text-info"></i>Clone</button></li>';
             row += '<li><hr class="dropdown-divider my-1"></li>';
-            row += '<li><button class="dropdown-item text-warning expMarkCancelled" data-uid="' + uid + '" data-num="' + _expAttr(expNum) + '"><i class="bx bx-x-circle me-2"></i>Mark as Cancelled</button></li>';
-            row += '<li><button class="dropdown-item text-danger expDelete" data-uid="' + uid + '" data-num="' + _expAttr(expNum) + '"><i class="bx bx-trash me-2"></i>Delete</button></li>';
+            row += '<li><button class="dropdown-item text-warning expMarkCancelled" data-uid="' + uid + '" data-num="' + _expAttr(expNum) + '"><i class="ph ph-x-circle me-2"></i>Mark as Cancelled</button></li>';
+            row += '<li><button class="dropdown-item text-danger expDelete" data-uid="' + uid + '" data-num="' + _expAttr(expNum) + '"><i class="ph ph-trash me-2"></i>Delete</button></li>';
         } else if (status === 'Cancelled') {
-            row += '<li><button class="dropdown-item text-muted" disabled><i class="bx bx-lock-alt me-2"></i>Cancelled — No Actions</button></li>';
+            row += '<li><button class="dropdown-item text-muted" disabled><i class="ph ph-lock me-2"></i>Cancelled — No Actions</button></li>';
         }
         row += '</ul></div>';
         row += '</div></td>';

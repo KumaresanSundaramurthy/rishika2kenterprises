@@ -38,13 +38,13 @@
                 <div class="container-xxl flex-grow-1 container-p-y">
 
                     <div class="d-flex justify-content-end mb-3">
-                        <a href="<?= site_url('products') ?>" class="btn btn-outline-secondary btn-sm"><i class="bx bx-package me-1"></i>Products</a>
+                        <a href="<?= site_url('products') ?>" class="btn btn-outline-secondary btn-sm"><i class="ph ph-package me-1"></i>Products</a>
                     </div>
 
                     <div class="card">
                         <div class="card-header bg-body-tertiary d-flex align-items-center justify-content-between py-2 px-4">
-                            <span class="fw-semibold bc-card-header-text"><i class="bx bx-cog me-1 text-secondary"></i>Print Label Configuration</span>
-                            <button class="btn btn-primary btn-sm px-4" id="btnSaveBarcodeConfig"><i class="bx bx-save me-1"></i>Save Changes</button>
+                            <span class="fw-semibold bc-card-header-text"><i class="ph ph-gear me-1 text-secondary"></i>Print Label Configuration</span>
+                            <button class="btn btn-primary btn-sm px-4" id="btnSaveBarcodeConfig"><i class="ph ph-floppy-disk me-1"></i>Save Changes</button>
                         </div>
 
                         <div class="table-responsive">
@@ -64,7 +64,7 @@
                                         <td>
                                             <div class="d-flex align-items-center gap-2">
                                                 <div class="bc-type-icon bc-type-icon-barcode d-flex align-items-center justify-content-center">
-                                                    <i class="bx bx-barcode text-primary"></i>
+                                                    <i class="ph ph-barcode text-primary"></i>
                                                 </div>
                                                 <div>
                                                     <div class="fw-semibold bc-type-name">Barcode</div>
@@ -159,7 +159,7 @@
                                         <td>
                                             <div class="d-flex align-items-center gap-2">
                                                 <div class="bc-type-icon bc-type-icon-qr d-flex align-items-center justify-content-center">
-                                                    <i class="bx bx-qr text-info"></i>
+                                                    <i class="ph ph-qr-code text-info"></i>
                                                 </div>
                                                 <div>
                                                     <div class="fw-semibold bc-type-name">QR Code</div>

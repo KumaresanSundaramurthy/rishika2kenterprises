@@ -73,7 +73,7 @@ function openTransAttachModal(uid, num, fetchUrl, accentColor, title, moduleUID)
 
     var $title = $modal.find('#transAttachModalTitle');
     $title.text((title || 'Attachments') + (num ? ' — ' + num : '')).css('color', '#fff');
-    $modal.find('#transAttachModalBanner .bx-paperclip').css('color', '#fff');
+    $modal.find('#transAttachModalBanner .ph-paperclip').css('color', '#fff');
 
     var $gallery = $modal.find('#transAttachGallery');
     $gallery.html('<div class="text-center py-4"><div class="spinner-border text-primary"></div></div>');
@@ -151,8 +151,8 @@ function _buildAttachGalleryHtml(attachments) {
         if (isImg) {
             html += '<div class="col-4 col-md-3"><img src="' + url + '" class="img-fluid rounded" style="cursor:pointer;object-fit:cover;height:90px;width:100%;" title="' + name + '" onclick="_openAttachPreview(\'' + encUrl + '\',\'img\',\'' + name + '\')" /></div>';
         } else {
-            var icon = isPdf ? 'bxs-file-pdf text-danger' : 'bx-file text-secondary';
-            html += '<div class="col-4 col-md-3"><div class="d-flex flex-column align-items-center justify-content-center border rounded p-2" style="cursor:pointer;min-height:90px;" onclick="_openAttachPreview(\'' + encUrl + '\',\'' + (isPdf ? 'pdf' : 'file') + '\',\'' + name + '\')"><i class="bx ' + icon + '" style="font-size:2rem;"></i><span class="text-truncate w-100 text-center mt-1" style="font-size:var(--r2k-text-70);">' + name + '</span></div></div>';
+            var icon = isPdf ? 'ph ph-file-pdf text-danger' : 'ph ph-file text-secondary';
+            html += '<div class="col-4 col-md-3"><div class="d-flex flex-column align-items-center justify-content-center border rounded p-2" style="cursor:pointer;min-height:90px;" onclick="_openAttachPreview(\'' + encUrl + '\',\'' + (isPdf ? 'pdf' : 'file') + '\',\'' + name + '\')"><i class="' + icon + '" style="font-size:2rem;"></i><span class="text-truncate w-100 text-center mt-1" style="font-size:var(--r2k-text-70);">' + name + '</span></div></div>';
         }
     });
     html += '</div>';
@@ -176,7 +176,7 @@ function _openAttachPreview(encUrl, type, name) {
     } else {
         $body.html(
             '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">' +
-                '<a href="' + url + '" target="_blank" class="btn btn-primary btn-lg"><i class="bx bx-download me-2"></i>Download ' + (name || 'File') + '</a>' +
+                '<a href="' + url + '" target="_blank" class="btn btn-primary btn-lg"><i class="ph ph-download-simple me-2"></i>Download ' + (name || 'File') + '</a>' +
             '</div>'
         );
     }

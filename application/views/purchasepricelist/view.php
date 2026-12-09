@@ -1,4 +1,4 @@
-﻿<?php defined('BASEPATH') OR exit('No direct script access allowed'); ?>
+<?php defined('BASEPATH') OR exit('No direct script access allowed'); ?>
 
 <?php $this->load->view('common/header'); ?>
 
@@ -16,13 +16,13 @@
                         <div class="trans-toolbar">
                             <div class="trans-toolbar-filters d-flex align-items-center gap-2 flex-wrap ms-2">
                                 <div class="r2k-search-wrap is-expanded">
-                                    <i class="bx bx-search r2k-si"></i>
+                                    <i class="ph ph-magnifying-glass r2k-si"></i>
                                     <input type="text" id="pplSearchInput"
                                            placeholder="Search product, SKU, vendor…">
                                 </div>
                             </div>
                             <div class="trans-toolbar-actions">
-                                <a href="#" class="r2k-icon-btn PageRefresh" title="Refresh"><i class="bx bx-refresh"></i></a>
+                                <a href="#" class="r2k-icon-btn PageRefresh" title="Refresh"><i class="ph ph-arrow-clockwise"></i></a>
                             </div>
                         </div>
 

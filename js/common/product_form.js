@@ -193,7 +193,7 @@
             },
             templateResult: function (data) {
                 if (data.newTag) {
-                    return $('<span class="text-primary fw-semibold"><i class="bx bx-plus-circle me-1"></i> Create "' + $('<span>').text(data.text).html() + '"</span>');
+                    return $('<span class="text-primary fw-semibold"><i class="ph ph-plus-circle me-1"></i> Create "' + $('<span>').text(data.text).html() + '"</span>');
                 }
                 return data.text;
             },
@@ -596,7 +596,7 @@
                     title             : t('swal_confirm_update', 'Update Item'),
                     icon              : 'question',
                     html              : '<div class="alert alert-warning d-flex align-items-start gap-2 text-start mb-0 swal-info-note">'
-                                      + '<i class="bx bx-error fs-5 mt-1 flex-shrink-0"></i>'
+                                      + '<i class="ph ph-warning fs-5 mt-1 flex-shrink-0"></i>'
                                       + '<span>Note: Your changes will apply only to new documents and will not affect older documents.</span>'
                                       + '</div>',
                     showCancelButton  : true,
@@ -674,7 +674,7 @@
             contentType : false,
             headers     : { Authorization: 'Bearer ' + JwtToken },
             success: function (response) {
-                $btn.prop('disabled', false).html('<i class="bx bx-check me-1"></i>Save');
+                $btn.prop('disabled', false).html('<i class="ph ph-check me-1"></i>Save');
                 if (response.Error) {
                     showToastNotification(response.Message || 'Failed to save product.', 'error');
                     return;
@@ -686,7 +686,7 @@
                 if (typeof _onSaveSuccess === 'function') _onSaveSuccess(response);
             },
             error: function () {
-                $btn.prop('disabled', false).html('<i class="bx bx-check me-1"></i>Save');
+                $btn.prop('disabled', false).html('<i class="ph ph-check me-1"></i>Save');
                 Swal.fire({ icon: 'error', title: t('swal_oops', 'Oops...'), text: t('swal_save_product_failed', 'Failed to save product.') });
             },
             complete: function () {
@@ -851,7 +851,7 @@
             var esc     = function (s) { return $('<span>').text(s || '').html(); };
             var varKey  = (row.SizeUID || 0) + '-' + (row.BrandUID || 0);
             var isUsed  = _usedVariantKeys.has(varKey);
-            var lockBadge = isUsed ? ' <span class="badge bg-label-warning ms-1 var-locked-badge" title="Used in transactions — cannot be removed"><i class="bx bx-lock-alt"></i></span>' : '';
+            var lockBadge = isUsed ? ' <span class="badge bg-label-warning ms-1 var-locked-badge" title="Used in transactions — cannot be removed"><i class="ph ph-lock-simple"></i></span>' : '';
             var sc  = isSizeApp  ? '<td class="var-col-size">'  + esc(row.SizeName)  + lockBadge + '</td>'
                                  : '<td class="var-col-size d-none"></td>';
             var bc  = (!isSizeApp && isBrandApp) ? '<td class="var-col-brand">' + esc(row.BrandName) + lockBadge + '</td>'

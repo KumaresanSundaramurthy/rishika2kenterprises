@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 
 $_listFmt    = $JwtData->GenSettings->ListDateFormat ?? 'd M Y';
 $_fyStart    = (int)($JwtData->GenSettings->FYStartMonth ?? 4);
@@ -11,9 +11,9 @@ $_to         = $this->input->get('to')   ?: date('Y-m-d');
 $this->load->view('common/transactions/header'); ?>
 
 <style>
-.rpt-filter-bar{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid #e2e8f0}
-.rpt-filter-group{display:flex;flex-direction:column;gap:4px}
-.rpt-filter-label{font-size:var(--r2k-text-sm);font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.03em}
+.rpt-filter-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid #e2e8f0}
+.rpt-filter-group{display:flex;flex-direction:row;align-items:center;gap:8px}
+.rpt-filter-label{font-size:var(--r2k-text-sm);font-weight:600;color:#64748b;white-space:nowrap}
 .rpt-filter-control{min-width:200px}
 .rpt-filter-date{width:150px}
 .rpt-stat-card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:12px;transition:box-shadow .15s}
@@ -120,7 +120,6 @@ $this->load->view('common/transactions/header'); ?>
                 <?php $this->load->view('common/apex/page_header', [
                     'pageTitle'       => 'Customer Ledger',
                     'pageDescription' => 'Transaction-wise customer account statement',
-                    'pageIcon'        => 'bx-book-open',
                     'pageIconBg'      => '#dbeafe',
                     'pageIconColor'   => '#2563eb',
                     'pageBackUrl'     => '/reports',
@@ -134,7 +133,7 @@ $this->load->view('common/transactions/header'); ?>
                                 <div class="rpt-filter-label">Customer</div>
                                 <div style="position:relative">
                                     <input type="text" id="clCustSearch" class="form-control rpt-filter-control" placeholder="Search customer…" autocomplete="off">
-                                    <button id="clCustClear" class="cl-cust-clear d-none" type="button"><i class="bx bx-x"></i></button>
+                                    <button id="clCustClear" class="cl-cust-clear d-none" type="button"><i class="ph ph-x"></i></button>
                                     <input type="hidden" id="clCustomerUID" value="0">
                                     <div id="clCustDropdown" class="cl-cust-dropdown"></div>
                                 </div>
@@ -149,14 +148,10 @@ $this->load->view('common/transactions/header'); ?>
                                 <input type="text" id="clToDisplay" class="form-control rpt-filter-date" placeholder="To date" readonly>
                                 <input type="hidden" id="clTo" value="<?php echo htmlspecialchars($_to); ?>">
                             </div>
-                            <div class="rpt-filter-group">
-                                <div class="rpt-filter-label">&nbsp;</div>
-                                <button class="btn btn-primary" id="clApplyBtn">
-                                    <i class="bx bx-search me-1"></i>Apply
-                                </button>
-                            </div>
-                            <div class="rpt-filter-group">
-                                <div class="rpt-filter-label">&nbsp;</div>
+                            <button class="btn btn-primary" id="clApplyBtn">
+                                <i class="ph ph-magnifying-glass me-1"></i>Apply
+                            </button>
+                            <div class="ms-auto d-flex align-items-center gap-2">
                                 <?php $this->load->view('common/partials/export_btn'); ?>
                             </div>
                         </div>
@@ -171,10 +166,11 @@ $this->load->view('common/transactions/header'); ?>
                         <div class="cl-ph-period" id="clPhPeriod"></div>
                     </div>
 
+                    <div class="px-3">
                     <div class="row g-3 mb-3" id="clStatsRow" style="display:none!important">
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-purple"><i class="bx bx-wallet"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-purple"><i class="ph ph-wallet"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Opening Balance</div>
                                     <div class="rpt-stat-val" id="clStatOpening">—</div>
@@ -183,7 +179,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-blue"><i class="bx bx-receipt"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-blue"><i class="ph ph-receipt"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Total Debit (Invoices)</div>
                                     <div class="rpt-stat-val" id="clStatDebit">—</div>
@@ -192,7 +188,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-green"><i class="bx bx-money"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-green"><i class="ph ph-money"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Total Credit (Payments)</div>
                                     <div class="rpt-stat-val" id="clStatCredit">—</div>
@@ -201,7 +197,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-red"><i class="bx bx-trending-up"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-red"><i class="ph ph-trend-up"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Closing Balance</div>
                                     <div class="rpt-stat-val" id="clStatClosing">—</div>
@@ -227,7 +223,7 @@ $this->load->view('common/transactions/header'); ?>
                                 <tbody id="clTableBody">
                                     <tr><td colspan="7">
                                         <div class="cl-placeholder">
-                                            <i class="bx bx-user-circle"></i>
+                                            <i class="ph ph-user-circle"></i>
                                             <div class="cl-placeholder-title">Select a customer to view ledger</div>
                                             <div style="font-size:var(--r2k-text-82)">Choose a customer and date range, then click Apply</div>
                                         </div>
@@ -251,6 +247,7 @@ $this->load->view('common/transactions/header'); ?>
                             </div>
                         </div>
                     </div>
+                    </div><!-- /px-3 -->
                 </div>
                 <?php $this->load->view('common/footer.php'); ?>
             </div>

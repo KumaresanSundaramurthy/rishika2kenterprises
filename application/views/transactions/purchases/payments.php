@@ -27,7 +27,7 @@
                                 <div class="trans-stat-label">Total Payments</div>
                                 <div class="trans-stat-count" id="ppStatCount">0</div>
                                 <div class="trans-stat-amount" id="ppStatAmount">—</div>
-                                <i class="bx bx-money-withdraw trans-stat-icon"></i>
+                                <i class="ph ph-money trans-stat-icon"></i>
                             </div>
                         </div>
                     </div>
@@ -55,16 +55,16 @@
                             <!-- Right controls -->
                             <div class="d-flex align-items-center gap-2 flex-wrap py-2">
                                 <a href="<?= site_url('purchases') ?>" class="btn btn-sm btn-outline-secondary">
-                                    <i class="bx bx-arrow-back me-1"></i>Back to Purchases
+                                    <i class="ph ph-arrow-left me-1"></i>Back to Purchases
                                 </a>
                                 <div class="input-group input-group-sm" style="width:210px;">
-                                    <span class="input-group-text bg-white border-end-0"><i class="bx bx-search text-muted"></i></span>
+                                    <span class="input-group-text bg-white border-end-0"><i class="ph ph-magnifying-glass text-muted"></i></span>
                                     <input type="text" class="form-control border-start-0" id="ppSearch" placeholder="Search vendor, amount, ref…">
                                 </div>
                                 <div class="dropdown">
                                     <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button"
                                             id="ppDateFilterBtn" data-bs-toggle="dropdown" aria-expanded="false">
-                                        <i class="bx bx-calendar me-1"></i><span id="ppDateFilterLabel">This Month</span><strong id="ppDateFilterDates" class="r2k-df-dates" style="display:none;"></strong>
+                                        <i class="ph ph-calendar me-1"></i><span id="ppDateFilterLabel">This Month</span><strong id="ppDateFilterDates" class="r2k-df-dates" style="display:none;"></strong>
                                     </button>
                                     <ul class="dropdown-menu shadow" id="ppDateFilterMenu"
                                         style="width:220px;max-height:360px;overflow-y:auto;font-size:var(--r2k-text-82);"></ul>
@@ -122,7 +122,7 @@
             <div style="background:#fff3e0;border-left:4px solid #f57c00;border-radius:8px 8px 0 0;padding:16px 20px 14px;">
                 <div class="d-flex align-items-center gap-3">
                     <div style="width:44px;height:44px;border-radius:10px;background:rgba(245,124,0,.12);display:flex;align-items:center;justify-content:center;">
-                        <i class="bx bx-money-withdraw fs-4" style="color:#f57c00;"></i>
+                        <i class="ph ph-money fs-4" style="color:#f57c00;"></i>
                     </div>
                     <div class="flex-grow-1">
                         <div class="fw-bold text-dark" style="font-size:1rem;" id="pdUniqueNumber">—</div>
@@ -150,7 +150,7 @@
                 </div>
                 <div id="pdBankSection" style="display:none;background:#f8f9fa;border-radius:8px;padding:12px 14px;margin-bottom:12px;">
                     <div class="text-muted mb-2" style="font-size:var(--r2k-text-70);text-transform:uppercase;letter-spacing:.05em;font-weight:600;">
-                        <i class="bx bx-building-house me-1"></i>Bank Details
+                        <i class="ph ph-bank me-1"></i>Bank Details
                     </div>
                     <div class="row g-2">
                         <div class="col-7">
@@ -285,7 +285,7 @@ function _buildPpRows(rows) {
         html += '<td class="text-end pe-3">';
         if (!isCancelled) {
             html += '<button class="btn btn-sm btn-icon text-danger deletePayment" data-payment-uid="' + parseInt(r.PaymentUID, 10) + '"' +
-                ' data-bs-toggle="tooltip" title="Delete payment"><i class="bx bx-trash"></i></button>';
+                ' data-bs-toggle="tooltip" title="Delete payment"><i class="ph ph-trash"></i></button>';
         }
         html += '</td>';
         html += '</tr>';

@@ -70,7 +70,7 @@
         var $content = $('#plContent');
 
         if (!rows.length) {
-            $content.html('<div class="fin-empty"><i class="bx bx-bar-chart-alt-2"></i>'
+            $content.html('<div class="fin-empty"><i class="ph ph-chart-bar"></i>'
                 + '<div class="fin-empty-title">No ledger accounts found</div>'
                 + '<div>Set up Income and Expense accounts in Chart of Accounts first</div></div>');
             _updateStats(0, 0, 0);
@@ -103,7 +103,7 @@
             + _buildSection('Expenses', expense, 'rpt-num-red', totalExpense, 'Total Expenses')
             + '</div>'
             + '<div class="fin-net-row ' + (isProfit ? 'fin-net-profit' : 'fin-net-loss') + '">'
-            + '<span class="fin-net-label"><i class="bx ' + (isProfit ? 'bx-trending-up' : 'bx-trending-down') + ' me-1"></i>'
+            + '<span class="fin-net-label"><i class="ph ' + (isProfit ? 'ph-trend-up' : 'ph-trend-down') + ' me-1"></i>'
             + (isProfit ? 'Net Profit' : 'Net Loss') + '</span>'
             + '<span class="fin-net-val">' + _fmt(Math.abs(netProfit)) + '</span>'
             + '</div></div>';

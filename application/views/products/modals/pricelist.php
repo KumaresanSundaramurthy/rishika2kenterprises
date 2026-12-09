@@ -8,16 +8,16 @@
             <div class="modal-header bg-white border-bottom d-flex align-items-center justify-content-between px-3 py-2 modal-header-center-sticky trans-theme">
                 <div class="d-flex align-items-center gap-3">
                     <div class="modal-doc-icon bg-primary bg-opacity-10">
-                        <i class="bx bx-purchase-tag text-primary modal-doc-icon-inner"></i>
+                        <i class="ph ph-tag text-primary modal-doc-icon-inner"></i>
                     </div>
                     <h5 class="modal-title mb-0" id="PLModalTitle">Create Price List</h5>
                 </div>
                 <div class="d-flex align-items-center gap-2">
                     <button type="button" class="btn btn-sm btn-primary" onclick="savePriceListForm()">
-                        <i class="bx bx-check me-1"></i>Save
+                        <i class="ph ph-check me-1"></i>Save
                     </button>
                     <button type="button" class="btn btn-sm btn-outline-danger" data-bs-dismiss="modal">
-                        <i class="bx bx-x me-1"></i>Close
+                        <i class="ph ph-x me-1"></i>Close
                     </button>
                 </div>
             </div>
@@ -173,7 +173,7 @@
                         </div>
                         <!-- Loading state -->
                         <div id="PLGlobalLoading" class="text-center text-muted py-3" style="font-size:.84rem;">
-                            <i class="bx bx-loader-alt bx-spin me-1"></i>Loading customer types…
+                            <i class="ph ph-spinner-gap ph-spin me-1"></i>Loading customer types…
                         </div>
                         <!-- Discount table — built by JS -->
                         <div class="table-responsive d-none" id="PLGlobalTableWrap">
@@ -188,7 +188,7 @@
                                 <tbody id="PLGlobalBody"></tbody>
                             </table>
                             <div class="form-text">
-                                <i class="bx bx-info-circle me-1"></i>
+                                <i class="ph ph-info me-1"></i>
                                 Set <strong>0</strong> for customer types that get no discount. This applies to every product in the catalog.
                             </div>
                         </div>
@@ -202,33 +202,33 @@
                                 <span class="text-muted fw-normal" style="font-size:.74rem;">— exact price per product per customer type</span>
                             </h5>
                             <button type="button" class="btn btn-sm btn-outline-primary" onclick="_openPLProductSearch(null)">
-                                <i class="bx bx-plus me-1"></i>Add Product
+                                <i class="ph ph-plus me-1"></i>Add Product
                             </button>
                         </div>
                         <div class="form-text mb-2">
-                            <i class="bx bx-info-circle me-1"></i>
+                            <i class="ph ph-info me-1"></i>
                             Add <strong>multiple rows for the same product</strong> with different Min/Max Qty to create
                             quantity break tiers — e.g. 1–9 units: ₹55 | 10–49: ₹48 | 50+: ₹43.
                             All price fields are required.
                         </div>
                         <!-- Loading state -->
                         <div id="PLRulesLoading" class="text-center text-muted py-3 d-none" style="font-size:.84rem;">
-                            <i class="bx bx-loader-alt bx-spin me-1"></i>Loading customer types…
+                            <i class="ph ph-spinner-gap ph-spin me-1"></i>Loading customer types…
                         </div>
                         <!-- Tax-inclusive notice -->
                         <div class="alert alert-info py-2 mb-2 small">
-                            <i class="bx bx-info-circle me-1"></i>
+                            <i class="ph ph-info me-1"></i>
                             <strong>Prices are tax-inclusive.</strong> All amounts entered here include tax. For products configured as <em>Without Tax</em> on the transaction page, amounts will differ accordingly.
                         </div>
                         <!-- Inline product search panel — shown when "+ Add Product" or re-pick pencil clicked -->
                         <div id="PLProductSearchPanel" class="d-none border rounded mb-2">
                             <div class="d-flex align-items-center gap-2 p-2 border-bottom bg-light">
                                 <div class="input-group input-group-sm flex-grow-1">
-                                    <span class="input-group-text"><i class="bx bx-search"></i></span>
+                                    <span class="input-group-text"><i class="ph ph-magnifying-glass"></i></span>
                                     <input type="text" id="plProdSearchInput" class="form-control"
                                            placeholder="Search by name, category or part number…" autocomplete="off">
                                     <button type="button" id="plProdSearchClear" class="btn btn-outline-secondary d-none">
-                                        <i class="bx bx-x"></i>
+                                        <i class="ph ph-x"></i>
                                     </button>
                                 </div>
                                 <button type="button" id="plProdSearchCancel" class="btn btn-sm btn-outline-secondary flex-shrink-0">
@@ -240,7 +240,7 @@
                                     <tbody id="plProdSearchResults">
                                         <tr>
                                             <td colspan="2" class="text-center py-4 text-muted">
-                                                <i class="bx bx-loader-alt bx-spin me-1"></i> Loading products…
+                                                <i class="ph ph-spinner-gap ph-spin me-1"></i> Loading products…
                                             </td>
                                         </tr>
                                     </tbody>
@@ -254,7 +254,7 @@
                         <!-- Product block cards — one card per product, each has qty tier sub-table -->
                         <div id="PLProductBlocksWrap" class="mb-2"></div>
                         <div id="PLRulesEmpty" class="text-center text-muted py-4 mb-2 d-none" style="font-size:var(--r2k-text-82);">
-                            <i class="bx bx-info-circle me-1"></i>
+                            <i class="ph ph-info me-1"></i>
                             No product rules yet. Click <strong>+ Add Product</strong> to define prices.
                         </div>
                     </div>

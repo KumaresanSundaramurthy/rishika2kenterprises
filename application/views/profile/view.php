@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <?php
 // ── PHP helpers ───────────────────────────────────────────────────────────────
@@ -61,7 +61,6 @@ $attachments = $userAttachments ?? [];
         <div class="layout-page">
             <div class="content-wrapper apex-content">
                 <?php $this->load->view('common/apex/page_header', [
-                    'pageIcon'        => 'bx-user-circle',
                     'pageIconBg'      => '#ede9fe',
                     'pageIconColor'   => '#7c3aed',
                     'pageTitle'       => $PageTitle       ?? 'My Profile',
@@ -97,39 +96,39 @@ $attachments = $userAttachments ?? [];
                                 <nav class="p-3 flex-grow-1">
                                     <div class="profile-nav-label">Profile</div>
                                     <a href="javascript:void(0)" id="nav-personal" class="profile-nav-link active" data-section="personal">
-                                        <i class="bx bx-user"></i><span>Personal</span>
+                                        <i class="ph ph-user"></i><span>Personal</span>
                                     </a>
                                     <a href="javascript:void(0)" id="nav-workinfo" class="profile-nav-link" data-section="workinfo">
-                                        <i class="bx bx-briefcase"></i><span>Work Info</span>
+                                        <i class="ph ph-briefcase"></i><span>Work Info</span>
                                     </a>
                                     <a href="javascript:void(0)" id="nav-addresses" class="profile-nav-link" data-section="addresses">
-                                        <i class="bx bx-map-pin"></i><span>Addresses</span>
+                                        <i class="ph ph-map-pin"></i><span>Addresses</span>
                                     </a>
                                     <a href="javascript:void(0)" id="nav-emergency" class="profile-nav-link" data-section="emergency">
-                                        <i class="bx bx-phone-call"></i><span>Emergency Contacts</span>
+                                        <i class="ph ph-phone-call"></i><span>Emergency Contacts</span>
                                     </a>
 
                                     <div class="profile-nav-label mt-2">Account</div>
                                     <a href="javascript:void(0)" id="nav-documents" class="profile-nav-link" data-section="documents">
-                                        <i class="bx bx-paperclip"></i>
+                                        <i class="ph ph-paperclip"></i>
                                         <span>Documents</span>
                                         <?php if (count($attachments) > 0): ?>
                                         <span class="badge bg-label-secondary ms-auto profile-badge-xs"><?php echo count($attachments); ?></span>
                                         <?php endif; ?>
                                     </a>
                                     <a href="javascript:void(0)" id="nav-signatures" class="profile-nav-link" data-section="signatures">
-                                        <i class="bx bx-pen"></i><span>Signatures</span>
+                                        <i class="ph ph-pen"></i><span>Signatures</span>
                                     </a>
                                     <a href="javascript:void(0)" id="nav-bankdetails" class="profile-nav-link" data-section="bankdetails">
-                                        <i class="bx bx-credit-card"></i><span>Bank Details</span>
+                                        <i class="ph ph-credit-card"></i><span>Bank Details</span>
                                     </a>
                                     <a href="javascript:void(0)" id="nav-expenses" class="profile-nav-link" data-section="expenses">
-                                        <i class="bx bx-receipt"></i><span>Expenses</span>
+                                        <i class="ph ph-receipt"></i><span>Expenses</span>
                                     </a>
 
                                     <div class="profile-nav-label mt-2">Career</div>
                                     <a href="javascript:void(0)" id="nav-education" class="profile-nav-link" data-section="education">
-                                        <i class="bx bx-book-open"></i><span>Education & Exp</span>
+                                        <i class="ph ph-book-open"></i><span>Education & Exp</span>
                                     </a>
                                 </nav>
 
@@ -148,7 +147,7 @@ $attachments = $userAttachments ?? [];
                                         </div>
                                         <button type="button" class="btn btn-primary btn-sm px-3" id="btnSavePersonal">
                                             <span class="spinner-border spinner-border-sm me-1 d-none" id="spinnerPersonal"></span>
-                                            <i class="bx bx-save me-1" id="iconPersonal"></i>Update
+                                            <i class="ph ph-floppy-disk me-1" id="iconPersonal"></i>Update
                                         </button>
                                     </div>
 
@@ -211,7 +210,7 @@ $attachments = $userAttachments ?? [];
                                         </div>
                                         <button type="button" class="btn btn-primary btn-sm px-3" id="btnSaveWorkInfo">
                                             <span class="spinner-border spinner-border-sm me-1 d-none" id="spinnerWorkInfo"></span>
-                                            <i class="bx bx-save me-1" id="iconWorkInfo"></i>Save
+                                            <i class="ph ph-floppy-disk me-1" id="iconWorkInfo"></i>Save
                                         </button>
                                     </div>
 
@@ -359,7 +358,7 @@ $attachments = $userAttachments ?? [];
                                         </div>
                                         <button type="button" class="btn btn-primary btn-sm px-3" id="btnSaveAddresses">
                                             <span class="spinner-border spinner-border-sm me-1 d-none" id="spinnerAddr"></span>
-                                            <i class="bx bx-save me-1" id="iconAddr"></i>Save
+                                            <i class="ph ph-floppy-disk me-1" id="iconAddr"></i>Save
                                         </button>
                                     </div>
 
@@ -367,14 +366,14 @@ $attachments = $userAttachments ?? [];
                                         <!-- Current Address -->
                                         <div class="col-md-6">
                                             <div class="d-flex align-items-center justify-content-between mb-2">
-                                                <div class="addr-col-header mb-0"><i class="bx bx-map-pin me-1"></i>Current Address</div>
+                                                <div class="addr-col-header mb-0"><i class="ph ph-map-pin me-1"></i>Current Address</div>
                                                 <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2 d-none profile-copy-btn" id="btnCopyToCurr">
-                                                    <i class="bx bx-copy-alt me-1"></i>Copy from Permanent
+                                                    <i class="ph ph-copy me-1"></i>Copy from Permanent
                                                 </button>
                                             </div>
                                             <div id="profCurrAddrBox" class="profile-addr-box">
                                                 <div class="profile-addr-empty">
-                                                    <i class="bx bx-map-alt profile-addr-empty-icon"></i>
+                                                    <i class="ph ph-map-pin profile-addr-empty-icon"></i>
                                                     Click to add current address
                                                 </div>
                                             </div>
@@ -382,14 +381,14 @@ $attachments = $userAttachments ?? [];
                                         <!-- Permanent Address -->
                                         <div class="col-md-6">
                                             <div class="d-flex align-items-center justify-content-between mb-2">
-                                                <div class="addr-col-header mb-0"><i class="bx bx-home me-1"></i>Permanent Address</div>
+                                                <div class="addr-col-header mb-0"><i class="ph ph-house me-1"></i>Permanent Address</div>
                                                 <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2 d-none profile-copy-btn" id="btnCopyToPerm">
-                                                    <i class="bx bx-copy-alt me-1"></i>Copy from Current
+                                                    <i class="ph ph-copy me-1"></i>Copy from Current
                                                 </button>
                                             </div>
                                             <div id="profPermAddrBox" class="profile-addr-box">
                                                 <div class="profile-addr-empty">
-                                                    <i class="bx bx-map-alt profile-addr-empty-icon"></i>
+                                                    <i class="ph ph-map-pin profile-addr-empty-icon"></i>
                                                     Click to add permanent address
                                                 </div>
                                             </div>
@@ -409,7 +408,7 @@ $attachments = $userAttachments ?? [];
 
                                     <!-- Upload Zone -->
                                     <div class="doc-upload-zone" id="docUploadZone">
-                                        <i class="bx bx-cloud-upload dz-icon"></i>
+                                        <i class="ph ph-cloud-upload dz-icon"></i>
                                         <div class="dz-body">
                                             <div class="dz-title">Drag &amp; drop files here</div>
                                             <div class="dz-sub">or click to browse</div>
@@ -450,11 +449,11 @@ $attachments = $userAttachments ?? [];
                                             <p>Digital signatures used on invoices and documents</p>
                                         </div>
                                         <button type="button" class="btn btn-primary btn-sm px-3" id="btnAddSignature">
-                                            <i class="bx bx-plus me-1"></i>Add Signature
+                                            <i class="ph ph-plus me-1"></i>Add Signature
                                         </button>
                                     </div>
                                     <div class="alert alert-info d-flex align-items-center py-2 px-3 mb-3 alert-sm-text">
-                                        <i class="bx bx-info-circle flex-shrink-0 me-2"></i>
+                                        <i class="ph ph-info flex-shrink-0 me-2"></i>
                                         Only one signature can be set as default at a time.
                                     </div>
                                     <div id="signaturesContainer">
@@ -477,9 +476,9 @@ $attachments = $userAttachments ?? [];
                                     <!-- Education -->
                                     <div class="mb-5">
                                         <div class="d-flex align-items-center justify-content-between mb-3">
-                                            <div class="wf-group-label mb-0"><i class="bx bx-book-open me-1"></i>Education Details</div>
+                                            <div class="wf-group-label mb-0"><i class="ph ph-book-open me-1"></i>Education Details</div>
                                             <button type="button" class="btn btn-sm btn-primary" id="btnAddEdu">
-                                                <i class="bx bx-plus me-1"></i>Add Education
+                                                <i class="ph ph-plus me-1"></i>Add Education
                                             </button>
                                         </div>
                                         <div id="eduTableWrap">
@@ -503,9 +502,9 @@ $attachments = $userAttachments ?? [];
                                     <!-- Experience -->
                                     <div>
                                         <div class="d-flex align-items-center justify-content-between mb-3">
-                                            <div class="wf-group-label mb-0"><i class="bx bx-briefcase me-1"></i>Previous Experience</div>
+                                            <div class="wf-group-label mb-0"><i class="ph ph-briefcase me-1"></i>Previous Experience</div>
                                             <button type="button" class="btn btn-sm btn-primary" id="btnAddExp">
-                                                <i class="bx bx-plus me-1"></i>Add Experience
+                                                <i class="ph ph-plus me-1"></i>Add Experience
                                             </button>
                                         </div>
                                         <div id="expTableWrap">
@@ -536,11 +535,11 @@ $attachments = $userAttachments ?? [];
                                             <p>People to contact in case of an emergency</p>
                                         </div>
                                         <button type="button" class="btn btn-primary btn-sm px-3" id="btnAddEmgContact">
-                                            <i class="bx bx-plus me-1"></i>Add Contact
+                                            <i class="ph ph-plus me-1"></i>Add Contact
                                         </button>
                                     </div>
                                     <div id="emgNoPrimaryAlert" class="alert alert-warning d-flex align-items-center py-2 px-3 mb-3 alert-sm-text">
-                                        <i class="bx bx-info-circle flex-shrink-0 me-2"></i>
+                                        <i class="ph ph-info flex-shrink-0 me-2"></i>
                                         At least one emergency contact should be marked as the primary contact.
                                     </div>
                                     <div id="emgContactTableWrap">
@@ -560,13 +559,13 @@ $attachments = $userAttachments ?? [];
                                         </div>
                                         <button type="button" class="btn btn-primary btn-sm px-3" id="btnSaveBankDetails">
                                             <span class="spinner-border spinner-border-sm me-1 d-none" id="spinnerBank"></span>
-                                            <i class="bx bx-save me-1" id="iconBank"></i>Save
+                                            <i class="ph ph-floppy-disk me-1" id="iconBank"></i>Save
                                         </button>
                                     </div>
 
                                     <input type="hidden" id="bankDetailUID" value="0">
 
-                                    <div class="wf-group-label mb-3"><i class="bx bx-credit-card me-1"></i>Bank Account Details</div>
+                                    <div class="wf-group-label mb-3"><i class="ph ph-credit-card me-1"></i>Bank Account Details</div>
 
                                     <div class="row g-3">
                                         <div class="col-12">
@@ -575,7 +574,7 @@ $attachments = $userAttachments ?? [];
                                                 <input type="text" class="form-control form-control-sm text-uppercase" id="ifscCode" placeholder="e.g. SBIN0001234" maxlength="50">
                                                 <button class="btn btn-outline-primary" type="button" id="btnFetchIFSC" title="Auto-fill bank name and branch from IFSC">
                                                     <span class="spinner-border spinner-border-sm d-none me-1" id="spinnerIFSC"></span>
-                                                    <i class="bx bx-search-alt me-1" id="iconIFSC"></i>Fetch
+                                                    <i class="ph ph-magnifying-glass me-1" id="iconIFSC"></i>Fetch
                                                 </button>
                                             </div>
                                             <div class="form-text form-text-xs">Enter IFSC code and click Fetch to auto-fill bank name &amp; branch.</div>
@@ -593,14 +592,14 @@ $attachments = $userAttachments ?? [];
                                             <div class="input-group input-group-sm">
                                                 <input type="password" class="form-control form-control-sm" id="accountNumber" placeholder="Account number" maxlength="50" autocomplete="new-password">
                                                 <button class="btn btn-outline-secondary toggleAccNo" type="button" data-target="accountNumber" tabindex="-1" title="Show / Hide">
-                                                    <i class="bx bx-hide"></i>
+                                                    <i class="ph ph-eye-slash"></i>
                                                 </button>
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <label class="form-label form-label-sm">Confirm Account Number</label>
                                             <input type="text" class="form-control form-control-sm" id="confirmAccountNumber" placeholder="Re-enter account number" maxlength="50" autocomplete="off">
-                                            <div class="text-danger d-none acc-mismatch-msg" id="accNoMismatch"><i class="bx bx-error-circle me-1"></i>Account numbers do not match.</div>
+                                            <div class="text-danger d-none acc-mismatch-msg" id="accNoMismatch"><i class="ph ph-warning-circle me-1"></i>Account numbers do not match.</div>
                                         </div>
                                         <div class="col-md-6">
                                             <label class="form-label form-label-sm">Account Holder Name</label>
@@ -623,7 +622,7 @@ $attachments = $userAttachments ?? [];
                                         <!-- UPI Details -->
                                         <div class="col-12 mt-2">
                                             <hr class="my-1">
-                                            <div class="wf-group-label my-3"><i class="bx bx-qr me-1"></i>UPI Details</div>
+                                            <div class="wf-group-label my-3"><i class="ph ph-qr-code me-1"></i>UPI Details</div>
                                         </div>
                                         <div class="col-md-6">
                                             <label class="form-label form-label-sm">UPI ID</label>
@@ -646,7 +645,7 @@ $attachments = $userAttachments ?? [];
                                             <p>Track and submit your expense claims for reimbursement</p>
                                         </div>
                                         <button type="button" class="btn btn-primary btn-sm px-3" id="btnAddExpense">
-                                            <i class="bx bx-plus me-1"></i>Add Expense
+                                            <i class="ph ph-plus me-1"></i>Add Expense
                                         </button>
                                     </div>
 
@@ -696,14 +695,14 @@ $attachments = $userAttachments ?? [];
             <div class="vtm-banner" style="--vtm-color:#696cff;--vtm-bg:#eff0ff;--vtm-icon-bg:rgba(105,108,255,.13);">
                 <div class="vtm-banner-inner">
                     <div class="vtm-banner-left">
-                        <div class="vtm-banner-icon"><i class="bx bx-pen" id="sigModalIcon"></i></div>
+                        <div class="vtm-banner-icon"><i class="ph ph-pen" id="sigModalIcon"></i></div>
                         <div>
                             <div class="vtm-doc-number" id="sigModalTitle">Add Signature</div>
                             <div class="vtm-doc-meta" id="sigModalMeta">Upload an image or draw your signature on a canvas</div>
                         </div>
                     </div>
                     <div class="vtm-banner-right">
-                        <button type="button" class="vtm-close-btn" data-bs-dismiss="modal" aria-label="Close"><i class="bx bx-x"></i></button>
+                        <button type="button" class="vtm-close-btn" data-bs-dismiss="modal" aria-label="Close"><i class="ph ph-x"></i></button>
                     </div>
                 </div>
             </div>
@@ -717,12 +716,12 @@ $attachments = $userAttachments ?? [];
                 <ul class="nav nav-tabs px-4 pt-3 border-bottom" id="sigMethodTabs" role="tablist">
                     <li class="nav-item" role="presentation">
                         <button class="nav-link active" id="sig-upload-tab" data-bs-toggle="tab" data-bs-target="#sig-upload-pane" type="button" role="tab">
-                            <i class="bx bx-upload me-1"></i>Upload Image
+                            <i class="ph ph-upload me-1"></i>Upload Image
                         </button>
                     </li>
                     <li class="nav-item" role="presentation">
                         <button class="nav-link" id="sig-draw-tab" data-bs-toggle="tab" data-bs-target="#sig-draw-pane" type="button" role="tab">
-                            <i class="bx bx-pencil me-1"></i>Draw
+                            <i class="ph ph-pencil me-1"></i>Draw
                         </button>
                     </li>
                 </ul>
@@ -747,7 +746,7 @@ $attachments = $userAttachments ?? [];
                             <div class="d-flex align-items-center gap-2">
                                 <label class="form-label mb-0 small text-muted">Color</label>
                                 <input type="color" id="sigPenColor" value="#000000" class="form-control form-control-color sig-color-picker">
-                                <button type="button" class="btn btn-sm btn-outline-secondary" id="btnClearCanvas"><i class="bx bx-eraser me-1"></i>Clear</button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" id="btnClearCanvas"><i class="ph ph-eraser me-1"></i>Clear</button>
                             </div>
                         </div>
                         <div class="sig-canvas-wrap">
@@ -761,7 +760,7 @@ $attachments = $userAttachments ?? [];
             <div class="modal-footer">
                 <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Cancel</button>
                 <button type="button" class="btn btn-primary" id="btnSaveSignature">
-                    <i class="bx bx-save me-1"></i>Save Signature
+                    <i class="ph ph-floppy-disk me-1"></i>Save Signature
                 </button>
             </div>
         </div>
@@ -776,14 +775,14 @@ $attachments = $userAttachments ?? [];
             <div class="vtm-banner" style="--vtm-color:#ff3e1d;--vtm-bg:#fff1ee;--vtm-icon-bg:rgba(255,62,29,.12);">
                 <div class="vtm-banner-inner">
                     <div class="vtm-banner-left">
-                        <div class="vtm-banner-icon"><i class="bx bx-phone-call"></i></div>
+                        <div class="vtm-banner-icon"><i class="ph ph-phone-call"></i></div>
                         <div>
                             <div class="vtm-doc-number" id="emgModalTitle">Add Emergency Contact</div>
                             <div class="vtm-doc-meta">Person to reach in case of emergency</div>
                         </div>
                     </div>
                     <div class="vtm-banner-right">
-                        <button type="button" class="vtm-close-btn" data-bs-dismiss="modal" aria-label="Close"><i class="bx bx-x"></i></button>
+                        <button type="button" class="vtm-close-btn" data-bs-dismiss="modal" aria-label="Close"><i class="ph ph-x"></i></button>
                     </div>
                 </div>
             </div>
@@ -875,7 +874,7 @@ $attachments = $userAttachments ?? [];
                 <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Cancel</button>
                 <button type="button" class="btn btn-primary" id="btnSaveEmgContact">
                     <span class="spinner-border spinner-border-sm me-1 d-none" id="spinnerEmg"></span>
-                    <i class="bx bx-save me-1" id="iconEmg"></i>Save
+                    <i class="ph ph-floppy-disk me-1" id="iconEmg"></i>Save
                 </button>
             </div>
         </div>
@@ -890,14 +889,14 @@ $attachments = $userAttachments ?? [];
             <div class="vtm-banner" style="--vtm-color:#696cff;--vtm-bg:#eff0ff;--vtm-icon-bg:rgba(105,108,255,.13);">
                 <div class="vtm-banner-inner">
                     <div class="vtm-banner-left">
-                        <div class="vtm-banner-icon"><i class="bx bx-book-open"></i></div>
+                        <div class="vtm-banner-icon"><i class="ph ph-book-open"></i></div>
                         <div>
                             <div class="vtm-doc-number" id="eduModalTitle">Add Education</div>
                             <div class="vtm-doc-meta">Academic qualification details</div>
                         </div>
                     </div>
                     <div class="vtm-banner-right">
-                        <button type="button" class="vtm-close-btn" data-bs-dismiss="modal" aria-label="Close"><i class="bx bx-x"></i></button>
+                        <button type="button" class="vtm-close-btn" data-bs-dismiss="modal" aria-label="Close"><i class="ph ph-x"></i></button>
                     </div>
                 </div>
             </div>
@@ -972,7 +971,7 @@ $attachments = $userAttachments ?? [];
                 <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Cancel</button>
                 <button type="button" class="btn btn-primary" id="btnSaveEdu">
                     <span class="spinner-border spinner-border-sm me-1 d-none" id="spinnerEdu"></span>
-                    <i class="bx bx-save me-1" id="iconEdu"></i>Save
+                    <i class="ph ph-floppy-disk me-1" id="iconEdu"></i>Save
                 </button>
             </div>
         </div>
@@ -987,14 +986,14 @@ $attachments = $userAttachments ?? [];
             <div class="vtm-banner" style="--vtm-color:#696cff;--vtm-bg:#eff0ff;--vtm-icon-bg:rgba(105,108,255,.13);">
                 <div class="vtm-banner-inner">
                     <div class="vtm-banner-left">
-                        <div class="vtm-banner-icon"><i class="bx bx-briefcase"></i></div>
+                        <div class="vtm-banner-icon"><i class="ph ph-briefcase"></i></div>
                         <div>
                             <div class="vtm-doc-number" id="expModalTitle">Add Experience</div>
                             <div class="vtm-doc-meta">Previous work experience details</div>
                         </div>
                     </div>
                     <div class="vtm-banner-right">
-                        <button type="button" class="vtm-close-btn" data-bs-dismiss="modal" aria-label="Close"><i class="bx bx-x"></i></button>
+                        <button type="button" class="vtm-close-btn" data-bs-dismiss="modal" aria-label="Close"><i class="ph ph-x"></i></button>
                     </div>
                 </div>
             </div>
@@ -1027,7 +1026,7 @@ $attachments = $userAttachments ?? [];
                 <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Cancel</button>
                 <button type="button" class="btn btn-primary" id="btnSaveExp">
                     <span class="spinner-border spinner-border-sm me-1 d-none" id="spinnerExp"></span>
-                    <i class="bx bx-save me-1" id="iconExp"></i>Save
+                    <i class="ph ph-floppy-disk me-1" id="iconExp"></i>Save
                 </button>
             </div>
         </div>
@@ -1042,14 +1041,14 @@ $attachments = $userAttachments ?? [];
             <div class="vtm-banner" style="--vtm-color:#696cff;--vtm-bg:#eff0ff;--vtm-icon-bg:rgba(105,108,255,.13);">
                 <div class="vtm-banner-inner">
                     <div class="vtm-banner-left">
-                        <div class="vtm-banner-icon"><i class="bx bx-receipt"></i></div>
+                        <div class="vtm-banner-icon"><i class="ph ph-receipt"></i></div>
                         <div>
                             <div class="vtm-doc-number" id="expModalTitle">Add Expense</div>
                             <div class="vtm-doc-meta" id="expModalMeta">Fill in your expense details below</div>
                         </div>
                     </div>
                     <div class="vtm-banner-right">
-                        <button type="button" class="vtm-close-btn" data-bs-dismiss="modal" aria-label="Close"><i class="bx bx-x"></i></button>
+                        <button type="button" class="vtm-close-btn" data-bs-dismiss="modal" aria-label="Close"><i class="ph ph-x"></i></button>
                     </div>
                 </div>
             </div>
@@ -1112,7 +1111,7 @@ $attachments = $userAttachments ?? [];
                     <div class="col-12">
                         <label class="form-label fw-semibold">Receipts</label>
                         <div class="doc-upload-zone mb-2" id="expReceiptZone">
-                            <i class="bx bx-receipt dz-icon"></i>
+                            <i class="ph ph-receipt dz-icon"></i>
                             <div class="dz-body">
                                 <div class="dz-title">Drag &amp; drop receipts here</div>
                                 <div class="dz-sub">or click to browse</div>
@@ -1145,7 +1144,7 @@ $attachments = $userAttachments ?? [];
                 <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Cancel</button>
                 <button type="button" class="btn btn-primary" id="btnSubmitExp">
                     <span class="spinner-border spinner-border-sm me-1 d-none" id="spinnerExpSubmit"></span>
-                    <i class="bx bx-save me-1" id="iconExpSubmit"></i>Save Expense
+                    <i class="ph ph-floppy-disk me-1" id="iconExpSubmit"></i>Save Expense
                 </button>
             </div>
         </div>
@@ -1475,7 +1474,7 @@ $(function () {
         if (!a.Line1 && !a.State && !a.Pincode) {
             $box.removeClass('has-addr').html(
                 '<div class="profile-addr-empty">' +
-                '<i class="bx bx-map-alt profile-addr-empty-icon"></i>' +
+                '<i class="ph ph-map-pin profile-addr-empty-icon"></i>' +
                 'Click to add ' + label + '</div>'
             );
             return;
@@ -1487,7 +1486,7 @@ $(function () {
         if (loc) lines.push('<div>' + $('<span>').text(loc).html() + '</div>');
         $box.addClass('has-addr').html(
             '<div class="profile-addr-text">' + lines.join('') +
-            '<div class="addr-edit-hint"><i class="bx bx-pencil me-1"></i>Click to edit</div></div>'
+            '<div class="addr-edit-hint"><i class="ph ph-pencil me-1"></i>Click to edit</div></div>'
         );
     }
 
@@ -1625,10 +1624,10 @@ $(function () {
     var _docTypeOrder = ['ID Proof', 'Resume', 'Certificate', 'Other'];
 
     function _docFileIcon(ft, name) {
-        if (/image\//i.test(ft) || /\.(jpg|jpeg|png|gif|webp)$/i.test(name)) return 'bx-image-alt text-success';
-        if (/pdf/i.test(ft)     || /\.pdf$/i.test(name))                      return 'bxs-file-pdf text-danger';
-        if (/word|doc/i.test(ft)|| /\.(doc|docx)$/i.test(name))               return 'bxs-file-doc text-primary';
-        return 'bx-file text-secondary';
+        if (/image\//i.test(ft) || /\.(jpg|jpeg|png|gif|webp)$/i.test(name)) return 'ph ph-image text-success';
+        if (/pdf/i.test(ft)     || /\.pdf$/i.test(name))                      return 'ph ph-file-pdf text-danger';
+        if (/word|doc/i.test(ft)|| /\.(doc|docx)$/i.test(name))               return 'ph ph-file-text text-primary';
+        return 'ph ph-file text-secondary';
     }
 
     function _docFileType(ft, name) {
@@ -1654,7 +1653,7 @@ $(function () {
         if (!list || list.length === 0) {
             $('#docTableBody').html(
                 '<tr><td colspan="6" class="text-center text-muted py-5">' +
-                '<i class="bx bx-folder-open d-block mx-auto mb-2 empty-state-icon"></i>' +
+                '<i class="ph ph-folder-open d-block mx-auto mb-2 empty-state-icon"></i>' +
                 '<span class="empty-state-text">No documents uploaded yet. Drag &amp; drop or click above to upload.</span>' +
                 '</td></tr>'
             );
@@ -1676,15 +1675,15 @@ $(function () {
             html += '<tr>';
             html += '<td class="text-center doc-seq-cell">' + (i + 1) + '</td>';
             html += '<td><div class="d-flex align-items-center gap-2">';
-            html += '<i class="bx ' + iconCls + ' profile-attach-preview-btn flex-shrink-0 profile-attach-icon" data-enc="' + encUrl + '" data-ftype="' + ftype + '" data-fname="' + safeName + '" title="Preview"></i>';
+            html += '<i class="' + iconCls + ' profile-attach-preview-btn flex-shrink-0 profile-attach-icon" data-enc="' + encUrl + '" data-ftype="' + ftype + '" data-fname="' + safeName + '" title="Preview"></i>';
             html += '<span class="text-truncate profile-attach-preview-btn fw-medium profile-attach-name" data-enc="' + encUrl + '" data-ftype="' + ftype + '" data-fname="' + safeName + '" title="' + safeName + '">' + safeName + '</span>';
             html += '</div></td>';
             html += '<td><span class="badge bg-label-' + color + ' profile-badge-sm">' + safeType + '</span></td>';
             html += '<td class="text-end doc-meta-cell">' + (_docFormatSize(a.FileSize) || '—') + '</td>';
             html += '<td class="doc-meta-cell">' + (_docFormatDate(a.CreatedOn) || '—') + '</td>';
             html += '<td class="text-center"><div class="d-flex align-items-center justify-content-center gap-1">';
-            html += '<button type="button" class="btn btn-icon btn-sm text-warning profile-attach-preview-btn" data-enc="' + encUrl + '" data-ftype="' + ftype + '" data-fname="' + safeName + '" title="Preview"><i class="bx bx-show"></i></button>';
-            html += '<button type="button" class="btn btn-icon btn-sm text-danger profile-attach-delete-btn" data-uid="' + a.AttachUID + '" title="Delete"><i class="bx bx-trash"></i></button>';
+            html += '<button type="button" class="btn btn-icon btn-sm text-warning profile-attach-preview-btn" data-enc="' + encUrl + '" data-ftype="' + ftype + '" data-fname="' + safeName + '" title="Preview"><i class="ph ph-eye"></i></button>';
+            html += '<button type="button" class="btn btn-icon btn-sm text-danger profile-attach-delete-btn" data-uid="' + a.AttachUID + '" title="Delete"><i class="ph ph-trash"></i></button>';
             html += '</div></td>';
             html += '</tr>';
         });
@@ -1699,7 +1698,7 @@ $(function () {
         } else if (type === 'pdf') {
             body = '<iframe src="' + url + '" class="preview-iframe"></iframe>';
         } else {
-            body = '<div class="text-white text-center py-5"><i class="bx bx-download download-icon-lg"></i><br><a href="' + url + '" target="_blank" class="btn btn-light mt-3"><i class="bx bx-download me-1"></i>Download File</a></div>';
+            body = '<div class="text-white text-center py-5"><i class="ph ph-download download-icon-lg"></i><br><a href="' + url + '" target="_blank" class="btn btn-light mt-3"><i class="ph ph-download me-1"></i>Download File</a></div>';
         }
         $('#attachPreviewTitle').text(name || 'Preview');
         $('#attachPreviewBody').html(body);
@@ -1733,7 +1732,7 @@ $(function () {
         var safeName = $('<s>').text(file.name).html();
         $('#docUploadQueue').append(
             '<div class="d-flex align-items-center gap-2 border rounded px-3 py-2 mb-2 doc-queue-item queue-item-text" id="' + id + '">' +
-            '<i class="bx ' + iconCls + ' flex-shrink-0 queue-item-icon"></i>' +
+            '<i class="' + iconCls + ' flex-shrink-0 queue-item-icon"></i>' +
             '<div class="queue-item-info">' +
             '<div class="text-truncate fw-medium">' + safeName + '</div>' +
             '<div class="progress mt-1"><div class="progress-bar progress-bar-striped progress-bar-animated bg-primary" style="width:100%;"></div></div>' +
@@ -1869,8 +1868,8 @@ $(function () {
         if (editUID > 0) {
             $('#sigModalTitle').text('Edit Signature');
             $('#sigModalMeta').text('Update the label or replace the signature content');
-            $('#sigModalIcon').removeClass('bx-pen').addClass('bx-edit');
-            $('#btnSaveSignature').html('<i class="bx bx-save me-1"></i>Update Signature');
+            $('#sigModalIcon').removeClass('ph-pen').addClass('ph-pencil');
+            $('#btnSaveSignature').html('<i class="ph ph-floppy-disk me-1"></i>Update Signature');
             $('#sigLabel').val(label || '');
             if (type === 'Draw') {
                 $('#sig-upload-tab').parent().hide();
@@ -1899,8 +1898,8 @@ $(function () {
         $('#sig-upload-tab').tab('show');
         $('#sigModalTitle').text('Add Signature');
         $('#sigModalMeta').text('Upload an image or draw your signature on a canvas');
-        $('#sigModalIcon').removeClass('bx-edit').addClass('bx-pen');
-        $('#btnSaveSignature').html('<i class="bx bx-save me-1"></i>Save Signature');
+        $('#sigModalIcon').removeClass('ph-pencil').addClass('ph-pen');
+        $('#btnSaveSignature').html('<i class="ph ph-floppy-disk me-1"></i>Save Signature');
         pendingDrawData = null;
         if (signaturePad) signaturePad.clear();
     }
@@ -1979,14 +1978,14 @@ $(function () {
             url: url, method: 'POST', data: fd, cache: false, processData: false, contentType: false,
             headers: { Authorization: 'Bearer ' + JwtToken },
             success: function (resp) {
-                $btn.prop('disabled', false).html('<i class="bx bx-save me-1"></i>' + (editUID > 0 ? 'Update Signature' : 'Save Signature'));
+                $btn.prop('disabled', false).html('<i class="ph ph-floppy-disk me-1"></i>' + (editUID > 0 ? 'Update Signature' : 'Save Signature'));
                 if (resp.Error) { $('#sigUploadError').removeClass('d-none').text(resp.Message); return; }
                 $('#signatureModal').modal('hide');
                 _sigListLoaded = false; _loadSignatureList();
                 Swal.fire(editUID > 0 ? 'Signature updated!' : 'Signature saved!', '', 'success');
             },
             error: function () {
-                $btn.prop('disabled', false).html('<i class="bx bx-save me-1"></i>' + (editUID > 0 ? 'Update Signature' : 'Save Signature'));
+                $btn.prop('disabled', false).html('<i class="ph ph-floppy-disk me-1"></i>' + (editUID > 0 ? 'Update Signature' : 'Save Signature'));
                 $('#sigUploadError').removeClass('d-none').text('Network error. Please try again.');
             }
         });
@@ -2013,14 +2012,14 @@ $(function () {
             url: url, method: 'POST', data: postData,
             headers: { Authorization: 'Bearer ' + JwtToken },
             success: function (resp) {
-                $btn.prop('disabled', false).html('<i class="bx bx-save me-1"></i>' + (editUID > 0 ? 'Update Signature' : 'Save Signature'));
+                $btn.prop('disabled', false).html('<i class="ph ph-floppy-disk me-1"></i>' + (editUID > 0 ? 'Update Signature' : 'Save Signature'));
                 if (resp.Error) { $('#sigDrawError').removeClass('d-none').text(resp.Message); return; }
                 $('#signatureModal').modal('hide');
                 _sigListLoaded = false; _loadSignatureList();
                 Swal.fire(editUID > 0 ? 'Signature updated!' : 'Signature saved!', '', 'success');
             },
             error: function () {
-                $btn.prop('disabled', false).html('<i class="bx bx-save me-1"></i>' + (editUID > 0 ? 'Update Signature' : 'Save Signature'));
+                $btn.prop('disabled', false).html('<i class="ph ph-floppy-disk me-1"></i>' + (editUID > 0 ? 'Update Signature' : 'Save Signature'));
                 $('#sigDrawError').removeClass('d-none').text('Network error. Please try again.');
             }
         });
@@ -2176,7 +2175,7 @@ $(function () {
         if (!list || list.length === 0) {
             $wrap.html(
                 '<div class="text-center text-muted py-5">' +
-                '<i class="bx bx-phone-call empty-state-icon-lg"></i>' +
+                '<i class="ph ph-phone-call empty-state-icon-lg"></i>' +
                 '<div class="empty-state-text">No emergency contacts added yet.</div>' +
                 '</div>'
             );
@@ -2206,8 +2205,8 @@ $(function () {
                 '<td class="text-center">' + primaryBadge + '</td>' +
                 '<td class="text-center">' +
                 '<div class="d-flex gap-1 justify-content-center">' +
-                '<button type="button" class="btn btn-icon text-primary editEmgBtn" data-uid="' + r.EmgContactUID + '" title="Edit"><i class="bx bx-edit-alt fs-6"></i></button>' +
-                '<button type="button" class="btn btn-icon text-danger delEmgBtn" data-uid="' + r.EmgContactUID + '" title="Delete"><i class="bx bx-trash fs-6"></i></button>' +
+                '<button type="button" class="btn btn-icon text-primary editEmgBtn" data-uid="' + r.EmgContactUID + '" title="Edit"><i class="ph ph-note-pencil fs-6"></i></button>' +
+                '<button type="button" class="btn btn-icon text-danger delEmgBtn" data-uid="' + r.EmgContactUID + '" title="Delete"><i class="ph ph-trash fs-6"></i></button>' +
                 '</div>' +
                 '</td></tr>';
         });
@@ -2375,7 +2374,7 @@ $(function () {
         _eduData = {};
         var $tbody = $('#eduTbody');
         if (!list || list.length === 0) {
-            $tbody.html('<tr><td colspan="7" class="text-center text-muted py-5"><i class="bx bx-book-open d-block mx-auto mb-2 empty-state-icon"></i><span class="empty-state-text">No education records added yet.</span></td></tr>');
+            $tbody.html('<tr><td colspan="7" class="text-center text-muted py-5"><i class="ph ph-book-open d-block mx-auto mb-2 empty-state-icon"></i><span class="empty-state-text">No education records added yet.</span></td></tr>');
             return;
         }
         var html = '';
@@ -2389,8 +2388,8 @@ $(function () {
                 '<td>'                  + $('<s>').text(r.CGPA          || '—').html() + '</td>' +
                 '<td>'                  + _fmtEduDate(r.DateOfCompletion) + '</td>' +
                 '<td class="text-center"><div class="d-flex align-items-center justify-content-center gap-1">' +
-                '<button type="button" class="btn btn-icon btn-sm text-warning editEduBtn" data-uid="' + r.EduUID + '" title="Edit"><i class="bx bx-edit"></i></button>' +
-                '<button type="button" class="btn btn-icon btn-sm text-danger delEduBtn" data-uid="' + r.EduUID + '" title="Delete"><i class="bx bx-trash"></i></button>' +
+                '<button type="button" class="btn btn-icon btn-sm text-warning editEduBtn" data-uid="' + r.EduUID + '" title="Edit"><i class="ph ph-note-pencil"></i></button>' +
+                '<button type="button" class="btn btn-icon btn-sm text-danger delEduBtn" data-uid="' + r.EduUID + '" title="Delete"><i class="ph ph-trash"></i></button>' +
                 '</div></td></tr>';
         });
         $tbody.html(html);
@@ -2400,7 +2399,7 @@ $(function () {
         _expData = {};
         var $tbody = $('#workExpTbody');
         if (!list || list.length === 0) {
-            $tbody.html('<tr><td colspan="7" class="text-center text-muted py-5"><i class="bx bx-briefcase d-block mx-auto mb-2 empty-state-icon"></i><span class="empty-state-text">No experience records added yet.</span></td></tr>');
+            $tbody.html('<tr><td colspan="7" class="text-center text-muted py-5"><i class="ph ph-briefcase d-block mx-auto mb-2 empty-state-icon"></i><span class="empty-state-text">No experience records added yet.</span></td></tr>');
             return;
         }
         var html = '';
@@ -2418,8 +2417,8 @@ $(function () {
                 '<td>'                  + endDt + '</td>' +
                 '<td class="text-truncate col-desc-truncate" title="' + $('<s>').text(r.JobDescription || '').html() + '">' + descText + '</td>' +
                 '<td class="text-center"><div class="d-flex align-items-center justify-content-center gap-1">' +
-                '<button type="button" class="btn btn-icon btn-sm text-warning editWorkExpBtn" data-uid="' + r.ExpUID + '" title="Edit"><i class="bx bx-edit"></i></button>' +
-                '<button type="button" class="btn btn-icon btn-sm text-danger delWorkExpBtn" data-uid="' + r.ExpUID + '" title="Delete"><i class="bx bx-trash"></i></button>' +
+                '<button type="button" class="btn btn-icon btn-sm text-warning editWorkExpBtn" data-uid="' + r.ExpUID + '" title="Edit"><i class="ph ph-note-pencil"></i></button>' +
+                '<button type="button" class="btn btn-icon btn-sm text-danger delWorkExpBtn" data-uid="' + r.ExpUID + '" title="Delete"><i class="ph ph-trash"></i></button>' +
                 '</div></td></tr>';
         });
         $tbody.html(html);
@@ -2709,7 +2708,7 @@ $(function () {
         var $input   = $('#' + targetId);
         var isHidden = $input.attr('type') === 'password';
         $input.attr('type', isHidden ? 'text' : 'password');
-        $(this).find('i').toggleClass('bx-hide', !isHidden).toggleClass('bx-show', isHidden);
+        $(this).find('i').toggleClass('ph-eye-slash', !isHidden).toggleClass('ph-eye', isHidden);
     });
 
     // Live confirm-account-number validation
@@ -2853,11 +2852,11 @@ $(function () {
             html += '<tr>';
             html += '<td class="text-center doc-seq-cell">' + (i + 1) + '</td>';
             html += '<td><div class="d-flex align-items-center gap-2">';
-            html += '<i class="bx ' + iconCls + ' exp-receipt-preview-btn flex-shrink-0 profile-attach-icon-sm" data-enc="' + encUrl + '" data-ftype="' + ftype + '" data-fname="' + safeName + '"></i>';
+            html += '<i class="' + iconCls + ' exp-receipt-preview-btn flex-shrink-0 profile-attach-icon-sm" data-enc="' + encUrl + '" data-ftype="' + ftype + '" data-fname="' + safeName + '"></i>';
             html += '<span class="text-truncate exp-receipt-preview-btn receipt-attach-name" data-enc="' + encUrl + '" data-ftype="' + ftype + '" data-fname="' + safeName + '" title="' + safeName + '">' + safeName + '</span>';
             html += '</div></td>';
             html += '<td class="text-end doc-meta-cell">' + (_docFormatSize(a.FileSize) || '—') + '</td>';
-            html += '<td class="text-center"><button type="button" class="btn btn-icon btn-sm text-danger exp-receipt-delete-btn" data-uid="' + a.AttachUID + '" title="Delete"><i class="bx bx-trash"></i></button></td>';
+            html += '<td class="text-center"><button type="button" class="btn btn-icon btn-sm text-danger exp-receipt-delete-btn" data-uid="' + a.AttachUID + '" title="Delete"><i class="ph ph-trash"></i></button></td>';
             html += '</tr>';
         });
         $('#expReceiptTbody').html(html);
@@ -2870,13 +2869,13 @@ $(function () {
             var safeName = $('<s>').text(f.name).html();
             $wrap.append(
                 '<div class="d-flex align-items-center gap-2 border rounded px-2 py-1 mb-1 bg-light queue-item-text">' +
-                '<i class="bx ' + iconCls + ' flex-shrink-0 queue-item-icon-sm"></i>' +
+                '<i class="' + iconCls + ' flex-shrink-0 queue-item-icon-sm"></i>' +
                 '<div class="queue-item-info">' +
                 '<div class="text-truncate fw-medium">' + safeName + '</div>' +
                 '<div class="queue-item-size">' + (_docFormatSize(f.size) || '') + '</div>' +
                 '</div>' +
                 '<span class="badge bg-label-warning profile-badge-xs">New</span>' +
-                '<button type="button" class="btn btn-icon btn-sm text-muted exp-pending-remove ms-1 queue-item-remove" data-idx="' + idx + '"><i class="bx bx-x queue-item-remove-icon"></i></button>' +
+                '<button type="button" class="btn btn-icon btn-sm text-muted exp-pending-remove ms-1 queue-item-remove" data-idx="' + idx + '"><i class="ph ph-x queue-item-remove-icon"></i></button>' +
                 '</div>'
             );
         });
@@ -2967,7 +2966,7 @@ $(function () {
     function _renderExpenseTable(data) {
         _expList = data || [];
         if (!_expList.length) {
-            $('#expTableBody').html('<tr><td colspan="6" class="text-center text-muted py-5"><i class="bx bx-receipt d-block mx-auto mb-2 empty-state-icon-color"></i><span class="empty-state-text-lg">No expense records yet. Click <strong>Add Expense</strong> to get started.</span></td></tr>');
+            $('#expTableBody').html('<tr><td colspan="6" class="text-center text-muted py-5"><i class="ph ph-receipt d-block mx-auto mb-2 empty-state-icon-color"></i><span class="empty-state-text-lg">No expense records yet. Click <strong>Add Expense</strong> to get started.</span></td></tr>');
             return;
         }
         var html = '';
@@ -2981,8 +2980,8 @@ $(function () {
             html += '<td>' + (r.Merchant || '—') + '</td>';
             html += '<td class="text-end col-nowrap">' + amt + '</td>';
             html += '<td class="text-center"><div class="d-flex gap-1 justify-content-center">';
-            html += '<button type="button" class="btn btn-icon btn-sm text-warning editExpBtn" data-uid="' + r.ExpenseUID + '" title="Edit"><i class="bx bx-edit"></i></button>';
-            html += '<button type="button" class="btn btn-icon btn-sm text-danger delExpBtn" data-uid="' + r.ExpenseUID + '" title="Delete"><i class="bx bx-trash"></i></button>';
+            html += '<button type="button" class="btn btn-icon btn-sm text-warning editExpBtn" data-uid="' + r.ExpenseUID + '" title="Edit"><i class="ph ph-note-pencil"></i></button>';
+            html += '<button type="button" class="btn btn-icon btn-sm text-danger delExpBtn" data-uid="' + r.ExpenseUID + '" title="Delete"><i class="ph ph-trash"></i></button>';
             html += '</div></td></tr>';
         });
         $('#expTableBody').html(html);

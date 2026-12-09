@@ -1,4 +1,4 @@
-// Packing Lists module JS
+﻿// Packing Lists module JS
 // Shared utilities (debounce, initTooltips, generatePagination, timeAgo) are in common/core files
 
 var _plReqSeq = 0;
@@ -26,7 +26,7 @@ function _buildPlHtml(rows, offset) {
     if (!rows || !rows.length) {
         return '<tr class="r2k-empty-row"><td colspan="8">' +
             '<div class="r2k-list-empty"><div class="r2k-list-empty-inner">' +
-            '<div class="r2k-empty-icon icon-secondary"><i class="bx bx-box"></i></div>' +
+            '<div class="r2k-empty-icon icon-secondary"><i class="ph ph-box"></i></div>' +
             '<div class="r2k-empty-title">No packing lists yet</div>' +
             '<div class="r2k-empty-sub">Generate packing lists to accompany outgoing shipments.</div>' +
             '</div></div></td></tr>';
@@ -78,9 +78,9 @@ function _buildPlHtml(rows, offset) {
         /* Actions */
         html += '<td class="text-end"><div class="d-flex gap-1 justify-content-end">' +
             '<a href="/packing-list/' + transUID + '" class="btn btn-sm btn-outline-secondary" ' +
-                'data-bs-toggle="tooltip" title="Edit"><i class="bx bx-edit-alt"></i></a>' +
+                'data-bs-toggle="tooltip" title="Edit"><i class="ph ph-note-pencil-alt"></i></a>' +
             '<a href="/packing-list/' + transUID + '/print" class="btn btn-sm btn-outline-primary" ' +
-                'data-bs-toggle="tooltip" title="Print" target="_blank"><i class="bx bx-printer"></i></a>' +
+                'data-bs-toggle="tooltip" title="Print" target="_blank"><i class="ph ph-printer"></i></a>' +
             '</div></td>';
 
         html += '</tr>';

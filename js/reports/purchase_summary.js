@@ -76,7 +76,7 @@
 
         if (!pivoted.order.length) {
             $tbody.html('<tr><td colspan="8">'
-                + '<div class="rpt-empty"><i class="bx bx-purchase-tag"></i>'
+                + '<div class="rpt-empty"><i class="ph ph-tag"></i>'
                 + '<div class="rpt-empty-title">No data for this period</div>'
                 + '<div>Try adjusting the date range or group-by</div></div></td></tr>');
             $tfoot.addClass('d-none');

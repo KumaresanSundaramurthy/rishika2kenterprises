@@ -20,7 +20,7 @@
                         <!-- Info bar -->
                         <div class="px-3 py-2 border-bottom d-flex align-items-center gap-2 flex-wrap">
                             <span class="badge bg-label-secondary d-inline-flex align-items-center gap-1" style="font-size:var(--r2k-text-78);font-weight:500;">
-                                <i class="bx bx-info-circle"></i>
+                                <i class="ph ph-info"></i>
                                 System charges are always present and cannot be deleted
                             </span>
                             <span class="badge bg-label-primary d-inline-flex align-items-center gap-1" style="font-size:var(--r2k-text-78);font-weight:500;" id="acCountBadge">
@@ -29,7 +29,7 @@
                             <div class="ms-auto">
                                 <button class="btn btn-primary btn-sm px-3" id="btnAddAdditionalCharge"
                                     <?php if ((int)($ChargeCount ?? 0) >= (int)($ChargeLimit ?? 5)): ?>disabled title="Charge limit reached"<?php endif; ?>>
-                                    <i class="bx bx-plus me-1"></i><?php echo t('add_charge', 'Add Charge'); ?>
+                                    <i class="ph ph-plus me-1"></i><?php echo t('add_charge', 'Add Charge'); ?>
                                 </button>
                             </div>
                         </div>

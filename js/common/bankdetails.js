@@ -1,9 +1,9 @@
-$(document).on('click', '#addBankDetails', function(e) {
+﻿$(document).on('click', '#addBankDetails', function(e) {
     e.preventDefault();
     $('#AddEditBankDataForm')[0].reset();
     $('#HBankId').val('');
     $('#bankDataModalTitle').text('Add Bank Details');
-    $('#addEditBankDataModal .AddEditBankDataBtn').html('<i class="bx bx-check me-1"></i>Save');
+    $('#addEditBankDataModal .AddEditBankDataBtn').html('<i class="ph ph-check me-1"></i>Save');
     $('#addEditBankDataModal').modal('show');
 });
 
@@ -130,8 +130,8 @@ $(document).on('submit', '#AddEditBankDataForm', function(e) {
                     <td>${record.type === 'Bank' ? record.branch : '-'}</td>
                     <td>${record.type === 'Bank' ? record.holder : '-'}</td>
                     <td class="text-center">
-                        <button class="btn btn-sm btn-primary me-1 editBankDataBtn"><i class="bx bx-edit-alt"></i></button>
-                        <button class="btn btn-sm btn-danger deleteBankDataBtn"><i class="bx bx-trash"></i></button>
+                        <button class="btn btn-sm btn-primary me-1 editBankDataBtn"><i class="ph ph-note-pencil"></i></button>
+                        <button class="btn btn-sm btn-danger deleteBankDataBtn"><i class="ph ph-trash"></i></button>
                     </td>
                     </tr>`;
                 $('#bankDetailsBody').append(rowHtml);
@@ -166,7 +166,7 @@ $(document).on('submit', '#AddEditBankDataForm', function(e) {
 
         $('#AddEditBankDataForm #HBankId').val(record.id || '');
         $('#bankDataModalTitle').text('Update Bank Details');
-        $('#addEditBankDataModal .AddEditBankDataBtn').html('<i class="bx bx-check me-1"></i>Update');
+        $('#addEditBankDataModal .AddEditBankDataBtn').html('<i class="ph ph-check me-1"></i>Update');
         $('#addEditBankDataModal').modal('show');
 
     });
@@ -215,8 +215,8 @@ function appendBankRowToTable(record) {
         '<td>' + (type === 'Bank' ? branch : '-') + '</td>' +
         '<td>' + (type === 'Bank' ? holder : '-') + '</td>' +
         '<td class="text-center">' +
-            '<button class="btn btn-sm btn-primary me-1 editBankDataBtn"><i class="bx bx-edit-alt"></i></button>' +
-            '<button class="btn btn-sm btn-danger deleteBankDataBtn"><i class="bx bx-trash"></i></button>' +
+            '<button class="btn btn-sm btn-primary me-1 editBankDataBtn"><i class="ph ph-note-pencil"></i></button>' +
+            '<button class="btn btn-sm btn-danger deleteBankDataBtn"><i class="ph ph-trash"></i></button>' +
         '</td></tr>';
     $('#bankDetailsBody').append(rowHtml);
     $('#bankEmptyState').addClass('d-none');

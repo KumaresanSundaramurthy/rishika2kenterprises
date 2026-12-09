@@ -31,7 +31,7 @@
 
                                     <div class="d-flex align-items-center gap-3 mb-4">
                                         <div style="width:48px;height:48px;border-radius:12px;background:rgba(105,108,255,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                                            <i class="bx bx-receipt fs-4" style="color:#696cff;"></i>
+                                            <i class="ph ph-receipt fs-4" style="color:#696cff;"></i>
                                         </div>
                                         <div>
                                             <div class="fw-bold" style="font-size:1rem;"><?= htmlspecialchars($order->PlanName ?? 'Plan') ?></div>
@@ -63,12 +63,12 @@
                                     </div>
 
                                     <button class="btn btn-primary w-100" id="btnPayNow" style="font-size:var(--r2k-text-90);padding:.65rem;">
-                                        <span id="payBtnText"><i class="bx bx-credit-card me-1"></i>Pay <?= $_cur ?><?= number_format($_net, 2) ?> with Razorpay</span>
+                                        <span id="payBtnText"><i class="ph ph-credit-card me-1"></i>Pay <?= $_cur ?><?= number_format($_net, 2) ?> with Razorpay</span>
                                         <span class="spinner-border spinner-border-sm d-none ms-1" id="paySpinner"></span>
                                     </button>
 
                                     <p class="text-center text-muted mt-3" style="font-size:var(--r2k-text-75);">
-                                        <i class="bx bx-lock-alt me-1"></i>Secured by Razorpay &mdash; your payment details are never stored here.
+                                        <i class="ph ph-lock me-1"></i>Secured by Razorpay &mdash; your payment details are never stored here.
                                     </p>
 
                                 </div>
@@ -76,7 +76,7 @@
 
                             <div class="text-center">
                                 <a href="<?= site_url('subscription/dashboard') ?>" class="text-muted" style="font-size:var(--r2k-text-82);">
-                                    <i class="bx bx-arrow-back me-1"></i>Back to Dashboard
+                                    <i class="ph ph-arrow-left me-1"></i>Back to Dashboard
                                 </a>
                             </div>
 

@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 
 $_listFmt = $JwtData->GenSettings->ListDateFormat ?? 'd M Y';
 $this->load->view('common/transactions/header'); ?>
@@ -67,7 +67,6 @@ $this->load->view('common/transactions/header'); ?>
                 <?php $this->load->view('common/apex/page_header', [
                     'pageTitle'       => 'Stock Summary',
                     'pageDescription' => 'Current stock position for all products',
-                    'pageIcon'        => 'bx-layer',
                     'pageIconBg'      => '#dbeafe',
                     'pageIconColor'   => '#2563eb',
                     'pageBackUrl'     => '/reports',
@@ -78,7 +77,7 @@ $this->load->view('common/transactions/header'); ?>
                     <div class="row g-3 mb-3">
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-purple"><i class="bx bx-package"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-purple"><i class="ph ph-package"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Total Products</div>
                                     <div class="rpt-stat-val" id="ssStatTotal">—</div>
@@ -87,7 +86,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-blue"><i class="bx bx-sort-alt-2"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-blue"><i class="ph-arrows-down-up"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Total Qty in Stock</div>
                                     <div class="rpt-stat-val" id="ssStatQty">—</div>
@@ -96,7 +95,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-green"><i class="bx bx-wallet-alt"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-green"><i class="ph ph-wallet"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Total Stock Value</div>
                                     <div class="rpt-stat-val" id="ssStatValue">—</div>
@@ -105,7 +104,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-orange"><i class="bx bx-error-circle"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-orange"><i class="ph ph-warning-circle"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Low / Out of Stock</div>
                                     <div class="rpt-stat-val" id="ssStatAlert">—</div>
@@ -115,7 +114,7 @@ $this->load->view('common/transactions/header'); ?>
                     </div>
 
                     <div class="d-flex justify-content-end gap-2 mb-2">
-                        <button class="btn btn-outline-secondary" id="ssRefreshBtn" title="Refresh"><i class="bx bx-refresh"></i></button>
+                        <button class="btn btn-outline-secondary" id="ssRefreshBtn" title="Refresh"><i class="ph ph-arrows-clockwise"></i></button>
                         <?php $this->load->view('common/partials/export_btn'); ?>
                     </div>
 
@@ -154,8 +153,8 @@ $this->load->view('common/transactions/header'); ?>
                         <div class="rpt-tbl-footer d-none" id="ssTblFooter">
                             <div class="rpt-footer-left"><span id="ssRowCount"></span></div>
                             <div class="d-flex align-items-center gap-2">
-                                <span class="rpt-footer-chip rpt-footer-chip-green"><i class="bx bx-wallet-alt"></i>Stock Value: <span id="ssFooterValue"></span></span>
-                                <span class="rpt-footer-chip rpt-footer-chip-orange"><i class="bx bx-error-circle"></i>Alerts: <span id="ssFooterAlerts"></span></span>
+                                <span class="rpt-footer-chip rpt-footer-chip-green"><i class="ph ph-wallet"></i>Stock Value: <span id="ssFooterValue"></span></span>
+                                <span class="rpt-footer-chip rpt-footer-chip-orange"><i class="ph ph-warning-circle"></i>Alerts: <span id="ssFooterAlerts"></span></span>
                             </div>
                         </div>
                     </div>

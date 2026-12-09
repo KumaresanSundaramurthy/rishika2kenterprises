@@ -19,7 +19,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
                         <div style="display:flex;align-items:center;gap:12px;">
                             <div style="background:rgba(13,110,253,.13);border-radius:10px;padding:9px 11px;flex-shrink:0;">
-                                <i class="bx bx-receipt" style="font-size:1.7rem;color:#0d6efd;display:block;"></i>
+                                <i class="ph ph-receipt" style="font-size:1.7rem;color:#0d6efd;display:block;"></i>
                             </div>
                             <div>
                                 <div id="acModalTitle" style="font-size:1.12rem;font-weight:800;color:#0d6efd;letter-spacing:.2px;line-height:1.2;">Additional Charge</div>
@@ -29,7 +29,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
                         <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
                             <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal"><?php echo t('cancel', 'Cancel'); ?></button>
                             <button type="button" class="btn btn-primary btn-sm" id="saveAdditionalChargeBtn">
-                                <i class="bx bx-save me-1"></i><?php echo t('save_charge', 'Save Charge'); ?>
+                                <i class="ph ph-floppy-disk me-1"></i><?php echo t('save_charge', 'Save Charge'); ?>
                             </button>
                         </div>
                     </div>
@@ -103,7 +103,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
                 <!-- System charge notice (shown instead of user fields) -->
                 <div id="acSystemNotice" class="d-none">
                     <div class="alert alert-info py-2 mb-0" style="font-size:var(--r2k-text-md);">
-                        <i class="bx bx-lock-alt me-1"></i>
+                        <i class="ph ph-lock-simple me-1"></i>
                         This is a <strong>system charge</strong>. Only Description and Default Tax can be changed.
                     </div>
                 </div>

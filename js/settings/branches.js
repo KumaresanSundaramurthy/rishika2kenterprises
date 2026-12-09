@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 
 (function () {
 
@@ -89,7 +89,7 @@
     function _generateBranchesHtml(data, serialStart) {
         if (!data || !data.length) {
             return '<tr><td colspan="7" class="text-center text-muted py-4">' +
-                   '<i class="bx bx-store me-1"></i>No branches found. Create your first branch.' +
+                   '<i class="ph ph-storefront me-1"></i>No branches found. Create your first branch.' +
                    '</td></tr>';
         }
 
@@ -165,16 +165,16 @@
                          + ' data-service="'      + (isService ? 1 : 0)        + '"';
 
             html += '<td class="text-center"><div class="d-flex align-items-center justify-content-center gap-1">'
-                  + '<button class="btn btn-icon btn-sm text-warning branch-edit-btn"' + editData + ' title="Edit"><i class="bx bx-edit"></i></button>'
+                  + '<button class="btn btn-icon btn-sm text-warning branch-edit-btn"' + editData + ' title="Edit"><i class="ph ph-note-pencil"></i></button>'
                   + '<div class="dropdown">'
-                  + '<button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-trigger="hover" title="More actions"><i class="bx bx-dots-vertical-rounded fs-5"></i></button>'
+                  + '<button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-trigger="hover" title="More actions"><i class="ph ph-dots-three-vertical fs-5"></i></button>'
                   + '<ul class="dropdown-menu dropdown-menu-end r2k-action-menu">'
-                  + (!isHQ ? '<li><button class="dropdown-item branch-delete-btn" data-uid="' + uid + '" data-name="' + _escA(r.Name) + '"><i class="bx bx-trash text-danger me-2"></i>Delete</button></li>'
+                  + (!isHQ ? '<li><button class="dropdown-item branch-delete-btn" data-uid="' + uid + '" data-name="' + _escA(r.Name) + '"><i class="ph ph-trash text-danger me-2"></i>Delete</button></li>'
                            + '<li><hr class="dropdown-divider"></li>' : '')
                   + '<li><button class="dropdown-item branch-toggle-status-btn" data-uid="' + uid + '" data-active="' + (isActive ? 1 : 0) + '" data-name="' + _escA(r.Name) + '">'
-                  + (isActive ? '<i class="bx bx-x-circle text-danger me-2"></i>Set Inactive' : '<i class="bx bx-check-circle text-success me-2"></i>Set Active')
+                  + (isActive ? '<i class="ph ph-x-circle text-danger me-2"></i>Set Inactive' : '<i class="ph ph-check-circle text-success me-2"></i>Set Active')
                   + '</button></li>'
-                  + (!isHQ ? '<li><button class="dropdown-item branch-set-hq-btn" data-uid="' + uid + '"><i class="bx bxs-star text-warning me-2"></i>Mark as Head Office</button></li>' : '')
+                  + (!isHQ ? '<li><button class="dropdown-item branch-set-hq-btn" data-uid="' + uid + '"><i class="ph ph-star text-warning me-2"></i>Mark as Head Office</button></li>' : '')
                   + '</ul></div>'
                   + '</div></td>';
 
@@ -370,7 +370,7 @@
                 userId          : parseInt(JwtData.User.UserUID, 10),
             },
             success: function (res) {
-                $saveBtn.prop('disabled', false).html('<i class="bx bx-check me-1"></i>Save');
+                $saveBtn.prop('disabled', false).html('<i class="ph ph-check me-1"></i>Save');
                 if (res.Error) {
                     if (res.Message && res.Message.indexOf('already in use') !== -1) {
                         $('#branchCodeError').text(res.Message);
@@ -387,7 +387,7 @@
                 showToastNotification(res.Message, 'success');
             },
             error: function () {
-                $saveBtn.prop('disabled', false).html('<i class="bx bx-check me-1"></i>Save');
+                $saveBtn.prop('disabled', false).html('<i class="ph ph-check me-1"></i>Save');
                 showToastNotification('Failed to save branch.', 'error');
             }
         });

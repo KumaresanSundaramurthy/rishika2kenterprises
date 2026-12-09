@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php
 $isEdit      = isset($QuotData);
 $isDraftEdit = $isEdit && ($QuotData->DocStatus === 'Draft');
@@ -62,14 +62,14 @@ if ($isEdit && !empty($QuotData->AdditionalChargesJson)) {
                             <div class="d-flex align-items-center gap-3" id="transHeaderInfo">
                                 <?php $this->load->view('transactions/partials/form_back_button'); ?>
                                 <div class="trans-doc-icon bg-primary bg-opacity-10">
-                                    <i class="bx bx-file-blank text-primary" style="font-size:1.1rem;"></i>
+                                    <i class="ph ph-file text-primary" style="font-size:1.1rem;"></i>
                                 </div>
                                 <div>
                                     <div class="d-flex align-items-center flex-wrap gap-2">
                                         <?php if (!$isEdit): ?>
                                             <span class="fw-bold" style="font-size:.92rem;">Create Quotation</span>
                                             <?php if (!empty($CloneData)): ?>
-                                                <span class="badge text-bg-warning" style="font-size:var(--r2k-text-65);"><i class="bx bx-copy me-1"></i>Cloned from: <?php echo htmlspecialchars($CloneData->UniqueNumber ?? 'Draft'); ?></span>
+                                                <span class="badge text-bg-warning" style="font-size:var(--r2k-text-65);"><i class="ph ph-copy me-1"></i>Cloned from: <?php echo htmlspecialchars($CloneData->UniqueNumber ?? 'Draft'); ?></span>
                                             <?php endif; ?>
                                             <?php $this->load->view('transactions/partials/form_prefix_add'); ?>
                                         <?php else: ?>
@@ -113,24 +113,24 @@ if ($isEdit && !empty($QuotData->AdditionalChargesJson)) {
                                     <label class="trans-field-label mb-1">Customer</label>
                                     <div class="input-group input-group-sm input-group-merge customer-search-group party-has-selection" id="customerGroup_customerSearch">
                                         <select id="customerSearch" name="customerSearch" class="form-select form-select-sm"></select>
-                                        <span class="party-edit-icon" id="editCustomerBtn" title="Edit Customer"><i class="bx bx-edit"></i></span>
+                                        <span class="party-edit-icon" id="editCustomerBtn" title="Edit Customer"><i class="ph ph-note-pencil"></i></span>
                                     </div>
                                     <?php else: ?>
                                     <div class="d-flex align-items-center justify-content-between mb-2">
                                         <label for="customerSearch" class="trans-field-label mb-0">Select Customer <span class="text-danger">*</span></label>
-                                        <button type="button" id="addTransCustomer" class="trans-add-btn btn btn-outline-primary btn-sm" aria-label="Add new customer" style="font-size:var(--r2k-text-sm);white-space:nowrap;" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('tooltip_create_customer', 'Create Customer'); ?>"><i class="bx bx-plus-circle me-1"></i><?php echo t('btn_add_customer', 'Add Customer'); ?></button>
+                                        <button type="button" id="addTransCustomer" class="trans-add-btn btn btn-outline-primary btn-sm" aria-label="Add new customer" style="font-size:var(--r2k-text-sm);white-space:nowrap;" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('tooltip_create_customer', 'Create Customer'); ?>"><i class="ph ph-plus-circle me-1"></i><?php echo t('btn_add_customer', 'Add Customer'); ?></button>
                                     </div>
                                     <div class="input-group input-group-sm input-group-merge customer-search-group" id="customerGroup_customerSearch">
-                                        <span class="input-group-text p-2 cursor-pointer party-search-icon" id="openCustomerSearchModal" style="background:#f0efff;border-color:#d9d8ff;color:#696cff;"><i class="icon-base bx bx-search"></i></span>
+                                        <span class="input-group-text p-2 cursor-pointer party-search-icon" id="openCustomerSearchModal" style="background:#f0efff;border-color:#d9d8ff;color:#696cff;"><i class="icon-base ph ph-magnifying-glass"></i></span>
                                         <select id="customerSearch" name="customerSearch" class="form-select form-select-sm"></select>
-                                        <span class="party-edit-icon" id="editCustomerBtn" title="Edit Customer"><i class="bx bx-edit"></i></span>
+                                        <span class="party-edit-icon" id="editCustomerBtn" title="Edit Customer"><i class="ph ph-note-pencil"></i></span>
                                     </div>
                                     <?php endif; ?>
                                 </div>
                                 <div class="col-auto" style="min-width:155px;">
                                     <label for="transDate" class="trans-field-label"><?php echo t('lbl_quotation_date', 'Quotation Date'); ?> <span class="text-danger">*</span></label>
                                     <div class="input-group input-group-sm input-group-merge">
-                                        <span class="input-group-text bg-white"><i class="icon-base bx bx-calendar"></i></span>
+                                        <span class="input-group-text bg-white"><i class="icon-base ph ph-calendar"></i></span>
                                         <?php $_fmt = $JwtData->GenSettings->FormDateFormat ?? 'd-m-Y'; ?>
                                         <input type="text" class="form-control form-control-sm bg-white" id="transDate_disp" readonly="readonly"
                                             value="<?php echo $isEdit ? format_datedisplay($QuotData->TransDate ?? '', $_fmt) : format_datedisplay(time(), $_fmt); ?>"
@@ -148,7 +148,7 @@ if ($isEdit && !empty($QuotData->AdditionalChargesJson)) {
                                 <div class="col-auto" style="min-width:145px;">
                                     <label for="validityDate" class="trans-field-label">Validity Date</label>
                                     <div class="input-group input-group-sm input-group-merge">
-                                        <span class="input-group-text bg-white"><i class="icon-base bx bx-calendar"></i></span>
+                                        <span class="input-group-text bg-white"><i class="icon-base ph ph-calendar"></i></span>
                                         <input type="text" class="form-control form-control-sm bg-white" id="validityDate_disp" readonly="readonly"
                                             value="<?php echo $isEdit ? format_datedisplay($QuotData->ValidityDate ?? '', $_fmt) : format_datedisplay($DefaultValidityDate, $_fmt); ?>"
                                             required />
@@ -176,8 +176,8 @@ if ($isEdit && !empty($QuotData->AdditionalChargesJson)) {
                             }
                             ?>
                             <div id="customerAddressBox" class="trans-addr-strip <?php echo !empty($_addrText) ? '' : 'd-none'; ?>">
-                                <i class="bx bx-map-pin"></i>
-                                <span><?php echo htmlspecialchars($_addrText); ?></span><button type="button" id="btnEditCustAddr" class="trans-addr-edit-btn" title="Edit billing address"><i class="bx bx-edit"></i></button>
+                                <i class="ph ph-map-pin"></i>
+                                <span><?php echo htmlspecialchars($_addrText); ?></span><button type="button" id="btnEditCustAddr" class="trans-addr-edit-btn" title="Edit billing address"><i class="ph ph-note-pencil"></i></button>
                             </div>
 
                             <hr class="mt-3"/>

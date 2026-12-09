@@ -1,4 +1,4 @@
-﻿<?php defined('BASEPATH') OR exit('No direct script access allowed');
+<?php defined('BASEPATH') OR exit('No direct script access allowed');
 $_from = $this->pageData['_from'] ?? date('Y-m-01');
 $_to   = $this->pageData['_to']   ?? date('Y-m-d');
 $this->load->view('common/transactions/header'); ?>

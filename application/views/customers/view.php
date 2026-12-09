@@ -1,4 +1,4 @@
-﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <?php $this->load->view('common/header'); ?>
 
@@ -362,11 +362,52 @@
         </div>
     </div>
 </div>
+
+<?php $this->load->view('common/footer'); ?>
+
+
+<script src="<?php echo _assetV('/js/common/address.js'); ?>"></script>
+<script src="<?php echo _assetV('/js/common/bankdetails.js'); ?>"></script>
+<script src="<?php echo _assetV('/js/common/gstin_fetch.js'); ?>"></script>
+<link rel="stylesheet" href="<?php echo _assetV('/assets/vendor/css/attachments.css'); ?>">
+<script src="<?php echo _assetV('/js/common/attachments.js'); ?>"></script>
+<script src="<?php echo _assetV('/js/common/country_picker.js'); ?>"></script>
+<script src="<?php echo _assetV('/js/common/phone_cc_dropdown.js'); ?>"></script>
+<script src="<?php echo _assetV('/js/common/customer_form.js'); ?>"></script>
+<script src="<?php echo _assetV('/js/common/customer_group_form.js'); ?>"></script>
+<script src="<?php echo _assetV('/js/core/col_filter.js'); ?>"></script>
+<script src="<?php echo _assetV('/js/common/party_filter.js'); ?>"></script>
+<script src="<?php echo _assetV('/js/core/pagination.js'); ?>"></script>
+<script src="<?php echo _assetV('/js/core/time_ago.js'); ?>"></script>
+<script src="<?php echo _assetV('/js/customers/customers.js'); ?>"></script>
+<script src="<?php echo _assetV('/js/common/pagecheckbox.js'); ?>"></script>
+<script src="/js/common/communication.js"></script>
 
 <script>
+const ModuleTable  = '#CustomersTable';
+const ModulePag    = '.CustomersPagination';
+const ModuleHeader = '.customerHeaderCheck';
+const ModuleRow    = '.customerCheck';
+const ModuleFileName  = 'Customer_Data';
+const ModuleSheetName = 'Customer';
+const previewName     = 'Customer Details';
+let nameSortState = 0;
+let balSortState  = 0;
+let areaSortState = 0;
+var StateInfo = [];
+var CityInfo  = [];
+var OrgCountryISO2 = <?php echo json_encode($JwtData->Org->OrgCISO2 ?? 'IN'); ?>;
+var CustShowUserFilter = <?php echo $showUserBtn ? 'true' : 'false'; ?>;
+var _custInitTab    = <?php echo json_encode($InitTab    ?? 'All'); ?>;
+var _custInitSearch = <?php echo json_encode($InitSearch ?? ''); ?>;
+var _custShowStats  = <?php echo (int)(($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)); ?>;
+// TODO: replace with Redis cache read once role-module-actions cache is implemented
+var _pageActions = <?php echo json_encode($RoleModuleActions ?? (object)[]); ?>;
+
 $(function () {
     'use strict';
 
+    // ── Group Detail Modal ──────────────────────────────────────────────
     var _grpDetailUID = 0;
     var _currency             = '<?php echo addslashes(htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹')); ?>';
     var _dec                  = 2;
@@ -551,52 +592,7 @@ $(function () {
         return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
     }
 
-});
-</script>
-
-<?php $this->load->view('common/footer'); ?>
-
-<script src="<?php echo _assetV('/js/common/address.js'); ?>"></script>
-<script src="<?php echo _assetV('/js/common/bankdetails.js'); ?>"></script>
-<script src="<?php echo _assetV('/js/common/gstin_fetch.js'); ?>"></script>
-<link rel="stylesheet" href="<?php echo _assetV('/assets/vendor/css/attachments.css'); ?>">
-<script src="<?php echo _assetV('/js/common/attachments.js'); ?>"></script>
-<script src="<?php echo _assetV('/js/common/country_picker.js'); ?>"></script>
-<script src="<?php echo _assetV('/js/common/phone_cc_dropdown.js'); ?>"></script>
-<script src="<?php echo _assetV('/js/common/customer_form.js'); ?>"></script>
-<script src="<?php echo _assetV('/js/common/customer_group_form.js'); ?>"></script>
-<script src="<?php echo _assetV('/js/core/col_filter.js'); ?>"></script>
-<script src="<?php echo _assetV('/js/common/party_filter.js'); ?>"></script>
-<script src="<?php echo _assetV('/js/core/pagination.js'); ?>"></script>
-<script src="<?php echo _assetV('/js/core/time_ago.js'); ?>"></script>
-<script src="<?php echo _assetV('/js/customers/customers.js'); ?>"></script>
-<script src="<?php echo _assetV('/js/common/pagecheckbox.js'); ?>"></script>
-<script src="/js/common/communication.js"></script>
-
-<script>
-const ModuleTable  = '#CustomersTable';
-const ModulePag    = '.CustomersPagination';
-const ModuleHeader = '.customerHeaderCheck';
-const ModuleRow    = '.customerCheck';
-const ModuleFileName  = 'Customer_Data';
-const ModuleSheetName = 'Customer';
-const previewName     = 'Customer Details';
-let nameSortState = 0;
-let balSortState  = 0;
-let areaSortState = 0;
-var StateInfo = [];
-var CityInfo  = [];
-var OrgCountryISO2 = <?php echo json_encode($JwtData->Org->OrgCISO2 ?? 'IN'); ?>;
-var CustShowUserFilter = <?php echo $showUserBtn ? 'true' : 'false'; ?>;
-var _custInitTab    = <?php echo json_encode($InitTab    ?? 'All'); ?>;
-var _custInitSearch = <?php echo json_encode($InitSearch ?? ''); ?>;
-var _custShowStats  = <?php echo (int)(($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)); ?>;
-// TODO: replace with Redis cache read once role-module-actions cache is implemented
-var _pageActions = <?php echo json_encode($RoleModuleActions ?? (object)[]); ?>;
-
-$(function () {
-    'use strict';
-
+    // ── Main customers page logic ──────────────────────────────────────────
     // ── Groups mode state ──
     var _inGroupsMode   = false;
     var _grpPageNo      = 1;

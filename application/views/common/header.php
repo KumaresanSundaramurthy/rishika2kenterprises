@@ -39,7 +39,6 @@ unset($_tk, $_env, $_envFlag);
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&display=swap">
 <?php endif; ?>
 
-    <link rel="stylesheet" href="<?php echo _assetV('/assets/vendor/fonts/boxicons.css'); ?>" />
     <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
 
     <link rel="stylesheet" href="<?php echo _assetV('/assets/vendor/libs/pickr/pickr-themes.css'); ?>">

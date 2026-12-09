@@ -13,7 +13,6 @@ $svcUrl   = rtrim(getenv('SERVICES_PUBLIC_URL') ?: getenv('SERVICES_BASE_URL') ?
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Set Password — <?php echo htmlspecialchars($siteName); ?></title>
-    <link rel="stylesheet" href="/assets/vendor/fonts/boxicons.css">
     <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
     <link rel="stylesheet" href="/assets/vendor/css/core.css">
     <link rel="stylesheet" href="/assets/vendor/css/theme-default.css">

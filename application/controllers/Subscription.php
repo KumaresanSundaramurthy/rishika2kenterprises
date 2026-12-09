@@ -2,6 +2,9 @@
 
 class Subscription extends MY_Controller {
 
+    public    $pageData      = [];
+    protected $pageModuleUID = 29;
+
     public function __construct() {
         parent::__construct();
     }
@@ -13,6 +16,10 @@ class Subscription extends MY_Controller {
     }
 
     public function dashboard(): void {
+        if (!$this->_loadPageTitle($this->pageModuleUID)) {
+            $this->load->view('common/module_error', $this->pageData);
+            return;
+        }
         /* Data is loaded via AJAX after page render — no blocking services_get calls here. */
         $this->load->view('common/header');
         $this->load->view('subscription/dashboard', $this->pageData);
@@ -25,6 +32,10 @@ class Subscription extends MY_Controller {
     }
 
     public function plans(): void {
+        if (!$this->_loadPageTitle(30)) {
+            $this->load->view('common/module_error', $this->pageData);
+            return;
+        }
         $orgUID = (int)($this->pageData['JwtData']->Org->OrgUID ?? 0);
 
         $subResp   = services_get('api/billing/orgSubscription?orgUID='       . $orgUID, services_server_headers());

@@ -1,4 +1,4 @@
-﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php
 $currency = htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹');
 

@@ -13,54 +13,6 @@ $this->load->view('common/transactions/header'); ?>
                     'pageTitle'       => $PageTitle       ?? 'Delivery Challans',
                     'pageDescription' => $PageDescription ?? '',
                 ]); ?>
-                <?php if (($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)): ?>
-                <div class="apex-stats-strip" id="dcStatsStrip">
-                    <div class="apex-stat-item" data-status="All" data-stat-filter="All" style="--stat-color:#696cff">
-                        <div class="apex-stat-icon" style="background:#eef2ff;"><i class="ph ph-package" style="color:#696cff;"></i></div>
-                        <div class="apex-stat-body">
-                            <div class="apex-stat-label">All Challans</div>
-                            <div class="apex-stat-bottom">
-                                <span class="apex-stat-count" id="dcStatAllCount">0</span>
-                                <span class="apex-stat-amount" id="dcStatAllAmount"></span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="apex-stat-item" data-status="Dispatched" data-stat-filter="Dispatched" style="--stat-color:#f97316">
-                        <div class="apex-stat-icon" style="background:#fff7ed;"><i class="ph ph-clock" style="color:#f97316;"></i></div>
-                        <div class="apex-stat-body">
-                            <div class="apex-stat-label">Dispatched</div>
-                            <div class="apex-stat-bottom">
-                                <span class="apex-stat-count" id="dcStatDispatchedCount">0</span>
-                                <span class="apex-stat-amount" id="dcStatDispatchedAmount"></span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="apex-stat-item" data-status="Delivered" data-stat-filter="Delivered" style="--stat-color:#16a34a">
-                        <div class="apex-stat-icon" style="background:#dcfce7;"><i class="ph ph-check-circle" style="color:#16a34a;"></i></div>
-                        <div class="apex-stat-body">
-                            <div class="apex-stat-label">Delivered</div>
-                            <div class="apex-stat-bottom">
-                                <span class="apex-stat-count" id="dcStatDeliveredCount">0</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="apex-stat-item" data-status="Draft" data-stat-filter="Draft" style="--stat-color:#64748b">
-                        <div class="apex-stat-icon" style="background:#f1f5f9;"><i class="ph ph-note-pencil" style="color:#64748b;"></i></div>
-                        <div class="apex-stat-body">
-                            <div class="apex-stat-label">Drafts</div>
-                            <div class="apex-stat-bottom">
-                                <span class="apex-stat-count" id="dcStatDraftCount">0</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <?php endif; ?>
-
-                <div class="container-xxl flex-grow-1">
-
-                    <!-- ── Main Card ─────────────────────────────────────── -->
-                    <div class="card">
-
                         <!-- ── Filter Row ─────────────────────────────────── -->
                         <div class="apex-filter-row">
                             <div class="r2k-search-wrap">
@@ -89,6 +41,53 @@ $this->load->view('common/transactions/header'); ?>
                             <a href="<?= site_url('deliverychallan/create') ?>" class="btn btn-sm btn-primary" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_delivery_challan', 'Create Delivery Challan'); ?>"><i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
                             <?php endif; ?>
                         </div>
+
+                        <?php if (($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)): ?>
+                        <div class="apex-stats-strip" id="dcStatsStrip">
+                            <div class="apex-stat-item" data-status="All" data-stat-filter="All" style="--stat-color:#696cff">
+                                <div class="apex-stat-icon" style="background:#eef2ff;"><i class="ph ph-package" style="color:#696cff;"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">All Challans</div>
+                                    <div class="apex-stat-bottom">
+                                        <span class="apex-stat-count" id="dcStatAllCount">0</span>
+                                        <span class="apex-stat-amount" id="dcStatAllAmount"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="apex-stat-item" data-status="Dispatched" data-stat-filter="Dispatched" style="--stat-color:#f97316">
+                                <div class="apex-stat-icon" style="background:#fff7ed;"><i class="ph ph-clock" style="color:#f97316;"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">Dispatched</div>
+                                    <div class="apex-stat-bottom">
+                                        <span class="apex-stat-count" id="dcStatDispatchedCount">0</span>
+                                        <span class="apex-stat-amount" id="dcStatDispatchedAmount"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="apex-stat-item" data-status="Delivered" data-stat-filter="Delivered" style="--stat-color:#16a34a">
+                                <div class="apex-stat-icon" style="background:#dcfce7;"><i class="ph ph-check-circle" style="color:#16a34a;"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">Delivered</div>
+                                    <div class="apex-stat-bottom">
+                                        <span class="apex-stat-count" id="dcStatDeliveredCount">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="apex-stat-item" data-status="Draft" data-stat-filter="Draft" style="--stat-color:#64748b">
+                                <div class="apex-stat-icon" style="background:#f1f5f9;"><i class="ph ph-note-pencil" style="color:#64748b;"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">Drafts</div>
+                                    <div class="apex-stat-bottom">
+                                        <span class="apex-stat-count" id="dcStatDraftCount">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <?php endif; ?>
+
+                <div class="container-xxl flex-grow-1">
+                    <!-- ── Main Card ── -->
+                    <div class="card apex-main-card">
 
                         <!-- ── Tabs Row ──────────────────────────────────── -->
                         <div class="apex-tabs-row">

@@ -7,9 +7,6 @@
 
     $firstSeg  = strtolower($CI->uri->segment(1) ?? '');
     $secondSeg = strtolower($CI->uri->segment(2) ?? '');
-    $isSettingsPage = ($firstSeg === 'settings');
-
-    $currentSettingsController = $isSettingsPage ? ucfirst($secondSeg) : null;
 
     /* Use CI3's uri_string() — already stripped of base URL path (e.g. no leading /app/).
        REQUEST_URI includes the server subfolder (/app/settings/...) which never matches
@@ -39,6 +36,21 @@
             $CI->redisservice->setUserCache('submenus', $userUID, $UserSubModule,  $ttl, $orgToken);
         }
     }
+
+    /* Determine if the current page belongs to the Settings section.
+       Check every leaf-submenu URL under the last MainMenu entry (Settings),
+       so pages like subscription/dashboard are correctly treated as settings pages. */
+    $_settingsSubMenuData = (!empty($UserMainModule) && !empty($UserSubModule))
+        ? filterByMainMenuUID($UserSubModule, $UserMainModule[count($UserMainModule) - 1]->MainMenuUID)
+        : [];
+    $_settingsPaths = [];
+    foreach ($_settingsSubMenuData as $_sm) {
+        if (!empty($_sm->IsParent)) continue;
+        $_p = strtolower(ltrim($_sm->UrlPath ?? $_sm->ControllerName ?? '', '/'));
+        if ($_p) $_settingsPaths[] = strtok($_p, '?');
+    }
+    $isSettingsPage = $firstSeg === 'settings' || in_array(strtok($currentPathFull, '?'), $_settingsPaths);
+    $currentSettingsController = $isSettingsPage ? ucfirst($secondSeg) : null;
 ?>
 
 <!-- Menu -->

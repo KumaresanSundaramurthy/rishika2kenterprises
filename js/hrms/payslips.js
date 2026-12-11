@@ -91,14 +91,14 @@
       data:     { orgId: parseInt(JwtData.Org.OrgUID, 10), RowLimit: RowLimit, Filter: JSON.stringify(filterData) },
       dataType: 'json',
       success:  function (r) {
-        if (r.Error) { toastr.error(r.Message || 'Failed to load payslips.'); return; }
+        if (r.Error) { showToastNotification(r.Message || 'Failed to load payslips.', 'error'); return; }
         var rows   = (r.Data && r.Data.Data)       ? r.Data.Data                    : [];
         var total  = (r.Data && r.Data.TotalCount) ? parseInt(r.Data.TotalCount, 10) : 0;
         var offset = (currentPage - 1) * RowLimit;
         $('#PayslipTableBody').html(_renderRows(rows, offset));
         $('#PayslipsPagination').html(_buildPagination(total, currentPage, RowLimit));
       },
-      error:    function () { toastr.error('Failed to load payslips.'); },
+      error:    function () { showToastNotification('Failed to load payslips.', 'error'); },
       complete: function () { ajaxLoading(0); },
     });
   }

@@ -22,72 +22,6 @@
                 $cur = htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹');
                 ?>
 
-                <?php if (($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)): ?>
-                <!-- ── Stats Strip ───────────────────────────────────────────── -->
-                <div class="apex-stats-strip<?php echo ($ActiveTabData == 'group' || $ActiveTabData == 'pricelist' || $ActiveTabData == 'size') ? ' d-none' : ''; ?>" id="ProductStatsRow">
-                    <div class="apex-stat-item" style="--stat-color:#059669;cursor:default;pointer-events:none">
-                        <div class="apex-stat-icon" style="background:#ecfdf5"><i class="ph ph-package" style="color:#059669"></i></div>
-                        <div class="apex-stat-body">
-                            <div class="apex-stat-label">Total Products</div>
-                            <div class="apex-stat-bottom">
-                                <span class="apex-stat-count" id="statTotalProducts">0</span>
-                                <span class="apex-stat-amount" style="font-size:var(--r2k-text-sm)">
-                                    <span class="text-success" id="statActiveCount">0 Active</span>
-                                    &nbsp;|&nbsp;
-                                    <span class="text-danger" id="statInActiveCount">0 In-Active</span>
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="apex-stat-item" style="--stat-color:#0ea5e9;cursor:default;pointer-events:none">
-                        <div class="apex-stat-icon" style="background:#e0f2fe"><i class="ph ph-currency-inr" style="color:#0ea5e9"></i></div>
-                        <div class="apex-stat-body">
-                            <div class="apex-stat-label">Stock Value</div>
-                            <div class="apex-stat-bottom">
-                                <span class="apex-stat-count" id="statStockValue"><?php echo $cur; ?> 0</span>
-                                <span class="apex-stat-amount">&nbsp;</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="apex-stat-item" style="--stat-color:#8b5cf6;cursor:default;pointer-events:none">
-                        <div class="apex-stat-icon" style="background:#ede9fe"><i class="ph ph-calendar-plus" style="color:#8b5cf6"></i></div>
-                        <div class="apex-stat-body">
-                            <div class="apex-stat-label">Added</div>
-                            <div class="apex-stat-bottom" style="gap:8px">
-                                <span style="font-size:var(--r2k-text-sm)"><span class="fw-bold" id="statAddedMonth">0</span> Month</span>
-                                <span style="font-size:var(--r2k-text-sm)"><span class="fw-bold" id="statAddedFY">0</span> FY</span>
-                                <span style="font-size:var(--r2k-text-sm)"><span class="fw-bold" id="statUpdated7d">0</span> 7d</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="apex-stat-item" style="--stat-color:#ef4444;cursor:default;pointer-events:none">
-                        <div class="apex-stat-icon" style="background:#fee2e2"><i class="ph ph-warning-circle" style="color:#ef4444"></i></div>
-                        <div class="apex-stat-body">
-                            <div class="apex-stat-label">Low Stock</div>
-                            <div class="apex-stat-bottom">
-                                <span class="apex-stat-count" id="statLowStock">0</span>
-                                <span class="apex-stat-amount">&nbsp;</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="apex-stat-item" style="--stat-color:#64748b;cursor:default;pointer-events:none">
-                        <div class="apex-stat-icon" style="background:#f1f5f9"><i class="ph ph-prohibit" style="color:#64748b"></i></div>
-                        <div class="apex-stat-body">
-                            <div class="apex-stat-label">Not For Sale</div>
-                            <div class="apex-stat-bottom">
-                                <span class="apex-stat-count" id="statNotForSale">0</span>
-                                <span class="apex-stat-amount">&nbsp;</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <?php endif; ?>
-
-                <div class="container-xxl flex-grow-1">
-
-                    <div class="card">
-
-                        <!-- Filter Row -->
                         <div class="apex-filter-row">
                             <div class="r2k-search-wrap<?php echo !empty($InitSearch) ? ' is-expanded r2k-search-active' : ''; ?>">
                                 <i class="ph ph-magnifying-glass r2k-si"></i>
@@ -141,6 +75,71 @@
                             <a href="javascript:void(0);" class="btn btn-primary btn-sm addBrand <?php echo $ActiveTabData == 'brand' ? '' : 'd-none'; ?>" id="NewBrand" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_brand', 'Create Brand'); ?>"><i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
                             <a href="javascript:void(0);" class="btn btn-primary btn-sm addSize <?php echo $ActiveTabData == 'size' ? '' : 'd-none'; ?>" id="NewSize" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Create Size"><i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
                         </div>
+
+                        <?php if (($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)): ?>
+                        <!-- ── Stats Strip ───────────────────────────────────────────── -->
+                        <div class="apex-stats-strip<?php echo ($ActiveTabData == 'group' || $ActiveTabData == 'pricelist' || $ActiveTabData == 'size') ? ' d-none' : ''; ?>" id="ProductStatsRow">
+                            <div class="apex-stat-item" style="--stat-color:#059669;cursor:default;pointer-events:none">
+                                <div class="apex-stat-icon" style="background:#ecfdf5"><i class="ph ph-package" style="color:#059669"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">Total Products</div>
+                                    <div class="apex-stat-bottom">
+                                        <span class="apex-stat-count" id="statTotalProducts">0</span>
+                                        <span class="apex-stat-amount" style="font-size:var(--r2k-text-sm)">
+                                            <span class="text-success" id="statActiveCount">0 Active</span>
+                                            &nbsp;|&nbsp;
+                                            <span class="text-danger" id="statInActiveCount">0 In-Active</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="apex-stat-item" style="--stat-color:#0ea5e9;cursor:default;pointer-events:none">
+                                <div class="apex-stat-icon" style="background:#e0f2fe"><i class="ph ph-currency-inr" style="color:#0ea5e9"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">Stock Value</div>
+                                    <div class="apex-stat-bottom">
+                                        <span class="apex-stat-count" id="statStockValue"><?php echo $cur; ?> 0</span>
+                                        <span class="apex-stat-amount">&nbsp;</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="apex-stat-item" style="--stat-color:#8b5cf6;cursor:default;pointer-events:none">
+                                <div class="apex-stat-icon" style="background:#ede9fe"><i class="ph ph-calendar-plus" style="color:#8b5cf6"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">Added</div>
+                                    <div class="apex-stat-bottom" style="gap:8px">
+                                        <span style="font-size:var(--r2k-text-sm)"><span class="fw-bold" id="statAddedMonth">0</span> Month</span>
+                                        <span style="font-size:var(--r2k-text-sm)"><span class="fw-bold" id="statAddedFY">0</span> FY</span>
+                                        <span style="font-size:var(--r2k-text-sm)"><span class="fw-bold" id="statUpdated7d">0</span> 7d</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="apex-stat-item" style="--stat-color:#ef4444;cursor:default;pointer-events:none">
+                                <div class="apex-stat-icon" style="background:#fee2e2"><i class="ph ph-warning-circle" style="color:#ef4444"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">Low Stock</div>
+                                    <div class="apex-stat-bottom">
+                                        <span class="apex-stat-count" id="statLowStock">0</span>
+                                        <span class="apex-stat-amount">&nbsp;</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="apex-stat-item" style="--stat-color:#64748b;cursor:default;pointer-events:none">
+                                <div class="apex-stat-icon" style="background:#f1f5f9"><i class="ph ph-prohibit" style="color:#64748b"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">Not For Sale</div>
+                                    <div class="apex-stat-bottom">
+                                        <span class="apex-stat-count" id="statNotForSale">0</span>
+                                        <span class="apex-stat-amount">&nbsp;</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <?php endif; ?>
+
+                <div class="container-xxl flex-grow-1">
+                    <!-- ── Main Card ── -->
+                    <div class="card apex-main-card">
 
                         <!-- Tabs Row -->
                         <div class="apex-tabs-row">

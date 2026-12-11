@@ -34,44 +34,7 @@ $this->load->view('common/transactions/header'); ?>
                 $visibleFilters = $tabFilterMap[$initTab] ?? $tabFilterMap['All'];
                 $cur = htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹');
 
-                if (($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)):
-                ?>
-                <div class="apex-stats-strip">
-                    <div class="apex-stat-item <?php echo $initTab === 'All' ? 'active' : ''; ?>" data-status="All" data-stat-filter="All" style="--stat-color:#f59e0b">
-                        <div class="apex-stat-icon" style="background:#fef3c7;"><i class="ph ph-receipt" style="color:#f59e0b;"></i></div>
-                        <div class="apex-stat-body">
-                            <div class="apex-stat-label">All Invoices</div>
-                            <div class="apex-stat-bottom"><span class="apex-stat-count">0</span><span class="apex-stat-amount"><?php echo $cur; ?> 0</span></div>
-                        </div>
-                    </div>
-                    <div class="apex-stat-item <?php echo $initTab === 'InvPending' ? 'active' : ''; ?>" data-status="InvPending" data-stat-filter="InvPending" style="--stat-color:#f97316">
-                        <div class="apex-stat-icon" style="background:#fff7ed;"><i class="ph ph-clock" style="color:#f97316;"></i></div>
-                        <div class="apex-stat-body">
-                            <div class="apex-stat-label">Pending</div>
-                            <div class="apex-stat-bottom"><span class="apex-stat-count">0</span><span class="apex-stat-amount"><?php echo $cur; ?> 0</span></div>
-                        </div>
-                    </div>
-                    <div class="apex-stat-item <?php echo $initTab === 'Paid' ? 'active' : ''; ?>" data-status="Paid" data-stat-filter="Paid" style="--stat-color:#16a34a">
-                        <div class="apex-stat-icon" style="background:#dcfce7;"><i class="ph ph-check-circle" style="color:#16a34a;"></i></div>
-                        <div class="apex-stat-body">
-                            <div class="apex-stat-label">Paid</div>
-                            <div class="apex-stat-bottom"><span class="apex-stat-count">0</span><span class="apex-stat-amount"><?php echo $cur; ?> 0</span></div>
-                        </div>
-                    </div>
-                    <div class="apex-stat-item <?php echo $initTab === 'Draft' ? 'active' : ''; ?>" data-status="Draft" data-stat-filter="Draft" style="--stat-color:#64748b">
-                        <div class="apex-stat-icon" style="background:#f1f5f9;"><i class="ph ph-note-pencil" style="color:#64748b;"></i></div>
-                        <div class="apex-stat-body">
-                            <div class="apex-stat-label">Drafts</div>
-                            <div class="apex-stat-bottom"><span class="apex-stat-count">0</span><span class="apex-stat-amount"></span></div>
-                        </div>
-                    </div>
-                </div>
-                <?php endif; ?>
-
-                <div class="container-xxl flex-grow-1">
-
-                    <!-- ── Main Card ───────────────────────────────────────── -->
-                    <div class="card">
+            ?>
 
                         <!-- ── Filter Row ─────────────────────────────────── -->
                         <div class="apex-filter-row">
@@ -110,6 +73,43 @@ $this->load->view('common/transactions/header'); ?>
                             <a href="<?= site_url('invoices/create') ?>" class="btn btn-sm btn-primary flex-shrink-0" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_invoice', 'Create Invoice'); ?>"><i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
                             <?php endif; ?>
                         </div>
+
+                        <?php if (($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)): ?>
+                        <div class="apex-stats-strip">
+                            <div class="apex-stat-item <?php echo $initTab === 'All' ? 'active' : ''; ?>" data-status="All" data-stat-filter="All" style="--stat-color:#f59e0b">
+                                <div class="apex-stat-icon" style="background:#fef3c7;"><i class="ph ph-receipt" style="color:#f59e0b;"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">All Invoices</div>
+                                    <div class="apex-stat-bottom"><span class="apex-stat-count">0</span><span class="apex-stat-amount"><?php echo $cur; ?> 0</span></div>
+                                </div>
+                            </div>
+                            <div class="apex-stat-item <?php echo $initTab === 'InvPending' ? 'active' : ''; ?>" data-status="InvPending" data-stat-filter="InvPending" style="--stat-color:#f97316">
+                                <div class="apex-stat-icon" style="background:#fff7ed;"><i class="ph ph-clock" style="color:#f97316;"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">Pending</div>
+                                    <div class="apex-stat-bottom"><span class="apex-stat-count">0</span><span class="apex-stat-amount"><?php echo $cur; ?> 0</span></div>
+                                </div>
+                            </div>
+                            <div class="apex-stat-item <?php echo $initTab === 'Paid' ? 'active' : ''; ?>" data-status="Paid" data-stat-filter="Paid" style="--stat-color:#16a34a">
+                                <div class="apex-stat-icon" style="background:#dcfce7;"><i class="ph ph-check-circle" style="color:#16a34a;"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">Paid</div>
+                                    <div class="apex-stat-bottom"><span class="apex-stat-count">0</span><span class="apex-stat-amount"><?php echo $cur; ?> 0</span></div>
+                                </div>
+                            </div>
+                            <div class="apex-stat-item <?php echo $initTab === 'Draft' ? 'active' : ''; ?>" data-status="Draft" data-stat-filter="Draft" style="--stat-color:#64748b">
+                                <div class="apex-stat-icon" style="background:#f1f5f9;"><i class="ph ph-note-pencil" style="color:#64748b;"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">Drafts</div>
+                                    <div class="apex-stat-bottom"><span class="apex-stat-count">0</span><span class="apex-stat-amount"></span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <?php endif; ?>
+
+                <div class="container-xxl flex-grow-1">
+                    <!-- ── Main Card ── -->
+                    <div class="card apex-main-card">
 
                         <!-- ── Tabs Row ──────────────────────────────────── -->
                         <div class="apex-tabs-row">

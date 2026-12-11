@@ -28,58 +28,7 @@ $this->load->view('common/transactions/header'); ?>
                 $dec          = (int)($JwtData->GenSettings->DecimalPoints ?? 2);
                 ?>
 
-                <!-- ── Stats Strip ───────────────────────────────────────────── -->
-                <?php if (($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)): ?>
-                <div class="apex-stats-strip">
-                    <a href="javascript:void(0);" class="apex-stat-item active" data-status="All" data-stat-filter="All" style="--stat-color:#a855f7">
-                        <div class="apex-stat-icon" style="background:#fdf4ff"><i class="ph ph-receipt" style="color:#a855f7"></i></div>
-                        <div class="apex-stat-body">
-                            <div class="apex-stat-label">All Expenses</div>
-                            <div class="apex-stat-bottom">
-                                <span class="apex-stat-count"><?php echo number_format($cntAll); ?></span>
-                                <span class="apex-stat-amount"><?php echo $cur . ' ' . smartDecimal((float)$amtAll); ?></span>
-                            </div>
-                        </div>
-                    </a>
-                    <a href="javascript:void(0);" class="apex-stat-item" data-status="Pending" data-stat-filter="Pending" style="--stat-color:#f97316">
-                        <div class="apex-stat-icon" style="background:#fff7ed"><i class="ph ph-clock" style="color:#f97316"></i></div>
-                        <div class="apex-stat-body">
-                            <div class="apex-stat-label">Pending</div>
-                            <div class="apex-stat-bottom">
-                                <span class="apex-stat-count"><?php echo number_format($cntPending); ?></span>
-                                <span class="apex-stat-amount"><?php echo $cur . ' ' . smartDecimal((float)$amtPending); ?></span>
-                            </div>
-                        </div>
-                    </a>
-                    <a href="javascript:void(0);" class="apex-stat-item" data-status="Paid" data-stat-filter="Paid" style="--stat-color:#16a34a">
-                        <div class="apex-stat-icon" style="background:#dcfce7"><i class="ph ph-check-circle" style="color:#16a34a"></i></div>
-                        <div class="apex-stat-body">
-                            <div class="apex-stat-label">Paid</div>
-                            <div class="apex-stat-bottom">
-                                <span class="apex-stat-count"><?php echo number_format($cntPaid); ?></span>
-                                <span class="apex-stat-amount"><?php echo $cur . ' ' . smartDecimal((float)$amtPaid); ?></span>
-                            </div>
-                        </div>
-                    </a>
-                    <a href="javascript:void(0);" class="apex-stat-item" data-status="Cancelled" data-stat-filter="Cancelled" style="--stat-color:#64748b">
-                        <div class="apex-stat-icon" style="background:#f1f5f9"><i class="ph ph-x-circle" style="color:#64748b"></i></div>
-                        <div class="apex-stat-body">
-                            <div class="apex-stat-label">Cancelled</div>
-                            <div class="apex-stat-bottom">
-                                <span class="apex-stat-count"><?php echo number_format($cntCancelled); ?></span>
-                                <span class="apex-stat-amount">&nbsp;</span>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                <?php endif; ?>
-
-                <div class="container-xxl flex-grow-1">
-
-                    <?php $showUserBtn = is_array($OrgUsers ?? null) && count($OrgUsers) > 1; ?>
-
-                    <!-- ── Main Card ──────────────────────────────────────── -->
-                    <div class="card">
+                        <?php $showUserBtn = is_array($OrgUsers ?? null) && count($OrgUsers) > 1; ?>
 
                         <!-- Filter Row -->
                         <div class="apex-filter-row">
@@ -114,6 +63,55 @@ $this->load->view('common/transactions/header'); ?>
                             </a>
                             <?php endif; ?>
                         </div>
+
+                        <?php if (($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)): ?>
+                        <div class="apex-stats-strip">
+                            <a href="javascript:void(0);" class="apex-stat-item active" data-status="All" data-stat-filter="All" style="--stat-color:#a855f7">
+                                <div class="apex-stat-icon" style="background:#fdf4ff"><i class="ph ph-receipt" style="color:#a855f7"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">All Expenses</div>
+                                    <div class="apex-stat-bottom">
+                                        <span class="apex-stat-count"><?php echo number_format($cntAll); ?></span>
+                                        <span class="apex-stat-amount"><?php echo $cur . ' ' . smartDecimal((float)$amtAll); ?></span>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="javascript:void(0);" class="apex-stat-item" data-status="Pending" data-stat-filter="Pending" style="--stat-color:#f97316">
+                                <div class="apex-stat-icon" style="background:#fff7ed"><i class="ph ph-clock" style="color:#f97316"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">Pending</div>
+                                    <div class="apex-stat-bottom">
+                                        <span class="apex-stat-count"><?php echo number_format($cntPending); ?></span>
+                                        <span class="apex-stat-amount"><?php echo $cur . ' ' . smartDecimal((float)$amtPending); ?></span>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="javascript:void(0);" class="apex-stat-item" data-status="Paid" data-stat-filter="Paid" style="--stat-color:#16a34a">
+                                <div class="apex-stat-icon" style="background:#dcfce7"><i class="ph ph-check-circle" style="color:#16a34a"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">Paid</div>
+                                    <div class="apex-stat-bottom">
+                                        <span class="apex-stat-count"><?php echo number_format($cntPaid); ?></span>
+                                        <span class="apex-stat-amount"><?php echo $cur . ' ' . smartDecimal((float)$amtPaid); ?></span>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="javascript:void(0);" class="apex-stat-item" data-status="Cancelled" data-stat-filter="Cancelled" style="--stat-color:#64748b">
+                                <div class="apex-stat-icon" style="background:#f1f5f9"><i class="ph ph-x-circle" style="color:#64748b"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">Cancelled</div>
+                                    <div class="apex-stat-bottom">
+                                        <span class="apex-stat-count"><?php echo number_format($cntCancelled); ?></span>
+                                        <span class="apex-stat-amount">&nbsp;</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <?php endif; ?>
+
+                <div class="container-xxl flex-grow-1">
+                    <!-- ── Main Card ── -->
+                    <div class="card apex-main-card">
 
                         <!-- Tabs Row -->
                         <div class="apex-tabs-row">

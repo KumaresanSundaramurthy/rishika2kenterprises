@@ -42,7 +42,7 @@ $this->load->view('common/transactions/header'); ?>
                             </select>
                             <?php $this->load->view('common/transactions/date_filter_btn'); ?>
                             <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" class="apex-icon-btn pageRefresh" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
+                            <a href="javascript:void(0);" class="apex-filter-btn PageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
                             <div class="dropdown">
                                 <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button"
                                         data-bs-toggle="dropdown" data-bs-auto-close="true" aria-expanded="false"

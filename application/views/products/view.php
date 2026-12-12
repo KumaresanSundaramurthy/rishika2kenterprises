@@ -13,10 +13,7 @@
 
             <!-- Content wrapper -->
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => $PageTitle       ?? 'Products',
-                    'pageDescription' => $PageDescription ?? '',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
 
                 <?php
                 $cur = htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹');

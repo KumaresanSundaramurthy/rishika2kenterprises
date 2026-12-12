@@ -60,15 +60,10 @@ $attachments = $userAttachments ?? [];
 
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageIconBg'      => '#ede9fe',
-                    'pageIconColor'   => '#7c3aed',
-                    'pageTitle'       => $PageTitle       ?? 'My Profile',
-                    'pageDescription' => $PageDescription ?? '',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
 
                 <div class="container-xxl flex-grow-1">
-                    <div class="card p-0 overflow-hidden">
+                    <div class="card apex-main-card p-0 overflow-hidden">
                         <div class="d-flex profile-layout-wrap">
 
                             <!-- ══ LEFT SIDEBAR ════════════════════════════════ -->

@@ -8,10 +8,7 @@ $this->load->view('common/transactions/header'); ?>
 
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => $PageTitle       ?? 'Machine Rentals',
-                    'pageDescription' => $PageDescription ?? '',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
                 <?php $cur = htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹'); ?>
 
                         <!-- Filter Row -->
@@ -21,7 +18,7 @@ $this->load->view('common/transactions/header'); ?>
                                 <input type="text" id="rntSearchInput" placeholder="Rental #, customer...">
                             </div>
                             <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" class="apex-icon-btn pageRefresh" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
+                            <a href="javascript:void(0);" class="apex-filter-btn PageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
                             <button type="button" class="btn btn-primary" id="rntNewBtn"
                                     data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_rental', 'Create Rental'); ?>">
                                 <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
@@ -233,7 +230,7 @@ $(function () {
     });
 
     // Refresh button
-    $(document).on('click', '.pageRefresh', function () {
+    $(document).on('click', '.PageRefresh', function () {
         rntLoadPage(1);
     });
 

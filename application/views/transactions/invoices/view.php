@@ -10,10 +10,7 @@ $this->load->view('common/transactions/header'); ?>
         <div class="layout-page">
 
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => $PageTitle       ?? 'Sales Invoices',
-                    'pageDescription' => $PageDescription ?? '',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
 
             <?php
 

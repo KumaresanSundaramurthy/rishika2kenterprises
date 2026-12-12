@@ -8,10 +8,7 @@ $this->load->view('common/transactions/header'); ?>
 
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => $PageTitle       ?? 'Indirect Income',
-                    'pageDescription' => $PageDescription ?? '',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
                 <?php
                 $cur = htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹');
                 $dec = (int)($JwtData->GenSettings->DecimalPlaces ?? 2);
@@ -39,7 +36,7 @@ $this->load->view('common/transactions/header'); ?>
                             <?php endif; ?>
                             <?php $this->load->view('common/transactions/date_filter_btn'); ?>
                             <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" class="apex-icon-btn pageRefresh" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
+                            <a href="javascript:void(0);" class="apex-filter-btn PageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
                             <?php if (($RoleModuleActions['delete'] ?? 1) != 0): ?>
                             <div class="btn-group d-none" id="ActionsDD-Div">
                                 <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-sliders"></i></button>
@@ -738,7 +735,7 @@ $(function () {
         Filter.Status = status; PageNo = 1; getIncomeDetails();
     });
 
-    $(document).on('click', '.pageRefresh', function (e) {
+    $(document).on('click', '.PageRefresh', function (e) {
         e.preventDefault(); PageNo = 1; getIncomeDetails();
     });
 

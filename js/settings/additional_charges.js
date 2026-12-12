@@ -23,6 +23,69 @@
             .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
+    /**
+     * Renders Data[] rows from the API into tbody HTML.
+     * @param {Array} rows
+     * @returns {string}
+     */
+    function renderRows(rows) {
+        if (!rows || rows.length === 0) {
+            return '<tr class="r2k-empty-row"><td colspan="7">'
+                + '<div class="r2k-list-empty"><div class="r2k-list-empty-inner">'
+                + '<div class="r2k-empty-icon icon-info"><i class="ph ph-tag"></i></div>'
+                + '<div class="r2k-empty-title">No additional charges yet</div>'
+                + '<div class="r2k-empty-sub">Add custom charges like delivery, packaging or handling fees to apply on transactions.</div>'
+                + '<button type="button" class="btn btn-primary px-4" id="btnAddChargeEmpty"><i class="ph ph-plus me-1"></i> Add Charge</button>'
+                + '</div></div>'
+                + '</td></tr>';
+        }
+
+        var html = '';
+        $.each(rows, function (i, row) {
+            var isSystem  = parseInt(row.IsSystem, 10) === 1;
+            var showByDef = parseInt(row.ShowByDefault, 10) === 1;
+            var taxLabel  = row.TaxName
+                ? escHtml(row.TaxName) + (row.TaxPercentage != null ? ' (' + row.TaxPercentage + '%)' : '')
+                : '<span class="text-muted">—</span>';
+            var desc = row.Description ? escHtml(row.Description) : '<span class="text-muted">—</span>';
+
+            /* charge data passed to edit modal */
+            var chargeJson = escHtml(JSON.stringify({
+                ChargeUID    : row.ChargeUID,
+                Name         : row.Name,
+                DisplayName  : row.DisplayName,
+                DefaultTaxUID: row.DefaultTaxUID,
+                Description  : row.Description,
+                ShowByDefault: row.ShowByDefault,
+                IsSystem     : row.IsSystem,
+                SortOrder    : row.SortOrder,
+            }));
+
+            html += '<tr>';
+            html += '<td class="text-center">' + (i + 1) + '</td>';
+            html += '<td>'
+                  + '<span class="fw-semibold">' + escHtml(row.DisplayName) + '</span>'
+                  + (isSystem ? ' <span class="badge bg-label-warning ms-1" style="font-size:var(--r2k-text-70);">System</span>' : '')
+                  + '</td>';
+            html += '<td>' + taxLabel + '</td>';
+            html += '<td style="white-space:normal;max-width:260px;">' + desc + '</td>';
+            html += '<td class="text-center">'
+                  + (showByDef
+                      ? '<i class="ph ph-check-circle text-success" title="Yes"></i>'
+                      : '<i class="ph ph-x-circle text-muted" title="No"></i>')
+                  + '</td>';
+            html += '<td class="text-center">' + escHtml(String(row.SortOrder ?? '—')) + '</td>';
+            html += '<td class="text-center">';
+            if (!isSystem) {
+                html += '<button class="btn btn-icon btn-sm text-warning EditAdditionalCharge" data-charge=\'' + chargeJson + '\' title="Edit"><i class="ph ph-note-pencil"></i></button>';
+                html += '<button class="btn btn-icon btn-sm text-danger DeleteAdditionalCharge" data-uid="' + row.ChargeUID + '" data-name="' + escHtml(row.DisplayName) + '" title="Delete"><i class="ph ph-trash"></i></button>';
+            }
+            html += '</td>';
+            html += '</tr>';
+        });
+        return html;
+    }
+
     // ── Sync Add button & count badge ─────────────────────────────────────────
 
     /**
@@ -46,7 +109,7 @@
 
     // ── Open Add ──────────────────────────────────────────────────────────────
 
-    $('#btnAddAdditionalCharge').on('click', function () {
+    $(document).on('click', '#btnAddAdditionalCharge, #btnAddChargeEmpty', function () {
         if (acChargeCount >= acChargeLimit) {
             showToastNotification('You have reached the maximum of ' + acChargeLimit + ' charges.', 'error');
             return;
@@ -65,8 +128,8 @@
     // ── React to save ─────────────────────────────────────────────────────────
 
     $(document).on('acFormSaved', function (_e, resp) {
-        if (typeof resp.RecordHtmlData !== 'undefined') {
-            $('#AdditionalChargesBody').html(resp.RecordHtmlData);
+        if (resp.Data) {
+            $('#AdditionalChargesBody').html(renderRows(resp.Data));
             syncState(resp.ChargeCount, resp.ChargeLimit, resp.NextSortOrder);
         }
     });
@@ -97,7 +160,7 @@
                         Swal.fire({ icon: 'error', title: 'Error', text: resp.Message });
                         return;
                     }
-                    $('#AdditionalChargesBody').html(resp.RecordHtmlData);
+                    $('#AdditionalChargesBody').html(renderRows(resp.Data));
                     syncState(resp.ChargeCount, resp.ChargeLimit, resp.NextSortOrder);
                     showToastNotification(resp.Message, 'success');
                 },
@@ -122,7 +185,7 @@
             data   : { orgId: parseInt(JwtData.Org.OrgUID, 10), userId: parseInt(JwtData.User.UserUID, 10) },
             success: function (resp) {
                 if (resp.Error) { showToastNotification(resp.Message, 'error'); return; }
-                $('#AdditionalChargesBody').html(resp.RecordHtmlData);
+                $('#AdditionalChargesBody').html(renderRows(resp.Data));
                 syncState(resp.ChargeCount, resp.ChargeLimit, resp.NextSortOrder);
                 if (resp.TaxList) { acTaxOptions = resp.TaxList; }
             },

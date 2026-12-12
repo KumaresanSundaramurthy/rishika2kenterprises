@@ -9,24 +9,23 @@
 
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                ]); ?>
-                <div class="container-xxl flex-grow-1 container-p-y">
+                <?php $this->load->view('common/apex/page_header'); ?>
 
-                    <div class="card">
+                <!-- Filter row -->
+                <div class="apex-filter-row">
+                    <div class="ms-auto d-flex gap-2">
+                        <button class="btn btn-outline-secondary btn-sm px-3" id="btnTransferFunds">
+                            <i class="ph ph-arrows-left-right me-1"></i><?php echo t('btn_transfer_funds', 'Transfer Funds'); ?>
+                        </button>
+                        <button class="btn btn-primary btn-sm px-3" id="btnAddBank">
+                            <i class="ph ph-plus me-1"></i><?php echo t('btn_add_bank', 'Add Bank Account'); ?>
+                        </button>
+                    </div>
+                </div>
 
-                        <!-- Action bar -->
-                        <div class="d-flex justify-content-between align-items-center px-3 py-3 border-bottom gap-2 flex-wrap">
-                            <span class="text-muted small">Manage your organisation's bank accounts used in transactions and payments.</span>
-                            <div class="d-flex gap-2">
-                                <button class="btn btn-outline-secondary btn-sm px-3" id="btnTransferFunds">
-                                    <i class="ph ph-arrows-left-right me-1"></i><?php echo t('btn_transfer_funds', 'Transfer Funds'); ?>
-                                </button>
-                                <button class="btn btn-primary btn-sm px-3" id="btnAddBank">
-                                    <i class="ph ph-plus me-1"></i><?php echo t('btn_add_bank', 'Add Bank Account'); ?>
-                                </button>
-                            </div>
-                        </div>
+                <div class="container-xxl flex-grow-1">
+
+                    <div class="card apex-main-card">
 
                         <!-- Info Note -->
                         <div class="px-3 pt-3 pb-2">

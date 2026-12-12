@@ -89,6 +89,11 @@ class Subscription extends MY_Controller {
         $this->pageData['order']   = $order;
         $this->pageData['orgName'] = $this->pageData['JwtData']->Org->OrgName ?? '';
 
+        /* Decode base64 from param then validate it's within this app (open-redirect guard) */
+        $_encoded = $this->input->get('from', TRUE) ?? '';
+        $_rawFrom = $_encoded ? (base64_decode($_encoded, true) ?: '') : '';
+        $this->pageData['backUrl'] = (strpos($_rawFrom, base_url()) === 0) ? $_rawFrom : site_url('subscription/dashboard');
+
         $this->load->view('common/header');
         $this->load->view('subscription/pay_order', $this->pageData);
         $this->load->view('common/footer');

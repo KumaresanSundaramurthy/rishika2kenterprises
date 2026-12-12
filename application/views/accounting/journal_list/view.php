@@ -66,7 +66,7 @@ $this->load->view('common/header'); ?>
                             </div>
                             <?php $this->load->view('common/transactions/date_filter_btn'); ?>
                             <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" class="apex-icon-btn" id="jlRefresh" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
+                            <a href="javascript:void(0);" class="apex-filter-btn" id="jlRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
                             <button class="btn btn-primary btn-sm" id="jlNewManualBtn">
                                 <i class="ph ph-plus me-1"></i><?php echo t('btn_new_manual_journal', 'New Journal Entry'); ?>
                             </button>

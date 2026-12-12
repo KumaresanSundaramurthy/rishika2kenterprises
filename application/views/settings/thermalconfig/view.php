@@ -9,26 +9,24 @@
 
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => $PageTitle       ?? 'Thermal Print Config',
-                    'pageDescription' => $PageDescription ?? '',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
+
+                <!-- Filter row -->
+                <div class="apex-filter-row">
+                    <span class="badge bg-label-secondary d-inline-flex align-items-center gap-1" style="font-size:var(--r2k-text-78);font-weight:500;">
+                        <i class="ph ph-info"></i>
+                        One configuration per transaction type &nbsp;&bull;&nbsp; Max <span id="thermalMaxCount">...</span> records
+                    </span>
+                    <div class="ms-auto">
+                        <button class="btn btn-primary btn-sm px-3" id="btnAddThermalConfig">
+                            <i class="ph ph-plus me-1"></i>Add Config
+                        </button>
+                    </div>
+                </div>
+
                 <div class="container-xxl flex-grow-1">
 
-                    <div class="card">
-
-                        <!-- Info bar -->
-                        <div class="px-3 py-2 border-bottom justify-content-between d-flex align-items-center">
-                            <span class="badge bg-label-secondary d-inline-flex align-items-center gap-1" style="font-size:var(--r2k-text-78);font-weight:500;">
-                                <i class="ph ph-info"></i>
-                                One configuration per transaction type &nbsp;&bull;&nbsp; Max <span id="thermalMaxCount">...</span> records
-                            </span>
-                            <div class="ms-auto">
-                                <button class="btn btn-primary btn-sm px-3" id="btnAddThermalConfig">
-                                    <i class="ph ph-plus me-1"></i>Add Config
-                                </button>
-                            </div>
-                        </div>
+                    <div class="card apex-main-card">
 
                         <!-- Table -->
                         <div class="table-responsive text-nowrap tablecard">

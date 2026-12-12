@@ -33,6 +33,23 @@ foreach ($_qaMenus as $_qaMM) {
 }
 ?>
 <script>window._APEX_QA_DATA=<?php echo json_encode($_qaData, JSON_UNESCAPED_UNICODE); ?>;</script>
+
+<?php if (!empty($IsInGrace)): ?>
+<div class="r2k-grace-banner">
+    <i class="ph ph-warning r2k-grace-banner-icon"></i>
+    <span class="r2k-grace-banner-text">
+        <strong>Your subscription has expired.</strong>
+        You are in a grace period &mdash;
+        <?php if ((int)$GraceDaysRemaining > 0): ?>
+            <strong><?php echo (int)$GraceDaysRemaining; ?> day<?php echo (int)$GraceDaysRemaining > 1 ? 's' : ''; ?></strong> remaining before access is locked.
+        <?php else: ?>
+            access will be locked soon.
+        <?php endif; ?>
+    </span>
+    <a href="<?= site_url('subscription/dashboard') ?>" class="r2k-grace-banner-btn">Renew Now</a>
+</div>
+<?php endif; ?>
+
 <div class="apex-page-header">
     <div class="apex-page-header-left">
         <?php if (!empty($_backUrl)): ?>
@@ -239,6 +256,51 @@ foreach ($_qaMenus as $_qaMM) {
         </div>
     </div>
 </div>
+
+<?php if (!empty($SubscriptionModalType)): ?>
+<div class="modal fade" id="subReminderModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content r2k-sub-modal r2k-sub-modal--<?= htmlspecialchars($SubscriptionModalType) ?>">
+            <div class="modal-body r2k-sub-modal-body">
+                <?php if ($SubscriptionModalType === 'expiring_soon'): ?>
+                    <div class="r2k-sub-modal-icon r2k-sub-modal-icon--blue">
+                        <i class="ph ph-clock-countdown"></i>
+                    </div>
+                    <div class="r2k-sub-modal-title">Subscription Expiring Soon</div>
+                    <div class="r2k-sub-modal-text">
+                        <?php if ((int)$SubscriptionModalDays === 0): ?>
+                            Your subscription expires <strong>today</strong>.
+                        <?php elseif ((int)$SubscriptionModalDays === 1): ?>
+                            Your subscription expires <strong>tomorrow</strong>.
+                        <?php else: ?>
+                            Your subscription expires in <strong><?= (int)$SubscriptionModalDays ?> days</strong>.
+                        <?php endif; ?>
+                        Renew now to avoid any interruption.
+                    </div>
+                <?php else: ?>
+                    <div class="r2k-sub-modal-icon r2k-sub-modal-icon--orange">
+                        <i class="ph ph-warning-circle"></i>
+                    </div>
+                    <div class="r2k-sub-modal-title">Subscription Expired</div>
+                    <div class="r2k-sub-modal-text">
+                        Your subscription has expired.
+                        <?php if ((int)$SubscriptionModalDays > 0): ?>
+                            You have <strong><?= (int)$SubscriptionModalDays ?> day<?= (int)$SubscriptionModalDays > 1 ? 's' : '' ?></strong>
+                            remaining in your grace period before access is locked.
+                        <?php else: ?>
+                            Your access will be locked soon.
+                        <?php endif; ?>
+                    </div>
+                <?php endif; ?>
+                <div class="r2k-sub-modal-actions">
+                    <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Remind Me Later</button>
+                    <a href="<?= site_url('subscription/dashboard') ?>" class="btn btn-sm r2k-sub-modal-renew-btn">Renew Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<?php endif; ?>
 
 <!-- ── Quick Access Modal ────────────────────────────────────────────────── -->
 <div class="apex-qa-overlay" id="apexQuickAccessModal">

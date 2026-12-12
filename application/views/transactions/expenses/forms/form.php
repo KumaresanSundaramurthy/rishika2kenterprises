@@ -70,10 +70,7 @@ if ($isEdit) {
 
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => $PageTitle       ?? 'Expenses',
-                    'pageDescription' => $PageDescription ?? '',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
 
                 <form id="expenseForm" class="r2k-form-body" action="<?php echo $formAction; ?>" method="post" autocomplete="off">
                     <?php if ($isEdit): ?>

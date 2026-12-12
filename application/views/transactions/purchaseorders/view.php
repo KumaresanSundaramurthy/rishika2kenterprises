@@ -10,10 +10,7 @@ $this->load->view('common/transactions/header'); ?>
             <div class="content-wrapper apex-content">
 
                 <!-- ── Apex Page Header ──────────────────────────────────── -->
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => $PageTitle       ?? 'Purchase Orders',
-                    'pageDescription' => $PageDescription ?? '',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
 
                 <!-- ── Apex Stats Strip ──────────────────────────────────── -->
                 <?php

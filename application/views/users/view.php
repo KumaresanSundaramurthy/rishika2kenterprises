@@ -15,10 +15,7 @@ $stats = $StaffStats ?? null;
 
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => $PageTitle ?? 'Staff',
-                    'pageDescription' => $PageDescription ?? '',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
                         <div class="apex-filter-row">
                             <div class="r2k-search-wrap">
                                 <i class="ph ph-magnifying-glass r2k-si"></i>

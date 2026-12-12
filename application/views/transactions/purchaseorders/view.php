@@ -10,10 +10,7 @@ $this->load->view('common/transactions/header'); ?>
             <div class="content-wrapper apex-content">
 
                 <!-- ── Apex Page Header ──────────────────────────────────── -->
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => $PageTitle       ?? 'Purchase Orders',
-                    'pageDescription' => $PageDescription ?? '',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
 
                 <!-- ── Apex Stats Strip ──────────────────────────────────── -->
                 <?php
@@ -26,42 +23,8 @@ $this->load->view('common/transactions/header'); ?>
                     'Cancelled' => ['poStatusFilterTrigger', 'poUserFilterBtn', 'poVendorFilterBtn'],
                     'Draft'     => ['poStatusFilterTrigger', 'poUserFilterBtn', 'poVendorFilterBtn'],
                 ];
-
-                if (($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)):
-                $poStats   = $SummaryStats ?? [];
-                $allCount  = array_sum(array_column($poStats, 'count'));
-                $allAmount = array_sum(array_column($poStats, 'amount'));
-                $cur       = htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹');
-                
-                $statsItems = [
-                    ['label' => 'All Purchase Orders', 'status' => 'All',       'icon' => 'ph ph-file',   'iconBg' => '#eef2ff', 'iconColor' => '#696cff', 'count' => $allCount,                              'amount' => $allAmount],
-                    ['label' => 'Received',            'status' => 'Received',  'icon' => 'ph ph-download',     'iconBg' => '#e0f5f2', 'iconColor' => '#17a2b8', 'count' => $poStats['Received']['count']  ?? 0,    'amount' => $poStats['Received']['amount']  ?? 0],
-                    ['label' => 'Closed',              'status' => 'Closed',    'icon' => 'ph ph-check-circle', 'iconBg' => '#d1e7dd', 'iconColor' => '#198754', 'count' => $poStats['Closed']['count']    ?? 0,    'amount' => $poStats['Closed']['amount']    ?? 0],
-                    ['label' => 'Cancelled',           'status' => 'Cancelled', 'icon' => 'ph ph-x-circle',     'iconBg' => '#f8d7da', 'iconColor' => '#dc3545', 'count' => $poStats['Cancelled']['count'] ?? 0,    'amount' => $poStats['Cancelled']['amount'] ?? 0],
-                    ['label' => 'Drafts',              'status' => 'Draft',     'icon' => 'ph ph-note-pencil',         'iconBg' => '#f1f3f5', 'iconColor' => '#6c757d', 'count' => $poStats['Draft']['count']     ?? 0,    'amount' => $poStats['Draft']['amount']     ?? 0],
-                ];
+                $cur = htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹');
                 ?>
-                <div class="apex-stats-strip">
-                    <?php foreach ($statsItems as $stat): ?>
-                    <div class="apex-stat-item <?php echo $stat['status'] === $initTab ? 'active' : ''; ?>" data-status="<?php echo $stat['status']; ?>" style="--stat-color:<?php echo $stat['iconColor']; ?>">
-                        <div class="apex-stat-icon" style="background:<?php echo $stat['iconBg']; ?>;">
-                            <i class="<?php echo $stat['icon']; ?>" style="color:<?php echo $stat['iconColor']; ?>;"></i>
-                        </div>
-                        <div class="apex-stat-body">
-                            <div class="apex-stat-label"><?php echo $stat['label']; ?></div>
-                            <div class="apex-stat-bottom">
-                                <span class="apex-stat-count"><?php echo $stat['count']; ?></span>
-                                <span class="apex-stat-amount"><?php echo $cur . ' ' . smartDecimal($stat['amount']); ?></span>
-                            </div>
-                        </div>
-                    </div>
-                    <?php endforeach; ?>
-                </div>
-                <?php endif; ?>
-
-                <div class="container-xxl flex-grow-1">
-
-                    <div class="card">
 
                         <!-- ── Apex Filter Row ───────────────────────────── -->
                         <div class="apex-filter-row">
@@ -119,6 +82,37 @@ $this->load->view('common/transactions/header'); ?>
                             <?php endif; ?>
 
                         </div>
+
+                        <?php if (($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)):
+                        $poStats   = $SummaryStats ?? [];
+                        $allCount  = array_sum(array_column($poStats, 'count'));
+                        $allAmount = array_sum(array_column($poStats, 'amount'));
+                        $statsItems = [
+                            ['label' => 'All Purchase Orders', 'status' => 'All',       'icon' => 'ph ph-file',         'iconBg' => '#eef2ff', 'iconColor' => '#696cff', 'count' => $allCount,                           'amount' => $allAmount],
+                            ['label' => 'Received',            'status' => 'Received',  'icon' => 'ph ph-download',     'iconBg' => '#e0f5f2', 'iconColor' => '#17a2b8', 'count' => $poStats['Received']['count']  ?? 0, 'amount' => $poStats['Received']['amount']  ?? 0],
+                            ['label' => 'Closed',              'status' => 'Closed',    'icon' => 'ph ph-check-circle', 'iconBg' => '#d1e7dd', 'iconColor' => '#198754', 'count' => $poStats['Closed']['count']    ?? 0, 'amount' => $poStats['Closed']['amount']    ?? 0],
+                            ['label' => 'Cancelled',           'status' => 'Cancelled', 'icon' => 'ph ph-x-circle',     'iconBg' => '#f8d7da', 'iconColor' => '#dc3545', 'count' => $poStats['Cancelled']['count'] ?? 0, 'amount' => $poStats['Cancelled']['amount'] ?? 0],
+                            ['label' => 'Drafts',              'status' => 'Draft',     'icon' => 'ph ph-note-pencil',  'iconBg' => '#f1f3f5', 'iconColor' => '#6c757d', 'count' => $poStats['Draft']['count']     ?? 0, 'amount' => $poStats['Draft']['amount']     ?? 0],
+                        ]; ?>
+                        <div class="apex-stats-strip">
+                            <?php foreach ($statsItems as $stat): ?>
+                            <div class="apex-stat-item <?php echo $stat['status'] === $initTab ? 'active' : ''; ?>" data-status="<?php echo $stat['status']; ?>" style="--stat-color:<?php echo $stat['iconColor']; ?>">
+                                <div class="apex-stat-icon" style="background:<?php echo $stat['iconBg']; ?>;"><i class="<?php echo $stat['icon']; ?>" style="color:<?php echo $stat['iconColor']; ?>;"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label"><?php echo $stat['label']; ?></div>
+                                    <div class="apex-stat-bottom">
+                                        <span class="apex-stat-count"><?php echo $stat['count']; ?></span>
+                                        <span class="apex-stat-amount"><?php echo $cur . ' ' . smartDecimal($stat['amount']); ?></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <?php endforeach; ?>
+                        </div>
+                        <?php endif; ?>
+
+                <div class="container-xxl flex-grow-1">
+                    <!-- ── Main Card ── -->
+                    <div class="card apex-main-card">
 
                         <!-- ── Tabs Row ──────────────────────────────────── -->
                         <div class="apex-tabs-row">

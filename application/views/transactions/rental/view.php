@@ -8,61 +8,8 @@ $this->load->view('common/transactions/header'); ?>
 
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => $PageTitle       ?? 'Machine Rentals',
-                    'pageDescription' => $PageDescription ?? '',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
                 <?php $cur = htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹'); ?>
-
-                <!-- ── Stats Strip ───────────────────────────────────────────── -->
-                <?php if (($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)): ?>
-                <div class="apex-stats-strip">
-                    <a href="javascript:void(0);" class="apex-stat-item active" data-status="All" data-stat-filter="All" style="--stat-color:#696cff">
-                        <div class="apex-stat-icon" style="background:#eef2ff"><i class="ph ph-list" style="color:#696cff"></i></div>
-                        <div class="apex-stat-body">
-                            <div class="apex-stat-label">Total Rentals</div>
-                            <div class="apex-stat-bottom">
-                                <span class="apex-stat-count" id="statTotalCount">0</span>
-                                <span class="apex-stat-amount" id="statTotalRevenue"><?php echo $cur; ?> 0</span>
-                            </div>
-                        </div>
-                    </a>
-                    <a href="javascript:void(0);" class="apex-stat-item" data-status="Active" data-stat-filter="Active" style="--stat-color:#10b981">
-                        <div class="apex-stat-icon" style="background:#dcfce7"><i class="ph ph-map-pin" style="color:#10b981"></i></div>
-                        <div class="apex-stat-body">
-                            <div class="apex-stat-label">Currently Active</div>
-                            <div class="apex-stat-bottom">
-                                <span class="apex-stat-count" id="statActiveCount">0</span>
-                                <span class="apex-stat-amount" id="statOverdue">None overdue</span>
-                            </div>
-                        </div>
-                    </a>
-                    <a href="javascript:void(0);" class="apex-stat-item" data-status="Closed" data-stat-filter="Closed" style="--stat-color:#3b82f6">
-                        <div class="apex-stat-icon" style="background:#eff6ff"><i class="ph ph-check-circle" style="color:#3b82f6"></i></div>
-                        <div class="apex-stat-body">
-                            <div class="apex-stat-label">Closed / Returned</div>
-                            <div class="apex-stat-bottom">
-                                <span class="apex-stat-count" id="statClosedCount">0</span>
-                                <span class="apex-stat-amount" id="statDeposit"><?php echo $cur; ?> 0 deposit</span>
-                            </div>
-                        </div>
-                    </a>
-                    <div class="apex-stat-item" style="--stat-color:#d97706;cursor:default;pointer-events:none">
-                        <div class="apex-stat-icon" style="background:#fef3c7"><i class="ph ph-wallet" style="color:#d97706"></i></div>
-                        <div class="apex-stat-body">
-                            <div class="apex-stat-label">Outstanding Balance</div>
-                            <div class="apex-stat-bottom">
-                                <span class="apex-stat-count" id="statBalance" style="color:#d97706"><?php echo $cur; ?> 0</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <?php endif; ?>
-
-                <div class="container-xxl flex-grow-1">
-
-                    <!-- ── Main Card ───────────────────────────────────────── -->
-                    <div class="card">
 
                         <!-- Filter Row -->
                         <div class="apex-filter-row">
@@ -71,12 +18,60 @@ $this->load->view('common/transactions/header'); ?>
                                 <input type="text" id="rntSearchInput" placeholder="Rental #, customer...">
                             </div>
                             <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" class="apex-icon-btn pageRefresh" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
+                            <a href="javascript:void(0);" class="apex-filter-btn PageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
                             <button type="button" class="btn btn-primary" id="rntNewBtn"
                                     data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_rental', 'Create Rental'); ?>">
                                 <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
                             </button>
                         </div>
+
+                        <?php if (($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)): ?>
+                        <div class="apex-stats-strip">
+                            <a href="javascript:void(0);" class="apex-stat-item active" data-status="All" data-stat-filter="All" style="--stat-color:#696cff">
+                                <div class="apex-stat-icon" style="background:#eef2ff"><i class="ph ph-list" style="color:#696cff"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">Total Rentals</div>
+                                    <div class="apex-stat-bottom">
+                                        <span class="apex-stat-count" id="statTotalCount">0</span>
+                                        <span class="apex-stat-amount" id="statTotalRevenue"><?php echo $cur; ?> 0</span>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="javascript:void(0);" class="apex-stat-item" data-status="Active" data-stat-filter="Active" style="--stat-color:#10b981">
+                                <div class="apex-stat-icon" style="background:#dcfce7"><i class="ph ph-map-pin" style="color:#10b981"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">Currently Active</div>
+                                    <div class="apex-stat-bottom">
+                                        <span class="apex-stat-count" id="statActiveCount">0</span>
+                                        <span class="apex-stat-amount" id="statOverdue">None overdue</span>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="javascript:void(0);" class="apex-stat-item" data-status="Closed" data-stat-filter="Closed" style="--stat-color:#3b82f6">
+                                <div class="apex-stat-icon" style="background:#eff6ff"><i class="ph ph-check-circle" style="color:#3b82f6"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">Closed / Returned</div>
+                                    <div class="apex-stat-bottom">
+                                        <span class="apex-stat-count" id="statClosedCount">0</span>
+                                        <span class="apex-stat-amount" id="statDeposit"><?php echo $cur; ?> 0 deposit</span>
+                                    </div>
+                                </div>
+                            </a>
+                            <div class="apex-stat-item" style="--stat-color:#d97706;cursor:default;pointer-events:none">
+                                <div class="apex-stat-icon" style="background:#fef3c7"><i class="ph ph-wallet" style="color:#d97706"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">Outstanding Balance</div>
+                                    <div class="apex-stat-bottom">
+                                        <span class="apex-stat-count" id="statBalance" style="color:#d97706"><?php echo $cur; ?> 0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <?php endif; ?>
+
+                <div class="container-xxl flex-grow-1">
+                    <!-- ── Main Card ── -->
+                    <div class="card apex-main-card">
 
                         <!-- Tabs Row -->
                         <div class="apex-tabs-row">
@@ -235,7 +230,7 @@ $(function () {
     });
 
     // Refresh button
-    $(document).on('click', '.pageRefresh', function () {
+    $(document).on('click', '.PageRefresh', function () {
         rntLoadPage(1);
     });
 

@@ -12,10 +12,7 @@ $statusMap    = ['Present'=>'P','Absent'=>'A','HalfDay'=>'H','Leave'=>'L','Holid
     <?php $this->load->view('common/menu_view'); ?>
     <div class="layout-page">
       <div class="content-wrapper apex-content">
-        <?php $this->load->view('common/apex/page_header', [
-          'pageTitle'       => 'Monthly Attendance — ' . date('F Y', mktime(0,0,0,$Month,1,$Year)),
-          'pageDescription' => 'Summary grid for all employees',
-        ]); ?>
+        <?php $this->load->view('common/apex/page_header'); ?>
         <div class="container-xxl flex-grow-1 container-p-y">
 
           <div class="d-flex justify-content-end mb-3 gap-2">

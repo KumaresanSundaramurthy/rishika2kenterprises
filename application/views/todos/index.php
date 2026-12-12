@@ -26,12 +26,6 @@ $_myUID    = (int)($this->pageData['JwtData']->User->UserUID ?? 0);
 .todo-title{font-weight:500;font-size:.83rem;color:#1e293b}
 .todo-title-done{text-decoration:line-through;color:#94a3b8}
 .todo-desc{font-size:.73rem;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:320px}
-.todo-tab-bar{display:flex;gap:4px;padding:10px 14px 0;border-bottom:1px solid #e2e8f0;background:#fff;flex-wrap:wrap}
-.todo-tab-btn{border:none;background:none;padding:7px 14px;font-size:.80rem;font-weight:500;color:#64748b;border-bottom:2px solid transparent;cursor:pointer;transition:color .15s,border-color .15s;white-space:nowrap}
-.todo-tab-btn:hover{color:#334155}
-.todo-tab-btn.active{color:#4f46e5;border-bottom-color:#4f46e5;font-weight:600}
-.todo-tab-badge{display:inline-block;padding:1px 6px;border-radius:10px;font-size:var(--r2k-text-65);font-weight:700;background:#e0e7ff;color:#4f46e5;margin-left:4px;vertical-align:middle}
-.todo-tab-badge-red{background:#fee2e2;color:#b91c1c}
 .todo-stat-card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:12px}
 .todo-stat-icon{width:38px;height:38px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
 .todo-stat-icon-indigo{background:#e0e7ff;color:#4f46e5}
@@ -48,17 +42,13 @@ $_myUID    = (int)($this->pageData['JwtData']->User->UserUID ?? 0);
 .todo-pri-chip.active{border-color:#4f46e5;background:#e0e7ff;color:#4f46e5;font-weight:600}
 .todo-status-select{font-size:var(--r2k-text-78);border:1px solid #e2e8f0;border-radius:5px;padding:2px 6px;color:#374151;background:#fff;cursor:pointer}
 @media(prefers-color-scheme:dark){
-    .todo-tab-bar,.todo-stat-card{background:#1e293b;border-color:#334155}
-    .todo-tab-btn{color:#94a3b8}.todo-tab-btn:hover{color:#f1f5f9}.todo-tab-btn.active{color:#818cf8;border-bottom-color:#818cf8}
+    .todo-stat-card{background:#1e293b;border-color:#334155}
     .todo-stat-val{color:#f1f5f9}
     .todo-title{color:#e2e8f0}
     .todo-pri-chip{background:#0f172a;border-color:#334155;color:#94a3b8}
     .todo-pri-chip.active{background:#312e81;border-color:#4f46e5;color:#a5b4fc}
     .todo-status-select{background:#1e293b;border-color:#334155;color:#e2e8f0}
 }
-:root[data-theme="dark"] .todo-tab-bar{background:#1e293b;border-color:#334155}
-:root[data-theme="dark"] .todo-tab-btn{color:#94a3b8}
-:root[data-theme="dark"] .todo-tab-btn.active{color:#818cf8;border-bottom-color:#818cf8}
 :root[data-theme="dark"] .todo-stat-card{background:#1e293b;border-color:#334155}
 :root[data-theme="dark"] .todo-stat-val{color:#f1f5f9}
 :root[data-theme="dark"] .todo-title{color:#e2e8f0}
@@ -72,10 +62,35 @@ $_myUID    = (int)($this->pageData['JwtData']->User->UserUID ?? 0);
             <div class="content-wrapper apex-content">
                 <?php $this->load->view('common/apex/page_header'); ?>
 
-                <div class="container-xxl flex-grow-1 container-p-y">
+                <!-- ── Filter Row (full-width) ────────────────────────────────── -->
+                <div class="apex-filter-row">
+                    <div class="r2k-search-wrap">
+                        <i class="ph ph-magnifying-glass r2k-si"></i>
+                        <input type="text" id="tSearch" placeholder="<?php echo t('todo_search_ph', 'Search tasks…'); ?>">
+                        <i class="ph ph-x r2k-clear d-none" id="tClearSearch"></i>
+                    </div>
+                    <label class="todo-my-toggle">
+                        <input type="checkbox" id="tMyOnly" checked>
+                        <?php echo t('todo_my_tasks', 'My Tasks Only'); ?>
+                    </label>
+                    <div class="todo-pri-chip-wrap" id="tPriFilter">
+                        <span class="todo-pri-chip active" data-pri=""><?php echo t('lbl_all', 'All'); ?></span>
+                        <span class="todo-pri-chip" data-pri="Urgent"><?php echo t('todo_pri_urgent', 'Urgent'); ?></span>
+                        <span class="todo-pri-chip" data-pri="High"><?php echo t('todo_pri_high', 'High'); ?></span>
+                        <span class="todo-pri-chip" data-pri="Medium"><?php echo t('todo_pri_medium', 'Medium'); ?></span>
+                        <span class="todo-pri-chip" data-pri="Low"><?php echo t('todo_pri_low', 'Low'); ?></span>
+                    </div>
+                    <div class="apex-filter-spacer"></div>
+                    <a href="javascript:void(0);" class="apex-filter-btn PageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('page_refresh', 'Page Refresh'); ?>"><i class="ph ph-arrows-clockwise"></i></a>
+                    <button class="btn btn-primary btn-sm" id="btnNewTodo">
+                        <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
+                    </button>
+                </div>
 
-                    <!-- Stats Row -->
-                    <div class="row g-3 mb-3">
+                <!-- ── Stats Row ──────────────────────────────────────────────── -->
+                <?php if ($JwtData->GenSettings->ShowStats ?? 1): ?>
+                <div class="container-xxl">
+                    <div class="row g-3 px-3 pt-2 pb-0">
                         <div class="col-6 col-md-3">
                             <div class="todo-stat-card">
                                 <div class="todo-stat-icon todo-stat-icon-indigo"><i class="ph ph-list-bullets"></i></div>
@@ -113,50 +128,47 @@ $_myUID    = (int)($this->pageData['JwtData']->User->UserUID ?? 0);
                             </div>
                         </div>
                     </div>
+                </div>
+                <?php endif; ?>
 
-                    <!-- Main Card -->
-                    <div class="card">
+                <!-- ── Main Area ──────────────────────────────────────────────── -->
+                <div class="container-xxl flex-grow-1">
+                    <div class="card apex-main-card">
 
                         <!-- Tab Bar -->
-                        <div class="todo-tab-bar" id="tTabBar">
-                            <button class="todo-tab-btn active" data-tab="open"><?php echo t('todo_tab_open', 'Open'); ?><span class="todo-tab-badge" id="tBadgeOpen">0</span></button>
-                            <button class="todo-tab-btn" data-tab="overdue"><?php echo t('todo_tab_overdue', 'Overdue'); ?><span class="todo-tab-badge todo-tab-badge-red" id="tBadgeOverdue">0</span></button>
-                            <button class="todo-tab-btn" data-tab="today"><?php echo t('todo_tab_today', 'Due Today'); ?><span class="todo-tab-badge" id="tBadgeToday">0</span></button>
-                            <button class="todo-tab-btn" data-tab="completed"><?php echo t('todo_tab_done', 'Completed'); ?></button>
-                            <button class="todo-tab-btn" data-tab="all"><?php echo t('todo_tab_all', 'All'); ?></button>
-                        </div>
-
-                        <!-- Toolbar -->
-                        <div class="trans-toolbar">
-                            <div class="d-flex align-items-center gap-3 flex-wrap">
-                                <label class="todo-my-toggle">
-                                    <input type="checkbox" id="tMyOnly" checked>
-                                    <?php echo t('todo_my_tasks', 'My Tasks Only'); ?>
-                                </label>
-                                <div class="todo-pri-chip-wrap" id="tPriFilter">
-                                    <span class="todo-pri-chip active" data-pri=""><?php echo t('lbl_all', 'All'); ?></span>
-                                    <span class="todo-pri-chip" data-pri="Urgent"><?php echo t('todo_pri_urgent', 'Urgent'); ?></span>
-                                    <span class="todo-pri-chip" data-pri="High"><?php echo t('todo_pri_high', 'High'); ?></span>
-                                    <span class="todo-pri-chip" data-pri="Medium"><?php echo t('todo_pri_medium', 'Medium'); ?></span>
-                                    <span class="todo-pri-chip" data-pri="Low"><?php echo t('todo_pri_low', 'Low'); ?></span>
-                                </div>
-                            </div>
-                            <div class="trans-toolbar-actions">
-                                <a href="#" class="r2k-icon-btn PageRefresh"><i class="ph ph-arrow-clockwise"></i></a>
-                                <div class="r2k-search-wrap">
-                                    <i class="ph ph-magnifying-glass r2k-si"></i>
-                                    <input type="text" id="tSearch" placeholder="<?php echo t('todo_search_ph', 'Search tasks…'); ?>">
-                                    <i class="ph ph-x r2k-clear d-none" id="tClearSearch"></i>
-                                </div>
-                                <button class="btn btn-sm btn-primary" id="btnNewTodo">
-                                    <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
-                                </button>
-                            </div>
+                        <div class="apex-tabs-row">
+                            <ul class="nav trans-status-tabs" id="tTabBar">
+                                <li class="nav-item">
+                                    <a class="nav-link todo-tab-btn active" data-tab="open" href="javascript:void(0);">
+                                        <?php echo t('todo_tab_open', 'Open'); ?> <span class="trans-tab-count d-none">0</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link todo-tab-btn" data-tab="overdue" href="javascript:void(0);">
+                                        <?php echo t('todo_tab_overdue', 'Overdue'); ?> <span class="trans-tab-count d-none">0</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link todo-tab-btn" data-tab="duetoday" href="javascript:void(0);">
+                                        <?php echo t('todo_tab_today', 'Due Today'); ?> <span class="trans-tab-count d-none">0</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link todo-tab-btn" data-tab="completed" href="javascript:void(0);">
+                                        <?php echo t('todo_tab_done', 'Completed'); ?> <span class="trans-tab-count d-none">0</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link todo-tab-btn" data-tab="all" href="javascript:void(0);">
+                                        <?php echo t('todo_tab_all', 'All'); ?> <span class="trans-tab-count d-none">0</span>
+                                    </a>
+                                </li>
+                            </ul>
                         </div>
 
                         <!-- Table -->
                         <div class="table-responsive">
-                            <table class="table trans-table MainviewTable mb-0">
+                            <table class="table trans-table MainviewTable mb-0" id="tMainTable">
                                 <thead class="r2k-thead">
                                     <tr>
                                         <th style="width:36px"></th>
@@ -165,21 +177,18 @@ $_myUID    = (int)($this->pageData['JwtData']->User->UserUID ?? 0);
                                         <th><?php echo t('col_assigned_to', 'Assigned To'); ?></th>
                                         <th><?php echo t('col_due_date', 'Due Date'); ?></th>
                                         <th><?php echo t('col_status', 'Status'); ?></th>
-                                        <th class="th-act"><?php echo t('col_actions', 'Actions'); ?></th>
+                                        <th class="th-act text-center"><?php echo t('col_actions', 'Actions'); ?></th>
                                     </tr>
                                 </thead>
-                                <tbody class="r2k-tbody table-border-bottom-0" id="tTableBody">
-                                    <?php echo $ModRowData ?? ''; ?>
-                                </tbody>
+                                <tbody class="r2k-tbody table-border-bottom-0" id="tTableBody"></tbody>
                             </table>
                         </div>
-                        <hr class="my-0">
-                        <div class="row mx-3 my-2 justify-content-between align-items-center" id="tPagination">
-                            <?php echo $ModPagination ?? ''; ?>
-                        </div>
-                    </div>
+                        <hr class="my-0 d-none" id="tPaginationHr">
+                        <div class="row mx-3 my-2 justify-content-between align-items-center d-none" id="tPagination"></div>
 
+                    </div>
                 </div>
+
             </div>
             <?php $this->load->view('common/footer_desc'); ?>
         </div>
@@ -285,10 +294,12 @@ $_myUID    = (int)($this->pageData['JwtData']->User->UserUID ?? 0);
 
 <?php $this->load->view('common/footer'); ?>
 <script>
-var CsrfName          = '<?php echo $this->security->get_csrf_token_name(); ?>';
-var CsrfToken         = '<?php echo $this->security->get_csrf_hash(); ?>';
-var _todoMyUID        = <?php echo $_myUID; ?>;
-var _todoInitStats    = <?php echo json_encode($_stats); ?>;
+var CsrfName             = '<?php echo $this->security->get_csrf_token_name(); ?>';
+var CsrfToken            = '<?php echo $this->security->get_csrf_hash(); ?>';
+var _todoMyUID           = <?php echo $_myUID; ?>;
+var _todoInitStats       = <?php echo json_encode($_stats); ?>;
+var _todoShowStats       = <?php echo (int)(bool)($JwtData->GenSettings->ShowStats ?? 1); ?>;
 var _transListDateFormat = '<?php echo addslashes($JwtData->GenSettings->ListDateFormat ?? 'd M Y'); ?>';
 </script>
-<script src="/js/todos/todos.js"></script>
+<script src="<?php echo _assetV('/js/common/pagecheckbox.js'); ?>"></script>
+<script src="<?php echo _assetV('/js/todos/todos.js'); ?>"></script>

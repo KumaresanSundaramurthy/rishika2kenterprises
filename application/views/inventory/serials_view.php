@@ -71,7 +71,7 @@ $this->load->view('common/transactions/header'); ?>
                                 <input type="text" id="snSearchInput" placeholder="Search serial number or product..." value="<?php echo htmlspecialchars($InitSearch ?? ''); ?>">
                             </div>
                             <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" class="apex-icon-btn pageRefresh" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
+                            <a href="javascript:void(0);" class="apex-filter-btn PageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
                             <button type="button" class="btn btn-sm btn-primary" id="btnAddSerial">
                                 <i class="ph ph-plus me-1"></i>Add Serial
                             </button>

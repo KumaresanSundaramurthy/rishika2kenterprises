@@ -15,57 +15,7 @@ $stats = $StaffStats ?? null;
 
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => $PageTitle ?? 'Staff',
-                    'pageDescription' => $PageDescription ?? '',
-                ]); ?>
-                <div class="container-xxl flex-grow-1">
-
-                    <?php if ($JwtData->GenSettings->ShowStats ?? 1): ?>
-                    <!-- ── Stats Strip ── -->
-                    <div class="apex-stats-strip">
-                        <a href="javascript:void(0);" class="apex-stat-item active" data-filter-status="All" style="--stat-color:#0ea5e9">
-                            <div class="apex-stat-icon" style="background:#e0f2fe"><i class="ph ph-users-three" style="color:#0ea5e9"></i></div>
-                            <div class="apex-stat-body">
-                                <div class="apex-stat-label">Total Staff</div>
-                                <div class="apex-stat-bottom"><span class="apex-stat-count" id="statTotal"><?php echo number_format((int)($stats->Total ?? 0)); ?></span></div>
-                            </div>
-                        </a>
-                        <a href="javascript:void(0);" class="apex-stat-item" data-filter-status="Active" style="--stat-color:#16a34a">
-                            <div class="apex-stat-icon" style="background:#dcfce7"><i class="ph ph-check-circle" style="color:#16a34a"></i></div>
-                            <div class="apex-stat-body">
-                                <div class="apex-stat-label">Active</div>
-                                <div class="apex-stat-bottom"><span class="apex-stat-count" id="statActive"><?php echo number_format((int)($stats->Active ?? 0)); ?></span></div>
-                            </div>
-                        </a>
-                        <a href="javascript:void(0);" class="apex-stat-item" data-filter-status="Resigned" style="--stat-color:#f59e0b">
-                            <div class="apex-stat-icon" style="background:#fef3c7"><i class="ph ph-sign-out" style="color:#f59e0b"></i></div>
-                            <div class="apex-stat-body">
-                                <div class="apex-stat-label">Resigned</div>
-                                <div class="apex-stat-bottom"><span class="apex-stat-count" id="statResigned"><?php echo number_format((int)($stats->Resigned ?? 0)); ?></span></div>
-                            </div>
-                        </a>
-                        <a href="javascript:void(0);" class="apex-stat-item" data-filter-status="Terminated" style="--stat-color:#dc2626">
-                            <div class="apex-stat-icon" style="background:#fee2e2"><i class="ph ph-x-circle" style="color:#dc2626"></i></div>
-                            <div class="apex-stat-body">
-                                <div class="apex-stat-label">Terminated</div>
-                                <div class="apex-stat-bottom"><span class="apex-stat-count" id="statTerminated"><?php echo number_format((int)($stats->Terminated ?? 0)); ?></span></div>
-                            </div>
-                        </a>
-                        <a href="javascript:void(0);" class="apex-stat-item" data-filter-login="1" style="--stat-color:#7c3aed">
-                            <div class="apex-stat-icon" style="background:#ede9fe"><i class="ph ph-sign-in" style="color:#7c3aed"></i></div>
-                            <div class="apex-stat-body">
-                                <div class="apex-stat-label">Login Users</div>
-                                <div class="apex-stat-bottom"><span class="apex-stat-count" id="statLogin"><?php echo number_format((int)($stats->LoginUsers ?? 0)); ?></span></div>
-                            </div>
-                        </a>
-                    </div>
-                    <?php endif; ?>
-
-                    <!-- ── Main Card ── -->
-                    <div class="card">
-
-                        <!-- Filter Row -->
+                <?php $this->load->view('common/apex/page_header'); ?>
                         <div class="apex-filter-row">
                             <div class="r2k-search-wrap">
                                 <i class="ph ph-magnifying-glass r2k-si"></i>
@@ -81,6 +31,51 @@ $stats = $StaffStats ?? null;
                                 <i class="ph ph-plus me-1"></i>Add User
                             </button>
                         </div>
+
+                        <?php if ($JwtData->GenSettings->ShowStats ?? 1): ?>
+                        <!-- ── Stats Strip ── -->
+                        <div class="apex-stats-strip">
+                            <a href="javascript:void(0);" class="apex-stat-item active" data-filter-status="All" style="--stat-color:#0ea5e9">
+                                <div class="apex-stat-icon" style="background:#e0f2fe"><i class="ph ph-users-three" style="color:#0ea5e9"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">Total Staff</div>
+                                    <div class="apex-stat-bottom"><span class="apex-stat-count" id="statTotal"><?php echo number_format((int)($stats->Total ?? 0)); ?></span></div>
+                                </div>
+                            </a>
+                            <a href="javascript:void(0);" class="apex-stat-item" data-filter-status="Active" style="--stat-color:#16a34a">
+                                <div class="apex-stat-icon" style="background:#dcfce7"><i class="ph ph-check-circle" style="color:#16a34a"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">Active</div>
+                                    <div class="apex-stat-bottom"><span class="apex-stat-count" id="statActive"><?php echo number_format((int)($stats->Active ?? 0)); ?></span></div>
+                                </div>
+                            </a>
+                            <a href="javascript:void(0);" class="apex-stat-item" data-filter-status="Resigned" style="--stat-color:#f59e0b">
+                                <div class="apex-stat-icon" style="background:#fef3c7"><i class="ph ph-sign-out" style="color:#f59e0b"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">Resigned</div>
+                                    <div class="apex-stat-bottom"><span class="apex-stat-count" id="statResigned"><?php echo number_format((int)($stats->Resigned ?? 0)); ?></span></div>
+                                </div>
+                            </a>
+                            <a href="javascript:void(0);" class="apex-stat-item" data-filter-status="Terminated" style="--stat-color:#dc2626">
+                                <div class="apex-stat-icon" style="background:#fee2e2"><i class="ph ph-x-circle" style="color:#dc2626"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">Terminated</div>
+                                    <div class="apex-stat-bottom"><span class="apex-stat-count" id="statTerminated"><?php echo number_format((int)($stats->Terminated ?? 0)); ?></span></div>
+                                </div>
+                            </a>
+                            <a href="javascript:void(0);" class="apex-stat-item" data-filter-login="1" style="--stat-color:#7c3aed">
+                                <div class="apex-stat-icon" style="background:#ede9fe"><i class="ph ph-sign-in" style="color:#7c3aed"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">Login Users</div>
+                                    <div class="apex-stat-bottom"><span class="apex-stat-count" id="statLogin"><?php echo number_format((int)($stats->LoginUsers ?? 0)); ?></span></div>
+                                </div>
+                            </a>
+                        </div>
+                        <?php endif; ?>
+
+                <div class="container-xxl flex-grow-1">
+                    <!-- ── Main Card ── -->
+                    <div class="card apex-main-card">
 
                         <!-- Tabs Row -->
                         <?php

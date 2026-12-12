@@ -13,14 +13,63 @@
 
             <!-- Content wrapper -->
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => $PageTitle       ?? 'Vendors',
-                    'pageDescription' => $PageDescription ?? '',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
 
                 <?php
                 $cur = htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹');
                 ?>
+
+                <?php $showUserBtn = isset($OrgUsers) && is_array($OrgUsers) && count($OrgUsers) > 1; ?>
+                <?php $initIsGroups = ($InitTab ?? 'All') === 'Groups'; ?>
+                <!-- Filter Row -->
+                <div class="apex-filter-row">
+                            <div class="r2k-search-wrap">
+                                <i class="ph ph-magnifying-glass r2k-si"></i>
+                                <input type="text" id="SearchDetails" placeholder="<?php echo $initIsGroups ? 'Group name, code, type...' : 'Name, mobile, GSTIN...'; ?>" value="<?php echo htmlspecialchars($InitSearch ?? ''); ?>">
+                                <i class="ph ph-x r2k-clear<?php echo !empty($InitSearch) ? '' : ' d-none'; ?>" id="clearSearch"></i>
+                            </div>
+                            <a href="javascript:void(0);" id="vendTagFilter" class="apex-filter-btn vend-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>" title="Filter by Tag"><i class="ph ph-tag me-1"></i>Tag</a>
+                            <a href="javascript:void(0);" id="vendStatusFilterBtn" class="apex-filter-btn vend-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>" title="Filter by Status"><i class="ph ph-toggle-left me-1"></i>Status</a>
+                            <?php if ($showUserBtn): ?>
+                            <a href="javascript:void(0);" id="vendUserFilterBtn" class="apex-filter-btn vend-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>" title="Filter by User"><i class="ph ph-user me-1"></i>Updated By</a>
+                            <?php endif; ?>
+                            <!-- Group-only filters -->
+                            <a href="javascript:void(0);" id="vendGrpTypeFilterBtn" class="apex-filter-btn vgrp-only-ctrl<?php echo $initIsGroups ? '' : ' d-none'; ?>" title="Filter by Group Type"><i class="ph ph-squares-four me-1"></i>Group Type</a>
+                            <a href="javascript:void(0);" id="vendGrpPartyFilterBtn" class="apex-filter-btn vgrp-only-ctrl<?php echo $initIsGroups ? '' : ' d-none'; ?>" title="Filter by Vendor"><i class="ph ph-storefront me-1"></i>Vendor</a>
+                            <div class="apex-filter-spacer"></div>
+                            <a href="javascript:void(0);" class="apex-filter-btn vend-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>" id="btnSyncVendorsCache" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('sync_cache', 'Sync Cache'); ?>"><i class="ph ph-cloud-arrow-up"></i></a>
+                            <!-- Group-only sync -->
+                            <a href="javascript:void(0);" class="apex-filter-btn vgrp-only-ctrl<?php echo $initIsGroups ? '' : ' d-none'; ?>" id="btnSyncVendorGroupsCache" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('sync_groups_cache', 'Sync Groups Cache'); ?>"><i class="ph ph-cloud-arrow-up"></i></a>
+                            <a href="javascript:void(0);" class="apex-filter-btn PageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('page_refresh', 'Page Refresh'); ?>"><i class="ph ph-arrows-clockwise"></i></a>
+                            <div class="btn-group d-none vend-only-ctrl" id="ActionsDD-Div">
+                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="actionsDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="ph ph-sliders"></i>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end r2k-export-menu r2k-actions-menu" aria-labelledby="actionsDropdown">
+                                    <?php if (($RoleModuleActions['delete'] ?? 1) != 0): ?>
+                                    <li class="d-none" id="DeleteOption"><a class="dropdown-item text-danger" href="javascript:void(0);" id="btnDelete"><i class="ph ph-trash me-2"></i><?php echo t('delete', 'Delete'); ?></a></li>
+                                    <?php endif; ?>
+                                    <li class="d-none" id="BulkSmsOption"><a class="dropdown-item" href="javascript:void(0);" id="btnBulkSms"><i class="ph ph-chat-circle me-2 text-info"></i><?php echo t('act_send_sms', 'Send SMS'); ?></a></li>
+                                    <li class="d-none" id="BulkEmailOption"><a class="dropdown-item" href="javascript:void(0);" id="btnBulkEmail"><i class="ph ph-envelope me-2 text-primary"></i><?php echo t('act_send_email', 'Send Email'); ?></a></li>
+                                </ul>
+                            </div>
+                            <?php if (($RoleModuleActions['export'] ?? 1) != 0): ?>
+                            <div class="vend-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>">
+                                <?php $this->load->view('common/partials/export_btn'); ?>
+                            </div>
+                            <?php endif; ?>
+                            <?php if (($RoleModuleActions['create'] ?? 1) != 0): ?>
+                            <a href="javascript:void(0);" class="btn btn-primary vend-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>" id="btnCreateVendorHeader"
+                               data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_vendor', 'Create Vendor'); ?>">
+                                <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
+                            </a>
+                            <?php endif; ?>
+                            <!-- Group-only button -->
+                            <button type="button" id="btnNewVendorGroup" class="btn btn-primary vgrp-only-ctrl<?php echo $initIsGroups ? '' : ' d-none'; ?>"
+                                    data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_item_group', 'Create Group'); ?>">
+                                <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
+                            </button>
+                </div>
 
                 <?php if (($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)): ?>
                 <!-- ── Stats Strip — values populated by JS ──────────────────── -->
@@ -79,62 +128,10 @@
                 </div>
                 <?php endif; ?>
 
-                <?php $showUserBtn = isset($OrgUsers) && is_array($OrgUsers) && count($OrgUsers) > 1; ?>
-                <?php $initIsGroups = ($InitTab ?? 'All') === 'Groups'; ?>
-                <!-- Filter Row -->
-                <div class="apex-filter-row">
-                            <div class="r2k-search-wrap">
-                                <i class="ph ph-magnifying-glass r2k-si"></i>
-                                <input type="text" id="SearchDetails" placeholder="<?php echo $initIsGroups ? 'Group name, code, type...' : 'Name, mobile, GSTIN...'; ?>" value="<?php echo htmlspecialchars($InitSearch ?? ''); ?>">
-                                <i class="ph ph-x r2k-clear<?php echo !empty($InitSearch) ? '' : ' d-none'; ?>" id="clearSearch"></i>
-                            </div>
-                            <a href="javascript:void(0);" id="vendTagFilter" class="apex-filter-btn vend-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>" title="Filter by Tag"><i class="ph ph-tag me-1"></i>Tag</a>
-                            <a href="javascript:void(0);" id="vendStatusFilterBtn" class="apex-filter-btn vend-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>" title="Filter by Status"><i class="ph ph-toggle-left me-1"></i>Status</a>
-                            <?php if ($showUserBtn): ?>
-                            <a href="javascript:void(0);" id="vendUserFilterBtn" class="apex-filter-btn vend-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>" title="Filter by User"><i class="ph ph-user me-1"></i>Updated By</a>
-                            <?php endif; ?>
-                            <!-- Group-only filters -->
-                            <a href="javascript:void(0);" id="vendGrpTypeFilterBtn" class="apex-filter-btn vgrp-only-ctrl<?php echo $initIsGroups ? '' : ' d-none'; ?>" title="Filter by Group Type"><i class="ph ph-squares-four me-1"></i>Group Type</a>
-                            <a href="javascript:void(0);" id="vendGrpPartyFilterBtn" class="apex-filter-btn vgrp-only-ctrl<?php echo $initIsGroups ? '' : ' d-none'; ?>" title="Filter by Vendor"><i class="ph ph-storefront me-1"></i>Vendor</a>
-                            <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" class="apex-filter-btn vend-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>" id="btnSyncVendorsCache" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('sync_cache', 'Sync Cache'); ?>"><i class="ph ph-cloud-arrow-up"></i></a>
-                            <!-- Group-only sync -->
-                            <a href="javascript:void(0);" class="apex-filter-btn vgrp-only-ctrl<?php echo $initIsGroups ? '' : ' d-none'; ?>" id="btnSyncVendorGroupsCache" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('sync_groups_cache', 'Sync Groups Cache'); ?>"><i class="ph ph-cloud-arrow-up"></i></a>
-                            <a href="javascript:void(0);" class="apex-filter-btn PageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('page_refresh', 'Page Refresh'); ?>"><i class="ph ph-arrows-clockwise"></i></a>
-                            <div class="btn-group d-none vend-only-ctrl" id="ActionsDD-Div">
-                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="actionsDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                                    <i class="ph ph-sliders"></i>
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end r2k-export-menu r2k-actions-menu" aria-labelledby="actionsDropdown">
-                                    <?php if (($RoleModuleActions['delete'] ?? 1) != 0): ?>
-                                    <li class="d-none" id="DeleteOption"><a class="dropdown-item text-danger" href="javascript:void(0);" id="btnDelete"><i class="ph ph-trash me-2"></i><?php echo t('delete', 'Delete'); ?></a></li>
-                                    <?php endif; ?>
-                                    <li class="d-none" id="BulkSmsOption"><a class="dropdown-item" href="javascript:void(0);" id="btnBulkSms"><i class="ph ph-chat-circle me-2 text-info"></i><?php echo t('act_send_sms', 'Send SMS'); ?></a></li>
-                                    <li class="d-none" id="BulkEmailOption"><a class="dropdown-item" href="javascript:void(0);" id="btnBulkEmail"><i class="ph ph-envelope me-2 text-primary"></i><?php echo t('act_send_email', 'Send Email'); ?></a></li>
-                                </ul>
-                            </div>
-                            <?php if (($RoleModuleActions['export'] ?? 1) != 0): ?>
-                            <div class="vend-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>">
-                                <?php $this->load->view('common/partials/export_btn'); ?>
-                            </div>
-                            <?php endif; ?>
-                            <?php if (($RoleModuleActions['create'] ?? 1) != 0): ?>
-                            <a href="javascript:void(0);" class="btn btn-primary vend-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>" id="btnCreateVendorHeader"
-                               data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_vendor', 'Create Vendor'); ?>">
-                                <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
-                            </a>
-                            <?php endif; ?>
-                            <!-- Group-only button -->
-                            <button type="button" id="btnNewVendorGroup" class="btn btn-primary vgrp-only-ctrl<?php echo $initIsGroups ? '' : ' d-none'; ?>"
-                                    data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_item_group', 'Create Group'); ?>">
-                                <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
-                            </button>
-                </div>
-
                 <div class="container-xxl flex-grow-1">
 
                     <!-- ── Main Card ── -->
-                    <div class="card mx-3 mt-3">
+                    <div class="card apex-main-card">
 
                         <!-- Tabs Row -->
                         <div class="apex-tabs-row">

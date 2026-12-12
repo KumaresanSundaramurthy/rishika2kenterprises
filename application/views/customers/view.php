@@ -10,80 +10,15 @@
         <div class="layout-page">
 
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => $PageTitle       ?? 'Customers',
-                    'pageDescription' => $PageDescription ?? '',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
 
                 <?php $cur = htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹'); ?>
 
-                <?php if (($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)): ?>
-                <!-- ── Stats Strip ───────────────────────────────────────────── -->
-                <div class="apex-stats-strip">
-                    <a href="javascript:void(0);" class="apex-stat-item active" data-status="All" data-stat-filter="All" style="--stat-color:#db2777">
-                        <div class="apex-stat-icon" style="background:#fce7f3"><i class="ph ph-users-three" style="color:#db2777"></i></div>
-                        <div class="apex-stat-body">
-                            <div class="apex-stat-label">Total Customers</div>
-                            <div class="apex-stat-bottom">
-                                <span class="apex-stat-count cust-stat-total">0</span>
-                                <span class="apex-stat-amount">&nbsp;</span>
-                            </div>
-                        </div>
-                    </a>
-                    <a href="javascript:void(0);" class="apex-stat-item" data-status="Active" data-stat-filter="Active" style="--stat-color:#10b981">
-                        <div class="apex-stat-icon" style="background:#dcfce7"><i class="ph ph-check-circle" style="color:#10b981"></i></div>
-                        <div class="apex-stat-body">
-                            <div class="apex-stat-label">Active</div>
-                            <div class="apex-stat-bottom">
-                                <span class="apex-stat-count cust-stat-active">0</span>
-                                <span class="apex-stat-amount">&nbsp;</span>
-                            </div>
-                        </div>
-                    </a>
-                    <a href="javascript:void(0);" class="apex-stat-item" data-status="ToCollect" data-stat-filter="ToCollect" style="--stat-color:#3b82f6">
-                        <div class="apex-stat-icon" style="background:#eff6ff"><i class="ph ph-arrow-fat-line-down" style="color:#3b82f6"></i></div>
-                        <div class="apex-stat-body">
-                            <div class="apex-stat-label">To Collect</div>
-                            <div class="apex-stat-bottom">
-                                <span class="apex-stat-count cust-stat-tocollect">0</span>
-                                <span class="apex-stat-amount"><?php echo $cur; ?> 0</span>
-                            </div>
-                        </div>
-                    </a>
-                    <a href="javascript:void(0);" class="apex-stat-item" data-status="ToPay" data-stat-filter="ToPay" style="--stat-color:#f97316">
-                        <div class="apex-stat-icon" style="background:#fff7ed"><i class="ph ph-arrow-fat-line-up" style="color:#f97316"></i></div>
-                        <div class="apex-stat-body">
-                            <div class="apex-stat-label">To Pay</div>
-                            <div class="apex-stat-bottom">
-                                <span class="apex-stat-count cust-stat-topay">0</span>
-                                <span class="apex-stat-amount"><?php echo $cur; ?> 0</span>
-                            </div>
-                        </div>
-                    </a>
-                    <div class="apex-stat-item" style="--stat-color:#94a3b8;cursor:default;pointer-events:none">
-                        <div class="apex-stat-icon" style="background:#f8fafc"><i class="ph ph-chart-bar" style="color:#94a3b8"></i></div>
-                        <div class="apex-stat-body">
-                            <div class="apex-stat-label">Combined Stats</div>
-                            <div class="apex-stat-bottom" style="gap:8px">
-                                <span style="font-size:var(--r2k-text-sm)"><span class="cust-stat-month fw-bold">0</span> Month</span>
-                                <span style="font-size:var(--r2k-text-sm)"><span class="cust-stat-lastmonth fw-bold">0</span> Last</span>
-                                <span style="font-size:var(--r2k-text-sm)"><span class="cust-stat-fy fw-bold">0</span> FY</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <?php endif; ?>
+                <?php $showUserBtn = is_array($OrgUsers) && count($OrgUsers) > 1; ?>
+                <?php $initIsGroups = ($InitTab ?? 'All') === 'Groups'; ?>
 
-                <div class="container-xxl flex-grow-1">
-
-                    <?php $showUserBtn = is_array($OrgUsers) && count($OrgUsers) > 1; ?>
-
-                    <!-- ── Main Card ── -->
-                    <div class="card">
-
-                        <!-- Filter Row -->
-                        <?php $initIsGroups = ($InitTab ?? 'All') === 'Groups'; ?>
-                        <div class="apex-filter-row">
+                <!-- Filter Row -->
+                <div class="apex-filter-row">
                             <div class="r2k-search-wrap<?php echo !empty($InitSearch) ? ' is-expanded r2k-search-active' : ''; ?>">
                                 <i class="ph ph-magnifying-glass r2k-si"></i>
                                 <input type="text" id="SearchDetails" placeholder="<?php echo $initIsGroups ? 'Group name, code, type...' : 'Name, mobile, GSTIN...'; ?>" value="<?php echo htmlspecialchars($InitSearch ?? ''); ?>">
@@ -146,6 +81,67 @@
                                 <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
                             </button>
                         </div>
+
+                        <?php if (($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)): ?>
+                        <!-- ── Stats Strip ───────────────────────────────────────────── -->
+                        <div class="apex-stats-strip">
+                            <a href="javascript:void(0);" class="apex-stat-item active" data-status="All" data-stat-filter="All" style="--stat-color:#db2777">
+                                <div class="apex-stat-icon" style="background:#fce7f3"><i class="ph ph-users-three" style="color:#db2777"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">Total Customers</div>
+                                    <div class="apex-stat-bottom">
+                                        <span class="apex-stat-count cust-stat-total">0</span>
+                                        <span class="apex-stat-amount">&nbsp;</span>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="javascript:void(0);" class="apex-stat-item" data-status="Active" data-stat-filter="Active" style="--stat-color:#10b981">
+                                <div class="apex-stat-icon" style="background:#dcfce7"><i class="ph ph-check-circle" style="color:#10b981"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">Active</div>
+                                    <div class="apex-stat-bottom">
+                                        <span class="apex-stat-count cust-stat-active">0</span>
+                                        <span class="apex-stat-amount">&nbsp;</span>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="javascript:void(0);" class="apex-stat-item" data-status="ToCollect" data-stat-filter="ToCollect" style="--stat-color:#3b82f6">
+                                <div class="apex-stat-icon" style="background:#eff6ff"><i class="ph ph-arrow-fat-line-down" style="color:#3b82f6"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">To Collect</div>
+                                    <div class="apex-stat-bottom">
+                                        <span class="apex-stat-count cust-stat-tocollect">0</span>
+                                        <span class="apex-stat-amount"><?php echo $cur; ?> 0</span>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="javascript:void(0);" class="apex-stat-item" data-status="ToPay" data-stat-filter="ToPay" style="--stat-color:#f97316">
+                                <div class="apex-stat-icon" style="background:#fff7ed"><i class="ph ph-arrow-fat-line-up" style="color:#f97316"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">To Pay</div>
+                                    <div class="apex-stat-bottom">
+                                        <span class="apex-stat-count cust-stat-topay">0</span>
+                                        <span class="apex-stat-amount"><?php echo $cur; ?> 0</span>
+                                    </div>
+                                </div>
+                            </a>
+                            <div class="apex-stat-item" style="--stat-color:#94a3b8;cursor:default;pointer-events:none">
+                                <div class="apex-stat-icon" style="background:#f8fafc"><i class="ph ph-chart-bar" style="color:#94a3b8"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">Combined Stats</div>
+                                    <div class="apex-stat-bottom" style="gap:8px">
+                                        <span style="font-size:var(--r2k-text-sm)"><span class="cust-stat-month fw-bold">0</span> Month</span>
+                                        <span style="font-size:var(--r2k-text-sm)"><span class="cust-stat-lastmonth fw-bold">0</span> Last</span>
+                                        <span style="font-size:var(--r2k-text-sm)"><span class="cust-stat-fy fw-bold">0</span> FY</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                <?php endif; ?>
+
+                <div class="container-xxl flex-grow-1">
+                    <!-- ── Main Card ── -->
+                    <div class="card apex-main-card">
 
                         <!-- Tabs Row -->
                         <div class="apex-tabs-row">
@@ -362,7 +358,7 @@
         </div>
     </div>
 </div>
-
+
 <?php $this->load->view('common/footer'); ?>
 
 

@@ -8,87 +8,20 @@
 
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => $PageTitle       ?? '',
-                    'pageDescription' => $PageDescription ?? '',
-                ]); ?>
-                <div class="container-xxl flex-grow-1">
+                <?php $this->load->view('common/apex/page_header'); ?>
+                        <?php
+                        $cur   = htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹');
+                        $stats = $BalanceStats ?? (object)['CashIn' => 0, 'CashOut' => 0, 'BankIn' => 0, 'BankOut' => 0];
 
-                    <?php
-                    $cur   = htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹');
-                                        $stats = $BalanceStats ?? (object)['CashIn' => 0, 'CashOut' => 0, 'BankIn' => 0, 'BankOut' => 0];
+                        $cashIn  = (float)($stats->CashIn  ?? 0);
+                        $cashOut = (float)($stats->CashOut ?? 0);
+                        $bankIn  = (float)($stats->BankIn  ?? 0);
+                        $bankOut = (float)($stats->BankOut ?? 0);
 
-                    $cashIn  = (float)($stats->CashIn  ?? 0);
-                    $cashOut = (float)($stats->CashOut ?? 0);
-                    $bankIn  = (float)($stats->BankIn  ?? 0);
-                    $bankOut = (float)($stats->BankOut ?? 0);
-
-                    function allPmtFmt(float $val, string $sym): string {
-                        return $sym . ' ' . smartDecimal((float)$val);
-                    }
-                    ?>
-
-
-                    <!-- ── Stats Bar (apex-stats-strip = visibility controlled by StatsDefaultOpen setting) ── -->
-                    <?php if (($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)): ?>
-                    <div class="apex-stats-strip mb-3" style="border-radius:.5rem;border:0;box-shadow:0 1px 4px rgba(0,0,0,.07);">
-                        <!-- Current Balance -->
-                        <div class="d-flex align-items-center gap-3 px-4 border-end" style="flex:1;min-width:0;padding-top:14px;padding-bottom:14px;">
-                            <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
-                                 style="width:36px;height:36px;background:#f0f4ff;">
-                                <i class="ph ph-wallet" style="color:#4f46e5;font-size:1.05rem;"></i>
-                            </div>
-                            <div style="min-width:0;">
-                                <div class="text-muted" style="font-size:.69rem;text-transform:uppercase;letter-spacing:.05em;">Current Balance</div>
-                                <div class="fw-bold" style="font-size:.95rem;color:#4f46e5;" id="statNetBalance">
-                                    <?php echo allPmtFmt(($cashIn+$bankIn)-($cashOut+$bankOut),$cur); ?>
-                                </div>
-                            </div>
-                            <div class="ms-auto text-end flex-shrink-0" style="font-size:.73rem;">
-                                <div class="text-muted mb-1"><i class="ph ph-money me-1 text-success"></i>Cash&nbsp;<span class="fw-semibold text-body" id="statCashBalance"><?php echo allPmtFmt($cashIn-$cashOut,$cur); ?></span></div>
-                                <div class="text-muted"><i class="ph ph-bank me-1 text-primary"></i>Bank&nbsp;<span class="fw-semibold text-body" id="statBankBalance"><?php echo allPmtFmt($bankIn-$bankOut,$cur); ?></span></div>
-                            </div>
-                        </div>
-                        <!-- Money In -->
-                        <div class="d-flex align-items-center gap-3 px-4 border-end" style="flex:1;min-width:0;padding-top:14px;padding-bottom:14px;">
-                            <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
-                                 style="width:36px;height:36px;background:#dcfce7;">
-                                <i class="ph ph-sign-in text-success" style="font-size:1.05rem;"></i>
-                            </div>
-                            <div style="min-width:0;">
-                                <div class="text-muted" style="font-size:.69rem;text-transform:uppercase;letter-spacing:.05em;"><i class="ph ph-arrow-up text-success"></i>&nbsp;Money In</div>
-                                <div class="fw-bold text-success" style="font-size:.95rem;" id="statTotalIn">
-                                    <?php echo allPmtFmt($cashIn+$bankIn,$cur); ?>
-                                </div>
-                            </div>
-                            <div class="ms-auto text-end flex-shrink-0" style="font-size:.73rem;">
-                                <div class="text-muted mb-1"><i class="ph ph-money me-1 text-success"></i>Cash&nbsp;<span class="fw-semibold text-success" id="statCashIn"><?php echo allPmtFmt($cashIn,$cur); ?></span></div>
-                                <div class="text-muted"><i class="ph ph-bank me-1 text-primary"></i>Bank&nbsp;<span class="fw-semibold text-success" id="statBankIn"><?php echo allPmtFmt($bankIn,$cur); ?></span></div>
-                            </div>
-                        </div>
-                        <!-- Money Out -->
-                        <div class="d-flex align-items-center gap-3 px-4" style="flex:1;min-width:0;padding-top:14px;padding-bottom:14px;">
-                            <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
-                                 style="width:36px;height:36px;background:#fee2e2;">
-                                <i class="ph ph-sign-out text-danger" style="font-size:1.05rem;"></i>
-                            </div>
-                            <div style="min-width:0;">
-                                <div class="text-muted" style="font-size:.69rem;text-transform:uppercase;letter-spacing:.05em;"><i class="ph ph-arrow-down text-danger"></i>&nbsp;Money Out</div>
-                                <div class="fw-bold text-danger" style="font-size:.95rem;" id="statTotalOut">
-                                    <?php echo allPmtFmt($cashOut+$bankOut,$cur); ?>
-                                </div>
-                            </div>
-                            <div class="ms-auto text-end flex-shrink-0" style="font-size:.73rem;">
-                                <div class="text-muted mb-1"><i class="ph ph-money me-1 text-success"></i>Cash&nbsp;<span class="fw-semibold text-danger" id="statCashOut"><?php echo allPmtFmt($cashOut,$cur); ?></span></div>
-                                <div class="text-muted"><i class="ph ph-bank me-1 text-primary"></i>Bank&nbsp;<span class="fw-semibold text-danger" id="statBankOut"><?php echo allPmtFmt($bankOut,$cur); ?></span></div>
-                            </div>
-                        </div>
-                    </div>
-                    <?php endif; ?>
-                    <!-- /.stats -->
-
-                    <!-- ── Main Card ──────────────────────────────────────── -->
-                    <div class="card border-0 shadow-sm">
+                        function allPmtFmt(float $val, string $sym): string {
+                            return $sym . ' ' . smartDecimal((float)$val);
+                        }
+                        ?>
 
                         <!-- Filter Row -->
                         <div class="apex-filter-row">
@@ -106,6 +39,57 @@
                             <div class="apex-filter-spacer"></div>
                             <a href="javascript:void(0);" id="allPmtRefresh" class="apex-filter-btn pageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('page_refresh', 'Page Refresh'); ?>"><i class="ph ph-arrows-clockwise"></i></a>
                         </div>
+
+                        <?php if (($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)): ?>
+                        <div class="apex-stats-strip mb-3" style="border-radius:.5rem;border:0;box-shadow:0 1px 4px rgba(0,0,0,.07);">
+                            <!-- Current Balance -->
+                            <div class="d-flex align-items-center gap-3 px-4 border-end" style="flex:1;min-width:0;padding-top:14px;padding-bottom:14px;">
+                                <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width:36px;height:36px;background:#f0f4ff;">
+                                    <i class="ph ph-wallet" style="color:#4f46e5;font-size:1.05rem;"></i>
+                                </div>
+                                <div style="min-width:0;">
+                                    <div class="text-muted" style="font-size:.69rem;text-transform:uppercase;letter-spacing:.05em;">Current Balance</div>
+                                    <div class="fw-bold" style="font-size:.95rem;color:#4f46e5;" id="statNetBalance"><?php echo allPmtFmt(($cashIn+$bankIn)-($cashOut+$bankOut),$cur); ?></div>
+                                </div>
+                                <div class="ms-auto text-end flex-shrink-0" style="font-size:.73rem;">
+                                    <div class="text-muted mb-1"><i class="ph ph-money me-1 text-success"></i>Cash&nbsp;<span class="fw-semibold text-body" id="statCashBalance"><?php echo allPmtFmt($cashIn-$cashOut,$cur); ?></span></div>
+                                    <div class="text-muted"><i class="ph ph-bank me-1 text-primary"></i>Bank&nbsp;<span class="fw-semibold text-body" id="statBankBalance"><?php echo allPmtFmt($bankIn-$bankOut,$cur); ?></span></div>
+                                </div>
+                            </div>
+                            <!-- Money In -->
+                            <div class="d-flex align-items-center gap-3 px-4 border-end" style="flex:1;min-width:0;padding-top:14px;padding-bottom:14px;">
+                                <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width:36px;height:36px;background:#dcfce7;">
+                                    <i class="ph ph-sign-in text-success" style="font-size:1.05rem;"></i>
+                                </div>
+                                <div style="min-width:0;">
+                                    <div class="text-muted" style="font-size:.69rem;text-transform:uppercase;letter-spacing:.05em;"><i class="ph ph-arrow-up text-success"></i>&nbsp;Money In</div>
+                                    <div class="fw-bold text-success" style="font-size:.95rem;" id="statTotalIn"><?php echo allPmtFmt($cashIn+$bankIn,$cur); ?></div>
+                                </div>
+                                <div class="ms-auto text-end flex-shrink-0" style="font-size:.73rem;">
+                                    <div class="text-muted mb-1"><i class="ph ph-money me-1 text-success"></i>Cash&nbsp;<span class="fw-semibold text-success" id="statCashIn"><?php echo allPmtFmt($cashIn,$cur); ?></span></div>
+                                    <div class="text-muted"><i class="ph ph-bank me-1 text-primary"></i>Bank&nbsp;<span class="fw-semibold text-success" id="statBankIn"><?php echo allPmtFmt($bankIn,$cur); ?></span></div>
+                                </div>
+                            </div>
+                            <!-- Money Out -->
+                            <div class="d-flex align-items-center gap-3 px-4" style="flex:1;min-width:0;padding-top:14px;padding-bottom:14px;">
+                                <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width:36px;height:36px;background:#fee2e2;">
+                                    <i class="ph ph-sign-out text-danger" style="font-size:1.05rem;"></i>
+                                </div>
+                                <div style="min-width:0;">
+                                    <div class="text-muted" style="font-size:.69rem;text-transform:uppercase;letter-spacing:.05em;"><i class="ph ph-arrow-down text-danger"></i>&nbsp;Money Out</div>
+                                    <div class="fw-bold text-danger" style="font-size:.95rem;" id="statTotalOut"><?php echo allPmtFmt($cashOut+$bankOut,$cur); ?></div>
+                                </div>
+                                <div class="ms-auto text-end flex-shrink-0" style="font-size:.73rem;">
+                                    <div class="text-muted mb-1"><i class="ph ph-money me-1 text-success"></i>Cash&nbsp;<span class="fw-semibold text-danger" id="statCashOut"><?php echo allPmtFmt($cashOut,$cur); ?></span></div>
+                                    <div class="text-muted"><i class="ph ph-bank me-1 text-primary"></i>Bank&nbsp;<span class="fw-semibold text-danger" id="statBankOut"><?php echo allPmtFmt($bankOut,$cur); ?></span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <?php endif; ?>
+
+                <div class="container-xxl flex-grow-1">
+                    <!-- ── Main Card ── -->
+                    <div class="card border-0 shadow-sm apex-main-card">
 
                         <!-- Tabs Row -->
                         <div class="apex-tabs-row">

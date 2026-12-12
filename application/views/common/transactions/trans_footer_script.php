@@ -53,7 +53,7 @@ const emptyTableTrInfo = `<tr class="text-center text-muted">
                                 </td>
                             </tr>`;
 $(function() {
-	'use strict'
+	'use strict';
 
     $('.ChangePasswordBtn').click(function(e) {
         e.preventDefault();

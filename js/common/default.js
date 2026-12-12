@@ -1909,13 +1909,6 @@ $(document).on('mouseenter', '.copy-mobile', function () {
     }
 });
 
-function toastSuccess(msg) {
-    Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: msg, showConfirmButton: false, timer: 2500, timerProgressBar: true });
-}
-
-function toastError(msg) {
-    Swal.fire({ toast: true, position: 'top-end', icon: 'error', title: msg, showConfirmButton: false, timer: 3000 });
-}
 
 function initializeTooltips() {
 
@@ -2270,16 +2263,16 @@ $(document).on('click', '.nb-branch-item', function () {
         success: function (res) {
             if (res.Error) {
                 ajaxLoading(0);
-                toastr.error(res.Message || 'Failed to switch branch.');
+                showToastNotification(res.Message || 'Failed to switch branch.', 'error');
                 return;
             }
-            toastr.success(res.Message || ('Switched to ' + name));
+            showToastNotification(res.Message || ('Switched to ' + name), 'success');
             // Reload current page so all data reflects the new branch
             window.location.reload();
         },
         error: function () {
             ajaxLoading(0);
-            toastr.error('Failed to switch branch. Please try again.');
+            showToastNotification('Failed to switch branch. Please try again.', 'error');
         }
     });
 });

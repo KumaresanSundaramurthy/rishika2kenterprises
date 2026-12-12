@@ -9,30 +9,29 @@
 
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => $PageTitle       ?? 'Additional Charges',
-                    'pageDescription' => $PageDescription ?? '',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
+                <!-- Filter row -->
+                <div class="apex-filter-row">
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        <span class="badge bg-label-secondary d-inline-flex align-items-center gap-1" style="font-size:var(--r2k-text-78);font-weight:500;">
+                            <i class="ph ph-info"></i>
+                            System charges are always present and cannot be deleted
+                        </span>
+                        <span class="badge bg-label-primary d-inline-flex align-items-center gap-1" style="font-size:var(--r2k-text-78);font-weight:500;" id="acCountBadge">
+                            <?php echo (int)($ChargeCount ?? 0); ?> / <?php echo (int)($ChargeLimit ?? 5); ?> charges used
+                        </span>
+                    </div>
+                    <div class="ms-auto">
+                        <button class="btn btn-primary btn-sm px-3" id="btnAddAdditionalCharge"
+                            <?php if ((int)($ChargeCount ?? 0) >= (int)($ChargeLimit ?? 5)): ?>disabled title="Charge limit reached"<?php endif; ?>>
+                            <i class="ph ph-plus me-1"></i><?php echo t('add_charge', 'Add Charge'); ?>
+                        </button>
+                    </div>
+                </div>
+
                 <div class="container-xxl flex-grow-1">
 
-                    <div class="card">
-
-                        <!-- Info bar -->
-                        <div class="px-3 py-2 border-bottom d-flex align-items-center gap-2 flex-wrap">
-                            <span class="badge bg-label-secondary d-inline-flex align-items-center gap-1" style="font-size:var(--r2k-text-78);font-weight:500;">
-                                <i class="ph ph-info"></i>
-                                System charges are always present and cannot be deleted
-                            </span>
-                            <span class="badge bg-label-primary d-inline-flex align-items-center gap-1" style="font-size:var(--r2k-text-78);font-weight:500;" id="acCountBadge">
-                                <?php echo (int)($ChargeCount ?? 0); ?> / <?php echo (int)($ChargeLimit ?? 5); ?> charges used
-                            </span>
-                            <div class="ms-auto">
-                                <button class="btn btn-primary btn-sm px-3" id="btnAddAdditionalCharge"
-                                    <?php if ((int)($ChargeCount ?? 0) >= (int)($ChargeLimit ?? 5)): ?>disabled title="Charge limit reached"<?php endif; ?>>
-                                    <i class="ph ph-plus me-1"></i><?php echo t('add_charge', 'Add Charge'); ?>
-                                </button>
-                            </div>
-                        </div>
+                    <div class="card apex-main-card">
 
                         <!-- Table -->
                         <div class="table-responsive text-nowrap tablecard">

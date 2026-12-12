@@ -9,29 +9,29 @@
 
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => $PageTitle       ?? 'Prefix Configuration',
-                    'pageDescription' => $PageDescription ?? '',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
+
+                <!-- Filter row -->
+                <div class="apex-filter-row">
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        <span class="badge bg-label-secondary d-inline-flex align-items-center gap-1" style="font-size:var(--r2k-text-78);font-weight:500;">
+                            <i class="ph ph-info"></i>
+                            Prefixes define how your transaction numbers are formatted
+                        </span>
+                        <span class="badge bg-label-primary d-inline-flex align-items-center gap-1" style="font-size:var(--r2k-text-78);font-weight:500;" id="pcModuleCountBadge">
+                            — modules support prefix numbering
+                        </span>
+                    </div>
+                    <div class="ms-auto">
+                        <button class="btn btn-primary btn-sm px-3" id="btnAddPrefixConfig">
+                            <i class="ph ph-plus me-1"></i><?php echo t('btn_add_prefix', 'Add Prefix'); ?>
+                        </button>
+                    </div>
+                </div>
+
                 <div class="container-xxl flex-grow-1">
 
-                    <div class="card">
-
-                        <!-- Info bar -->
-                        <div class="px-3 py-2 border-bottom d-flex align-items-center gap-2 flex-wrap">
-                            <span class="badge bg-label-secondary d-inline-flex align-items-center gap-1" style="font-size:var(--r2k-text-78);font-weight:500;">
-                                <i class="ph ph-info"></i>
-                                Prefixes define how your transaction numbers are formatted
-                            </span>
-                            <span class="badge bg-label-primary d-inline-flex align-items-center gap-1" style="font-size:var(--r2k-text-78);font-weight:500;" id="pcModuleCountBadge">
-                                — modules support prefix numbering
-                            </span>
-                            <div class="ms-auto">
-                                <button class="btn btn-primary btn-sm px-3" id="btnAddPrefixConfig">
-                                    <i class="ph ph-plus me-1"></i><?php echo t('btn_add_prefix', 'Add Prefix'); ?>
-                                </button>
-                            </div>
-                        </div>
+                    <div class="card apex-main-card">
 
                         <!-- Table -->
                         <div class="table-responsive text-nowrap tablecard">

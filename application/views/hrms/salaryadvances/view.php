@@ -5,10 +5,7 @@
     <?php $this->load->view('common/menu_view'); ?>
     <div class="layout-page">
       <div class="content-wrapper apex-content">
-        <?php $this->load->view('common/apex/page_header', [
-          'pageTitle'       => 'Salary Advances',
-          'pageDescription' => 'Track advance payments &amp; recoveries',
-        ]); ?>
+        <?php $this->load->view('common/apex/page_header'); ?>
 
         <!-- ── Stats Strip ──────────────────────────────────────────────────── -->
         <div class="apex-stats-strip">
@@ -71,7 +68,7 @@
                 <i class="ph ph-x r2k-clear d-none" id="clearSearch"></i>
               </div>
               <div class="apex-filter-spacer"></div>
-              <a href="javascript:void(0);" class="apex-icon-btn PageRefresh" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
+              <a href="javascript:void(0);" class="apex-filter-btn PageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
               <button class="btn btn-primary btn-sm" id="btnNewAdvance"
                       data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('btn_new_advance', 'New Advance'); ?>">
                 <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>

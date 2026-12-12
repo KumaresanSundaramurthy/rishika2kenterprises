@@ -8,10 +8,7 @@ $this->load->view('common/transactions/header'); ?>
 
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => $PageTitle       ?? 'Proforma Invoices',
-                    'pageDescription' => $PageDescription ?? '',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
                 <?php
                 $initTab    = $InitTab    ?? 'All';
                 $initSearch = $InitSearch ?? '';
@@ -24,53 +21,8 @@ $this->load->view('common/transactions/header'); ?>
                     'Draft'     => ['pfPartyFilterTrigger'],
                 ];
                 $visibleFilters = $tabFilterMap[$initTab] ?? $tabFilterMap['All'];
-
-                if (($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)):
-                $stats        = $SummaryStats ?? [];
-                $cur          = htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹');
-                
-                $cntAll       = array_sum(array_column(
-                    array_filter($stats, fn($k) => !in_array($k, ['Draft','Cancelled','Expired']), ARRAY_FILTER_USE_KEY),
-                    'count'
-                ));
-                $amtAll       = array_sum(array_column(
-                    array_filter($stats, fn($k) => !in_array($k, ['Draft','Cancelled','Expired']), ARRAY_FILTER_USE_KEY),
-                    'amount'
-                ));
-                $cntSent      = $stats['Sent']['count']      ?? 0;
-                $amtSent      = $stats['Sent']['amount']     ?? 0;
-                $cntConverted = $stats['Converted']['count'] ?? 0;
-                $cntDraft     = $stats['Draft']['count']     ?? 0;
-
-                $statsItems = [
-                    ['label' => 'All Pro Formas', 'status' => 'All',       'icon' => 'ph ph-file',   'iconBg' => '#f5f3ff', 'iconColor' => '#8b5cf6', 'count' => $cntAll,       'amount' => $amtAll],
-                    ['label' => 'Sent',           'status' => 'Sent',      'icon' => 'ph ph-paper-plane-tilt',         'iconBg' => '#eef2ff', 'iconColor' => '#696cff', 'count' => $cntSent,      'amount' => $amtSent],
-                    ['label' => 'Converted',      'status' => 'Converted', 'icon' => 'ph ph-arrows-left-right', 'iconBg' => '#dcfce7', 'iconColor' => '#16a34a', 'count' => $cntConverted, 'amount' => 0],
-                    ['label' => 'Drafts',         'status' => 'Draft',     'icon' => 'ph ph-note-pencil',          'iconBg' => '#f1f5f9', 'iconColor' => '#64748b', 'count' => $cntDraft,     'amount' => 0],
-                ];
+                $cur = htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹');
                 ?>
-                <div class="apex-stats-strip">
-                    <?php foreach ($statsItems as $stat): ?>
-                    <div class="apex-stat-item <?php echo $stat['status'] === $initTab ? 'active' : ''; ?>" data-status="<?php echo $stat['status']; ?>" data-stat-filter="<?php echo $stat['status']; ?>" style="--stat-color:<?php echo $stat['iconColor']; ?>">
-                        <div class="apex-stat-icon" style="background:<?php echo $stat['iconBg']; ?>;">
-                            <i class="<?php echo $stat['icon']; ?>" style="color:<?php echo $stat['iconColor']; ?>;"></i>
-                        </div>
-                        <div class="apex-stat-body">
-                            <div class="apex-stat-label"><?php echo $stat['label']; ?></div>
-                            <div class="apex-stat-bottom">
-                                <span class="apex-stat-count"><?php echo $stat['count']; ?></span>
-                                <span class="apex-stat-amount"><?php echo $cur . ' ' . smartDecimal((float)$stat['amount']); ?></span>
-                            </div>
-                        </div>
-                    </div>
-                    <?php endforeach; ?>
-                </div>
-                <?php endif; ?>
-
-                <div class="container-xxl flex-grow-1">
-
-                    <!-- ── Main Card ──────────────────────────────────────── -->
-                    <div class="card">
 
                         <!-- ── Filter Row ─────────────────────────────────── -->
                         <div class="apex-filter-row">
@@ -100,6 +52,40 @@ $this->load->view('common/transactions/header'); ?>
                             <a href="<?= site_url('proforma/create') ?>" class="btn btn-sm btn-primary" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_proforma', 'Create Pro Forma'); ?>"><i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
                             <?php endif; ?>
                         </div>
+
+                        <?php if (($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)):
+                        $stats        = $SummaryStats ?? [];
+                        $cntAll       = array_sum(array_column(array_filter($stats, fn($k) => !in_array($k, ['Draft','Cancelled','Expired']), ARRAY_FILTER_USE_KEY), 'count'));
+                        $amtAll       = array_sum(array_column(array_filter($stats, fn($k) => !in_array($k, ['Draft','Cancelled','Expired']), ARRAY_FILTER_USE_KEY), 'amount'));
+                        $cntSent      = $stats['Sent']['count']      ?? 0;
+                        $amtSent      = $stats['Sent']['amount']     ?? 0;
+                        $cntConverted = $stats['Converted']['count'] ?? 0;
+                        $cntDraft     = $stats['Draft']['count']     ?? 0;
+                        $statsItems = [
+                            ['label' => 'All Pro Formas', 'status' => 'All',       'icon' => 'ph ph-file',              'iconBg' => '#f5f3ff', 'iconColor' => '#8b5cf6', 'count' => $cntAll,       'amount' => $amtAll],
+                            ['label' => 'Sent',           'status' => 'Sent',      'icon' => 'ph ph-paper-plane-tilt',  'iconBg' => '#eef2ff', 'iconColor' => '#696cff', 'count' => $cntSent,      'amount' => $amtSent],
+                            ['label' => 'Converted',      'status' => 'Converted', 'icon' => 'ph ph-arrows-left-right', 'iconBg' => '#dcfce7', 'iconColor' => '#16a34a', 'count' => $cntConverted, 'amount' => 0],
+                            ['label' => 'Drafts',         'status' => 'Draft',     'icon' => 'ph ph-note-pencil',       'iconBg' => '#f1f5f9', 'iconColor' => '#64748b', 'count' => $cntDraft,     'amount' => 0],
+                        ]; ?>
+                        <div class="apex-stats-strip">
+                            <?php foreach ($statsItems as $stat): ?>
+                            <div class="apex-stat-item <?php echo $stat['status'] === $initTab ? 'active' : ''; ?>" data-status="<?php echo $stat['status']; ?>" data-stat-filter="<?php echo $stat['status']; ?>" style="--stat-color:<?php echo $stat['iconColor']; ?>">
+                                <div class="apex-stat-icon" style="background:<?php echo $stat['iconBg']; ?>;"><i class="<?php echo $stat['icon']; ?>" style="color:<?php echo $stat['iconColor']; ?>;"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label"><?php echo $stat['label']; ?></div>
+                                    <div class="apex-stat-bottom">
+                                        <span class="apex-stat-count"><?php echo $stat['count']; ?></span>
+                                        <span class="apex-stat-amount"><?php echo $cur . ' ' . smartDecimal((float)$stat['amount']); ?></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <?php endforeach; ?>
+                        </div>
+                        <?php endif; ?>
+
+                <div class="container-xxl flex-grow-1">
+                    <!-- ── Main Card ── -->
+                    <div class="card apex-main-card">
 
                         <!-- ── Tabs Row ──────────────────────────────────── -->
                         <div class="apex-tabs-row">

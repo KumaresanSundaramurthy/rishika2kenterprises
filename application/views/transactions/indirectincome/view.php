@@ -8,10 +8,7 @@ $this->load->view('common/transactions/header'); ?>
 
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => $PageTitle       ?? 'Indirect Income',
-                    'pageDescription' => $PageDescription ?? '',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
                 <?php
                 $cur = htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹');
                 $dec = (int)($JwtData->GenSettings->DecimalPlaces ?? 2);
@@ -24,57 +21,6 @@ $this->load->view('common/transactions/header'); ?>
                 $paymentTypes = $PaymentTypes ?? [];
                 $bankAccounts = $BankAccounts ?? [];
                 ?>
-
-                <!-- ── Stats Strip ───────────────────────────────────────────── -->
-                <?php if (($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)): ?>
-                <div class="apex-stats-strip">
-                    <a href="javascript:void(0);" class="apex-stat-item active" data-status="All" data-stat-filter="All" style="--stat-color:#14b8a6">
-                        <div class="apex-stat-icon" style="background:#f0fdfa"><i class="ph ph-trend-up" style="color:#14b8a6"></i></div>
-                        <div class="apex-stat-body">
-                            <div class="apex-stat-label">All Income</div>
-                            <div class="apex-stat-bottom">
-                                <span class="apex-stat-count"><?php echo number_format($cntAll); ?></span>
-                                <span class="apex-stat-amount"><?php echo $cur . ' ' . smartDecimal((float)$amtAll); ?></span>
-                            </div>
-                        </div>
-                    </a>
-                    <a href="javascript:void(0);" class="apex-stat-item" data-status="Pending" data-stat-filter="Pending" style="--stat-color:#f97316">
-                        <div class="apex-stat-icon" style="background:#fff7ed"><i class="ph ph-clock" style="color:#f97316"></i></div>
-                        <div class="apex-stat-body">
-                            <div class="apex-stat-label">Pending</div>
-                            <div class="apex-stat-bottom">
-                                <span class="apex-stat-count"><?php echo number_format($cntPending); ?></span>
-                                <span class="apex-stat-amount"><?php echo $cur . ' ' . smartDecimal((float)$amtPending); ?></span>
-                            </div>
-                        </div>
-                    </a>
-                    <a href="javascript:void(0);" class="apex-stat-item" data-status="Received" data-stat-filter="Received" style="--stat-color:#16a34a">
-                        <div class="apex-stat-icon" style="background:#dcfce7"><i class="ph ph-check-circle" style="color:#16a34a"></i></div>
-                        <div class="apex-stat-body">
-                            <div class="apex-stat-label">Received</div>
-                            <div class="apex-stat-bottom">
-                                <span class="apex-stat-count"><?php echo number_format($cntReceived); ?></span>
-                                <span class="apex-stat-amount"><?php echo $cur . ' ' . smartDecimal((float)$amtReceived); ?></span>
-                            </div>
-                        </div>
-                    </a>
-                    <a href="javascript:void(0);" class="apex-stat-item" data-status="Cancelled" data-stat-filter="Cancelled" style="--stat-color:#64748b">
-                        <div class="apex-stat-icon" style="background:#f1f5f9"><i class="ph ph-x-circle" style="color:#64748b"></i></div>
-                        <div class="apex-stat-body">
-                            <div class="apex-stat-label">Cancelled</div>
-                            <div class="apex-stat-bottom">
-                                <span class="apex-stat-count"><?php echo number_format($cntCancelled); ?></span>
-                                <span class="apex-stat-amount">&nbsp;</span>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                <?php endif; ?>
-
-                <div class="container-xxl flex-grow-1">
-
-                    <!-- ── Main Card ──────────────────────────────────────── -->
-                    <div class="card">
 
                         <!-- Filter Row -->
                         <div class="apex-filter-row">
@@ -90,7 +36,7 @@ $this->load->view('common/transactions/header'); ?>
                             <?php endif; ?>
                             <?php $this->load->view('common/transactions/date_filter_btn'); ?>
                             <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" class="apex-icon-btn pageRefresh" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
+                            <a href="javascript:void(0);" class="apex-filter-btn PageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
                             <?php if (($RoleModuleActions['delete'] ?? 1) != 0): ?>
                             <div class="btn-group d-none" id="ActionsDD-Div">
                                 <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-sliders"></i></button>
@@ -108,6 +54,55 @@ $this->load->view('common/transactions/header'); ?>
                             </button>
                             <?php endif; ?>
                         </div>
+
+                        <?php if (($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)): ?>
+                        <div class="apex-stats-strip">
+                            <a href="javascript:void(0);" class="apex-stat-item active" data-status="All" data-stat-filter="All" style="--stat-color:#14b8a6">
+                                <div class="apex-stat-icon" style="background:#f0fdfa"><i class="ph ph-trend-up" style="color:#14b8a6"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">All Income</div>
+                                    <div class="apex-stat-bottom">
+                                        <span class="apex-stat-count"><?php echo number_format($cntAll); ?></span>
+                                        <span class="apex-stat-amount"><?php echo $cur . ' ' . smartDecimal((float)$amtAll); ?></span>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="javascript:void(0);" class="apex-stat-item" data-status="Pending" data-stat-filter="Pending" style="--stat-color:#f97316">
+                                <div class="apex-stat-icon" style="background:#fff7ed"><i class="ph ph-clock" style="color:#f97316"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">Pending</div>
+                                    <div class="apex-stat-bottom">
+                                        <span class="apex-stat-count"><?php echo number_format($cntPending); ?></span>
+                                        <span class="apex-stat-amount"><?php echo $cur . ' ' . smartDecimal((float)$amtPending); ?></span>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="javascript:void(0);" class="apex-stat-item" data-status="Received" data-stat-filter="Received" style="--stat-color:#16a34a">
+                                <div class="apex-stat-icon" style="background:#dcfce7"><i class="ph ph-check-circle" style="color:#16a34a"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">Received</div>
+                                    <div class="apex-stat-bottom">
+                                        <span class="apex-stat-count"><?php echo number_format($cntReceived); ?></span>
+                                        <span class="apex-stat-amount"><?php echo $cur . ' ' . smartDecimal((float)$amtReceived); ?></span>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="javascript:void(0);" class="apex-stat-item" data-status="Cancelled" data-stat-filter="Cancelled" style="--stat-color:#64748b">
+                                <div class="apex-stat-icon" style="background:#f1f5f9"><i class="ph ph-x-circle" style="color:#64748b"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label">Cancelled</div>
+                                    <div class="apex-stat-bottom">
+                                        <span class="apex-stat-count"><?php echo number_format($cntCancelled); ?></span>
+                                        <span class="apex-stat-amount">&nbsp;</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <?php endif; ?>
+
+                <div class="container-xxl flex-grow-1">
+                    <!-- ── Main Card ── -->
+                    <div class="card apex-main-card">
 
                         <!-- Tabs Row -->
                         <div class="apex-tabs-row">
@@ -740,7 +735,7 @@ $(function () {
         Filter.Status = status; PageNo = 1; getIncomeDetails();
     });
 
-    $(document).on('click', '.pageRefresh', function (e) {
+    $(document).on('click', '.PageRefresh', function (e) {
         e.preventDefault(); PageNo = 1; getIncomeDetails();
     });
 

@@ -257,9 +257,9 @@ $pageHead = $isEdit ? 'Edit Customer Group' : 'Create Customer Group';
     $('#btnAddMember').on('click', function () {
         var sel  = $('#cgAddMemberSelect');
         var data = sel.select2('data')[0];
-        if (!data || !data.id) { toastr.warning('Please select a customer first.'); return; }
+        if (!data || !data.id) { showToastNotification('Please select a customer first.', 'info'); return; }
         var uid = parseInt(data.id);
-        if (_members.some(function (m) { return m.uid === uid; })) { toastr.info('Already in group.'); return; }
+        if (_members.some(function (m) { return m.uid === uid; })) { showToastNotification('Already in group.', 'info'); return; }
         _members.push({ uid: uid, name: data.text, area: data.area || '', mobile: data.mobile || '', balance: 0, balType: 'Debit', primary: false });
         if (!_primaryUID) { _primaryUID = uid; _members[_members.length - 1].primary = true; }
         _renderMembers();
@@ -327,13 +327,13 @@ $pageHead = $isEdit ? 'Edit Customer Group' : 'Create Customer Group';
             data   : formData,
             success: function (res) {
                 ajaxLoading(1);
-                if (res.Error) { toastr.error(res.Message); return; }
-                toastr.success(res.Message);
+                if (res.Error) { showToastNotification(res.Message, 'error'); return; }
+                showToastNotification(res.Message, 'success');
                 setTimeout(function () {
                     window.location.href = global_base_url + 'customers?tab=groups';
                 }, 800);
             },
-            error: function () { ajaxLoading(1); toastr.error('Request failed. Please try again.'); }
+            error: function () { ajaxLoading(1); showToastNotification('Request failed. Please try again.', 'error'); }
         });
     });
 

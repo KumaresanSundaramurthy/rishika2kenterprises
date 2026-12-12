@@ -5,10 +5,7 @@
     <?php $this->load->view('common/menu_view'); ?>
     <div class="layout-page">
       <div class="content-wrapper apex-content">
-        <?php $this->load->view('common/apex/page_header', [
-          'pageTitle'       => 'Payslips',
-          'pageDescription' => 'Employee salary slips',
-        ]); ?>
+        <?php $this->load->view('common/apex/page_header'); ?>
         <div class="container-xxl flex-grow-1 container-p-y">
 
           <!-- Filters -->

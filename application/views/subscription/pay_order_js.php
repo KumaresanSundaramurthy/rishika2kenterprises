@@ -3,9 +3,11 @@
 <script>
 $(function() {
 
-    var _orderUID = <?= (int)$order->OrderUID ?>;
-    var _svcUrl   = '<?= rtrim(getenv('SERVICES_PUBLIC_URL') ?: getenv('SERVICES_BASE_URL') ?: '', '/') . '/' ?>';
-    var _jwtToken = '<?= addslashes($this->pageData['JwtToken'] ?? '') ?>';
+    var _orderUID      = <?= (int)$order->OrderUID ?>;
+    var _targetPlanUID = <?= (int)$order->SectorPlanUID ?>;
+    var _renewalType   = '<?= strtolower(addslashes($order->RenewalType ?? 'renewal')) ?>';
+    var _svcUrl        = '<?= rtrim(getenv('SERVICES_PUBLIC_URL') ?: getenv('SERVICES_BASE_URL') ?: '', '/') . '/' ?>';
+    var _jwtToken      = '<?= addslashes($this->pageData['JwtToken'] ?? '') ?>';
 
     /**
      * @returns {object}
@@ -13,6 +15,33 @@ $(function() {
     function _authHeaders() {
         return { Authorization: 'Bearer ' + _jwtToken };
     }
+
+    /**
+     * On page load, verify the order is still Pending and the plan hasn't been
+     * upgraded already by another concurrent session.
+     * @returns {void}
+     */
+    function _checkOrderStillValid() {
+        /* Plan-match check is only meaningful for upgrades — on a renewal the
+           subscriber is already on the target plan, so the check would always fire. */
+        if (_renewalType !== 'upgrade') return;
+
+        $.ajax({
+            url     : _svcUrl + 'api/subscription/myPlan',
+            headers : _authHeaders(),
+            global  : false,
+            success : function(res) {
+                if (!res.Data) return;
+                var currentPlanUID = parseInt(res.Data.SectorPlanUID || 0, 10);
+                if (currentPlanUID === _targetPlanUID) {
+                    $('#alreadyUpgradedBanner').removeClass('d-none');
+                    $('#btnPayNow').prop('disabled', true);
+                }
+            }
+        });
+    }
+
+    _checkOrderStillValid();
 
     /**
      * @returns {void}
@@ -32,9 +61,15 @@ $(function() {
             dataType    : 'json',
             success : function(res) {
                 ajaxLoading(1);
-                if (res.Status !== 'OK' || !res.OrderId) {
+                if (res.Error || !res.OrderId) {
                     _resetBtn($btn);
-                    showToastNotification(res.Message || 'Could not initiate payment. Please try again.', 'error');
+                    /* Order no longer Pending — another admin completed or replaced it */
+                    if (res.Message && res.Message.toLowerCase().indexOf('not found') !== -1) {
+                        $('#orderCancelledBanner').removeClass('d-none');
+                        $('#btnPayNow').prop('disabled', true);
+                    } else {
+                        showToastNotification(res.Message || 'Could not initiate payment. Please try again.', 'error');
+                    }
                     return;
                 }
                 _openRazorpay(res, $btn);
@@ -74,12 +109,18 @@ $(function() {
 
     /**
      * POST payment details to confirm and mark the order paid.
+     * Retries up to 3 times on network failure — Razorpay has already captured the
+     * payment at this point, so we must not prompt the user to retry via Pay Now.
      * @param {object} payment  Razorpay success payload
      * @param {jQuery} $btn
+     * @param {number} [attempt]  Current attempt number (1-indexed, default 1)
      * @returns {void}
      */
-    function _verifyPayment(payment, $btn) {
-        ajaxLoading(0);
+    function _verifyPayment(payment, $btn, attempt) {
+        attempt = attempt || 1;
+        /* AjaxLoading is already 1 at this point (set in createOrderPayment success).
+           Do NOT call ajaxLoading(0) here — that would suppress the overlay.
+           The global ajaxStart handler fires when this AJAX starts and shows the overlay. */
         $.ajax({
             url         : _svcUrl + 'api/subscription/confirmOrderPayment',
             method      : 'POST',
@@ -93,19 +134,34 @@ $(function() {
             }),
             dataType    : 'json',
             success : function(res) {
-                if (res.Status !== 'OK') {
+                if (res.Error) {
+                    ajaxLoading(1);
                     _resetBtn($btn);
-                    showToastNotification(res.Message || 'Payment verification failed.', 'error');
+                    showToastNotification(res.Message || 'Payment verification failed. Please contact support.', 'error');
                     return;
                 }
+                /* Keep overlay alive through the redirect — ajaxStop fires after this AJAX
+                   completes; _r2kRedirecting prevents hideUIBlock() from closing the overlay. */
+                window._r2kRedirecting = true;
                 showToastNotification('Payment successful!', 'success');
                 setTimeout(function() { window.location.href = '<?= base_url('subscription/dashboard') ?>'; }, 1500);
             },
             error: function() {
+                if (attempt < 3) {
+                    /* Retry with 3s delay — payment is captured, we must confirm it */
+                    setTimeout(function() { _verifyPayment(payment, $btn, attempt + 1); }, 3000);
+                    return;
+                }
+                /* All 3 attempts failed — payment was captured, do not let user retry via Pay Now */
+                ajaxLoading(1);
                 _resetBtn($btn);
-                showToastNotification('Network error during verification. Please contact support.', 'error');
-            },
-            complete: function() { ajaxLoading(1); }
+                $('#btnPayNow').prop('disabled', true);
+                showToastNotification(
+                    'Your payment was processed but confirmation failed due to a network issue. ' +
+                    'Please do NOT retry. Contact support with Order ID: ' + _orderUID,
+                    'error'
+                );
+            }
         });
     }
 
@@ -119,6 +175,21 @@ $(function() {
         $('#payBtnText').removeClass('d-none');
         $('#paySpinner').addClass('d-none');
     }
+
+    /* Keep the NestJS Redis session alive while the user is on this page.
+       Pings every 2 minutes so the session doesn't expire mid-payment. */
+    setInterval(function() {
+        $.ajax({
+            url     : _svcUrl + 'api/subscription/myPlan',
+            headers : _authHeaders(),
+            global  : false,
+            error   : function(xhr) {
+                if (xhr.status === 401) {
+                    showToastNotification('Your session has expired. Please log in again to complete the payment.', 'error');
+                }
+            }
+        });
+    }, 2 * 60 * 1000);
 
 });
 </script>

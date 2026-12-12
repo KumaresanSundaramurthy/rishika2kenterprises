@@ -1,15 +1,16 @@
-﻿/* global $, Swal, flatpickr, CsrfName, CsrfToken, _todoMyUID, _todoInitStats, ajaxLoading, global_base_url, global_services_url, JwtData, RowLimit */
+﻿/* global $, Swal, flatpickr, CsrfName, CsrfToken, _todoMyUID, _todoInitStats, _todoShowStats, ajaxLoading, showTabSpinner, showToastNotification, global_base_url, global_services_url, JwtData, RowLimit, baseRefreshPageFunc */
 (function () {
     'use strict';
 
     // ── State ──────────────────────────────────────────────────────────────────
-    var _currentPage = 1;
-    var _activeTab   = 'open';
-    var _activePri   = '';
-    var _myOnly      = true;
-    var _searchVal   = '';
-    var _searchTimer = null;
-    var _duePicker   = null;
+    var _currentPage     = 1;
+    var _activeTab       = 'open';
+    var _activePri       = '';
+    var _myOnly          = true;
+    var _searchVal       = '';
+    var _searchTimer     = null;
+    var _duePicker       = null;
+    var _assigneesLoaded = false;
 
     // ── Helpers ────────────────────────────────────────────────────────────────
 
@@ -47,9 +48,28 @@
         $('#tStatOverdue').text(stats.overdue    || 0);
         $('#tStatToday').text(stats.today        || 0);
         $('#tStatCompleted').text(stats.completed || 0);
-        $('#tBadgeOpen').text(stats.active       || 0);
-        $('#tBadgeOverdue').text(stats.overdue   || 0);
-        $('#tBadgeToday').text(stats.today       || 0);
+    }
+
+    /**
+     * Show tab count badge only on the active tab; hide all others.
+     * @param {number} total
+     * @returns {void}
+     */
+    function _setActiveTabCount(total) {
+        $('#tTabBar .trans-tab-count').addClass('d-none').text('');
+        if (total > 0) {
+            $('#tTabBar .todo-tab-btn.active .trans-tab-count').text(total).removeClass('d-none');
+        }
+    }
+
+    /**
+     * Push current tab to URL query string.
+     * @returns {void}
+     */
+    function _pushTabToUrl() {
+        var url = new URL(window.location.href);
+        url.searchParams.set('tab', _activeTab);
+        window.history.pushState({}, '', url.toString());
     }
 
     // ── Row rendering helpers ──────────────────────────────────────────────────
@@ -111,10 +131,13 @@
      */
     function _renderRows(rows, todayStr) {
         if (!rows || !rows.length) {
-            return '<tr><td colspan="7"><div class="rpt-empty"><i class="ph ph-clipboard-x"></i>'
-                + '<div class="rpt-empty-title">No tasks found</div>'
-                + '<div class="text-muted" style="font-size:.80rem">Create your first task using the New button above.</div>'
-                + '</div></td></tr>';
+            return '<tr class="r2k-empty-row"><td colspan="7">'
+                + '<div class="r2k-list-empty"><div class="r2k-list-empty-inner">'
+                + '<div class="r2k-empty-icon icon-primary"><i class="ph ph-clipboard-text"></i></div>'
+                + '<div class="r2k-empty-title">No tasks found</div>'
+                + '<div class="r2k-empty-sub">Create your first task or adjust the filters above.</div>'
+                + '<button type="button" class="btn btn-primary px-4 mt-1" id="tEmptyNewBtn"><i class="ph ph-plus me-1"></i>New Task</button>'
+                + '</div></div></td></tr>';
         }
         var html = '';
         $.each(rows, function (i, row) {
@@ -122,7 +145,7 @@
             var status    = row.Status || 'Open';
             var isDone    = (status === 'Completed' || status === 'Cancelled');
             var isPrivate = parseInt(row.IsPrivate || 0, 10) === 1;
-            var isOwner   = (parseInt(row.CreatedByUID  || 0, 10) === parseInt(_todoMyUID, 10))
+            var isOwner   = (parseInt(row.CreatedByUID  || row.CreatedBy || 0, 10) === parseInt(_todoMyUID, 10))
                          || (parseInt(row.AssignedToUID || 0, 10) === parseInt(_todoMyUID, 10));
 
             var checkCell = isDone
@@ -131,7 +154,7 @@
 
             var titleHtml = '<span class="todo-title' + (isDone ? ' todo-title-done' : '') + '">'
                 + _esc(row.Title || '')
-                + (isPrivate ? '<i class="ph ph-lock-simple ms-1 text-muted" title="Private" style="font-size:var(--r2k-text-75)"></i>' : '')
+                + (isPrivate ? '<i class="ph ph-lock-simple ms-1 text-muted" title="Private"></i>' : '')
                 + '</span>';
             if (row.RefLabel && row.RefType !== 'General') {
                 titleHtml += '<span class="todo-ref-chip"><i class="ph ph-link me-1"></i>' + _esc(row.RefType + ': ' + row.RefLabel) + '</span>';
@@ -142,7 +165,7 @@
 
             var isMeAssigned = (parseInt(row.AssignedToUID || 0, 10) === parseInt(_todoMyUID, 10));
             var assignedCell = _esc(row.AssignedName || '—')
-                + (isMeAssigned ? '<span class="badge bg-label-primary ms-1" style="font-size:var(--r2k-text-65)">Me</span>' : '');
+                + (isMeAssigned ? '<span class="badge bg-label-primary ms-1">Me</span>' : '');
 
             var statusCell;
             if (isOwner && !isDone) {
@@ -157,13 +180,13 @@
 
             var actions = '';
             if (isOwner) {
-                actions += '<a href="#" class="r2k-icon-btn todo-edit-btn" data-uid="' + uid + '" title="Edit"><i class="ph ph-note-pencil"></i></a>';
+                actions += '<button class="btn btn-icon btn-sm text-warning todo-edit-btn" data-uid="' + uid + '" title="Edit"><i class="ph ph-note-pencil"></i></button>';
                 if (isDone) {
-                    actions += '<a href="#" class="r2k-icon-btn todo-reopen-btn" data-uid="' + uid + '" title="Reopen"><i class="ph ph-arrows-clockwise"></i></a>';
+                    actions += '<button class="btn btn-icon btn-sm text-secondary todo-reopen-btn" data-uid="' + uid + '" title="Reopen"><i class="ph ph-arrows-clockwise"></i></button>';
                 }
-                actions += '<a href="#" class="r2k-icon-btn text-danger todo-delete-btn" data-uid="' + uid + '" title="Delete"><i class="ph ph-trash"></i></a>';
+                actions += '<button class="btn btn-icon btn-sm text-danger todo-delete-btn" data-uid="' + uid + '" title="Delete"><i class="ph ph-trash"></i></button>';
             } else {
-                actions = '<span class="text-muted" style="font-size:var(--r2k-text-75)">View only</span>';
+                actions = '<span class="text-muted small">View only</span>';
             }
 
             html += '<tr data-uid="' + uid + '">'
@@ -173,7 +196,7 @@
                 + '<td class="text-nowrap">' + assignedCell + '</td>'
                 + '<td class="text-nowrap">' + _todoDueCell(row.DueDate || null, status, todayStr) + '</td>'
                 + '<td>' + statusCell + '</td>'
-                + '<td class="th-act"><div class="d-flex gap-1 align-items-center">' + actions + '</div></td>'
+                + '<td class="th-act text-center"><div class="d-flex gap-1 align-items-center justify-content-center">' + actions + '</div></td>'
                 + '</tr>';
         });
         return html;
@@ -192,14 +215,14 @@
         var to   = Math.min(page * limit, total);
         var html = '<div class="col-auto text-muted small">Showing ' + from + '–' + to + ' of ' + total + '</div>';
         html += '<nav class="col-auto"><ul class="pagination pagination-sm mb-0 gap-1">';
-        html += '<li class="page-item' + (page <= 1 ? ' disabled' : '') + '"><a class="page-link" href="#" data-page="' + (page - 1) + '">&laquo;</a></li>';
+        html += '<li class="page-item' + (page <= 1 ? ' disabled' : '') + '"><a class="page-link" href="javascript:void(0);" data-page="' + (page - 1) + '">&laquo;</a></li>';
         var start = Math.max(1, page - 2);
         var end   = Math.min(totalPages, start + 4);
         start     = Math.max(1, end - 4);
         for (var p = start; p <= end; p++) {
-            html += '<li class="page-item' + (p === page ? ' active' : '') + '"><a class="page-link" href="#" data-page="' + p + '">' + p + '</a></li>';
+            html += '<li class="page-item' + (p === page ? ' active' : '') + '"><a class="page-link" href="javascript:void(0);" data-page="' + p + '">' + p + '</a></li>';
         }
-        html += '<li class="page-item' + (page >= totalPages ? ' disabled' : '') + '"><a class="page-link" href="#" data-page="' + (page + 1) + '">&raquo;</a></li>';
+        html += '<li class="page-item' + (page >= totalPages ? ' disabled' : '') + '"><a class="page-link" href="javascript:void(0);" data-page="' + (page + 1) + '">&raquo;</a></li>';
         html += '</ul></nav>';
         return html;
     }
@@ -211,26 +234,32 @@
      * @returns {void}
      */
     function _fetch(pageNo) {
-        ajaxLoading(1);
         _currentPage = pageNo || 1;
+        ajaxLoading(0);
+        showTabSpinner('#tMainTable', null);
+        $('#tPagination').addClass('d-none').empty();
+        $('#tPaginationHr').addClass('d-none');
         var today    = new Date();
         today.setHours(0, 0, 0, 0);
         var todayStr = today.toISOString().split('T')[0];
         $.ajax({
             url:      global_services_url + 'api/todos/getPageDetails/' + _currentPage,
             method:   'GET',
-            data:     { orgId: parseInt(JwtData.Org.OrgUID, 10), RowLimit: RowLimit, Filter: JSON.stringify(_buildFilter()) },
+            data:     { orgId: parseInt(JwtData.Org.OrgUID, 10), userId: parseInt(JwtData.User.UserUID, 10), RowLimit: RowLimit, Filter: JSON.stringify(_buildFilter()) },
             dataType: 'json',
             success:  function (r) {
-                if (r.Error) { toastr.error(r.Message || 'Failed to load tasks.'); return; }
+                if (r.Error) { showToastNotification(r.Message || 'Failed to load tasks.', 'error'); return; }
                 var rows  = (r.Data && r.Data.Data)       ? r.Data.Data                    : [];
                 var total = (r.Data && r.Data.TotalCount) ? parseInt(r.Data.TotalCount, 10) : 0;
+                var paginHtml = _buildPagination(total, _currentPage, RowLimit);
                 $('#tTableBody').html(_renderRows(rows, todayStr));
-                $('#tPagination').html(_buildPagination(total, _currentPage, RowLimit));
-                _fetchStats();
+                $('#tPagination').html(paginHtml).toggleClass('d-none', !paginHtml);
+                $('#tPaginationHr').toggleClass('d-none', !paginHtml);
+                _setActiveTabCount(total);
+                if (_todoShowStats) _fetchStats();
             },
-            error:    function () { toastr.error('Network error. Please try again.'); },
-            complete: function () { ajaxLoading(0); },
+            error:    function () { showToastNotification('Network error. Please try again.', 'error'); },
+            complete: function () { ajaxLoading(1); },
         });
     }
 
@@ -241,7 +270,7 @@
         $.ajax({
             url:      global_services_url + 'api/todos/getStats',
             method:   'GET',
-            data:     { orgId: parseInt(JwtData.Org.OrgUID, 10), userUID: parseInt(_todoMyUID, 10) },
+            data:     { orgId: parseInt(JwtData.Org.OrgUID, 10), userId: parseInt(_todoMyUID, 10) },
             dataType: 'json',
             success:  function (r) {
                 if (!r.Error && r.Data) _updateStats(r.Data);
@@ -253,7 +282,8 @@
      * Fetches user list from NestJS and populates the assign-to dropdown in the modal.
      * @returns {void}
      */
-    function _loadAssignees() {
+    function _loadAssignees(callback) {
+        if (_assigneesLoaded) { if (typeof callback === 'function') callback(); return; }
         $.ajax({
             url:      global_services_url + 'api/todos/getPageData',
             method:   'GET',
@@ -261,13 +291,16 @@
             dataType: 'json',
             success:  function (r) {
                 var users = (r.Data && r.Data.UserList) ? r.Data.UserList : [];
-                if (!users.length) return;
-                var opts = '';
-                $.each(users, function (i, u) {
-                    var sel = (parseInt(u.UserUID, 10) === parseInt(_todoMyUID, 10)) ? ' selected' : '';
-                    opts += '<option value="' + u.UserUID + '"' + sel + '>' + _esc(u.FullName) + '</option>';
-                });
-                $('#tAssignedTo').html(opts);
+                if (users.length) {
+                    var opts = '';
+                    $.each(users, function (i, u) {
+                        var sel = (parseInt(u.UserUID, 10) === parseInt(_todoMyUID, 10)) ? ' selected' : '';
+                        opts += '<option value="' + u.UserUID + '"' + sel + '>' + _esc(u.FullName) + '</option>';
+                    });
+                    $('#tAssignedTo').html(opts);
+                }
+                _assigneesLoaded = true;
+                if (typeof callback === 'function') callback();
             },
         });
     }
@@ -301,6 +334,7 @@
      * @returns {void}
      */
     function _openEdit(todoUID) {
+        _loadAssignees();
         ajaxLoading(1);
         $.ajax({
             url:      global_services_url + 'api/todos/getDetail',
@@ -308,7 +342,7 @@
             data:     { orgId: parseInt(JwtData.Org.OrgUID, 10), todoUID: todoUID },
             dataType: 'json',
             success: function (res) {
-                if (res.Error || !res.Todo) { toastr.error(res.Message || 'Failed to load task.'); return; }
+                if (res.Error || !res.Todo) { showToastNotification(res.Message || 'Failed to load task.', 'error'); return; }
                 var d = res.Todo;
                 _resetForm();
                 $('#tTodoUID').val(d.TodoUID);
@@ -329,7 +363,7 @@
                 $('#todoModalTitle').text('Edit Task');
                 $('#todoModal').modal('show');
             },
-            error:    function () { toastr.error('Network error.'); },
+            error:    function () { showToastNotification('Network error.', 'error'); },
             complete: function () { ajaxLoading(0); },
         });
     }
@@ -365,18 +399,18 @@
 
         ajaxLoading(1);
         $.ajax({
-            url:      global_services_url + 'api/todos/save',
-            method:   'POST',
-            data:     JSON.stringify(postData),
-            dataType: 'json',
+            url:         global_services_url + 'api/todos/save',
+            method:      'POST',
+            data:        JSON.stringify(postData),
+            dataType:    'json',
             contentType: 'application/json',
             success: function (res) {
-                if (res.Error) { toastr.error(res.Message || 'Save failed.'); return; }
-                toastr.success(res.Message || 'Task saved.');
+                if (res.Error) { showToastNotification(res.Message || 'Save failed.', 'error'); return; }
+                showToastNotification(res.Message || 'Task saved.', 'success');
                 $('#todoModal').modal('hide');
                 _fetch(_currentPage);
             },
-            error:    function () { toastr.error('Network error.'); },
+            error:    function () { showToastNotification('Network error.', 'error'); },
             complete: function () { ajaxLoading(0); },
         });
     }
@@ -396,11 +430,11 @@
             dataType:    'json',
             contentType: 'application/json',
             success: function (res) {
-                if (res.Error) { toastr.error(res.Message || 'Failed.'); return; }
-                toastr.success('Task completed!');
+                if (res.Error) { showToastNotification(res.Message || 'Failed.', 'error'); return; }
+                showToastNotification('Task completed!', 'success');
                 _fetch(_currentPage);
             },
-            error:    function () { toastr.error('Network error.'); },
+            error:    function () { showToastNotification('Network error.', 'error'); },
             complete: function () { ajaxLoading(0); },
         });
     }
@@ -418,11 +452,11 @@
             dataType:    'json',
             contentType: 'application/json',
             success: function (res) {
-                if (res.Error) { toastr.error(res.Message || 'Failed.'); return; }
-                toastr.success('Task reopened.');
+                if (res.Error) { showToastNotification(res.Message || 'Failed.', 'error'); return; }
+                showToastNotification('Task reopened.', 'success');
                 _fetch(_currentPage);
             },
-            error:    function () { toastr.error('Network error.'); },
+            error:    function () { showToastNotification('Network error.', 'error'); },
             complete: function () { ajaxLoading(0); },
         });
     }
@@ -442,10 +476,10 @@
             dataType:    'json',
             contentType: 'application/json',
             success: function (res) {
-                if (res.Error) { toastr.error(res.Message || 'Failed.'); return; }
+                if (res.Error) { showToastNotification(res.Message || 'Failed.', 'error'); return; }
                 _fetch(_currentPage);
             },
-            error:    function () { toastr.error('Network error.'); },
+            error:    function () { showToastNotification('Network error.', 'error'); },
             complete: function () { ajaxLoading(0); },
         });
     }
@@ -474,11 +508,11 @@
                 dataType:    'json',
                 contentType: 'application/json',
                 success: function (res) {
-                    if (res.Error) { toastr.error(res.Message || 'Delete failed.'); return; }
-                    toastr.success('Task deleted.');
+                    if (res.Error) { showToastNotification(res.Message || 'Delete failed.', 'error'); return; }
+                    showToastNotification('Task deleted.', 'success');
                     _fetch(_currentPage);
                 },
-                error:    function () { toastr.error('Network error.'); },
+                error:    function () { showToastNotification('Network error.', 'error'); },
                 complete: function () { ajaxLoading(0); },
             });
         });
@@ -490,7 +524,7 @@
      * @returns {void}
      */
     function _init() {
-        _loadAssignees();
+        ajaxLoading(0);
 
         _duePicker = flatpickr('#tDueDateDisplay', {
             static:     true,
@@ -501,12 +535,22 @@
             onChange:   function (selectedDates, dateStr) { $('#tDueDate').val(dateStr); },
         });
 
+        // Read initial tab + search from URL
+        var _urlParams = new URLSearchParams(window.location.search);
+        var _urlTab    = _urlParams.get('tab');
+        if (_urlTab) {
+            _activeTab = _urlTab;
+            $('#tTabBar .todo-tab-btn').removeClass('active');
+            $('#tTabBar [data-tab="' + _activeTab + '"]').addClass('active');
+        }
+
         // Tab switching
-        $('#tTabBar').on('click', '[data-tab]', function () {
+        $('#tTabBar').on('click', '.todo-tab-btn', function () {
             _activeTab   = $(this).data('tab');
             _currentPage = 1;
             $('#tTabBar .todo-tab-btn').removeClass('active');
             $(this).addClass('active');
+            _pushTabToUrl();
             _fetch(1);
         });
 
@@ -547,10 +591,13 @@
         });
 
         // Refresh
-        $('.PageRefresh').on('click', function (e) { e.preventDefault(); _fetch(_currentPage); });
+        baseRefreshPageFunc('.PageRefresh', function () { _fetch(_currentPage); });
 
         // New Task
-        $('#btnNewTodo').on('click', function () { _resetForm(); $('#todoModal').modal('show'); });
+        $('#btnNewTodo').on('click', function () { _loadAssignees(function () { _resetForm(); $('#todoModal').modal('show'); }); });
+
+        // Empty-state New Task button (delegated)
+        $(document).on('click', '#tEmptyNewBtn', function () { _loadAssignees(function () { _resetForm(); $('#todoModal').modal('show'); }); });
 
         // Save
         $('#btnSaveTodo').on('click', _save);
@@ -559,14 +606,15 @@
         $('#tRefType').on('change', function () { $('#tRefLabelWrap').toggle($(this).val() !== 'General'); });
 
         // Dynamic row events
-        $(document).on('change', '.todo-done-cb',      function () { if ($(this).prop('checked')) _quickComplete(parseInt($(this).data('uid'), 10)); });
-        $(document).on('change', '.todo-status-select', function () { _changeStatus(this); });
-        $(document).on('click',  '.todo-edit-btn',      function (e) { e.preventDefault(); _openEdit(parseInt($(this).data('uid'), 10)); });
-        $(document).on('click',  '.todo-reopen-btn',    function (e) { e.preventDefault(); _reopen(parseInt($(this).data('uid'), 10)); });
-        $(document).on('click',  '.todo-delete-btn',    function (e) { e.preventDefault(); _delete(parseInt($(this).data('uid'), 10)); });
+        $(document).on('change', '.todo-done-cb',       function () { if ($(this).prop('checked')) _quickComplete(parseInt($(this).data('uid'), 10)); });
+        $(document).on('change', '.todo-status-select',  function () { _changeStatus(this); });
+        $(document).on('click',  '.todo-edit-btn',       function (e) { e.preventDefault(); _openEdit(parseInt($(this).data('uid'), 10)); });
+        $(document).on('click',  '.todo-reopen-btn',     function (e) { e.preventDefault(); _reopen(parseInt($(this).data('uid'), 10)); });
+        $(document).on('click',  '.todo-delete-btn',     function (e) { e.preventDefault(); _delete(parseInt($(this).data('uid'), 10)); });
         $(document).on('click',  '#tPagination [data-page]', function (e) { e.preventDefault(); _fetch(parseInt($(this).data('page'), 10)); });
 
-        _updateStats(_todoInitStats);
+        $('[data-bs-toggle="tooltip"]').tooltip();
+        if (_todoShowStats) _updateStats(_todoInitStats);
         _fetch(1);
     }
 

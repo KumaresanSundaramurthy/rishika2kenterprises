@@ -8,53 +8,49 @@ $this->load->view('common/transactions/header'); ?>
 
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => $PageTitle       ?? 'Activity Log',
-                    'pageDescription' => $PageDescription ?? '',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
+
+                <style>
+                    .al-sticky-col {
+                        position: sticky;
+                        right: 0;
+                        z-index: 2;
+                        background: var(--bs-body-bg, #fff);
+                        box-shadow: -2px 0 6px rgba(0,0,0,.06);
+                        width: 56px;
+                        text-align: center;
+                    }
+                    [data-bs-theme="dark"] .al-sticky-col,
+                    :root[data-theme="dark"] .al-sticky-col { background: var(--bs-body-bg, #1e293b); }
+                    thead .al-sticky-col { z-index: 3; }
+                </style>
+
+                <!-- Filter Row -->
+                <div class="apex-filter-row">
+                    <div class="r2k-search-wrap">
+                        <i class="ph ph-magnifying-glass r2k-si"></i>
+                        <input type="text" id="alSearch" placeholder="Search user, action, ref...">
+                    </div>
+
+                    <!-- Module filter — populated via JS after services response -->
+                    <select id="alModuleFilter" class="form-select form-select-sm d-none" style="max-width:160px;">
+                        <option value="">All Modules</option>
+                    </select>
+
+                    <!-- User filter — populated via JS after services response -->
+                    <select id="alUserFilter" class="form-select form-select-sm d-none" style="max-width:160px;">
+                        <option value="">All Users</option>
+                    </select>
+
+                    <?php $this->load->view('common/transactions/date_filter_btn'); ?>
+
+                    <div class="apex-filter-spacer"></div>
+                    <a href="javascript:void(0);" class="apex-filter-btn PageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
+                    <?php $this->load->view('common/partials/export_btn'); ?>
+                </div>
 
                 <div class="container-xxl flex-grow-1">
-
-                    <style>
-                        .al-sticky-col {
-                            position: sticky;
-                            right: 0;
-                            z-index: 2;
-                            background: var(--bs-body-bg, #fff);
-                            box-shadow: -2px 0 6px rgba(0,0,0,.06);
-                            width: 56px;
-                            text-align: center;
-                        }
-                        [data-bs-theme="dark"] .al-sticky-col,
-                        :root[data-theme="dark"] .al-sticky-col { background: var(--bs-body-bg, #1e293b); }
-                        thead .al-sticky-col { z-index: 3; }
-                    </style>
-
-                    <div class="card">
-
-                        <!-- Filter Row -->
-                        <div class="apex-filter-row">
-                            <div class="r2k-search-wrap">
-                                <i class="ph ph-magnifying-glass r2k-si"></i>
-                                <input type="text" id="alSearch" placeholder="Search user, action, ref...">
-                            </div>
-
-                            <!-- Module filter — populated via JS after services response -->
-                            <select id="alModuleFilter" class="form-select form-select-sm d-none" style="max-width:160px;">
-                                <option value="">All Modules</option>
-                            </select>
-
-                            <!-- User filter — populated via JS after services response -->
-                            <select id="alUserFilter" class="form-select form-select-sm d-none" style="max-width:160px;">
-                                <option value="">All Users</option>
-                            </select>
-
-                            <?php $this->load->view('common/transactions/date_filter_btn'); ?>
-
-                            <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" class="apex-icon-btn pageRefresh" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
-                            <?php $this->load->view('common/partials/export_btn'); ?>
-                        </div>
+                    <div class="card apex-main-card">
 
                         <!-- Table -->
                         <div class="table-responsive">
@@ -85,7 +81,6 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
 
                     </div><!-- /card -->
-
                 </div>
             </div>
             <?php $this->load->view('common/footer_desc'); ?>
@@ -385,7 +380,7 @@ $this->load->view('common/transactions/header'); ?>
 
     // ── Refresh ──────────────────────────────────────────────────────────────
 
-    $(document).on('click', '.pageRefresh', function (e) {
+    $(document).on('click', '.PageRefresh', function (e) {
         e.preventDefault(); PageNo = 1; getActivityLog();
     });
 

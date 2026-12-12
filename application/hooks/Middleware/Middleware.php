@@ -176,6 +176,40 @@ class Middleware {
 						$graceEndTs = $endDateTs + ($graceDays * 86400);
 						$isExpired  = ($endDateTs > 0 && time() > $graceEndTs)
 									|| in_array($sub->Status ?? '', ['Expired', 'Cancelled', 'Suspended']);
+
+						/* Compute grace days remaining once — reused by both the modal and the banner. */
+						$_todayMidnight    = strtotime(date('Y-m-d'));
+						$_graceEndMidnight = strtotime(date('Y-m-d', $graceEndTs));
+						$_graceDaysLeft    = max(0, (int)(($_graceEndMidnight - $_todayMidnight) / 86400));
+						$_inGrace          = ($endDateTs > 0 && time() > $endDateTs && time() <= $graceEndTs);
+
+						/* Subscription reminder modal — fires on page loads only, not AJAX.
+						   Suppressed on subscription/dashboard (user is already on the renewal page).
+						   expiring_soon guarded with time() <= endDateTs so a same-day expiry at e.g. 10 AM
+						   does not keep showing "expires today" at 2 PM — expired_today fires instead. */
+						$_subModalController = $CI->router->fetch_class();
+						$_subModalMethod     = $CI->router->fetch_method();
+						$_onSubDashboard     = ($_subModalController === 'subscription' && $_subModalMethod === 'dashboard');
+						if ($endDateTs > 0 && !$CI->input->is_ajax_request() && !$_onSubDashboard) {
+							$_endMidnight = strtotime(date('Y-m-d', $endDateTs));
+							$_daysLeft    = (int)(($_endMidnight - $_todayMidnight) / 86400);
+							if ($_daysLeft >= 0 && $_daysLeft <= 7 && time() <= $endDateTs) {
+								/* Still before expiry timestamp — subscription is active */
+								$CI->pageData['SubscriptionModalType'] = 'expiring_soon';
+								$CI->pageData['SubscriptionModalDays'] = $_daysLeft;
+							} elseif ($_inGrace) {
+								/* Physically expired but within grace window — show remaining grace days */
+								$CI->pageData['SubscriptionModalType'] = 'expired_today';
+								$CI->pageData['SubscriptionModalDays'] = $_graceDaysLeft;
+							}
+						}
+
+						/* Grace banner: subscription ended but hard-lock not yet reached */
+						if ($_inGrace) {
+							$CI->pageData['IsInGrace']          = true;
+							$CI->pageData['GraceDaysRemaining'] = $_graceDaysLeft;
+						}
+
 							/* subscription/subscriptionrenew controllers must be reachable so expired users can renew */
 						if ($isExpired && !in_array($CI->router->fetch_class(), ['signuppayment', 'billingcheckout', 'subscription', 'subscriptionrenew'])) {
 							if ($CI->input->is_ajax_request()) {

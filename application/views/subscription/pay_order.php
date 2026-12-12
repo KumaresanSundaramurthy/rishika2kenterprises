@@ -7,12 +7,26 @@
                 <?php $this->load->view('common/apex/page_header', [
                     'pageTitle'       => 'Complete Payment',
                     'pageDescription' => 'Review your order and pay securely via Razorpay.',
-                    'pageBackUrl'     => site_url('subscription/dashboard'),
+                    'pageBackUrl'     => $backUrl,
                 ]); ?>
 
                 <div class="container-xxl flex-grow-1 container-p-y pt-2">
                     <div class="row justify-content-center">
                         <div class="col-12 col-md-8 col-lg-5">
+
+                            <!-- Shown when another admin already upgraded the plan while this page was open -->
+                            <div class="alert alert-success d-none mb-3" id="alreadyUpgradedBanner" role="alert">
+                                <i class="ph ph-check-circle me-2"></i>
+                                <strong>Plan already upgraded!</strong> Another admin completed this upgrade.
+                                <a href="<?= site_url('subscription/dashboard') ?>" class="alert-link ms-2">Go to Dashboard</a>
+                            </div>
+
+                            <!-- Shown when this order was cancelled (replaced by a new upgrade) -->
+                            <div class="alert alert-warning d-none mb-3" id="orderCancelledBanner" role="alert">
+                                <i class="ph ph-warning me-2"></i>
+                                <strong>Order no longer active.</strong> This order was replaced or cancelled by another session.
+                                <a href="<?= site_url('subscription/dashboard') ?>" class="alert-link ms-2">Return to Dashboard</a>
+                            </div>
 
                             <?php
                             $_tz     = $JwtData->Org->OrgTimezone ?? 'UTC';
@@ -75,8 +89,8 @@
                             </div>
 
                             <div class="text-center">
-                                <a href="<?= site_url('subscription/dashboard') ?>" class="text-muted" style="font-size:var(--r2k-text-82);">
-                                    <i class="ph ph-arrow-left me-1"></i>Back to Dashboard
+                                <a href="<?= htmlspecialchars($backUrl) ?>" class="text-muted" style="font-size:var(--r2k-text-82);">
+                                    <i class="ph ph-arrow-left me-1"></i>Back
                                 </a>
                             </div>
 

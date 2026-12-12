@@ -9,10 +9,7 @@ $this->load->view('common/transactions/header'); ?>
         <div class="layout-page">
 
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => $PageTitle       ?? 'Purchases',
-                    'pageDescription' => $PageDescription ?? '',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
                 <?php
                 $initTab    = $InitTab    ?? 'All';
                 $initSearch = $InitSearch ?? '';
@@ -24,49 +21,8 @@ $this->load->view('common/transactions/header'); ?>
                     'Draft'     => ['purchCreatedByFilter', 'purchPartyFilterTrigger'],
                 ];
                 $visibleFilters = $tabFilterMap[$initTab] ?? $tabFilterMap['All'];
-
-                if (($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)):
-                $stats       = $SummaryStats ?? [];
-                $cur         = htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹');
-                
-                $activePurchStatuses = ['Received', 'Partial', 'Paid'];
-                $cntAll     = array_sum(array_map(fn($s) => $stats[$s]['count']  ?? 0, $activePurchStatuses));
-                $amtAll     = array_sum(array_map(fn($s) => $stats[$s]['amount'] ?? 0, $activePurchStatuses));
-                $cntPending = ($stats['Received']['count']  ?? 0) + ($stats['Partial']['count']  ?? 0);
-                $amtPending = ($stats['Received']['amount'] ?? 0) + ($stats['Partial']['amount'] ?? 0);
-                $cntPaid    = $stats['Paid']['count']  ?? 0;
-                $amtPaid    = $stats['Paid']['amount'] ?? 0;
-                $cntDraft   = $stats['Draft']['count'] ?? 0;
-
-                $statsItems = [
-                    ['label' => 'All Purchases',    'status' => 'All',     'icon' => 'ph ph-package',      'iconBg' => '#eef2ff', 'iconColor' => '#696cff', 'count' => $cntAll,     'amount' => $amtAll],
-                    ['label' => 'Pending Payment',  'status' => 'Pending', 'icon' => 'ph ph-clock-countdown',    'iconBg' => '#fff7ed', 'iconColor' => '#f97316', 'count' => $cntPending, 'amount' => $amtPending],
-                    ['label' => 'Paid',             'status' => 'Paid',    'icon' => 'ph ph-check-circle', 'iconBg' => '#dcfce7', 'iconColor' => '#16a34a', 'count' => $cntPaid,    'amount' => $amtPaid],
-                    ['label' => 'Drafts',           'status' => 'Draft',   'icon' => 'ph ph-note-pencil',          'iconBg' => '#f1f5f9', 'iconColor' => '#64748b', 'count' => $cntDraft,   'amount' => 0],
-                ];
+                $cur = htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹');
                 ?>
-                <div class="apex-stats-strip">
-                    <?php foreach ($statsItems as $stat): ?>
-                    <div class="apex-stat-item <?php echo $stat['status'] === $initTab ? 'active' : ''; ?>" data-status="<?php echo $stat['status']; ?>" data-stat-filter="<?php echo $stat['status']; ?>" style="--stat-color:<?php echo $stat['iconColor']; ?>">
-                        <div class="apex-stat-icon" style="background:<?php echo $stat['iconBg']; ?>;">
-                            <i class="<?php echo $stat['icon']; ?>" style="color:<?php echo $stat['iconColor']; ?>;"></i>
-                        </div>
-                        <div class="apex-stat-body">
-                            <div class="apex-stat-label"><?php echo $stat['label']; ?></div>
-                            <div class="apex-stat-bottom">
-                                <span class="apex-stat-count"><?php echo $stat['count']; ?></span>
-                                <span class="apex-stat-amount"><?php echo $cur . ' ' . smartDecimal($stat['amount']); ?></span>
-                            </div>
-                        </div>
-                    </div>
-                    <?php endforeach; ?>
-                </div>
-                <?php endif; ?>
-
-                <div class="container-xxl flex-grow-1">
-
-                    <!-- ── Main Card ─────────────────────────────────────── -->
-                    <div class="card">
 
                         <!-- ── Filter Row ─────────────────────────────────── -->
                         <div class="apex-filter-row">
@@ -99,6 +55,42 @@ $this->load->view('common/transactions/header'); ?>
                             <a href="<?= site_url('purchases/create') ?>" class="btn btn-sm btn-primary" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_purchase', 'Create Purchase Bill'); ?>"><i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
                             <?php endif; ?>
                         </div>
+
+                        <?php if (($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)):
+                        $stats       = $SummaryStats ?? [];
+                        $activePurchStatuses = ['Received', 'Partial', 'Paid'];
+                        $cntAll     = array_sum(array_map(fn($s) => $stats[$s]['count']  ?? 0, $activePurchStatuses));
+                        $amtAll     = array_sum(array_map(fn($s) => $stats[$s]['amount'] ?? 0, $activePurchStatuses));
+                        $cntPending = ($stats['Received']['count']  ?? 0) + ($stats['Partial']['count']  ?? 0);
+                        $amtPending = ($stats['Received']['amount'] ?? 0) + ($stats['Partial']['amount'] ?? 0);
+                        $cntPaid    = $stats['Paid']['count']  ?? 0;
+                        $amtPaid    = $stats['Paid']['amount'] ?? 0;
+                        $cntDraft   = $stats['Draft']['count'] ?? 0;
+                        $statsItems = [
+                            ['label' => 'All Purchases',   'status' => 'All',     'icon' => 'ph ph-package',         'iconBg' => '#eef2ff', 'iconColor' => '#696cff', 'count' => $cntAll,     'amount' => $amtAll],
+                            ['label' => 'Pending Payment', 'status' => 'Pending', 'icon' => 'ph ph-clock-countdown', 'iconBg' => '#fff7ed', 'iconColor' => '#f97316', 'count' => $cntPending, 'amount' => $amtPending],
+                            ['label' => 'Paid',            'status' => 'Paid',    'icon' => 'ph ph-check-circle',    'iconBg' => '#dcfce7', 'iconColor' => '#16a34a', 'count' => $cntPaid,    'amount' => $amtPaid],
+                            ['label' => 'Drafts',          'status' => 'Draft',   'icon' => 'ph ph-note-pencil',     'iconBg' => '#f1f5f9', 'iconColor' => '#64748b', 'count' => $cntDraft,   'amount' => 0],
+                        ]; ?>
+                        <div class="apex-stats-strip">
+                            <?php foreach ($statsItems as $stat): ?>
+                            <div class="apex-stat-item <?php echo $stat['status'] === $initTab ? 'active' : ''; ?>" data-status="<?php echo $stat['status']; ?>" data-stat-filter="<?php echo $stat['status']; ?>" style="--stat-color:<?php echo $stat['iconColor']; ?>">
+                                <div class="apex-stat-icon" style="background:<?php echo $stat['iconBg']; ?>;"><i class="<?php echo $stat['icon']; ?>" style="color:<?php echo $stat['iconColor']; ?>;"></i></div>
+                                <div class="apex-stat-body">
+                                    <div class="apex-stat-label"><?php echo $stat['label']; ?></div>
+                                    <div class="apex-stat-bottom">
+                                        <span class="apex-stat-count"><?php echo $stat['count']; ?></span>
+                                        <span class="apex-stat-amount"><?php echo $cur . ' ' . smartDecimal($stat['amount']); ?></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <?php endforeach; ?>
+                        </div>
+                        <?php endif; ?>
+
+                <div class="container-xxl flex-grow-1">
+                    <!-- ── Main Card ── -->
+                    <div class="card apex-main-card">
 
                         <!-- ── Tabs Row ──────────────────────────────────── -->
                         <div class="apex-tabs-row">

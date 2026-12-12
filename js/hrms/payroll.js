@@ -107,14 +107,14 @@
       data:     { orgId: parseInt(JwtData.Org.OrgUID, 10), RowLimit: RowLimit, Filter: JSON.stringify(filterData) },
       dataType: 'json',
       success:  function (r) {
-        if (r.Error) { toastr.error(r.Message || 'Failed to load payrolls.'); return; }
+        if (r.Error) { showToastNotification(r.Message || 'Failed to load payrolls.', 'error'); return; }
         var rows   = (r.Data && r.Data.Data)       ? r.Data.Data                    : [];
         var total  = (r.Data && r.Data.TotalCount) ? parseInt(r.Data.TotalCount, 10) : 0;
         var offset = (currentPage - 1) * RowLimit;
         $('#PayrollTableBody').html(_renderRows(rows, offset));
         $('#PayrollPagination').html(_buildPagination(total, currentPage, RowLimit));
       },
-      error:    function () { toastr.error('Failed to load payrolls.'); },
+      error:    function () { showToastNotification('Failed to load payrolls.', 'error'); },
       complete: function () { ajaxLoading(0); },
     });
   }
@@ -162,10 +162,10 @@
       data:        JSON.stringify({ orgId: parseInt(JwtData.Org.OrgUID, 10), userId: parseInt(JwtData.User.UserUID, 10), PayrollUID: parseInt(uid, 10) }),
       dataType:    'json',
       success: function (r) {
-        if (!r.Error) { toastr.success('Payroll marked as Paid.'); loadPage(currentPage); _loadStats(); }
-        else toastr.error(r.Message || 'Error.');
+        if (!r.Error) { showToastNotification('Payroll marked as Paid.', 'success'); loadPage(currentPage); _loadStats(); }
+        else showToastNotification(r.Message || 'Error.', 'error');
       },
-      error: function () { toastr.error('Request failed. Please try again.'); },
+      error: function () { showToastNotification('Request failed. Please try again.', 'error'); },
     });
   });
 
@@ -181,10 +181,10 @@
       data:        JSON.stringify({ orgId: parseInt(JwtData.Org.OrgUID, 10), userId: parseInt(JwtData.User.UserUID, 10), PayrollUID: parseInt(uid, 10) }),
       dataType:    'json',
       success: function (r) {
-        if (!r.Error) { toastr.success('Marked as Paid.'); window.location.reload(); }
-        else toastr.error(r.Message || 'Error.');
+        if (!r.Error) { showToastNotification('Marked as Paid.', 'success'); window.location.reload(); }
+        else showToastNotification(r.Message || 'Error.', 'error');
       },
-      error: function () { toastr.error('Request failed. Please try again.'); },
+      error: function () { showToastNotification('Request failed. Please try again.', 'error'); },
     });
   });
 
@@ -261,7 +261,7 @@
     var month = $('#prlMonth').val();
     var year  = $('#prlYear').val();
     var wdays = $('#prlWorkingDays').val();
-    if (!month || !year) { toastr.warning('Select month and year.'); return; }
+    if (!month || !year) { showToastNotification('Select month and year.', 'info'); return; }
     $(this).prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span> Loading…');
     var self = this;
     $.ajax({
@@ -272,11 +272,11 @@
       success: function (r) {
         $(self).prop('disabled', false).html('<i class="ph ph-arrows-clockwise me-1"></i>Load / Recalculate');
         if (!r.Error) { renderLines(r.Data ? r.Data.Lines : []); }
-        else toastr.error(r.Message || 'Error loading employees.');
+        else showToastNotification(r.Message || 'Error loading employees.', 'error');
       },
       error: function () {
         $(self).prop('disabled', false).html('<i class="ph ph-arrows-clockwise me-1"></i>Load / Recalculate');
-        toastr.error('Request failed. Please try again.');
+        showToastNotification('Request failed. Please try again.', 'error');
       },
     });
   });
@@ -286,7 +286,7 @@
    * @returns {void}
    */
   function savePayroll(status) {
-    if (!payrollLines.length) { toastr.warning('No payroll data loaded.'); return; }
+    if (!payrollLines.length) { showToastNotification('No payroll data loaded.', 'info'); return; }
     var payload = {
       PayrollUID:  typeof ExistingPayrollUID !== 'undefined' ? ExistingPayrollUID : 0,
       Month:       $('#prlMonth').val(),
@@ -305,13 +305,13 @@
       dataType:    'json',
       success: function (r) {
         if (!r.Error) {
-          toastr.success(r.Message || (status === 'Processed' ? 'Payroll processed.' : 'Draft saved.'));
+          showToastNotification(r.Message || (status === 'Processed' ? 'Payroll processed.' : 'Draft saved.'), 'success');
           setTimeout(function () { window.location.href = global_base_url + 'payroll'; }, 1200);
         } else {
-          toastr.error(r.Message || 'Error saving payroll.');
+          showToastNotification(r.Message || 'Error saving payroll.', 'error');
         }
       },
-      error: function () { toastr.error('Request failed. Please try again.'); },
+      error: function () { showToastNotification('Request failed. Please try again.', 'error'); },
     });
   }
 

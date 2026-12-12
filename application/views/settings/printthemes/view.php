@@ -7,28 +7,29 @@
         <div class="layout-page">
             <div class="content-wrapper apex-content">
                 <?php $this->load->view('common/apex/page_header'); ?>
-                <div class="container-xxl flex-grow-1 container-p-y pt-2">
 
-                    <div class="card">
+                <!-- Filter Row -->
+                <div class="apex-filter-row">
+                    <div class="r2k-search-wrap">
+                        <i class="ph ph-magnifying-glass r2k-si"></i>
+                        <input type="text" id="SearchDetails" placeholder="Search...">
+                        <i class="ph ph-x r2k-clear d-none" id="clearSearch"></i>
+                    </div>
+                    <div class="apex-filter-spacer"></div>
+                    <a href="javascript:void(0);" class="apex-filter-btn PageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
+                    <button class="btn btn-primary btn-sm px-3" id="btnNewTheme"
+                            data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_theme', 'Add Theme'); ?>">
+                        <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
+                    </button>
+                    <button class="btn btn-primary btn-sm px-3 d-none" id="btnNewTemplate"
+                            data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_template', 'Add Template'); ?>">
+                        <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
+                    </button>
+                </div>
 
-                        <!-- Filter Row -->
-                        <div class="apex-filter-row">
-                            <div class="r2k-search-wrap">
-                                <i class="ph ph-magnifying-glass r2k-si"></i>
-                                <input type="text" id="SearchDetails" placeholder="Search...">
-                                <i class="ph ph-x r2k-clear d-none" id="clearSearch"></i>
-                            </div>
-                            <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" class="apex-icon-btn PageRefresh" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
-                            <button class="btn btn-primary btn-sm px-3" id="btnNewTheme"
-                                    data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_theme', 'Add Theme'); ?>">
-                                <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
-                            </button>
-                            <button class="btn btn-primary btn-sm px-3 d-none" id="btnNewTemplate"
-                                    data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_template', 'Add Template'); ?>">
-                                <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
-                            </button>
-                        </div>
+                <div class="container-xxl flex-grow-1">
+
+                    <div class="card apex-main-card">
 
                         <!-- Tabs Row -->
                         <div class="apex-tabs-row">

@@ -3,12 +3,18 @@
 class Profile extends MY_Controller {
 
     public $pageData = array();
+    protected $pageModuleUID = 15;
 
     public function __construct() {
         parent::__construct();
     }
 
     public function index(): void {
+
+        if (!$this->_loadPageTitle($this->pageModuleUID)) {
+            $this->load->view('common/module_error', $this->pageData);
+            return;
+        }
 
         $this->pageData['userInfo']       = null;
         $this->pageData['userFullData']   = null;

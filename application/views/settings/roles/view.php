@@ -10,10 +10,7 @@
         <div class="layout-page">
 
             <div class="content-wrapper apex-content r2k-form-body">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => $PageTitle       ?? 'Roles &amp; Permissions',
-                    'pageDescription' => $PageDescription ?? '',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
                 <div class="container-xxl flex-grow-1 container-p-y pt-2">
 
                     <div class="row g-3">

@@ -907,6 +907,13 @@
 }
 
 /* ══════════════════════════════════════════════════════════════════
+   Main View Card — replaces mx-3 mt-2 mb-3 on every list page card
+   ══════════════════════════════════════════════════════════════════ */
+.apex-main-card {
+    margin: 0.5rem 1rem 1rem;
+}
+
+/* ══════════════════════════════════════════════════════════════════
    Tabs Row
    ══════════════════════════════════════════════════════════════════ */
 .apex-tabs-row {
@@ -3468,3 +3475,65 @@ body.apex-help-open {
 :root[data-theme="dark"] .rpt-count-badge { background: #334155; color: #f1f5f9; }
 :root[data-theme="dark"] .rpt-stat-count-val { color: #f1f5f9; }
 .branch-code-hint { font-size:var(--r2k-text-sm); }
+
+/* Subscription Reminder Modal */
+.r2k-sub-modal .modal-content { border: none; border-radius: 16px; overflow: hidden; }
+.r2k-sub-modal-body { padding: 2rem 1.75rem; text-align: center; }
+.r2k-sub-modal-icon {
+    width: 64px; height: 64px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.25rem; font-size: 1.75rem;
+}
+.r2k-sub-modal-icon--blue   { background: #dbeafe; color: #2563eb; }
+.r2k-sub-modal-icon--orange { background: #ffedd5; color: #ea580c; }
+.r2k-sub-modal-title { font-size: 1.1rem; font-weight: 700; margin-bottom: .5rem; }
+.r2k-sub-modal-text { font-size: var(--r2k-text-md, .875rem); color: var(--bs-secondary-color, #6c757d); margin-bottom: 1.5rem; line-height: 1.6; }
+.r2k-sub-modal-actions { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; }
+.r2k-sub-modal--expiring_soon .r2k-sub-modal-renew-btn { background: #2563eb; color: #fff; border: none; }
+.r2k-sub-modal--expiring_soon .r2k-sub-modal-renew-btn:hover { background: #1d4ed8; color: #fff; }
+.r2k-sub-modal--expired_today .r2k-sub-modal-renew-btn { background: #ea580c; color: #fff; border: none; }
+.r2k-sub-modal--expired_today .r2k-sub-modal-renew-btn:hover { background: #c2410c; color: #fff; }
+
+/* Dark mode — sub modal */
+@media (prefers-color-scheme: dark) {
+    .r2k-sub-modal-icon--blue   { background: #1e3a5f; color: #60a5fa; }
+    .r2k-sub-modal-icon--orange { background: #431407; color: #fb923c; }
+}
+:root[data-theme="dark"] .r2k-sub-modal-icon--blue   { background: #1e3a5f; color: #60a5fa; }
+:root[data-theme="dark"] .r2k-sub-modal-icon--orange { background: #431407; color: #fb923c; }
+
+/* Grace Period Warning Banner */
+.r2k-grace-banner {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    background: #fef3c7;
+    border-bottom: 1px solid #f59e0b;
+    padding: .55rem 1.25rem;
+    font-size: var(--r2k-text-md, .84rem);
+    color: #92400e;
+}
+.r2k-grace-banner-icon { font-size: 1rem; color: #d97706; flex-shrink: 0; }
+.r2k-grace-banner-text { flex: 1; }
+.r2k-grace-banner-btn {
+    flex-shrink: 0;
+    font-size: var(--r2k-text-md, .84rem);
+    font-weight: 600;
+    padding: .22rem .7rem;
+    border-radius: 6px;
+    background: #d97706;
+    color: #fff;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.r2k-grace-banner-btn:hover { background: #b45309; color: #fff; }
+
+/* Dark mode grace banner */
+@media (prefers-color-scheme: dark) {
+    .r2k-grace-banner { background: #422006; border-bottom-color: #92400e; color: #fde68a; }
+    .r2k-grace-banner-icon { color: #f59e0b; }
+}
+:root[data-theme="dark"] .r2k-grace-banner { background: #422006; border-bottom-color: #92400e; color: #fde68a; }
+:root[data-theme="dark"] .r2k-grace-banner-icon { color: #f59e0b; }
+:root[data-theme="dark"] .r2k-grace-banner-btn { background: #b45309; }
+:root[data-theme="dark"] .r2k-grace-banner-btn:hover { background: #92400e; }

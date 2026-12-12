@@ -51,7 +51,7 @@ $this->load->view('common/header'); ?>
                                 <i class="ph ph-x r2k-clear d-none" id="rjSearchClear"></i>
                             </div>
                             <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" class="apex-icon-btn" id="rjRefresh" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
+                            <a href="javascript:void(0);" class="apex-filter-btn" id="rjRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
                             <button class="btn btn-sm btn-outline-warning" id="rjPostAllBtn">
                                 <i class="ph ph-play-circle me-1"></i>Post All Due
                             </button>

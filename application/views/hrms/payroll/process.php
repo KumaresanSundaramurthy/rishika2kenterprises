@@ -10,10 +10,7 @@ $existingStatus = $ExistingPayroll->PayrollStatus ?? '';
     <?php $this->load->view('common/menu_view'); ?>
     <div class="layout-page">
       <div class="content-wrapper apex-content">
-        <?php $this->load->view('common/apex/page_header', [
-          'pageTitle'       => 'Process Payroll',
-          'pageDescription' => 'Calculate &amp; finalize monthly salaries',
-        ]); ?>
+        <?php $this->load->view('common/apex/page_header'); ?>
         <div class="container-xxl flex-grow-1 container-p-y">
 
           <div class="d-flex justify-content-end mb-3">

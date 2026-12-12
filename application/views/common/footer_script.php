@@ -117,7 +117,22 @@ const decimalPlaces   = 2;
 }());
 
 $(function() {
-	'use strict'
+	'use strict';
+
+    /* Subscription reminder modal — show once per login+org session.
+       Composite value OrgUID|SessionToken: 1 key, never accumulates,
+       handles org switching correctly. */
+    <?php if (!empty($SubscriptionModalType)): ?>
+    (function () {
+        var _orgUID    = (JwtData && JwtData.Org)  ? (JwtData.Org.OrgUID          || '') : '';
+        var _sessToken = (JwtData && JwtData.User) ? (JwtData.User.SessionToken || '') : '';
+        var _expected  = _orgUID + '|' + _sessToken;
+        if (_expected !== '|' && sessionStorage.getItem('sub_modal_shown') !== _expected) {
+            $('#subReminderModal').modal('show');
+            sessionStorage.setItem('sub_modal_shown', _expected);
+        }
+    }());
+    <?php endif; ?>
 
     // Bootstrap tooltips — init all [data-bs-toggle="tooltip"] elements on page
     $('[data-bs-toggle="tooltip"]').each(function () {

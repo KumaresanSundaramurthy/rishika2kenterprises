@@ -1,4 +1,4 @@
-﻿// ── Sales Orders list — module-specific JS ───────────────────────────────────
+// ── Sales Orders list — module-specific JS ───────────────────────────────────
 // Shared utilities (debounce, initTooltips) are in common.js
 // Date helpers (formatDateDisplay) are in /js/common/datefilter.js
 

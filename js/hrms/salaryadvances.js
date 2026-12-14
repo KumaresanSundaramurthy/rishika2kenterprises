@@ -1,4 +1,4 @@
-﻿/* global $, global_services_url, JwtData, JwtToken, RowLimit, currencySymbol, decimalPlaces, ajaxLoading, _transFormDateFormat, showToastNotification, t, Swal, flatpickr */
+/* global $, global_services_url, JwtData, JwtToken, RowLimit, currencySymbol, decimalPlaces, ajaxLoading, _transFormDateFormat, showToastNotification, t, Swal, flatpickr */
 'use strict';
 (function () {
 

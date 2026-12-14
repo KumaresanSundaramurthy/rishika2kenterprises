@@ -1,4 +1,4 @@
-﻿// Packing Lists module JS
+// Packing Lists module JS
 // Shared utilities (debounce, initTooltips, generatePagination, timeAgo) are in common/core files
 
 var _plReqSeq = 0;

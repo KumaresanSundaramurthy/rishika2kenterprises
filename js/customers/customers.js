@@ -1,4 +1,4 @@
-﻿// ── Select-all (Pattern 3) state ──────────────────────────────────────────
+// ── Select-all (Pattern 3) state ──────────────────────────────────────────
 var _custSelectAllMode = false;
 var _custTotalRecords  = 0;
 var _custPageCount     = 0;

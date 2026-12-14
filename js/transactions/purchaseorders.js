@@ -1,4 +1,4 @@
-﻿// ── Purchase Orders list — module-specific JS ─────────────────────────────────
+// ── Purchase Orders list — module-specific JS ─────────────────────────────────
 
 var _poSelectAllMode = false;
 var _poTotalRecords  = 0;

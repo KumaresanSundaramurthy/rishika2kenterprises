@@ -1,4 +1,4 @@
-﻿/* ── Services helpers ─────────────────────────────────────────────────────
+/* ── Services helpers ─────────────────────────────────────────────────────
    Every call goes straight to the services API (api/storage); the Authorization header is added by the
    global AJAX prefilter. The list rows and pagination are built here (formerly storage/list/storage_list.php). */
 

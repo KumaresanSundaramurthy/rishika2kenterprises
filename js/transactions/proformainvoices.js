@@ -1,4 +1,4 @@
-﻿// ── Pro Forma Invoices list — module-specific JS ──────────────────────────────
+// ── Pro Forma Invoices list — module-specific JS ──────────────────────────────
 // Shared utilities (debounce, initTooltips, generatePagination, timeAgo) are in common/core files
 
 // ── Select-all (Pattern 3) state ────────────────────────────────────────────

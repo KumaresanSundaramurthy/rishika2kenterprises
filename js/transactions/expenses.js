@@ -1,4 +1,4 @@
-﻿// ── Expenses list — module-specific JS ────────────────────────────────────────
+// ── Expenses list — module-specific JS ────────────────────────────────────────
 // Shared utilities (debounce, initTooltips, ajaxLoading) are in common.js
 
 // ── Select-all (Pattern 3) state ────────────────────────────────────────────

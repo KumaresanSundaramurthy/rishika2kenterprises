@@ -1,5 +1,9 @@
 {
     "editor.wordWrap": "on",
     "notebook.output.wordWrap": true,
-    "chat.editor.wordWrap": "on"
+    "chat.editor.wordWrap": "on",
+    "files.encoding": "utf8",
+    "[php]": { "files.encoding": "utf8" },
+    "[javascript]": { "files.encoding": "utf8" },
+    "[css]": { "files.encoding": "utf8" }
 }

@@ -1,4 +1,4 @@
-﻿/* global $, Swal, flatpickr, CsrfName, CsrfToken, _todoMyUID, _todoInitStats, _todoShowStats, ajaxLoading, showTabSpinner, showToastNotification, global_base_url, global_services_url, JwtData, RowLimit, baseRefreshPageFunc */
+/* global $, Swal, flatpickr, CsrfName, CsrfToken, _todoMyUID, _todoInitStats, _todoShowStats, ajaxLoading, showTabSpinner, showToastNotification, global_base_url, global_services_url, JwtData, RowLimit, baseRefreshPageFunc */
 (function () {
     'use strict';
 

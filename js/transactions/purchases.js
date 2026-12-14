@@ -1,4 +1,4 @@
-﻿// ── Purchases list — module-specific JS ──────────────────────────────────────
+// ── Purchases list — module-specific JS ──────────────────────────────────────
 
 var _purchSelectAllMode = false;
 var _purchTotalRecords  = 0;

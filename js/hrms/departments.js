@@ -1,4 +1,4 @@
-﻿/* global $, global_services_url, JwtData, JwtToken, RowLimit, ajaxLoading, showToastNotification, t, Swal */
+/* global $, global_services_url, JwtData, JwtToken, RowLimit, ajaxLoading, showToastNotification, t, Swal */
 'use strict';
 (function () {
 

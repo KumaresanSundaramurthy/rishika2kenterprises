@@ -1,4 +1,4 @@
-﻿// ── Purchase Returns list — module-specific JS ────────────────────────────────
+// ── Purchase Returns list — module-specific JS ────────────────────────────────
 
 var _prSelectAllMode = false;
 var _prTotalRecords  = 0;

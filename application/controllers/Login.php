@@ -80,9 +80,7 @@ class Login extends CI_Controller {
                 return;
             }
 
-            $isHttps     = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
-            $refreshName = getenv('JWT_REFRESH_COOKIE_NAME') ?: 'r2k_refresh';
-            $sessionTtl  = (int)(getenv('LOGIN_EXPIRE_SECS') ?: 43200);
+            $isHttps = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
 
             /* JWT cookie — set from JSON body so a services/CI3 cookie-name mismatch never breaks login. */
             if (!empty($resp->token)) {
@@ -93,25 +91,6 @@ class Login extends CI_Controller {
                     'samesite' => 'Lax',
                     'secure'   => $isHttps,
                 ]);
-            }
-
-            /* Refresh cookie — extract value from the services Set-Cookie headers. */
-            $headerSection = explode("\r\n\r\n", $rawBody, 2)[0] ?? '';
-            foreach (explode("\r\n", $headerSection) as $hdr) {
-                if (stripos($hdr, 'Set-Cookie:') !== 0) continue;
-                $parts = array_map('trim', explode(';', trim(substr($hdr, strlen('Set-Cookie:')))));
-                if (empty($parts[0])) continue;
-                $eqPos = strpos($parts[0], '=');
-                if ($eqPos === false) continue;
-                if (trim(substr($parts[0], 0, $eqPos)) !== $refreshName) continue;
-                setcookie($refreshName, substr($parts[0], $eqPos + 1), [
-                    'expires'  => time() + $sessionTtl,
-                    'path'     => '/',
-                    'httponly' => true,
-                    'samesite' => 'Lax',
-                    'secure'   => $isHttps,
-                ]);
-                break;
             }
 
             /* Trigger services to populate user-scoped menu/permission caches in Redis. */
@@ -135,7 +114,7 @@ class Login extends CI_Controller {
             if (in_array($nextStep, ['SUBSCRIBE', 'ONBOARDING'])) {
                 redirect('subscribe', 'refresh');
             } elseif ($nextStep === 'RENEW') {
-                redirect('subscription/renew?sid=' . ($resp->renewToken ?? ''), 'refresh');
+                redirect('subscription/renew?reason=expired', 'refresh');
             } elseif (!empty($intendedUrl) && !in_array(explode('/', $intendedUrl)[0], $_paymentPages)) {
                 redirect($intendedUrl, 'refresh');
             } else {
@@ -384,9 +363,7 @@ class Login extends CI_Controller {
                 return;
             }
 
-            $isHttps     = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
-            $refreshName = getenv('JWT_REFRESH_COOKIE_NAME') ?: 'r2k_refresh';
-            $sessionTtl  = (int)(getenv('LOGIN_EXPIRE_SECS') ?: 43200);
+            $isHttps = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
 
             if (!empty($resp->token)) {
                 setcookie(getenv('JWT_COOKIE_NAME'), $resp->token, [
@@ -396,24 +373,6 @@ class Login extends CI_Controller {
                     'samesite' => 'Lax',
                     'secure'   => $isHttps,
                 ]);
-            }
-
-            $headerSection = explode("\r\n\r\n", $rawBody, 2)[0] ?? '';
-            foreach (explode("\r\n", $headerSection) as $hdr) {
-                if (stripos($hdr, 'Set-Cookie:') !== 0) continue;
-                $parts = array_map('trim', explode(';', trim(substr($hdr, strlen('Set-Cookie:')))));
-                if (empty($parts[0])) continue;
-                $eqPos = strpos($parts[0], '=');
-                if ($eqPos === false) continue;
-                if (trim(substr($parts[0], 0, $eqPos)) !== $refreshName) continue;
-                setcookie($refreshName, substr($parts[0], $eqPos + 1), [
-                    'expires'  => time() + $sessionTtl,
-                    'path'     => '/',
-                    'httponly' => true,
-                    'samesite' => 'Lax',
-                    'secure'   => $isHttps,
-                ]);
-                break;
             }
 
             if (!empty($resp->token)) {
@@ -429,7 +388,7 @@ class Login extends CI_Controller {
             if (in_array($nextStep, ['SUBSCRIBE', 'ONBOARDING'])) {
                 $redirectUrl = site_url('subscribe');
             } elseif ($nextStep === 'RENEW') {
-                $redirectUrl = site_url('subscription/renew?sid=' . ($resp->renewToken ?? ''));
+                $redirectUrl = site_url('subscription/renew?reason=expired');
             } elseif (!empty($intendedUrl) && !in_array(explode('/', $intendedUrl)[0], $_paymentPages)) {
                 $redirectUrl = site_url($intendedUrl);
             }
@@ -472,7 +431,6 @@ class Login extends CI_Controller {
             services_post('api/auth/logout', [], ['Authorization: Bearer ' . $jwtToken], 5);
         }
         delete_cookie(getenv('JWT_COOKIE_NAME'));
-        delete_cookie(getenv('JWT_REFRESH_COOKIE_NAME') ?: 'r2k_refresh');
         $this->session->sess_destroy();
         redirect('login', 'refresh');
     }

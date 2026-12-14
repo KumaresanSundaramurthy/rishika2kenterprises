@@ -125,14 +125,10 @@ class Login_model extends CI_Model {
 
         $this->EndReturnData = new stdClass();
         $sessionExpiry = (int)(getenv('LOGIN_EXPIRE_SECS') ?: 7200);
-        $jwtExpiry     = (int)(getenv('JWT_TTL_SECS')      ?: 1800);
         try {
 
             $RedisKey = generate_uuid4() . '-' . $UserData->UserUID;
 
-            // GenSettings and ProdSettings are kept in the main JWT payload.
-            // Both are accessible as $JwtData->GenSettings and $JwtData->ProdSettings on every request.
-            // No separate Redis cache needed for either.
             unset($jwtPayload->JWTData['UserMainModule']);
             unset($jwtPayload->JWTData['UserSubModule']);
             unset($jwtPayload->JWTData['ModuleInfo']);
@@ -144,31 +140,10 @@ class Login_model extends CI_Model {
                 'iss' => getenv('HTTP_HOST'),
                 'iat' => time(),
                 'nbf' => time(),
-                'exp' => time() + $jwtExpiry,
+                'exp' => time() + $sessionExpiry,
             ], getenv('JWT_KEY'), 'HS256');
 
-            set_cookie(getenv('JWT_COOKIE_NAME'), $jwtEncoded, $jwtExpiry);
-
-            /* Refresh token — long-lived, HttpOnly, used to reissue short JWTs without re-login. */
-            $jti            = bin2hex(random_bytes(16));
-            $refreshEncoded = JWT::encode([
-                'type'    => 'refresh',
-                'key'     => $RedisKey,
-                'orgUID'  => (int)($UserData->UserOrgUID ?? 0),
-                'userUID' => (int)($UserData->UserUID    ?? 0),
-                'jti'     => $jti,
-                'iss'     => getenv('HTTP_HOST'),
-                'iat'     => time(),
-                'nbf'     => time(),
-                'exp'     => time() + $sessionExpiry,
-            ], getenv('JWT_KEY'), 'HS256');
-
-            $refreshCookieName = getenv('JWT_REFRESH_COOKIE_NAME') ?: 'r2k_refresh';
-            set_cookie($refreshCookieName, $refreshEncoded, $sessionExpiry);
-
-            /* Store jti in Upstash — deleting this key instantly revokes all refresh tokens for this user. */
-            $sessKey = $this->redisservice->envKey('rt-sess-' . (int)($UserData->UserUID ?? 0));
-            $this->upstashservice->set($sessKey, ['jti' => $jti], $sessionExpiry);
+            set_cookie(getenv('JWT_COOKIE_NAME'), $jwtEncoded, $sessionExpiry);
 
             $this->EndReturnData->Error = FALSE;
             $this->EndReturnData->Message = 'Success';

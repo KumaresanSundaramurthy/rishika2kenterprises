@@ -12,7 +12,7 @@ class Middleware {
 		$Controller = trim($CI->router->fetch_class());  //Controller name
 		$Method     = trim($CI->router->fetch_method());  //Method name
 
-		$ExcludeController = array("website", "login", "receipt", "launch", "doc", "signup", "subscriptionrenew", "razorpay", "pay");
+		$ExcludeController = array("website", "login", "receipt", "launch", "doc", "signup", "razorpay", "pay");
 	    
 		if(in_array($Controller, $ExcludeController)) {
 			return;
@@ -41,12 +41,6 @@ class Middleware {
 			$CI->session->set_flashdata('warning', 'Your session has expired. Please sign in to continue.');
 			redirect('login', 'refresh');
         }
-
-		/* Billing/signup payment pages: allow up to 24 h of JWT clock skew so
-		   mid-payment expiry never interrupts an in-flight payment. */
-		if (in_array($Controller, ['billingcheckout', 'signuppayment'])) {
-			\Firebase\JWT\JWT::$leeway = 86400;
-		}
 
 		try {
 
@@ -82,9 +76,10 @@ class Middleware {
 
 				} else {
 
-					$CI->pageData['JwtData'] = $RedisData->Value;
-					$CI->pageData['JwtToken'] = $JwtEncoded;
+					$CI->pageData['JwtData']    = $RedisData->Value;
+					$CI->pageData['JwtToken']   = $JwtEncoded;
 					$CI->pageData['JwtUserKey'] = $JwtData->key;
+					$CI->pageData['JwtExp']     = (int)($JwtData->exp ?? 0);
 
 					// ── Layer 1: permissions dirty check — rebuild menus on navigation ──
 					/* On every non-AJAX page load: compare the role-perms-dirty-{roleUID} Redis
@@ -177,6 +172,24 @@ class Middleware {
 						$isExpired  = ($endDateTs > 0 && time() > $graceEndTs)
 									|| in_array($sub->Status ?? '', ['Expired', 'Cancelled', 'Suspended']);
 
+						/* Stale Redis guard: Redis says Active but JWT subEnd has already passed.
+						   The session was not invalidated when the subscription expired mid-session.
+						   Delete the session key now — user re-logs in and gets a fresh expired session. */
+						$_jwtSubEnd = (int)($JwtData->subEnd ?? 0);
+						if (!$isExpired && $_jwtSubEnd > 0 && time() >= $_jwtSubEnd) {
+							$CI->redisservice->deleteCache($JwtData->key);
+							if ($CI->input->is_ajax_request()) {
+								$CI->output
+									->set_status_header(401)
+									->set_content_type('application/json', 'utf-8')
+									->set_output(json_encode(['Error' => true, 'SessionExpired' => true, 'Message' => 'Your session has expired. Please sign in to continue.']))
+									->_display();
+								exit;
+							}
+							$CI->session->set_flashdata('warning', 'Your subscription has expired. Please sign in to continue.');
+							redirect('login', 'refresh');
+						}
+
 						/* Compute grace days remaining once — reused by both the modal and the banner. */
 						$_todayMidnight    = strtotime(date('Y-m-d'));
 						$_graceEndMidnight = strtotime(date('Y-m-d', $graceEndTs));
@@ -220,18 +233,12 @@ class Middleware {
 										'Error'               => true,
 										'SubscriptionExpired' => true,
 										'Message'             => 'Your subscription has expired. Please renew your plan to continue.',
+										'RenewUrl'            => base_url('subscription/renew?reason=expired'),
 									]))
 									->_display();
 								exit;
 							}
-							/* Generate a renewal token so the renew page can identify the org */
-							$_rToken = bin2hex(random_bytes(16));
-							$CI->redisservice->setCache(
-								$CI->redisservice->envKey('rnt_' . $_rToken),
-								['orgUID' => (int)($CI->pageData['JwtData']->Org->OrgUID ?? 0), 'createdAt' => time()],
-								604800
-							);
-							redirect('subscription/renew?sid=' . $_rToken, 'refresh');
+							redirect('subscription/renew?reason=expired', 'refresh');
 						}
 					}
 
@@ -281,7 +288,7 @@ class Middleware {
 					// ── Module access check — block URLs not in user's active plan ──────
 					$_currentCtrl = strtolower($CI->router->fetch_class());
 					$_sysControllers = [
-						'dashboard', 'settings', 'subscription', 'organisation',
+						'dashboard', 'settings', 'subscription', 'subscriptionrenew', 'organisation',
 						'globally', 'auth', 'setpassword', 'onboarding',
 						'signuppayment', 'billingcheckout', 'razorpay', 'users', 'roles',
 						'packinglists', 'transactions', 'profile',
@@ -366,23 +373,41 @@ class Middleware {
 
 		} catch(\Firebase\JWT\ExpiredException $e) {
 
-			if ($CI->input->is_ajax_request()) {
-				/* Tell JS the token expired so the prefilter can silently refresh and retry. */
-				$CI->output->set_status_header(401)->set_content_type('application/json', 'utf-8')
-					->set_output(json_encode(['Error' => true, 'tokenExpired' => true, 'Message' => 'Your session token has expired. Please refresh.']))->_display();
-				exit;
+			/* Decode the expired payload (no signature check needed — only used for routing). */
+			$_subEnd        = 0;
+			$_expiredRedisKey = null;
+			$_parts = explode('.', $JwtEncoded ?? '');
+			if (count($_parts) === 3) {
+				$_b64 = strtr($_parts[1], '-_', '+/');
+				$_pad = strlen($_b64) % 4;
+				if ($_pad > 0) $_b64 .= str_repeat('=', 4 - $_pad);
+				$_expiredPayload = json_decode(base64_decode($_b64));
+				$_subEnd         = (int)($_expiredPayload->subEnd ?? 0);
+				$_expiredRedisKey = $_expiredPayload->key ?? null;
 			}
-			/* For page navigation: attempt a silent token refresh before sending the user to login. */
-			$refreshCookieName = getenv('JWT_REFRESH_COOKIE_NAME') ?: 'r2k_refresh';
-			$refreshToken = get_cookie($refreshCookieName);
-			if ($refreshToken) {
-				$newToken = $this->_doTokenRefresh($refreshToken);
-				if ($newToken) {
-					/* Re-populate menu/permission caches so they share the same TTL as the session. */
-					services_post('api/auth/refresh', [], ['Authorization: Bearer ' . $newToken], 5);
-					set_cookie(getenv('JWT_COOKIE_NAME'), $newToken, (int)(getenv('JWT_TTL_SECS') ?: 1800));
-					redirect($CI->uri->uri_string(), 'refresh');
+
+			log_message('debug', '[JWT-EXPIRED] subEnd=' . $_subEnd . ' time=' . time() . ' diff=' . ($_subEnd - time()) . ' redisKey=' . ($_expiredRedisKey ?? 'null'));
+
+			/* JWT was clamped to the subscription grace-end and has since expired.
+			   Send the user to login — they will get a fresh 2 h JWT and be redirected to renewal. */
+			if ($_subEnd > 0 && time() >= $_subEnd) {
+				if ($CI->input->is_ajax_request()) {
+					$CI->output->set_status_header(401)->set_content_type('application/json', 'utf-8')
+						->set_output(json_encode([
+							'Error'          => true,
+							'SessionExpired' => true,
+							'Message'        => 'Your session has expired. Please sign in to continue.',
+						]))->_display();
+					exit;
 				}
+				$CI->session->set_flashdata('warning', 'Your session has expired. Please sign in to continue.');
+				redirect('login', 'refresh');
+			}
+
+			if ($CI->input->is_ajax_request()) {
+				$CI->output->set_status_header(401)->set_content_type('application/json', 'utf-8')
+					->set_output(json_encode(['Error' => true, 'SessionExpired' => true, 'Message' => 'Your session has expired. Please sign in to continue.']))->_display();
+				exit;
 			}
 			$CI->session->set_flashdata('warning', 'Your session has expired. Please sign in to continue.');
 			redirect('login', 'refresh');
@@ -410,60 +435,4 @@ class Middleware {
         }
 
 	}
-	/* Calls the services refresh endpoint server-side, forwards the rotated refresh cookie,
-	   and returns the new JWT string, or null if the refresh fails. */
-	private function _doTokenRefresh(string $refreshToken): ?string {
-		$servicesBase = rtrim(getenv('SERVICES_BASE_URL') ?: '', '/');
-		if (!$servicesBase) return null;
-
-		$refreshCookieName = getenv('JWT_REFRESH_COOKIE_NAME') ?: 'r2k_refresh';
-		$ch = curl_init($servicesBase . '/api/auth/login/refresh');
-		curl_setopt_array($ch, [
-			CURLOPT_POST           => true,
-			CURLOPT_POSTFIELDS     => '',
-			CURLOPT_RETURNTRANSFER => true,
-			CURLOPT_TIMEOUT        => 5,
-			CURLOPT_HTTPHEADER     => ['Content-Type: application/json'],
-			CURLOPT_COOKIE         => $refreshCookieName . '=' . urlencode($refreshToken),
-			CURLOPT_HEADER         => true,
-		]);
-		$raw      = curl_exec($ch);
-		$httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-		$hdrSize  = curl_getinfo($ch, CURLINFO_HEADER_SIZE);
-		curl_close($ch);
-
-		if ($httpCode !== 200 || !$raw) return null;
-
-		$body = substr($raw, $hdrSize);
-		$data = json_decode($body, true);
-		if (empty($data['ok']) || empty($data['token'])) return null;
-
-		/* Re-set the rotated refresh cookie with env-correct Secure flag
-		   (services sets Secure=true; that is silently dropped on HTTP). */
-		$isHttps = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
-		foreach (explode("\r\n", substr($raw, 0, $hdrSize)) as $header) {
-			if (stripos($header, 'Set-Cookie:') !== 0) continue;
-			$parts = array_map('trim', explode(';', trim(substr($header, strlen('Set-Cookie:')))));
-			if (empty($parts[0])) continue;
-			$eqPos = strpos($parts[0], '=');
-			if ($eqPos === false) continue;
-			$cName  = trim(substr($parts[0], 0, $eqPos));
-			$cValue = substr($parts[0], $eqPos + 1);
-			if ($cName !== $refreshCookieName) continue;
-			$maxAge = 0;
-			foreach (array_slice($parts, 1) as $attr) {
-				if (stripos($attr, 'max-age=') === 0) $maxAge = (int)substr($attr, 8);
-			}
-			setcookie($cName, $cValue, [
-				'expires'  => $maxAge > 0 ? time() + $maxAge : 0,
-				'path'     => '/',
-				'httponly' => true,
-				'samesite' => 'Lax',
-				'secure'   => $isHttps,
-			]);
-		}
-
-		return $data['token'];
-	}
-
 }

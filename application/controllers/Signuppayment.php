@@ -57,14 +57,37 @@ class Signuppayment extends CI_Controller {
 
         $this->load->view('login/header', ['pageTitle' => $pageTitle]);
         $this->load->view('signup/subscribe', [
-            'jwtData'  => $jwtData,
-            'jwtToken' => $this->pageData['JwtToken'] ?? '',
-            'sub'      => $sub,
-            'flow'     => $flow,
-            'orgName'  => $jwtData->Org->OrgName ?? '',
-            'orgEmail' => $jwtData->User->EmailAddress ?? '',
+            'jwtData'          => $jwtData,
+            'jwtToken'         => $this->pageData['JwtToken'] ?? '',
+            'sub'              => $sub,
+            'flow'             => $flow,
+            'orgName'          => $jwtData->Org->OrgName ?? '',
+            'orgEmail'         => $jwtData->User->EmailAddress ?? '',
+            'sessionExpiresAt' => (int)($this->pageData['JwtExp'] ?? 0),
         ]);
         $this->load->view('login/footer');
+    }
+
+    /* ── Post-plan JWT upgrade ────────────────────────────────────────── */
+
+    /**
+     * Called after a free plan is activated during signup.
+     * Exchanges the 2h signup JWT for a full 12h session and redirects to onboarding.
+     */
+    public function done(): void {
+        $jwtData    = $this->pageData['JwtData']    ?? null;
+        $sessionKey = $this->pageData['JwtUserKey'] ?? '';
+        if (!$jwtData || !$sessionKey) {
+            redirect('login', 'refresh');
+            return;
+        }
+        $resp = services_post('api/billing/reissueJwt', ['sessionKey' => $sessionKey], services_server_headers());
+        if ($resp && empty($resp->Error) && !empty($resp->token)) {
+            $ttl = max(60, (int)($resp->ttlSeconds ?? 7200));
+            set_cookie(getenv('JWT_COOKIE_NAME'), $resp->token, $ttl);
+        }
+        $isOnboarded = !empty($jwtData->Org->IsOnboardingComplete);
+        redirect($isOnboarded ? 'dashboard' : 'onboarding', 'refresh');
     }
 
 }

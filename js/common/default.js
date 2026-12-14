@@ -264,22 +264,58 @@ $(document).ready(function () {
         document.querySelectorAll('body > .tooltip.show').forEach(function (tip) { tip.remove(); });
     });
 
-    // Global 402 handler — subscription expired mid-session
+    // Global 401 handler — session expired mid-session
     $(document).ajaxError(function (event, xhr) {
-        if (xhr.status !== 402) return;
+        if (xhr.status !== 401) return;
+        var resp;
         try {
-            var resp = JSON.parse(xhr.responseText || '{}');
-            if (!resp.SubscriptionExpired) return;
+            resp = JSON.parse(xhr.responseText || '{}');
+            if (!resp.SessionExpired) return;
         } catch (e) { return; }
         ajaxLoading(0);
         Swal.fire({
             icon: 'warning',
-            title: 'Subscription Expired',
-            text: 'Your subscription has expired. Please renew your plan to continue.',
-            confirmButtonText: 'View Plans',
+            title: 'Session Expired',
+            html: 'Your session has expired due to inactivity.<br><br>Please sign in again to continue.',
+            confirmButtonText: 'Sign In',
             allowOutsideClick: false,
-        }).then(function () {
-            window.location.href = global_base_url + 'subscription/dashboard';
+            allowEscapeKey: false,
+            preConfirm: function () {
+                showUIBlock('Redirecting to login…');
+            },
+        }).then(function (result) {
+            if (!result.isConfirmed) return;
+            window.location.href = global_base_url + 'login';
+        });
+    });
+
+    // Global 402 handler — subscription expired mid-session
+    $(document).ajaxError(function (event, xhr) {
+        if (xhr.status !== 402) return;
+        var resp;
+        try {
+            resp = JSON.parse(xhr.responseText || '{}');
+            if (!resp.SubscriptionExpired) return;
+        } catch (e) { return; }
+        ajaxLoading(0);
+        /* RenewUrl comes from CI3 middleware (in-session expiry); SidToken from NestJS filter (JWT expiry). */
+        var renewUrl = resp.RenewUrl
+            || (resp.SidToken ? global_base_url + 'subscription/renew?sid=' + resp.SidToken : global_base_url + 'subscription/renew');
+        var _renewTarget = renewUrl;
+        Swal.fire({
+            icon: 'warning',
+            title: 'Subscription Expired',
+            html: 'Your organisation\'s subscription has ended.<br><br>To continue enjoying uninterrupted access to your business data and operations, please renew your plan.',
+            confirmButtonText: 'Renew Subscription',
+            allowOutsideClick: false,
+            allowEscapeKey: false,
+            preConfirm: function () {
+                showUIBlock('Redirecting to renewal page…');
+            },
+        }).then(function (result) {
+            if (!result.isConfirmed) return;
+            var sep = _renewTarget.indexOf('?') === -1 ? '?' : '&';
+            window.location.href = _renewTarget + sep + 'reason=expired';
         });
     });
 

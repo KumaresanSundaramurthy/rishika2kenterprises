@@ -1,421 +1,6 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
-<style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+<link rel="stylesheet" href="/assets/css/signup-flow.css">
 
-/* ── Root ─────────────────────────────────────────────────────────── */
-.sub-root {
-    min-height: 100vh;
-    background: #040b18;
-    font-family: 'Public Sans', sans-serif;
-    color: #e2e8f0;
-    display: flex;
-    flex-direction: column;
-}
-
-/* ── Top bar ──────────────────────────────────────────────────────── */
-.sub-topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1.1rem 2rem;
-    border-bottom: 1px solid rgba(105, 108, 255, 0.12);
-    background: rgba(4, 11, 24, 0.85);
-    backdrop-filter: blur(8px);
-    position: sticky;
-    top: 0;
-    z-index: 10;
-}
-
-.sub-logo {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-}
-.sub-logo img { height: 32px; width: auto; }
-.sub-logo span {
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: #e2e8f0;
-    letter-spacing: 0.02em;
-}
-
-.sub-org-pill {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    background: rgba(105, 108, 255, 0.1);
-    border: 1px solid rgba(105, 108, 255, 0.2);
-    border-radius: 100px;
-    padding: 0.35rem 0.85rem;
-    font-size:var(--r2k-text-78);
-    color: rgba(160, 165, 255, 0.9);
-}
-.sub-org-pill i { font-size:var(--r2k-text-85); }
-
-.sub-logout-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size:var(--r2k-text-78);
-    color: rgba(220, 100, 100, 0.75);
-    text-decoration: none;
-    border: 1px solid rgba(220, 100, 100, 0.25);
-    border-radius: 100px;
-    padding: 0.35rem 0.85rem;
-    transition: color 0.2s, border-color 0.2s, background 0.2s;
-}
-.sub-logout-link:hover {
-    color: rgba(240, 120, 120, 1);
-    border-color: rgba(220, 100, 100, 0.55);
-    background: rgba(220, 100, 100, 0.08);
-}
-
-/* ── Page body ────────────────────────────────────────────────────── */
-.sub-body {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 2.5rem 1.5rem 4rem;
-}
-
-.sub-heading-wrap {
-    text-align: center;
-    max-width: 540px;
-    margin-bottom: 2.75rem;
-}
-
-.sub-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    background: rgba(105, 108, 255, 0.12);
-    border: 1px solid rgba(105, 108, 255, 0.25);
-    color: rgba(140, 143, 255, 1);
-    font-size:var(--r2k-text-sm);
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 0.3rem 0.8rem;
-    border-radius: 100px;
-    margin-bottom: 1rem;
-}
-
-.sub-heading-wrap h1 {
-    font-size: 1.95rem;
-    font-weight: 800;
-    color: #f0f4f8;
-    line-height: 1.2;
-    margin-bottom: 0.6rem;
-    letter-spacing: -0.01em;
-}
-
-.sub-heading-wrap p {
-    font-size:var(--r2k-text-90);
-    color: rgba(160, 190, 215, 0.6);
-    line-height: 1.7;
-}
-
-/* ── Main layout ──────────────────────────────────────────────────── */
-.sub-layout {
-    display: grid;
-    grid-template-columns: 1fr 340px;
-    gap: 1.75rem;
-    width: 100%;
-    max-width: 980px;
-    align-items: start;
-}
-
-/* ── Plan cards ───────────────────────────────────────────────────── */
-.sub-plans-wrap h2 {
-    font-size:var(--r2k-text-75);
-    font-weight: 700;
-    color: rgba(160, 190, 215, 0.45);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 1rem;
-}
-
-.sub-plan-card {
-    background: rgba(14, 25, 48, 0.9);
-    border: 1px solid rgba(105, 108, 255, 0.14);
-    border-radius: 14px;
-    padding: 1.35rem 1.5rem;
-    margin-bottom: 0.85rem;
-    cursor: pointer;
-    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: start;
-    gap: 1.1rem;
-    position: relative;
-    overflow: hidden;
-}
-
-.sub-plan-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(105,108,255,0.04) 0%, transparent 60%);
-    opacity: 0;
-    transition: opacity 0.25s;
-    pointer-events: none;
-}
-
-.sub-plan-card:hover {
-    border-color: rgba(105, 108, 255, 0.35);
-    background: rgba(14, 25, 58, 0.95);
-}
-.sub-plan-card:hover::before { opacity: 1; }
-
-.sub-plan-card.selected {
-    border-color: rgba(105, 108, 255, 0.7);
-    background: rgba(14, 25, 58, 0.98);
-    box-shadow: 0 0 0 1px rgba(105,108,255,0.3), 0 8px 32px rgba(105,108,255,0.15);
-}
-.sub-plan-card.selected::before { opacity: 1; }
-
-/* Radio dot */
-.sub-plan-radio {
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    border: 2px solid rgba(105, 108, 255, 0.3);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    transition: border-color 0.2s;
-}
-.sub-plan-radio::after {
-    content: '';
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #696cff;
-    opacity: 0;
-    transition: opacity 0.2s;
-}
-.sub-plan-card.selected .sub-plan-radio {
-    border-color: #696cff;
-}
-.sub-plan-card.selected .sub-plan-radio::after { opacity: 1; }
-
-.sub-plan-info {}
-.sub-plan-name {
-    font-size: 1rem;
-    font-weight: 700;
-    color: #d4e4f7;
-    margin-bottom: 0.25rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.sub-plan-badge {
-    font-size:var(--r2k-text-65);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 0.2rem 0.55rem;
-    border-radius: 100px;
-    background: rgba(105, 108, 255, 0.15);
-    border: 1px solid rgba(105, 108, 255, 0.3);
-    color: #9a9dff;
-}
-.sub-plan-badge.free {
-    background: rgba(34, 197, 94, 0.12);
-    border-color: rgba(34, 197, 94, 0.3);
-    color: #4ade80;
-}
-
-.sub-plan-cycle {
-    font-size: 0.76rem;
-    color: rgba(160, 190, 215, 0.45);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-}
-
-.sub-plan-price-col { text-align: right; flex-shrink: 0; }
-.sub-plan-price {
-    font-size: 1.5rem;
-    font-weight: 800;
-    color: #f0f4f8;
-    line-height: 1;
-    letter-spacing: -0.02em;
-}
-.sub-plan-price sup {
-    font-size:var(--r2k-text-85);
-    font-weight: 600;
-    color: rgba(160, 190, 215, 0.65);
-    vertical-align: super;
-    letter-spacing: 0;
-}
-.sub-plan-price.free-price { color: #4ade80; font-size: 1.15rem; }
-.sub-plan-duration {
-    font-size:var(--r2k-text-sm);
-    color: rgba(160, 190, 215, 0.4);
-    margin-top: 0.2rem;
-}
-
-.sub-plan-features {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem 0.8rem;
-    margin-top: 0.55rem;
-}
-.sub-plan-features span {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    font-size:var(--r2k-text-sm);
-    color: rgba(160, 190, 215, 0.55);
-    letter-spacing: 0.02em;
-}
-.sub-plan-features span i { font-size:var(--r2k-text-82); color: rgba(105, 108, 255, 0.6); }
-
-/* ── Payment panel ────────────────────────────────────────────────── */
-.sub-pay-panel {
-    background: rgba(14, 25, 48, 0.92);
-    border: 1px solid rgba(105, 108, 255, 0.18);
-    border-radius: 16px;
-    padding: 1.75rem 1.5rem;
-    position: sticky;
-    top: 80px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.45);
-}
-
-.sub-pay-panel h2 {
-    font-size:var(--r2k-text-75);
-    font-weight: 700;
-    color: rgba(160, 190, 215, 0.45);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 1.25rem;
-}
-
-/* Selected plan summary */
-.sub-summary-plan {
-    background: rgba(105, 108, 255, 0.08);
-    border: 1px solid rgba(105, 108, 255, 0.18);
-    border-radius: 10px;
-    padding: 1rem 1.1rem;
-    margin-bottom: 1.5rem;
-}
-
-.sub-summary-name {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: #d4e4f7;
-    margin-bottom: 0.2rem;
-}
-
-.sub-summary-cycle {
-    font-size:var(--r2k-text-75);
-    color: rgba(160, 190, 215, 0.45);
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    margin-bottom: 0.9rem;
-}
-
-.sub-summary-amount {
-    display: flex;
-    align-items: baseline;
-    gap: 0.25rem;
-}
-.sub-summary-amount .currency { font-size: 1rem; color: rgba(105, 108, 255, 0.8); font-weight: 600; }
-.sub-summary-amount .amount   { font-size: 2.2rem; font-weight: 800; color: #f0f4f8; line-height: 1; letter-spacing: -0.03em; }
-.sub-summary-amount .period   { font-size:var(--r2k-text-md); color: rgba(160, 190, 215, 0.45); }
-
-/* Divider */
-.sub-divider {
-    border: none;
-    border-top: 1px solid rgba(105, 108, 255, 0.1);
-    margin: 1.25rem 0;
-}
-
-/* Trust row */
-.sub-trust-row {
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-    font-size:var(--r2k-text-75);
-    color: rgba(160, 190, 215, 0.4);
-    margin-bottom: 1.25rem;
-}
-.sub-trust-row i { font-size:var(--r2k-text-85); color: rgba(105, 108, 255, 0.5); }
-
-/* Pay button */
-.sub-pay-btn {
-    width: 100%;
-    padding: 0.9rem 1.5rem;
-    background: linear-gradient(135deg, #696cff 0%, #5254cc 100%);
-    border: none;
-    border-radius: 10px;
-    color: #fff;
-    font-size: 0.95rem;
-    font-weight: 700;
-    cursor: pointer;
-    font-family: inherit;
-    transition: all 0.2s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    letter-spacing: 0.01em;
-    box-shadow: 0 4px 24px rgba(105, 108, 255, 0.35);
-    margin-bottom: 0.85rem;
-}
-.sub-pay-btn:hover:not(:disabled) {
-    background: linear-gradient(135deg, #7b7fff 0%, #696cff 100%);
-    box-shadow: 0 6px 30px rgba(105, 108, 255, 0.5);
-    transform: translateY(-1px);
-}
-.sub-pay-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: none; }
-
-.sub-pay-btn.free-btn {
-    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
-    box-shadow: 0 4px 24px rgba(34, 197, 94, 0.3);
-}
-.sub-pay-btn.free-btn:hover:not(:disabled) {
-    background: linear-gradient(135deg, #34d870 0%, #22c55e 100%);
-    box-shadow: 0 6px 30px rgba(34, 197, 94, 0.45);
-}
-
-/* Alert */
-.sub-alert {
-    background: rgba(239, 68, 68, 0.1);
-    border: 1px solid rgba(239, 68, 68, 0.3);
-    border-radius: 8px;
-    color: rgba(252, 165, 165, 0.9);
-    font-size:var(--r2k-text-82);
-    padding: 0.65rem 0.85rem;
-    margin-bottom: 0.85rem;
-    display: none;
-    align-items: flex-start;
-    gap: 0.5rem;
-    line-height: 1.45;
-}
-.sub-alert.show { display: flex; }
-
-/* Spinner */
-.sub-spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.25); border-top-color: #fff; border-radius: 50%; animation: sub-spin 0.6s linear infinite; }
-@keyframes sub-spin { to { transform: rotate(360deg); } }
-
-/* ── Responsive ───────────────────────────────────────────────────── */
-@media (max-width: 760px) {
-    .sub-layout {
-        grid-template-columns: 1fr;
-    }
-    .sub-pay-panel {
-        position: static;
-        order: -1;
-    }
-    .sub-body { padding: 1.75rem 1rem 3rem; }
-    .sub-topbar { padding: 1rem 1.25rem; }
-    .sub-heading-wrap h1 { font-size: 1.55rem; }
-}
-</style>
 
 
 <div class="sub-root">
@@ -430,7 +15,18 @@
             <i class="ph ph-buildings"></i>
             <?php echo htmlspecialchars($orgName ?? ''); ?>
         </div>
-        <a href="<?= site_url('logout') ?>" class="sub-logout-link"><i class="ph ph-sign-out"></i> Sign out</a>
+        <div class="sub-topbar-right">
+            <?php if (($sessionExpiresAt ?? 0) > 0): ?>
+            <div class="sub-session-timer" id="srSessionTimer">
+                <i class="ph ph-clock sub-timer-icon" id="srTimerIcon"></i>
+                <div class="sub-timer-body">
+                    <span class="sub-timer-label">Session expires in</span>
+                    <span class="sub-timer-count" id="srTimerDisplay">--:--:--</span>
+                </div>
+            </div>
+            <?php endif; ?>
+            <a href="<?= site_url('logout') ?>" class="sub-logout-link"><i class="ph ph-sign-out"></i> Sign out</a>
+        </div>
     </div>
 
     <!-- Body -->
@@ -531,8 +127,15 @@
 
 <script>
 (function () {
+    /* Prevent browser from restoring scroll position on page reload when ?plan= is in the URL.
+       Must run synchronously (before any callbacks) so it fires before browser scroll restoration. */
+    if (window.location.search.indexOf('plan=') !== -1 && 'scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+    }
+
     var JwtToken            = '<?php echo htmlspecialchars($jwtToken ?? '', ENT_QUOTES); ?>';
     var global_services_url = '<?php echo rtrim(getenv('SERVICES_PUBLIC_URL') ?: getenv('SERVICES_BASE_URL') ?: '', '/') . '/'; ?>';
+    var _subFlow       = '<?php echo $flow ?? ''; ?>';
     var _sectorPlanUID = <?php echo (int)($sub->SectorPlanUID ?? 0); ?>;
     var _planPrice     = <?php echo (float)($sub->Price ?? 0); ?>;
     var _orgName       = <?php echo json_encode($orgName); ?>;
@@ -637,7 +240,10 @@
                 /* Tell the global ajaxStop handler (default.js) not to hide the overlay. */
                 window._r2kRedirecting = true;
                 showUIBlock('Plan activated! Taking you to your dashboard…');
-                window.location.href = data.Redirect || '<?= site_url("dashboard") ?>';
+                /* Signup flow: upgrade the 2h JWT to 12h before entering the app. */
+                window.location.href = (_subFlow === 'signup')
+                    ? '<?= site_url("signuppayment/done") ?>'
+                    : (data.Redirect || '<?= site_url("dashboard") ?>');
             },
             error: function (jqXHR) {
                 var msg = (jqXHR.responseJSON && jqXHR.responseJSON.Message)
@@ -705,6 +311,15 @@
     }
 
     /**
+     * Read the `?plan=` query param from the current URL.
+     * @returns {number} sectorPlanUID or 0
+     */
+    function _planFromUrl() {
+        var params = new URLSearchParams(window.location.search);
+        return parseInt(params.get('plan') || '0', 10) || 0;
+    }
+
+    /**
      * @param {Array} plans
      * @returns {void}
      */
@@ -756,6 +371,20 @@
                 + '</div>';
         }
         $('#subPlansList').html(html || '<div style="color:#94a3b8;font-size:.85rem;padding:1rem 0;">No plans available. Please contact support.</div>');
+
+        /* If we returned from billing checkout via "Change Plan", scroll to the previously selected card. */
+        var scrollTo = _planFromUrl();
+        if (scrollTo > 0) {
+            var $target = $('.sub-plan-card[data-uid="' + scrollTo + '"]');
+            if ($target.length) {
+                /* Also visually select the card so the right plan is highlighted. */
+                subSelectPlan(scrollTo, $target[0]);
+                /* Wait for paint + any CSS transitions, then scroll. */
+                setTimeout(function () {
+                    $target[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 300);
+            }
+        }
     }
 
     /**
@@ -780,7 +409,60 @@
         });
     }
 
-    $(function () { _loadPlans(); });
+    /**
+     * Countdown timer for the JWT session.
+     * Transitions: teal → amber at 30 min → red at 10 min → expired + logout.
+     * @returns {void}
+     */
+    function _startSessionCountdown() {
+        var $timer   = $('#srSessionTimer');
+        var $display = $('#srTimerDisplay');
+        var $icon    = $('#srTimerIcon');
+        var _iv;
+
+        function _tick() {
+            var remaining = _sessionExpiresAt - Math.floor(Date.now() / 1000);
+
+            if (remaining <= 0) {
+                clearInterval(_iv);
+                $timer.removeClass('state-warn state-urgent').addClass('state-expired');
+                $icon.attr('class', 'ph ph-clock-countdown sub-timer-icon');
+                $display.text('Expired');
+                setTimeout(function () {
+                    showUIBlock('Session expired. Redirecting to login…');
+                    setTimeout(function () {
+                        window.location.href = '<?= base_url('logout') ?>';
+                    }, 1800);
+                }, 800);
+                return;
+            }
+
+            var h = Math.floor(remaining / 3600);
+            var m = Math.floor((remaining % 3600) / 60);
+            var s = remaining % 60;
+            $display.text(
+                (h > 0 ? String(h) + ':' : '') +
+                String(m).padStart(h > 0 ? 2 : 1, '0') + ':' +
+                String(s).padStart(2, '0')
+            );
+
+            if (remaining <= 600) {
+                $timer.removeClass('state-warn').addClass('state-urgent');
+            } else if (remaining <= 1800) {
+                $timer.removeClass('state-urgent').addClass('state-warn');
+            }
+        }
+
+        _tick();
+        _iv = setInterval(_tick, 1000);
+    }
+
+    var _sessionExpiresAt = <?php echo (int)($sessionExpiresAt ?? 0); ?>;
+
+    $(function () {
+        _loadPlans();
+        if (_sessionExpiresAt > 0) { _startSessionCountdown(); }
+    });
 }());
 </script>
 

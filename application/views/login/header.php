@@ -38,9 +38,6 @@
     <!-- Vendors CSS -->
     <link rel="stylesheet" href="/assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
 
-    <!-- Authentication Page CSS -->
-    <link rel="stylesheet" href="../assets/vendor/css/pages/page-auth.css" />
-
     <!-- Page CSS -->
 
     <!-- jQuery — loaded here so inline scripts in views have $ available -->

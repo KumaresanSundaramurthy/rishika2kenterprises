@@ -1,160 +1,9 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
-<style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+<link rel="stylesheet" href="/assets/css/signup-flow.css">
 
-.spay-root {
-    min-height: 100vh;
-    background: #040b18;
-    font-family: 'Public Sans', sans-serif;
-    color: #e2e8f0;
-    display: flex;
-    flex-direction: column;
-}
-
-/* ── Top bar ──────────────────────────────────────────────────────── */
-.spay-topbar {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 1.1rem 2rem;
-    border-bottom: 1px solid rgba(105, 108, 255, 0.12);
-    background: rgba(4, 11, 24, 0.85);
-    backdrop-filter: blur(8px);
-    position: sticky; top: 0; z-index: 10;
-}
-.spay-logo { display: flex; align-items: center; gap: 0.6rem; }
-.spay-logo img { height: 32px; width: auto; }
-.spay-logo span { font-size: 0.95rem; font-weight: 700; color: #e2e8f0; letter-spacing: 0.02em; }
-.spay-org-pill {
-    display: flex; align-items: center; gap: 0.5rem;
-    background: rgba(105, 108, 255, 0.1); border: 1px solid rgba(105, 108, 255, 0.2);
-    border-radius: 100px; padding: 0.35rem 0.85rem;
-    font-size:var(--r2k-text-78); color: rgba(160, 165, 255, 0.9);
-}
-.spay-org-pill i { font-size:var(--r2k-text-85); }
-.spay-logout-link {
-    display: inline-flex; align-items: center; gap: 0.4rem;
-    font-size:var(--r2k-text-78); color: rgba(220, 100, 100, 0.75); text-decoration: none;
-    border: 1px solid rgba(220, 100, 100, 0.25); border-radius: 100px; padding: 0.35rem 0.85rem;
-    transition: color 0.2s, border-color 0.2s, background 0.2s;
-}
-.spay-logout-link:hover { color: rgba(240,120,120,1); border-color: rgba(220,100,100,.55); background: rgba(220,100,100,.08); }
-
-/* ── Body ──────────────────────────────────────────────────────────── */
-.spay-body { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 3rem 1.5rem 5rem; }
-
-/* ── Card ──────────────────────────────────────────────────────────── */
-.spay-card {
-    width: 100%; max-width: 480px;
-    background: rgba(14, 25, 48, 0.95); border: 1px solid rgba(105, 108, 255, 0.2);
-    border-radius: 20px; padding: 2rem 2rem 1.75rem;
-    box-shadow: 0 24px 72px rgba(0, 0, 0, 0.55);
-}
-.spay-plan-header {
-    display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
-}
-.spay-change-link {
-    display: inline-flex; align-items: center; gap: 0.35rem;
-    flex-shrink: 0; margin-top: 0.1rem;
-    font-size:var(--r2k-text-75); font-weight: 600;
-    color: rgba(105, 108, 255, 0.85); text-decoration: none;
-    border: 1px solid rgba(105, 108, 255, 0.28); border-radius: 6px;
-    padding: 0.35rem 0.7rem; white-space: nowrap;
-    transition: color 0.2s, background 0.2s, border-color 0.2s;
-}
-.spay-change-link:hover { color: #8a8dff; background: rgba(105, 108, 255, 0.1); border-color: rgba(105, 108, 255, 0.5); }
-.spay-change-link i { font-size:var(--r2k-text-88); }
-
-.spay-eyebrow {
-    display: inline-flex; align-items: center; gap: 0.4rem;
-    font-size:var(--r2k-text-70); font-weight: 700; letter-spacing: 0.12em;
-    text-transform: uppercase; color: rgba(140, 143, 255, 0.9); margin-bottom: 0.65rem;
-}
-.spay-eyebrow i { font-size:var(--r2k-text-md); }
-.spay-card-title { font-size: 1.5rem; font-weight: 800; color: #f0f4f8; letter-spacing: -0.01em; margin-bottom: 0.3rem; }
-.spay-plan-meta { font-size:var(--r2k-text-md); color: rgba(160, 190, 215, 0.45); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 2rem; }
-
-/* ── Summary breakdown ─────────────────────────────────────────────── */
-.spay-summary {
-    background: rgba(105, 108, 255, 0.05); border: 1px solid rgba(105, 108, 255, 0.14);
-    border-radius: 12px; padding: 1.15rem 1.2rem; margin-bottom: 1.5rem;
-}
-.spay-row { display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0; }
-.spay-row-label { font-size:var(--r2k-text-85); color: rgba(160, 190, 215, 0.55); }
-.spay-row-value { font-size:var(--r2k-text-85); color: rgba(200, 220, 240, 0.85); font-variant-numeric: tabular-nums; }
-.spay-divider { border: none; border-top: 1px solid rgba(105, 108, 255, 0.12); margin: 0.6rem 0; }
-.spay-total-row { display: flex; justify-content: space-between; align-items: baseline; padding-top: 0.2rem; }
-.spay-total-label { font-size:var(--r2k-text-90); font-weight: 700; color: rgba(200, 220, 240, 0.85); }
-.spay-total-amount { font-size: 2rem; font-weight: 800; color: #f0f4f8; letter-spacing: -0.03em; line-height: 1; }
-.spay-total-amount sup { font-size: 1rem; font-weight: 600; color: rgba(160, 190, 215, 0.6); vertical-align: super; letter-spacing: 0; }
-
-/* ── Trust row ─────────────────────────────────────────────────────── */
-.spay-trust { display: flex; align-items: center; gap: 0.45rem; font-size:var(--r2k-text-75); color: rgba(160, 190, 215, 0.38); margin-bottom: 1.35rem; }
-.spay-trust i { font-size:var(--r2k-text-88); color: rgba(105, 108, 255, 0.5); }
-
-/* ── Pay button ────────────────────────────────────────────────────── */
-.spay-btn {
-    width: 100%; padding: 0.95rem 1.5rem;
-    background: linear-gradient(135deg, #696cff 0%, #5254cc 100%);
-    border: none; border-radius: 12px; color: #fff; font-size: 1rem; font-weight: 700;
-    cursor: pointer; font-family: inherit; transition: all 0.2s;
-    display: flex; align-items: center; justify-content: center; gap: 0.55rem;
-    letter-spacing: 0.01em; box-shadow: 0 6px 28px rgba(105, 108, 255, 0.38); margin-bottom: 1rem;
-}
-.spay-btn:hover:not(:disabled) { background: linear-gradient(135deg, #7b7fff 0%, #696cff 100%); box-shadow: 0 8px 36px rgba(105,108,255,.55); transform: translateY(-1px); }
-.spay-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: none; }
-
-/* ── Alert ─────────────────────────────────────────────────────────── */
-.spay-alert {
-    background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3);
-    border-radius: 8px; color: rgba(252, 165, 165, 0.9); font-size:var(--r2k-text-82);
-    padding: 0.7rem 0.9rem; margin-bottom: 1rem;
-    display: none; align-items: flex-start; gap: 0.5rem; line-height: 1.45;
-}
-.spay-alert.show { display: flex; }
-
-/* ── Success screen ────────────────────────────────────────────────── */
-.spay-success { display: none; flex-direction: column; align-items: center; text-align: center; padding: 1.5rem 0; }
-.spay-success.show { display: flex; }
-.spay-success-icon {
-    width: 60px; height: 60px; background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.3);
-    border-radius: 50%; display: flex; align-items: center; justify-content: center;
-    font-size: 1.75rem; color: #4ade80; margin-bottom: 1.1rem;
-}
-.spay-success-title { font-size: 1.2rem; font-weight: 800; color: #f0f4f8; margin-bottom: 0.4rem; }
-.spay-success-msg { font-size:var(--r2k-text-85); color: rgba(180, 200, 220, 0.6); line-height: 1.6; margin-bottom: 1.5rem; }
-.spay-continue-btn {
-    display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.75rem;
-    background: linear-gradient(135deg, #696cff 0%, #5254cc 100%);
-    border-radius: 10px; color: #fff; font-size:var(--r2k-text-90); font-weight: 700;
-    text-decoration: none; cursor: pointer; border: none; font-family: inherit; transition: all 0.2s;
-    box-shadow: 0 4px 20px rgba(105, 108, 255, 0.35);
-}
-.spay-continue-btn:hover { background: linear-gradient(135deg, #7b7fff 0%, #696cff 100%); transform: translateY(-1px); }
-
-/* ── Return later link ─────────────────────────────────────────────── */
-.spay-return-link {
-    display: block; text-align: center; font-size:var(--r2k-text-78);
-    color: rgba(160, 190, 215, 0.35); text-decoration: none; transition: color 0.2s;
-}
-.spay-return-link:hover { color: rgba(160, 190, 215, 0.7); }
-
-/* ── Nav links disabled during payment ────────────────────────────── */
-.spay-link-disabled { pointer-events: none !important; opacity: 0.3; cursor: not-allowed; }
-
-/* Spinner */
-.spay-spinner { display: inline-block; width: 18px; height: 18px; border: 2px solid rgba(255,255,255,0.25); border-top-color: #fff; border-radius: 50%; animation: spay-spin 0.6s linear infinite; flex-shrink: 0; }
-@keyframes spay-spin { to { transform: rotate(360deg); } }
-
-/* ── Responsive ────────────────────────────────────────────────────── */
-@media (max-width: 560px) {
-    .spay-topbar { padding: 1rem 1.25rem; }
-    .spay-body { padding: 2rem 1rem 4rem; }
-    .spay-card { padding: 1.5rem 1.25rem 1.35rem; }
-    .spay-card-title { font-size: 1.25rem; }
-    .spay-total-amount { font-size: 1.65rem; }
-}
-</style>
 
 <?php
+$sessionExpiresAt = (int)($sessionExpiresAt ?? 0);
 $_flowLabel = ['signup' => 'Account Activation', 'renewal' => 'Subscription Renewal', 'upgrade' => 'Plan Upgrade'];
 $_f         = $flow ?? 'signup';
 $_total     = (float)($totalPrice ?? 0);
@@ -180,7 +29,18 @@ $_backUrl   = htmlspecialchars($backUrl ?? '/subscribe', ENT_QUOTES, 'UTF-8');
             <i class="ph ph-buildings"></i>
             <?php echo htmlspecialchars($orgName ?? ''); ?>
         </div>
-        <a href="<?= site_url('logout') ?>" class="spay-logout-link"><i class="ph ph-sign-out"></i> Sign out</a>
+        <div class="spay-topbar-right">
+            <?php if ($sessionExpiresAt > 0): ?>
+            <div class="spay-session-timer" id="srSessionTimer">
+                <i class="ph ph-clock spay-timer-icon" id="srTimerIcon"></i>
+                <div class="spay-timer-body">
+                    <span class="spay-timer-label">Session expires in</span>
+                    <span class="spay-timer-count" id="srTimerDisplay">--:--:--</span>
+                </div>
+            </div>
+            <?php endif; ?>
+            <a href="<?= site_url('logout') ?>" class="spay-logout-link"><i class="ph ph-sign-out"></i> Sign out</a>
+        </div>
     </div>
 
     <!-- Body -->
@@ -387,7 +247,10 @@ $_backUrl   = htmlspecialchars($backUrl ?? '/subscribe', ENT_QUOTES, 'UTF-8');
                 }
                 showUIBlock('All done! Redirecting you to your workspace…');
                 window._r2kRedirecting = true;
-                window.location.href = data.Redirect || '<?= site_url("dashboard") ?>';
+                /* Redirect through billingcheckout/done so CI3 can re-issue a fresh JWT cookie.
+                   The old JWT was clamped to grace-end and is now expired; a direct dashboard
+                   redirect would loop the user back to the renew page. */
+                window.location.href = '<?= site_url("billingcheckout/done") ?>';
             },
             error: function (jqXHR) {
                 spaySetLoading(false);
@@ -400,6 +263,58 @@ $_backUrl   = htmlspecialchars($backUrl ?? '/subscribe', ENT_QUOTES, 'UTF-8');
             complete: function () { ajaxLoading(1); }
         });
     }
+
+    /**
+     * Countdown timer for the JWT session.
+     * Transitions: teal → amber at 30 min → red at 10 min → expired + logout.
+     * @returns {void}
+     */
+    function _startSessionCountdown() {
+        var $timer   = $('#srSessionTimer');
+        var $display = $('#srTimerDisplay');
+        var $icon    = $('#srTimerIcon');
+        var _iv;
+
+        function _tick() {
+            var remaining = _sessionExpiresAt - Math.floor(Date.now() / 1000);
+
+            if (remaining <= 0) {
+                clearInterval(_iv);
+                $timer.removeClass('state-warn state-urgent').addClass('state-expired');
+                $icon.attr('class', 'ph ph-clock-countdown spay-timer-icon');
+                $display.text('Expired');
+                setTimeout(function () {
+                    showUIBlock('Session expired. Redirecting to login…');
+                    setTimeout(function () {
+                        window.location.href = '<?= base_url('logout') ?>';
+                    }, 1800);
+                }, 800);
+                return;
+            }
+
+            var h = Math.floor(remaining / 3600);
+            var m = Math.floor((remaining % 3600) / 60);
+            var s = remaining % 60;
+            $display.text(
+                (h > 0 ? String(h) + ':' : '') +
+                String(m).padStart(h > 0 ? 2 : 1, '0') + ':' +
+                String(s).padStart(2, '0')
+            );
+
+            if (remaining <= 600) {
+                $timer.removeClass('state-warn').addClass('state-urgent');
+            } else if (remaining <= 1800) {
+                $timer.removeClass('state-urgent').addClass('state-warn');
+            }
+        }
+
+        _tick();
+        _iv = setInterval(_tick, 1000);
+    }
+
+    var _sessionExpiresAt = <?php echo $sessionExpiresAt; ?>;
+    if (_sessionExpiresAt > 0) { _startSessionCountdown(); }
+
 }());
 </script>
 

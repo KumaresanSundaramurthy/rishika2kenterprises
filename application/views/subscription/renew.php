@@ -1,6 +1,7 @@
-<?php defined('BASEPATH') OR exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') OR exit('No direct script access allowed');
 
-$orgName        = htmlspecialchars($org->Name ?? 'Your Organisation', ENT_QUOTES, 'UTF-8');
+$orgName          = htmlspecialchars($org->Name ?? 'Your Organisation', ENT_QUOTES, 'UTF-8');
+$sessionExpiresAt = (int)($sessionExpiresAt ?? 0);
 $currentPlanUID = $subscription->SectorPlanUID ?? null;
 $currentStatus  = $subscription->Status        ?? null;
 $currentMaxUsers     = (int)($subscription->MaxUsers     ?? 0);
@@ -39,582 +40,21 @@ if (!empty($monthly) && !empty($yearly)) {
 /* Default to the billing cycle the org was on; fall back to Monthly */
 $defaultCycle = (($subscription->BillingCycle ?? 'Monthly') === 'Yearly') ? 'Yearly' : 'Monthly';
 ?>
-<style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<link rel="stylesheet" href="/assets/css/signup-flow.css">
 
-.sr-root {
-    min-height: 100vh;
-    background: #040b18;
-    font-family: 'Public Sans', sans-serif;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 1rem 1.5rem 4rem;
-}
-
-/* ── Back button — fixed, no effect on layout ────────── */
-.sr-back {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    z-index: 100;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 7px 14px;
-    cursor: pointer;
-    font-family: inherit;
-    background: rgba(255,255,255,0.05);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 100px;
-    color: #94a3b8;
-    font-size: 13px;
-    font-weight: 500;
-    text-decoration: none;
-    transition: all 0.2s;
-}
-.sr-back:hover { background: rgba(255,255,255,0.09); color: #e2e8f0; text-decoration: none; }
-
-/* ── Header ──────────────────────────────────────────── */
-.sr-header { text-align: center; margin-bottom: 2.5rem; }
-.sr-expired-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 14px;
-    background: rgba(239,68,68,0.12);
-    border: 1px solid rgba(239,68,68,0.3);
-    border-radius: 100px;
-    color: #f87171;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    margin-bottom: 1rem;
-}
-.sr-org-identity {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    margin-bottom: 0.4rem;
-}
-.sr-org-logo {
-    width: 48px;
-    height: 48px;
-    border-radius: 10px;
-    object-fit: contain;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.1);
-    padding: 4px;
-    flex-shrink: 0;
-}
-.sr-org-name {
-    font-size: 1.7rem;
-    font-weight: 700;
-    color: #f0f4f8;
-    margin-bottom: 0;
-}
-.sr-sub-hint {
-    font-size:var(--r2k-text-90);
-    color: rgba(148,163,184,0.75);
-}
-
-/* ── Cycle toggle ────────────────────────────────────── */
-.sr-toggle-wrap {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 100px;
-    padding: 4px;
-    margin-bottom: 2.5rem;
-}
-.sr-toggle-btn {
-    padding: 7px 22px;
-    border-radius: 100px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    border: none;
-    background: transparent;
-    color: rgba(148,163,184,0.8);
-    transition: all 0.2s;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-}
-.sr-toggle-btn.active {
-    background: rgba(245,158,11,0.18);
-    color: #fbbf24;
-    border: 1px solid rgba(245,158,11,0.35);
-}
-.sr-save-badge {
-    font-size: 10px;
-    font-weight: 700;
-    padding: 2px 7px;
-    background: rgba(52,211,153,0.15);
-    border: 1px solid rgba(52,211,153,0.3);
-    border-radius: 100px;
-    color: #6ee7b7;
-    letter-spacing: 0.02em;
-}
-
-/* ── Plan grid ───────────────────────────────────────── */
-.sr-plans-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-    width: 100%;
-    max-width: 980px;
-    align-items: start;
-}
-
-/* ── Tier accent tokens ──────────────────────────────── */
-.sr-plan-card[data-tier="basic"] { --tc: #38bdf8; --tr: 56,189,248; }
-.sr-plan-card[data-tier="pro"]   { --tc: #a78bfa; --tr: 167,139,250; }
-.sr-plan-card[data-tier="ent"]   { --tc: #f59e0b; --tr: 245,158,11; }
-
-/* ── Card base ───────────────────────────────────────── */
-.sr-plan-card {
-    position: relative;
-    background: linear-gradient(160deg, rgba(255,255,255,0.055) 0%, rgba(255,255,255,0.02) 100%);
-    border: 1px solid rgba(255,255,255,0.09);
-    border-radius: 20px;
-    padding: 1.875rem 1.625rem 1.625rem;
-    display: none; /* hidden until switchCycle() reveals the active tab's cards */
-    flex-direction: column;
-    gap: 1.1rem;
-    overflow: hidden;
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-    cursor: default;
-}
-
-/* Glow border via pseudo */
-.sr-plan-card::before {
-    content: '';
-    position: absolute;
-    inset: -1px;
-    border-radius: 21px;
-    background: linear-gradient(135deg, var(--tc, #fff), transparent 55%);
-    z-index: -1;
-    opacity: 0;
-    transition: opacity 0.35s ease;
-}
-
-/* Shimmer sweep on hover */
-.sr-plan-card::after {
-    content: '';
-    position: absolute;
-    top: -40%;
-    left: -60%;
-    width: 35%;
-    height: 180%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.04), transparent);
-    transform: skewX(-18deg);
-    transition: left 0.7s ease;
-    pointer-events: none;
-}
-
-.sr-plan-card:hover { transform: translateY(-7px); box-shadow: 0 24px 64px rgba(var(--tr,255,255,255), 0.13); border-color: rgba(var(--tr,255,255,255), 0.22); }
-.sr-plan-card:hover::before { opacity: 1; }
-.sr-plan-card:hover::after  { left: 120%; }
-
-/* Pro — always elevated */
-.sr-plan-card[data-tier="pro"] {
-    border-color: rgba(167,139,250,0.28);
-    background: linear-gradient(160deg, rgba(167,139,250,0.09) 0%, rgba(255,255,255,0.025) 100%);
-    box-shadow: 0 0 0 1px rgba(167,139,250,0.12), 0 12px 48px rgba(167,139,250,0.14);
-    transform: translateY(-4px);
-}
-.sr-plan-card[data-tier="pro"]::before { opacity: 0.5; }
-
-/* Previous / current plan — stronger visual treatment */
-.sr-plan-card.is-current {
-    border-color: rgba(var(--tr,245,158,11), 0.6) !important;
-    box-shadow: 0 0 0 2px rgba(var(--tr,245,158,11), 0.25),
-                0 12px 48px rgba(var(--tr,245,158,11), 0.18) !important;
-    background: linear-gradient(160deg,
-        rgba(var(--tr,245,158,11), 0.08) 0%,
-        rgba(255,255,255,0.02) 100%) !important;
-}
-.sr-prev-plan-strip {
-    margin: 0.6rem -1.625rem -1.625rem;
-    padding: 7px 14px;
-    background: rgba(var(--tr,245,158,11), 0.1);
-    border-top: 1px solid rgba(var(--tr,245,158,11), 0.2);
-    border-radius: 0 0 20px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: rgba(var(--tr,245,158,11), 1);
-}
-
-/* ── Card header ─────────────────────────────────────── */
-.sr-card-top { display: flex; align-items: flex-start; justify-content: space-between; }
-.sr-card-badges { display: flex; flex-direction: column; gap: 5px; align-items: flex-end; }
-
-.sr-badge {
-    font-size: 9.5px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    padding: 3px 9px;
-    border-radius: 100px;
-}
-.sr-badge-current  { background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.38); color: #fbbf24; }
-.sr-badge-popular  { background: rgba(167,139,250,0.14); border: 1px solid rgba(167,139,250,0.38); color: #c4b5fd; }
-.sr-badge-upgrade  { background: rgba(52,211,153,0.1);  border: 1px solid rgba(52,211,153,0.28);  color: #6ee7b7; }
-.sr-badge-downgrade{ background: rgba(148,163,184,0.08); border: 1px solid rgba(148,163,184,0.18); color: #94a3b8; }
-.sr-badge-recommend{ background: rgba(34,197,94,0.14);  border: 1px solid rgba(34,197,94,0.4);    color: #4ade80; }
-.sr-badge-trial    { background: rgba(148,163,184,0.08); border: 1px solid rgba(148,163,184,0.18); color: #94a3b8; }
-.sr-badge-previous { background: rgba(99,179,237,0.1);  border: 1px solid rgba(99,179,237,0.28);  color: #7dd3fc; }
-
-.sr-plan-name {
-    font-size: 1rem;
-    font-weight: 700;
-    color: #e2f0ff;
-    letter-spacing: -0.01em;
-}
-
-/* Accent line under name */
-.sr-plan-accent-line {
-    width: 28px;
-    height: 3px;
-    border-radius: 2px;
-    background: var(--tc, #f59e0b);
-    margin-top: 6px;
-    opacity: 0.7;
-}
-
-/* ── Price block ─────────────────────────────────────── */
-.sr-price-block { display: flex; flex-direction: column; gap: 4px; }
-.sr-price-row {
-    display: flex;
-    align-items: baseline;
-    gap: 3px;
-}
-.sr-price-sym  { font-size: 1.15rem; font-weight: 700; color: var(--tc, #94a3b8); align-self: flex-start; margin-top: 7px; }
-.sr-price-amt  { font-size: 2.4rem; font-weight: 800; color: #f1f5f9; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.sr-price-cycle{ font-size:var(--r2k-text-78); color: rgba(148,163,184,0.6); margin-left: 2px; }
-.sr-price-gst  { font-size:var(--r2k-text-sm); color: rgba(148,163,184,0.5); letter-spacing: 0.01em; }
-
-/* ── Stat tiles ──────────────────────────────────────── */
-.sr-stats-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    flex: 1;
-}
-.sr-stat-tile {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.07);
-    border-radius: 12px;
-    padding: 10px 8px 9px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-    text-align: center;
-    transition: background 0.2s, border-color 0.2s;
-}
-.sr-plan-card:hover .sr-stat-tile {
-    background: rgba(var(--tr,255,255,255), 0.05);
-    border-color: rgba(var(--tr,255,255,255), 0.12);
-}
-.sr-stat-icon {
-    font-size: 17px;
-    color: var(--tc, #94a3b8);
-    line-height: 1;
-}
-.sr-stat-val {
-    font-size: 1.15rem;
-    font-weight: 800;
-    color: #e2f0ff;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    font-variant-numeric: tabular-nums;
-}
-.sr-stat-lbl {
-    font-size: 0.67rem;
-    color: rgba(148,163,184,0.6);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    line-height: 1;
-}
-
-/* ── Pay button ──────────────────────────────────────── */
-.sr-pay-btn {
-    width: 100%;
-    padding: 12px;
-    border-radius: 11px;
-    border: none;
-    font-size: 0.875rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.25s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    letter-spacing: 0.01em;
-}
-.sr-pay-btn.tier-basic { background: linear-gradient(135deg, #0284c7, #38bdf8); color: #fff; box-shadow: 0 4px 16px rgba(56,189,248,0.25); }
-.sr-pay-btn.tier-pro   { background: linear-gradient(135deg, #7c3aed, #a78bfa); color: #fff; box-shadow: 0 4px 16px rgba(167,139,250,0.3); }
-.sr-pay-btn.tier-ent   { background: linear-gradient(135deg, #d97706, #fbbf24); color: #040b18; box-shadow: 0 4px 16px rgba(245,158,11,0.3); }
-.sr-pay-btn:hover      { filter: brightness(1.1); transform: translateY(-2px); }
-.sr-pay-btn:disabled   { opacity: 0.45; cursor: not-allowed; transform: none !important; filter: none !important; }
-
-
-/* ── Spinner ──────────────────────────────────────────── */
-.sr-spinner {
-    display: none;
-    width: 18px; height: 18px;
-    border: 2px solid rgba(4,11,24,0.3);
-    border-top-color: #040b18;
-    border-radius: 50%;
-    animation: sr-spin 0.7s linear infinite;
-}
-@keyframes sr-spin { to { transform: rotate(360deg); } }
-@keyframes sr-fade-dots {
-    0%,20%  { content: 'Processing'; }
-    40%     { content: 'Processing.'; }
-    60%     { content: 'Processing..'; }
-    80%,100%{ content: 'Processing...'; }
-}
-
-/* ── Full-page payment processing overlay ────────────── */
-.sr-pay-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 9000;
-    background: rgba(4,11,24,0.92);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2rem;
-}
-.sr-pay-overlay.show { display: flex; }
-
-/* Spinning gradient ring logo */
-.sr-pay-logo-wrap {
-    position: relative;
-    width: 60px;       /* sized to hug the logo — 52px logo + 4px gap each side */
-    height: 60px;
-    flex-shrink: 0;
-}
-.sr-ring-spin {
-    position: absolute;
-    inset: -4px;       /* 4px ring outside the wrap */
-    border-radius: 50%;
-    background: conic-gradient(from 0deg,
-        #7c3aed 0%,
-        #06b6d4 28%,
-        #ef4444 52%,
-        #f59e0b 76%,
-        #7c3aed 100%
-    );
-    animation: sr-ring-rot 2s linear infinite;
-    z-index: 0;
-    filter: drop-shadow(0 0 5px rgba(124,58,237,0.6));
-}
-.sr-ring-spin::after {
-    content: '';
-    position: absolute;
-    inset: 4px;        /* dark mask cuts back to wrap boundary */
-    border-radius: 50%;
-    background: #040b18;
-}
-.sr-pay-logo-img {
-    position: absolute;
-    inset: 4px;        /* 4px gap between logo and ring inner edge */
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    object-fit: cover;
-    z-index: 1;
-}
-@keyframes sr-ring-rot { to { transform: rotate(360deg); } }
-
-/* Text below */
-.sr-pay-overlay-msg {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: #e2f0ff;
-    letter-spacing: -0.01em;
-}
-.sr-pay-overlay-msg::after {
-    display: inline-block;
-    animation: sr-fade-dots 2s steps(1) infinite;
-}
-.sr-pay-overlay-sub {
-    font-size:var(--r2k-text-md);
-    color: rgba(148,163,184,0.55);
-    margin-top: -1.4rem;
-    letter-spacing: 0.01em;
-}
-.sr-pay-overlay-stage {
-    font-size:var(--r2k-text-sm);
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: rgba(148,163,184,0.4);
-    margin-top: -1rem;
-}
-
-
-@media (max-width: 960px) {
-    .sr-plans-grid { grid-template-columns: repeat(2, 1fr); max-width: 660px; }
-    .sr-plan-card[data-tier="pro"] { transform: none; }
-    .sr-plan-card[data-tier="pro"]:hover { transform: translateY(-7px); }
-}
-@media (max-width: 640px) {
-    .sr-plans-grid { grid-template-columns: 1fr; max-width: 400px; }
-}
-@media (max-width: 540px) {
-    .sr-org-name { font-size: 1.3rem; }
-    .sr-topbar { flex-direction: column; gap: 1rem; align-items: flex-start; }
-}
-
-/* ── Plan change modal ────────────────────────────────── */
-.sr-modal-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 9000;
-    background: rgba(4,11,24,0.82);
-    backdrop-filter: blur(4px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1.5rem;
-}
-.sr-modal-overlay[hidden] { display: none !important; }
-.sr-modal-box {
-    background: #0e1929;
-    border: 1px solid rgba(255,255,255,0.11);
-    border-radius: 20px;
-    padding: 2rem 2rem 1.75rem;
-    max-width: 480px;
-    width: 100%;
-    animation: sr-modal-in 0.22s ease;
-}
-@keyframes sr-modal-in {
-    from { opacity: 0; transform: translateY(14px) scale(0.98); }
-    to   { opacity: 1; transform: translateY(0) scale(1); }
-}
-.sr-modal-hero {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    font-size: 1.6rem;
-    margin: 0 auto 1.25rem;
-}
-.sr-modal-hero--warn  { background: rgba(245,158,11,0.15); color: #f59e0b; border: 1px solid rgba(245,158,11,0.3); }
-.sr-modal-hero--up    { background: rgba(167,139,250,0.15); color: #a78bfa; border: 1px solid rgba(167,139,250,0.3); }
-.sr-modal-title {
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: #f0f4f8;
-    text-align: center;
-    margin-bottom: 0.5rem;
-}
-.sr-modal-lead {
-    font-size: 0.87rem;
-    color: rgba(148,163,184,0.75);
-    text-align: center;
-    margin-bottom: 1.25rem;
-    line-height: 1.55;
-}
-.sr-modal-list {
-    list-style: none;
-    background: rgba(0,0,0,0.22);
-    border-radius: 12px;
-    padding: 0.2rem 1.1rem;
-    margin-bottom: 1.1rem;
-}
-.sr-modal-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.6rem;
-    padding: 0.65rem 0;
-    border-bottom: 1px solid rgba(255,255,255,0.05);
-    font-size: 0.875rem;
-    color: rgba(148,163,184,0.85);
-    line-height: 1.45;
-}
-.sr-modal-list li:last-child { border-bottom: none; }
-.sr-modal-list li .sr-ml-icon { flex-shrink: 0; margin-top: 1px; font-size: 1rem; }
-.sr-modal-list li .sr-ml-text b { color: #f0f4f8; }
-.sr-modal-list li .sr-ml-text .sr-ml-arrow { color: #f59e0b; font-weight: 700; margin: 0 4px; }
-.sr-modal-list li .sr-ml-text .sr-ml-arrow--up { color: #a78bfa; }
-.sr-modal-note {
-    font-size: 0.79rem;
-    color: rgba(148,163,184,0.45);
-    text-align: center;
-    margin-bottom: 1.25rem;
-    line-height: 1.5;
-}
-.sr-modal-note[hidden] { display: none !important; }
-.sr-modal-actions {
-    display: flex;
-    gap: 0.65rem;
-}
-.sr-modal-actions--single { justify-content: center; flex-direction: column; align-items: center; }
-.sr-modal-btn-close {
-    flex: 1;
-    padding: 12px;
-    background: transparent;
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 12px;
-    color: rgba(148,163,184,0.65);
-    font-size: 0.875rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.2s;
-}
-.sr-modal-btn-close:hover { background: rgba(255,255,255,0.05); color: #e2e8f0; }
-.sr-modal-btn-proceed {
-    flex: 2;
-    padding: 12px;
-    background: linear-gradient(135deg, #7c3aed, #a78bfa);
-    border: none;
-    border-radius: 12px;
-    color: #fff;
-    font-size: 0.95rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: opacity 0.2s, transform 0.15s;
-    letter-spacing: 0.01em;
-}
-.sr-modal-btn-proceed:hover  { opacity: 0.9; transform: translateY(-1px); }
-.sr-modal-btn-proceed:active { transform: translateY(0); }
-.sr-modal-esc-hint {
-    font-size: 0.76rem;
-    color: rgba(148,163,184,0.35);
-    margin-top: 0.6rem;
-}
-@media (max-width: 480px) {
-    .sr-modal-actions { flex-direction: column; }
-    .sr-modal-btn-close, .sr-modal-btn-proceed { flex: unset; width: 100%; }
-}
-
-</style>
 
 <div class="sr-root">
+
+    <!-- Session countdown timer — fixed top-left -->
+    <?php if ($sessionExpiresAt > 0): ?>
+    <div class="sr-session-timer" id="srSessionTimer">
+        <i class="ph ph-clock sr-timer-icon" id="srTimerIcon"></i>
+        <div class="sr-timer-body">
+            <span class="sr-timer-label">Session expires in</span>
+            <span class="sr-timer-count" id="srTimerDisplay">2:00:00</span>
+        </div>
+    </div>
+    <?php endif; ?>
 
     <!-- Back to Login — fixed top-right -->
     <button type="button" class="sr-back" id="srBackBtn">
@@ -631,7 +71,15 @@ $defaultCycle = (($subscription->BillingCycle ?? 'Monthly') === 'Yearly') ? 'Yea
             <?php endif; ?>
             <h1 class="sr-org-name"><?php echo $orgName; ?></h1>
         </div>
-        <p class="sr-sub-hint">Choose a plan below to reactivate your account instantly.</p>
+    </div>
+
+    <!-- Persistent subscription expired warning banner -->
+    <div class="sr-warn-banner">
+        <i class="ph ph-warning-circle sr-warn-banner-icon"></i>
+        <div class="sr-warn-banner-body">
+            <div class="sr-warn-banner-title">Your subscription has expired</div>
+            <div class="sr-warn-banner-msg">Access to <strong><?php echo $orgName; ?></strong>'s business data and operations has been paused. Choose a plan below to restore full access instantly.</div>
+        </div>
     </div>
 
     <!-- Cycle toggle -->
@@ -822,7 +270,8 @@ $defaultCycle = (($subscription->BillingCycle ?? 'Monthly') === 'Yearly') ? 'Yea
 
 
 <script>
-var _sid                 = <?php echo json_encode($sid); ?>;
+var _jwtToken            = <?php echo json_encode($jwtToken ?? ''); ?>;
+var _sessionExpiresAt    = <?php echo $sessionExpiresAt; ?>;
 var _svcUrl              = '<?= rtrim(getenv('SERVICES_PUBLIC_URL') ?: getenv('SERVICES_BASE_URL') ?: '', '/') . '/' ?>';
 var _activeCycle         = 'Monthly';
 var _defaultCycle        = <?php echo json_encode($defaultCycle); ?>;
@@ -1019,7 +468,8 @@ function prepareCheckout(sectorPlanUID, $btn) {
         url         : _svcUrl + 'api/renew/prepareCheckout',
         method      : 'POST',
         contentType : 'application/json',
-        data        : JSON.stringify({ sid: _sid, sector_plan_uid: sectorPlanUID }),
+        headers     : { Authorization: 'Bearer ' + _jwtToken },
+        data        : JSON.stringify({ sector_plan_uid: sectorPlanUID }),
         dataType    : 'json',
         success : function(res) {
             if (res.Error) {
@@ -1039,8 +489,62 @@ function prepareCheckout(sectorPlanUID, $btn) {
     });
 }
 
+/**
+ * Countdown timer for the JWT session (2 h TTL for expired-subscription users).
+ * Transitions: teal → amber at 30 min → red at 10 min → expired.
+ * On expiry: showUIBlock then redirect to logout.
+ * @returns {void}
+ */
+function _startSessionCountdown() {
+    var $timer   = $('#srSessionTimer');
+    var $display = $('#srTimerDisplay');
+    var $icon    = $('#srTimerIcon');
+    var _iv;
+
+    /**
+     * @returns {void}
+     */
+    function _tick() {
+        var remaining = _sessionExpiresAt - Math.floor(Date.now() / 1000);
+
+        if (remaining <= 0) {
+            clearInterval(_iv);
+            $timer.removeClass('state-warn state-urgent').addClass('state-expired');
+            $icon.attr('class', 'ph ph-clock-countdown sr-timer-icon');
+            $display.text('Expired');
+            setTimeout(function() {
+                showUIBlock('Session expired due to inactivity. Redirecting to login…');
+                setTimeout(function() {
+                    window.location.href = '<?php echo base_url('logout'); ?>';
+                }, 1800);
+            }, 800);
+            return;
+        }
+
+        var h = Math.floor(remaining / 3600);
+        var m = Math.floor((remaining % 3600) / 60);
+        var s = remaining % 60;
+        $display.text(
+            (h ? h + ':' : '') +
+            String(m).padStart(h ? 2 : 1, '0') + ':' +
+            String(s).padStart(2, '0')
+        );
+
+        if (remaining <= 600) {
+            $timer.removeClass('state-warn').addClass('state-urgent');
+        } else if (remaining <= 1800) {
+            $timer.removeClass('state-urgent').addClass('state-warn');
+        }
+    }
+
+    _tick();
+    _iv = setInterval(_tick, 1000);
+}
+
 $(function() {
+
     switchCycle(_defaultCycle);
+    if (_sessionExpiresAt > 0) { _startSessionCountdown(); }
 
     /* Plan button → show confirmation modal (or go direct if same plan) */
     $(document).on('click', '.sr-pay-btn', function() {
@@ -1078,23 +582,17 @@ $(function() {
     });
 });
 
-/* ── Back to Login — delete renewal token then redirect to logout ───── */
+/* ── Back to Login — show overlay then redirect to logout ───── */
 $('#srBackBtn').on('click', function() {
     $(this).prop('disabled', true);
 
-    $('#srOverlayMsg').text('Logging out');
-    $('#srOverlayStage').text('Please wait…');
+    $('#srOverlayMsg').text('Please hold on…');
+    $('#srOverlayStage').html('<span class="sr-ov-dots"><span></span><span></span><span></span></span>');
     $('#srPayOverlay .sr-pay-overlay-sub').text('You will be redirected to the login page');
     $('#srPayOverlay').addClass('show');
 
-    ajaxLoading(0);
-    $.ajax({
-        url         : _svcUrl + 'api/renew/cancelToken',
-        method      : 'POST',
-        contentType : 'application/json',
-        data        : JSON.stringify({ sid: _sid }),
-    }).always(function() {
+    setTimeout(function() {
         window.location.href = '<?php echo base_url('logout'); ?>';
-    });
+    }, 800);
 });
 </script>

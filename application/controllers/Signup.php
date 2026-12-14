@@ -41,12 +41,12 @@ class Signup extends CI_Controller {
 
         $isHttps    = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
                    || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
-        $sessionTtl = (int)(getenv('LOGIN_EXPIRE_SECS') ?: 43200);
+        /* Use NestJS-reported TTL so the cookie lifetime matches the JWT exp (e.g. 2h for paid signup, 12h for free). */
+        $sessionTtl = max(60, (int)($resp->expiresIn ?? getenv('LOGIN_EXPIRE_SECS') ?: 43200));
 
-        $cookieName  = getenv('JWT_COOKIE_NAME') ?: '';
-        $refreshName = getenv('JWT_REFRESH_COOKIE_NAME') ?: 'r2k_refresh';
+        $cookieName = getenv('JWT_COOKIE_NAME') ?: '';
 
-        /* ciSuccess() spreads fields flat — token/refreshToken are top-level, not under Data */
+        /* ciSuccess() spreads fields flat — token is top-level, not under Data */
         if (!empty($resp->token) && $cookieName) {
             setcookie($cookieName, $resp->token, [
                 'expires'  => time() + $sessionTtl,
@@ -57,20 +57,14 @@ class Signup extends CI_Controller {
             ]);
         }
 
-        if (!empty($resp->refreshToken)) {
-            setcookie($refreshName, $resp->refreshToken, [
-                'expires'  => time() + $sessionTtl,
-                'path'     => '/',
-                'httponly' => true,
-                'samesite' => 'Lax',
-                'secure'   => $isHttps,
-            ]);
+        $data = ['IsPaidPlan' => !empty($resp->IsPaidPlan)];
+        if (!empty($resp->checkoutUrl)) {
+            $data['CheckoutUrl'] = (string)$resp->checkoutUrl;
         }
-
         echo json_encode([
             'Error'   => false,
             'Message' => $resp->Message ?? 'Organisation registered successfully!',
-            'Data'    => ['IsPaidPlan' => !empty($resp->IsPaidPlan)],
+            'Data'    => $data,
         ]);
     }
 
@@ -111,8 +105,7 @@ class Signup extends CI_Controller {
                    || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
         $sessionTtl = (int)(getenv('LOGIN_EXPIRE_SECS') ?: 43200);
 
-        $cookieName  = getenv('JWT_COOKIE_NAME') ?: '';
-        $refreshName = getenv('JWT_REFRESH_COOKIE_NAME') ?: 'r2k_refresh';
+        $cookieName = getenv('JWT_COOKIE_NAME') ?: '';
 
         if (!empty($resp->token) && $cookieName) {
             setcookie($cookieName, $resp->token, [
@@ -124,20 +117,7 @@ class Signup extends CI_Controller {
             ]);
         }
 
-        if (!empty($resp->refreshToken)) {
-            setcookie($refreshName, $resp->refreshToken, [
-                'expires'  => time() + $sessionTtl,
-                'path'     => '/',
-                'httponly' => true,
-                'samesite' => 'Lax',
-                'secure'   => $isHttps,
-            ]);
-        }
-
-        echo json_encode([
-            'Error'    => false,
-            'Redirect' => $resp->Redirect ?? 'dashboard',
-        ]);
+        echo json_encode(['Error' => false, 'Redirect' => $resp->Redirect ?? 'dashboard']);
     }
 
 }

@@ -250,7 +250,7 @@ $_backUrl   = htmlspecialchars($backUrl ?? '/subscribe', ENT_QUOTES, 'UTF-8');
                 /* Redirect through billingcheckout/done so CI3 can re-issue a fresh JWT cookie.
                    The old JWT was clamped to grace-end and is now expired; a direct dashboard
                    redirect would loop the user back to the renew page. */
-                window.location.href = '<?= site_url("billingcheckout/done") ?>';
+                window.location.href = '<?= site_url("billingcheckout/done") ?>?t=' + encodeURIComponent(_payToken);
             },
             error: function (jqXHR) {
                 spaySetLoading(false);

@@ -55,6 +55,24 @@ class Billingcheckout extends CI_Controller {
             return;
         }
 
+        /* Guard: if subscription is already active, payment was completed by another session */
+        $subResp = services_get('api/billing/orgSubscription?orgUID=' . $orgUID, services_server_headers());
+        $subData = ($subResp && empty($subResp->Error) && !empty($subResp->Data)) ? $subResp->Data : null;
+        if ($subData && ($subData->Status ?? '') === 'Active') {
+            $this->redisservice->deleteCache($redisKey);
+            /* Re-issue a fresh JWT so middleware sees Active status and doesn't redirect back */
+            $sessionKey = $this->pageData['JwtUserKey'] ?? '';
+            if ($sessionKey) {
+                $resp = services_post('api/billing/reissueJwt', ['sessionKey' => $sessionKey], services_server_headers());
+                if ($resp && empty($resp->Error) && !empty($resp->token)) {
+                    $ttl = max(60, (int)($resp->ttlSeconds ?? 7200));
+                    set_cookie(getenv('JWT_COOKIE_NAME'), $resp->token, $ttl);
+                }
+            }
+            redirect('dashboard', 'refresh');
+            return;
+        }
+
         /* Fetch fresh plan details from DB */
         $planResp = services_get('api/billing/plan?sectorPlanUID=' . $sectorPlanUID, services_server_headers());
         $plan = ($planResp && empty($planResp->Error) && !empty($planResp->Data)) ? $planResp->Data : null;
@@ -109,6 +127,13 @@ class Billingcheckout extends CI_Controller {
         if (!$jwtData || !$sessionKey) {
             redirect('login', 'refresh');
             return;
+        }
+
+        /* Clean up payment-intent token from Redis (NestJS also deletes it on confirmPayment) */
+        $token  = trim($this->input->get('t') ?: '');
+        $orgUID = (int)($jwtData->Org->OrgUID ?? 0);
+        if ($token && $orgUID && preg_match('/^[0-9a-f]{32}$/', $token)) {
+            $this->redisservice->deleteCache('sub_pay_' . $orgUID . '_' . $token);
         }
 
         $resp = services_post('api/billing/reissueJwt', ['sessionKey' => $sessionKey], services_server_headers());

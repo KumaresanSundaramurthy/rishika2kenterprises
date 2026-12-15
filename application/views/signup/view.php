@@ -1805,6 +1805,9 @@ var PublicServiceToken    = '<?php echo getenv('PUBLIC_SERVICE_TOKEN') ?: ''; ?>
             var isFree = (price <= 0);
             var cycle  = (plan.BillingCycle || '').toLowerCase();
 
+            var features = [];
+            try { features = JSON.parse(plan.FeaturedModules || '[]'); } catch (e) {}
+
             var card = document.createElement('div');
             card.className = 'su-plan-card';
             card.setAttribute('data-plan-uid', plan.SectorPlanUID);
@@ -1837,12 +1840,17 @@ var PublicServiceToken    = '<?php echo getenv('PUBLIC_SERVICE_TOKEN') ?: ''; ?>
                 metaHtml += '<span><i class="ph ' + durIcon + '"></i> ' + durLabel + '</span>';
             }
 
+            var infoBtnHtml = features.length > 0
+                ? '<button class="su-plan-info-btn" type="button" aria-label="View included features" title="What\'s included"><i class="ph ph-info"></i></button>'
+                : '';
+
             card.innerHTML =
                 '<div class="su-plan-card-top">' +
                     '<div class="su-plan-check"><i class="ph ph-check"></i></div>' +
                     '<div class="su-plan-card-name">' + _suEscape(plan.PlanName || 'Plan') +
                         (isFree ? '<span class="su-plan-free-badge">Free</span>' : '') +
                     '</div>' +
+                    infoBtnHtml +
                 '</div>' +
                 '<div class="su-plan-card-cycle">' + _suEscape(plan.BillingCycle || '') + '</div>' +
                 '<div class="su-plan-card-price">' + priceHtml + '</div>' +
@@ -1853,10 +1861,72 @@ var PublicServiceToken    = '<?php echo getenv('PUBLIC_SERVICE_TOKEN') ?: ''; ?>
                 if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelectFn(plan.SectorPlanUID, card); }
             });
 
+            if (features.length > 0) {
+                $(card).find('.su-plan-info-btn').on('click', function (e) {
+                    e.stopPropagation();
+                    _suOpenFeatModal(plan.PlanName, cycle, features);
+                });
+            }
+
             grid.appendChild(card);
         });
 
         container.appendChild(grid);
+    }
+
+    /* ── Features modal ───────────────────────────────────────────────── */
+
+    /** @returns {void} */
+    function _suEnsureFeatModal() {
+        if (document.getElementById('suFeatModal')) return;
+        $('body').append(
+            '<div class="su-feat-backdrop" id="suFeatBackdrop"></div>' +
+            '<div class="su-feat-modal" id="suFeatModal" role="dialog" aria-modal="true">' +
+                '<div class="su-feat-modal-header">' +
+                    '<div class="su-feat-modal-title">' +
+                        '<div id="suFeatModalName"></div>' +
+                        '<div class="su-feat-modal-sub" id="suFeatModalSub"></div>' +
+                    '</div>' +
+                    '<button class="su-feat-modal-close" id="suFeatModalClose" type="button" aria-label="Close"><i class="ph ph-x"></i></button>' +
+                '</div>' +
+                '<div class="su-feat-modal-div"></div>' +
+                '<ul class="su-feat-modal-list" id="suFeatModalList"></ul>' +
+            '</div>'
+        );
+        $('#suFeatBackdrop, #suFeatModalClose').on('click', _suCloseFeatModal);
+        $(document).on('keydown.suFeatModal', function (e) {
+            if (e.key === 'Escape') _suCloseFeatModal();
+        });
+    }
+
+    /**
+     * @param {string} planName
+     * @param {string} cycle
+     * @param {Array}  features
+     * @returns {void}
+     */
+    function _suOpenFeatModal(planName, cycle, features) {
+        _suEnsureFeatModal();
+        $('#suFeatModalName').text(planName);
+        $('#suFeatModalSub').text("What's included");
+        $('#suFeatModal').attr('data-cycle', cycle);
+
+        var listHtml = '';
+        $.each(features, function (_, fm) {
+            if (fm.name) {
+                var cls = fm.highlight ? ' su-feat-highlight' : '';
+                listHtml += '<li class="su-feat-item' + cls + '"><i class="ph ph-check-circle"></i>' + _suEscape(fm.name) + '</li>';
+            } else if (fm.includes) {
+                listHtml += '<li class="su-feat-item su-feat-includes"><i class="ph ph-plus-circle"></i>Everything in ' + _suEscape(fm.includes) + '</li>';
+            }
+        });
+        $('#suFeatModalList').html(listHtml);
+        $('#suFeatBackdrop, #suFeatModal').addClass('open');
+    }
+
+    /** @returns {void} */
+    function _suCloseFeatModal() {
+        $('#suFeatBackdrop, #suFeatModal').removeClass('open');
     }
 
     /**

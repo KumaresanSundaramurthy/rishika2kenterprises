@@ -4,8 +4,6 @@
 
 <?php $this->load->view('login/header'); ?>
 
-<link rel="stylesheet" href="/assets/css/login.css">
-
 <?php if (!empty($TwoStepEnabled) && !empty($this->session->flashdata('danger'))): ?>
 <script>/* Runs before body paints — prevents Step 1 flash on wrong-password reload */
 (function(){try{if(sessionStorage.getItem('lr_step2_user'))document.documentElement.classList.add('lr-step2-active');}catch(_){}}());
@@ -18,6 +16,34 @@
     <div class="lr-brand time-night" id="lrBrand">
         <img id="lrBgImg" class="lr-img-bg" src="" alt="">
         <div class="lr-video-overlay"></div>
+
+        <!-- Home pill — top right of brand panel -->
+        <a href="<?php echo $_homeUrl; ?>" class="lr-brand-home" title="Back to homepage">
+            <i class="ph ph-arrow-left"></i>
+            Home
+        </a>
+
+        <!-- ── Branding hero ── -->
+        <div class="lr-brand-hero">
+            <!-- Dark-themed SVG icon for brand panel -->
+            <?php if (!empty($OrgLogo)): ?>
+            <img class="lr-brand-logo" src="<?php echo htmlspecialchars($OrgLogo); ?>" alt="<?php echo getSiteConfiguration()->ShortName; ?>">
+            <?php endif; ?>
+
+            <!-- Headline + subtitle -->
+            <h1 class="lr-brand-headline">Welcome<br>back.</h1>
+            <p class="lr-brand-sub">Sign in with your account details to pick up right where you left off.</p>
+
+            <!-- Sign In pill button -->
+            <button class="lr-brand-signin-btn" type="button" onclick="$('#UserName').focus()">
+                Sign In
+                <i class="ph ph-arrow-left"></i>
+            </button>
+
+            <!-- Bottom footer -->
+            <div class="lr-brand-footer">Fast onboarding &nbsp;&middot;&nbsp; Zero setup</div>
+        </div>
+
         <div class="lr-glass-card" id="lrGlassCard">
             <div class="lr-glass-greeting" id="lrGreeting">Good Evening</div>
             <div class="lr-glass-clock" id="lrLiveClock">--:--:-- --</div>
@@ -152,17 +178,11 @@
     <!-- ── RIGHT: Form Panel ── -->
     <div class="lr-form-panel">
 
-        <!-- Home pill — top left -->
-        <a href="<?php echo $_homeUrl; ?>" class="lr-home-link" title="Back to homepage">
-            <i class="ph ph-arrow-left"></i>
-            Home
-        </a>
-
         <!-- Language switcher pill -->
         <div class="lr-lang-switch" id="lrLangSwitch">
             <button class="lr-lang-trigger" id="lrLangTrigger" type="button" aria-label="Switch language">
                 <span id="lrLangLabel">En</span>
-                <i class="ph-caret-down lr-lang-chevron"></i>
+                <i class="ph ph-caret-down lr-lang-chevron"></i>
             </button>
             <div class="lr-lang-dropdown" id="lrLangDropdown">
                 <button class="lr-lang-opt lr-lang-active" data-lang="en" type="button">&#127760; English</button>
@@ -420,6 +440,14 @@
 
             <p class="lr-footer-note">&copy; <?php echo date('Y'); ?> <span><?php echo getSiteConfiguration()->ShortName; ?></span>. All rights reserved.</p>
         </div>
+
+        <!-- Trust badges below card -->
+        <div class="lr-trust-row">
+            <span class="lr-trust-badge"><i class="ph ph-shield-check"></i> SSL Secured</span>
+            <span class="lr-trust-badge"><i class="ph ph-lock-key"></i> Data Encrypted</span>
+            <span class="lr-trust-badge"><i class="ph ph-cloud-check"></i> Always Backed Up</span>
+        </div>
+
     </div>
 
 </div>

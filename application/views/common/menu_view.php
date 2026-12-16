@@ -105,7 +105,7 @@
                 ?>
 
                 <!-- All Pages -->
-                <li class="menu-item <?php echo $isMenuActive ? 'active' : ''; ?>">
+                <li class="menu-item <?php echo $isMenuActive ? ($isDirectLink ? 'active' : 'active open') : ''; ?>">
                     <?php
                         $_mmIcon = $MMVal->MainMenuPhosphorIcon ?? '';
                     ?>

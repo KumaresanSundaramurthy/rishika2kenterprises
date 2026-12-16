@@ -105,6 +105,25 @@
     padding-top: 0 !important;
 }
 
+/* ── Active sub-menu item background — softer than main menu active highlight ── */
+/* Sneat sets transparent bg on active sub-links; override with a subtle tint  */
+#layout-menu .menu-sub > .menu-item.active > .menu-link {
+    background-color: rgba(105, 108, 255, 0.18) !important;
+    border-radius: 6px;
+}
+
+/* ── Sidebar menu spacing — slight increase to default Sneat values ──────────── */
+#layout-menu {
+    --bs-menu-vertical-link-padding-y:      0.52rem;   /* was 0.3125rem (~5px) → ~8px */
+    --bs-menu-vertical-menu-link-padding-y: 0.52rem;
+    --bs-menu-item-spacer:                  0.22rem;   /* was 0.125rem (2px)   → ~3.5px */
+}
+
+/* Sub-menu items get a touch more top margin for visual separation */
+#layout-menu .menu-vertical .menu-sub .menu-item {
+    margin-block-start: 0.18rem;
+}
+
 /* Suppress Sneat horizontal-menu placeholder padding that creates blank space */
 .layout-menu-fixed .layout-horizontal .layout-page .menu-horizontal {
     display: none !important;

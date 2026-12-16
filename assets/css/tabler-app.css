@@ -1,0 +1,465 @@
+/* =============================================================================
+   tabler-app.css — Custom overrides and component styles for Tabler pilot
+   Loaded after tabler.min.css and apex-theme.css.
+   Provides: layout adjustments, --r2k-text-* variables, table/search/misc
+   custom CSS that normally lived inside vendor/css/core.css (Sneat).
+   ============================================================================= */
+
+/* ── Custom text-size scale ─────────────────────────────────────────────────── */
+:root {
+    --r2k-text-65: 0.65rem;
+    --r2k-text-xs: 0.68rem;
+    --r2k-text-70: 0.7rem;
+    --r2k-text-sm: 0.72rem;
+    --r2k-text-75: 0.75rem;
+    --r2k-text-78: 0.78rem;
+    --r2k-text-md: 0.8rem;
+    --r2k-text-82: 0.82rem;
+    --r2k-text-85: 0.85rem;
+    --r2k-text-88: 0.88rem;
+    --r2k-text-90: 0.9rem;
+}
+
+/* ── Phosphor icon spin ──────────────────────────────────────────────────────── */
+@keyframes ph-spin-anim { to { transform: rotate(360deg); } }
+.ph-spin { display: inline-block; animation: ph-spin-anim 1s linear infinite; }
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   Tabler Layout Adjustments
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+/* Remove page-body default padding — apex-filter-row + container-xxl manage own spacing */
+.page-body {
+    padding: 0 !important;
+}
+
+/* Prevent horizontal scroll on main content area */
+.page-wrapper,
+.page-body {
+    min-width: 0;
+    overflow-x: clip;
+}
+
+/* container-xxl inside page-body is always full width — no centering or side gutters */
+.page-body .container-xxl,
+.page-body > .container-xxl {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    max-width: 100% !important;
+}
+
+/* ── All modals open from the top (never vertically centered) ───────────────── */
+.modal-dialog-centered {
+    align-items: flex-start !important;
+    min-height: unset !important;
+}
+.modal { --bs-modal-margin: 1.75rem; }
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   Tabler Sidebar (menu_view_tabler.php) — re-style Sneat menu classes
+   These classes are output by globalservice->renderSubMenu() and the inline
+   menu_view_tabler.php PHP loops.
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+/* Sidebar inner layout — column flex so brand is top, settings is pinned bottom */
+.navbar-vertical {
+    display: flex !important;
+    flex-direction: column !important;
+}
+.navbar-vertical > .navbar-nav,
+.navbar-vertical > ul { display: flex; flex-direction: column; }
+
+/* Strip list defaults from menu bars */
+#ModulesMenuBar,
+#SettingsMenuBar { list-style: none; padding: 0; margin: 0; }
+
+/* ── Top-level nav items rendered via PHP loops ─────────────────────────────── */
+/* These are li.menu-item directly inside #ModulesMenuBar or #SettingsMenuBar */
+
+/* ── Submenu items rendered by globalservice->renderSubMenu() ───────────────── */
+/* They output: li.menu-item > a.menu-link(.menu-toggle) + ul.menu-sub         */
+
+.navbar-vertical .menu-inner { list-style: none; padding: 0; margin: 0; }
+.navbar-vertical .menu-item   { list-style: none; }
+
+/* Leaf link */
+.navbar-vertical .menu-item > .menu-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    color: rgba(255,255,255,.65);
+    font-size: var(--r2k-text-85);
+    font-weight: 500;
+    border-radius: 6px;
+    margin: 2px 8px;
+    text-decoration: none;
+    transition: background .15s, color .15s;
+    cursor: pointer;
+}
+.navbar-vertical .menu-item > .menu-link:hover { color: #fff; background: rgba(255,255,255,.1); }
+.navbar-vertical .menu-item.active > .menu-link,
+.navbar-vertical .menu-item.open.active > .menu-link {
+    color: #fff;
+    background: rgba(255,255,255,.18);
+}
+.navbar-vertical .menu-icon { flex-shrink: 0; font-size: 1.1rem; }
+.navbar-vertical .menu-link div,
+.navbar-vertical .menu-link span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Caret for menu-toggle items */
+.navbar-vertical .menu-link.menu-toggle::after {
+    content: "";
+    display: inline-block;
+    width: 0.6em; height: 0.6em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    margin-left: auto;
+    flex-shrink: 0;
+    transition: transform .2s;
+    opacity: .6;
+}
+.navbar-vertical .menu-item.open > .menu-link.menu-toggle::after {
+    transform: rotate(225deg);
+}
+
+/* Sub-list (hidden by default; jQuery slideDown/slideUp controls display) */
+.navbar-vertical .menu-sub {
+    list-style: none;
+    padding: 4px 0 6px 0;
+    margin: 0;
+    display: none;
+}
+/* .open class added by jQuery toggle — CSS keeps it as block if slide finishes */
+.navbar-vertical .menu-item.open > .menu-sub { display: block; }
+
+/* Sub-level leaf links (1 level deep) */
+.navbar-vertical .menu-sub .menu-item > .menu-link {
+    padding: 8px 16px 8px 42px;
+    font-size: var(--r2k-text-82);
+    color: rgba(255,255,255,.55);
+    margin: 1px 8px;
+    border-radius: 6px;
+}
+.navbar-vertical .menu-sub .menu-item > .menu-link:hover { color: #fff; background: rgba(255,255,255,.08); }
+.navbar-vertical .menu-sub .menu-item.active > .menu-link { color: #fff; background: rgba(255,255,255,.14); }
+
+/* Sub-sub-level (2 levels deep) */
+.navbar-vertical .menu-sub .menu-sub .menu-item > .menu-link {
+    padding-left: 58px;
+}
+
+/* Back button in settings menu */
+.navbar-vertical .backtodashboard-btn {
+    color: rgba(255,255,255,.8) !important;
+    font-weight: 600;
+}
+.navbar-vertical .backtodashboard-btn:hover { color: #fff !important; }
+
+/* ── Menu inner shadow / scrollable area ─────────────────────────────────────── */
+.navbar-vertical .menu-inner-shadow { display: none; }
+
+/* Settings label dividers */
+.navbar-vertical .menu-header {
+    padding: 10px 20px 4px;
+    font-size: var(--r2k-text-70);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: rgba(255,255,255,.35);
+    list-style: none;
+}
+
+/* ── Sidebar brand area ───────────────────────────────────────────────────────── */
+.navbar-vertical .navbar-brand {
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    margin-bottom: 6px;
+    gap: 10px;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    color: #fff;
+}
+.navbar-vertical .app-brand-text {
+    color: #fff;
+    font-size: .93rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+/* Legacy app-brand support */
+.navbar-vertical .app-brand {
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    margin-bottom: 6px;
+    gap: 10px;
+    text-decoration: none;
+}
+.navbar-vertical .layout-menu-toggle {
+    color: rgba(255,255,255,.5);
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    transition: background .15s, color .15s;
+}
+.navbar-vertical .layout-menu-toggle:hover { color: #fff; background: rgba(255,255,255,.12); }
+
+/* ── Scrollable menu body ─────────────────────────────────────────────────────── */
+#ModulesMenuBar,
+#SettingsMenuBar {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-bottom: 16px;
+}
+#ModulesMenuBar::-webkit-scrollbar,
+#SettingsMenuBar::-webkit-scrollbar { width: 4px; }
+#ModulesMenuBar::-webkit-scrollbar-thumb,
+#SettingsMenuBar::-webkit-scrollbar-thumb { background: rgba(255,255,255,.2); border-radius: 4px; }
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   Folded sidebar — icon-only by default, expands to full width on hover
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+/* Flex wrapper so page-wrapper fills remaining space automatically */
+.wrapper { display: flex; min-height: 100dvh; }
+.page-wrapper { flex: 1; min-width: 0; }
+
+/* Sidebar — folded (narrow) by default */
+.navbar-vertical {
+    --sb-w-folded:   3.5rem;   /* 56px — icon only */
+    --sb-w-expanded: 15rem;    /* 240px — icon + text */
+    width: var(--sb-w-folded) !important;
+    min-width: var(--sb-w-folded);
+    max-width: var(--sb-w-folded);
+    height: 100dvh;
+    position: sticky;
+    top: 0;
+    flex-shrink: 0;
+    overflow: hidden;
+    transition: width .25s ease, min-width .25s ease, max-width .25s ease;
+    z-index: 100;
+}
+
+/* Sidebar — expanded on hover */
+.navbar-vertical:hover {
+    width: var(--sb-w-expanded) !important;
+    min-width: var(--sb-w-expanded);
+    max-width: var(--sb-w-expanded);
+}
+
+/* When folded: center nav links, remove gap so icon sits centered */
+.navbar-vertical:not(:hover) .menu-item > .menu-link {
+    justify-content: center;
+    padding: 10px 0;
+    gap: 0;
+    margin-left: 0;
+    margin-right: 0;
+    border-radius: 0;
+}
+
+/* When folded: hide text labels (div inside menu-link from renderSubMenu, span from PHP loop) */
+.navbar-vertical:not(:hover) .menu-link div,
+.navbar-vertical:not(:hover) .menu-link .nav-link-title { display: none !important; }
+
+/* When folded: hide caret arrow and submenus */
+.navbar-vertical:not(:hover) .menu-link.menu-toggle::after { display: none !important; }
+.navbar-vertical:not(:hover) .menu-sub { display: none !important; }
+
+/* When folded: brand — center the logo, hide text */
+.navbar-vertical:not(:hover) .navbar-brand,
+.navbar-vertical:not(:hover) .app-brand {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+    gap: 0;
+}
+.navbar-vertical:not(:hover) .app-brand-text { display: none !important; }
+.navbar-vertical:not(:hover) .layout-menu-toggle { display: none !important; }
+
+/* When folded: hide the collapsible toggle and pinned settings label */
+.navbar-vertical .navbar-toggler { display: none; }
+.navbar-vertical .collapse { display: flex !important; flex-direction: column; flex: 1; overflow: hidden; }
+
+/* Icon: always visible and consistent */
+.navbar-vertical .nav-link-icon,
+.navbar-vertical .menu-icon { display: inline-flex !important; flex-shrink: 0; }
+
+/* Tooltip-style hint on folded icon (shows menu name on hover of item, not sidebar) */
+.navbar-vertical:not(:hover) .menu-item { position: relative; }
+.navbar-vertical:not(:hover) .menu-item > .menu-link[data-label]::before {
+    content: attr(data-label);
+    position: absolute;
+    left: calc(var(--sb-w-folded) + 6px);
+    top: 50%; transform: translateY(-50%);
+    background: #1a2234; color: #fff;
+    font-size: .78rem; font-weight: 500;
+    padding: 4px 10px; border-radius: 6px;
+    white-space: nowrap; pointer-events: none;
+    opacity: 0; transition: opacity .15s;
+    z-index: 200;
+}
+.navbar-vertical:not(:hover) .menu-item:hover > .menu-link[data-label]::before { opacity: 1; }
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   Search wrap (from vendor/css/core.css — not loaded in Tabler context)
+   ══════════════════════════════════════════════════════════════════════════════ */
+.r2k-search-wrap { position: relative; }
+.r2k-search-wrap input {
+    height: 34px; width: 160px;
+    padding: 0 30px 0 32px;
+    border: 1.5px solid #e2e8f0; border-radius: 7px;
+    font-size: var(--bs-body-font-size); color: #1e293b;
+    outline: none; background: #fff;
+    transition: border-color .2s, box-shadow .2s, width .25s ease;
+    display: block;
+}
+.r2k-search-wrap input:focus,
+.r2k-search-wrap.is-expanded input {
+    width: 280px;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,.1);
+}
+.r2k-search-wrap .r2k-si  { position: absolute; left: 9px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: var(--r2k-text-90); pointer-events: none; }
+.r2k-search-wrap .r2k-clear { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: #94a3b8; cursor: pointer; font-size: .95rem; line-height: 1; }
+.r2k-search-wrap .r2k-clear:hover { color: #ef4444; }
+.r2k-search-wrap.r2k-search-active input { border-color: #2563eb; background: #eff6ff; }
+.r2k-search-wrap.r2k-search-active .r2k-si { color: #2563eb; }
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   Table styles (from vendor/css/core.css)
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+/* Trans table base */
+.trans-table thead th {
+    font-size: 0.71rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .04em;
+    color: #9aa0ac; padding: 9px 12px;
+    background: #fafafa; border-top: none; white-space: nowrap;
+}
+.trans-table thead tr th { padding-block: 0.65rem; }
+.trans-table td {
+    vertical-align: middle; padding: 10px 12px;
+    font-size: var(--bs-body-font-size); border-bottom: 1px solid #f2f2f2;
+}
+.trans-table tbody tr:last-child td { border-bottom: none; }
+.trans-table tbody tr:hover td { background: rgba(105,108,255,.025); }
+
+/* Gradient header */
+.r2k-thead tr {
+    background: linear-gradient(90deg, #f1f5f9 0%, #e2e8f0 50%, #f8fafc 100%) !important;
+}
+.r2k-thead th {
+    background: transparent !important;
+    color: #1e1b4b !important;
+    font-size: var(--r2k-text-70); font-weight: 700;
+    text-transform: uppercase; letter-spacing: .6px;
+    padding: 9px 12px;
+    border-bottom: 2px solid rgba(99,40,217,.2) !important;
+    border-right: 1px solid rgba(99,40,217,.12);
+    white-space: nowrap;
+}
+.r2k-thead th:last-child { border-right: none; }
+
+/* Table rows */
+.r2k-tbody tr:nth-child(odd)  td { background: #ffffff; }
+.r2k-tbody tr:nth-child(even) td { background: #f8fafc; }
+.r2k-tbody td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #334155; vertical-align: middle;
+    transition: background .12s;
+}
+.r2k-tbody tr:last-child td { border-bottom: none; }
+.r2k-tbody tr:hover td { background: #eff6ff !important; color: #1e40af; }
+.r2k-tbody tr:hover td .text-muted { color: #94a3b8 !important; }
+.r2k-tbody tr.row-sel td { background: #dbeafe !important; color: #1d4ed8; }
+.r2k-tbody tr.row-sel td:first-child { border-left: 3px solid #1d4ed8; }
+
+/* Party hover card */
+.trans-party-name   { font-weight: 600; font-size: .84rem; color: #1e2330; line-height: 1.2; }
+.trans-party-mobile { font-size: .74rem; color: #888; }
+
+/* Tab count badge */
+.trans-tab-count {
+    font-size: .63rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 10px;
+    background: #e9ecef;
+    color: #495057;
+    line-height: 1.4;
+}
+.trans-status-tabs .nav-link.active .trans-tab-count { background: #206bc4; color: #fff; }
+.trans-tab-count:empty { display: none; }
+
+/* Doc number link */
+.trans-doc-number { font-weight: 700; font-size: .84rem; color: #206bc4; text-decoration: none; }
+.trans-doc-number:hover { text-decoration: underline; }
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   Date column (from assets/css/core.css)
+   ══════════════════════════════════════════════════════════════════════════════ */
+.r2k-col-date     { font-size: .8rem; }
+.r2k-col-date-ago { font-size: .68rem; color: #0d6efd; font-weight: 500; }
+.r2k-col-date-by  { font-size: .7rem; }
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   Pagination hidden (from assets/css/core.css)
+   ══════════════════════════════════════════════════════════════════════════════ */
+.apex-pag-sticky.r2k-pag-hidden { display: none !important; }
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   Icon button (from vendor/css/core.css)
+   ══════════════════════════════════════════════════════════════════════════════ */
+.r2k-icon-btn {
+    height: 34px; width: 34px; border-radius: 7px;
+    border: 1.5px solid #e2e8f0; background: #fff;
+    color: #64748b; display: inline-flex;
+    align-items: center; justify-content: center;
+    font-size: 1rem; cursor: pointer;
+    transition: all .15s; text-decoration: none;
+}
+.r2k-icon-btn:hover { background: #eff6ff; border-color: #bfdbfe; color: #2563eb; }
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   Overrides for Tabler's Bootstrap base that differ from Sneat
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+/* Tabler uses --tblr-primary (#206bc4 blue) — keep apex-theme's purple accent
+   where it matters for inline styles and filter buttons */
+.btn-primary { --bs-btn-bg: #206bc4; --bs-btn-border-color: #206bc4; }
+.btn-primary:hover { --bs-btn-bg: #1a56a0; --bs-btn-border-color: #1a56a0; }
+
+/* Select2 dropdown z-index above Tabler's sidebar */
+.select2-dropdown { z-index: 9000 !important; }
+
+/* SweetAlert2 z-index */
+.swal2-container { z-index: 9999 !important; }
+
+/* flatpickr above modals */
+.flatpickr-calendar { z-index: 9999 !important; }
+
+/* Modal backdrop — Tabler sometimes conflicts */
+.modal-backdrop { z-index: 1050 !important; }
+.modal         { z-index: 1055 !important; }
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   Utility overrides
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+/* Tabler sets <label> display:block which wraps inline checkboxes — override */
+.form-check label.form-check-label { display: inline; }
+
+/* Cursor helpers */
+.cursor-pointer { cursor: pointer; }

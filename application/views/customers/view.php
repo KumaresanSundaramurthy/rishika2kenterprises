@@ -1,16 +1,12 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
-<?php $this->load->view('common/header'); ?>
+<?php $this->load->view('common/header_tabler'); ?>
 
-<div class="layout-wrapper layout-horizontal layout-content-navbar">
-    <div class="layout-container">
+<?php $this->load->view('common/menu_view_tabler'); ?>
 
-        <?php $this->load->view('common/menu_view'); ?>
-
-        <div class="layout-page">
-
-            <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header'); ?>
+<div class="page-wrapper">
+    <?php $this->load->view('common/apex/page_header'); ?>
+    <div class="page-body apex-content">
 
                 <?php $cur = htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹'); ?>
 
@@ -241,7 +237,6 @@
                     </div>
 
                 </div>
-            </div>
 
             <?php $this->load->view('common/imagepreview_modal'); ?>
             <?php $this->load->view('common/modals/send_communication'); ?>
@@ -250,10 +245,8 @@
             <?php $this->load->view('common/modals/customer_group_form'); ?>
             <?php $this->load->view('common/modals/customer_profile_modal'); ?>
             <?php $this->load->view('common/footer_desc'); ?>
-        </div>
-
-    </div>
-</div>
+    </div><!-- /.page-body -->
+</div><!-- /.page-wrapper -->
 
 <!-- Filter panels (body-level to avoid overflow clipping) -->
 <?php $this->load->view('common/filter_panels/col_filter_box', [
@@ -359,7 +352,7 @@
     </div>
 </div>
 
-<?php $this->load->view('common/footer'); ?>
+<?php $this->load->view('common/footer_tabler'); ?>
 
 
 <script src="<?php echo _assetV('/js/common/address.js'); ?>"></script>

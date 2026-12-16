@@ -6,13 +6,13 @@ $saveUrl  = $isEdit ? '/customers/updateGroupData' : '/customers/addGroupData'; 
 $pageHead = $isEdit ? 'Edit Customer Group' : 'Create Customer Group';
 ?>
 
-<?php $this->load->view('common/header'); ?>
+<?php $this->load->view('common/header_tabler'); ?>
 
-<div class="layout-wrapper layout-horizontal layout-content-navbar">
-    <div class="layout-container">
-        <?php $this->load->view('common/menu_view'); ?>
-        <div class="layout-page">
-            <div class="content-wrapper">
+<?php $this->load->view('common/menu_view_tabler'); ?>
+
+<div class="page-wrapper">
+    <?php $this->load->view('common/apex/page_header'); ?>
+    <div class="page-body">
                 <div class="container-xxl flex-grow-1 container-p-y pt-2">
 
                     <form id="CGroupForm" autocomplete="off" novalidate>
@@ -201,12 +201,10 @@ $pageHead = $isEdit ? 'Edit Customer Group' : 'Create Customer Group';
                     </form>
 
                 </div>
-            </div>
-            <?php $this->load->view('common/footer'); ?>
+            <?php $this->load->view('common/footer_tabler'); ?>
 <script src="<?php echo _assetV('/js/common/gstin_fetch.js'); ?>"></script>
-        </div>
-    </div>
-</div>
+    </div><!-- /.page-body -->
+</div><!-- /.page-wrapper -->
 
 <?php if (empty($members)): ?>
 <input type="hidden" id="primaryUIDInput" value="">

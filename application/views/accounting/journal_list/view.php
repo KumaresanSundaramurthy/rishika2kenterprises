@@ -54,23 +54,23 @@ $this->load->view('common/header'); ?>
                     </a>
                 </div>
 
-                <div class="container-xxl flex-grow-1">
-                    <div class="card">
+                <!-- Filter Row -->
+                <div class="apex-filter-row">
+                    <div class="r2k-search-wrap">
+                        <i class="ph ph-magnifying-glass r2k-si"></i>
+                        <input type="text" id="jlSearch" placeholder="Journal #, reference, narration...">
+                        <i class="ph ph-x r2k-clear d-none" id="jlSearchClear"></i>
+                    </div>
+                    <?php $this->load->view('common/transactions/date_filter_btn'); ?>
+                    <div class="apex-filter-spacer"></div>
+                    <a href="javascript:void(0);" class="apex-filter-btn" id="jlRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
+                    <button class="btn btn-primary btn-sm" id="jlNewManualBtn">
+                        <i class="ph ph-plus me-1"></i><?php echo t('btn_new_manual_journal', 'New Journal Entry'); ?>
+                    </button>
+                </div>
 
-                        <!-- Filter Row -->
-                        <div class="apex-filter-row">
-                            <div class="r2k-search-wrap">
-                                <i class="ph ph-magnifying-glass r2k-si"></i>
-                                <input type="text" id="jlSearch" placeholder="Journal #, reference, narration...">
-                                <i class="ph ph-x r2k-clear d-none" id="jlSearchClear"></i>
-                            </div>
-                            <?php $this->load->view('common/transactions/date_filter_btn'); ?>
-                            <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" class="apex-filter-btn" id="jlRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
-                            <button class="btn btn-primary btn-sm" id="jlNewManualBtn">
-                                <i class="ph ph-plus me-1"></i><?php echo t('btn_new_manual_journal', 'New Journal Entry'); ?>
-                            </button>
-                        </div>
+                <div class="container-xxl flex-grow-1">
+                    <div class="card apex-main-card">
 
                         <!-- Table -->
                         <div class="table-responsive">
@@ -326,7 +326,7 @@ $this->load->view('common/header'); ?>
      */
     function _load(page) {
         _page = page || 1;
-        ajaxLoading(1);
+        ajaxLoading(0);
         $.ajax({
             url:      global_services_url + 'api/accounting/getJournalListPage/' + _page,
             method:   'GET',

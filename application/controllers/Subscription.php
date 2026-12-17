@@ -58,6 +58,7 @@ class Subscription extends MY_Controller {
             }
         }
 
+        $this->pageData['PageBackUrl']     = site_url('subscription/dashboard');
         $this->pageData['subscription']   = $subscription;
         $this->pageData['plans']          = $plans;
         $this->pageData['moduleCountMap'] = $moduleCountMap;
@@ -86,13 +87,16 @@ class Subscription extends MY_Controller {
             return;
         }
 
-        $this->pageData['order']   = $order;
-        $this->pageData['orgName'] = $this->pageData['JwtData']->Org->OrgName ?? '';
+        $this->pageData['PageTitle']       = 'Complete Payment';
+        $this->pageData['PageDescription'] = 'Review your order and pay securely via Razorpay.';
+        $this->pageData['order']           = $order;
+        $this->pageData['orgName']         = $this->pageData['JwtData']->Org->OrgName ?? '';
 
         /* Decode base64 from param then validate it's within this app (open-redirect guard) */
         $_encoded = $this->input->get('from', TRUE) ?? '';
         $_rawFrom = $_encoded ? (base64_decode($_encoded, true) ?: '') : '';
-        $this->pageData['backUrl'] = (strpos($_rawFrom, base_url()) === 0) ? $_rawFrom : site_url('subscription/dashboard');
+        $this->pageData['backUrl']     = (strpos($_rawFrom, base_url()) === 0) ? $_rawFrom : site_url('subscription/dashboard');
+        $this->pageData['PageBackUrl'] = $this->pageData['backUrl'];
 
         $this->load->view('common/header');
         $this->load->view('subscription/pay_order', $this->pageData);

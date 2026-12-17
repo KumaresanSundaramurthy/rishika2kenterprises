@@ -56,24 +56,24 @@
 
         </div>
 
+        <!-- Filter Row -->
+        <div class="apex-filter-row">
+          <div class="r2k-search-wrap">
+            <i class="ph ph-magnifying-glass r2k-si"></i>
+            <input type="text" id="SearchDetails" placeholder="Employee, remarks…">
+            <i class="ph ph-x r2k-clear d-none" id="clearSearch"></i>
+          </div>
+          <div class="apex-filter-spacer"></div>
+          <a href="javascript:void(0);" class="apex-filter-btn PageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
+          <button class="btn btn-primary btn-sm" id="btnNewAdvance"
+                  data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('btn_new_advance', 'New Advance'); ?>">
+            <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
+          </button>
+        </div>
+
         <!-- ── Main Content ─────────────────────────────────────────────────── -->
         <div class="container-xxl flex-grow-1">
-          <div class="card">
-
-            <!-- Filter Row -->
-            <div class="apex-filter-row">
-              <div class="r2k-search-wrap">
-                <i class="ph ph-magnifying-glass r2k-si"></i>
-                <input type="text" id="SearchDetails" placeholder="Employee, remarks…">
-                <i class="ph ph-x r2k-clear d-none" id="clearSearch"></i>
-              </div>
-              <div class="apex-filter-spacer"></div>
-              <a href="javascript:void(0);" class="apex-filter-btn PageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
-              <button class="btn btn-primary btn-sm" id="btnNewAdvance"
-                      data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('btn_new_advance', 'New Advance'); ?>">
-                <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
-              </button>
-            </div>
+          <div class="card apex-main-card">
 
             <!-- Tabs Row -->
             <div class="apex-tabs-row">

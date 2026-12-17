@@ -96,6 +96,18 @@ $this->load->view('common/transactions/header'); ?>
                     'pageBackUrl'     => '/reports',
                 ]); ?>
 
+                <!-- Filter Row -->
+                <div class="apex-filter-row">
+                    <div class="ms-year-wrap">
+                        <button class="ms-year-btn" id="msYearPrev" title="Previous year"><i class="ph-caret-left"></i></button>
+                        <span class="ms-year-label" id="msYearLabel"><?php echo $_initYear; ?></span>
+                        <input type="hidden" id="msYear" value="<?php echo $_initYear; ?>" />
+                        <button class="ms-year-btn" id="msYearNext" title="Next year"><i class="ph-caret-right"></i></button>
+                    </div>
+                    <div class="apex-filter-spacer"></div>
+                    <?php $this->load->view('common/partials/export_btn'); ?>
+                </div>
+
                 <div class="container-xxl flex-grow-1">
 
                     <!-- Stat Cards -->
@@ -140,18 +152,6 @@ $this->load->view('common/transactions/header'); ?>
 
                     <!-- Main Card -->
                     <div class="card rpt-accent-card">
-
-                        <!-- Filter Row -->
-                        <div class="apex-filter-row">
-                            <div class="ms-year-wrap">
-                                <button class="ms-year-btn" id="msYearPrev" title="Previous year"><i class="ph-caret-left"></i></button>
-                                <span class="ms-year-label" id="msYearLabel"><?php echo $_initYear; ?></span>
-                                <input type="hidden" id="msYear" value="<?php echo $_initYear; ?>" />
-                                <button class="ms-year-btn" id="msYearNext" title="Next year"><i class="ph-caret-right"></i></button>
-                            </div>
-                            <div class="apex-filter-spacer"></div>
-                            <?php $this->load->view('common/partials/export_btn'); ?>
-                        </div>
 
                         <!-- Table -->
                         <div class="ms-table-wrap">

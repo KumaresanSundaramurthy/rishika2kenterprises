@@ -367,7 +367,7 @@ function getPurchasesDetails(pageNo, rowLimit, filter, afterLoad) {
     );
     $('#purchPagination').addClass('d-none').empty();
     $('.purch-status-tab .trans-tab-count').text('').addClass('d-none');
-
+    ajaxLoading(0);
     $.ajax({
         url    : global_services_url + 'api/transactions/getPageDetails/105/' + pageNo,
         method : 'GET',

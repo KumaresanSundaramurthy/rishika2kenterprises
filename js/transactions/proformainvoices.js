@@ -289,6 +289,7 @@ function getProFormaInvoicesDetails(pageNo, rowLimit, filter, afterLoad) {
     $('#pfTbody').html('<tr><td colspan="9" class="text-center py-4"><span class="spinner-border spinner-border-sm text-primary me-2"></span>Loading...</td></tr>');
     $('#pfPagination').addClass('d-none').empty();
     $('.pf-status-tab .trans-tab-count').text('').addClass('d-none');
+    ajaxLoading(0);
     $.ajax({
         url    : global_services_url + 'api/transactions/getPageDetails/113/' + pageNo,
         method : 'GET',

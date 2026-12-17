@@ -143,10 +143,12 @@ $(function() {
     $('#SettingsMenuBarBtn').click(function() {
         $('#ModulesMenuBar').addClass('d-none');
         $('#SettingsMenuBar').removeClass('d-none');
+        $('.menu-settings-pinned').addClass('d-none');
     });
     $('#SettingsBackMenuBarBtn').click(function() {
         $('#SettingsMenuBar').addClass('d-none');
         $('#ModulesMenuBar').removeClass('d-none');
+        $('.menu-settings-pinned').removeClass('d-none');
     });
 
     // Settings sidebar accordion — handle nested menu-toggle clicks independently

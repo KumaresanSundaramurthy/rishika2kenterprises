@@ -40,25 +40,25 @@ $this->load->view('common/header'); ?>
                     </a>
                 </div>
 
-                <div class="container-xxl flex-grow-1">
-                    <div class="card">
+                <!-- Filter Row -->
+                <div class="apex-filter-row">
+                    <div class="r2k-search-wrap">
+                        <i class="ph ph-magnifying-glass r2k-si"></i>
+                        <input type="text" id="rjSearch" placeholder="Search by title or narration...">
+                        <i class="ph ph-x r2k-clear d-none" id="rjSearchClear"></i>
+                    </div>
+                    <div class="apex-filter-spacer"></div>
+                    <a href="javascript:void(0);" class="apex-filter-btn" id="rjRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
+                    <button class="btn btn-sm btn-outline-warning" id="rjPostAllBtn">
+                        <i class="ph ph-play-circle me-1"></i>Post All Due
+                    </button>
+                    <button class="btn btn-primary btn-sm" id="rjNewBtn">
+                        <i class="ph ph-plus me-1"></i>New Recurring Journal
+                    </button>
+                </div>
 
-                        <!-- Filter Row -->
-                        <div class="apex-filter-row">
-                            <div class="r2k-search-wrap">
-                                <i class="ph ph-magnifying-glass r2k-si"></i>
-                                <input type="text" id="rjSearch" placeholder="Search by title or narration...">
-                                <i class="ph ph-x r2k-clear d-none" id="rjSearchClear"></i>
-                            </div>
-                            <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" class="apex-filter-btn" id="rjRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
-                            <button class="btn btn-sm btn-outline-warning" id="rjPostAllBtn">
-                                <i class="ph ph-play-circle me-1"></i>Post All Due
-                            </button>
-                            <button class="btn btn-primary btn-sm" id="rjNewBtn">
-                                <i class="ph ph-plus me-1"></i>New Recurring Journal
-                            </button>
-                        </div>
+                <div class="container-xxl flex-grow-1">
+                    <div class="card apex-main-card">
 
                         <!-- Table -->
                         <div class="table-responsive">
@@ -319,7 +319,7 @@ $this->load->view('common/header'); ?>
         if (_activeFilter === 'Active') filter.IsActive = 1;
         if (_activeFilter === 'Paused') filter.IsActive = 0;
         if (_activeFilter === 'Due')    filter.Due      = 1;
-        ajaxLoading(1);
+        ajaxLoading(0);
         $.ajax({
             url:      global_services_url + 'api/accounting/getRecurringJournalsPage/' + _rjPage,
             method:   'GET',

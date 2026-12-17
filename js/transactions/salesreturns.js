@@ -381,7 +381,7 @@ function getSalesReturnsDetails(pageNo, rowLimit, filter, afterLoad) {
     );
     $('#srPagination').addClass('d-none').empty();
     $('.sr-status-tab .trans-tab-count').text('').addClass('d-none');
-
+    ajaxLoading(0);
     $.ajax({
         url    : global_services_url + 'api/transactions/getPageDetails/106/' + pageNo,
         method : 'GET',

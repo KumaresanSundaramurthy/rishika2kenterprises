@@ -349,7 +349,7 @@ function getPurchaseOrdersDetails(pageNo, rowLimit, filter, afterLoad) {
     );
     $('#poPagination').addClass('d-none').empty();
     $('.po-status-tab .trans-tab-count').text('').addClass('d-none');
-
+    ajaxLoading(0);
     $.ajax({
         url    : global_services_url + 'api/transactions/getPageDetails/104/' + pageNo,
         method : 'GET',

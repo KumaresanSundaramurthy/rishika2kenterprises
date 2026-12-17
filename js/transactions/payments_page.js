@@ -431,7 +431,7 @@ var PaymentsPage = (function () {
             + '<span class="spinner-border spinner-border-sm text-primary me-2"></span>'
             + 'Loading…</td></tr>'
         );
-
+        ajaxLoading(0);
         $.ajax({
             url    : global_services_url + 'api/payments/getPaymentsPageDetails',
             method : 'GET',

@@ -130,7 +130,7 @@
   function loadPage(page, filter) {
     currentPage = page || 1;
     if (filter !== undefined) filterData = filter;
-    ajaxLoading(1);
+    ajaxLoading(0);
     $.ajax({
       url:      global_services_url + 'api/salaryadvances/getPageDetails/' + currentPage,
       method:   'GET',

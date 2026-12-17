@@ -411,7 +411,7 @@ function getQuotationsDetails(pageNo, rowLimit, filter, afterLoad) {
     );
     $('#quotPagination').addClass('d-none').empty();
     $('.quot-status-tab .trans-tab-count').text('').addClass('d-none');
-
+    ajaxLoading(0);
     $.ajax({
         url    : global_services_url + 'api/transactions/getPageDetails/101/' + pageNo,
         method : 'GET',

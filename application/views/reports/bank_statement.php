@@ -91,6 +91,45 @@ $this->load->view('common/transactions/header'); ?>
                     'pageBackUrl'     => '/reports',
                 ]); ?>
 
+                <div class="apex-filter-row flex-wrap gap-2">
+
+                    <!-- Account selector -->
+                    <div class="rpt-date-group">
+                        <span class="rpt-date-label">Account</span>
+                        <select id="bsAccount" class="bs-acct-select">
+                            <option value="0">All Accounts</option>
+                            <?php foreach ($_bankAccounts as $acct): ?>
+                            <option value="<?php echo (int)$acct['BankAccountUID']; ?>"
+                                <?php echo $_initAccountUID === (int)$acct['BankAccountUID'] ? 'selected' : ''; ?>>
+                                <?php echo htmlspecialchars($acct['IsCash'] ? 'Cash' : ($acct['AccountName'] . ($acct['BankName'] ? ' — ' . $acct['BankName'] : ''))); ?>
+                            </option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+
+                    <div class="rpt-date-group">
+                        <span class="rpt-date-label">From</span>
+                        <div class="rpt-date-input-wrap">
+                            <i class="ph ph-calendar-blank"></i>
+                            <input type="text" id="bsFromDisplay" class="rpt-fp-input" readonly />
+                            <input type="hidden" id="bsFrom" value="<?php echo htmlspecialchars($_initFrom, ENT_QUOTES); ?>" />
+                        </div>
+                    </div>
+                    <div class="rpt-date-group">
+                        <span class="rpt-date-label">To</span>
+                        <div class="rpt-date-input-wrap">
+                            <i class="ph ph-calendar-blank"></i>
+                            <input type="text" id="bsToDisplay" class="rpt-fp-input" readonly />
+                            <input type="hidden" id="bsTo" value="<?php echo htmlspecialchars($_initTo, ENT_QUOTES); ?>" />
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-primary" id="bsApplyBtn">
+                        <i class="ph ph-magnifying-glass me-1"></i>Apply
+                    </button>
+                    <div class="apex-filter-spacer"></div>
+                    <?php $this->load->view('common/partials/export_btn'); ?>
+                </div>
+
                 <div class="container-xxl flex-grow-1">
 
                     <div class="row g-3 mb-3">
@@ -133,44 +172,6 @@ $this->load->view('common/transactions/header'); ?>
                     </div>
 
                     <div class="card rpt-accent-card">
-                        <div class="apex-filter-row flex-wrap gap-2">
-
-                            <!-- Account selector -->
-                            <div class="rpt-date-group">
-                                <span class="rpt-date-label">Account</span>
-                                <select id="bsAccount" class="bs-acct-select">
-                                    <option value="0">All Accounts</option>
-                                    <?php foreach ($_bankAccounts as $acct): ?>
-                                    <option value="<?php echo (int)$acct['BankAccountUID']; ?>"
-                                        <?php echo $_initAccountUID === (int)$acct['BankAccountUID'] ? 'selected' : ''; ?>>
-                                        <?php echo htmlspecialchars($acct['IsCash'] ? 'Cash' : ($acct['AccountName'] . ($acct['BankName'] ? ' — ' . $acct['BankName'] : ''))); ?>
-                                    </option>
-                                    <?php endforeach; ?>
-                                </select>
-                            </div>
-
-                            <div class="rpt-date-group">
-                                <span class="rpt-date-label">From</span>
-                                <div class="rpt-date-input-wrap">
-                                    <i class="ph ph-calendar-blank"></i>
-                                    <input type="text" id="bsFromDisplay" class="rpt-fp-input" readonly />
-                                    <input type="hidden" id="bsFrom" value="<?php echo htmlspecialchars($_initFrom, ENT_QUOTES); ?>" />
-                                </div>
-                            </div>
-                            <div class="rpt-date-group">
-                                <span class="rpt-date-label">To</span>
-                                <div class="rpt-date-input-wrap">
-                                    <i class="ph ph-calendar-blank"></i>
-                                    <input type="text" id="bsToDisplay" class="rpt-fp-input" readonly />
-                                    <input type="hidden" id="bsTo" value="<?php echo htmlspecialchars($_initTo, ENT_QUOTES); ?>" />
-                                </div>
-                            </div>
-                            <button class="btn btn-sm btn-primary" id="bsApplyBtn">
-                                <i class="ph ph-magnifying-glass me-1"></i>Apply
-                            </button>
-                            <div class="apex-filter-spacer"></div>
-                            <?php $this->load->view('common/partials/export_btn'); ?>
-                        </div>
 
                         <div class="rpt-table-wrap">
                             <table class="rpt-table" id="bsTable">

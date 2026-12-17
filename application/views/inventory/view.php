@@ -9,10 +9,7 @@ $this->load->view('common/transactions/header'); ?>
 
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => $PageTitle       ?? 'Inventory',
-                    'pageDescription' => $PageDescription ?? '',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
                 <?php
                 $stats    = $Stats ?? null;
                 $cur      = htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹');
@@ -76,71 +73,71 @@ $this->load->view('common/transactions/header'); ?>
                     </div>
                 </div>
 
+                <!-- Filter Row -->
+                <div class="apex-filter-row">
+                    <div class="r2k-search-wrap">
+                        <i class="ph ph-magnifying-glass r2k-si"></i>
+                        <input type="text" id="invSearchInput" placeholder="Item name or part #...">
+                    </div>
+                    <a href="javascript:void(0);" id="invItemFilterBtn" class="apex-filter-btn" title="Filter by Item">
+                        <i class="ph ph-package me-1" id="invItemFilterIcon"></i>Item
+                    </a>
+                    <a href="javascript:void(0);" id="invCategoryFilterBtn" class="apex-filter-btn" title="Filter by Category">
+                        <i class="ph ph-squares-four me-1" id="invCatFilterIcon"></i>Category
+                    </a>
+                    <a href="javascript:void(0);" id="invStatusFilterBtn" class="apex-filter-btn" title="Filter by Status">
+                        <i class="ph ph-arrows-left-right me-1" id="invStatusFilterIcon"></i>Status
+                    </a>
+                    <?php if (!empty($ShowUserFilter)): ?>
+                    <a href="javascript:void(0);" id="invUpdatedByFilterBtn" class="apex-filter-btn" title="Filter by Updated By">
+                        <i class="ph ph-user me-1" id="invUpdatedByFilterIcon"></i>Updated By
+                    </a>
+                    <?php endif; ?>
+                    <div class="apex-filter-spacer"></div>
+                    <a href="javascript:void(0);" class="apex-filter-btn PageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
+                    <div class="dropdown">
+                        <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle"
+                                data-bs-toggle="dropdown" data-bs-auto-close="true" aria-expanded="false"
+                                title="Export">
+                            <i class="ph ph-export me-1"></i>Export
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end r2k-export-menu" style="min-width:260px;font-size:var(--r2k-text-82);">
+                            <li>
+                                <a class="dropdown-item" href="javascript:void(0);" onclick="invExport('Print')">
+                                    <i class="ph ph-printer me-2 text-secondary"></i>Print Preview
+                                    <small class="text-muted ms-1">(Preview before printing)</small>
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider my-1"></li>
+                            <li>
+                                <a class="dropdown-item" href="javascript:void(0);" onclick="invExport('CSV')">
+                                    <i class="ph ph-file me-2 text-success"></i>CSV
+                                    <small class="text-muted ms-1">(Comma Separated, opens in any spreadsheet)</small>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="javascript:void(0);" onclick="invExport('Excel')">
+                                    <i class="ph ph-file-arrow-up me-2 text-success"></i>Excel
+                                    <small class="text-muted ms-1">(Microsoft Excel .xlsx format)</small>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="javascript:void(0);" onclick="invExport('Pdf')">
+                                    <i class="ph ph-file-pdf me-2 text-danger"></i>PDF
+                                    <small class="text-muted ms-1">(Fixed layout, best for sharing)</small>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="<?= site_url('inventory/timeline') ?>" class="btn btn-sm btn-outline-primary"><i class="ph ph-clock-counter-clockwise me-1"></i>Timeline</a>
+                    <button type="button" class="btn btn-sm btn-outline-danger" id="invBulkStockOutBtn" style="display:none;"><i class="ph ph-minus-circle me-1"></i>Bulk Stock Out</button>
+                    <button type="button" class="btn btn-sm btn-outline-success" id="invBulkStockInBtn" style="display:none;"><i class="ph ph-plus-circle me-1"></i>Bulk Stock In</button>
+                </div>
+
                 <div class="container-xxl flex-grow-1 container-p-y">
 
                     <!-- ── Main Card ──────────────────────────────────────── -->
-                    <div class="card">
-
-                        <!-- Filter Row -->
-                        <div class="apex-filter-row">
-                            <div class="r2k-search-wrap">
-                                <i class="ph ph-magnifying-glass r2k-si"></i>
-                                <input type="text" id="invSearchInput" placeholder="Item name or part #...">
-                            </div>
-                            <a href="javascript:void(0);" id="invItemFilterBtn" class="apex-filter-btn" title="Filter by Item">
-                                <i class="ph ph-package me-1" id="invItemFilterIcon"></i>Item
-                            </a>
-                            <a href="javascript:void(0);" id="invCategoryFilterBtn" class="apex-filter-btn" title="Filter by Category">
-                                <i class="ph ph-squares-four me-1" id="invCatFilterIcon"></i>Category
-                            </a>
-                            <a href="javascript:void(0);" id="invStatusFilterBtn" class="apex-filter-btn" title="Filter by Status">
-                                <i class="ph ph-arrows-left-right me-1" id="invStatusFilterIcon"></i>Status
-                            </a>
-                            <?php if (!empty($ShowUserFilter)): ?>
-                            <a href="javascript:void(0);" id="invUpdatedByFilterBtn" class="apex-filter-btn" title="Filter by Updated By">
-                                <i class="ph ph-user me-1" id="invUpdatedByFilterIcon"></i>Updated By
-                            </a>
-                            <?php endif; ?>
-                            <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" class="apex-filter-btn PageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
-                            <div class="dropdown">
-                                <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle"
-                                        data-bs-toggle="dropdown" data-bs-auto-close="true" aria-expanded="false"
-                                        title="Export">
-                                    <i class="ph ph-export me-1"></i>Export
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end r2k-export-menu" style="min-width:260px;font-size:var(--r2k-text-82);">
-                                    <li>
-                                        <a class="dropdown-item" href="javascript:void(0);" onclick="invExport('Print')">
-                                            <i class="ph ph-printer me-2 text-secondary"></i>Print Preview
-                                            <small class="text-muted ms-1">(Preview before printing)</small>
-                                        </a>
-                                    </li>
-                                    <li><hr class="dropdown-divider my-1"></li>
-                                    <li>
-                                        <a class="dropdown-item" href="javascript:void(0);" onclick="invExport('CSV')">
-                                            <i class="ph ph-file me-2 text-success"></i>CSV
-                                            <small class="text-muted ms-1">(Comma Separated, opens in any spreadsheet)</small>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="dropdown-item" href="javascript:void(0);" onclick="invExport('Excel')">
-                                            <i class="ph ph-file-arrow-up me-2 text-success"></i>Excel
-                                            <small class="text-muted ms-1">(Microsoft Excel .xlsx format)</small>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="dropdown-item" href="javascript:void(0);" onclick="invExport('Pdf')">
-                                            <i class="ph ph-file-pdf me-2 text-danger"></i>PDF
-                                            <small class="text-muted ms-1">(Fixed layout, best for sharing)</small>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </div>
-                            <a href="<?= site_url('inventory/timeline') ?>" class="btn btn-sm btn-outline-primary"><i class="ph ph-clock-counter-clockwise me-1"></i>Timeline</a>
-                            <button type="button" class="btn btn-sm btn-outline-danger" id="invBulkStockOutBtn" style="display:none;"><i class="ph ph-minus-circle me-1"></i>Bulk Stock Out</button>
-                            <button type="button" class="btn btn-sm btn-outline-success" id="invBulkStockInBtn" style="display:none;"><i class="ph ph-plus-circle me-1"></i>Bulk Stock In</button>
-                        </div>
+                    <div class="card apex-main-card">
 
                         <!-- Tabs Row -->
                         <div class="apex-tabs-row">

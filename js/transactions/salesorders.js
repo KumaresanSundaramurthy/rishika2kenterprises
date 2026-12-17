@@ -322,7 +322,7 @@ function getSalesOrdersDetails(pageNo, rowLimit, filter, afterLoad) {
     );
     $('#soPagination').addClass('d-none').empty();
     $('.so-status-tab .trans-tab-count').text('').addClass('d-none');
-
+    ajaxLoading(0);
     $.ajax({
         url    : global_services_url + 'api/transactions/getPageDetails/102/' + pageNo,
         method : 'GET',

@@ -326,7 +326,7 @@ function getPurchaseReturnsDetails(pageNo, rowLimit, filter, afterLoad) {
     );
     $('#prPagination').addClass('d-none').empty();
     $('.pr-status-tab .trans-tab-count').text('').addClass('d-none');
-
+    ajaxLoading(0);
     $.ajax({
         url    : global_services_url + 'api/transactions/getPageDetails/108/' + pageNo,
         method : 'GET',

@@ -94,6 +94,30 @@ $this->load->view('common/transactions/header'); ?>
                     'pageBackUrl'     => '/reports',
                 ]); ?>
 
+                <div class="apex-filter-row flex-wrap gap-2">
+                    <div class="rpt-date-group">
+                        <span class="rpt-date-label">From</span>
+                        <div class="rpt-date-input-wrap">
+                            <i class="ph ph-calendar-blank"></i>
+                            <input type="text" id="tbFromDisplay" class="rpt-fp-input" readonly />
+                            <input type="hidden" id="tbFrom" value="<?php echo htmlspecialchars($_initFrom, ENT_QUOTES); ?>" />
+                        </div>
+                    </div>
+                    <div class="rpt-date-group">
+                        <span class="rpt-date-label">To</span>
+                        <div class="rpt-date-input-wrap">
+                            <i class="ph ph-calendar-blank"></i>
+                            <input type="text" id="tbToDisplay" class="rpt-fp-input" readonly />
+                            <input type="hidden" id="tbTo" value="<?php echo htmlspecialchars($_initTo, ENT_QUOTES); ?>" />
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-primary" id="tbApplyBtn">
+                        <i class="ph ph-magnifying-glass me-1"></i>Apply
+                    </button>
+                    <div class="apex-filter-spacer"></div>
+                    <?php $this->load->view('common/partials/export_btn'); ?>
+                </div>
+
                 <div class="container-xxl flex-grow-1">
 
                     <div class="row g-3 mb-3">
@@ -136,29 +160,6 @@ $this->load->view('common/transactions/header'); ?>
                     </div>
 
                     <div class="card rpt-accent-card">
-                        <div class="apex-filter-row flex-wrap gap-2">
-                            <div class="rpt-date-group">
-                                <span class="rpt-date-label">From</span>
-                                <div class="rpt-date-input-wrap">
-                                    <i class="ph ph-calendar-blank"></i>
-                                    <input type="text" id="tbFromDisplay" class="rpt-fp-input" readonly />
-                                    <input type="hidden" id="tbFrom" value="<?php echo htmlspecialchars($_initFrom, ENT_QUOTES); ?>" />
-                                </div>
-                            </div>
-                            <div class="rpt-date-group">
-                                <span class="rpt-date-label">To</span>
-                                <div class="rpt-date-input-wrap">
-                                    <i class="ph ph-calendar-blank"></i>
-                                    <input type="text" id="tbToDisplay" class="rpt-fp-input" readonly />
-                                    <input type="hidden" id="tbTo" value="<?php echo htmlspecialchars($_initTo, ENT_QUOTES); ?>" />
-                                </div>
-                            </div>
-                            <button class="btn btn-sm btn-primary" id="tbApplyBtn">
-                                <i class="ph ph-magnifying-glass me-1"></i>Apply
-                            </button>
-                            <div class="apex-filter-spacer"></div>
-                            <?php $this->load->view('common/partials/export_btn'); ?>
-                        </div>
 
                         <div class="rpt-table-wrap">
                             <table class="rpt-table" id="tbTable">

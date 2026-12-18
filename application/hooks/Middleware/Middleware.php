@@ -293,6 +293,7 @@ class Middleware {
 						'signuppayment', 'billingcheckout', 'razorpay', 'users', 'roles',
 						'packinglists', 'transactions', 'profile',
 						'branches', 'activitylog', 'barcodeconfig', 'drive', 'printthemes',
+						'notifications',
 					];
 					if (!in_array($_currentCtrl, $_sysControllers, true)) {
 						$_subMenus  = $CI->redisservice->getUserCache('submenus') ?? [];

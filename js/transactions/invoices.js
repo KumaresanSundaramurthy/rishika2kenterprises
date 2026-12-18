@@ -308,7 +308,7 @@ function _buildInvHtml(rows, offset) {
                 ' data-total="' + netAmt + '"' +
                 ' data-paid="' + paidAmt + '"' +
                 ' data-pending="' + pendingAmt + '">' +
-                '<i class="ph ph-money-withdraw me-2 text-success"></i>Receive Payment</button></li>';
+                '<i class="ph ph-hand-coins me-2 text-success"></i>Receive Payment</button></li>';
             html += '<li><hr class="dropdown-divider my-1"></li>';
         }
 
@@ -332,6 +332,13 @@ function _buildInvHtml(rows, offset) {
                     ' data-uid="' + parseInt(r.PartyUID, 10) + '" data-trans-uid="' + parseInt(r.TransUID, 10) + '"' +
                     ' data-name="' + _invEsc(partyName) + '" data-mobile="' + _invEsc(mobile) + '" data-email="' + _invEsc(email) + '"' +
                     ' data-module-uid="' + invModUID + '" style="color:#1565c0;"><i class="ph ph-envelope me-2"></i>Send Email</button></li>';
+                if (showPending) {
+                    html += '<li><button class="dropdown-item inv-send-reminder"' +
+                        ' data-uid="' + parseInt(r.TransUID, 10) + '"' +
+                        ' data-email="' + _invEsc(email) + '"' +
+                        ' data-name="' + _invEsc(partyName) + '">' +
+                        '<i class="ph ph-bell-ringing me-2 text-primary"></i>Send Reminder</button></li>';
+                }
             }
         }
 
@@ -364,6 +371,16 @@ function _buildInvHtml(rows, offset) {
 
     return html;
 }
+
+// -- Send Reminder (manual) --------------------------------------------------
+$(document).on('click', '.inv-send-reminder', function () {
+    var transUID = parseInt($(this).data('uid'), 10);
+    var email    = String($(this).data('email') || '');
+    var name     = String($(this).data('name')  || '');
+    if (typeof openSendReminderModal === 'function') {
+        openSendReminderModal(transUID, email, name);
+    }
+});
 
 // -- WhatsApp link handler ---------------------------------------------------
 $(document).on('click', '.inv-wa-link', function (e) {

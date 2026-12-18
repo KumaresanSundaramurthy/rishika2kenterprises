@@ -512,7 +512,7 @@ $(function () {
                         _pendingPrintFormat = null;
                         _isDirty = false;
                         if (response.Token) {
-                            window.open('/flow/doc/' + response.Token + '?format=' + _fmt, '_blank');
+                            window.open('/app/flow/doc/' + response.Token + '?format=' + _fmt, '_blank');
                         }
                         window._r2kRedirecting = true;
                         showUIBlock();

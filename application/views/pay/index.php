@@ -1,184 +1,163 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Invoice Payment — <?php echo htmlspecialchars($stub->UniqueNumber ?? '', ENT_QUOTES, 'UTF-8'); ?></title>
+<title>Pay <?php echo htmlspecialchars($stub->UniqueNumber ?? '', ENT_QUOTES, 'UTF-8'); ?></title>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
 
 body {
-    font-family: 'Segoe UI', 'Public Sans', system-ui, sans-serif;
-    background: #040b18;
-    color: #e2e8f0;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: linear-gradient(145deg, #1a2d6e 0%, #2e1468 48%, #0f3f70 100%);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-}
-
-/* ── Top bar ─────────────────────────────────────────────────── */
-.pay-topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1rem 2rem;
-    border-bottom: 1px solid rgba(105, 108, 255, 0.1);
-    background: rgba(4, 11, 24, 0.9);
-    position: sticky;
-    top: 0;
-    z-index: 10;
-}
-
-.pay-org {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-}
-
-.pay-org-logo {
-    height: 34px;
-    width: auto;
-    border-radius: 6px;
-    object-fit: contain;
-}
-
-.pay-org-initial {
-    width: 34px; height: 34px;
-    border-radius: 8px;
-    background: linear-gradient(135deg, #696cff, #38bdf8);
-    display: flex; align-items: center; justify-content: center;
-    font-size:var(--r2k-text-85);
-    font-weight: 800;
-    color: #fff;
-    letter-spacing: -0.02em;
-    flex-shrink: 0;
-}
-
-.pay-org-name {
-    font-size: 0.92rem;
-    font-weight: 700;
-    color: #e2e8f0;
-    letter-spacing: 0.01em;
-}
-
-.pay-secure-badge {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size:var(--r2k-text-sm);
-    color: rgba(160, 190, 215, 0.45);
-    border: 1px solid rgba(105, 108, 255, 0.12);
-    border-radius: 100px;
-    padding: 0.3rem 0.75rem;
-}
-
-.pay-secure-dot {
-    width: 7px; height: 7px;
-    border-radius: 50%;
-    background: #4ade80;
-    box-shadow: 0 0 6px rgba(74, 222, 128, 0.6);
-    flex-shrink: 0;
-}
-
-/* ── Body ────────────────────────────────────────────────────── */
-.pay-body {
-    flex: 1;
-    display: flex;
     align-items: center;
     justify-content: center;
-    padding: 2.5rem 1.25rem 4rem;
+    padding: 1.5rem 1rem 3rem;
 }
 
-/* ── Card ────────────────────────────────────────────────────── */
+/* ── Card shell ─────────────────────────────────────────────── */
 .pay-card {
     width: 100%;
-    max-width: 460px;
-    background: rgba(8, 18, 38, 0.92);
-    border: 1px solid rgba(105, 108, 255, 0.18);
-    border-radius: 18px;
-    padding: 2rem 2rem 1.75rem;
-    box-shadow:
-        0 0 0 1px rgba(105, 108, 255, 0.06),
-        0 24px 64px rgba(0, 0, 0, 0.55);
-    animation: payFadeUp 0.4s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+    max-width: 440px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.5);
+    animation: payFadeUp 0.4s cubic-bezier(0.34, 1.3, 0.64, 1) both;
 }
 
 @keyframes payFadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to   { opacity: 1; transform: translateY(0);    }
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
-/* ── Card header ─────────────────────────────────────────────── */
-.pay-card-header {
+/* ── Org header banner ──────────────────────────────────────── */
+.pay-org-banner {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 60%, #6d28d9 100%);
+    padding: 1.75rem 1.75rem 1.5rem;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    margin-bottom: 1.5rem;
+    text-align: center;
+    gap: 0.6rem;
+    position: relative;
 }
 
-.pay-card-title {
+.pay-org-banner::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0; right: 0;
+    height: 20px;
+    background: #0f1a3a;
+    clip-path: ellipse(55% 100% at 50% 100%);
+}
+
+.pay-org-logo-wrap {
+    width: 70px; height: 70px;
+    border-radius: 16px;
+    background: #fff;
+    border: none;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.3), 0 0 0 3px rgba(255,255,255,0.2);
+}
+
+.pay-org-logo-wrap img {
+    width: 100%; height: 100%;
+    object-fit: contain;
+    padding: 8px;
+}
+
+.pay-org-initial-text {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: -0.02em;
+}
+
+.pay-org-banner-name {
     font-size: 1.1rem;
     font-weight: 800;
-    color: #f0f4f8;
-    letter-spacing: -0.01em;
+    color: #fff;
+    letter-spacing: 0.01em;
 }
 
-.pay-status-badge {
-    font-size:var(--r2k-text-65);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 0.25rem 0.65rem;
+.pay-org-banner-sub {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.6);
+    font-weight: 500;
+}
+
+.pay-org-banner-inv {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
     border-radius: 100px;
-    background: rgba(105, 108, 255, 0.12);
-    border: 1px solid rgba(105, 108, 255, 0.28);
-    color: #a5b4fc;
+    padding: 0.22rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: 0.03em;
+    margin-top: 0.1rem;
 }
 
-.pay-status-badge.paid {
-    background: rgba(34, 197, 94, 0.12);
-    border-color: rgba(34, 197, 94, 0.3);
-    color: #4ade80;
+/* ── Card body ──────────────────────────────────────────────── */
+.pay-card-body {
+    background: #0f1a3a;
+    padding: 1.5rem 1.75rem 1.75rem;
 }
 
-/* ── Invoice meta ────────────────────────────────────────────── */
-.pay-meta {
-    background: rgba(105, 108, 255, 0.05);
-    border: 1px solid rgba(105, 108, 255, 0.1);
+/* ── Trust strip ────────────────────────────────────────────── */
+.pay-trust {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 0.65rem 1rem;
+    background: rgba(99, 102, 241, 0.08);
+    border: 1px solid rgba(99, 102, 241, 0.15);
     border-radius: 10px;
-    padding: 0.85rem 1rem;
     margin-bottom: 1.25rem;
 }
 
-.pay-meta-row {
+.pay-trust-item {
     display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: rgba(199, 210, 254, 0.65);
+}
+
+.pay-trust-sep {
+    width: 1px; height: 14px;
+    background: rgba(99, 102, 241, 0.2);
+}
+
+/* ── Customer row ───────────────────────────────────────────── */
+.pay-customer-row {
+    display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
+    margin-bottom: 1.2rem;
     font-size: 0.83rem;
 }
 
-.pay-meta-row + .pay-meta-row {
-    margin-top: 0.45rem;
-    padding-top: 0.45rem;
-    border-top: 1px solid rgba(105, 108, 255, 0.08);
-}
+.pay-customer-label { color: rgba(148, 163, 184, 0.55); font-weight: 500; }
+.pay-customer-val   { font-weight: 700; color: #e2e8f0; text-align: right; }
 
-.pay-meta-key {
-    color: rgba(160, 190, 215, 0.5);
-    font-weight: 500;
-    flex-shrink: 0;
-}
-
-.pay-meta-val {
-    font-weight: 700;
-    color: #d4e4f7;
-    text-align: right;
-    word-break: break-word;
-}
-
-/* ── Amount breakdown ────────────────────────────────────────── */
+/* ── Amount breakdown ───────────────────────────────────────── */
 .pay-amounts {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
     margin-bottom: 1rem;
 }
 
@@ -186,44 +165,36 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.45rem 0;
-    font-size:var(--r2k-text-85);
-    border-bottom: 1px solid rgba(105, 108, 255, 0.06);
+    padding: 0.38rem 0;
+    font-size: 0.84rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
 }
 
-.pay-amt-row:last-child { border-bottom: none; }
+.pay-amt-row:last-child { border-bottom: none; padding-bottom: 0; }
+.pay-amt-row:first-child { padding-top: 0; }
 
-.pay-amt-key { color: rgba(160, 190, 215, 0.55); }
+.pay-amt-key { color: rgba(148, 163, 184, 0.55); }
 
 .pay-amt-val {
     font-weight: 600;
-    color: #d4e4f7;
+    color: #e2e8f0;
     font-variant-numeric: tabular-nums;
-}
-
-.pay-amt-row.balance {
-    padding-top: 0.6rem;
-    margin-top: 0.2rem;
-    border-top: 1px dashed rgba(105, 108, 255, 0.2);
-    border-bottom: none;
 }
 
 .pay-amt-row.balance .pay-amt-key {
     font-weight: 700;
-    color: rgba(165, 180, 252, 0.8);
-    font-size:var(--r2k-text-88);
+    color: rgba(199, 210, 254, 0.8);
 }
 
 .pay-amt-row.balance .pay-amt-val {
     color: #a5b4fc;
-    font-size: 1rem;
     font-weight: 800;
 }
 
-/* ── Amount to pay box ───────────────────────────────────────── */
+/* ── Amount to pay box ──────────────────────────────────────── */
 .pay-to-pay {
-    background: rgba(105, 108, 255, 0.08);
-    border: 1px solid rgba(105, 108, 255, 0.22);
+    background: linear-gradient(135deg, rgba(99,102,241,0.18) 0%, rgba(139,92,246,0.14) 100%);
+    border: 1px solid rgba(165, 180, 252, 0.3);
     border-radius: 12px;
     padding: 1rem 1.25rem;
     display: flex;
@@ -233,31 +204,31 @@ body {
 }
 
 .pay-to-pay-label {
-    font-size:var(--r2k-text-75);
+    font-size: 0.7rem;
     font-weight: 600;
-    color: rgba(165, 180, 252, 0.7);
-    letter-spacing: 0.06em;
+    color: rgba(199, 210, 254, 0.6);
+    letter-spacing: 0.08em;
     text-transform: uppercase;
 }
 
 .pay-to-pay-amount {
-    font-size: 1.7rem;
-    font-weight: 800;
+    font-size: 1.75rem;
+    font-weight: 900;
     color: #f0f4f8;
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
 }
 
-/* ── Alert ───────────────────────────────────────────────────── */
+/* ── Alert ──────────────────────────────────────────────────── */
 .pay-alert {
     display: none;
     align-items: flex-start;
     gap: 0.5rem;
     background: rgba(239, 68, 68, 0.1);
-    border: 1px solid rgba(239, 68, 68, 0.28);
+    border: 1px solid rgba(239, 68, 68, 0.3);
     border-radius: 8px;
-    padding: 0.7rem 0.9rem;
-    font-size:var(--r2k-text-82);
+    padding: 0.65rem 0.85rem;
+    font-size: 0.82rem;
     color: #fca5a5;
     line-height: 1.45;
     margin-bottom: 1rem;
@@ -265,15 +236,15 @@ body {
 
 .pay-alert.show { display: flex; }
 
-/* ── Pay button ──────────────────────────────────────────────── */
+/* ── Pay button ─────────────────────────────────────────────── */
 .pay-btn {
     width: 100%;
     padding: 0.9rem 1.5rem;
-    background: linear-gradient(135deg, #696cff 0%, #5254cc 100%);
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
     border: none;
     border-radius: 10px;
     color: #fff;
-    font-size: 0.95rem;
+    font-size: 1rem;
     font-weight: 700;
     font-family: inherit;
     cursor: pointer;
@@ -281,28 +252,22 @@ body {
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    letter-spacing: 0.01em;
-    box-shadow: 0 4px 24px rgba(105, 108, 255, 0.35);
+    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.5);
     transition: all 0.2s;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.9rem;
 }
 
 .pay-btn:hover:not(:disabled) {
-    background: linear-gradient(135deg, #7b7fff 0%, #696cff 100%);
-    box-shadow: 0 6px 30px rgba(105, 108, 255, 0.5);
+    background: linear-gradient(135deg, #818cf8 0%, #a78bfa 100%);
+    box-shadow: 0 6px 28px rgba(99, 102, 241, 0.65);
     transform: translateY(-1px);
 }
 
 .pay-btn:active:not(:disabled) { transform: translateY(0); }
 
-.pay-btn:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-    transform: none;
-    box-shadow: none;
-}
+.pay-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
 
-/* ── Spinner ─────────────────────────────────────────────────── */
+/* ── Spinner ────────────────────────────────────────────────── */
 .pay-spinner {
     display: inline-block;
     width: 16px; height: 16px;
@@ -313,34 +278,33 @@ body {
 }
 @keyframes paySpin { to { transform: rotate(360deg); } }
 
-/* ── Footer note ─────────────────────────────────────────────── */
-.pay-footer-note {
-    text-align: center;
-    font-size: 0.73rem;
-    color: rgba(160, 190, 215, 0.28);
+/* ── Razorpay badge ─────────────────────────────────────────── */
+.pay-rzp-badge {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.35rem;
+    gap: 0.4rem;
+    font-size: 0.72rem;
+    color: rgba(148, 163, 184, 0.4);
 }
 
-/* ── Success state ───────────────────────────────────────────── */
+/* ── Success state ──────────────────────────────────────────── */
 .pay-success {
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    padding: 0.5rem 0;
+    padding: 0.75rem 0 0.5rem;
     gap: 0.85rem;
 }
 
 .pay-success-icon {
-    width: 64px; height: 64px;
-    background: rgba(34, 197, 94, 0.1);
-    border: 1.5px solid rgba(34, 197, 94, 0.35);
+    width: 68px; height: 68px;
+    background: rgba(34, 197, 94, 0.12);
+    border: 2px solid rgba(34, 197, 94, 0.4);
     border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    font-size: 1.8rem;
+    font-size: 1.9rem;
     color: #4ade80;
     animation: payPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
@@ -351,15 +315,15 @@ body {
 }
 
 .pay-success-title {
-    font-size: 1.2rem;
+    font-size: 1.25rem;
     font-weight: 800;
     color: #f0f4f8;
 }
 
 .pay-success-msg {
-    font-size:var(--r2k-text-85);
-    color: rgba(160, 190, 215, 0.6);
-    line-height: 1.6;
+    font-size: 0.84rem;
+    color: rgba(148, 163, 184, 0.65);
+    line-height: 1.65;
     max-width: 300px;
 }
 
@@ -367,15 +331,15 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    padding: 0.7rem 1.5rem;
+    padding: 0.75rem 1.75rem;
     background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
     border-radius: 10px;
     color: #fff;
-    font-size:var(--r2k-text-88);
+    font-size: 0.9rem;
     font-weight: 700;
     text-decoration: none;
     transition: all 0.2s;
-    box-shadow: 0 4px 18px rgba(34, 197, 94, 0.3);
+    box-shadow: 0 4px 18px rgba(34, 197, 94, 0.4);
     border: none;
     cursor: pointer;
     font-family: inherit;
@@ -383,38 +347,28 @@ body {
 
 .pay-receipt-btn:hover {
     transform: translateY(-1px);
-    box-shadow: 0 6px 24px rgba(34, 197, 94, 0.45);
+    box-shadow: 0 6px 24px rgba(34, 197, 94, 0.55);
 }
 
-/* ── Already-paid state ──────────────────────────────────────── */
-.pay-already-paid {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 0.85rem;
-    padding: 0.5rem 0;
-}
-
-/* ── No Razorpay warning ─────────────────────────────────────── */
+/* ── No Razorpay warning ────────────────────────────────────── */
 .pay-no-rzp {
-    background: rgba(245, 158, 11, 0.08);
-    border: 1px solid rgba(245, 158, 11, 0.25);
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.28);
     border-radius: 8px;
     padding: 0.75rem 1rem;
-    font-size:var(--r2k-text-82);
-    color: rgba(253, 230, 138, 0.85);
+    font-size: 0.82rem;
+    color: rgba(253, 230, 138, 0.9);
     text-align: center;
     line-height: 1.5;
-    margin-bottom: 0;
 }
 
-/* ── Responsive ──────────────────────────────────────────────── */
+/* ── Responsive ─────────────────────────────────────────────── */
 @media (max-width: 480px) {
-    .pay-topbar { padding: 0.85rem 1.25rem; }
-    .pay-card { padding: 1.5rem 1.25rem 1.35rem; border-radius: 14px; }
+    body { padding: 0 0 2rem; }
+    .pay-card { border-radius: 0 0 20px 20px; max-width: 100%; }
+    .pay-org-banner { padding: 1.5rem 1.5rem 1.35rem; }
+    .pay-card-body { padding: 1.25rem 1.4rem 1.5rem; }
     .pay-to-pay-amount { font-size: 1.45rem; }
-    .pay-secure-badge { display: none; }
 }
 </style>
 </head>
@@ -423,33 +377,43 @@ body {
 <?php
 $e       = fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
 $fmtAmt  = fn(float $v): string  => '&#8377;' . number_format($v, 2);
-$orgName = $e($org->BrandName ?? $org->Name ?? 'Invoice Payment');
-$initial = strtoupper(mb_substr(strip_tags($org->BrandName ?? $org->Name ?? 'P'), 0, 1));
+$orgNameEsc = $e($orgName);
+$initial    = strtoupper(mb_substr($orgName, 0, 1) ?: 'V');
 ?>
 
-<!-- Top bar -->
-<div class="pay-topbar">
-    <div class="pay-org">
-        <?php if (!empty($org->Logo)): ?>
-        <img src="<?php echo $e($org->Logo); ?>" class="pay-org-logo" alt="Logo">
-        <?php else: ?>
-        <div class="pay-org-initial"><?php echo $initial; ?></div>
-        <?php endif; ?>
-        <span class="pay-org-name"><?php echo $orgName; ?></span>
-    </div>
-    <div class="pay-secure-badge">
-        <span class="pay-secure-dot"></span>
-        SSL Secured
-    </div>
-</div>
+<div class="pay-card">
 
-<!-- Body -->
-<div class="pay-body">
-    <div class="pay-card">
+    <!-- ── Organisation banner ───────────────────────────── -->
+    <div class="pay-org-banner">
+        <div class="pay-org-logo-wrap">
+            <?php if (!empty($orgLogo)): ?>
+            <img src="<?php echo $e($orgLogo); ?>" alt="<?php echo $orgNameEsc; ?> logo">
+            <?php else: ?>
+            <span class="pay-org-initial-text"><?php echo $initial; ?></span>
+            <?php endif; ?>
+        </div>
+        <div class="pay-org-banner-name"><?php echo $orgNameEsc; ?></div>
+        <div class="pay-org-banner-sub">is requesting a payment</div>
+        <div class="pay-org-banner-inv">
+            &#128196;&nbsp;<?php echo $e($stub->UniqueNumber ?? '—'); ?>
+        </div>
+    </div>
+
+    <!-- ── Card body ─────────────────────────────────────── -->
+    <div class="pay-card-body">
+
+        <!-- Trust strip -->
+        <div class="pay-trust">
+            <span class="pay-trust-item">&#128274;&nbsp; SSL Secured</span>
+            <span class="pay-trust-sep"></span>
+            <span class="pay-trust-item">&#9989;&nbsp; Verified Merchant</span>
+            <span class="pay-trust-sep"></span>
+            <span class="pay-trust-item">&#127919;&nbsp; Razorpay</span>
+        </div>
 
         <?php if ($isFullyPaid): ?>
-        <!-- ── Already fully paid ───────────────────────────────── -->
-        <div class="pay-already-paid">
+        <!-- Already paid -->
+        <div class="pay-success">
             <div class="pay-success-icon">&#10003;</div>
             <div class="pay-success-title">Invoice Fully Paid</div>
             <p class="pay-success-msg">
@@ -459,29 +423,16 @@ $initial = strtoupper(mb_substr(strip_tags($org->BrandName ?? $org->Name ?? 'P')
         </div>
 
         <?php else: ?>
-        <!-- ── Payment form ─────────────────────────────────────── -->
+        <!-- Payment form -->
         <div id="payMain">
 
-            <div class="pay-card-header">
-                <div class="pay-card-title">Invoice Payment</div>
-                <div class="pay-status-badge">
-                    <?php echo $e($stub->DocStatus ?? 'Issued'); ?>
-                </div>
+            <!-- Customer -->
+            <div class="pay-customer-row">
+                <span class="pay-customer-label">Customer</span>
+                <span class="pay-customer-val"><?php echo $e($custInfo->PartyName ?? '—'); ?></span>
             </div>
 
-            <!-- Invoice meta -->
-            <div class="pay-meta">
-                <div class="pay-meta-row">
-                    <span class="pay-meta-key">Invoice No</span>
-                    <span class="pay-meta-val"><?php echo $e($stub->UniqueNumber ?? '—'); ?></span>
-                </div>
-                <div class="pay-meta-row">
-                    <span class="pay-meta-key">Customer</span>
-                    <span class="pay-meta-val"><?php echo $e($custInfo->PartyName ?? '—'); ?></span>
-                </div>
-            </div>
-
-            <!-- Amount breakdown -->
+            <!-- Amounts -->
             <div class="pay-amounts">
                 <div class="pay-amt-row">
                     <span class="pay-amt-key">Invoice Amount</span>
@@ -490,7 +441,7 @@ $initial = strtoupper(mb_substr(strip_tags($org->BrandName ?? $org->Name ?? 'P')
                 <?php if ($alreadyPaid > 0): ?>
                 <div class="pay-amt-row">
                     <span class="pay-amt-key">Already Paid</span>
-                    <span class="pay-amt-val" style="color:#4ade80;"><?php echo $fmtAmt($alreadyPaid); ?></span>
+                    <span class="pay-amt-val" style="color:#86efac;"><?php echo $fmtAmt($alreadyPaid); ?></span>
                 </div>
                 <?php endif; ?>
                 <div class="pay-amt-row balance">
@@ -507,46 +458,50 @@ $initial = strtoupper(mb_substr(strip_tags($org->BrandName ?? $org->Name ?? 'P')
 
             <!-- Alert -->
             <div class="pay-alert" id="payAlert">
-                <span style="flex-shrink:0;font-size:0.95rem;">&#9888;</span>
+                <span style="flex-shrink:0;">&#9888;</span>
                 <span id="payAlertText"></span>
             </div>
 
             <?php if ($rzpEnabled): ?>
-            <!-- Pay button -->
             <button type="button" class="pay-btn" id="payBtn" onclick="payInitiate()">
-                <span id="payBtnLabel">Pay <?php echo $fmtAmt($balance); ?></span>
+                <span id="payBtnLabel">&#128274;&nbsp; Pay <?php echo $fmtAmt($balance); ?></span>
                 <span id="payBtnSpinner" hidden><span class="pay-spinner"></span></span>
             </button>
             <?php else: ?>
             <div class="pay-no-rzp">
                 &#9888;&nbsp; Online payment is not currently enabled. Please contact
-                <strong><?php echo $orgName; ?></strong> directly to settle this invoice.
+                <strong><?php echo $orgNameEsc; ?></strong> directly.
             </div>
             <?php endif; ?>
 
-            <div class="pay-footer-note">
-                <span>&#128274;</span> Payments are processed securely via Razorpay
+            <div class="pay-rzp-badge">
+                <span>&#128274;</span>
+                <span>Payments processed securely via Razorpay. Your data is encrypted.</span>
             </div>
 
         </div><!-- /#payMain -->
 
-        <!-- Success state (shown after payment) -->
+        <!-- Success state -->
         <div id="paySuccess" class="pay-success" hidden>
             <div class="pay-success-icon">&#10003;</div>
             <div class="pay-success-title">Payment Successful!</div>
             <p class="pay-success-msg">
                 Your payment for invoice <strong><?php echo $e($stub->UniqueNumber ?? ''); ?></strong>
-                has been verified and recorded.
+                has been verified and recorded by <strong><?php echo $orgNameEsc; ?></strong>.
             </p>
             <button type="button" class="pay-receipt-btn" id="payReceiptBtn" onclick="payOpenReceipt()">
                 &#128196; View Receipt
             </button>
+            <a href="<?php echo htmlspecialchars($docUrl ?? '#', ENT_QUOTES, 'UTF-8'); ?>"
+               style="font-size:0.8rem;color:rgba(148,163,184,0.5);text-decoration:underline;">
+                View Invoice
+            </a>
         </div>
 
-        <?php endif; /* end !$isFullyPaid */ ?>
+        <?php endif; ?>
 
-    </div><!-- /.pay-card -->
-</div><!-- /.pay-body -->
+    </div><!-- /.pay-card-body -->
+</div><!-- /.pay-card -->
 
 <script src="<?php echo base_url('js/common/global-overlay.js'); ?>"></script>
 
@@ -556,13 +511,12 @@ $initial = strtoupper(mb_substr(strip_tags($org->BrandName ?? $org->Name ?? 'P')
 (function () {
 
     var _token      = '<?php echo $e($token); ?>';
-    var _orgName    = <?php echo json_encode($org->BrandName ?? $org->Name ?? 'Invoice Payment'); ?>;
+    var _orgName    = <?php echo json_encode($orgName); ?>;
     var _custName   = <?php echo json_encode($custInfo->PartyName    ?? ''); ?>;
     var _custMobile = <?php echo json_encode($custInfo->MobileNumber ?? ''); ?>;
     var _custEmail  = <?php echo json_encode($custInfo->EmailAddress ?? ''); ?>;
     var _receiptUrl = null;
 
-    /* ── Alert helpers ──────────────────────────────────────── */
     /** @param {string} msg @returns {void} */
     function payShowAlert(msg) {
         document.getElementById('payAlertText').textContent = msg;
@@ -578,12 +532,11 @@ $initial = strtoupper(mb_substr(strip_tags($org->BrandName ?? $org->Name ?? 'P')
         var btn     = document.getElementById('payBtn');
         var label   = document.getElementById('payBtnLabel');
         var spinner = document.getElementById('payBtnSpinner');
-        btn.disabled    = loading;
-        label.hidden    = loading;
-        spinner.hidden  = !loading;
+        btn.disabled   = loading;
+        label.hidden   = loading;
+        spinner.hidden = !loading;
     }
 
-    /* ── Initiate payment ───────────────────────────────────── */
     /** @returns {void} */
     window.payInitiate = function () {
         payHideAlert();
@@ -601,32 +554,23 @@ $initial = strtoupper(mb_substr(strip_tags($org->BrandName ?? $org->Name ?? 'P')
                 payShowAlert(data.Message || 'Unable to initiate payment. Please try again.');
                 return;
             }
-
-            var options = {
+            var rzp = new Razorpay({
                 key:         data.key_id,
                 amount:      data.amount,
                 currency:    data.currency || 'INR',
                 name:        _orgName,
                 description: data.description || ('Invoice ' + _token),
                 order_id:    data.order_id,
-                prefill: {
-                    name:    _custName,
-                    contact: _custMobile,
-                    email:   _custEmail,
-                },
-                theme: { color: '#696cff' },
+                prefill:     { name: _custName, contact: _custMobile, email: _custEmail },
+                theme:       { color: '#6366f1' },
                 modal: {
                     ondismiss: function () {
                         paySetLoading(false);
-                        payShowAlert('Payment was cancelled. Click the button above to try again.');
+                        payShowAlert('Payment cancelled. Click the button above to try again.');
                     }
                 },
-                handler: function (response) {
-                    _payVerify(response, data.order_id);
-                }
-            };
-
-            var rzp = new Razorpay(options);
+                handler: function (response) { _payVerify(response, data.order_id); }
+            });
             rzp.on('payment.failed', function (resp) {
                 paySetLoading(false);
                 payShowAlert(resp.error.description || 'Payment failed. Please try again.');
@@ -640,7 +584,6 @@ $initial = strtoupper(mb_substr(strip_tags($org->BrandName ?? $org->Name ?? 'P')
         });
     };
 
-    /* ── Verify and record ──────────────────────────────────── */
     /**
      * @param {object} response
      * @param {string} orderId
@@ -648,7 +591,6 @@ $initial = strtoupper(mb_substr(strip_tags($org->BrandName ?? $org->Name ?? 'P')
      */
     function _payVerify(response, orderId) {
         showUIBlock('Verifying payment…');
-
         fetch('<?php echo rtrim(getenv('SERVICES_PUBLIC_URL') ?: getenv('SERVICES_BASE_URL') ?: '', '/') . '/api/razorpay/verifyAndRecord/'; ?>' + _token, {
             method:  'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -665,12 +607,12 @@ $initial = strtoupper(mb_substr(strip_tags($org->BrandName ?? $org->Name ?? 'P')
                 paySetLoading(false);
                 payShowAlert(
                     (data.Message || 'Verification failed.') +
-                    ' If money was deducted, contact support with ID: ' +
+                    ' If money was deducted, contact support with payment ID: ' +
                     (response.razorpay_payment_id || '')
                 );
                 return;
             }
-            _receiptUrl = data.receiptToken ? window.location.origin + '/receipt/' + data.receiptToken : null;
+            _receiptUrl = data.receiptToken ? window.location.origin + '/app/flow/receipt/' + data.receiptToken : null;
             hideUIBlock();
             document.getElementById('payMain').hidden    = true;
             document.getElementById('paySuccess').hidden = false;
@@ -679,13 +621,12 @@ $initial = strtoupper(mb_substr(strip_tags($org->BrandName ?? $org->Name ?? 'P')
             hideUIBlock();
             paySetLoading(false);
             payShowAlert(
-                'Verification request failed. If money was deducted, please contact support ' +
-                'with payment ID: ' + (response.razorpay_payment_id || '')
+                'Verification failed. If money was deducted, contact support with payment ID: ' +
+                (response.razorpay_payment_id || '')
             );
         });
     }
 
-    /* ── Open receipt ───────────────────────────────────────── */
     /** @returns {void} */
     window.payOpenReceipt = function () {
         if (_receiptUrl) {

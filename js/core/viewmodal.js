@@ -165,13 +165,19 @@
      * @returns {string}
      */
     function _buildActionPanel(h) {
-        var hasMobile = !!(String(h.PartyMobile || '').trim());
-        var hasEmail  = !!(String(h.PartyEmail  || '').trim());
+        var hasMobile  = !!(String(h.PartyMobile || '').trim());
+        var hasEmail   = !!(String(h.PartyEmail  || '').trim());
+        var docStatus  = String(h.DocStatus || '').toLowerCase();
+        var isPending  = (docStatus === 'issued' || docStatus === 'partial');
+        var isInvoice  = (parseInt(h.ModuleUID, 10) === 103);
 
         var commBtns = '';
         if (hasEmail)  commBtns += _apBtn('email',    'ph ph-envelope',    t('vm_act_email',    'Email'));
         if (hasMobile) commBtns += _apBtn('sms',      'ph ph-chat-dots', t('act_send_sms',   'Send SMS'));
         if (hasMobile) commBtns += _apBtn('whatsapp', 'ph ph-whatsapp-logo',   'WhatsApp');
+        if (hasEmail && isPending && isInvoice) {
+            commBtns += _apBtn('send-reminder', 'ph ph-bell-ringing', 'Send Reminder');
+        }
 
         var docBtns =
             _apBtn('print',    'ph ph-printer',  t('vm_act_print',    'Print')) +
@@ -673,6 +679,16 @@
                     openThermalPrintByUID(uid, moduleUID, function () {
                         $('#viewTransModal').modal('show');
                     });
+                }
+                break;
+
+            case 'send-reminder':
+                if (typeof openSendReminderModal === 'function') {
+                    $('#viewTransModal').modal('hide');
+                    $('#invSendReminderModal').one('hidden.bs.modal', function () {
+                        $('#viewTransModal').modal('show');
+                    });
+                    openSendReminderModal(uid, email, partyName);
                 }
                 break;
         }

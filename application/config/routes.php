@@ -59,15 +59,13 @@ $route['invoices/pos-billing'] = 'invoices/pos';
 // Public receipt page (no login required)
 $route['receipt/(:any)'] = 'receipt/index/$1';
 
-// Public invoice payment page (no login required)
-$route['pay/(:any)'] = 'pay/index/$1';
-
-// Public document viewer — Invoice, Purchase, PO, SO, SR, PR, Quotation, etc.
-// PDF must be listed before the generic wildcard so doc/pdf/TOKEN routes correctly.
-$route['flow/doc/(:any)'] = 'doc/view/$1';  // canonical public share URL
-$route['doc/pdf/(:any)']  = 'doc/pdf/$1';
-$route['doc/(:any)']      = 'doc/view/$1';
-$route['invoice/(:any)']  = 'doc/view/$1';  // alias — matches email share links
+// Public document viewer + payment page — no login required
+// base_url includes '/app' so CI3 strips it; routes see the path AFTER /app
+$route['flow/doc/(:any)']     = 'doc/view/$1';
+$route['flow/pay/(:any)']     = 'doc/pay/$1';
+$route['flow/receipt/(:any)'] = 'doc/receipt/$1';
+$route['doc/pdf/(:any)']     = 'doc/pdf/$1';
+$route['doc/inline/(:any)']  = 'doc/inline/$1';
 
 // Cache API (authenticated)
 $route['cache/get']     = 'cache/get';

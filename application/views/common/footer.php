@@ -39,6 +39,7 @@
     <script type="text/javascript" src="<?php echo _assetV('/js/common/export.js'); ?>"></script>
     <script type="text/javascript" src="<?php echo _assetV('/js/common/customer_search.js'); ?>"></script>
     <script type="text/javascript" src="<?php echo _assetV('/js/core/internet_monitor.js'); ?>"></script>
+    <script type="text/javascript" src="<?php echo _assetV('/js/core/notifications.js'); ?>"></script>
 
     <?php $this->load->view('common/footer_script'); ?>
 

@@ -182,10 +182,24 @@ foreach ($_qaMenus as $_qaMM) {
             <i class="ph ph-question"></i>
         </button>
         <!-- Notifications -->
-        <button class="apex-nav-btn" id="apexNotifBtn" title="<?php echo t('lbl_notifications', 'Notifications'); ?>" type="button">
-            <i class="ph ph-bell"></i>
-            <span class="apex-notif-badge" id="apexNotifCount" style="display:none;">0</span>
-        </button>
+        <div class="apex-notif-wrap" id="apexNotifWrap">
+            <button class="apex-nav-btn" id="apexNotifBtn" title="<?php echo t('lbl_notifications', 'Notifications'); ?>" type="button">
+                <i class="ph ph-bell"></i>
+                <span class="apex-notif-badge" id="apexNotifCount" style="display:none;">0</span>
+            </button>
+            <div class="apex-notif-drawer" id="apexNotifDrawer" style="display:none;">
+                <div class="apex-notif-drawer-header">
+                    <span class="apex-notif-drawer-title"><?php echo t('lbl_notifications', 'Notifications'); ?></span>
+                    <button class="apex-notif-mark-all" id="apexNotifMarkAll" type="button"><?php echo t('mark_all_read', 'Mark all read'); ?></button>
+                </div>
+                <div class="apex-notif-list" id="apexNotifList">
+                    <div class="apex-notif-empty" id="apexNotifEmpty" style="display:none;">
+                        <i class="ph ph-bell-slash"></i>
+                        <span><?php echo t('no_notifications', 'No notifications'); ?></span>
+                    </div>
+                </div>
+            </div>
+        </div>
         <!-- User Dropdown -->
         <div class="apex-user-wrap" id="apexUserWrap">
             <button class="apex-user-btn" id="apexUserBtn" type="button">

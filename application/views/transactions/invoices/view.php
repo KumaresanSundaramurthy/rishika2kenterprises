@@ -292,6 +292,8 @@ $this->load->view('common/transactions/header'); ?>
 <script src="/js/core/pagination.js"></script>
 <script src="/js/core/time_ago.js"></script>
 <script src="/js/transactions/invoices.js"></script>
+<?php $this->load->view('common/partials/send_reminder_modal'); ?>
+<script src="<?php echo _assetV('/js/core/send_reminder.js'); ?>"></script>
 
 <script>
 

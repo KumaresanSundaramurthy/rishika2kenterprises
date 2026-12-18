@@ -105,7 +105,7 @@ class InternetMonitor {
             this.onSlowPing();
         }, this.slowThreshold);
 
-        fetch(global_services_url + 'api/ping/check', {
+        fetch(global_services_url + 'api/heartbeat', {
             method: 'GET',
             cache:  'no-cache',
             headers: { 'X-Requested-With': 'XMLHttpRequest', Authorization: 'Bearer ' + JwtToken }
@@ -136,6 +136,10 @@ class InternetMonitor {
             this._lastPermsDirtyAt = permsDirtyAt; // keep for refreshPermsNow()
             if (permsDirtyAt > 0 && permsDirtyAt !== (window._permsSeen || 0)) {
                 if (!this._permsUpdateBannerShown) this.showPermsUpdateBanner();
+            }
+            /* Notify the bell badge — notifications.js listens for this event */
+            if (typeof data.notif_count === 'number') {
+                window.dispatchEvent(new CustomEvent('r2k:notif-count', { detail: { count: data.notif_count } }));
             }
         })
         .catch(() => {

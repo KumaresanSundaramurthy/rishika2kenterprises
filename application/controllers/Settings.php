@@ -8,6 +8,31 @@ class Settings extends MY_Controller {
         parent::__construct();
     }
 
+    // ── Settings overview (card grid landing page) ───────────────────────────
+    public function index(): void {
+        $this->pageData['pageTitle']       = 'Settings';
+        $this->pageData['pageIcon']        = 'ph ph-gear-six';
+        $this->pageData['pageIconBg']      = '#eef2ff';
+        $this->pageData['pageIconColor']   = '#696cff';
+        $this->pageData['pageDescription'] = 'Manage your organisation, users, configurations, and preferences.';
+        $this->load->view('common/header',          $this->pageData);
+        $this->load->view('settings/overview/view', $this->pageData);
+        $this->load->view('common/footer');
+    }
+
+    // ── Reminders ────────────────────────────────────────────────────────────
+    public function reminders(): void {
+        try {
+            $this->_loadPageTitle(28);
+        } catch (Exception $e) {
+            notifyError('Settings::reminders', $e);
+        }
+        $this->load->view('common/header',              $this->pageData);
+        $this->load->view('settings/reminders/view',    $this->pageData);
+        $this->load->view('common/footer');
+        $this->load->view('settings/reminders/view_script');
+    }
+
     // ── General Settings page ────────────────────────────────────────────────
     public function generalsettings() {
         try {

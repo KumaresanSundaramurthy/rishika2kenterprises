@@ -195,7 +195,7 @@
     <div class="menu-settings-pinned <?php echo $isSettingsPage ? 'd-none' : ''; ?>">
         <ul class="menu-inner" style="flex-direction:column; block-size:auto; flex:0 0 auto;">
             <li class="menu-item">
-                <a href="javascript:void(0);" id="SettingsMenuBarBtn" class="menu-link">
+                <a href="<?php echo site_url('settings'); ?>" id="SettingsMenuBarBtn" class="menu-link">
                     <i class="menu-icon tf-icons ph ph-gear"></i>
                     <div data-i18n="Settings">Settings</div>
                 </a>

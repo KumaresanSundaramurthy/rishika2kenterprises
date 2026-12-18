@@ -300,7 +300,7 @@ $(function () {
                         var fmt = _pendingPrintFormat;
                         _pendingPrintFormat = null;
                         if (response.Token) {
-                            window.open('/flow/doc/' + response.Token + '?format=' + fmt, '_blank');
+                            window.open('/app/flow/doc/' + response.Token + '?format=' + fmt, '_blank');
                         }
                         window._r2kRedirecting = true;
                         showUIBlock();

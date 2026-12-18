@@ -7,7 +7,7 @@ var _commEmailQuill      = null;
 var _commDropzone        = null;   // kept for backward compat; no longer used
 var _commMobiles         = [];
 var _commEmails          = [];
-var _commTpl             = { rawSubject: '', rawBody: '', resolvedSubject: '', resolvedBody: '', showingRaw: false };
+var _commTpl             = { rawSubject: '', rawBody: '', resolvedSubject: '', resolvedBody: '', showingRaw: false, bodyStyle: 'Plain', themeColor: 'navy' };
 var _commPendingTpl      = null;
 var _commPdfAutoAttached = false;  // legacy alias; logic now uses _commPdfAlertSetup
 var _commPdfDocNumber    = '';     // document number shown in the PDF attach alert
@@ -70,11 +70,13 @@ function _initCommAttach() {
 }
 
 function _applyCommTemplate(resp) {
-    _commTpl.rawSubject      = resp.RawSubject || '';
-    _commTpl.rawBody         = resp.RawBody    || '';
-    _commTpl.resolvedSubject = resp.Subject    || '';
-    _commTpl.resolvedBody    = resp.Body       || '';
+    _commTpl.rawSubject      = resp.RawSubject  || '';
+    _commTpl.rawBody         = resp.RawBody     || '';
+    _commTpl.resolvedSubject = resp.Subject     || '';
+    _commTpl.resolvedBody    = resp.Body        || '';
     _commTpl.showingRaw      = false;
+    _commTpl.bodyStyle       = resp.BodyStyle   || 'Plain';
+    _commTpl.themeColor      = resp.ThemeColor  || 'navy';
 
     $('#CommEmailSubject').val(_commTpl.resolvedSubject);
 
@@ -162,7 +164,7 @@ function openCommModal(commType, recipientType, uids, names, mobiles, emails, op
     _commClosePreview();
 
     // Reset token toggle
-    _commTpl        = { rawSubject: '', rawBody: '', resolvedSubject: '', resolvedBody: '', showingRaw: false };
+    _commTpl        = { rawSubject: '', rawBody: '', resolvedSubject: '', resolvedBody: '', showingRaw: false, bodyStyle: 'Plain', themeColor: 'navy' };
     _commPendingTpl = null;
     $('#CommTokenToggleBtn').addClass('d-none').removeClass('btn-outline-warning').addClass('btn-outline-secondary');
     $('#CommTokenToggleLabel').text('Show Tokens');
@@ -256,7 +258,7 @@ function _buildCommTokenContext(moduleUID, rowData) {
         var paid      = rowData.paidAmount || 0;
         var payStatus = paid > 0 && bal <= 0.01 ? 'Paid' : paid > 0 ? 'Partially Paid' : 'Pending';
         var invLink   = rowData.transToken
-            ? appBase + '/invoice/' + rowData.transToken : '';
+            ? appBase + '/app/flow/doc/' + rowData.transToken : '';
         Object.assign(ctx, {
             INVOICE_NUMBER:  rowData.docNumber    || '',
             INVOICE_DATE:    rowData.docDate      || '',
@@ -601,10 +603,12 @@ $(document).on('click', '#SendCommBtn', function () {
     fd.append('CommType',      type);
     fd.append('RecipientType', recipientType);
     uids.forEach(function (id) { fd.append('UIDs[]', id); });
-    fd.append('Message',   message);
-    fd.append('Subject',   subject);
-    fd.append('ModuleUID', $('#CommModuleUID').val() || 0);
-    fd.append('RecordUID', $('#CommRecordUID').val() || 0);
+    fd.append('Message',    message);
+    fd.append('Subject',    subject);
+    fd.append('ModuleUID',  $('#CommModuleUID').val() || 0);
+    fd.append('RecordUID',  $('#CommRecordUID').val() || 0);
+    fd.append('BodyStyle',  _commTpl.bodyStyle  || 'Plain');
+    fd.append('ThemeColor', _commTpl.themeColor || 'navy');
     if (recipientType !== 'Customer' && recipientType !== 'Vendor') { fd.append(CsrfName, CsrfToken); }
 
     if (type === 'Email' && _attachState && _attachState['CommAttach']) {

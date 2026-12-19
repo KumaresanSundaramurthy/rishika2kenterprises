@@ -263,7 +263,7 @@ function _buildDCRows(rows, offset) {
             custHtml += '<div class="inv-contact-icons">';
             if (hasMobile) {
                 custHtml += '<a href="javascript:void(0)" class="wa inv-wa-link" data-wa-url="https://wa.me/' + waNum + '?text=' + waMsg + '" data-bs-toggle="tooltip" data-bs-trigger="hover" title="WhatsApp"><i class="ph ph-whatsapp-logo"></i></a>';
-                custHtml += '<button class="comm-send-single sms" data-commtype="SMS" data-recipienttype="Customer" data-uid="' + (r.PartyUID | 0) + '" data-name="' + _dcEsc(partyName) + '" data-mobile="' + _dcEsc(mobileNum) + '" data-email="' + _dcEsc(partyEmail) + '" data-module-uid="' + (r.ModuleUID | 0) + '" data-bs-toggle="tooltip" data-bs-trigger="hover" title="Send SMS"><i class="ph ph-chat-dots"></i></button>';
+                custHtml += '<button class="comm-send-single sms d-none" data-commtype="SMS" data-recipienttype="Customer" data-uid="' + (r.PartyUID | 0) + '" data-name="' + _dcEsc(partyName) + '" data-mobile="' + _dcEsc(mobileNum) + '" data-email="' + _dcEsc(partyEmail) + '" data-module-uid="' + (r.ModuleUID | 0) + '" data-bs-toggle="tooltip" data-bs-trigger="hover" title="Send SMS"><i class="ph ph-chat-dots"></i></button>';
             }
             if (hasEmail) {
                 custHtml += '<button class="comm-send-single em" data-commtype="Email" data-recipienttype="Customer" data-uid="' + (r.PartyUID | 0) + '" data-trans-uid="' + (r.TransUID | 0) + '" data-name="' + _dcEsc(partyName) + '" data-mobile="' + _dcEsc(mobileNum) + '" data-email="' + _dcEsc(partyEmail) + '" data-module-uid="' + (r.ModuleUID | 0) + '" data-bs-toggle="tooltip" data-bs-trigger="hover" title="Send Email"><i class="ph ph-envelope"></i></button>';
@@ -287,7 +287,7 @@ function _buildDCRows(rows, offset) {
             actHtml += '<li><hr class="dropdown-divider my-1"></li>';
             if (hasMobile) {
                 actHtml += '<li><a class="dropdown-item inv-wa-link" href="javascript:void(0)" data-wa-url="https://wa.me/' + waNum + '?text=' + waMsg + '" style="color:#25d366;"><i class="ph ph-whatsapp-logo me-2"></i>Share via WhatsApp</a></li>';
-                actHtml += '<li><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="Customer" data-uid="' + (r.PartyUID | 0) + '" data-name="' + _dcEsc(partyName) + '" data-mobile="' + _dcEsc(mobileNum) + '" data-email="' + _dcEsc(partyEmail) + '" data-module-uid="' + (r.ModuleUID | 0) + '" style="color:#0097a7;"><i class="ph ph-chat-dots me-2"></i>Send SMS</button></li>';
+                actHtml += '<li class="d-none"><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="Customer" data-uid="' + (r.PartyUID | 0) + '" data-name="' + _dcEsc(partyName) + '" data-mobile="' + _dcEsc(mobileNum) + '" data-email="' + _dcEsc(partyEmail) + '" data-module-uid="' + (r.ModuleUID | 0) + '" style="color:#0097a7;"><i class="ph ph-chat-dots me-2"></i>Send SMS</button></li>';
             }
             if (hasEmail) {
                 actHtml += '<li><button class="dropdown-item comm-send-single" data-commtype="Email" data-recipienttype="Customer" data-uid="' + (r.PartyUID | 0) + '" data-trans-uid="' + (r.TransUID | 0) + '" data-name="' + _dcEsc(partyName) + '" data-mobile="' + _dcEsc(mobileNum) + '" data-email="' + _dcEsc(partyEmail) + '" data-module-uid="' + (r.ModuleUID | 0) + '" style="color:#1565c0;"><i class="ph ph-envelope me-2"></i>Send Email</button></li>';

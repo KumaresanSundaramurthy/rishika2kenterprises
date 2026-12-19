@@ -70,7 +70,7 @@
 
                 <!-- Type tabs — shown/hidden based on available contact -->
                 <div class="d-flex gap-2 mb-3" id="CommTypeTabs">
-                    <button type="button" class="btn btn-sm comm-type-tab px-3" data-commtype="SMS" id="CommTabSMS">
+                    <button type="button" class="btn btn-sm comm-type-tab px-3 d-none" data-commtype="SMS" id="CommTabSMS">
                         <i class="ph ph-chat-circle me-1"></i>SMS
                     </button>
                     <button type="button" class="btn btn-sm comm-type-tab px-3" data-commtype="Email" id="CommTabEmail">

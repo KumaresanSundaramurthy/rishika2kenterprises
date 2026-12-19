@@ -141,24 +141,24 @@ $this->load->view('common/transactions/header'); ?>
 
                         <!-- Tabs Row -->
                         <div class="apex-tabs-row">
-                            <ul class="nav trans-status-tabs gap-1" id="invStatusTabs" role="tablist">
+                            <ul class="nav trans-status-tabs gap-1" id="invStatusTabs" role="tablist" data-trans-path="<?php echo site_url('inventory'); ?>">
                                 <li class="nav-item">
-                                    <a class="nav-link active inv-status-tab" data-status="" href="javascript:void(0);">
+                                    <a class="nav-link active inv-status-tab" data-status="" data-url-tab="all" href="javascript:void(0);">
                                         All <span class="inv-tab-count trans-tab-count ms-1">0</span>
                                     </a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link inv-status-tab" data-status="Positive" href="javascript:void(0);">
+                                    <a class="nav-link inv-status-tab" data-status="Positive" data-url-tab="instock" href="javascript:void(0);">
                                         <i class="ph ph-check-circle me-1 text-success"></i>In Stock <span class="inv-tab-count trans-tab-count ms-1 d-none"></span>
                                     </a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link inv-status-tab" data-status="LowStock" href="javascript:void(0);">
+                                    <a class="nav-link inv-status-tab" data-status="LowStock" data-url-tab="lowstock" href="javascript:void(0);">
                                         <i class="ph ph-warning-circle me-1 text-warning"></i>Low Stock <span class="inv-tab-count trans-tab-count ms-1 d-none"></span>
                                     </a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link inv-status-tab" data-status="OutOfStock" href="javascript:void(0);">
+                                    <a class="nav-link inv-status-tab" data-status="OutOfStock" data-url-tab="outofstock" href="javascript:void(0);">
                                         <i class="ph ph-x-circle me-1 text-danger"></i>Out of Stock <span class="inv-tab-count trans-tab-count ms-1 d-none"></span>
                                     </a>
                                 </li>

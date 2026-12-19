@@ -330,6 +330,15 @@
 .vtm-attach-card           { cursor: pointer; border-radius: 6px; overflow: hidden; }
 .vtm-attach-name           { font-size: .7rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: #fff; padding: 4px 8px; border-top: 1px solid #dee2e6; }
 .vtm-spacer                { height: 8px; }
+
+/* ── View-modal history tabs ─────────────────────────────────────────────── */
+.vtm-hist-nav              { border-bottom: 1px solid #dee2e6; padding: 0 16px; margin-bottom: 0; }
+.vtm-hist-nav .nav-link    { font-size: .8rem; font-weight: 600; color: #6c757d; padding: 8px 14px; border: none; border-bottom: 2px solid transparent; border-radius: 0; }
+.vtm-hist-nav .nav-link.active { color: var(--vtm-color, #0d6efd); border-bottom-color: var(--vtm-color, #0d6efd); background: none; }
+.vtm-hist-nav .nav-link i  { font-size: .9rem; }
+.vtm-hist-table            { font-size: .8rem; }
+.vtm-hist-table thead tr   { background: #f8f9fa; }
+
 /* Banner header always visible in modal */
 #viewTransModal .modal-content  { display: flex; flex-direction: column; }
 #viewTransModalHeader           { flex-shrink: 0; }

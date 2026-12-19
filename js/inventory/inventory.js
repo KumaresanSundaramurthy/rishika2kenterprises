@@ -863,6 +863,7 @@ $(document).ready(function () {
         // Sync status filter box icon
         $('#invStatusFilterIcon').css('color', st ? '#0284c7' : '');
         invLoadPage(1);
+        _pushTabUrl(st, $.trim($('#invSearchInput').val()));
     });
 
     // Description icon — open modal
@@ -884,6 +885,7 @@ $(document).ready(function () {
         _searchTimer = setTimeout(function () {
             _invFilter['Search'] = val;
             invLoadPage(1);
+            _pushTabUrl($('.inv-status-tab.active').data('status') || '', val);
         }, 1500);
     });
 

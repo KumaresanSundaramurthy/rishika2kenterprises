@@ -1,17 +1,18 @@
-<?php defined('BASEPATH') OR exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') OR exit('No direct script access allowed'); ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>R2K ERP — Business Management Software</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23696cff'/><text x='16' y='22.5' font-family='system-ui' font-size='17' font-weight='800' text-anchor='middle' fill='%23fff'>R</text></svg>" type="image/svg+xml">
+<title>R2K ERP — The business system that stays out of your way</title>
+<meta name="description" content="R2K ERP brings billing, inventory, accounting, payroll and GST compliance into one calm, reliable workspace for growing Indian businesses.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23182A25'/><text x='16' y='22.5' font-family='Georgia,serif' font-size='18' font-weight='700' text-anchor='middle' fill='%23F6F3ED'>R</text></svg>" type="image/svg+xml">
 <link rel="icon" href="/images/logo/favicon_io/favicon.ico?v=2" type="image/x-icon">
 <link rel="apple-touch-icon" href="/images/logo/favicon_io/apple-touch-icon.png">
-<meta name="theme-color" content="#696cff">
+<meta name="theme-color" content="#182A25">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
 <link rel="stylesheet" href="/assets/css/launch-index.css?v=<?= filemtime(FCPATH.'assets/css/launch-index.css') ?>">
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
@@ -37,7 +38,6 @@ $_any    = !empty($_p);
 $_popIdx = 1;
 $_cycDef = $_hY ? 'yearly' : 'monthly';
 
-/* Calculate actual savings % by matching monthly vs yearly plans positionally */
 $_savePct = 0;
 if ($_hM && $_hY) {
     $mPlans = array_values($_p['monthly']);
@@ -53,548 +53,765 @@ if ($_hM && $_hY) {
             $count++;
         }
     }
-    if ($count > 0) {
-        $_savePct = (int)round($total / $count);
-    }
+    if ($count > 0) { $_savePct = (int)round($total / $count); }
 }
 ?>
 
-<!-- â”€â”€ NAVBAR â”€â”€ -->
+<!-- ================= NAV ================= -->
 <nav class="nav" id="mainNav">
-    <div class="nav-logo">
-        <div class="nav-mark"><img src="/images/logo/favicon_io/android-chrome-512x512-1.png" alt="R2K ERP"></div>
-        <span>R2K ERP</span>
-    </div>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#top" aria-label="R2K ERP home">
+      <span class="nav-mark"><img src="/images/logo/favicon_io/android-chrome-512x512-1.png" alt="R2K logo"></span>
+      <span class="nav-wordmark">R2K <span>ERP</span></span>
+    </a>
     <ul class="nav-links">
-        <li><a href="#features">Features</a></li>
-        <li><a href="#modules">Modules</a></li>
-        <li><a href="#pricing">Pricing</a></li>
-        <li><a href="#how">How it works</a></li>
+      <li><a href="#capabilities">Capabilities</a></li>
+      <li><a href="#modules">Modules</a></li>
+      <li><a href="#method">How it works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
     </ul>
     <div class="nav-ctas">
-        <button class="btn btn-enquiry" id="navEnquiryBtn"><i class="ph ph-envelope"></i> Enquiry</button>
-        <a href="<?= htmlspecialchars($_lu) ?>" class="btn btn-ghost">Sign In</a>
-        <a href="<?= htmlspecialchars($_su) ?>" class="btn btn-pri">Start Free Trial</a>
+      <button class="nav-enquiry" id="navEnquiryBtn" type="button">Enquiry</button>
+      <a href="<?= htmlspecialchars($_lu) ?>" class="btn btn-ghost btn-sm hide-mobile">Sign in</a>
+      <a href="<?= htmlspecialchars($_su) ?>" class="btn btn-primary btn-sm">Start free trial</a>
     </div>
+  </div>
 </nav>
 
-<!-- ── ENQUIRY MODAL ── -->
+<!-- ================= ENQUIRY MODAL ================= -->
 <div class="enq-overlay" id="enqOverlay" aria-hidden="true">
-    <div class="enq-modal" role="dialog" aria-modal="true" aria-labelledby="enqModalTitle">
+  <div class="enq-modal" role="dialog" aria-modal="true" aria-labelledby="enqModalTitle">
         <div class="enq-header">
+      <div>
+        <p class="enq-eyebrow">Get in touch</p>
+        <h2 class="enq-title" id="enqModalTitle">Let's talk about your business.</h2>
+        <p class="enq-sub">Leave a note - we'll get back within one business day.</p>
+      </div>
+      <button class="enq-close" id="enqCloseBtn" aria-label="Close"><i class="ph ph-x"></i></button>
+    </div>
+
+    <div class="enq-contact-card">
+      <a class="enq-contact-whatsapp" href="https://wa.me/919790831180?text=Hi%20R2K%2C%20I%20would%20like%20to%20know%20more%20about%20R2K%20ERP." target="_blank" rel="noopener" aria-label="Chat with R2K on WhatsApp">
+        <span class="enq-contact-wa-icon"><i class="ph-fill ph-whatsapp-logo"></i></span>
+        <span class="enq-contact-wa-text">
+          <span class="enq-contact-wa-label">Chat on WhatsApp</span>
+          <span class="enq-contact-wa-num">+91 97908 31180</span>
+        </span>
+        <i class="ph ph-arrow-up-right enq-contact-wa-arrow"></i>
+      </a>
+      <div class="enq-contact-meta">
+        <a class="enq-contact-phone" href="tel:+919790831180">
+          <i class="ph ph-phone-call"></i>
+          <span>+91 97908 31180</span>
+        </a>
+        <div class="enq-contact-hours">
+          <span class="enq-contact-hours-dot" aria-hidden="true"></span>
+          <span>9:00 AM - 7:00 PM</span>
+        </div>
+      </div>
+    </div>
+<form id="enqForm" novalidate autocomplete="off">
+      <div class="enq-field">
+        <label for="enqName">Full name <span class="enq-req">*</span></label>
+        <input type="text" id="enqName" name="name" class="enq-input" placeholder="Your name" autocomplete="off">
+        <div class="enq-err" id="enqNameErr"></div>
+      </div>
+      <div class="enq-field">
+        <label>Phone <span class="enq-req">*</span></label>
+        <div class="enq-phone-wrap">
+          <div class="enq-cc-wrap">
+            <button type="button" class="enq-cc-btn" id="enqCCBtn">India +91</button>
+            <div class="enq-cc-dropdown" id="enqCCDropdown">
+              <input type="text" class="enq-cc-search" id="enqCCSearch" placeholder="Search country..." autocomplete="off">
+              <div class="enq-cc-list" id="enqCCList"></div>
+            </div>
+          </div>
+          <input type="tel" id="enqPhone" name="phone" class="enq-input enq-phone-num" placeholder="98765 43210" autocomplete="off">
+          <input type="hidden" id="enqPhoneCode" value="+91">
+          <input type="hidden" id="enqPhoneISO2" value="IN">
+        </div>
+        <div class="enq-err" id="enqPhoneErr"></div>
+      </div>
+      <div class="enq-field">
+        <label for="enqEmail">Work email <span class="enq-req">*</span></label>
+        <input type="email" id="enqEmail" name="email" class="enq-input" placeholder="you@company.com" autocomplete="off">
+        <div class="enq-err" id="enqEmailErr"></div>
+      </div>
+      <div class="enq-field">
+        <label for="enqMessage">How can we help? <span class="enq-req">*</span></label>
+        <textarea id="enqMessage" name="message" class="enq-input enq-textarea" placeholder="Tell us about your business and what you're looking for..." rows="4"></textarea>
+        <div class="enq-err" id="enqMessageErr"></div>
+      </div>
+      <div class="enq-footer">
+        <div class="enq-status" id="enqStatus"></div>
+        <button type="submit" class="enq-submit" id="enqSubmitBtn">
+          <span>Send enquiry</span> <i class="ph ph-arrow-right"></i>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="hero-gridfx" aria-hidden="true"></div>
+  <div class="hero-orb hero-orb-a" aria-hidden="true"></div>
+  <div class="hero-orb hero-orb-b" aria-hidden="true"></div>
+  <div class="hero-orb hero-orb-c" aria-hidden="true"></div>
+  <div class="hero-inner container">
+    <div class="hero-copy">
+      <p class="eyebrow hero-eyebrow"><span class="eyebrow-line"></span>Built for Indian businesses</p>
+      <h1 class="hero-title">
+        <span class="hero-line">Run the business.</span>
+        <span class="hero-line"><em>Not the busywork.</em></span>
+      </h1>
+      <p class="hero-lead">
+        R2K ERP brings billing, inventory, accounts, payroll and GST compliance
+        into one fast, calm workspace - so your team spends less time chasing numbers
+        and more time moving forward.
+      </p>
+      <div class="hero-actions">
+        <a href="<?= htmlspecialchars($_su) ?>" class="btn btn-primary">
+          <span>Start your free trial</span><i class="ph ph-arrow-right"></i>
+        </a>
+        <a href="#capabilities" class="btn btn-outline">
+          <span>See how it works</span>
+        </a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-avatars" aria-hidden="true">
+          <span class="av" style="background:#DCE8E3;color:#2F6B57">R</span>
+          <span class="av" style="background:#F3E6D8;color:#A0622A">S</span>
+          <span class="av" style="background:#E7E3F0;color:#6A5A8A">M</span>
+          <span class="av" style="background:#FBEAE5;color:#C94A2A">+</span>
+        </div>
+        <p class="trust-note">Trusted by retail, trading &amp; manufacturing teams across India</p>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-label="R2K ERP dashboard preview">
+      <div class="device-stage" id="deviceStage">
+        <div class="device-glow"></div>
+        <div class="device-frame" id="deviceFrame">
+          <div class="device-topbar">
+            <div class="device-dots"><span></span><span></span><span></span></div>
+            <div class="device-address">app.r2kenterprises.in / dashboard</div>
+            <div class="device-topbar-right"><span class="live-pill"><span class="live-dot"></span>Live</span></div>
+          </div>
+          <div class="device-body">
+            <aside class="device-sidebar">
+              <div class="ds-brand">R2K</div>
+              <div class="ds-item active"><i class="ph ph-squares-four"></i></div>
+              <div class="ds-item"><i class="ph ph-receipt"></i></div>
+              <div class="ds-item"><i class="ph ph-package"></i></div>
+              <div class="ds-item"><i class="ph ph-users-three"></i></div>
+              <div class="ds-item"><i class="ph ph-chart-line-up"></i></div>
+              <div class="ds-item"><i class="ph ph-gear"></i></div>
+            </aside>
+            <div class="device-main">
+              <div class="dm-head">
+                <div>
+                  <div class="dm-greet">Good morning</div>
+                  <div class="dm-title">Business overview</div>
+                </div>
+                <div class="dm-date"><i class="ph ph-calendar-blank"></i> Today</div>
+              </div>
+              <div class="dm-stats">
+                <div class="dm-stat">
+                  <div class="dm-stat-label">Revenue <span class="dm-badge up">+18%</span></div>
+                  <div class="dm-stat-value">&#8377;4.28L</div>
+                  <div class="dm-stat-bar"><span style="width:72%"></span></div>
+                </div>
+                <div class="dm-stat">
+                  <div class="dm-stat-label">Receivables</div>
+                  <div class="dm-stat-value">&#8377;86.4K</div>
+                  <div class="dm-stat-bar amber"><span style="width:38%"></span></div>
+                </div>
+                <div class="dm-stat">
+                  <div class="dm-stat-label">Orders</div>
+                  <div class="dm-stat-value">128</div>
+                  <div class="dm-stat-bar moss"><span style="width:84%"></span></div>
+                </div>
+              </div>
+              <div class="dm-panel">
+                <div class="dm-panel-head">
+                  <span>Recent invoices</span>
+                  <span class="dm-panel-link">View all</span>
+                </div>
+                <div class="dm-table">
+                  <div class="dm-row dm-row-head"><span>Invoice</span><span>Customer</span><span>Amount</span><span>Status</span></div>
+                  <div class="dm-row"><span class="dm-id">#INV-2041</span><span>Lakshmi Traders</span><span>&#8377;24,800</span><span class="pill paid">Paid</span></div>
+                  <div class="dm-row"><span class="dm-id">#INV-2040</span><span>Sun Industries</span><span>&#8377;18,200</span><span class="pill pending">Pending</span></div>
+                  <div class="dm-row"><span class="dm-id">#INV-2039</span><span>Nova Supplies</span><span>&#8377;9,450</span><span class="pill paid">Paid</span></div>
+                  <div class="dm-row"><span class="dm-id">#INV-2038</span><span>Mehta &amp; Co.</span><span>&#8377;31,600</span><span class="pill overdue">Overdue</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- floating annotation cards -->
+        <div class="float-card float-card-a">
+          <div class="float-icon moss"><i class="ph-fill ph-check-circle"></i></div>
+          <div>
+            <div class="float-title">GST filed</div>
+            <div class="float-sub">GSTR-1 ready to export</div>
+          </div>
+        </div>
+        <div class="float-card float-card-b">
+          <div class="float-icon signal"><i class="ph-fill ph-bell-ringing"></i></div>
+          <div>
+            <div class="float-title">Low stock alert</div>
+            <div class="float-sub">3 items below reorder point</div>
+          </div>
+        </div>
+        <div class="float-card float-card-c">
+          <div class="float-icon gold"><i class="ph-fill ph-chart-line-up"></i></div>
+          <div>
+            <div class="float-sub">Collections this week</div>
+            <div class="float-kpi">&#8377;1.2L</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <a class="hero-scroll" href="#proof" aria-label="Scroll down">
+    <span class="hero-scroll-line"></span>
+    <span class="hero-scroll-text">Scroll</span>
+  </a>
+</header>
+<!-- ================= PROOF STRIP ================= -->
+<section class="proof-strip" id="proof" aria-label="Highlights">
+  <div class="container proof-inner">
+    <div class="proof-item">
+      <span class="proof-num">15<span class="proof-sym">+</span></span>
+      <span class="proof-label">Business modules</span>
+    </div>
+    <div class="proof-divider" aria-hidden="true"></div>
+    <div class="proof-item">
+      <span class="proof-num">GST</span>
+      <span class="proof-label">Compliant invoicing</span>
+    </div>
+    <div class="proof-divider" aria-hidden="true"></div>
+    <div class="proof-item">
+      <span class="proof-num">100<span class="proof-sym">%</span></span>
+      <span class="proof-label">Cloud, secure &amp; backed up</span>
+    </div>
+    <div class="proof-divider" aria-hidden="true"></div>
+    <div class="proof-item">
+      <span class="proof-num">₹0</span>
+      <span class="proof-label">To get started</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item"><i class="ph-fill ph-lightning"></i> Billing that moves fast</span><span class="marquee-dot"></span>
+    <span class="marquee-item"><i class="ph-fill ph-package"></i> Inventory in real time</span><span class="marquee-dot"></span>
+    <span class="marquee-item"><i class="ph-fill ph-shield-check"></i> GST-ready records</span><span class="marquee-dot"></span>
+    <span class="marquee-item"><i class="ph-fill ph-chart-line-up"></i> Reports on demand</span><span class="marquee-dot"></span>
+    <span class="marquee-item"><i class="ph-fill ph-users-three"></i> Built for growing teams</span><span class="marquee-dot"></span>
+    <span class="marquee-item"><i class="ph-fill ph-lock-key"></i> Secure by default</span><span class="marquee-dot"></span>
+    <span class="marquee-item"><i class="ph-fill ph-lightning"></i> Billing that moves fast</span><span class="marquee-dot"></span>
+    <span class="marquee-item"><i class="ph-fill ph-package"></i> Inventory in real time</span><span class="marquee-dot"></span>
+    <span class="marquee-item"><i class="ph-fill ph-shield-check"></i> GST-ready records</span><span class="marquee-dot"></span>
+    <span class="marquee-item"><i class="ph-fill ph-chart-line-up"></i> Reports on demand</span><span class="marquee-dot"></span>
+    <span class="marquee-item"><i class="ph-fill ph-users-three"></i> Built for growing teams</span><span class="marquee-dot"></span>
+    <span class="marquee-item"><i class="ph-fill ph-lock-key"></i> Secure by default</span><span class="marquee-dot"></span>
+  </div>
+</div>
+
+<!-- ================= MANIFESTO / INTRO ================= -->
+<section class="manifesto">
+  <div class="container manifesto-inner">
+    <div class="manifesto-left">
+      <p class="eyebrow">Why R2K</p>
+      <h2 class="section-title">One system.<br><em>Every moving part.</em></h2>
+    </div>
+    <div class="manifesto-right">
+      <p class="manifesto-lead">
+        Most businesses run on a patchwork of spreadsheets, WhatsApp messages and disconnected tools.
+        R2K replaces the patchwork with a single, dependable system — built around how Indian businesses
+        actually buy, sell, stock, pay and report.
+      </p>
+      <div class="manifesto-signature">
+        <span class="sig-line"></span>
+        <span class="sig-text">Made for the people who keep things running.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CAPABILITIES ================= -->
+<section class="capabilities" id="capabilities">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Capabilities</p>
+      <h2 class="section-title">Everything connects.<br><em>Nothing falls through.</em></h2>
+      <p class="section-lead">Each part of R2K talks to the next. An invoice updates stock. A payment closes the books. A report is already ready.</p>
+    </div>
+
+    <!-- Capability 1 -->
+    <div class="cap-row">
+      <div class="cap-text">
+        <span class="cap-index">01 / Billing</span>
+        <h3 class="cap-title">Invoices that <em>practically</em> write themselves.</h3>
+        <p class="cap-desc">Create GST-compliant invoices, quotations and sales orders in seconds. Track what's paid, what's due, and what needs a nudge — without digging through files.</p>
+        <ul class="cap-list">
+          <li><i class="ph ph-check"></i><span>GST-ready invoices, credit notes &amp; e-way bills</span></li>
+          <li><i class="ph ph-check"></i><span>Quotations that convert to orders in one click</span></li>
+          <li><i class="ph ph-check"></i><span>Automatic payment reminders &amp; aging</span></li>
+        </ul>
+        <a class="cap-link" href="<?= htmlspecialchars($_su) ?>">Start invoicing free <i class="ph ph-arrow-right"></i></a>
+      </div>
+      <div class="cap-visual">
+        <div class="cap-card cap-card-invoice">
+          <div class="cap-card-head">
             <div>
-                <div class="enq-title" id="enqModalTitle">Send an Enquiry</div>
-                <div class="enq-sub">We'll get back to you within 24 hours.</div>
+              <span class="cap-card-label">Invoice</span>
+              <span class="cap-card-id">#INV-2042</span>
             </div>
-            <button class="enq-close" id="enqCloseBtn" aria-label="Close"><i class="ph ph-x"></i></button>
+            <span class="pill paid">Paid</span>
+          </div>
+          <div class="cap-invoice-to">
+            <span class="muted">Billed to</span>
+            <strong>Lakshmi Traders</strong>
+            <span class="muted">GSTIN 33AABCL1234F1Z5</span>
+          </div>
+          <div class="cap-invoice-lines">
+            <div class="cil"><span>LED Panel Light 18W (x40)</span><span>₹12,000</span></div>
+            <div class="cil"><span>Ceiling Fan Premium (x10)</span><span>₹18,500</span></div>
+            <div class="cil"><span>Wiring Kit 2.5mm (x25)</span><span>₹7,500</span></div>
+          </div>
+          <div class="cap-invoice-total">
+            <div class="cit"><span>Subtotal</span><span>₹38,000</span></div>
+            <div class="cit"><span>CGST 9% + SGST 9%</span><span>₹6,840</span></div>
+            <div class="cit grand"><span>Total</span><span>₹44,840</span></div>
+          </div>
+          <div class="cap-invoice-stamp" aria-hidden="true"><span>PAID</span></div>
         </div>
-        <form id="enqForm" novalidate autocomplete="off">
-            <div class="enq-field">
-                <label for="enqName">Full Name <span class="enq-req">*</span></label>
-                <input type="text" id="enqName" name="name" class="enq-input" placeholder="Your name" autocomplete="off">
-                <div class="enq-err" id="enqNameErr"></div>
-            </div>
-            <div class="enq-field">
-                <label>Phone <span class="enq-req">*</span></label>
-                <div class="enq-phone-wrap">
-                    <div class="enq-cc-wrap">
-                        <button type="button" class="enq-cc-btn" id="enqCCBtn">India +91</button>
-                        <div class="enq-cc-dropdown" id="enqCCDropdown">
-                            <input type="text" class="enq-cc-search" id="enqCCSearch" placeholder="Search country..." autocomplete="off">
-                            <div class="enq-cc-list" id="enqCCList"></div>
-                        </div>
-                    </div>
-                    <input type="tel" id="enqPhone" name="phone" class="enq-input enq-phone-num" placeholder="98765 43210" autocomplete="off">
-                    <input type="hidden" id="enqPhoneCode" value="+91">
-                    <input type="hidden" id="enqPhoneISO2" value="IN">
-                </div>
-                <div class="enq-err" id="enqPhoneErr"></div>
-            </div>
-            <div class="enq-field">
-                <label for="enqEmail">Email Address <span class="enq-req">*</span></label>
-                <input type="email" id="enqEmail" name="email" class="enq-input" placeholder="you@company.com" autocomplete="off">
-                <div class="enq-err" id="enqEmailErr"></div>
-            </div>
-            <div class="enq-field">
-                <label for="enqMessage">Message <span class="enq-req">*</span></label>
-                <textarea id="enqMessage" name="message" class="enq-input enq-textarea" placeholder="Tell us about your business and what you're looking for…" rows="4"></textarea>
-                <div class="enq-err" id="enqMessageErr"></div>
-            </div>
-            <div class="enq-footer">
-                <div class="enq-status" id="enqStatus"></div>
-                <button type="submit" class="enq-submit" id="enqSubmitBtn">
-                    <i class="ph ph-paper-plane-tilt"></i> Send Enquiry
-                </button>
-            </div>
-        </form>
+      </div>
     </div>
-</div>
 
-<!-- â”€â”€ HERO â”€â”€ -->
-<section class="hero">
-    <div class="hero-bg">
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
-        <div class="orb orb-3"></div>
-    </div>
-    <div class="hero-grid"></div>
-    <div class="hero-inner">
-        <!-- Text -->
-        <div class="hero-text">
-            <div class="hero-badge"><span class="badge-dot"></span>Complete Business ERP for India</div>
-            <h1>Manage Your<br>Business with<br><em>Confidence</em></h1>
-            <p class="hero-sub">
-                From invoicing to payroll, from inventory to accounting —
-                every tool your growing business needs, unified in one
-                GST-compliant cloud platform.
-            </p>
-            <div class="hero-ctas">
-                <a href="<?= htmlspecialchars($_su) ?>" class="btn btn-pri btn-lg">
-                    <i class="ph ph-rocket"></i> Start Free Trial
-                </a>
-                <a href="#pricing" class="btn btn-out btn-lg">
-                    <i class="ph ph-tag"></i> See Pricing
-                </a>
+    <!-- Capability 2 -->
+    <div class="cap-row reverse">
+      <div class="cap-text">
+        <span class="cap-index">02 / Inventory</span>
+        <h3 class="cap-title">Know what's on the shelf. <em>Always.</em></h3>
+        <p class="cap-desc">Track stock across branches in real time. Get alerted before you run out, and see exactly what's moving, what's stuck, and what's making money.</p>
+        <ul class="cap-list">
+          <li><i class="ph ph-check"></i><span>Real-time stock across multiple branches</span></li>
+          <li><i class="ph ph-check"></i><span>Low-stock alerts &amp; reorder points</span></li>
+          <li><i class="ph ph-check"></i><span>Batch, barcode &amp; valuation reports</span></li>
+        </ul>
+        <a class="cap-link" href="<?= htmlspecialchars($_su) ?>">Track your inventory <i class="ph ph-arrow-right"></i></a>
+      </div>
+      <div class="cap-visual">
+        <div class="cap-card cap-card-stock">
+          <div class="cap-card-head">
+            <div>
+              <span class="cap-card-label">Stock overview</span>
+              <span class="cap-card-id">All branches</span>
             </div>
-            <div class="hero-proof">
-                <div class="proof-item"><i class="ph ph-check-circle"></i> No credit card required</div>
-                <div class="proof-item"><i class="ph ph-check-circle"></i> GST compliant</div>
-                <div class="proof-item"><i class="ph ph-check-circle"></i> Setup in minutes</div>
+            <span class="pill-soft">Live</span>
+          </div>
+          <div class="stock-list">
+            <div class="stock-item">
+              <div class="stock-meta"><span class="stock-name">LED Panel Light 18W</span><span class="stock-val ok">248 units</span></div>
+              <div class="stock-bar"><span class="ok" style="width:78%"></span></div>
             </div>
+            <div class="stock-item">
+              <div class="stock-meta"><span class="stock-name">Ceiling Fan Premium</span><span class="stock-val ok">132 units</span></div>
+              <div class="stock-bar"><span class="ok" style="width:55%"></span></div>
+            </div>
+            <div class="stock-item">
+              <div class="stock-meta"><span class="stock-name">Copper Wire 2.5mm</span><span class="stock-val warn">24 units</span></div>
+              <div class="stock-bar"><span class="warn" style="width:18%"></span></div>
+            </div>
+            <div class="stock-item">
+              <div class="stock-meta"><span class="stock-name">MCB Switch 32A</span><span class="stock-val low">8 units</span></div>
+              <div class="stock-bar"><span class="low" style="width:6%"></span></div>
+            </div>
+          </div>
+          <div class="stock-alert">
+            <i class="ph-fill ph-warning-circle"></i>
+            <span><strong>2 items</strong> need reordering this week</span>
+          </div>
         </div>
-        <!-- App mockup -->
-        <div class="hero-visual">
-            <div class="mock-wrap">
-                <div class="mockup">
-                    <div class="m-bar">
-                        <div class="m-dot m-dot-r"></div>
-                        <div class="m-dot m-dot-y"></div>
-                        <div class="m-dot m-dot-g"></div>
-                        <div class="m-bar-ttl">R2K ERP &nbsp;Â·&nbsp; Invoices</div>
-                    </div>
-                    <div class="m-body">
-                        <div class="m-side">
-                            <div class="m-logo"><img src="/images/logo/favicon_io/android-chrome-512x512-1.png" alt="R2K"></div>
-                            <div class="m-ico m-ico-a"><i class="ph ph-receipt"></i></div>
-                            <div class="m-ico"><i class="ph ph-cube"></i></div>
-                            <div class="m-ico"><i class="ph ph-users-three"></i></div>
-                            <div class="m-ico"><i class="ph ph-chart-bar"></i></div>
-                            <div class="m-ico"><i class="ph ph-gear"></i></div>
-                        </div>
-                        <div class="m-main">
-                            <div class="m-hdr">
-                                <span class="m-pg-ttl">Invoices</span>
-                                <span class="m-btn-sm"><i class="ph ph-plus"></i> New Invoice</span>
-                            </div>
-                            <div class="m-stats">
-                                <div class="m-st">
-                                    <div class="m-st-lbl">This Month</div>
-                                    <div class="m-st-val">₹4.2L</div>
-                                    <div class="m-st-up">+18%</div>
-                                </div>
-                                <div class="m-st">
-                                    <div class="m-st-lbl">Pending</div>
-                                    <div class="m-st-val">₹86K</div>
-                                    <div class="m-st-dn">3 due</div>
-                                </div>
-                                <div class="m-st">
-                                    <div class="m-st-lbl">Collected</div>
-                                    <div class="m-st-val">₹3.3L</div>
-                                    <div class="m-st-up">94%</div>
-                                </div>
-                            </div>
-                            <div class="m-thead">
-                                <div>Invoice</div><div>Customer</div>
-                                <div>Amount</div><div>Status</div>
-                            </div>
-                            <div class="m-row"><div class="m-id">#INV-0091</div><div>Lakshmi Traders</div><div>₹18,400</div><div><span class="m-bdg m-bdg-p">Paid</span></div></div>
-                            <div class="m-row"><div class="m-id">#INV-0090</div><div>Sun Industries</div><div>₹42,200</div><div><span class="m-bdg m-bdg-w">Pending</span></div></div>
-                            <div class="m-row"><div class="m-id">#INV-0089</div><div>Nova Tech</div><div>₹9,850</div><div><span class="m-bdg m-bdg-p">Paid</span></div></div>
-                            <div class="m-row"><div class="m-id">#INV-0088</div><div>Ravi &amp; Sons</div><div>₹26,000</div><div><span class="m-bdg m-bdg-o">Overdue</span></div></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="mock-glow"></div>
-        </div>
+      </div>
     </div>
+
+    <!-- Capability 3 -->
+    <div class="cap-row">
+      <div class="cap-text">
+        <span class="cap-index">03 / Accounting &amp; reports</span>
+        <h3 class="cap-title">Your books, <em>always</em> ready.</h3>
+        <p class="cap-desc">From day book to balance sheet, every number stays in place. Reconcile banks, track expenses, and pull the report you need — the moment you need it.</p>
+        <ul class="cap-list">
+          <li><i class="ph ph-check"></i><span>Ledgers, P&amp;L, balance sheet &amp; cash flow</span></li>
+          <li><i class="ph ph-check"></i><span>Bank reconciliation &amp; expense tracking</span></li>
+          <li><i class="ph ph-check"></i><span>One-click PDF &amp; Excel exports</span></li>
+        </ul>
+        <a class="cap-link" href="<?= htmlspecialchars($_su) ?>">See the full picture <i class="ph ph-arrow-right"></i></a>
+      </div>
+      <div class="cap-visual">
+        <div class="cap-card cap-card-report">
+          <div class="cap-card-head">
+            <div>
+              <span class="cap-card-label">Monthly overview</span>
+              <span class="cap-card-id">April 2026</span>
+            </div>
+            <span class="pill-soft">P&amp;L</span>
+          </div>
+          <div class="report-bars">
+            <div class="rb-row">
+              <span class="rb-label">Jan</span>
+              <div class="rb-track"><span class="rb-fill" style="width:42%"></span><span class="rb-fill alt" style="width:28%"></span></div>
+            </div>
+            <div class="rb-row">
+              <span class="rb-label">Feb</span>
+              <div class="rb-track"><span class="rb-fill" style="width:55%"></span><span class="rb-fill alt" style="width:32%"></span></div>
+            </div>
+            <div class="rb-row">
+              <span class="rb-label">Mar</span>
+              <div class="rb-track"><span class="rb-fill" style="width:48%"></span><span class="rb-fill alt" style="width:35%"></span></div>
+            </div>
+            <div class="rb-row">
+              <span class="rb-label">Apr</span>
+              <div class="rb-track"><span class="rb-fill" style="width:72%"></span><span class="rb-fill alt" style="width:30%"></span></div>
+            </div>
+            <div class="rb-row">
+              <span class="rb-label">May</span>
+              <div class="rb-track"><span class="rb-fill" style="width:64%"></span><span class="rb-fill alt" style="width:38%"></span></div>
+            </div>
+            <div class="rb-row">
+              <span class="rb-label">Jun</span>
+              <div class="rb-track"><span class="rb-fill" style="width:80%"></span><span class="rb-fill alt" style="width:34%"></span></div>
+            </div>
+          </div>
+          <div class="report-legend">
+            <span><i class="dot moss"></i>Income</span>
+            <span><i class="dot sand"></i>Expense</span>
+            <span class="report-net">Net profit <strong>₹2.84L</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- â”€â”€ TRUST â”€â”€ -->
-<div class="trust">
-    <div class="trust-inner">
-        <span class="trust-lbl">Trusted by businesses across India</span>
-        <div class="trust-line"></div>
-        <div class="trust-chips">
-            <span class="trust-chip">Retail</span>
-            <span class="trust-chip">Manufacturing</span>
-            <span class="trust-chip">Trading</span>
-            <span class="trust-chip">Services</span>
-            <span class="trust-chip">Distribution</span>
-        </div>
-    </div>
-</div>
-
-<!-- â”€â”€ STATS â”€â”€ -->
-<div class="stats-wrap">
-    <div class="stats-band rv">
-        <div class="stat-cell">
-            <div class="stat-n"><span class="counter" data-target="15">0</span><span class="stat-n-suf">+</span></div>
-            <div class="stat-l">ERP Modules</div>
-        </div>
-        <div class="stat-cell">
-            <div class="stat-n"><span class="counter" data-target="100">0</span><span class="stat-n-suf">%</span></div>
-            <div class="stat-l">Cloud Based</div>
-        </div>
-        <div class="stat-cell">
-            <div class="stat-n"><span class="stat-n-suf">₹0</span></div>
-            <div class="stat-l">Setup Cost</div>
-        </div>
-        <div class="stat-cell">
-            <div class="stat-n"><span class="counter" data-target="24">0</span><span class="stat-n-suf">/7</span></div>
-            <div class="stat-l">Support</div>
-        </div>
-    </div>
-</div>
-
-<!-- â”€â”€ FEATURES â”€â”€ -->
-<div class="feat-section" id="features">
-
-    <!-- Block 1: Invoicing -->
-    <div class="feat-blk rv-l">
-        <div class="feat-txt">
-            <div class="feat-eye">Sales &amp; Invoicing</div>
-            <h2 class="feat-h">Create invoices in seconds, get paid faster</h2>
-            <p class="feat-p">Generate GST-compliant invoices, track payment status in real time, and follow up on overdue receivables — all from one screen.</p>
-            <ul class="feat-chk">
-                <li><i class="ph ph-check"></i>Auto-calculate CGST, SGST &amp; IGST based on party state</li>
-                <li><i class="ph ph-check"></i>Convert quotations and orders to invoices in one click</li>
-                <li><i class="ph ph-check"></i>Attach files, record payments, and send PDF via email</li>
-                <li><i class="ph ph-check"></i>Customer-wise outstanding and aging reports</li>
-            </ul>
-            <a href="<?= htmlspecialchars($_su) ?>" class="btn btn-pri">Get Started <i class="ph ph-arrow-right"></i></a>
-        </div>
-        <div class="feat-vis rv-r">
-            <div class="feat-ico-lg"><i class="ph ph-receipt"></i></div>
-            <div class="feat-vis-ttl">Sales Workflow</div>
-            <ul class="feat-mini">
-                <li><i class="ph ph-file"></i>Quotation <span class="feat-mini-tag tag-new">Draft</span></li>
-                <li><i class="ph ph-storefront"></i>Sales Order <span class="feat-mini-tag tag-auto">Auto</span></li>
-                <li><i class="ph ph-receipt"></i>Invoice <span class="feat-mini-tag tag-gst">GST</span></li>
-                <li><i class="ph ph-arrow-counter-clockwise"></i>Credit Note <span class="feat-mini-tag tag-auto">Returns</span></li>
-                <li><i class="ph ph-money"></i>Payment Recording</li>
-            </ul>
-        </div>
+<!-- ================= MODULES ================= -->
+<section class="modules" id="modules">
+  <div class="container">
+    <div class="section-head centered">
+      <p class="eyebrow">The full toolkit</p>
+      <h2 class="section-title">Fifteen modules.<br><em>One quiet system.</em></h2>
+      <p class="section-lead">Everything you need to run the day-to-day — without stitching together five different apps.</p>
     </div>
 
-    <!-- Block 2: Inventory -->
-    <div class="feat-blk feat-blk-flip rv-r">
-        <div class="feat-txt">
-            <div class="feat-eye">Inventory Management</div>
-            <h2 class="feat-h">Never run out of stock again</h2>
-            <p class="feat-p">Track every item across multiple branches in real time. Set reorder alerts, manage batches, and get stock valuation reports instantly.</p>
-            <ul class="feat-chk">
-                <li><i class="ph ph-check"></i>Real-time stock levels across all branches</li>
-                <li><i class="ph ph-check"></i>Reorder point alerts and low-stock notifications</li>
-                <li><i class="ph ph-check"></i>Automatic stock updates on every transaction</li>
-                <li><i class="ph ph-check"></i>Product-wise profit margin tracking</li>
-            </ul>
-            <a href="<?= htmlspecialchars($_su) ?>" class="btn btn-pri">Get Started <i class="ph ph-arrow-right"></i></a>
-        </div>
-        <div class="feat-vis rv-l">
-            <div class="feat-ico-lg"><i class="ph ph-package"></i></div>
-            <div class="feat-vis-ttl">Stock at a Glance</div>
-            <ul class="feat-mini">
-                <li><i class="ph ph-cube"></i>Product Catalog &amp; Categories</li>
-                <li><i class="ph ph-arrows-left-right"></i>Purchase &amp; GRN Tracking <span class="feat-mini-tag tag-auto">Auto</span></li>
-                <li><i class="ph ph-trend-down"></i>Low Stock Alerts <span class="feat-mini-tag tag-new">Smart</span></li>
-                <li><i class="ph ph-house"></i>Multi-Branch Stock View</li>
-                <li><i class="ph ph-chart-bar"></i>Stock Valuation Report</li>
-            </ul>
-        </div>
+    <div class="modules-grid">
+      <div class="module-card">
+        <div class="module-icon"><i class="ph ph-receipt"></i></div>
+        <div class="module-name">Invoicing</div>
+        <div class="module-desc">GST invoices, credit notes &amp; payment tracking.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-icon"><i class="ph ph-file-text"></i></div>
+        <div class="module-name">Quotations</div>
+        <div class="module-desc">Professional quotes that convert to orders.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-icon"><i class="ph ph-shopping-cart"></i></div>
+        <div class="module-name">Sales Orders</div>
+        <div class="module-desc">Confirm, fulfill and deliver with clarity.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-icon"><i class="ph ph-package"></i></div>
+        <div class="module-name">Inventory</div>
+        <div class="module-desc">Stock, batches, barcodes &amp; valuations.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-icon"><i class="ph ph-truck"></i></div>
+        <div class="module-name">Purchases &amp; GRN</div>
+        <div class="module-desc">Purchase orders and goods receipt, end to end.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-icon"><i class="ph ph-users-three"></i></div>
+        <div class="module-name">Customers</div>
+        <div class="module-desc">Profiles, balances and full history in one place.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-icon"><i class="ph ph-buildings"></i></div>
+        <div class="module-name">Vendors</div>
+        <div class="module-desc">Supplier records, payables and purchase history.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-icon"><i class="ph ph-chart-line-up"></i></div>
+        <div class="module-name">Accounting</div>
+        <div class="module-desc">Ledgers, journals and bank reconciliation.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-icon"><i class="ph ph-wallet"></i></div>
+        <div class="module-name">Expenses</div>
+        <div class="module-desc">Record, categorize and control every spend.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-icon"><i class="ph ph-chart-bar"></i></div>
+        <div class="module-name">Reports</div>
+        <div class="module-desc">P&amp;L, balance sheet, GST &amp; stock reports.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-icon"><i class="ph ph-user-circle-gear"></i></div>
+        <div class="module-name">HRMS &amp; Payroll</div>
+        <div class="module-desc">Employees, attendance and payslips.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-icon"><i class="ph ph-shield-check"></i></div>
+        <div class="module-name">Roles &amp; Access</div>
+        <div class="module-desc">Fine-grained permissions for every team member.</div>
+      </div>
     </div>
 
-    <!-- Block 3: Accounting -->
-    <div class="feat-blk rv-l">
-        <div class="feat-txt">
-            <div class="feat-eye">Accounting &amp; Finance</div>
-            <h2 class="feat-h">Full accounting built right in</h2>
-            <p class="feat-p">Double-entry accounting, bank reconciliation, P&amp;L, and balance sheet — no external accountant software needed.</p>
-            <ul class="feat-chk">
-                <li><i class="ph ph-check"></i>Manual journal entries with multi-ledger support</li>
-                <li><i class="ph ph-check"></i>Bank reconciliation with statement upload</li>
-                <li><i class="ph ph-check"></i>Profit &amp; Loss, Balance Sheet, Cash Flow</li>
-                <li><i class="ph ph-check"></i>Recurring journal automation</li>
-            </ul>
-            <a href="<?= htmlspecialchars($_su) ?>" class="btn btn-pri">Get Started <i class="ph ph-arrow-right"></i></a>
-        </div>
-        <div class="feat-vis rv-r">
-            <div class="feat-ico-lg"><i class="ph ph-chart-line"></i></div>
-            <div class="feat-vis-ttl">Finance Reports</div>
-            <ul class="feat-mini">
-                <li><i class="ph ph-book-open"></i>Day Book &amp; Ledgers <span class="feat-mini-tag tag-gst">GST</span></li>
-                <li><i class="ph ph-house"></i>Bank Reconciliation <span class="feat-mini-tag tag-auto">Auto</span></li>
-                <li><i class="ph ph-trend-up"></i>Profit &amp; Loss Statement</li>
-                <li><i class="ph ph-chart-pie"></i>Balance Sheet</li>
-                <li><i class="ph ph-arrows-left-right"></i>Cash Flow Report</li>
-            </ul>
-        </div>
-    </div>
-</div>
-
-<!-- â”€â”€ MODULES â”€â”€ -->
-<section class="section sec-alt" id="modules">
-    <div class="sec-center rv">
-        <div class="sec-eye">Everything included</div>
-        <h2 class="sec-title">15+ modules. One subscription.</h2>
-        <p class="sec-sub">From first quotation to final report — every business process covered.</p>
-    </div>
-    <div class="mods-grid">
-        <div class="mod-card rv d1"><div class="mod-ico ico-pri"><i class="ph ph-receipt"></i></div><div class="mod-nm">Invoicing</div><div class="mod-ds">GST-compliant invoices with payment tracking.</div></div>
-        <div class="mod-card rv d2"><div class="mod-ico ico-amb"><i class="ph ph-file"></i></div><div class="mod-nm">Quotations</div><div class="mod-ds">Professional quotes, convert to order in one click.</div></div>
-        <div class="mod-card rv d3"><div class="mod-ico ico-grn"><i class="ph ph-storefront"></i></div><div class="mod-nm">Sales Orders</div><div class="mod-ds">Full order lifecycle from confirmation to delivery.</div></div>
-        <div class="mod-card rv d4"><div class="mod-ico ico-blu"><i class="ph ph-shopping-cart"></i></div><div class="mod-nm">Purchase Orders</div><div class="mod-ds">Raise POs, track vendor deliveries easily.</div></div>
-        <div class="mod-card rv d1"><div class="mod-ico ico-pur"><i class="ph ph-package"></i></div><div class="mod-nm">Purchase &amp; GRN</div><div class="mod-ds">Record purchases and goods receipt notes.</div></div>
-        <div class="mod-card rv d2"><div class="mod-ico ico-red"><i class="ph ph-arrow-counter-clockwise"></i></div><div class="mod-nm">Sales Returns</div><div class="mod-ds">Credit notes and returns with stock update.</div></div>
-        <div class="mod-card rv d3"><div class="mod-ico ico-amb"><i class="ph ph-arrows-left-right"></i></div><div class="mod-nm">Purchase Returns</div><div class="mod-ds">Return goods to suppliers, track debit notes.</div></div>
-        <div class="mod-card rv d4"><div class="mod-ico ico-grn"><i class="ph ph-user-circle"></i></div><div class="mod-nm">Customers</div><div class="mod-ds">Profiles, balances, history and groups.</div></div>
-        <div class="mod-card rv d1"><div class="mod-ico ico-blu"><i class="ph ph-buildings"></i></div><div class="mod-nm">Vendors</div><div class="mod-ds">Directory, payables and outstanding amounts.</div></div>
-        <div class="mod-card rv d2"><div class="mod-ico ico-pri"><i class="ph ph-cube"></i></div><div class="mod-nm">Products &amp; Stock</div><div class="mod-ds">Catalog, stock levels and reorder management.</div></div>
-        <div class="mod-card rv d3"><div class="mod-ico ico-pur"><i class="ph ph-chart-line"></i></div><div class="mod-nm">Accounting</div><div class="mod-ds">Journals, reconciliation, P&amp;L, balance sheet.</div></div>
-        <div class="mod-card rv d4"><div class="mod-ico ico-red"><i class="ph ph-money"></i></div><div class="mod-nm">Expenses</div><div class="mod-ds">Record and categorise business expenses.</div></div>
-        <div class="mod-card rv d1"><div class="mod-ico ico-grn"><i class="ph ph-trend-up"></i></div><div class="mod-nm">Indirect Income</div><div class="mod-ds">Track rent, interest and other non-sale income.</div></div>
-        <div class="mod-card rv d2"><div class="mod-ico ico-amb"><i class="ph ph-users-three"></i></div><div class="mod-nm">HRMS</div><div class="mod-ds">Employees, roles, departments and access.</div></div>
-        <div class="mod-card rv d3"><div class="mod-ico ico-blu"><i class="ph ph-chart-bar"></i></div><div class="mod-nm">Reports</div><div class="mod-ds">Comprehensive reports — PDF, Excel, CSV export.</div></div>
-    </div>
+    <p class="modules-more">Plus sales returns, purchase returns, delivery challans, multi-branch &amp; more.</p>
+  </div>
 </section>
 
-<!-- â”€â”€ HOW IT WORKS â”€â”€ -->
-<section class="section" id="how">
-    <div class="sec-center rv">
-        <div class="sec-eye">Simple Onboarding</div>
-        <h2 class="sec-title">Up and running in 3 steps</h2>
-        <p class="sec-sub">No complicated setup. No IT team needed. Start managing your business today.</p>
+<!-- ================= HOW IT WORKS ================= -->
+<section class="method" id="method">
+  <div class="container method-inner">
+    <div class="method-left">
+      <p class="eyebrow">How it works</p>
+      <h2 class="section-title">Up and running<br><em>before lunch.</em></h2>
+      <p class="section-lead">No consultants. No six-month rollout. Just a clean setup that gets out of the way.</p>
+      <a href="<?= htmlspecialchars($_su) ?>" class="btn btn-primary method-cta">Create your account <i class="ph ph-arrow-right"></i></a>
     </div>
-    <div class="proc-grid rv">
-        <div class="proc-step">
-            <div class="proc-n">01</div>
-            <div class="proc-ico"><i class="ph ph-user-plus"></i></div>
-            <div class="proc-ttl">Create your account</div>
-            <div class="proc-p">Sign up for free in under 2 minutes. Add your business name, GST number, and you're ready. No credit card required.</div>
+    <div class="method-steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-body">
+          <h3 class="step-title">Create your workspace</h3>
+          <p class="step-desc">Sign up, add your business details, and your workspace is ready. Takes about two minutes.</p>
         </div>
-        <div class="proc-step">
-            <div class="proc-n">02</div>
-            <div class="proc-ico"><i class="ph ph-sliders"></i></div>
-            <div class="proc-ttl">Configure your workspace</div>
-            <div class="proc-p">Set up your products, customers, and vendors. Import existing data from Excel. Our onboarding guide walks you through each step.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-body">
+          <h3 class="step-title">Bring your data in</h3>
+          <p class="step-desc">Add products, customers and vendors — or import what you already have from a spreadsheet.</p>
         </div>
-        <div class="proc-step">
-            <div class="proc-n">03</div>
-            <div class="proc-ico"><i class="ph ph-rocket"></i></div>
-            <div class="proc-ttl">Start transacting</div>
-            <div class="proc-p">Create your first invoice, purchase order, or expense. Every transaction updates your inventory, accounts, and reports automatically.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-body">
+          <h3 class="step-title">Run your business</h3>
+          <p class="step-desc">Raise invoices, track stock, reconcile books. Everything stays connected, automatically.</p>
         </div>
+      </div>
     </div>
+  </div>
 </section>
 
-<!-- â”€â”€ PRICING â”€â”€ -->
-<section class="section sec-alt" id="pricing">
-    <div class="sec-center rv">
-        <div class="sec-eye">Transparent Pricing</div>
-        <h2 class="sec-title">Plans for every stage of growth</h2>
-        <p class="sec-sub">Start free, scale as you grow. No hidden charges. Cancel anytime.</p>
-    </div>
+<!-- ================= PRICING ================= -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="pricing-top">
+      <div class="section-head">
+        <p class="eyebrow">Pricing</p>
+        <h2 class="section-title">Simple plans.<br><em>No surprises.</em></h2>
+        <p class="section-lead">Start free, grow at your pace. No hidden fees, no lock-in.</p>
+      </div>
 
-    <?php if ($_any && ($_hM || $_hY)): ?>
-    <div class="pricing-tog rv">
-        <span class="tog-lbl <?= $_hY ? '' : 'act' ?>" id="lblM">Monthly</span>
-        <button class="tog-sw <?= $_hY ? 'on' : '' ?>" id="togBtn"><div class="tog-knob"></div></button>
-        <span class="tog-lbl <?= $_hY ? 'act' : '' ?>" id="lblY">Yearly &nbsp;<span class="save-pill">Save <?= $_savePct ?>%</span></span>
+      <?php if ($_any && ($_hM || $_hY)): ?>
+      <div class="billing-toggle">
+        <span class="billing-label <?= $_hY ? '' : 'active' ?>" id="lblM">Monthly</span>
+        <button class="toggle-switch <?= $_hY ? 'on' : '' ?>" id="togBtn" type="button" aria-label="Toggle billing period">
+          <span class="toggle-knob"></span>
+        </button>
+        <span class="billing-label <?= $_hY ? 'active' : '' ?>" id="lblY">
+          Yearly
+          <?php if ($_savePct > 0): ?><span class="save-tag">Save <?= $_savePct ?>%</span><?php endif; ?>
+        </span>
+      </div>
+      <?php endif; ?>
     </div>
-    <?php endif; ?>
 
     <?php if ($_any): ?>
     <div class="plans-grid" id="plansGrid">
 
-        <?php if ($_hF): foreach ($_p['free'] as $plan): ?>
-        <div class="plan-card rv d1">
-            <div class="plan-cyc">Free</div>
-            <div class="plan-nm"><?= htmlspecialchars($plan->PlanName) ?></div>
-            <div class="plan-tag">Perfect for exploring the platform</div>
-            <div class="plan-pr">
-                <span class="plan-pr-cur"><?= $_cur ?></span>
-                <span class="plan-pr-amt">0</span>
-                <span class="plan-pr-per">/ forever</span>
-            </div>
-            <div class="plan-note">No credit card required</div>
-            <?php $fmu = (int)($plan->MaxUsers ?? 0); $fmb = (int)($plan->MaxBranches ?? 0); ?>
-            <div class="plan-lims">
-                <span class="plan-lim"><i class="ph ph-user"></i><?= $fmu > 0 ? $fmu . ' Users' : 'Unlimited Users' ?></span>
-                <span class="plan-lim"><i class="ph ph-buildings"></i><?= $fmb > 0 ? $fmb . ' Branches' : 'Unlimited Branches' ?></span>
-            </div>
-            <?php $featFree = json_decode($plan->FeaturedModules ?? '[]', true) ?: []; ?>
-            <?php if (!empty($featFree)): ?>
-            <div class="plan-div"></div>
-            <ul class="plan-mods">
-                <?php foreach ($featFree as $fm): ?>
-                    <?php if (!empty($fm['name'])): ?>
-                        <li><i class="ph ph-check-circle"></i><?= htmlspecialchars($fm['name']) ?></li>
-                    <?php elseif (!empty($fm['includes'])): ?>
-                        <li class="more"><i class="ph ph-plus-circle"></i>Everything in <?= htmlspecialchars($fm['includes']) ?></li>
-                    <?php endif; ?>
-                <?php endforeach; ?>
-            </ul>
-            <?php endif; ?>
-            <a href="<?= htmlspecialchars($_su) ?>" class="plan-btn p-btn-free">Get Started Free</a>
+      <?php if ($_hF): foreach ($_p['free'] as $plan): ?>
+      <div class="plan-card">
+        <div class="plan-top">
+          <p class="plan-kicker">Free forever</p>
+          <h3 class="plan-name"><?= htmlspecialchars($plan->PlanName) ?></h3>
+          <p class="plan-desc">For getting started and exploring the platform.</p>
         </div>
-        <?php endforeach; endif; ?>
+        <div class="plan-price">
+          <span class="plan-currency"><?= $_cur ?></span>
+          <span class="plan-amount">0</span>
+          <span class="plan-period">/ forever</span>
+        </div>
+        <p class="plan-note">No credit card required</p>
+        <?php $fmu = (int)($plan->MaxUsers ?? 0); $fmb = (int)($plan->MaxBranches ?? 0); ?>
+        <div class="plan-meta">
+          <span><i class="ph ph-user"></i><?= $fmu > 0 ? $fmu . ' users' : 'Unlimited users' ?></span>
+          <span><i class="ph ph-buildings"></i><?= $fmb > 0 ? $fmb . ' branches' : 'Unlimited branches' ?></span>
+        </div>
+        <?php $featFree = json_decode($plan->FeaturedModules ?? '[]', true) ?: []; ?>
+        <?php if (!empty($featFree)): ?>
+        <ul class="plan-features">
+          <?php foreach ($featFree as $fm): ?>
+            <?php if (!empty($fm['name'])): ?>
+              <li><i class="ph ph-check"></i><span><?= htmlspecialchars($fm['name']) ?></span></li>
+            <?php elseif (!empty($fm['includes'])): ?>
+              <li class="plan-includes"><i class="ph ph-plus"></i><span>Everything in <?= htmlspecialchars($fm['includes']) ?></span></li>
+            <?php endif; ?>
+          <?php endforeach; ?>
+        </ul>
+        <?php endif; ?>
+        <a href="<?= htmlspecialchars($_su) ?>" class="plan-btn plan-btn-outline">Get started free</a>
+      </div>
+      <?php endforeach; endif; ?>
 
-        <?php foreach (['monthly','yearly'] as $cyc):
-            if (empty($_p[$cyc])) continue;
-            $cyc_plans = $_p[$cyc];
-            $cnt = count($cyc_plans);
-        ?>
-        <div class="cyc-blk <?= ($_hY ? $cyc === 'yearly' : $cyc === 'monthly') ? 'vis' : '' ?>" id="blk_<?= $cyc ?>">
-        <?php foreach ($cyc_plans as $idx => $plan):
-            $isPop = ($idx === min($_popIdx, $cnt - 1));
-            $price = (float)($plan->TotalAmount ?: $plan->Price ?: 0);
-            $dur   = (int)($plan->DurationDays ?? 30);
-            $yrs   = intdiv($dur, 365);
-            $durLabel = $dur >= 365 ? ($yrs === 1 ? '1 yr' : $yrs . ' yrs') : $dur . ' days';
-            $per   = $cyc === 'yearly' ? '/ year' : '/ month';
-            $mu    = (int)($plan->MaxUsers ?? 0);
-            $mb    = (int)($plan->MaxBranches ?? 0);
-        ?>
-        <div class="plan-card <?= $isPop ? 'pop' : '' ?> rv d<?= min($idx+1,4) ?>">
-            <div class="plan-cyc"><?= ucfirst($cyc) ?></div>
-            <div class="plan-nm"><?= htmlspecialchars($plan->PlanName) ?></div>
-            <div class="plan-tag"><?= $cyc === 'yearly' ? 'Best value — pay once, save more.' : 'Flexible month-to-month billing.' ?></div>
-            <div class="plan-pr">
-                <span class="plan-pr-cur"><?= $_cur ?></span>
-                <span class="plan-pr-amt"><?= number_format($price, 0) ?></span>
-                <span class="plan-pr-per"><?= $per ?></span>
-            </div>
-            <div class="plan-note">GST included &middot; <?= $durLabel ?></div>
-            <div class="plan-lims">
-                <span class="plan-lim"><i class="ph ph-user"></i><?= $mu > 0 ? $mu . ' Users' : 'Unlimited Users' ?></span>
-                <span class="plan-lim"><i class="ph ph-buildings"></i><?= $mb > 0 ? $mb . ' Branches' : 'Unlimited Branches' ?></span>
-            </div>
-            <?php $featured = json_decode($plan->FeaturedModules ?? '[]', true) ?: []; ?>
-            <?php if (!empty($featured)): ?>
-            <div class="plan-div"></div>
-            <ul class="plan-mods">
-                <?php foreach ($featured as $fm): ?>
-                    <?php if (!empty($fm['name'])): ?>
-                        <li><i class="ph ph-check-circle"></i><?= htmlspecialchars($fm['name']) ?></li>
-                    <?php elseif (!empty($fm['includes'])): ?>
-                        <li class="more"><i class="ph ph-plus-circle"></i>Everything in <?= htmlspecialchars($fm['includes']) ?></li>
-                    <?php endif; ?>
-                <?php endforeach; ?>
-            </ul>
-            <?php endif; ?>
-            <a href="<?= htmlspecialchars($_su) ?>" class="plan-btn <?= $isPop ? 'p-btn-solid' : 'p-btn-out' ?>">Get Started</a>
+      <?php foreach (['monthly','yearly'] as $cyc):
+          if (empty($_p[$cyc])) continue;
+          $cyc_plans = $_p[$cyc];
+          $cnt = count($cyc_plans);
+      ?>
+      <div class="cyc-block <?= ($_hY ? $cyc === 'yearly' : $cyc === 'monthly') ? 'active' : '' ?>" id="blk_<?= $cyc ?>">
+      <?php foreach ($cyc_plans as $idx => $plan):
+          $isPop = ($idx === min($_popIdx, $cnt - 1));
+          $price = (float)($plan->TotalAmount ?: $plan->Price ?: 0);
+          $dur   = (int)($plan->DurationDays ?? 30);
+          $yrs   = intdiv($dur, 365);
+          $durLabel = $dur >= 365 ? ($yrs === 1 ? '1 year' : $yrs . ' years') : $dur . ' days';
+          $per   = $cyc === 'yearly' ? '/ year' : '/ month';
+          $mu    = (int)($plan->MaxUsers ?? 0);
+          $mb    = (int)($plan->MaxBranches ?? 0);
+          $featured = json_decode($plan->FeaturedModules ?? '[]', true) ?: [];
+      ?>
+        <div class="plan-card <?= $isPop ? 'featured' : '' ?>">
+          <?php if ($isPop): ?><div class="plan-badge">Recommended</div><?php endif; ?>
+          <div class="plan-top">
+            <p class="plan-kicker"><?= ucfirst($cyc) ?></p>
+            <h3 class="plan-name"><?= htmlspecialchars($plan->PlanName) ?></h3>
+            <p class="plan-desc"><?= $cyc === 'yearly' ? 'Best value for a growing team.' : 'Flexible month-to-month billing.' ?></p>
+          </div>
+          <div class="plan-price">
+            <span class="plan-currency"><?= $_cur ?></span>
+            <span class="plan-amount"><?= number_format($price, 0) ?></span>
+            <span class="plan-period"><?= $per ?></span>
+          </div>
+          <p class="plan-note">GST included &middot; <?= $durLabel ?></p>
+          <div class="plan-meta">
+            <span><i class="ph ph-user"></i><?= $mu > 0 ? $mu . ' users' : 'Unlimited users' ?></span>
+            <span><i class="ph ph-buildings"></i><?= $mb > 0 ? $mb . ' branches' : 'Unlimited branches' ?></span>
+          </div>
+          <?php if (!empty($featured)): ?>
+          <ul class="plan-features">
+            <?php foreach ($featured as $fm): ?>
+              <?php if (!empty($fm['name'])): ?>
+                <li><i class="ph ph-check"></i><span><?= htmlspecialchars($fm['name']) ?></span></li>
+              <?php elseif (!empty($fm['includes'])): ?>
+                <li class="plan-includes"><i class="ph ph-plus"></i><span>Everything in <?= htmlspecialchars($fm['includes']) ?></span></li>
+              <?php endif; ?>
+            <?php endforeach; ?>
+          </ul>
+          <?php endif; ?>
+          <a href="<?= htmlspecialchars($_su) ?>" class="plan-btn <?= $isPop ? 'plan-btn-solid' : 'plan-btn-outline' ?>">Get started</a>
         </div>
-        <?php endforeach; ?>
-        </div>
-        <?php endforeach; ?>
+      <?php endforeach; ?>
+      </div>
+      <?php endforeach; ?>
 
     </div>
     <?php else: ?>
-    <div class="no-plans rv"><i class="ph ph-tag"></i><p>Pricing plans coming soon. <a href="<?= htmlspecialchars($_su) ?>" class="link-pri">Contact us</a> for a quote.</p></div>
+      <div class="plans-empty">
+        <p>Plans are being updated. <button class="link-btn" id="enquiryInlineBtn" type="button">Send us an enquiry</button> and we'll get you set up.</p>
+      </div>
     <?php endif; ?>
+  </div>
 </section>
 
-<!-- â”€â”€ TESTIMONIALS â”€â”€ -->
-<section class="section">
-    <div class="sec-center rv">
-        <div class="sec-eye">What Our Customers Say</div>
-        <h2 class="sec-title">Trusted by businesses like yours</h2>
-    </div>
-    <div class="testi-grid">
-        <div class="testi-card rv d1">
-            <div class="testi-stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
-            <div class="testi-q">R2K ERP transformed how we manage invoicing and inventory. Everything is in one place and the GST reports save us hours every month.</div>
-            <div class="testi-author">
-                <div class="testi-av av-a">RK</div>
-                <div><div class="testi-nm">Rajan Krishnan</div><div class="testi-role">Managing Director, Sun Traders</div></div>
-            </div>
-        </div>
-        <div class="testi-card rv d2">
-            <div class="testi-stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
-            <div class="testi-q">The accounting module alone replaced our external software. Our team got comfortable with it in less than a week — very intuitive.</div>
-            <div class="testi-author">
-                <div class="testi-av av-b">PS</div>
-                <div><div class="testi-nm">Priya Shankar</div><div class="testi-role">Accounts Manager, Mahalakshmi Stores</div></div>
-            </div>
-        </div>
-        <div class="testi-card rv d3">
-            <div class="testi-stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
-            <div class="testi-q">We run 3 branches and the multi-branch stock visibility is exceptional. We can see everything from one dashboard in real time.</div>
-            <div class="testi-author">
-                <div class="testi-av av-c">AM</div>
-                <div><div class="testi-nm">Arjun Mehta</div><div class="testi-role">CEO, Nova Enterprises</div></div>
-            </div>
-        </div>
-    </div>
+<!-- ================= TESTIMONIAL ================= -->
+<section class="testimonial">
+  <div class="container testimonial-inner">
+    <div class="testimonial-mark" aria-hidden="true">"</div>
+    <figure class="testimonial-figure">
+      <blockquote class="testimonial-quote">
+        We moved our billing, stock and accounts into R2K and stopped chasing spreadsheets the same week.
+        The best part is how <em>quiet</em> it feels — everything is just where it should be.
+      </blockquote>
+      <figcaption class="testimonial-author">
+        <span class="author-avatar">A</span>
+        <span class="author-meta">
+          <strong class="author-name">A growing Indian business</strong>
+          <span class="author-role">On running operations with R2K ERP</span>
+        </span>
+      </figcaption>
+    </figure>
+  </div>
 </section>
 
-<!-- â”€â”€ CTA BAND â”€â”€ -->
-<div class="cta-band rv">
-    <div class="cta-orb1"></div>
-    <div class="cta-orb2"></div>
-    <div class="cta-ttl">Your business deserves better tools.</div>
-    <div class="cta-sub">Start your free trial today. No credit card. No commitment.</div>
-    <div class="cta-btns">
-        <a href="<?= htmlspecialchars($_su) ?>" class="btn btn-pri btn-lg"><i class="ph ph-rocket"></i> Start Free Trial</a>
-        <a href="<?= htmlspecialchars($_lu) ?>" class="btn btn-out btn-lg">Sign In</a>
+<!-- ================= FINAL CTA ================= -->
+<section class="final-cta">
+  <div class="container final-cta-inner">
+    <div class="final-cta-copy">
+      <p class="eyebrow">Ready when you are</p>
+      <h2 class="section-title">Give your business<br><em>a calmer system.</em></h2>
+      <p class="section-lead">Set up in minutes. No credit card. No pressure. Just a better way to run the work.</p>
     </div>
-</div>
+    <div class="final-cta-actions">
+      <a href="<?= htmlspecialchars($_su) ?>" class="btn btn-primary">Start your free trial <i class="ph ph-arrow-right"></i></a>
+      <button class="btn btn-outline" id="ctaEnquiryBtn" type="button">Talk to us</button>
+      <p class="final-cta-note"><i class="ph ph-shield-check"></i> Free forever plan available &middot; GST compliant</p>
+    </div>
+  </div>
+</section>
 
-<!-- â”€â”€ FOOTER â”€â”€ -->
+<!-- ================= FOOTER ================= -->
 <footer class="footer">
-    <div class="foot-top">
-        <div>
-            <div class="nav-logo foot-logo">
-                <div class="nav-mark"><img src="/images/logo/favicon_io/android-chrome-512x512-1.png" alt="R2K ERP"></div>
-                <span>R2K ERP</span>
-            </div>
-            <div class="foot-brand-copy">Complete business management software built for growing Indian businesses. GST compliant. Cloud hosted. Always on.</div>
-        </div>
-        <div>
-            <div class="foot-col-ttl">Product</div>
-            <ul class="foot-links">
-                <li><a href="#features">Features</a></li>
-                <li><a href="#modules">Modules</a></li>
-                <li><a href="#pricing">Pricing</a></li>
-                <li><a href="#how">How it works</a></li>
-            </ul>
-        </div>
-        <div>
-            <div class="foot-col-ttl">Quick Access</div>
-            <ul class="foot-links">
-                <li><a href="<?= htmlspecialchars($_su) ?>">Sign Up</a></li>
-                <li><a href="<?= htmlspecialchars($_lu) ?>">Sign In</a></li>
-                <li><a href="<?= htmlspecialchars($_su) ?>">Free Trial</a></li>
-            </ul>
-        </div>
-        <div>
-            <div class="foot-col-ttl">Compliance</div>
-            <ul class="foot-links">
-                <li><a href="#">GST Compliant</a></li>
-                <li><a href="#">Data Security</a></li>
-                <li><a href="#">Privacy Policy</a></li>
-                <li><a href="#">Terms of Service</a></li>
-            </ul>
-        </div>
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <span class="nav-mark"><img src="/images/logo/favicon_io/android-chrome-512x512-1.png" alt="R2K logo"></span>
+        <span class="nav-wordmark">R2K <span>ERP</span></span>
+      </div>
+      <p class="footer-tagline">A calmer way to run your business.</p>
+      <p class="footer-copy">&copy; <?= date('Y') ?> R2K Enterprises. All rights reserved.</p>
     </div>
-    <div class="foot-btm">
-        <div class="foot-copy">&copy; <?= date('Y') ?> R2K Enterprises. All rights reserved.</div>
-        <div class="foot-badges">
-            <span class="foot-bdg"><i class="ph ph-shield-check"></i> GST Compliant</span>
-            <span class="foot-bdg"><i class="ph ph-lock"></i> SSL Secured</span>
-            <span class="foot-bdg"><i class="ph ph-cloud"></i> 99.9% Uptime</span>
-        </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <p class="footer-head">Product</p>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#modules">Modules</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#method">How it works</a>
+      </div>
+      <div class="footer-col">
+        <p class="footer-head">Account</p>
+        <a href="<?= htmlspecialchars($_su) ?>">Start free trial</a>
+        <a href="<?= htmlspecialchars($_lu) ?>">Sign in</a>
+      </div>
+      <div class="footer-col">
+        <p class="footer-head">Get in touch</p>
+        <a class="footer-contact-link footer-contact-whatsapp" href="https://wa.me/919790831180?text=Hi%20R2K%2C%20I%20would%20like%20to%20know%20more%20about%20R2K%20ERP." target="_blank" rel="noopener">
+          <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i>
+          <span>WhatsApp: +91 97908 31180</span>
+        </a>
+        <a class="footer-contact-link" href="tel:+919790831180">
+          <i class="ph ph-phone-call" aria-hidden="true"></i>
+          <span>Call: +91 97908 31180</span>
+        </a>
+        <p class="footer-contact-hours">
+          <i class="ph ph-clock" aria-hidden="true"></i>
+          <span>9:00 AM - 7:00 PM</span>
+        </p>
+        <button class="footer-link-btn" id="footerEnquiryBtn" type="button">Send an enquiry</button>
+        <span class="footer-note">We reply within one business day.</span>
+      </div>
     </div>
+  </div>
 </footer>
 
 <script>
@@ -603,8 +820,6 @@ var global_services_url = '<?= htmlspecialchars($_svcUrl, ENT_QUOTES) ?>';
 var PublicServiceToken  = '<?= htmlspecialchars($_pubTok, ENT_QUOTES) ?>';
 var _upstashUrl         = '<?= htmlspecialchars($_upUrl,  ENT_QUOTES) ?>';
 var _upstashToken       = '<?= htmlspecialchars($_upTok,  ENT_QUOTES) ?>';
-
-/* ── Validation helpers (mirrored from default.js) ── */
 
 /**
  * @param {string} sEmail
@@ -617,14 +832,12 @@ function validateEmail(sEmail) {
 
 /**
  * @param {string} mobileValue
- * @param {string} countryCode - Numeric calling code without '+' (e.g. '91')
+ * @param {string} countryCode
  * @returns {{ isValid: boolean, message: string }}
  */
 function validateMobileNumber(mobileValue, countryCode) {
     countryCode = countryCode || '91';
-    if (!mobileValue || mobileValue.trim() === '') {
-        return { isValid: true, message: '' };
-    }
+    if (!mobileValue || mobileValue.trim() === '') { return { isValid: true, message: '' }; }
     var cleanMobile      = mobileValue.replace(/\D/g, '');
     var normalizedMobile = cleanMobile.replace(/^0+/, '');
     var countryRules = {
@@ -640,36 +853,9 @@ function validateMobileNumber(mobileValue, countryCode) {
 }
 
 $(function () {
-
-    /* ── Enquiry modal state ── */
+    /* ---- Enquiry modal ---- */
     var _enqCountryCache = null;
     var _enqDetectedISO2 = null;
-
-    /* ── Load full country list from Upstash cache (r2k-loc-countries) ── */
-    /**
-     * @param {Function} cb
-     * @returns {void}
-     */
-    function _loadCountries(cb) {
-        if (_enqCountryCache !== null) { cb(_enqCountryCache); return; }
-        $.ajax({
-            url:      _upstashUrl + '/get/r2k-loc-countries',
-            method:   'GET',
-            headers:  { Authorization: 'Bearer ' + _upstashToken },
-            dataType: 'json',
-            success: function (res) {
-                var data = null;
-                try { data = (res && res.result) ? JSON.parse(res.result) : null; } catch (e) {}
-                if (Array.isArray(data) && data.length) {
-                    _enqCountryCache = data;
-                    cb(_enqCountryCache);
-                    return;
-                }
-                _fetchCountriesFallback(cb);
-            },
-            error: function () { _fetchCountriesFallback(cb); }
-        });
-    }
 
     /**
      * @param {Function} cb
@@ -681,18 +867,32 @@ $(function () {
             method:   'GET',
             headers:  { Authorization: 'Bearer ' + PublicServiceToken },
             dataType: 'json',
-            success: function (res) {
-                _enqCountryCache = (res && res.Data) ? res.Data : [];
-                cb(_enqCountryCache);
-            },
-            error: function () {
-                _enqCountryCache = [];
-                cb([]);
-            }
+            success: function (res) { _enqCountryCache = (res && res.Data) ? res.Data : []; cb(_enqCountryCache); },
+            error: function () { _enqCountryCache = []; cb([]); }
         });
     }
 
-    /* ── Detect user's country from IP ── */
+    /**
+     * @param {Function} cb
+     * @returns {void}
+     */
+    function _loadCountries(cb) {
+        if (_enqCountryCache !== null) { cb(_enqCountryCache); return; }
+        $.ajax({
+            url: _upstashUrl + '/get/r2k-loc-countries',
+            method: 'GET',
+            headers: { Authorization: 'Bearer ' + _upstashToken },
+            dataType: 'json',
+            success: function (res) {
+                var data = null;
+                try { data = (res && res.result) ? JSON.parse(res.result) : null; } catch (e) {}
+                if (Array.isArray(data) && data.length) { _enqCountryCache = data; cb(_enqCountryCache); return; }
+                _fetchCountriesFallback(cb);
+            },
+            error: function () { _fetchCountriesFallback(cb); }
+        });
+    }
+
     /**
      * @param {Function} cb
      * @returns {void}
@@ -700,49 +900,32 @@ $(function () {
     function _detectCountry(cb) {
         if (_enqDetectedISO2 !== null) { cb(_enqDetectedISO2); return; }
         $.ajax({
-            url:      'https://ipapi.co/json/',
-            method:   'GET',
-            dataType: 'json',
-            success: function (res) {
-                _enqDetectedISO2 = (res && res.country_code) ? res.country_code : 'IN';
-                cb(_enqDetectedISO2);
-            },
-            error: function () {
-                _enqDetectedISO2 = 'IN';
-                cb('IN');
-            }
+            url: 'https://ipapi.co/json/', method: 'GET', dataType: 'json',
+            success: function (res) { _enqDetectedISO2 = (res && res.country_code) ? res.country_code : 'IN'; cb(_enqDetectedISO2); },
+            error: function () { _enqDetectedISO2 = 'IN'; cb('IN'); }
         });
     }
 
-    /* ── Render country list inside CC dropdown ── */
     /**
      * @param {string} query
      * @returns {void}
      */
     function _renderCCList(query) {
-        if (!_enqCountryCache || !_enqCountryCache.length) {
-            $('#enqCCList').html('<div class="enq-cc-no-result">No countries loaded.</div>');
-            return;
-        }
-        var q        = $.trim(query || '').toLowerCase();
-        var filtered = q
-            ? $.grep(_enqCountryCache, function (c) {
-                return (c.name || '').toLowerCase().indexOf(q) >= 0 ||
-                       String(c.phonecode || '').indexOf(q) >= 0;
-              })
-            : _enqCountryCache;
+        if (!_enqCountryCache || !_enqCountryCache.length) { $('#enqCCList').html('<div class="enq-cc-no-result">No countries loaded.</div>'); return; }
+        var q = $.trim(query || '').toLowerCase();
+        var filtered = q ? $.grep(_enqCountryCache, function (c) {
+            return (c.name || '').toLowerCase().indexOf(q) >= 0 || String(c.phonecode || '').indexOf(q) >= 0;
+        }) : _enqCountryCache;
         var html = '';
         $.each(filtered, function (_, c) {
             html += '<div class="enq-cc-item" data-iso2="' + (c.iso2 || '') + '" data-code="+' + (c.phonecode || '') + '">' +
                     (c.emoji ? '<span class="enq-cc-flag">' + c.emoji + '</span>' : '') +
                     '<span class="enq-cc-name">' + (c.name || '') + '</span>' +
-                    '<span class="enq-cc-code">+' + (c.phonecode || '') + '</span>' +
-                    '</div>';
+                    '<span class="enq-cc-code">+' + (c.phonecode || '') + '</span></div>';
         });
         $('#enqCCList').html(html || '<div class="enq-cc-no-result">No results</div>');
     }
 
-    /* ── Pre-select a country in the CC button by ISO2 ── */
     /**
      * @param {string} iso2
      * @returns {void}
@@ -750,36 +933,29 @@ $(function () {
     function _selectFromISO2(iso2) {
         if (!_enqCountryCache || !_enqCountryCache.length) { return; }
         var found = null;
-        $.each(_enqCountryCache, function (_, c) {
-            if ((c.iso2 || '').toUpperCase() === iso2.toUpperCase()) { found = c; return false; }
-        });
+        $.each(_enqCountryCache, function (_, c) { if ((c.iso2 || '').toUpperCase() === iso2.toUpperCase()) { found = c; return false; } });
         if (!found) { return; }
-        var code  = '+' + found.phonecode;
-        var label = (found.name || found.iso2) + ' ' + code;
-        $('#enqCCBtn').text(label);
+        var code = '+' + found.phonecode;
+        $('#enqCCBtn').text((found.name || found.iso2) + ' ' + code);
         $('#enqPhoneCode').val(code);
         $('#enqPhoneISO2').val(found.iso2);
     }
 
-    /* ── Open: fire both API calls in parallel, then show modal ── */
     /**
      * @returns {void}
      */
     function openEnqModal() {
-        var dCountries = $.Deferred();
-        var dDetect    = $.Deferred();
-        _loadCountries(function ()     { dCountries.resolve(); });
+        var dCountries = $.Deferred(); var dDetect = $.Deferred();
+        _loadCountries(function () { dCountries.resolve(); });
         _detectCountry(function (iso2) { dDetect.resolve(iso2); });
         $.when(dCountries, dDetect).done(function (unused, iso2) {
-            _renderCCList('');
-            _selectFromISO2(iso2);
+            _renderCCList(''); _selectFromISO2(iso2);
             $('#enqOverlay').addClass('open').attr('aria-hidden', 'false');
             $('body').addClass('enq-open');
             setTimeout(function () { $('#enqName').trigger('focus'); }, 80);
         });
     }
 
-    /* ── Close and reset modal ── */
     /**
      * @returns {void}
      */
@@ -793,188 +969,95 @@ $(function () {
         $('#enqStatus').text('').removeClass('enq-status-ok enq-status-err');
     }
 
-    /* ── CC dropdown toggle ── */
     $('#enqCCBtn').on('click', function (e) {
         e.stopPropagation();
         var $dd = $('#enqCCDropdown');
-        if ($dd.hasClass('open')) {
-            $dd.removeClass('open');
-        } else {
-            _renderCCList('');
-            $dd.addClass('open');
-            $('#enqCCSearch').val('').trigger('focus');
-        }
+        if ($dd.hasClass('open')) { $dd.removeClass('open'); }
+        else { _renderCCList(''); $dd.addClass('open'); $('#enqCCSearch').val('').trigger('focus'); }
     });
-
-    /* ── CC search filter ── */
-    $('#enqCCSearch').on('input', function () {
-        _renderCCList($(this).val());
-    });
-
-    /* ── CC item select ── */
+    $('#enqCCSearch').on('input', function () { _renderCCList($(this).val()); });
     $(document).on('click', '.enq-cc-item', function () {
-        var iso2  = $(this).data('iso2');
-        var code  = $(this).data('code');
+        var iso2 = $(this).data('iso2'); var code = $(this).data('code');
         var cname = $(this).find('.enq-cc-name').text();
-        var label = (cname || iso2) + ' ' + code;
-        $('#enqCCBtn').text(label);
-        $('#enqPhoneCode').val(code);
-        $('#enqPhoneISO2').val(iso2);
+        $('#enqCCBtn').text((cname || iso2) + ' ' + code);
+        $('#enqPhoneCode').val(code); $('#enqPhoneISO2').val(iso2);
         $('#enqCCDropdown').removeClass('open');
     });
+    $(document).on('click', function (e) { if (!$(e.target).closest('.enq-cc-wrap').length) { $('#enqCCDropdown').removeClass('open'); } });
 
-    /* ── Close CC dropdown on outside click ── */
-    $(document).on('click', function (e) {
-        if (!$(e.target).closest('.enq-cc-wrap').length) {
-            $('#enqCCDropdown').removeClass('open');
-        }
-    });
-
-    /* ── Bind open / close ── */
-    $('#navEnquiryBtn').on('click', openEnqModal);
+    $('#navEnquiryBtn, #ctaEnquiryBtn, #footerEnquiryBtn, #enquiryInlineBtn').on('click', openEnqModal);
     $('#enqCloseBtn').on('click', closeEnqModal);
-    $('#enqOverlay').on('click', function (e) {
-        if ($(e.target).is('#enqOverlay')) { closeEnqModal(); }
-    });
-    $(document).on('keydown', function (e) {
-        if (e.key === 'Escape') { closeEnqModal(); }
-    });
+    $('#enqOverlay').on('click', function (e) { if ($(e.target).is('#enqOverlay')) { closeEnqModal(); } });
+    $(document).on('keydown', function (e) { if (e.key === 'Escape') { closeEnqModal(); } });
 
-    /* ── Submit with validation ── */
     /**
      * @param {Event} e
      * @returns {void}
      */
     $('#enqForm').on('submit', function (e) {
         e.preventDefault();
-
         var name  = $.trim($('#enqName').val());
         var phone = $.trim($('#enqPhone').val());
         var email = $.trim($('#enqEmail').val());
         var code  = ($('#enqPhoneCode').val() || '+91').replace('+', '');
-        var valid = true;
-
-        $('.enq-err').text('');
-        $('.enq-input').removeClass('enq-input-err');
-
-        if (!name) {
-            $('#enqNameErr').text('Name is required.');
-            $('#enqName').addClass('enq-input-err');
-            valid = false;
-        }
-        if (!phone) {
-            $('#enqPhoneErr').text('Phone is required.');
-            $('#enqPhone').addClass('enq-input-err');
-            valid = false;
-        } else {
-            var phoneVal = validateMobileNumber(phone, code);
-            if (!phoneVal.isValid) {
-                $('#enqPhoneErr').text(phoneVal.message);
-                $('#enqPhone').addClass('enq-input-err');
-                valid = false;
-            }
-        }
-        if (!email) {
-            $('#enqEmailErr').text('Email address is required.');
-            $('#enqEmail').addClass('enq-input-err');
-            valid = false;
-        } else if (!validateEmail(email)) {
-            $('#enqEmailErr').text('Please enter a valid email address.');
-            $('#enqEmail').addClass('enq-input-err');
-            valid = false;
-        }
         var message = $.trim($('#enqMessage').val());
-        if (!message) {
-            $('#enqMessageErr').text('Message is required.');
-            $('#enqMessage').addClass('enq-input-err');
-            valid = false;
-        }
+        var valid = true;
+        $('.enq-err').text(''); $('.enq-input').removeClass('enq-input-err');
+        if (!name) { $('#enqNameErr').text('Name is required.'); $('#enqName').addClass('enq-input-err'); valid = false; }
+        if (!phone) { $('#enqPhoneErr').text('Phone is required.'); $('#enqPhone').addClass('enq-input-err'); valid = false; }
+        else { var pv = validateMobileNumber(phone, code); if (!pv.isValid) { $('#enqPhoneErr').text(pv.message); $('#enqPhone').addClass('enq-input-err'); valid = false; } }
+        if (!email) { $('#enqEmailErr').text('Email address is required.'); $('#enqEmail').addClass('enq-input-err'); valid = false; }
+        else if (!validateEmail(email)) { $('#enqEmailErr').text('Please enter a valid email address.'); $('#enqEmail').addClass('enq-input-err'); valid = false; }
+        if (!message) { $('#enqMessageErr').text('Message is required.'); $('#enqMessage').addClass('enq-input-err'); valid = false; }
         if (!valid) { return; }
 
-        $('#enqSubmitBtn').prop('disabled', true).html('<i class="ph ph-spinner-gap ph-spin"></i> Sending...');
+        $('#enqSubmitBtn').prop('disabled', true).html('<span>Sending...</span>');
         $('#enqStatus').text('').removeClass('enq-status-ok enq-status-err');
-
         $.ajax({
-            url:         _enquiryEndpoint,
-            method:      'POST',
-            contentType: 'application/json',
-            data:        JSON.stringify({
-                name:    name,
-                phone:   ($('#enqPhoneCode').val() || '+91') + phone,
-                email:   email,
-                message: message,
-                product: 'R2K ERP'
-            }),
+            url: _enquiryEndpoint, method: 'POST', contentType: 'application/json',
+            data: JSON.stringify({ name: name, phone: ($('#enqPhoneCode').val() || '+91') + phone, email: email, message: message, product: 'R2K ERP' }),
             dataType: 'json',
-            success: function () {
-                $('#enqStatus').text("Enquiry sent! We'll contact you shortly.").addClass('enq-status-ok');
-                $('#enqForm')[0].reset();
-                setTimeout(closeEnqModal, 2800);
-            },
-            error: function () {
-                $('#enqStatus').text('Something went wrong. Please try again.').addClass('enq-status-err');
-            },
-            complete: function () {
-                $('#enqSubmitBtn').prop('disabled', false).html('<i class="ph ph-paper-plane-tilt"></i> Send Enquiry');
-            }
+            success: function () { $('#enqStatus').text("Thank you — we'll be in touch shortly.").addClass('enq-status-ok'); $('#enqForm')[0].reset(); setTimeout(closeEnqModal, 2600); },
+            error: function () { $('#enqStatus').text('Something went wrong. Please try again.').addClass('enq-status-err'); },
+            complete: function () { $('#enqSubmitBtn').prop('disabled', false).html('<span>Send enquiry</span> <i class="ph ph-arrow-right"></i>'); }
         });
     });
 
-    /* ── Navbar scroll state ── */
+    /* ---- Nav scroll ---- */
     /**
      * @returns {void}
      */
-    function checkNavScroll() {
-        if ($(window).scrollTop() > 40) {
-            $('#mainNav').addClass('scrolled');
-        } else {
-            $('#mainNav').removeClass('scrolled');
-        }
-    }
-    $(window).on('scroll', checkNavScroll);
-    checkNavScroll();
+    function checkNavScroll() { $('#mainNav').toggleClass('scrolled', $(window).scrollTop() > 40); }
+    $(window).on('scroll', checkNavScroll); checkNavScroll();
 
-    /* ── Scroll reveal ── */
+    /* ---- Scroll reveal ---- */
+    var revealTargets = '.cap-row, .module-card, .step, .plan-card, .testimonial-inner, .final-cta-inner, .manifesto-inner, .proof-item';
+    $(revealTargets).addClass('reveal');
     /**
      * @returns {void}
      */
-    function checkReveal() {
+    function runReveal() {
         var vBot = $(window).scrollTop() + $(window).height();
-        $('.rv, .rv-l, .rv-r, .rv-s').each(function () {
-            if ($(this).offset().top < vBot - 60) {
-                $(this).addClass('vis');
-            }
+        $('.reveal').each(function () {
+            if ($(this).offset().top < vBot - 60) { $(this).addClass('visible'); }
         });
     }
-    $(window).on('scroll', checkReveal);
-    checkReveal();
+    $(window).on('scroll', runReveal); runReveal();
 
-    /* ── Counter animation ── */
-    var _counted = false;
-    /**
-     * @returns {void}
-     */
-    function runCounters() {
-        if (_counted) { return; }
-        var statsTop = $('.stats-band').offset().top;
-        if ($(window).scrollTop() + $(window).height() > statsTop) {
-            _counted = true;
-            $('.counter').each(function () {
-                var $el    = $(this);
-                var target = parseInt($el.data('target'), 10);
-                $({ n: 0 }).animate({ n: target }, {
-                    duration: 1600,
-                    easing: 'swing',
-                    step: function () { $el.text(Math.floor(this.n)); },
-                    complete: function () { $el.text(target); }
-                });
-            });
-        }
+    /* ---- Hero tilt (subtle 3D) ---- */
+    var $frame = $('#deviceFrame');
+    var $stage = $('#deviceStage');
+    if ($frame.length && window.matchMedia('(pointer:fine)').matches) {
+        $stage.on('mousemove', function (e) {
+            var rect = this.getBoundingClientRect();
+            var x = (e.clientX - rect.left) / rect.width - 0.5;
+            var y = (e.clientY - rect.top) / rect.height - 0.5;
+            $frame.css('transform', 'rotateY(' + (x * 8) + 'deg) rotateX(' + (-y * 6) + 'deg) translateY(-4px)');
+        });
+        $stage.on('mouseleave', function () { $frame.css('transform', 'rotateY(-6deg) rotateX(3deg) translateY(0)'); });
     }
-    $(window).on('scroll', runCounters);
-    runCounters();
 
-    /* ── Pricing cycle toggle ── */
+    /* ---- Pricing toggle ---- */
     var _cyc = '<?= $_cycDef ?>';
     /**
      * @returns {void}
@@ -983,15 +1066,21 @@ $(function () {
         _cyc = (_cyc === 'monthly') ? 'yearly' : 'monthly';
         var isYearly = (_cyc === 'yearly');
         $('#togBtn').toggleClass('on', isYearly);
-        $('#lblY').toggleClass('act', isYearly);
-        $('#lblM').toggleClass('act', !isYearly);
-        $('#blk_monthly').toggleClass('vis', !isYearly);
-        $('#blk_yearly').toggleClass('vis', isYearly);
+        $('#lblY').toggleClass('active', isYearly);
+        $('#lblM').toggleClass('active', !isYearly);
+        $('#blk_monthly').toggleClass('active', !isYearly);
+        $('#blk_yearly').toggleClass('active', isYearly);
     }
     $('#togBtn').on('click', toggleCycle);
-
 });
 </script>
 </body>
 </html>
+
+
+
+
+
+
+
 

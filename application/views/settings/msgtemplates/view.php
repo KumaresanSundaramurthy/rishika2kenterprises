@@ -96,7 +96,7 @@
                                         <label class="form-label">Channel <span class="text-danger">*</span></label>
                                         <select class="form-select" id="msgChannel">
                                             <option value="WhatsApp">WhatsApp</option>
-                                            <option value="SMS">SMS</option>
+                                            <option value="SMS" hidden>SMS</option>
                                             <option value="Email">Email</option>
                                         </select>
                                     </div>
@@ -431,7 +431,7 @@ $(function() {
      * @returns {void}
      */
     function _renderModuleList() {
-        var chKeys = ['Email', 'WhatsApp', 'SMS'];
+        var chKeys = ['Email', 'WhatsApp']; /* SMS hidden — not subscribed */
         var html   = '';
 
         $.each(msgModules, function(uid, name) {

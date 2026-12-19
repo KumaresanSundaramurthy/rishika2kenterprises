@@ -346,7 +346,7 @@ function generateCustomersHtml(data, serialStart) {
         if (list.MobileNumber) {
             var waMobileNum = list.MobileNumber.replace(/[^0-9]/g, '');
             waItem = '<li><a class="dropdown-item" href="https://wa.me/' + _escHtmlAttr(waMobileNum) + '?text=Hi" target="_blank"><i class="ph ph-whatsapp-logo me-2 text-success"></i>Send WhatsApp</a></li>'
-                   + '<li><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="Customer"'
+                   + '<li class="d-none"><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="Customer"'
                    + ' data-uid="' + uid + '" data-name="' + _escHtmlAttr(list.Name || '') + '" data-mobile="' + _escHtmlAttr(list.MobileNumber || '') + '" data-email="' + _escHtmlAttr(list.EmailAddress || '') + '">'
                    + '<i class="ph ph-chat-circle me-2 text-info"></i>Send SMS</button></li>';
         }
@@ -655,7 +655,6 @@ $(document).on('click', '.comm-send-single', function () {
 // ── Communication: bulk show/hide ─────────────────────────────────────────
 function _updateBulkCommOptions() {
     var checked = $('.customerCheck:checked').length > 0;
-    $('#BulkSmsOption').toggleClass('d-none', !checked);
     $('#BulkEmailOption').toggleClass('d-none', !checked);
 }
 

@@ -931,6 +931,20 @@
 .apex-main-card {
     margin: 0.5rem 1rem 1rem;
 }
+.card.apex-main-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+[data-bs-theme="dark"] .card.apex-main-card,
+:root[data-theme="dark"] .card.apex-main-card {
+    border-color: #334155;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+.card.apex-main-card .tab-content {
+    padding: 0;
+}
 
 /* ══════════════════════════════════════════════════════════════════
    Tabs Row
@@ -1007,6 +1021,14 @@
     flex-shrink: 0;
     margin: 0 2px;
     align-self: center;
+}
+.apex-tabs-row .trans-status-tabs .nav-link.active {
+    color: #0d6efd;
+    border-bottom: 2px solid #0d6efd;
+}
+.apex-tabs-row .trans-status-tabs .nav-link.active .trans-tab-count {
+    background: #0d6efd;
+    color: #fff;
 }
 
 /* ══════════════════════════════════════════════════════════════════

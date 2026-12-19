@@ -221,7 +221,7 @@ function _buildPurchHtml(rows, offset) {
                     ' data-wa-url="https://wa.me/' + waNum + '"' +
                     ' data-bs-toggle="tooltip" data-bs-trigger="hover" title="WhatsApp">' +
                     '<i class="ph ph-whatsapp-logo"></i></a>';
-                html += '<button class="comm-send-single sms"' +
+                html += '<button class="comm-send-single sms d-none"' +
                     ' data-commtype="SMS" data-recipienttype="Vendor"' +
                     ' data-uid="' + parseInt(r.PartyUID, 10) + '"' +
                     ' data-trans-uid="' + parseInt(r.TransUID, 10) + '"' +
@@ -304,7 +304,7 @@ function _buildPurchHtml(rows, offset) {
             html += '<li><hr class="dropdown-divider my-1"></li>';
             if (mobile) {
                 html += '<li><a class="dropdown-item purcr-wa-link" href="javascript:void(0)" data-wa-url="https://wa.me/' + waNum + '" style="color:#25d366;"><i class="ph ph-whatsapp-logo me-2"></i>Share via WhatsApp</a></li>';
-                html += '<li><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="Vendor"' +
+                html += '<li class="d-none"><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="Vendor"' +
                     ' data-uid="' + parseInt(r.PartyUID, 10) + '" data-trans-uid="' + parseInt(r.TransUID, 10) + '"' +
                     ' data-name="' + _purchEsc(partyName) + '" data-mobile="' + _purchEsc(mobile) + '" data-email="' + _purchEsc(email) + '"' +
                     ' data-module-uid="' + purchModUID + '" style="color:#0097a7;"><i class="ph ph-chat-dots me-2"></i>Send SMS</button></li>';

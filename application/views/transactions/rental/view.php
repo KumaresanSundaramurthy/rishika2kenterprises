@@ -75,13 +75,13 @@ $this->load->view('common/transactions/header'); ?>
 
                         <!-- Tabs Row -->
                         <div class="apex-tabs-row">
-                            <ul class="nav trans-status-tabs gap-1" id="rntStatusTabs" role="tablist">
-                                <li class="nav-item"><a class="nav-link active rnt-status-tab" data-status="All"               href="javascript:void(0);">All          <span class="rnt-tab-count trans-tab-count ms-1 d-none"></span></a></li>
-                                <li class="nav-item"><a class="nav-link rnt-status-tab"        data-status="Active"            href="javascript:void(0);">Active        <span class="rnt-tab-count trans-tab-count ms-1 d-none"></span></a></li>
-                                <li class="nav-item"><a class="nav-link rnt-status-tab"        data-status="Overdue"           href="javascript:void(0);">Overdue       <span class="rnt-tab-count trans-tab-count ms-1 d-none"></span></a></li>
-                                <li class="nav-item"><a class="nav-link rnt-status-tab"        data-status="PartiallyReturned" href="javascript:void(0);">Partial       <span class="rnt-tab-count trans-tab-count ms-1 d-none"></span></a></li>
-                                <li class="nav-item"><a class="nav-link rnt-status-tab"        data-status="Closed"            href="javascript:void(0);">Closed        <span class="rnt-tab-count trans-tab-count ms-1 d-none"></span></a></li>
-                                <li class="nav-item"><a class="nav-link rnt-status-tab"        data-status="Cancelled"         href="javascript:void(0);">Cancelled     <span class="rnt-tab-count trans-tab-count ms-1 d-none"></span></a></li>
+                            <ul class="nav trans-status-tabs gap-1" id="rntStatusTabs" role="tablist" data-trans-path="<?php echo site_url('transactions/rental'); ?>">
+                                <li class="nav-item"><a class="nav-link active rnt-status-tab" data-status="All"               data-url-tab="all"       href="javascript:void(0);">All          <span class="rnt-tab-count trans-tab-count ms-1 d-none"></span></a></li>
+                                <li class="nav-item"><a class="nav-link rnt-status-tab"        data-status="Active"            data-url-tab="active"    href="javascript:void(0);">Active        <span class="rnt-tab-count trans-tab-count ms-1 d-none"></span></a></li>
+                                <li class="nav-item"><a class="nav-link rnt-status-tab"        data-status="Overdue"           data-url-tab="overdue"   href="javascript:void(0);">Overdue       <span class="rnt-tab-count trans-tab-count ms-1 d-none"></span></a></li>
+                                <li class="nav-item"><a class="nav-link rnt-status-tab"        data-status="PartiallyReturned" data-url-tab="partial"   href="javascript:void(0);">Partial       <span class="rnt-tab-count trans-tab-count ms-1 d-none"></span></a></li>
+                                <li class="nav-item"><a class="nav-link rnt-status-tab"        data-status="Closed"            data-url-tab="closed"    href="javascript:void(0);">Closed        <span class="rnt-tab-count trans-tab-count ms-1 d-none"></span></a></li>
+                                <li class="nav-item"><a class="nav-link rnt-status-tab"        data-status="Cancelled"         data-url-tab="cancelled" href="javascript:void(0);">Cancelled     <span class="rnt-tab-count trans-tab-count ms-1 d-none"></span></a></li>
                             </ul>
                         </div>
 
@@ -198,6 +198,7 @@ $(function () {
         $('.apex-stat-item[data-stat-filter="' + status + '"]').addClass('active');
         RntFilter['Status'] = status;
         rntLoadPage(1);
+        _pushTabUrl(status, $.trim($('#rntSearchInput').val()));
     });
 
     // Stat card clicks
@@ -219,6 +220,7 @@ $(function () {
         _searchTimer = setTimeout(function () {
             RntFilter['Search'] = val;
             rntLoadPage(1);
+            _pushTabUrl($('.rnt-status-tab.active').data('status') || 'All', val);
         }, 400);
     });
 

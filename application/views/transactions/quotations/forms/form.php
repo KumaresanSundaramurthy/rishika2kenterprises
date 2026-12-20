@@ -230,6 +230,8 @@ if ($isEdit && !empty($QuotData->AdditionalChargesJson)) {
 <?php $this->load->view('common/transactions/pricelist_select_modal'); ?>
 <script src="/js/transactions/forms/pricelist_trans.js"></script>
 <script src="/js/transactions/forms/transprefix.js"></script>
+<script src="/js/transactions/forms/form_prefix_add.js"></script>
+<script src="/js/transactions/forms/form_signature_add.js"></script>
 <script src="/js/transactions/forms/modaladdress.js"></script>
 <script src="/js/common/category_form.js"></script>
 <script src="/js/common/product_form.js"></script>

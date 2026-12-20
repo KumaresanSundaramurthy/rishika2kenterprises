@@ -74,7 +74,8 @@
                             'bg'    => '#fff1f2',
                             'items' => [
                                 ['icon' => 'ph ph-bell',         'label' => 'All Notifications',  'url' => 'notifications'],
-                                ['icon' => 'ph ph-bell-ringing', 'label' => 'Reminder Rules',    'url' => 'settings/reminders'],
+                                ['icon' => 'ph ph-bell-ringing', 'label' => 'Reminder Rules',     'url' => 'settings/reminders'],
+                                ['icon' => 'ph ph-lightning',    'label' => 'Workflow Rules',     'url' => 'settings/workflowrules'],
                             ],
                         ],
                     ];

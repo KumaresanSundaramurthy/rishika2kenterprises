@@ -147,18 +147,6 @@ $initialPrefixSeg = buildTransInitialPrefixSegment($defaultPrefixConfig);
     </div>
 </div>
 
-<script>
-(function () {
-    var MAX_TRANS_NUM = 2147483647;
-    $(function () {
-        $('#transNumber').on('input', function () {
-            var v = parseInt($(this).val(), 10) || 0;
-            $(this).toggleClass('is-invalid', v > MAX_TRANS_NUM);
-        });
-    });
-}());
-</script>
-
 <?php if (empty($PrefixData)): ?>
 <!-- ── No-Prefix Blocking Modal ───────────────────────────────────────────── -->
 <div class="modal fade" id="noPrefixBlockModal" tabindex="-1"
@@ -225,17 +213,6 @@ $initialPrefixSeg = buildTransInitialPrefixSegment($defaultPrefixConfig);
     </div>
 </div>
 
-<script>
-$(function () {
-    var $modalEl = $('#noPrefixBlockModal');
-    $('body').append($modalEl);
-    var _npModal = new bootstrap.Modal($modalEl[0], { backdrop: 'static', keyboard: false });
-    _npModal.show();
-    $(document).on('keydown', function (e) {
-        if (e.key === 'Escape' || e.keyCode === 27) { e.preventDefault(); e.stopImmediatePropagation(); return false; }
-    });
-});
-</script>
 <?php endif; ?>
 
 <?php if (!empty($PrefixData) && !$anyUsableSeries): ?>
@@ -293,15 +270,4 @@ $(function () {
     </div>
 </div>
 
-<script>
-$(function () {
-    var $modalEl = $('#seriesExhaustedModal');
-    $('body').append($modalEl);
-    var _seModal = new bootstrap.Modal($modalEl[0], { backdrop: 'static', keyboard: false });
-    _seModal.show();
-    $(document).on('keydown', function (e) {
-        if (e.key === 'Escape' || e.keyCode === 27) { e.preventDefault(); e.stopImmediatePropagation(); return false; }
-    });
-});
-</script>
 <?php endif; ?>

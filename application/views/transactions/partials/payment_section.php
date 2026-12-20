@@ -435,11 +435,5 @@ function _hasItems() {
     return typeof billManager !== 'undefined' && billManager.getAllItems().length > 0;
 }
 
-$(document).on('click', '#splitPaymentBtn', function (e) {
-    if (!_hasItems()) {
-        showToastNotification('Please add at least one product before adding a payment.', 'error');
-        e.stopImmediatePropagation();
-    }
-});
 </script>
 

@@ -139,4 +139,17 @@ class Settings extends MY_Controller {
         $this->load->view('settings/additionalcharges/view', $this->pageData);
     }
 
+    // ── Workflow Rules page ──────────────────────────────────────────────────
+    public function workflowrules(): void {
+        try {
+            $this->_loadPageTitle(41);
+        } catch (Exception $e) {
+            notifyError('Settings::workflowrules', $e);
+        }
+        $this->load->view('common/header',                   $this->pageData);
+        $this->load->view('settings/workflowrules/view',     $this->pageData);
+        $this->load->view('common/footer');
+        $this->load->view('settings/workflowrules/view_script');
+    }
+
 }

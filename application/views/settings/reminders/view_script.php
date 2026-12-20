@@ -300,10 +300,10 @@
             data: JSON.stringify(payload),
             success: function () {
                 bootstrap.Modal.getInstance(document.getElementById('rmdModal'))?.hide();
-                toast('Reminder saved.');
+                showToastNotification('Reminder saved.');
                 if (_pendingType === 'manual') { loadManualRules(); } else { loadAutoRules(); }
             },
-            error: function () { toast('Failed to save reminder.', 'error'); },
+            error: function () { showToastNotification('Failed to save reminder.', 'error'); },
             complete: function () { ajaxLoading(0); }
         });
     });
@@ -324,7 +324,7 @@
             error: function () {
                 $el.prop('checked', !enabled);
                 $label.text(!enabled ? 'Active' : 'Off');
-                toast('Could not update status.', 'error');
+                showToastNotification('Could not update status.', 'error');
             }
         });
     });
@@ -346,11 +346,11 @@
             headers: _headers,
             success: function () {
                 bootstrap.Modal.getInstance(document.getElementById('rmdDeleteModal'))?.hide();
-                toast('Reminder deleted.');
+                showToastNotification('Reminder deleted.');
                 delete _rules[_pendingDeleteUID];
                 if (deletedType === 'Manual') { loadManualRules(); } else { loadAutoRules(); }
             },
-            error: function () { toast('Failed to delete reminder.', 'error'); },
+            error: function () { showToastNotification('Failed to delete reminder.', 'error'); },
             complete: function () { ajaxLoading(0); _pendingDeleteUID = 0; }
         });
     });

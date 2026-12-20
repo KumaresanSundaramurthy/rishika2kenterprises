@@ -280,11 +280,14 @@ if ($isEdit) {
 <script src="/js/common/address.js"></script>
 <script src="/js/transactions/forms/bill_manager.js"></script>
 <script src="/js/transactions/forms/transprefix.js"></script>
+<script src="/js/transactions/forms/form_prefix_add.js"></script>
+<script src="/js/transactions/forms/form_signature_add.js"></script>
 <script src="/js/transactions/forms/modaladdress.js"></script>
 <script src="/js/common/category_form.js"></script>
 <script src="/js/common/product_form.js"></script>
 <?php if (!$isEdit): ?>
 <script src="/js/transactions/forms/payment_section.js"></script>
+<script src="/js/transactions/forms/payment_section_add.js"></script>
 <?php endif; ?>
 <script src="/js/transactions/attachments.js"></script>
 <?php $this->load->view('transactions/partials/additional_charges_data'); ?>

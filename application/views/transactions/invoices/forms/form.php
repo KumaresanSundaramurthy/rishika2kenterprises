@@ -247,11 +247,14 @@ if ($isEdit) {
 <?php $this->load->view('common/transactions/pricelist_select_modal'); ?>
 <script src="/js/transactions/forms/pricelist_trans.js"></script>
 <script src="/js/transactions/forms/transprefix.js"></script>
+<script src="/js/transactions/forms/form_prefix_add.js"></script>
+<script src="/js/transactions/forms/form_signature_add.js"></script>
 <script src="/js/transactions/forms/modaladdress.js"></script>
 <script src="/js/common/category_form.js"></script>
 <script src="/js/common/product_form.js"></script>
 <?php if (!$isEdit || $isDraftEdit): ?>
 <script src="/js/transactions/forms/payment_section.js"></script>
+<script src="/js/transactions/forms/payment_section_add.js"></script>
 <?php endif; ?>
 <script src="/js/transactions/attachments.js"></script>
 <script src="/js/core/a4_print.js"></script>

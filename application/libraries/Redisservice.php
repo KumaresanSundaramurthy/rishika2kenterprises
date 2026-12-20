@@ -36,6 +36,12 @@ class RedisService {
         $this->connect();
     }
 
+    public function __destruct() {
+        if ($this->connected && $this->client) {
+            try { $this->client->disconnect(); } catch (Exception $e) {}
+        }
+    }
+
     // ─── Connection ──────────────────────────────────────────────────────────
 
     private function connect(): void {

@@ -5,25 +5,25 @@
 <?php $this->load->view('login/header'); ?>
 
 <?php if (!empty($TwoStepEnabled) && !empty($this->session->flashdata('danger'))): ?>
-<script>/* Runs before body paints — prevents Step 1 flash on wrong-password reload */
+<script>/* Runs before body paints ΓÇö prevents Step 1 flash on wrong-password reload */
 (function(){try{if(sessionStorage.getItem('lr_step2_user'))document.documentElement.classList.add('lr-step2-active');}catch(_){}}());
 </script>
 <?php endif; ?>
 
 <div class="lr-root">
 
-    <!-- ── LEFT: Time-of-Day Adaptive Panel ── -->
+    <!-- ΓöÇΓöÇ LEFT: Time-of-Day Adaptive Panel ΓöÇΓöÇ -->
     <div class="lr-brand time-night" id="lrBrand">
         <img id="lrBgImg" class="lr-img-bg" src="" alt="">
         <div class="lr-video-overlay"></div>
 
-        <!-- Home pill — top right of brand panel -->
+        <!-- Home pill ΓÇö top right of brand panel -->
         <a href="<?php echo $_homeUrl; ?>" class="lr-brand-home" title="Back to homepage">
             <i class="ph ph-arrow-left"></i>
             Home
         </a>
 
-        <!-- ── Branding hero ── -->
+        <!-- ΓöÇΓöÇ Branding hero ΓöÇΓöÇ -->
         <div class="lr-brand-hero">
             <!-- Dark-themed SVG icon for brand panel -->
             <?php if (!empty($OrgLogo)): ?>
@@ -37,7 +37,7 @@
             <!-- Sign In pill button -->
             <button class="lr-brand-signin-btn" type="button" onclick="$('#UserName').focus()">
                 Sign In
-                <i class="ph ph-arrow-left"></i>
+                <i class="ph ph-arrow-right"></i>
             </button>
 
             <!-- Bottom footer -->
@@ -61,7 +61,7 @@
                 <!-- Foreground ground -->
                 <path d="M0 195 L0 172 Q220 163 450 168 Q660 173 900 165 L900 195 Z" fill="#08200b"/>
 
-                <!-- Wheat stalks — LEFT -->
+                <!-- Wheat stalks ΓÇö LEFT -->
                 <g stroke="#13381a" stroke-linecap="round" fill="none">
                     <line x1="42" y1="190" x2="44" y2="163" stroke-width="1.5"/><ellipse cx="44" cy="161" rx="3" ry="5" fill="#13381a" stroke="none"/>
                     <line x1="44" y1="163" x2="39" y2="168" stroke-width="1"/><line x1="44" y1="163" x2="49" y2="168" stroke-width="1"/>
@@ -122,7 +122,7 @@
                         from="0 450 110" to="360 450 110" dur="7s" repeatCount="indefinite"/>
                 </g>
 
-                <!-- Wheat stalks — RIGHT -->
+                <!-- Wheat stalks ΓÇö RIGHT -->
                 <g stroke="#13381a" stroke-linecap="round" fill="none">
                     <line x1="590" y1="190" x2="592" y2="164" stroke-width="1.5"/><ellipse cx="592" cy="162" rx="2.5" ry="4" fill="#13381a" stroke="none"/>
                     <line x1="592" y1="164" x2="587" y2="169" stroke-width="1"/><line x1="592" y1="164" x2="597" y2="169" stroke-width="1"/>
@@ -175,7 +175,7 @@
 
     </div>
 
-    <!-- ── RIGHT: Form Panel ── -->
+    <!-- ΓöÇΓöÇ RIGHT: Form Panel ΓöÇΓöÇ -->
     <div class="lr-form-panel">
 
         <!-- Language switcher pill -->
@@ -186,7 +186,7 @@
             </button>
             <div class="lr-lang-dropdown" id="lrLangDropdown">
                 <button class="lr-lang-opt lr-lang-active" data-lang="en" type="button">&#127760; English</button>
-                <button class="lr-lang-opt" data-lang="ta" type="button">&#127760; Tamil (த)</button>
+                <button class="lr-lang-opt" data-lang="ta" type="button">&#127760; Tamil (α«ñ)</button>
             </div>
         </div>
 
@@ -201,7 +201,7 @@
             </div>
 
             <?php if (!empty($TwoStepEnabled)): ?>
-            <!-- ── TWO-STEP FLOW ────────────────────────────────────── -->
+            <!-- ΓöÇΓöÇ TWO-STEP FLOW ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ -->
 
             <!-- Step 1: Username -->
             <div id="lrStep1Panel">
@@ -362,7 +362,7 @@
             </div>
 
             <?php else: ?>
-            <!-- ── SINGLE-STEP FLOW (default) ───────────────────────── -->
+            <!-- ΓöÇΓöÇ SINGLE-STEP FLOW (default) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ -->
 
             <div class="lr-form-head">
                 <div class="lr-head-row">
@@ -439,13 +439,12 @@
             </p>
 
             <p class="lr-footer-note">&copy; <?php echo date('Y'); ?> <span><?php echo getSiteConfiguration()->ShortName; ?></span>. All rights reserved.</p>
-        </div>
 
-        <!-- Trust badges below card -->
-        <div class="lr-trust-row">
-            <span class="lr-trust-badge"><i class="ph ph-shield-check"></i> SSL Secured</span>
-            <span class="lr-trust-badge"><i class="ph ph-lock-key"></i> Data Encrypted</span>
-            <span class="lr-trust-badge"><i class="ph ph-cloud-check"></i> Always Backed Up</span>
+            <div class="lr-trust-row">
+                <span class="lr-trust-badge"><i class="ph ph-shield-check"></i> SSL Secured</span>
+                <span class="lr-trust-badge"><i class="ph ph-lock-key"></i> Data Encrypted</span>
+                <span class="lr-trust-badge"><i class="ph ph-cloud-check"></i> Always Backed Up</span>
+            </div>
         </div>
 
     </div>
@@ -465,7 +464,7 @@
         $('#template-customizer').addClass('d-none');
     });
 
-    /* ── Shared: password toggle ────────────────────────────────────────────
+    /* ΓöÇΓöÇ Shared: password toggle ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
      * @returns {void}
      */
     function initPwToggle() {
@@ -484,7 +483,7 @@
         });
     }
 
-    /* ── Shared: ripple effect
+    /* ΓöÇΓöÇ Shared: ripple effect
      * @param {jQuery} $btn
      * @returns {void}
      */
@@ -504,7 +503,7 @@
         });
     }
 
-    /* ── Shared: spinner HTML ───────────────────────────────────────────── */
+    /* ΓöÇΓöÇ Shared: spinner HTML ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
     var _spinnerHtml =
         '<span>' +
             '<svg class="lr-spin-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">' +
@@ -527,7 +526,7 @@
               .removeClass('lr-btn--loading');
     }
 
-    /* ── Shared: disable/enable social buttons and signup link
+    /* ΓöÇΓöÇ Shared: disable/enable social buttons and signup link
      * @param {boolean} disabled
      * @returns {void}
      */
@@ -543,7 +542,7 @@
     }
 
     if (twoStep) {
-        // ── TWO-STEP FLOW ────────────────────────────────────────────────────
+        // ΓöÇΓöÇ TWO-STEP FLOW ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
 
         var $csrfInput = $('#doLoginForm input[name^="csrf"]');
         if (!$csrfInput.length) $csrfInput = $('#lrStep1Panel input[name^="csrf"]');
@@ -568,7 +567,7 @@
         var _loginToken        = '';
         var _otpCountdownTimer = null;
 
-        /* ── Toast
+        /* ΓöÇΓöÇ Toast
          * @param {string} msg  @param {boolean} isError  @returns {void}
          */
         var _lrToastTimer = null;
@@ -588,7 +587,7 @@
             }, 4000);
         }
 
-        /* ── Resend verification ─────────────────────────────────────────── */
+        /* ΓöÇΓöÇ Resend verification ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
         var _pendingOrgEmail = '';
 
         /* @param {boolean} disabled  @returns {void} */
@@ -603,7 +602,7 @@
         function doResendVerification() {
             if (!_pendingOrgEmail) return;
             setStep1FormDisabled(true);
-            $resendBtn.text('Sending…');
+            $resendBtn.text('SendingΓÇª');
             var emailToSend = _pendingOrgEmail;
             $.ajax({
                 url        : _servicesUrl + 'api/auth/email/resend-verification',
@@ -627,7 +626,7 @@
 
         $resendBtn.on('click', doResendVerification);
 
-        /* ── Initialise from OAuth redirect (Google / Facebook) ─────────── */
+        /* ΓöÇΓöÇ Initialise from OAuth redirect (Google / Facebook) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
         <?php
             /* Flash data = CI3 OAuth; ?error= query param = NestJS OAuth failure */
             $oauthFlashMsg   = $this->session->flashdata('danger') ?: trim($this->input->get('error') ?? '');
@@ -675,10 +674,10 @@
         }
 
         /**
-         * Render avatar into $el — img with letter-badge fallback on error.
+         * Render avatar into $el ΓÇö img with letter-badge fallback on error.
          * @param {jQuery} $el
-         * @param {string} letter    — single character from NestJS avatarLetter
-         * @param {string} imageUrl  — may be empty/null
+         * @param {string} letter    ΓÇö single character from NestJS avatarLetter
+         * @param {string} imageUrl  ΓÇö may be empty/null
          * @returns {void}
          */
         function setAvatar($el, letter, imageUrl) {
@@ -693,7 +692,7 @@
             }
         }
 
-        /* ── Step 2 tab switching ───────────────────────────────────────────── */
+        /* ΓöÇΓöÇ Step 2 tab switching ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
 
         /**
          * Switches the visible Step 2 tab panel.
@@ -718,7 +717,7 @@
             switchStep2Tab($(this).attr('id'));
         });
 
-        /* ── OTP send / verify / countdown ─────────────────────────────────── */
+        /* ΓöÇΓöÇ OTP send / verify / countdown ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
 
         /**
          * Starts the 60-second resend cooldown countdown.
@@ -953,7 +952,7 @@
             });
         }
 
-        /* Blur password on Enter, then submit — prevent default to avoid double-submit */
+        /* Blur password on Enter, then submit ΓÇö prevent default to avoid double-submit */
         $('#UserPassword').on('keydown', function (e) {
             if (e.key === 'Enter') {
                 e.preventDefault();
@@ -990,7 +989,7 @@
         initPwToggle();
 
     } else {
-        // ── SINGLE-STEP FLOW ─────────────────────────────────────────────────
+        // ΓöÇΓöÇ SINGLE-STEP FLOW ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
 
         var $lrBtn     = $('#lrSubmit');
         var $loginForm = $('#doLoginForm');
@@ -1012,7 +1011,7 @@
             }
         });
 
-        /* Blur password on Enter, then submit — prevent default to avoid double-submit */
+        /* Blur password on Enter, then submit ΓÇö prevent default to avoid double-submit */
         $('#UserPassword').on('keydown', function (e) {
             if (e.key === 'Enter') {
                 e.preventDefault();
@@ -1021,7 +1020,7 @@
             }
         });
 
-        /* Wrong password: danger alert present on load — focus the password field */
+        /* Wrong password: danger alert present on load ΓÇö focus the password field */
         if ($('.lr-alerts .alert-danger').length) {
             setTimeout(function () { $('#UserPassword').trigger('focus'); }, 300);
         } else {
@@ -1032,7 +1031,7 @@
         initPwToggle();
     }
 
-    // ── Google account picker ────────────────────────────────────────────────
+    // ΓöÇΓöÇ Google account picker ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
     (function () {
         /**
          * Reads a document cookie by name.
@@ -1066,7 +1065,7 @@
             '</svg>';
 
         /**
-         * Builds the avatar element — picture with letter fallback.
+         * Builds the avatar element ΓÇö picture with letter fallback.
          * @param {Object} account
          * @returns {jQuery}
          */
@@ -1101,7 +1100,7 @@
                 '</svg>'
             );
 
-            /* Entire card is a clickable link — Google icon on right as account-type indicator */
+            /* Entire card is a clickable link ΓÇö Google icon on right as account-type indicator */
             var $card = $('<a>').addClass('lr-gacct-card').attr('href', googleHintUrl).append(
                 buildAvatar(account),
                 $('<div>').addClass('lr-gacct-info').append(
@@ -1111,7 +1110,7 @@
                 $gIcon
             );
 
-            /* X button — removes the saved Google account */
+            /* X button ΓÇö removes the saved Google account */
             var $removeBtn = $('<button>').attr('type', 'button').addClass('lr-gacct-remove')
                 .html('<i class="ph ph-x"></i>');
             $removeBtn.on('click', function (e) {
@@ -1138,7 +1137,7 @@
         });
     }());
 
-    // ── i18n translation strings ─────────────────────────────────────────────
+    // ΓöÇΓöÇ i18n translation strings ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
     var _lrStrings = {
         en: {
             heading    : 'Sign in',
@@ -1157,20 +1156,20 @@
             signupLink : 'Create your account'
         },
         ta: {
-            heading    : 'உள்நுழைக',
-            sub        : 'தொடர உங்கள் விவரங்களை உள்ளிடவும்',
-            labelUser  : 'பயனர்பெயர் அல்லது மின்னஞ்சல்',
-            phUser     : 'உங்கள் பயனர்பெயரை உள்ளிடவும்',
-            labelPass  : 'கடவுச்சொல்',
-            phPass     : 'உங்கள் கடவுச்சொல்லை உள்ளிடவும்',
-            forgot     : 'கடவுச்சொல் மறந்துவிட்டதா?',
-            notYou     : 'நீங்கள் இல்லையா?',
-            divider    : 'அல்லது இதன் மூலம் தொடரவும்',
-            btnContinue: 'தொடரவும்',
-            btnSignin  : 'உள்நுழைக',
-            btnGoogle  : 'Google மூலம் தொடரவும்',
-            signupPre  : 'புதியவரா?',
-            signupLink : 'கணக்கு உருவாக்கவும்'
+            heading    : 'α«ëα«│α»ìα«¿α»üα«┤α»êα«ò',
+            sub        : 'α«ñα»èα«ƒα«░ α«ëα«Öα»ìα«òα«│α»ì α«╡α«┐α«╡α«░α«Öα»ìα«òα«│α»ê α«ëα«│α»ìα«│α«┐α«ƒα«╡α»üα««α»ì',
+            labelUser  : 'α«¬α«»α«⌐α«░α»ìα«¬α»åα«»α«░α»ì α«àα«▓α»ìα«▓α«ñα»ü α««α«┐α«⌐α»ìα«⌐α«₧α»ìα«Üα«▓α»ì',
+            phUser     : 'α«ëα«Öα»ìα«òα«│α»ì α«¬α«»α«⌐α«░α»ìα«¬α»åα«»α«░α»ê α«ëα«│α»ìα«│α«┐α«ƒα«╡α»üα««α»ì',
+            labelPass  : 'α«òα«ƒα«╡α»üα«Üα»ìα«Üα»èα«▓α»ì',
+            phPass     : 'α«ëα«Öα»ìα«òα«│α»ì α«òα«ƒα«╡α»üα«Üα»ìα«Üα»èα«▓α»ìα«▓α»ê α«ëα«│α»ìα«│α«┐α«ƒα«╡α»üα««α»ì',
+            forgot     : 'α«òα«ƒα«╡α»üα«Üα»ìα«Üα»èα«▓α»ì α««α«▒α«¿α»ìα«ñα»üα«╡α«┐α«ƒα»ìα«ƒα«ñα«╛?',
+            notYou     : 'α«¿α»Çα«Öα»ìα«òα«│α»ì α«çα«▓α»ìα«▓α»êα«»α«╛?',
+            divider    : 'α«àα«▓α»ìα«▓α«ñα»ü α«çα«ñα«⌐α»ì α««α»éα«▓α««α»ì α«ñα»èα«ƒα«░α«╡α»üα««α»ì',
+            btnContinue: 'α«ñα»èα«ƒα«░α«╡α»üα««α»ì',
+            btnSignin  : 'α«ëα«│α»ìα«¿α»üα«┤α»êα«ò',
+            btnGoogle  : 'Google α««α»éα«▓α««α»ì α«ñα»èα«ƒα«░α«╡α»üα««α»ì',
+            signupPre  : 'α«¬α»üα«ñα«┐α«»α«╡α«░α«╛?',
+            signupLink : 'α«òα«úα«òα»ìα«òα»ü α«ëα«░α»üα«╡α«╛α«òα»ìα«òα«╡α»üα««α»ì'
         }
     };
 
@@ -1207,20 +1206,20 @@
         $('#UserName').prop('placeholder', s.phUser);
         $('#UserPassword').prop('placeholder', s.phPass);
 
-        /* Continue button — update trailing text node, leave icon intact */
+        /* Continue button ΓÇö update trailing text node, leave icon intact */
         var $contBtn = $('#lrContinueBtn');
         if ($contBtn.length) {
             var tn = _lastTextNode($contBtn.find('span')[0]);
             if (tn) tn.textContent = ' ' + s.btnContinue;
         }
 
-        /* Sign In button(s) — update trailing text node, leave icon intact */
+        /* Sign In button(s) ΓÇö update trailing text node, leave icon intact */
         $('button.lr-btn[type="submit"] > span').each(function () {
             var tn = _lastTextNode(this);
             if (tn) tn.textContent = ' ' + s.btnSignin;
         });
 
-        /* Google button(s) — update trailing text node, leave SVG intact */
+        /* Google button(s) ΓÇö update trailing text node, leave SVG intact */
         $('.lr-social-google').each(function () {
             var tn = _lastTextNode(this);
             if (tn) tn.textContent = ' ' + s.btnGoogle + ' ';
@@ -1236,7 +1235,7 @@
         }
     }
 
-    // ── Language switcher ────────────────────────────────────────────────────
+    // ΓöÇΓöÇ Language switcher ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
     (function () {
         var $switchEl  = $('#lrLangSwitch');
         var $triggerEl = $('#lrLangTrigger');
@@ -1251,7 +1250,7 @@
 
         $opts.on('click', function () {
             var lang = $(this).data('lang');
-            $labelEl.text(lang === 'ta' ? 'த' : 'En');
+            $labelEl.text(lang === 'ta' ? 'α«ñ' : 'En');
             $opts.removeClass('lr-lang-active');
             $(this).addClass('lr-lang-active');
             $switchEl.removeClass('open');
@@ -1267,10 +1266,10 @@
 </script>
 
 <script>
-/* ── Time-of-Day Adaptive Panel ────────────────────────────── */
+/* ΓöÇΓöÇ Time-of-Day Adaptive Panel ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
 (function ($) {
 
-    // ── Image sources — served from Cloudflare R2 CDN ─────────
+    // ΓöÇΓöÇ Image sources ΓÇö served from Cloudflare R2 CDN ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
     var _cdnBase = '<?= $CdnBase ?>';
     var IMAGE_SOURCES = {
         morning: _cdnBase + '/Global/landing%20page/r2k_morning.jpg',
@@ -1383,7 +1382,7 @@
         });
     }
 
-    // ── Boot ───────────────────────────────────────────────────
+    // ΓöÇΓöÇ Boot ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
     var greetEl = document.getElementById('lrGreeting');
     if (greetEl) greetEl.textContent = getGreeting();
 
@@ -1391,5 +1390,43 @@
     initImage();
     initParallax();
 
+
+    /* Brand CTA: focus sign-in (mobile friendly) */
+    $(document).on('click', '#lrFocusSignIn', function () {
+        var $target = $('#UserName').length ? $('#UserName') : $('#UserPassword');
+        if (!$target.length) { return; }
+        if ($(window).width() < 1100) {
+            $('html, body').animate({ scrollTop: $target.offset().top - 120 }, 350);
+        }
+        $target.trigger('focus');
+    });
+
+    /* Subtle pointer spotlight on form panel */
+    var $formPanel = $('.lr-form-panel');
+    if ($formPanel.length && window.matchMedia('(pointer:fine)').matches) {
+        $formPanel.on('mousemove.lrspot', function (e) {
+            var rect = this.getBoundingClientRect();
+            var x = ((e.clientX - rect.left) / rect.width) * 100;
+            var y = ((e.clientY - rect.top) / rect.height) * 100;
+            $(this).css('--mx', x + '%').css('--my', y + '%');
+        });
+    }
+
+    /* 3D tilt for auth card */
+    var $card = $('#lrFormCard');
+    if ($card.length && window.matchMedia('(pointer:fine)').matches) {
+        $card.on('mousemove.lrtilt', function (e) {
+            var rect = this.getBoundingClientRect();
+            var px = (e.clientX - rect.left) / rect.width;
+            var py = (e.clientY - rect.top) / rect.height;
+            var rx = (0.5 - py) * 7;
+            var ry = (px - 0.5) * 9;
+            $(this).css('transform', 'perspective(1200px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-2px)');
+            $(this).find('.lr-shine').css({ '--cx': (px * 100) + '%', '--cy': (py * 100) + '%' });
+        });
+        $card.on('mouseleave.lrtilt', function () {
+            $(this).css('transform', 'perspective(1200px) rotateX(0deg) rotateY(0deg) translateY(0)');
+        });
+    }
 }(jQuery));
 </script>

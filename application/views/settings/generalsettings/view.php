@@ -1,4 +1,10 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+<?php
+$_initTopTab    = $InitTopTab    ?? 'general';
+$_initSubPaneId = $InitSubPaneId ?? 'tab-general';
+$_isGeneral     = $_initTopTab === 'general';
+$_isTxn         = $_initTopTab === 'transaction';
+?>
 
 <?php $this->load->view('common/header'); ?>
 
@@ -23,21 +29,21 @@
                              TOP-LEVEL HORIZONTAL TABS
                         ============================================================ -->
                         <div class="card-header border-bottom px-0 pt-0 pb-0">
-                            <ul class="nav nav-tabs gs-top-tabs px-3 pt-3" id="gsTopTab" role="tablist">
+                            <ul class="nav gs-top-tabs px-3 pt-3" id="gsTopTab" role="tablist">
 
                                 <li class="nav-item" role="presentation">
-                                    <a class="nav-link gs-top-link active" id="toptab-general-settings-tab"
+                                    <a class="nav-link gs-top-link<?php echo $_isGeneral ? ' active' : ''; ?>" id="toptab-general-settings-tab"
                                         data-bs-toggle="tab" data-bs-target="#toptab-general-settings"
-                                        role="tab" aria-controls="toptab-general-settings" aria-selected="true"
+                                        role="tab" aria-controls="toptab-general-settings" aria-selected="<?php echo $_isGeneral ? 'true' : 'false'; ?>"
                                         href="javascript:void(0);">
                                         <i class="ph ph-gear me-1"></i> <?php echo t('tab_general', 'General'); ?>
                                     </a>
                                 </li>
 
                                 <li class="nav-item" role="presentation">
-                                    <a class="nav-link gs-top-link" id="toptab-transaction-settings-tab"
+                                    <a class="nav-link gs-top-link<?php echo $_isTxn ? ' active' : ''; ?>" id="toptab-transaction-settings-tab"
                                         data-bs-toggle="tab" data-bs-target="#toptab-transaction-settings"
-                                        role="tab" aria-controls="toptab-transaction-settings" aria-selected="false"
+                                        role="tab" aria-controls="toptab-transaction-settings" aria-selected="<?php echo $_isTxn ? 'true' : 'false'; ?>"
                                         href="javascript:void(0);">
                                         <i class="ph ph-arrows-left-right me-1"></i> <?php echo t('tab_transaction', 'Transaction'); ?>
                                     </a>
@@ -53,24 +59,24 @@
                             <!-- ============================================================
                                  TOP TAB 1: General Settings
                             ============================================================ -->
-                            <div class="tab-pane fade show active" id="toptab-general-settings" role="tabpanel" aria-labelledby="toptab-general-settings-tab">
+                            <div class="tab-pane fade<?php echo $_isGeneral ? ' show active' : ''; ?>" id="toptab-general-settings" role="tabpanel" aria-labelledby="toptab-general-settings-tab">
 
                                 <div class="row g-0">
 
                                     <!-- Left Side: Vertical Sub-Tabs -->
                                     <div class="col-md-3 border-end">
-                                        <div class="nav flex-column nav-pills gs-nav-pills py-3" id="genSettingsTab" role="tablist" aria-orientation="vertical">
+                                        <div class="nav flex-column nav-pills gs-nav-pills pb-3" id="genSettingsTab" role="tablist" aria-orientation="vertical">
 
-                                            <a class="nav-link gs-tab-link active px-4 py-3" id="tab-general-tab"
+                                            <a class="nav-link gs-tab-link<?php echo $_initSubPaneId === 'tab-general' ? ' active' : ''; ?> px-4 py-3" id="tab-general-tab"
                                                 data-bs-toggle="pill" data-bs-target="#tab-general"
-                                                role="tab" aria-controls="tab-general" aria-selected="true"
+                                                role="tab" aria-controls="tab-general" aria-selected="<?php echo $_initSubPaneId === 'tab-general' ? 'true' : 'false'; ?>"
                                                 href="javascript:void(0);">
                                                 <i class="ph ph-sliders me-2"></i>General
                                             </a>
 
-                                            <a class="nav-link gs-tab-link px-4 py-3" id="tab-product-tab"
+                                            <a class="nav-link gs-tab-link<?php echo $_initSubPaneId === 'tab-product' ? ' active' : ''; ?> px-4 py-3" id="tab-product-tab"
                                                 data-bs-toggle="pill" data-bs-target="#tab-product"
-                                                role="tab" aria-controls="tab-product" aria-selected="false"
+                                                role="tab" aria-controls="tab-product" aria-selected="<?php echo $_initSubPaneId === 'tab-product' ? 'true' : 'false'; ?>"
                                                 href="javascript:void(0);">
                                                 <i class="ph ph-cube me-2"></i>Product
                                             </a>
@@ -96,7 +102,7 @@
                                             $gsStatsDefault  = isset($gs->StatsDefaultOpen) ? !empty($gs->StatsDefaultOpen) : true;
                                             $gsQtyMax        = (int)($gs->QtyMaxLength   ?? 6);
                                             ?>
-                                            <div class="tab-pane fade show active" id="tab-general" role="tabpanel" aria-labelledby="tab-general-tab">
+                                            <div class="tab-pane fade<?php echo $_initSubPaneId === 'tab-general' ? ' show active' : ''; ?>" id="tab-general" role="tabpanel" aria-labelledby="tab-general-tab">
 
                                                 <?php
                                                 // ── All derived variables for this tab ──────────────────
@@ -144,8 +150,18 @@
                                                 $gsDefaultSal = (int)($gs->DefaultSalutationUID ?? 0);
                                                 ?>
 
-                                                <h6 class="fw-semibold mb-1">General Preferences</h6>
-                                                <p class="text-muted small mb-3">Configure your application's basic display and regional preferences.</p>
+                                                <div class="alert alert-outline-primary d-flex align-items-center justify-content-between mb-4" role="alert">
+                                                    <div>
+                                                        <div class="fw-semibold mb-1">General Preferences</div>
+                                                        <div class="text-muted small mb-0">Configure your application's basic display and regional preferences.</div>
+                                                    </div>
+                                                    <div class="flex-shrink-0 ms-3">
+                                                        <button type="button" class="btn btn-primary" id="btnSaveGeneralSettings">
+                                                            <span class="spinner-border spinner-border-sm me-1 d-none" id="gsSpinner"></span>
+                                                            <?php echo t('btn_save', 'Save'); ?>
+                                                        </button>
+                                                    </div>
+                                                </div>
 
                                                 <!-- ══════════════════════════════════════════════════
                                                      SECTION 1 — Regional & Currency
@@ -482,12 +498,6 @@
                                                     </div>
                                                 </div>
 
-                                                <div class="mt-4 d-flex gap-2">
-                                                    <button type="button" class="btn btn-primary" id="btnSaveGeneralSettings">
-                                                        <span class="spinner-border spinner-border-sm me-1 d-none" id="gsSpinner"></span>
-                                                        <?php echo t('btn_save', 'Save'); ?>
-                                                    </button>
-                                                </div>
 
                                             </div>
                                             <!-- / Sub-Tab 1 -->
@@ -500,10 +510,20 @@
                                             $psProductTax    = (int)($ps->DefaultProductTaxUID   ?? 0);
                                             $psTaxDetail     = (int)($ps->DefaultTaxDetailUID    ?? 0);
                                             ?>
-                                            <div class="tab-pane fade" id="tab-product" role="tabpanel" aria-labelledby="tab-product-tab">
+                                            <div class="tab-pane fade<?php echo $_initSubPaneId === 'tab-product' ? ' show active' : ''; ?>" id="tab-product" role="tabpanel" aria-labelledby="tab-product-tab">
 
-                                                <h6 class="fw-semibold mb-1">Product Settings</h6>
-                                                <p class="text-muted small mb-4">Set the default selections that pre-fill the product creation form. Users can override these per product.</p>
+                                                <div class="alert alert-outline-primary d-flex align-items-center justify-content-between mb-4" role="alert">
+                                                    <div>
+                                                        <div class="fw-semibold mb-1">Product Settings</div>
+                                                        <div class="text-muted small mb-0">Set the default selections that pre-fill the product creation form. Users can override these per product.</div>
+                                                    </div>
+                                                    <div class="flex-shrink-0 ms-3">
+                                                        <button type="button" class="btn btn-primary" id="btnSaveProductSettings">
+                                                            <span class="spinner-border spinner-border-sm me-1 d-none" id="psSpinner"></span>
+                                                            <?php echo t('btn_save', 'Save'); ?>
+                                                        </button>
+                                                    </div>
+                                                </div>
 
                                                 <div class="row g-3">
 
@@ -565,12 +585,6 @@
 
                                                 </div>
 
-                                                <div class="mt-4 d-flex gap-2">
-                                                    <button type="button" class="btn btn-primary" id="btnSaveProductSettings">
-                                                        <span class="spinner-border spinner-border-sm me-1 d-none" id="psSpinner"></span>
-                                                        <?php echo t('btn_save', 'Save'); ?>
-                                                    </button>
-                                                </div>
 
                                             </div>
                                             <!-- / Sub-Tab 4: Product Settings -->
@@ -587,59 +601,59 @@
                             <!-- ============================================================
                                  TOP TAB 2: Transaction Settings
                             ============================================================ -->
-                            <div class="tab-pane fade" id="toptab-transaction-settings" role="tabpanel" aria-labelledby="toptab-transaction-settings-tab">
+                            <div class="tab-pane fade<?php echo $_isTxn ? ' show active' : ''; ?>" id="toptab-transaction-settings" role="tabpanel" aria-labelledby="toptab-transaction-settings-tab">
 
                                 <div class="row g-0">
 
                                     <!-- Left Side: Vertical Sub-Tabs -->
                                     <div class="col-md-3 border-end">
-                                        <div class="nav flex-column nav-pills gs-nav-pills py-3" id="txnSettingsTab" role="tablist" aria-orientation="vertical">
+                                        <div class="nav flex-column nav-pills gs-nav-pills pb-3" id="txnSettingsTab" role="tablist" aria-orientation="vertical">
 
-                                            <a class="nav-link gs-tab-link active px-4 py-3" id="tab-txn-general-tab"
+                                            <a class="nav-link gs-tab-link<?php echo $_initSubPaneId === 'tab-txn-general' ? ' active' : ''; ?> px-4 py-3" id="tab-txn-general-tab"
                                                 data-bs-toggle="pill" data-bs-target="#tab-txn-general"
-                                                role="tab" aria-controls="tab-txn-general" aria-selected="true"
+                                                role="tab" aria-controls="tab-txn-general" aria-selected="<?php echo $_initSubPaneId === 'tab-txn-general' ? 'true' : 'false'; ?>"
                                                 href="javascript:void(0);">
                                                 <i class="ph ph-sliders me-2"></i>General
                                             </a>
 
-                                            <a class="nav-link gs-tab-link px-4 py-3" id="tab-invoice-settings-tab"
+                                            <a class="nav-link gs-tab-link<?php echo $_initSubPaneId === 'tab-invoice-settings' ? ' active' : ''; ?> px-4 py-3" id="tab-invoice-settings-tab"
                                                 data-bs-toggle="pill" data-bs-target="#tab-invoice-settings"
-                                                role="tab" aria-controls="tab-invoice-settings" aria-selected="false"
+                                                role="tab" aria-controls="tab-invoice-settings" aria-selected="<?php echo $_initSubPaneId === 'tab-invoice-settings' ? 'true' : 'false'; ?>"
                                                 href="javascript:void(0);">
                                                 <i class="ph ph-receipt me-2"></i>Invoice
                                             </a>
 
-                                            <a class="nav-link gs-tab-link px-4 py-3" id="tab-sales-return-settings-tab"
+                                            <a class="nav-link gs-tab-link<?php echo $_initSubPaneId === 'tab-sales-return-settings' ? ' active' : ''; ?> px-4 py-3" id="tab-sales-return-settings-tab"
                                                 data-bs-toggle="pill" data-bs-target="#tab-sales-return-settings"
-                                                role="tab" aria-controls="tab-sales-return-settings" aria-selected="false"
+                                                role="tab" aria-controls="tab-sales-return-settings" aria-selected="<?php echo $_initSubPaneId === 'tab-sales-return-settings' ? 'true' : 'false'; ?>"
                                                 href="javascript:void(0);">
                                                 <i class="ph ph-arrow-counter-clockwise me-2"></i>Sales Return
                                             </a>
 
-                                            <a class="nav-link gs-tab-link px-4 py-3" id="tab-purchase-return-settings-tab"
+                                            <a class="nav-link gs-tab-link<?php echo $_initSubPaneId === 'tab-purchase-return-settings' ? ' active' : ''; ?> px-4 py-3" id="tab-purchase-return-settings-tab"
                                                 data-bs-toggle="pill" data-bs-target="#tab-purchase-return-settings"
-                                                role="tab" aria-controls="tab-purchase-return-settings" aria-selected="false"
+                                                role="tab" aria-controls="tab-purchase-return-settings" aria-selected="<?php echo $_initSubPaneId === 'tab-purchase-return-settings' ? 'true' : 'false'; ?>"
                                                 href="javascript:void(0);">
                                                 <i class="ph ph-arrow-counter-clockwise me-2"></i>Purchase Return
                                             </a>
 
-                                            <a class="nav-link gs-tab-link px-4 py-3" id="tab-purchase-settings-tab"
+                                            <a class="nav-link gs-tab-link<?php echo $_initSubPaneId === 'tab-purchase-settings' ? ' active' : ''; ?> px-4 py-3" id="tab-purchase-settings-tab"
                                                 data-bs-toggle="pill" data-bs-target="#tab-purchase-settings"
-                                                role="tab" aria-controls="tab-purchase-settings" aria-selected="false"
+                                                role="tab" aria-controls="tab-purchase-settings" aria-selected="<?php echo $_initSubPaneId === 'tab-purchase-settings' ? 'true' : 'false'; ?>"
                                                 href="javascript:void(0);">
                                                 <i class="ph ph-shopping-cart me-2"></i>Purchase
                                             </a>
 
-                                            <a class="nav-link gs-tab-link px-4 py-3" id="tab-dc-settings-tab"
+                                            <a class="nav-link gs-tab-link<?php echo $_initSubPaneId === 'tab-dc-settings' ? ' active' : ''; ?> px-4 py-3" id="tab-dc-settings-tab"
                                                 data-bs-toggle="pill" data-bs-target="#tab-dc-settings"
-                                                role="tab" aria-controls="tab-dc-settings" aria-selected="false"
+                                                role="tab" aria-controls="tab-dc-settings" aria-selected="<?php echo $_initSubPaneId === 'tab-dc-settings' ? 'true' : 'false'; ?>"
                                                 href="javascript:void(0);">
                                                 <i class="ph ph-package me-2"></i>Delivery Challans
                                             </a>
 
-                                            <a class="nav-link gs-tab-link px-4 py-3" id="tab-quotation-settings-tab"
+                                            <a class="nav-link gs-tab-link<?php echo $_initSubPaneId === 'tab-quotation-settings' ? ' active' : ''; ?> px-4 py-3" id="tab-quotation-settings-tab"
                                                 data-bs-toggle="pill" data-bs-target="#tab-quotation-settings"
-                                                role="tab" aria-controls="tab-quotation-settings" aria-selected="false"
+                                                role="tab" aria-controls="tab-quotation-settings" aria-selected="<?php echo $_initSubPaneId === 'tab-quotation-settings' ? 'true' : 'false'; ?>"
                                                 href="javascript:void(0);">
                                                 <i class="ph ph-file me-2"></i>Quotation
                                             </a>
@@ -663,10 +677,20 @@
                                             $tgsDefaultType   = strtolower($tgs->DefaultTransactionType ?? 'regular');
                                             $tgsAutoDraftSave = isset($tgs->AutoDraftSave) ? (int)$tgs->AutoDraftSave : 1;
                                             ?>
-                                            <div class="tab-pane fade show active" id="tab-txn-general" role="tabpanel" aria-labelledby="tab-txn-general-tab">
+                                            <div class="tab-pane fade<?php echo $_initSubPaneId === 'tab-txn-general' ? ' show active' : ''; ?>" id="tab-txn-general" role="tabpanel" aria-labelledby="tab-txn-general-tab">
 
-                                                <h6 class="fw-semibold mb-1">Transaction General Settings</h6>
-                                                <p class="text-muted small mb-4">Configure default content that applies across all transaction types.</p>
+                                                <div class="alert alert-outline-primary d-flex align-items-center justify-content-between mb-4" role="alert">
+                                                    <div>
+                                                        <div class="fw-semibold mb-1">Transaction General Settings</div>
+                                                        <div class="text-muted small mb-0">Configure default content that applies across all transaction types.</div>
+                                                    </div>
+                                                    <div class="flex-shrink-0 ms-3">
+                                                        <button type="button" class="btn btn-primary" id="btnSaveTxnGeneral">
+                                                            <span class="spinner-border spinner-border-sm me-1 d-none" id="tgSpinner"></span>
+                                                            <?php echo t('btn_save', 'Save'); ?>
+                                                        </button>
+                                                    </div>
+                                                </div>
 
                                                 <div class="row g-3">
 
@@ -840,12 +864,6 @@
                                                     </div>
                                                 </div>
 
-                                                <div class="mt-4 d-flex gap-2">
-                                                    <button type="button" class="btn btn-primary" id="btnSaveTxnGeneral">
-                                                        <span class="spinner-border spinner-border-sm me-1 d-none" id="tgSpinner"></span>
-                                                        <?php echo t('btn_save', 'Save'); ?>
-                                                    </button>
-                                                </div>
 
                                             </div>
                                             <!-- / Sub-Tab: General -->
@@ -854,11 +872,22 @@
                                             <?php
                                             $ts = $TransSettings ?? new stdClass();
                                             $invoiceCancelAction = $ts->InvoiceCancelAction ?? 'ask';
+                                            $invoiceDueDays = (int)($ts->InvoiceDueDays ?? 7);
                                             ?>
-                                            <div class="tab-pane fade" id="tab-invoice-settings" role="tabpanel" aria-labelledby="tab-invoice-settings-tab">
+                                            <div class="tab-pane fade<?php echo $_initSubPaneId === 'tab-invoice-settings' ? ' show active' : ''; ?>" id="tab-invoice-settings" role="tabpanel" aria-labelledby="tab-invoice-settings-tab">
 
-                                                <h6 class="fw-semibold mb-1">Invoice</h6>
-                                                <p class="text-muted small mb-4">Configure default behaviours for invoice operations.</p>
+                                                <div class="alert alert-outline-primary d-flex align-items-center justify-content-between mb-4" role="alert">
+                                                    <div>
+                                                        <div class="fw-semibold mb-1">Invoice</div>
+                                                        <div class="text-muted small mb-0">Configure default behaviours for invoice operations.</div>
+                                                    </div>
+                                                    <div class="flex-shrink-0 ms-3">
+                                                        <button type="button" class="btn btn-primary" id="btnSaveTransactionSettings">
+                                                            <span class="spinner-border spinner-border-sm me-1 d-none" id="tsSpinner"></span>
+                                                            <?php echo t('btn_save', 'Save'); ?>
+                                                        </button>
+                                                    </div>
+                                                </div>
 
                                                 <div class="row g-4">
                                                     <div class="col-12">
@@ -911,12 +940,19 @@
                                                     </div>
                                                 </div>
 
-                                                <div class="mt-4 d-flex gap-2">
-                                                    <button type="button" class="btn btn-primary" id="btnSaveTransactionSettings">
-                                                        <span class="spinner-border spinner-border-sm me-1 d-none" id="tsSpinner"></span>
-                                                        <?php echo t('btn_save', 'Save'); ?>
-                                                    </button>
+                                                <hr class="my-4">
+
+                                                <h6 class="fw-semibold mb-1">Default Payment Due Days</h6>
+                                                <p class="text-muted small mb-3">When creating a new invoice, the due date is automatically set to the invoice date plus this many days.</p>
+                                                <div class="row g-3">
+                                                    <div class="col-md-4">
+                                                        <label class="form-label fw-semibold">Due Days <span class="text-danger">*</span></label>
+                                                        <input type="number" class="form-control" id="inv_DueDays" name="InvoiceDueDays"
+                                                               min="1" max="365" value="<?php echo $invoiceDueDays; ?>">
+                                                        <div class="form-text">e.g. 30 means due date = invoice date + 30 days</div>
+                                                    </div>
                                                 </div>
+
 
                                             </div>
                                             <!-- / Sub-Tab: Invoice -->
@@ -926,10 +962,20 @@
                                             $srMethod       = $ts->SalesReturnItemMethod   ?? 'Manual';
                                             $srCancelAction = $ts->SalesReturnCancelAction ?? 'ask';
                                             ?>
-                                            <div class="tab-pane fade" id="tab-sales-return-settings" role="tabpanel" aria-labelledby="tab-sales-return-settings-tab">
+                                            <div class="tab-pane fade<?php echo $_initSubPaneId === 'tab-sales-return-settings' ? ' show active' : ''; ?>" id="tab-sales-return-settings" role="tabpanel" aria-labelledby="tab-sales-return-settings-tab">
 
-                                                <h6 class="fw-semibold mb-1">Sales Return</h6>
-                                                <p class="text-muted small mb-4">Configure default behaviours for sales return operations.</p>
+                                                <div class="alert alert-outline-primary d-flex align-items-center justify-content-between mb-4" role="alert">
+                                                    <div>
+                                                        <div class="fw-semibold mb-1">Sales Return</div>
+                                                        <div class="text-muted small mb-0">Configure default behaviours for sales return operations.</div>
+                                                    </div>
+                                                    <div class="flex-shrink-0 ms-3">
+                                                        <button type="button" class="btn btn-primary" id="btnSaveSalesReturnSettings">
+                                                            <span class="spinner-border spinner-border-sm me-1 d-none" id="srSpinner"></span>
+                                                            <?php echo t('btn_save', 'Save'); ?>
+                                                        </button>
+                                                    </div>
+                                                </div>
 
                                                 <div class="row g-4">
                                                     <div class="col-12">
@@ -1015,12 +1061,6 @@
                                                     </div>
                                                 </div>
 
-                                                <div class="mt-4 d-flex gap-2">
-                                                    <button type="button" class="btn btn-primary" id="btnSaveSalesReturnSettings">
-                                                        <span class="spinner-border spinner-border-sm me-1 d-none" id="srSpinner"></span>
-                                                        <?php echo t('btn_save', 'Save'); ?>
-                                                    </button>
-                                                </div>
 
                                             </div>
                                             <!-- / Sub-Tab: Sales Return -->
@@ -1030,10 +1070,20 @@
                                             $prMethod       = $ts->PurchaseReturnItemMethod   ?? 'Manual';
                                             $prCancelAction = $ts->PurchaseReturnCancelAction ?? 'ask';
                                             ?>
-                                            <div class="tab-pane fade" id="tab-purchase-return-settings" role="tabpanel" aria-labelledby="tab-purchase-return-settings-tab">
+                                            <div class="tab-pane fade<?php echo $_initSubPaneId === 'tab-purchase-return-settings' ? ' show active' : ''; ?>" id="tab-purchase-return-settings" role="tabpanel" aria-labelledby="tab-purchase-return-settings-tab">
 
-                                                <h6 class="fw-semibold mb-1">Purchase Return</h6>
-                                                <p class="text-muted small mb-4">Configure default behaviours for purchase return operations.</p>
+                                                <div class="alert alert-outline-primary d-flex align-items-center justify-content-between mb-4" role="alert">
+                                                    <div>
+                                                        <div class="fw-semibold mb-1">Purchase Return</div>
+                                                        <div class="text-muted small mb-0">Configure default behaviours for purchase return operations.</div>
+                                                    </div>
+                                                    <div class="flex-shrink-0 ms-3">
+                                                        <button type="button" class="btn btn-primary" id="btnSavePurchaseReturnSettings">
+                                                            <span class="spinner-border spinner-border-sm me-1 d-none" id="prSpinner"></span>
+                                                            <?php echo t('btn_save', 'Save'); ?>
+                                                        </button>
+                                                    </div>
+                                                </div>
 
                                                 <div class="row g-4">
                                                     <div class="col-12">
@@ -1115,12 +1165,6 @@
                                                     </div>
                                                 </div>
 
-                                                <div class="mt-4 d-flex gap-2">
-                                                    <button type="button" class="btn btn-primary" id="btnSavePurchaseReturnSettings">
-                                                        <span class="spinner-border spinner-border-sm me-1 d-none" id="prSpinner"></span>
-                                                        <?php echo t('btn_save', 'Save'); ?>
-                                                    </button>
-                                                </div>
 
                                             </div>
                                             <!-- / Sub-Tab: Purchase Return -->
@@ -1132,10 +1176,20 @@
                                             $autoUpdatePurchasePrice  = $ts->AutoUpdatePurchasePrice ?? 'off';
                                             $purchaseCancelAction     = $ts->PurchaseCancelAction    ?? 'ask';
                                             ?>
-                                            <div class="tab-pane fade" id="tab-purchase-settings" role="tabpanel" aria-labelledby="tab-purchase-settings-tab">
+                                            <div class="tab-pane fade<?php echo $_initSubPaneId === 'tab-purchase-settings' ? ' show active' : ''; ?>" id="tab-purchase-settings" role="tabpanel" aria-labelledby="tab-purchase-settings-tab">
 
-                                                <h6 class="fw-semibold mb-1">Purchase</h6>
-                                                <p class="text-muted small mb-4">Configure default behaviours for purchase bill operations.</p>
+                                                <div class="alert alert-outline-primary d-flex align-items-center justify-content-between mb-4" role="alert">
+                                                    <div>
+                                                        <div class="fw-semibold mb-1">Purchase</div>
+                                                        <div class="text-muted small mb-0">Configure default behaviours for purchase bill operations.</div>
+                                                    </div>
+                                                    <div class="flex-shrink-0 ms-3">
+                                                        <button type="button" class="btn btn-primary" id="btnSavePurchaseSettings">
+                                                            <span class="spinner-border spinner-border-sm me-1 d-none" id="purchSpinner"></span>
+                                                            <?php echo t('btn_save', 'Save'); ?>
+                                                        </button>
+                                                    </div>
+                                                </div>
 
                                                 <div class="row g-3">
 
@@ -1251,12 +1305,6 @@
                                                     </div>
                                                 </div>
 
-                                                <div class="mt-4 d-flex gap-2">
-                                                    <button type="button" class="btn btn-primary" id="btnSavePurchaseSettings">
-                                                        <span class="spinner-border spinner-border-sm me-1 d-none" id="purchSpinner"></span>
-                                                        <?php echo t('btn_save', 'Save'); ?>
-                                                    </button>
-                                                </div>
 
                                             </div>
                                             <!-- / Sub-Tab: Purchase -->
@@ -1265,10 +1313,20 @@
                                             <?php
                                             $dcDefaultReturnDays = (int)($ts->DCDefaultReturnDays ?? 7);
                                             ?>
-                                            <div class="tab-pane fade" id="tab-dc-settings" role="tabpanel" aria-labelledby="tab-dc-settings-tab">
+                                            <div class="tab-pane fade<?php echo $_initSubPaneId === 'tab-dc-settings' ? ' show active' : ''; ?>" id="tab-dc-settings" role="tabpanel" aria-labelledby="tab-dc-settings-tab">
 
-                                                <h6 class="fw-semibold mb-1">Delivery Challans</h6>
-                                                <p class="text-muted small mb-4">Configure default behaviours for delivery challan operations.</p>
+                                                <div class="alert alert-outline-primary d-flex align-items-center justify-content-between mb-4" role="alert">
+                                                    <div>
+                                                        <div class="fw-semibold mb-1">Delivery Challans</div>
+                                                        <div class="text-muted small mb-0">Configure default behaviours for delivery challan operations.</div>
+                                                    </div>
+                                                    <div class="flex-shrink-0 ms-3">
+                                                        <button type="button" class="btn btn-primary" id="btnSaveDCSettings">
+                                                            <span class="spinner-border spinner-border-sm me-1 d-none" id="dcSettingsSpinner"></span>
+                                                            <?php echo t('btn_save', 'Save'); ?>
+                                                        </button>
+                                                    </div>
+                                                </div>
 
                                                 <div class="row g-3">
 
@@ -1304,12 +1362,6 @@
 
                                                 </div>
 
-                                                <div class="mt-4 d-flex gap-2">
-                                                    <button type="button" class="btn btn-primary" id="btnSaveDCSettings">
-                                                        <span class="spinner-border spinner-border-sm me-1 d-none" id="dcSettingsSpinner"></span>
-                                                        <?php echo t('btn_save', 'Save'); ?>
-                                                    </button>
-                                                </div>
 
                                             </div>
                                             <!-- / Sub-Tab: Delivery Challans -->
@@ -1318,10 +1370,20 @@
                                             <?php
                                             $quotValidityDays = (int)($ts->QuotValidityDays ?? 7);
                                             ?>
-                                            <div class="tab-pane fade" id="tab-quotation-settings" role="tabpanel" aria-labelledby="tab-quotation-settings-tab">
+                                            <div class="tab-pane fade<?php echo $_initSubPaneId === 'tab-quotation-settings' ? ' show active' : ''; ?>" id="tab-quotation-settings" role="tabpanel" aria-labelledby="tab-quotation-settings-tab">
 
-                                                <h6 class="fw-semibold mb-1">Quotation</h6>
-                                                <p class="text-muted small mb-4">Configure default behaviours for quotation creation.</p>
+                                                <div class="alert alert-outline-primary d-flex align-items-center justify-content-between mb-4" role="alert">
+                                                    <div>
+                                                        <div class="fw-semibold mb-1">Quotation</div>
+                                                        <div class="text-muted small mb-0">Configure default behaviours for quotation creation.</div>
+                                                    </div>
+                                                    <div class="flex-shrink-0 ms-3">
+                                                        <button type="button" class="btn btn-primary" id="btnSaveQuotationSettings">
+                                                            <span class="spinner-border spinner-border-sm me-1 d-none" id="quotSettingsSpinner"></span>
+                                                            <?php echo t('btn_save', 'Save'); ?>
+                                                        </button>
+                                                    </div>
+                                                </div>
 
                                                 <div class="row g-3">
 
@@ -1349,12 +1411,6 @@
 
                                                 </div>
 
-                                                <div class="mt-4 d-flex gap-2">
-                                                    <button type="button" class="btn btn-primary" id="btnSaveQuotationSettings">
-                                                        <span class="spinner-border spinner-border-sm me-1 d-none" id="quotSettingsSpinner"></span>
-                                                        <?php echo t('btn_save', 'Save'); ?>
-                                                    </button>
-                                                </div>
 
                                             </div>
                                             <!-- / Sub-Tab: Quotation -->
@@ -1415,7 +1471,7 @@ $(document).ready(function () {
         $btn.prop('disabled', true);
         $spinner.removeClass('d-none');
 
-        ajaxLoading(0);
+        ajaxLoading(1);
         $.ajax({
             url    : global_services_url + 'api/settings/updateGeneralSettings',
             method : 'POST',
@@ -1471,7 +1527,7 @@ RowLimit               : $('#gs_RowLimit').val(),
                 $btn.prop('disabled', false);
                 $spinner.addClass('d-none');
             },
-            complete: function() { ajaxLoading(1); }
+            complete: function() { ajaxLoading(0); }
         });
     });
 
@@ -1501,7 +1557,7 @@ RowLimit               : $('#gs_RowLimit').val(),
         $btn.prop('disabled', true);
         $spinner.removeClass('d-none');
 
-        ajaxLoading(0);
+        ajaxLoading(1);
         $.ajax({
             url    : global_services_url + 'api/settings/updateProductSettings',
             method : 'POST',
@@ -1523,7 +1579,7 @@ RowLimit               : $('#gs_RowLimit').val(),
             complete: function () {
                 $btn.prop('disabled', false);
                 $spinner.addClass('d-none');
-                ajaxLoading(1);
+                ajaxLoading(0);
             }
         });
     });
@@ -1536,7 +1592,7 @@ RowLimit               : $('#gs_RowLimit').val(),
         $btn.prop('disabled', true);
         $spinner.removeClass('d-none');
 
-        ajaxLoading(0);
+        ajaxLoading(1);
         $.ajax({
             url    : global_services_url + 'api/settings/updateTransactionSettings',
             method : 'POST',
@@ -1560,6 +1616,7 @@ RowLimit               : $('#gs_RowLimit').val(),
                 AutoUpdatePurchasePrice    : $('#purch_AutoUpdatePurchasePrice').val() || 'off',
                 DCDefaultReturnDays        : $('#dc_DefaultReturnDays').val(),
                 QuotValidityDays           : $('#quot_ValidityDays').val(),
+                InvoiceDueDays             : $('#inv_DueDays').val(),
                 DefaultTransactionType     : $('#txn_DefaultTransactionType').val() || 'regular',
                 orgId                  : parseInt(JwtData.Org.OrgUID, 10),
                 userId                 : parseInt(JwtData.User.UserUID, 10),
@@ -1573,7 +1630,7 @@ RowLimit               : $('#gs_RowLimit').val(),
             complete: function () {
                 $btn.prop('disabled', false);
                 $spinner.addClass('d-none');
-                ajaxLoading(1);
+                ajaxLoading(0);
             }
         });
     });
@@ -1672,7 +1729,7 @@ RowLimit               : $('#gs_RowLimit').val(),
         $btn.prop('disabled', true);
         $spinner.removeClass('d-none');
 
-        ajaxLoading(0);
+        ajaxLoading(1);
         $.ajax({
             url    : global_services_url + 'api/settings/updateTransactionSettings',
             method : 'POST',
@@ -1707,7 +1764,7 @@ RowLimit               : $('#gs_RowLimit').val(),
             complete: function () {
                 $btn.prop('disabled', false);
                 $spinner.addClass('d-none');
-                ajaxLoading(1);
+                ajaxLoading(0);
             }
         });
     });
@@ -1728,7 +1785,7 @@ RowLimit               : $('#gs_RowLimit').val(),
         $btn.prop('disabled', true);
         $spinner.removeClass('d-none');
 
-        ajaxLoading(0);
+        ajaxLoading(1);
         $.ajax({
             url    : global_services_url + 'api/settings/updateTransactionSettings',
             method : 'POST',
@@ -1750,6 +1807,7 @@ RowLimit               : $('#gs_RowLimit').val(),
                 AutoUpdatePurchasePrice    : $('#purch_AutoUpdatePurchasePrice').val() || 'off',
                 DCDefaultReturnDays        : $('#dc_DefaultReturnDays').val(),
                 QuotValidityDays           : $('#quot_ValidityDays').val(),
+                InvoiceDueDays             : $('#inv_DueDays').val(),
                 DefaultTransactionType     : $('#txn_DefaultTransactionType').val() || 'regular',
                 orgId                  : parseInt(JwtData.Org.OrgUID, 10),
                 userId                 : parseInt(JwtData.User.UserUID, 10),
@@ -1763,7 +1821,7 @@ RowLimit               : $('#gs_RowLimit').val(),
             complete: function () {
                 $btn.prop('disabled', false);
                 $spinner.addClass('d-none');
-                ajaxLoading(1);
+                ajaxLoading(0);
             }
         });
     });
@@ -1794,7 +1852,7 @@ RowLimit               : $('#gs_RowLimit').val(),
         $btn.prop('disabled', true);
         $spinner.removeClass('d-none');
 
-        ajaxLoading(0);
+        ajaxLoading(1);
         $.ajax({
             url    : global_services_url + 'api/settings/updateTransactionSettings',
             method : 'POST',
@@ -1829,7 +1887,7 @@ RowLimit               : $('#gs_RowLimit').val(),
             complete: function () {
                 $btn.prop('disabled', false);
                 $spinner.addClass('d-none');
-                ajaxLoading(1);
+                ajaxLoading(0);
             }
         });
     });
@@ -1842,7 +1900,7 @@ RowLimit               : $('#gs_RowLimit').val(),
         $btn.prop('disabled', true);
         $spinner.removeClass('d-none');
 
-        ajaxLoading(0);
+        ajaxLoading(1);
         $.ajax({
             url    : global_services_url + 'api/settings/updateTransactionSettings',
             method : 'POST',
@@ -1878,7 +1936,7 @@ RowLimit               : $('#gs_RowLimit').val(),
             complete: function () {
                 $btn.prop('disabled', false);
                 $spinner.addClass('d-none');
-                ajaxLoading(1);
+                ajaxLoading(0);
             }
         });
     });
@@ -1897,7 +1955,7 @@ RowLimit               : $('#gs_RowLimit').val(),
         $btn.prop('disabled', true);
         $spinner.removeClass('d-none');
 
-        ajaxLoading(0);
+        ajaxLoading(1);
         $.ajax({
             url    : global_services_url + 'api/settings/updateTransactionSettings',
             method : 'POST',
@@ -1932,7 +1990,7 @@ RowLimit               : $('#gs_RowLimit').val(),
             complete: function () {
                 $btn.prop('disabled', false);
                 $spinner.addClass('d-none');
-                ajaxLoading(1);
+                ajaxLoading(0);
             }
         });
     });
@@ -1951,7 +2009,7 @@ RowLimit               : $('#gs_RowLimit').val(),
         $btn.prop('disabled', true);
         $spinner.removeClass('d-none');
 
-        ajaxLoading(0);
+        ajaxLoading(1);
         $.ajax({
             url    : global_services_url + 'api/settings/updateTransactionSettings',
             method : 'POST',
@@ -1986,9 +2044,51 @@ RowLimit               : $('#gs_RowLimit').val(),
             complete: function () {
                 $btn.prop('disabled', false);
                 $spinner.addClass('d-none');
-                ajaxLoading(1);
+                ajaxLoading(0);
             }
         });
+    });
+
+    // ── URL sync: tab=general|transaction & section=<slug> ───────────────────
+    var _gsPaneSection = {
+        'tab-general':                  { tab: 'general',     section: 'preferences' },
+        'tab-product':                  { tab: 'general',     section: 'products' },
+        'tab-txn-general':              { tab: 'transaction', section: 'general' },
+        'tab-invoice-settings':         { tab: 'transaction', section: 'invoice' },
+        'tab-sales-return-settings':    { tab: 'transaction', section: 'sales-return' },
+        'tab-purchase-return-settings': { tab: 'transaction', section: 'purchase-return' },
+        'tab-purchase-settings':        { tab: 'transaction', section: 'purchase' },
+        'tab-dc-settings':              { tab: 'transaction', section: 'delivery-challans' },
+        'tab-quotation-settings':       { tab: 'transaction', section: 'quotation' },
+    };
+
+    /**
+     * Updates the URL bar with ?tab=<tab>&section=<section> using replaceState.
+     * @param {string} tab - 'general' or 'transaction'
+     * @param {string} section - section slug
+     * @returns {void}
+     */
+    function _gsUpdateUrl(tab, section) {
+        var params = new URLSearchParams();
+        params.set('tab', tab);
+        params.set('section', section);
+        history.replaceState(null, '', window.location.pathname + '?' + params.toString());
+    }
+
+    /* Sub-tab (pill) click — determines both tab and section from pane ID */
+    $(document).on('shown.bs.tab', '.gs-tab-link', function () {
+        var paneId = ($(this).data('bs-target') || '').replace('#', '');
+        var d = _gsPaneSection[paneId];
+        if (d) { _gsUpdateUrl(d.tab, d.section); }
+    });
+
+    /* Top-level tab click — reads the currently active sub-tab within the new pane */
+    $(document).on('shown.bs.tab', '.gs-top-link', function () {
+        var topPaneId = ($(this).data('bs-target') || '').replace('#', '');
+        var $activePill = $('#' + topPaneId).find('.gs-tab-link.active');
+        var paneId = ($activePill.data('bs-target') || '').replace('#', '');
+        var d = _gsPaneSection[paneId];
+        if (d) { _gsUpdateUrl(d.tab, d.section); }
     });
 
 });

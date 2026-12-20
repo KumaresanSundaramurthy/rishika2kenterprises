@@ -175,8 +175,9 @@ if ($isEdit) {
                                     <label for="dueDate" class="trans-field-label"><?php echo t('lbl_due_date', 'Due Date'); ?></label>
                                     <div class="input-group input-group-sm input-group-merge">
                                         <span class="input-group-text bg-white"><i class="icon-base ph ph-calendar"></i></span>
-                                        <input type="text" class="form-control form-control-sm bg-white" id="dueDate_disp" readonly="readonly" value="<?php echo ($isEdit && !empty($InvData->ValidityDate)) ? format_datedisplay($InvData->ValidityDate, $_fmt) : format_datedisplay(date('Y-m-d'), $_fmt); ?>" />
-                                        <input type="hidden" id="dueDate" name="dueDate" value="<?php echo ($isEdit && !empty($InvData->ValidityDate)) ? htmlspecialchars(format_datedisplay($InvData->ValidityDate, 'Y-m-d')) : date('Y-m-d'); ?>" />
+                                        <?php $_defaultDueDate = $isEdit ? '' : ($DefaultDueDate ?? date('Y-m-d')); ?>
+                                        <input type="text" class="form-control form-control-sm bg-white" id="dueDate_disp" readonly="readonly" value="<?php echo ($isEdit && !empty($InvData->ValidityDate)) ? format_datedisplay($InvData->ValidityDate, $_fmt) : format_datedisplay($_defaultDueDate, $_fmt); ?>" />
+                                        <input type="hidden" id="dueDate" name="dueDate" value="<?php echo ($isEdit && !empty($InvData->ValidityDate)) ? htmlspecialchars(format_datedisplay($InvData->ValidityDate, 'Y-m-d')) : htmlspecialchars($_defaultDueDate); ?>" />
                                     </div>
                                 </div>
 
@@ -462,6 +463,7 @@ var _transFormData = <?php echo json_encode([
         ];
     }, $ChallanItems ?? []) : [],
 ]); ?>;
+var _invDueDays = <?php echo (int)($DefaultDueDays ?? 7); ?>;
 </script>
 <?php $this->load->view('common/transactions/credits_detail_modal'); ?>
 <?php $this->load->view('common/transactions/creditnote_detail_modal'); ?>

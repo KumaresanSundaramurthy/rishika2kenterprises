@@ -1759,11 +1759,12 @@ tr:hover .apex-party-actions {
    ══════════════════════════════════════════════════════════════════ */
 .gs-top-tabs { border-bottom: none; }
 .gs-top-tabs .gs-top-link {
-    color: var(--bs-body-color);
+    color: var(--bs-secondary-color);
+    font-weight: 600;
     border-radius: 0;
-    border-bottom: 3px solid transparent;
+    border-bottom: 2px solid transparent;
     padding: 0.65rem 1.1rem;
-    font-size:var(--r2k-text-90);
+    font-size: var(--r2k-text-90);
     transition: color 0.15s, border-color 0.15s;
 }
 .gs-top-tabs .gs-top-link:hover {
@@ -1773,10 +1774,25 @@ tr:hover .apex-party-actions {
 }
 .gs-top-tabs .gs-top-link.active {
     color: var(--bs-primary);
-    border-bottom: 3px solid var(--bs-primary);
+    border-bottom: 2px solid var(--bs-primary);
     background: transparent;
-    font-weight: 600;
 }
+
+/* ── Activity Log page tabs ─────────────────────────────────────────────── */
+.al-tabs { border-bottom: 1px solid var(--bs-border-color); margin-bottom: 0; }
+.al-tabs .nav-link {
+    font-size: .82rem;
+    font-weight: 600;
+    color: var(--bs-secondary-color);
+    padding: 10px 18px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    transition: color 0.15s, border-color 0.15s;
+}
+.al-tabs .nav-link i { font-size: .92rem; }
+.al-tabs .nav-link:hover { color: var(--bs-primary); border-bottom-color: var(--bs-primary); background: transparent; }
+.al-tabs .nav-link.active { color: var(--bs-primary); border-bottom-color: var(--bs-primary); background: none; }
 
 .gs-nav-pills .gs-tab-link {
     border-radius: 0;

@@ -42,8 +42,9 @@ class Settings extends MY_Controller {
         }
         try {
             $orgUID   = (int) $this->pageData['JwtData']->Org->OrgUID;
-            $resp     = services_get('api/settings/generalsettings?orgId=' . $orgUID, withJwt: true);
-            $data     = $resp->Data ?? null;
+            $resp = services_get('api/settings/generalsettings?orgId=' . $orgUID, withJwt: true);
+            /* ciSuccess() spreads the payload flat — no Data wrapper; access $resp directly */
+            $data = $resp;
             $this->pageData['GenSettings']    = $data->GenSettings    ?? ($this->pageData['JwtData']->GenSettings  ?? new stdClass());
             $this->pageData['ProdSettings']   = $data->ProdSettings   ?? ($this->pageData['JwtData']->ProdSettings ?? new stdClass());
             $this->pageData['TransSettings']  = $data->TransSettings  ?? new stdClass();
@@ -52,6 +53,29 @@ class Settings extends MY_Controller {
             $this->pageData['ProdTaxInfo']    = (array)($data->ProdTaxInfo    ?? []);
             $this->pageData['TaxDetInfo']     = (array)($data->TaxDetInfo     ?? []);
             $this->pageData['SalutationList'] = (array)($data->SalutationList ?? []);
+
+            $tabSectionMap = [
+                'general'     => ['preferences' => 'tab-general',                'products'           => 'tab-product'],
+                'transaction' => [
+                    'general'           => 'tab-txn-general',
+                    'invoice'           => 'tab-invoice-settings',
+                    'sales-return'      => 'tab-sales-return-settings',
+                    'purchase-return'   => 'tab-purchase-return-settings',
+                    'purchase'          => 'tab-purchase-settings',
+                    'delivery-challans' => 'tab-dc-settings',
+                    'quotation'         => 'tab-quotation-settings',
+                ],
+            ];
+            $initTopTab  = strtolower(trim($this->input->get('tab')     ?: 'general'));
+            $initSection = strtolower(trim($this->input->get('section') ?: ''));
+            if (!isset($tabSectionMap[$initTopTab])) { $initTopTab = 'general'; }
+            $defaultSection = ['general' => 'preferences', 'transaction' => 'general'];
+            if (!isset($tabSectionMap[$initTopTab][$initSection])) {
+                $initSection = $defaultSection[$initTopTab];
+            }
+            $this->pageData['InitTopTab']    = $initTopTab;
+            $this->pageData['InitSection']   = $initSection;
+            $this->pageData['InitSubPaneId'] = $tabSectionMap[$initTopTab][$initSection];
 
             $this->load->view('settings/generalsettings/view', $this->pageData);
         } catch (Exception $e) {

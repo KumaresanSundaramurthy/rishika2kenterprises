@@ -73,6 +73,8 @@ class Invoices extends MY_Controller {
             $this->pageData['ChallanData']        = $formResp->ChallanData               ?? null;
             $this->pageData['ChallanItems']       = (array)($formResp->ChallanItems      ?? []);
             $this->pageData['TransactionCharges'] = [];
+            $this->pageData['DefaultDueDays']     = (int)  ($formResp->DefaultDueDays  ?? 7);
+            $this->pageData['DefaultDueDate']     = $formResp->DefaultDueDate           ?? date('Y-m-d');
             $this->pageData['IsEditMode']         = false;
 
             $this->load->view('transactions/invoices/forms/form', $this->pageData);

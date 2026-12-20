@@ -23,10 +23,6 @@ $this->load->view('common/transactions/header'); ?>
                     [data-bs-theme="dark"] .al-sticky-col,
                     :root[data-theme="dark"] .al-sticky-col { background: var(--bs-body-bg, #1e293b); }
                     thead .al-sticky-col { z-index: 3; }
-                    .al-tabs .nav-link { font-size: .82rem; font-weight: 600; color: #6c757d; padding: 10px 18px; border: none; border-bottom: 2px solid transparent; border-radius: 0; }
-                    .al-tabs .nav-link.active { color: #0d6efd; border-bottom-color: #0d6efd; background: none; }
-                    .al-tabs .nav-link i { font-size: .92rem; }
-                    .al-tabs { border-bottom: 1px solid #dee2e6; margin-bottom: 0; }
                 </style>
 
                 <!-- Filter Row -->

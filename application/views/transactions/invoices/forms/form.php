@@ -139,8 +139,8 @@ if ($isEdit) {
                                     <?php else: ?>
                                         <div class="d-flex align-items-center justify-content-between mb-2">
                                             <label for="customerSearch" class="trans-field-label mb-0">Customer <span class="text-danger">*</span></label>
-                                            <button type="button" id="addTransCustomer" class="trans-add-btn btn btn-outline-primary btn-sm" style="font-size:var(--r2k-text-sm);white-space:nowrap;" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('tooltip_create_customer', 'Create Customer'); ?>">
-                                                <i class="ph ph-plus-circle me-1"></i><?php echo t('btn_add_customer', 'Add Customer'); ?>
+                                            <button type="button" id="addTransCustomer" class="trans-add-btn btn btn-outline-primary btn-sm" style="font-size:var(--r2k-text-sm);white-space:nowrap;" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Create Customer'; ?>">
+                                                <i class="ph ph-plus-circle me-1"></i><?php echo 'Add Customer'; ?>
                                             </button>
                                         </div>
                                         <div class="input-group input-group-sm input-group-merge customer-search-group" id="customerGroup_customerSearch">
@@ -153,7 +153,7 @@ if ($isEdit) {
 
                                 <!-- Invoice Date — narrow (date width only) -->
                                 <div class="col-auto" style="min-width:155px;">
-                                    <label for="transDate" class="trans-field-label"><?php echo t('lbl_invoice_date', 'Invoice Date'); ?> <span class="text-danger">*</span></label>
+                                    <label for="transDate" class="trans-field-label"><?php echo 'Invoice Date'; ?> <span class="text-danger">*</span></label>
                                     <?php $_fmt = $JwtData->GenSettings->FormDateFormat ?? 'd-m-Y'; ?>
                                     <?php if ($isEdit && !$isDraftEdit): ?>
                                         <input type="hidden" name="transDate" value="<?php echo htmlspecialchars(format_datedisplay($InvData->TransDate, 'Y-m-d')); ?>" />
@@ -172,7 +172,7 @@ if ($isEdit) {
 
                                 <!-- Due Date — narrow (date width only) -->
                                 <div class="col-auto" style="min-width:145px;">
-                                    <label for="dueDate" class="trans-field-label"><?php echo t('lbl_due_date', 'Due Date'); ?></label>
+                                    <label for="dueDate" class="trans-field-label"><?php echo 'Due Date'; ?></label>
                                     <div class="input-group input-group-sm input-group-merge">
                                         <span class="input-group-text bg-white"><i class="icon-base ph ph-calendar"></i></span>
                                         <?php $_defaultDueDate = $isEdit ? '' : ($DefaultDueDate ?? date('Y-m-d')); ?>
@@ -183,7 +183,7 @@ if ($isEdit) {
 
                                 <!-- Reference — takes remaining width -->
                                 <div class="col">
-                                    <label for="referenceDetails" class="trans-field-label"><?php echo t('lbl_reference', 'Reference'); ?></label>
+                                    <label for="referenceDetails" class="trans-field-label"><?php echo 'Reference'; ?></label>
                                     <input type="text" id="referenceDetails" name="referenceDetails" class="form-control form-control-sm"
                                         placeholder="PO Number, Sales Person, Ref No..." maxlength="100"
                                         value="<?php echo $isEdit ? htmlspecialchars($InvData->Reference ?? '') : (!empty($SalesOrderData->Reference) ? htmlspecialchars($SalesOrderData->Reference) : (!empty($QuotationData->Reference) ? htmlspecialchars($QuotationData->Reference) : (!empty($ChallanData->UniqueNumber) ? htmlspecialchars($ChallanData->UniqueNumber) : ''))); ?>" />

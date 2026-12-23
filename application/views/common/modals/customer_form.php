@@ -16,10 +16,10 @@
                 </div>
                 <div class="d-flex align-items-center gap-2">
                     <button type="button" class="btn btn-sm btn-primary" id="CustomerFormSaveBtn">
-                        <i class="ph ph-check me-1"></i><?php echo t('save', 'Save'); ?>
+                        <i class="ph ph-check me-1"></i><?php echo 'Save'; ?>
                     </button>
                     <button type="button" class="btn btn-sm btn-outline-danger" data-bs-dismiss="modal">
-                        <i class="ph ph-x me-1"></i><?php echo t('close', 'Close'); ?>
+                        <i class="ph ph-x me-1"></i><?php echo 'Close'; ?>
                     </button>
                 </div>
             </div>

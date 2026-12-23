@@ -41,11 +41,6 @@ function _pfEsc(s) {
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-/**
- * @param {string} dt
- * @returns {string}
- */
-function _pfTimeAgo(dt) { return timeAgo(dt); }
 
 /* Badge class + icon per status */
 var _pfBadgeClass = {
@@ -213,10 +208,9 @@ function _buildPfHtml(rows, offset) {
         html += '</td>';
 
         /* Last Updated */
-        var updFmt = _pfEsc(r.UpdatedOn || '');
-        var updAgo = r.UpdatedOn ? _pfTimeAgo(r.UpdatedOn) : '';
-        html += '<td><div class="r2k-col-date">' + updFmt + '</div>';
-        if (updAgo) html += '<div class="r2k-col-date-ago">' + updAgo + '</div>';
+        var upd = r2kFormatDateTime(r.UpdatedOn || '');
+        html += '<td><div class="r2k-col-date">' + _pfEsc(upd.formatted) + '</div>';
+        if (upd.ago) html += '<div class="r2k-col-date-ago">' + _pfEsc(upd.ago) + '</div>';
         html += '<div class="text-muted r2k-col-date-by">by ' + _pfEsc(r.UpdatedBy || '—') + '</div></td>';
 
         /* Actions */

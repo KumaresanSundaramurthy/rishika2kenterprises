@@ -53,11 +53,6 @@ function _poEsc(s) {
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-/**
- * @param {string} dt
- * @returns {string}
- */
-function _poTimeAgo(dt) { return timeAgo(dt); }
 
 /**
  * @param {Array}  rows
@@ -97,8 +92,7 @@ function _buildPoHtml(rows, offset) {
 
         var transDateFmt   = r.TransDate    ? formatDateDisplay(r.TransDate)    : '';
         var validityFmt    = r.ValidityDate ? formatDateDisplay(r.ValidityDate) : '';
-        var updatedDateFmt = r.UpdatedOn    ? formatDateDisplay(r.UpdatedOn.substring(0, 10)) : '';
-        var updatedAgo     = _poTimeAgo(r.UpdatedOn);
+        var upd = r2kFormatDateTime(r.UpdatedOn || '');
         var updatedBy      = r.UpdatedBy || '—';
 
         /* Expected date label */
@@ -268,8 +262,8 @@ function _buildPoHtml(rows, offset) {
         html += '</td>';
 
         /* Last Updated */
-        html += '<td><div class="r2k-col-date">' + _poEsc(updatedDateFmt) + '</div>';
-        if (updatedAgo) { html += '<div class="r2k-col-date-ago">' + _poEsc(updatedAgo) + '</div>'; }
+        html += '<td><div class="r2k-col-date">' + _poEsc(upd.formatted) + '</div>';
+        if (upd.ago) { html += '<div class="r2k-col-date-ago">' + _poEsc(upd.ago) + '</div>'; }
         html += '<div class="text-muted r2k-col-date-by">by ' + _poEsc(updatedBy) + '</div></td>';
 
         /* Actions */

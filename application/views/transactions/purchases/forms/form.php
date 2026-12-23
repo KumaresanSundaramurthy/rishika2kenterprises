@@ -140,7 +140,7 @@ if ($isEdit) {
                                     <?php else: ?>
                                         <div class="d-flex align-items-center justify-content-between mb-2">
                                             <label for="vendorSearch" class="trans-field-label mb-0">Vendor <span class="text-danger">*</span></label>
-                                            <button type="button" id="addTransVendor" class="trans-add-btn btn btn-outline-primary btn-sm" style="font-size:var(--r2k-text-sm);white-space:nowrap;" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('tooltip_create_vendor', 'Create Vendor'); ?>"><i class="ph ph-plus-circle me-1"></i><?php echo t('btn_add_vendor', 'Add Vendor'); ?></button>
+                                            <button type="button" id="addTransVendor" class="trans-add-btn btn btn-outline-primary btn-sm" style="font-size:var(--r2k-text-sm);white-space:nowrap;" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Create Vendor'; ?>"><i class="ph ph-plus-circle me-1"></i><?php echo 'Add Vendor'; ?></button>
                                         </div>
                                         <select id="vendorSearch" name="vendorSearch" class="form-select form-select-sm"></select>
                                     <?php endif; ?>
@@ -149,7 +149,7 @@ if ($isEdit) {
                                 <!-- Supplier Invoice Date -->
                                 <div class="col-auto" style="min-width:160px;">
                                     <label for="transDate" class="trans-field-label">
-                                        <?php echo t('lbl_supplier_invoice_date', 'Supplier Invoice Date'); ?> <span class="text-danger">*</span>
+                                        <?php echo 'Supplier Invoice Date'; ?> <span class="text-danger">*</span>
                                         <i class="ph ph-question ms-1 text-muted" style="font-size:var(--r2k-text-82);cursor:pointer;"
                                            data-bs-toggle="tooltip" data-bs-placement="top"
                                            title="The date printed on the supplier's invoice. Used for GST reporting and payment tracking."></i>
@@ -190,7 +190,7 @@ if ($isEdit) {
 
                                 <!-- Supplier Invoice No -->
                                 <div class="col-auto" style="min-width:150px;">
-                                    <label for="supplierInvoiceNo" class="trans-field-label"><?php echo t('lbl_supplier_invoice_no', 'Supplier Invoice No.'); ?></label>
+                                    <label for="supplierInvoiceNo" class="trans-field-label"><?php echo 'Supplier Invoice No.'; ?></label>
                                     <input type="text" id="supplierInvoiceNo" name="supplierInvoiceNo" class="form-control form-control-sm"
                                         placeholder="e.g. INV-2025-0042" maxlength="100"
                                         value="<?php echo $isEdit ? htmlspecialchars($PurchData->SupplierInvoiceNo ?? '') : ''; ?>" />
@@ -199,7 +199,7 @@ if ($isEdit) {
                                 <!-- Reference — takes remaining width -->
                                 <div class="col">
                                     <label for="referenceDetails" class="trans-field-label">
-                                        <?php echo t('lbl_reference_po', 'Reference / PO No.'); ?>
+                                        <?php echo 'Reference / PO No.'; ?>
                                         <i class="ph ph-question ms-1 text-muted" style="font-size:var(--r2k-text-82);cursor:pointer;"
                                            data-bs-toggle="tooltip" data-bs-placement="top"
                                            title="Link the bill to a PO number, shipment reference, or sales person name."></i>

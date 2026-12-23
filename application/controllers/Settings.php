@@ -66,7 +66,7 @@ class Settings extends MY_Controller {
                     'quotation'         => 'tab-quotation-settings',
                 ],
             ];
-            $initTopTab  = strtolower(trim($this->input->get('tab')     ?: 'general'));
+            $initTopTab  = strtolower(trim($this->input->get('tab') ?: 'general'));
             $initSection = strtolower(trim($this->input->get('section') ?: ''));
             if (!isset($tabSectionMap[$initTopTab])) { $initTopTab = 'general'; }
             $defaultSection = ['general' => 'preferences', 'transaction' => 'general'];
@@ -80,7 +80,7 @@ class Settings extends MY_Controller {
             $this->load->view('settings/generalsettings/view', $this->pageData);
         } catch (Exception $e) {
             notifyError('Settings::generalsettings', $e);
-            redirect('dashboard', 'refresh');
+            redirect('settings');
         }
     }
 
@@ -105,7 +105,7 @@ class Settings extends MY_Controller {
             $this->load->view('settings/banks/view', $this->pageData);
         } catch (Exception $e) {
             notifyError('Settings::banks', $e);
-            redirect('dashboard', 'refresh');
+            redirect('settings');
         }
     }
 

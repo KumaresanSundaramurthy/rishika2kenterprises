@@ -13,7 +13,7 @@ class Departments extends MY_Controller {
             $this->load->view('hrms/departments/view', $this->pageData);
         } catch (Exception $e) {
             $this->notifyError('Departments::index', $e);
-            redirect('dashboard', 'refresh');
+            redirect('dashboard');
         }
     }
 

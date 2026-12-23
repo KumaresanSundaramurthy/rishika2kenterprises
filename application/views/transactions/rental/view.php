@@ -20,8 +20,8 @@ $this->load->view('common/transactions/header'); ?>
                             <div class="apex-filter-spacer"></div>
                             <a href="javascript:void(0);" class="apex-filter-btn PageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
                             <button type="button" class="btn btn-primary" id="rntNewBtn"
-                                    data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_rental', 'Create Rental'); ?>">
-                                <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
+                                    data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Create Rental'; ?>">
+                                <i class="ph ph-plus me-1"></i><?php echo 'New'; ?>
                             </button>
                         </div>
 

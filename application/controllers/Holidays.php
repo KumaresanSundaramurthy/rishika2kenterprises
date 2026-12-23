@@ -13,7 +13,7 @@ class Holidays extends MY_Controller {
             $this->load->view('hrms/holidays/view', $this->pageData);
         } catch (Exception $e) {
             notifyError('Holidays::index', $e);
-            redirect('dashboard', 'refresh');
+            redirect('dashboard');
         }
     }
 

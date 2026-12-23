@@ -65,7 +65,7 @@ $this->load->view('common/header'); ?>
                     <div class="apex-filter-spacer"></div>
                     <a href="javascript:void(0);" class="apex-filter-btn" id="jlRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
                     <button class="btn btn-primary btn-sm" id="jlNewManualBtn">
-                        <i class="ph ph-plus me-1"></i><?php echo t('btn_new_manual_journal', 'New Journal Entry'); ?>
+                        <i class="ph ph-plus me-1"></i><?php echo 'New Journal Entry'; ?>
                     </button>
                 </div>
 
@@ -139,8 +139,8 @@ $this->load->view('common/header'); ?>
                     <div class="vtm-banner-left">
                         <div class="vtm-banner-icon"><i class="ph ph-pencil"></i></div>
                         <div>
-                            <div class="vtm-doc-number"><?php echo t('modal_new_manual_journal', 'New Manual Journal Entry'); ?></div>
-                            <div class="vtm-doc-meta"><?php echo t('modal_manual_journal_desc', 'Enter debit and credit lines — must balance before saving'); ?></div>
+                            <div class="vtm-doc-number"><?php echo 'New Manual Journal Entry'; ?></div>
+                            <div class="vtm-doc-meta"><?php echo 'Enter debit and credit lines — must balance before saving'; ?></div>
                         </div>
                     </div>
                     <div class="vtm-banner-right">
@@ -153,11 +153,11 @@ $this->load->view('common/header'); ?>
                 <!-- Header fields -->
                 <div class="row g-3 mb-4">
                     <div class="col-md-3">
-                        <label class="form-label fw-semibold"><?php echo t('lbl_journal_date', 'Journal Date'); ?> <span class="text-danger">*</span></label>
+                        <label class="form-label fw-semibold"><?php echo 'Journal Date'; ?> <span class="text-danger">*</span></label>
                         <input type="text" id="mjDate" class="form-control flatpickr-input" placeholder="Select date" autocomplete="off" readonly>
                     </div>
                     <div class="col-md-9">
-                        <label class="form-label fw-semibold"><?php echo t('lbl_narration', 'Narration'); ?> <span class="text-danger">*</span></label>
+                        <label class="form-label fw-semibold"><?php echo 'Narration'; ?> <span class="text-danger">*</span></label>
                         <input type="text" id="mjNarration" class="form-control" maxlength="250" placeholder="e.g. Monthly depreciation entry">
                     </div>
                 </div>
@@ -168,21 +168,21 @@ $this->load->view('common/header'); ?>
                         <thead class="r2k-thead">
                             <tr>
                                 <th style="width:32px;">#</th>
-                                <th><?php echo t('lbl_account', 'Account (Ledger)'); ?></th>
-                                <th class="text-end" style="width:160px;"><?php echo t('lbl_debit', 'Debit (Dr)'); ?></th>
-                                <th class="text-end" style="width:160px;"><?php echo t('lbl_credit', 'Credit (Cr)'); ?></th>
-                                <th style="width:200px;"><?php echo t('lbl_particulars', 'Particulars'); ?></th>
+                                <th><?php echo 'Account (Ledger)'; ?></th>
+                                <th class="text-end" style="width:160px;"><?php echo 'Debit (Dr)'; ?></th>
+                                <th class="text-end" style="width:160px;"><?php echo 'Credit (Cr)'; ?></th>
+                                <th style="width:200px;"><?php echo 'Particulars'; ?></th>
                                 <th style="width:44px;"></th>
                             </tr>
                         </thead>
                         <tbody id="mjLinesBody"></tbody>
                         <tfoot>
                             <tr class="fw-semibold" style="background:#f8f5ff;">
-                                <td colspan="2" class="text-end text-muted" style="font-size:var(--r2k-text-md);"><?php echo t('lbl_totals', 'Totals'); ?></td>
+                                <td colspan="2" class="text-end text-muted" style="font-size:var(--r2k-text-md);"><?php echo 'Totals'; ?></td>
                                 <td class="text-end text-success" id="mjTotalDr">0.00</td>
                                 <td class="text-end text-danger" id="mjTotalCr">0.00</td>
                                 <td colspan="2">
-                                    <span id="mjBalanceBadge" class="badge bg-label-secondary"><?php echo t('badge_enter_lines', 'Enter lines'); ?></span>
+                                    <span id="mjBalanceBadge" class="badge bg-label-secondary"><?php echo 'Enter lines'; ?></span>
                                 </td>
                             </tr>
                         </tfoot>
@@ -190,15 +190,15 @@ $this->load->view('common/header'); ?>
                 </div>
 
                 <button class="btn btn-sm btn-label-secondary mt-3" id="mjAddRow">
-                    <i class="ph ph-plus me-1"></i><?php echo t('btn_add_row', 'Add Row'); ?>
+                    <i class="ph ph-plus me-1"></i><?php echo 'Add Row'; ?>
                 </button>
             </div>
 
             <div class="modal-footer">
-                <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal"><?php echo t('btn_cancel', 'Cancel'); ?></button>
+                <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal"><?php echo 'Cancel'; ?></button>
                 <button type="button" class="btn btn-primary" id="mjSaveBtn" disabled>
                     <span class="spinner-border spinner-border-sm d-none me-1" id="mjSaveSpinner"></span>
-                    <?php echo t('btn_save_journal', 'Save Journal Entry'); ?>
+                    <?php echo 'Save Journal Entry'; ?>
                 </button>
             </div>
         </div>
@@ -273,9 +273,9 @@ $this->load->view('common/header'); ?>
             html += '<td class="text-end fw-semibold text-danger"  style="font-size:var(--r2k-text-82);">' + cur + ' ' + cr + '</td>';
             html += '<td class="text-center"><span class="badge bg-label-secondary" style="font-size:var(--r2k-text-70);">' + (row.LineCount || 0) + '</span></td>';
             html += '<td class="text-center">';
-            html += '<button class="btn btn-icon btn-sm text-warning jl-view-btn" data-uid="' + uid + '" title="' + t('tooltip_view_details', 'View Details') + '"><i class="ph ph-eye"></i></button>';
+            html += '<button class="btn btn-icon btn-sm text-warning jl-view-btn" data-uid="' + uid + '" title="' + 'View Details' + '"><i class="ph ph-eye"></i></button>';
             if (ref === 'Manual') {
-                html += '<button class="btn btn-icon btn-sm text-danger jl-delete-manual-btn" data-uid="' + uid + '" data-num="' + _esc(row.JournalNo || '') + '" title="' + t('tooltip_delete_manual', 'Delete (posts reversal)') + '"><i class="ph ph-trash"></i></button>';
+                html += '<button class="btn btn-icon btn-sm text-danger jl-delete-manual-btn" data-uid="' + uid + '" data-num="' + _esc(row.JournalNo || '') + '" title="' + 'Delete (posts reversal)' + '"><i class="ph ph-trash"></i></button>';
             }
             html += '</td></tr>';
         });
@@ -393,13 +393,13 @@ $this->load->view('common/header'); ?>
     $(document).on('click', '.jl-delete-manual-btn', function () {
         var uid = $(this).data('uid'), num = $(this).data('num') || '';
         Swal.fire({
-            title: t('swal_delete_journal', 'Delete Journal Entry?'),
+            title: 'Delete Journal Entry?',
             html : (num ? '<strong>' + _esc(num) + '</strong><br>' : '') +
-                   t('swal_delete_journal_desc', 'A reversal entry will be posted to cancel this journal\'s effect on ledger balances.'),
+                   'A reversal entry will be posted to cancel this journal\'s effect on ledger balances.',
             icon : 'warning', showCancelButton: true,
             confirmButtonColor: '#ef4444', cancelButtonColor: '#6c757d',
-            confirmButtonText: t('btn_yes_delete', 'Yes, Delete'),
-            cancelButtonText:  t('btn_cancel',     'Cancel'),
+            confirmButtonText: 'Yes, Delete',
+            cancelButtonText:  'Cancel',
         }).then(function (res) {
             if (!res.isConfirmed) return;
             ajaxLoading(1);
@@ -419,7 +419,7 @@ $this->load->view('common/header'); ?>
                 },
                 error: function () {
                     ajaxLoading(0);
-                    showAlertMessageSwal('error', '', t('toast_save_failed', 'Failed to delete journal entry.'));
+                    showAlertMessageSwal('error', '', 'Failed to delete journal entry.');
                 }
             });
         });
@@ -572,7 +572,7 @@ $this->load->view('common/header'); ?>
         var $sel = $('#mjRow' + idx + ' .mj-ledger-sel');
         $sel.select2({
             dropdownParent: $('#manualJournalModal'),
-            placeholder: t('ph_search_account', 'Search account…'),
+            placeholder: 'Search account…',
             allowClear: true,
             minimumInputLength: 0,
             ajax: {
@@ -612,18 +612,18 @@ $this->load->view('common/header'); ?>
 
         if (!hasDr && !hasCr) {
             $badge.removeClass('bg-label-success bg-label-danger').addClass('bg-label-secondary')
-                  .text(t('badge_enter_lines', 'Enter lines'));
+                  .text('Enter lines');
             $saveBtn.prop('disabled', true);
             return;
         }
         var diff = Math.abs(dr - cr);
         if (diff < 0.01) {
             $badge.removeClass('bg-label-secondary bg-label-danger').addClass('bg-label-success')
-                  .html('<i class="ph ph-check me-1"></i>' + t('badge_balanced', 'Balanced ✓'));
+                  .html('<i class="ph ph-check me-1"></i>' + 'Balanced ✓');
             $saveBtn.prop('disabled', false);
         } else {
             $badge.removeClass('bg-label-secondary bg-label-success').addClass('bg-label-danger')
-                  .text(t('badge_off_by', 'Off by') + ' ' + _cur + ' ' +
+                  .text('Off by' + ' ' + _cur + ' ' +
                         diff.toLocaleString('en-IN', { minimumFractionDigits: _dec, maximumFractionDigits: _dec }));
             $saveBtn.prop('disabled', true);
         }
@@ -635,7 +635,7 @@ $this->load->view('common/header'); ?>
     // Remove row
     $(document).on('click', '.mj-remove-row', function () {
         var count = $('#mjLinesBody tr').length;
-        if (count <= 2) { showToastNotification(t('toast_min_rows', 'Minimum 2 rows required.'), 'warning'); return; }
+        if (count <= 2) { showToastNotification('Minimum 2 rows required.', 'warning'); return; }
         $('#mjRow' + $(this).data('row')).remove();
         _mjUpdateTotals();
     });
@@ -649,8 +649,8 @@ $this->load->view('common/header'); ?>
     $('#mjSaveBtn').on('click', function () {
         var date = $('#mjDate').val();
         var narr = $.trim($('#mjNarration').val());
-        if (!date) { showAlertMessageSwal('warning', '', t('alert_journal_date', 'Please select a journal date.')); return; }
-        if (!narr) { showAlertMessageSwal('warning', '', t('alert_narration', 'Please enter a narration.')); return; }
+        if (!date) { showAlertMessageSwal('warning', '', 'Please select a journal date.'); return; }
+        if (!narr) { showAlertMessageSwal('warning', '', 'Please enter a narration.'); return; }
 
         var lines = [];
         var hasAccount = true;
@@ -668,11 +668,11 @@ $this->load->view('common/header'); ?>
         });
 
         if (!hasAccount) {
-            showAlertMessageSwal('warning', '', t('alert_account_required', 'Each row with an amount must have a ledger account selected. A row cannot have both Debit and Credit filled.'));
+            showAlertMessageSwal('warning', '', 'Each row with an amount must have a ledger account selected. A row cannot have both Debit and Credit filled.');
             return;
         }
         if (lines.length < 2) {
-            showAlertMessageSwal('warning', '', t('alert_min_lines', 'At least 2 lines with amounts are required.'));
+            showAlertMessageSwal('warning', '', 'At least 2 lines with amounts are required.');
             return;
         }
 
@@ -702,7 +702,7 @@ $this->load->view('common/header'); ?>
                 ajaxLoading(1);
                 $('#mjSaveSpinner').addClass('d-none');
                 $('#mjSaveBtn').prop('disabled', false);
-                showAlertMessageSwal('error', '', t('toast_save_failed', 'Failed to save journal entry.'));
+                showAlertMessageSwal('error', '', 'Failed to save journal entry.');
             }
         });
     });

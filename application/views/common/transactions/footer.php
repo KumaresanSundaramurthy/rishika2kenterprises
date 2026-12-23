@@ -56,6 +56,8 @@
     unset($_lp_packs);
     ?>
     </script>
+    <script type="text/javascript" src="<?php echo _assetV('/js/core/time_ago.js'); ?>"></script>
+    <script type="text/javascript" src="<?php echo _assetV('/js/core/datetime.js'); ?>"></script>
     <script type="text/javascript" src="<?php echo _assetV('/js/common/default.js'); ?>"></script>
     <script type="text/javascript" src="<?php echo _assetV('/js/common/customer_search.js'); ?>"></script>
     <script type="text/javascript" src="<?php echo _assetV('/js/transactions/product_search.js'); ?>"></script>

@@ -43,7 +43,7 @@ class Subscriptionrenew extends CI_Controller {
                     set_cookie(getenv('JWT_COOKIE_NAME'), $resp->token, $ttl);
                 }
             }
-            redirect('dashboard', 'refresh');
+            redirect('dashboard');
             return;
         }
 

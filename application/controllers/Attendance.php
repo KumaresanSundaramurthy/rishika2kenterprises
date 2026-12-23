@@ -20,7 +20,7 @@ class Attendance extends MY_Controller {
         if (!$this->_loadPageTitle($this->pageModuleUID)) { $this->load->view('common/module_error', $this->pageData); return; }
         try {
             $month = (int)($this->input->get('month') ?: date('m'));
-            $year  = (int)($this->input->get('year')  ?: date('Y'));
+            $year  = (int)($this->input->get('year') ?: date('Y'));
             $resp     = services_get(
                 'api/attendance/getMonthlyData?orgId=' . $this->_orgUID() . '&month=' . $month . '&year=' . $year,
                 withJwt: true
@@ -32,7 +32,7 @@ class Attendance extends MY_Controller {
             $this->pageData['Year']           = (int)($resp->Data->Year      ?? $year);
             $this->pageData['DaysInMonth']    = (int)($resp->Data->DaysInMonth ?? date('t', mktime(0, 0, 0, $month, 1, $year)));
             $this->load->view('hrms/attendance/monthly', $this->pageData);
-        } catch (Exception $e) { $this->notifyError('Attendance::monthly', $e); redirect('attendance', 'refresh'); }
+        } catch (Exception $e) { $this->notifyError('Attendance::monthly', $e); redirect('hrms/attendance'); }
     }
 
 }

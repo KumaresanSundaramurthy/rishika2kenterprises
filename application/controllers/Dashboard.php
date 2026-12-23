@@ -14,7 +14,7 @@ class Dashboard extends MY_Controller {
             $this->load->view('dashboard/view', $this->pageData);
         } catch (Exception $e) {
             notifyError('Dashboard::index', $e);
-            redirect('login', 'refresh');
+            redirect('dashboard');
         }
     }
 }

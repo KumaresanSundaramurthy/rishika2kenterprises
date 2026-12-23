@@ -63,17 +63,17 @@ class Deliverychallans extends MY_Controller {
 
             $this->load->view('transactions/deliverychallans/forms/form', $this->pageData);
         } catch (ValidationException $e) {
-            redirect('deliverychallan', 'refresh');
+            redirect('deliverychallans');
         } catch (Exception $e) {
             $this->notifyError('Deliverychallans::create', $e);
-            redirect('deliverychallan', 'refresh');
+            redirect('deliverychallans');
         }
     }
 
     //── Edit form ────────────────────────────────────────────────
     public function edit(int $transUID = 0): void {
         try {
-            if ($transUID <= 0) redirect('deliverychallan', 'refresh');
+            if ($transUID <= 0) redirect('deliverychallans');
 
             $orgUID   = $this->pageData['JwtData']->Org->OrgUID;
             $this->pageData['JwtData']->ModuleUID = $this->pageModuleUID;
@@ -81,7 +81,7 @@ class Deliverychallans extends MY_Controller {
                       . '&TransUID=' . $transUID . '&langCode=' . $this->_uiLang();
             $formResp = services_get($url, withJwt: true);
             if (!$formResp || !empty($formResp->Error) || empty($formResp->DCData)) {
-                redirect('deliverychallan', 'refresh'); return;
+                redirect('deliverychallans'); return;
             }
 
             $this->pageData['DCData']             = $formResp->DCData;
@@ -100,10 +100,10 @@ class Deliverychallans extends MY_Controller {
 
             $this->load->view('transactions/deliverychallans/forms/form', $this->pageData);
         } catch (ValidationException $e) {
-            redirect('deliverychallan', 'refresh');
+            redirect('deliverychallans');
         } catch (Exception $e) {
             $this->notifyError('Deliverychallans::edit', $e);
-            redirect('deliverychallan', 'refresh');
+            redirect('deliverychallans');
         }
     }
 

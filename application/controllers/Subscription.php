@@ -12,7 +12,7 @@ class Subscription extends MY_Controller {
     /* ── Pages ──────────────────────────────────────────────────────────────── */
 
     public function index(): void {
-        redirect('subscription/dashboard', 'refresh');
+        redirect('subscription/dashboard');
     }
 
     public function dashboard(): void {
@@ -83,7 +83,7 @@ class Subscription extends MY_Controller {
         $order = ($resp && empty($resp->Error) && !empty($resp->Data)) ? $resp->Data : null;
 
         if (!$order || (float)($order->NetAmount ?? 0) <= 0) {
-            redirect('subscription/dashboard', 'refresh');
+            redirect('subscription/dashboard');
             return;
         }
 

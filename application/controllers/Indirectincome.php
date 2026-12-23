@@ -37,10 +37,10 @@ class Indirectincome extends MY_Controller {
             $this->load->view('transactions/indirectincome/view', $this->pageData);
 
         } catch (ValidationException $e) {
-            redirect('dashboard', 'refresh');
+            redirect('dashboard');
         } catch (Throwable $e) {
             notifyError('Indirectincome::index', $e);
-            redirect('dashboard', 'refresh');
+            redirect('dashboard');
         }
     }
 

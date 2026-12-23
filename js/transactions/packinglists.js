@@ -11,11 +11,6 @@ function _plEsc(s) {
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-/**
- * @param {string} dt
- * @returns {string}
- */
-function _plTimeAgo(dt) { return timeAgo(dt); }
 
 /**
  * @param {Array}  rows
@@ -46,7 +41,7 @@ function _buildPlHtml(rows, offset) {
         var plDate      = r.TransDate ? formatDateDisplay(r.TransDate) : '—';
         var transporter = _plEsc(r.TransporterName || '—');
         var vehicle     = _plEsc(r.VehicleNumber   || '—');
-        var updatedAgo  = _plTimeAgo(r.UpdatedOn);
+
         var updatedBy   = _plEsc(r.UpdatedBy || '');
 
         html += '<tr>';

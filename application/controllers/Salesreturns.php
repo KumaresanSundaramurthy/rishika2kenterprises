@@ -50,23 +50,23 @@ class Salesreturns extends MY_Controller {
             $this->load->view('transactions/salesreturns/forms/form', $this->pageData);
 
         } catch (ValidationException $e) {
-            redirect('salesreturns', 'refresh');
+            redirect('salesreturns');
         } catch (Exception $e) {
             notifyError('Salesreturns::create', $e);
-            redirect('salesreturns', 'refresh');
+            redirect('salesreturns');
         }
     }
 
     public function edit(int $transUID = 0): void {
         try {
-            if ($transUID <= 0) { redirect('salesreturns', 'refresh'); return; }
+            if ($transUID <= 0) { redirect('salesreturns'); return; }
 
             $this->pageData['JwtData']->ModuleUID = $this->pageModuleUID;
             $orgUID   = (int)$this->pageData['JwtData']->Org->OrgUID;
             $url      = 'api/salesreturns/getFormData?orgId=' . $orgUID . '&TransUID=' . $transUID . '&langCode=' . $this->_uiLang();
             $formResp = services_get($url, withJwt: true);
             if (!$formResp || !empty($formResp->Error) || empty($formResp->SRData)) {
-                redirect('salesreturns', 'refresh'); return;
+                redirect('salesreturns'); return;
             }
 
             $this->pageData['SRData']            = $formResp->SRData;
@@ -86,10 +86,10 @@ class Salesreturns extends MY_Controller {
             $this->load->view('transactions/salesreturns/forms/form', $this->pageData);
 
         } catch (ValidationException $e) {
-            redirect('salesreturns', 'refresh');
+            redirect('salesreturns');
         } catch (Exception $e) {
             notifyError('Salesreturns::edit', $e);
-            redirect('salesreturns', 'refresh');
+            redirect('salesreturns');
         }
     }
 

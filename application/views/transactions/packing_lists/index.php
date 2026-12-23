@@ -34,7 +34,7 @@ $this->load->view('common/transactions/header'); ?>
                         <i class="ph ph-x r2k-clear d-none"></i>
                     </div>
                     <div class="apex-filter-spacer"></div>
-                    <a href="javascript:void(0);" class="apex-filter-btn pageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('page_refresh', 'Page Refresh'); ?>">
+                    <a href="javascript:void(0);" class="apex-filter-btn pageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Page Refresh'; ?>">
                         <i class="ph ph-arrows-clockwise"></i>
                     </a>
                 </div>
@@ -77,5 +77,4 @@ $this->load->view('common/transactions/header'); ?>
 <?php $this->load->view('common/transactions/footer'); ?>
 
 <script src="/js/core/pagination.js"></script>
-<script src="/js/core/time_ago.js"></script>
 <script src="/js/transactions/packinglists.js"></script>

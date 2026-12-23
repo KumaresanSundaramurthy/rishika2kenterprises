@@ -13,7 +13,7 @@ class Payslips extends MY_Controller {
             $this->load->view('hrms/payslips/view', $this->pageData);
         } catch (Exception $e) {
             notifyError('Payslips::index', $e);
-            redirect('dashboard', 'refresh');
+            redirect('dashboard');
         }
     }
 
@@ -24,13 +24,13 @@ class Payslips extends MY_Controller {
                 'api/payslips/viewPayslip/' . $uid . '?orgId=' . $this->_orgUID(),
                 withJwt: true
             );
-            if (!$resp || !($resp->Data->Slip ?? null)) { redirect('payslips', 'refresh'); return; }
+            if (!$resp || !($resp->Data->Slip ?? null)) { redirect('hrms/payroll'); return; }
             $this->pageData['Slip']    = $resp->Data->Slip    ?? null;
             $this->pageData['OrgInfo'] = $resp->Data->OrgInfo ?? new stdClass();
             $this->load->view('hrms/payslips/detail', $this->pageData);
         } catch (Exception $e) {
             notifyError('Payslips::viewPayslip', $e);
-            redirect('payslips', 'refresh');
+            redirect('hrms/payroll');
         }
     }
 

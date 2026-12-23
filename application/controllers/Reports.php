@@ -46,7 +46,7 @@ class Reports extends MY_Controller {
     {
         if (empty($this->pageData['JwtData'])) { redirect('login'); return; }
         $rawFrom = $this->input->get('from') ?? '';
-        $rawTo   = $this->input->get('to')   ?? '';
+        $rawTo   = $this->input->get('to') ?? '';
         $rawGrp  = $this->input->get('groupby') ?? '';
         $this->pageData['_initFrom']    = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawFrom) ? $rawFrom : date('Y-01-01');
         $this->pageData['_initTo']      = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawTo)   ? $rawTo   : date('Y-m-d');
@@ -60,7 +60,7 @@ class Reports extends MY_Controller {
     {
         if (empty($this->pageData['JwtData'])) { redirect('login'); return; }
         $rawFrom = $this->input->get('from') ?? '';
-        $rawTo   = $this->input->get('to')   ?? '';
+        $rawTo   = $this->input->get('to') ?? '';
         $rawGrp  = $this->input->get('groupby') ?? '';
         $this->pageData['_initFrom']    = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawFrom) ? $rawFrom : date('Y-01-01');
         $this->pageData['_initTo']      = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawTo)   ? $rawTo   : date('Y-m-d');
@@ -87,7 +87,7 @@ class Reports extends MY_Controller {
     {
         if (empty($this->pageData['JwtData'])) { redirect('login'); return; }
         $rawFrom = $this->input->get('from') ?? '';
-        $rawTo   = $this->input->get('to')   ?? '';
+        $rawTo   = $this->input->get('to') ?? '';
         $this->pageData['_initFrom'] = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawFrom) ? $rawFrom : date('Y-01-01');
         $this->pageData['_initTo']   = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawTo)   ? $rawTo   : date('Y-m-d');
         $this->load->view('reports/payment_received', $this->pageData);
@@ -99,7 +99,7 @@ class Reports extends MY_Controller {
     {
         if (empty($this->pageData['JwtData'])) { redirect('login'); return; }
         $rawFrom = $this->input->get('from') ?? '';
-        $rawTo   = $this->input->get('to')   ?? '';
+        $rawTo   = $this->input->get('to') ?? '';
         $this->pageData['_initFrom'] = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawFrom) ? $rawFrom : date('Y-01-01');
         $this->pageData['_initTo']   = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawTo)   ? $rawTo   : date('Y-m-d');
         $this->load->view('reports/payment_made', $this->pageData);
@@ -111,7 +111,7 @@ class Reports extends MY_Controller {
     {
         if (empty($this->pageData['JwtData'])) { redirect('login'); return; }
         $rawFrom = $this->input->get('from') ?? '';
-        $rawTo   = $this->input->get('to')   ?? '';
+        $rawTo   = $this->input->get('to') ?? '';
         $this->pageData['_initFrom'] = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawFrom) ? $rawFrom : date('Y-01-01');
         $this->pageData['_initTo']   = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawTo)   ? $rawTo   : date('Y-m-d');
         $this->load->view('reports/pl_statement', $this->pageData);
@@ -133,7 +133,7 @@ class Reports extends MY_Controller {
     {
         if (empty($this->pageData['JwtData'])) { redirect('login'); return; }
         $rawFrom = $this->input->get('from') ?? '';
-        $rawTo   = $this->input->get('to')   ?? '';
+        $rawTo   = $this->input->get('to') ?? '';
         $this->pageData['_initFrom'] = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawFrom) ? $rawFrom : date('Y-01-01');
         $this->pageData['_initTo']   = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawTo)   ? $rawTo   : date('Y-m-d');
         $this->load->view('reports/trial_balance', $this->pageData);
@@ -153,7 +153,7 @@ class Reports extends MY_Controller {
     {
         if (empty($this->pageData['JwtData'])) { redirect('login'); return; }
         $rawFrom = $this->input->get('from') ?? '';
-        $rawTo   = $this->input->get('to')   ?? '';
+        $rawTo   = $this->input->get('to') ?? '';
         $this->pageData['_initFrom'] = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawFrom) ? $rawFrom : date('Y-01-01');
         $this->pageData['_initTo']   = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawTo)   ? $rawTo   : date('Y-m-d');
         $this->load->view('reports/customer_ledger', $this->pageData);
@@ -181,7 +181,7 @@ class Reports extends MY_Controller {
     {
         if (empty($this->pageData['JwtData'])) { redirect('login'); return; }
         $rawFrom = $this->input->get('from') ?? '';
-        $rawTo   = $this->input->get('to')   ?? '';
+        $rawTo   = $this->input->get('to') ?? '';
         $this->pageData['_initFrom'] = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawFrom) ? $rawFrom : date('Y-01-01');
         $this->pageData['_initTo']   = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawTo)   ? $rawTo   : date('Y-m-d');
         $this->load->view('reports/supplier_ledger', $this->pageData);
@@ -193,7 +193,7 @@ class Reports extends MY_Controller {
     {
         if (empty($this->pageData['JwtData'])) { redirect('login'); return; }
         $rawFrom = $this->input->get('from') ?? '';
-        $rawTo   = $this->input->get('to')   ?? '';
+        $rawTo   = $this->input->get('to') ?? '';
         $this->pageData['_iwsInitFrom'] = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawFrom) ? $rawFrom : date('Y-01-01');
         $this->pageData['_iwsInitTo']   = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawTo)   ? $rawTo   : date('Y-m-d');
         $this->load->view('reports/item_wise_sales', $this->pageData);
@@ -205,7 +205,7 @@ class Reports extends MY_Controller {
     {
         if (empty($this->pageData['JwtData'])) { redirect('login'); return; }
         $rawFrom = $this->input->get('from') ?? '';
-        $rawTo   = $this->input->get('to')   ?? '';
+        $rawTo   = $this->input->get('to') ?? '';
         $this->pageData['_iwpInitFrom'] = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawFrom) ? $rawFrom : date('Y-01-01');
         $this->pageData['_iwpInitTo']   = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawTo)   ? $rawTo   : date('Y-m-d');
         $this->load->view('reports/item_wise_purchase', $this->pageData);
@@ -233,7 +233,7 @@ class Reports extends MY_Controller {
     {
         if (empty($this->pageData['JwtData'])) { redirect('login'); return; }
         $rawFrom = $this->input->get('from') ?? '';
-        $rawTo   = $this->input->get('to')   ?? '';
+        $rawTo   = $this->input->get('to') ?? '';
         $this->pageData['_iiInitFrom'] = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawFrom) ? $rawFrom : date('Y-01-01');
         $this->pageData['_iiInitTo']   = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawTo)   ? $rawTo   : date('Y-m-d');
         $this->load->view('reports/invoice_itemwise', $this->pageData);
@@ -245,7 +245,7 @@ class Reports extends MY_Controller {
     {
         if (empty($this->pageData['JwtData'])) { redirect('login'); return; }
         $rawFrom = $this->input->get('from') ?? '';
-        $rawTo   = $this->input->get('to')   ?? '';
+        $rawTo   = $this->input->get('to') ?? '';
         $this->pageData['_piInitFrom'] = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawFrom) ? $rawFrom : date('Y-01-01');
         $this->pageData['_piInitTo']   = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawTo)   ? $rawTo   : date('Y-m-d');
         $this->load->view('reports/purchase_itemwise', $this->pageData);
@@ -257,7 +257,7 @@ class Reports extends MY_Controller {
     {
         if (empty($this->pageData['JwtData'])) { redirect('login'); return; }
         $rawFrom = $this->input->get('from') ?? '';
-        $rawTo   = $this->input->get('to')   ?? '';
+        $rawTo   = $this->input->get('to') ?? '';
         $this->pageData['_srInitFrom'] = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawFrom) ? $rawFrom : date('Y-01-01');
         $this->pageData['_srInitTo']   = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawTo)   ? $rawTo   : date('Y-m-d');
         $this->load->view('reports/sales_return_itemwise', $this->pageData);
@@ -269,7 +269,7 @@ class Reports extends MY_Controller {
     {
         if (empty($this->pageData['JwtData'])) { redirect('login'); return; }
         $rawFrom = $this->input->get('from') ?? '';
-        $rawTo   = $this->input->get('to')   ?? '';
+        $rawTo   = $this->input->get('to') ?? '';
         $this->pageData['_prInitFrom'] = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawFrom) ? $rawFrom : date('Y-01-01');
         $this->pageData['_prInitTo']   = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawTo)   ? $rawTo   : date('Y-m-d');
         $this->load->view('reports/purchase_return_itemwise', $this->pageData);
@@ -281,7 +281,7 @@ class Reports extends MY_Controller {
     {
         if (empty($this->pageData['JwtData'])) { redirect('login'); return; }
         $rawFrom = $this->input->get('from') ?? '';
-        $rawTo   = $this->input->get('to')   ?? '';
+        $rawTo   = $this->input->get('to') ?? '';
         $this->pageData['_sregInitFrom'] = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawFrom) ? $rawFrom : date('Y-01-01');
         $this->pageData['_sregInitTo']   = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawTo)   ? $rawTo   : date('Y-m-d');
         $this->load->view('reports/sales_register', $this->pageData);
@@ -293,7 +293,7 @@ class Reports extends MY_Controller {
     {
         if (empty($this->pageData['JwtData'])) { redirect('login'); return; }
         $rawFrom = $this->input->get('from') ?? '';
-        $rawTo   = $this->input->get('to')   ?? '';
+        $rawTo   = $this->input->get('to') ?? '';
         $this->pageData['_pregInitFrom'] = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawFrom) ? $rawFrom : date('Y-01-01');
         $this->pageData['_pregInitTo']   = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawTo)   ? $rawTo   : date('Y-m-d');
         $this->load->view('reports/purchase_register', $this->pageData);
@@ -305,7 +305,7 @@ class Reports extends MY_Controller {
     {
         if (empty($this->pageData['JwtData'])) { redirect('login'); return; }
         $rawFrom = $this->input->get('from') ?? '';
-        $rawTo   = $this->input->get('to')   ?? '';
+        $rawTo   = $this->input->get('to') ?? '';
         $this->pageData['_srrInitFrom'] = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawFrom) ? $rawFrom : date('Y-01-01');
         $this->pageData['_srrInitTo']   = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawTo)   ? $rawTo   : date('Y-m-d');
         $this->load->view('reports/sales_return_register', $this->pageData);
@@ -317,7 +317,7 @@ class Reports extends MY_Controller {
     {
         if (empty($this->pageData['JwtData'])) { redirect('login'); return; }
         $rawFrom = $this->input->get('from') ?? '';
-        $rawTo   = $this->input->get('to')   ?? '';
+        $rawTo   = $this->input->get('to') ?? '';
         $this->pageData['_prrInitFrom'] = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawFrom) ? $rawFrom : date('Y-01-01');
         $this->pageData['_prrInitTo']   = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawTo)   ? $rawTo   : date('Y-m-d');
         $this->load->view('reports/purchase_return_register', $this->pageData);
@@ -329,7 +329,7 @@ class Reports extends MY_Controller {
     {
         if (empty($this->pageData['JwtData'])) { redirect('login'); return; }
         $rawFrom = $this->input->get('from') ?? '';
-        $rawTo   = $this->input->get('to')   ?? '';
+        $rawTo   = $this->input->get('to') ?? '';
         $this->pageData['_dcrInitFrom'] = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawFrom) ? $rawFrom : date('Y-01-01');
         $this->pageData['_dcrInitTo']   = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawTo)   ? $rawTo   : date('Y-m-d');
         $this->load->view('reports/delivery_challan_register', $this->pageData);
@@ -341,7 +341,7 @@ class Reports extends MY_Controller {
     {
         if (empty($this->pageData['JwtData'])) { redirect('login'); return; }
         $rawFrom = $this->input->get('from') ?? '';
-        $rawTo   = $this->input->get('to')   ?? '';
+        $rawTo   = $this->input->get('to') ?? '';
         $this->pageData['_exrInitFrom'] = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawFrom) ? $rawFrom : date('Y-01-01');
         $this->pageData['_exrInitTo']   = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawTo)   ? $rawTo   : date('Y-m-d');
         $this->load->view('reports/expense_register', $this->pageData);
@@ -354,7 +354,7 @@ class Reports extends MY_Controller {
         if (empty($this->pageData['JwtData'])) { redirect('login'); return; }
         $orgUID = (int) $this->pageData['JwtData']->Org->OrgUID;
         $month  = (int) ($this->input->get('month') ?? date('n'));
-        $year   = (int) ($this->input->get('year')  ?? date('Y'));
+        $year   = (int) ($this->input->get('year') ?? date('Y'));
         $month  = ($month >= 1 && $month <= 12) ? $month : (int) date('n');
         $year   = ($year  >= 2000 && $year <= 2099) ? $year : (int) date('Y');
         $this->pageData['_gstrMonth'] = $month;
@@ -367,7 +367,7 @@ class Reports extends MY_Controller {
         if (empty($this->pageData['JwtData'])) { redirect('login'); return; }
         $orgUID = (int) $this->pageData['JwtData']->Org->OrgUID;
         $month  = (int) ($this->input->get('month') ?? date('n'));
-        $year   = (int) ($this->input->get('year')  ?? date('Y'));
+        $year   = (int) ($this->input->get('year') ?? date('Y'));
         $month  = ($month >= 1 && $month <= 12) ? $month : (int) date('n');
         $year   = ($year  >= 2000 && $year <= 2099) ? $year : (int) date('Y');
         $this->pageData['_gstrMonth'] = $month;
@@ -380,7 +380,7 @@ class Reports extends MY_Controller {
         if (empty($this->pageData['JwtData'])) { redirect('login'); return; }
         $orgUID = (int) $this->pageData['JwtData']->Org->OrgUID;
         $month  = (int) ($this->input->get('month') ?? date('n'));
-        $year   = (int) ($this->input->get('year')  ?? date('Y'));
+        $year   = (int) ($this->input->get('year') ?? date('Y'));
         $month  = ($month >= 1 && $month <= 12) ? $month : (int) date('n');
         $year   = ($year  >= 2000 && $year <= 2099) ? $year : (int) date('Y');
         $this->pageData['_gstrMonth'] = $month;
@@ -393,7 +393,7 @@ class Reports extends MY_Controller {
         if (empty($this->pageData['JwtData'])) { redirect('login'); return; }
         $orgUID  = (int) $this->pageData['JwtData']->Org->OrgUID;
         $rawFrom = $this->input->get('from') ?? '';
-        $rawTo   = $this->input->get('to')   ?? '';
+        $rawTo   = $this->input->get('to') ?? '';
         $_from   = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawFrom) ? $rawFrom : date('Y-m-01');
         $_to     = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawTo)   ? $rawTo   : date('Y-m-d');
         $this->pageData['_from'] = $_from;
@@ -405,7 +405,7 @@ class Reports extends MY_Controller {
     {
         if (empty($this->pageData['JwtData'])) { redirect('login'); return; }
         $rawFrom = $this->input->get('from') ?? '';
-        $rawTo   = $this->input->get('to')   ?? '';
+        $rawTo   = $this->input->get('to') ?? '';
         $_from   = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawFrom) ? $rawFrom : date('Y-m-01');
         $_to     = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawTo)   ? $rawTo   : date('Y-m-d');
         $this->pageData['_from'] = $_from;
@@ -417,7 +417,7 @@ class Reports extends MY_Controller {
     {
         if (empty($this->pageData['JwtData'])) { redirect('login'); return; }
         $rawFrom = $this->input->get('from') ?? '';
-        $rawTo   = $this->input->get('to')   ?? '';
+        $rawTo   = $this->input->get('to') ?? '';
         $_from   = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawFrom) ? $rawFrom : date('Y-m-01');
         $_to     = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawTo)   ? $rawTo   : date('Y-m-d');
         $this->pageData['_from'] = $_from;
@@ -429,7 +429,7 @@ class Reports extends MY_Controller {
     {
         if (empty($this->pageData['JwtData'])) { redirect('login'); return; }
         $rawFrom = $this->input->get('from') ?? '';
-        $rawTo   = $this->input->get('to')   ?? '';
+        $rawTo   = $this->input->get('to') ?? '';
         $_from   = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawFrom) ? $rawFrom : date('Y-m-01');
         $_to     = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawTo)   ? $rawTo   : date('Y-m-d');
         $this->pageData['_from'] = $_from;
@@ -441,7 +441,7 @@ class Reports extends MY_Controller {
     {
         if (empty($this->pageData['JwtData'])) { redirect('login'); return; }
         $rawFrom = $this->input->get('from') ?? '';
-        $rawTo   = $this->input->get('to')   ?? '';
+        $rawTo   = $this->input->get('to') ?? '';
         $_from   = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawFrom) ? $rawFrom : date('Y-m-01');
         $_to     = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawTo)   ? $rawTo   : date('Y-m-d');
         $this->pageData['_from'] = $_from;
@@ -453,7 +453,7 @@ class Reports extends MY_Controller {
     {
         if (empty($this->pageData['JwtData'])) { redirect('login'); return; }
         $rawFrom = $this->input->get('from') ?? '';
-        $rawTo   = $this->input->get('to')   ?? '';
+        $rawTo   = $this->input->get('to') ?? '';
         $_from   = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawFrom) ? $rawFrom : date('Y-m-01');
         $_to     = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawTo)   ? $rawTo   : date('Y-m-d');
         $this->pageData['_from'] = $_from;
@@ -467,8 +467,8 @@ class Reports extends MY_Controller {
     {
         if (empty($this->pageData['JwtData'])) { redirect('login'); return; }
         $orgUID  = (int) $this->pageData['JwtData']->Org->OrgUID;
-        $rawFrom = $this->input->get('from')    ?? '';
-        $rawTo   = $this->input->get('to')      ?? '';
+        $rawFrom = $this->input->get('from') ?? '';
+        $rawTo   = $this->input->get('to') ?? '';
         $rawAcct = $this->input->get('account') ?? '';
         $this->pageData['_initFrom']       = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawFrom) ? $rawFrom : date('Y-01-01');
         $this->pageData['_initTo']         = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawTo)   ? $rawTo   : date('Y-m-d');
@@ -484,7 +484,7 @@ class Reports extends MY_Controller {
     {
         if (empty($this->pageData['JwtData'])) { redirect('login'); return; }
         $rawFrom = $this->input->get('from') ?? '';
-        $rawTo   = $this->input->get('to')   ?? '';
+        $rawTo   = $this->input->get('to') ?? '';
         $this->pageData['_bwsInitFrom'] = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawFrom) ? $rawFrom : date('Y-01-01');
         $this->pageData['_bwsInitTo']   = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawTo)   ? $rawTo   : date('Y-m-d');
         $this->load->view('reports/brand_wise_sales', $this->pageData);

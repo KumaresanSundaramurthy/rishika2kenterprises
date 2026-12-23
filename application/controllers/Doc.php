@@ -194,8 +194,7 @@ class Doc extends CI_Controller {
         $this->output
             ->set_status_header(200)
             ->set_content_type('text/html', 'utf-8')
-            ->set_output($html)
-            ->_display();
+            ->set_output($html) ->_display();
         exit;
     }
 

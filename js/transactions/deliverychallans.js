@@ -78,47 +78,6 @@ function _dcEsc(str) {
     return $('<span>').text(str || '').html();
 }
 
-/**
- * @param {string} dateStr
- * @returns {string}
- */
-function _dcFmtDate(dateStr) {
-    if (!dateStr) return '';
-    var d = new Date((dateStr + '').replace(/-/g, '/').replace('T', ' '));
-    if (isNaN(d.getTime())) return dateStr;
-    var fmt    = _transListDateFormat || 'd M Y';
-    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    var pad    = function (n) { return n < 10 ? '0' + n : n; };
-    return fmt.replace('d', pad(d.getDate()))
-              .replace('j', d.getDate())
-              .replace('M', months[d.getMonth()])
-              .replace('m', pad(d.getMonth() + 1))
-              .replace('n', d.getMonth() + 1)
-              .replace('Y', d.getFullYear())
-              .replace('y', String(d.getFullYear()).slice(-2));
-}
-
-/**
- * @param {string} dateStr
- * @param {string} updatedBy
- * @returns {string}
- */
-function _dcFmtUpdated(dateStr, updatedBy) {
-    if (!dateStr) return '<div class="r2k-col-date">—</div><div class="text-muted r2k-col-date-by">by —</div>';
-    var d = new Date((dateStr + '').replace(/-/g, '/').replace('T', ' '));
-    if (isNaN(d.getTime())) return '<div class="r2k-col-date">' + _dcEsc(dateStr) + '</div>';
-    var diff = Math.floor((Date.now() - d.getTime()) / 1000);
-    var ago  = '';
-    if (diff < 60)         { ago = 'just now'; }
-    else if (diff < 3600)  { ago = Math.floor(diff / 60) + 'm ago'; }
-    else if (diff < 86400) { ago = Math.floor(diff / 3600) + 'h ago'; }
-    else if (diff < 2592000)  { ago = Math.floor(diff / 86400) + 'd ago'; }
-    else if (diff < 31536000) { ago = Math.floor(diff / 2592000) + 'mo ago'; }
-    var html = '<div class="r2k-col-date">' + _dcFmtDate(dateStr) + '</div>';
-    if (ago) html += '<div class="r2k-col-date-ago">' + ago + '</div>';
-    html += '<div class="text-muted r2k-col-date-by">by ' + _dcEsc(updatedBy || '—') + '</div>';
-    return html;
-}
 
 /**
  * @param {string}      name
@@ -330,7 +289,12 @@ function _buildDCRows(rows, offset) {
         html += '<td><span class="' + typeBadgeCls + '" style="font-size:var(--r2k-text-xs);">' + _dcEsc(challanType) + '</span></td>';
         html += '<td class="inv-party-td">' + custHtml + '</td>';
         html += '<td class="' + dueClass + '">' + expHtml + '</td>';
-        html += '<td>' + _dcFmtUpdated(r.UpdatedOn, r.UpdatedBy) + '</td>';
+        var updDc = r2kFormatDateTime(r.UpdatedOn || '');
+        html += '<td>'
+            + '<div class="r2k-col-date">' + _dcEsc(updDc.formatted) + '</div>'
+            + (updDc.ago ? '<div class="r2k-col-date-ago">' + updDc.ago + '</div>' : '')
+            + '<div class="text-muted r2k-col-date-by">by ' + _dcEsc(r.UpdatedBy || '—') + '</div>'
+            + '</td>';
         html += '<td style="width:50px">' + actHtml + '</td>';
         html += '</tr>';
     });

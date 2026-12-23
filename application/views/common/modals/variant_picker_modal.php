@@ -9,7 +9,7 @@
                     <i class="ph ph-stack"></i>
                 </div>
                 <div class="vp-banner-text">
-                    <div class="vp-banner-title" id="variantPickerModalLabel"><?php echo t('lbl_select_variant', 'Select Variant'); ?></div>
+                    <div class="vp-banner-title" id="variantPickerModalLabel"><?php echo 'Select Variant'; ?></div>
                     <div class="vp-banner-product" id="variantPickerProductName"></div>
                 </div>
                 <button type="button" class="vp-banner-close" id="variantPickerClose" aria-label="Close">
@@ -29,15 +29,15 @@
             <div class="vp-footer">
                 <div class="vp-footer-info">
                     <span class="vp-sel-count" id="vpSelCount"></span>
-                    <span class="vp-total-label"><?php echo t('lbl_total', 'Total'); ?></span>
+                    <span class="vp-total-label"><?php echo 'Total'; ?></span>
                     <span class="vp-total-val" id="vpTotalAmount"></span>
                 </div>
                 <div class="vp-footer-actions">
                     <button type="button" class="btn btn-sm btn-outline-secondary" id="variantPickerCancel">
-                        <?php echo t('btn_cancel', 'Cancel'); ?>
+                        <?php echo 'Cancel'; ?>
                     </button>
                     <button type="button" class="btn btn-sm btn-success" id="variantPickerConfirm" disabled>
-                        <i class="ph ph-shopping-cart me-1"></i><?php echo t('btn_add_to_bill', 'Add to Bill'); ?>
+                        <i class="ph ph-shopping-cart me-1"></i><?php echo 'Add to Bill'; ?>
                     </button>
                 </div>
             </div>

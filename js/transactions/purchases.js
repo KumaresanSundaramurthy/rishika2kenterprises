@@ -41,11 +41,6 @@ function _purchEsc(s) {
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-/**
- * @param {string} dt
- * @returns {string}
- */
-function _purchTimeAgo(dt) { return timeAgo(dt); }
 
 /**
  * @param {Array}  rows
@@ -93,8 +88,7 @@ function _buildPurchHtml(rows, offset) {
         }
 
         var transDateFmt   = r.TransDate ? formatDateDisplay(r.TransDate) : '';
-        var updatedDateFmt = r.UpdatedOn ? formatDateDisplay(r.UpdatedOn.substring(0, 10)) : '';
-        var updatedAgo     = _purchTimeAgo(r.UpdatedOn);
+        var upd = r2kFormatDateTime(r.UpdatedOn || '');
         var updatedBy      = r.UpdatedBy || '—';
 
         var partyName  = r.PartyName    || '';
@@ -249,8 +243,8 @@ function _buildPurchHtml(rows, offset) {
         html += '</td>';
 
         /* Last Updated */
-        html += '<td><div class="r2k-col-date">' + _purchEsc(updatedDateFmt) + '</div>';
-        if (updatedAgo) { html += '<div class="r2k-col-date-ago">' + _purchEsc(updatedAgo) + '</div>'; }
+        html += '<td><div class="r2k-col-date">' + _purchEsc(upd.formatted) + '</div>';
+        if (upd.ago) { html += '<div class="r2k-col-date-ago">' + _purchEsc(upd.ago) + '</div>'; }
         html += '<div class="text-muted r2k-col-date-by">by ' + _purchEsc(updatedBy) + '</div></td>';
 
         /* Actions */

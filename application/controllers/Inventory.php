@@ -50,7 +50,7 @@ class Inventory extends MY_Controller {
 
         } catch (Throwable $e) {
             notifyError('Inventory::index', $e);
-            redirect('dashboard', 'refresh');
+            redirect('dashboard');
         }
 
     }
@@ -82,7 +82,7 @@ class Inventory extends MY_Controller {
 
         } catch (Throwable $e) {
             notifyError('Inventory::timelinePage', $e);
-            redirect('dashboard', 'refresh');
+            redirect('inventory');
         }
 
     }
@@ -109,7 +109,7 @@ class Inventory extends MY_Controller {
 
         } catch (Throwable $e) {
             notifyError('Inventory::serialsPage', $e);
-            redirect('inventory', 'refresh');
+            redirect('inventory');
         }
     }
 }

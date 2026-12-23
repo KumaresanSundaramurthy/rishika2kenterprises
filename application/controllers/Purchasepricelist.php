@@ -23,7 +23,7 @@ class Purchasepricelist extends MY_Controller {
             $this->load->view('purchasepricelist/view', $this->pageData);
         } catch (Exception $e) {
             notifyError('Purchasepricelist::index', $e);
-            redirect('dashboard', 'refresh');
+            redirect('dashboard');
         }
     }
 
@@ -45,7 +45,7 @@ class Purchasepricelist extends MY_Controller {
             $this->load->view('purchasepricelist/detail_view', $this->pageData);
         } catch (Exception $e) {
             notifyError('Purchasepricelist::view', $e);
-            redirect('purchasepricelist', 'refresh');
+            redirect('purchasepricelist');
         }
     }
 

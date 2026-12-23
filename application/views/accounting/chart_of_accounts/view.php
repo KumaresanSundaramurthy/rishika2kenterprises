@@ -57,8 +57,8 @@ $this->load->view('common/header'); ?>
                     <div class="apex-filter-spacer"></div>
                     <a href="javascript:void(0);" class="apex-filter-btn" id="coaRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
                     <button class="btn btn-primary btn-sm" id="btnNewLedger"
-                            data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_account', 'New Account'); ?>">
-                        <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
+                            data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'New Account'; ?>">
+                        <i class="ph ph-plus me-1"></i><?php echo 'New'; ?>
                     </button>
                 </div>
 

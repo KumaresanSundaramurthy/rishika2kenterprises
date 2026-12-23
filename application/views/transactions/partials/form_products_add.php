@@ -12,8 +12,8 @@
 //   $transEditItems            — edit-mode items array; rows pre-rendered server-side so they are
 //                                visible immediately on page paint (JS only registers state, no DOM build)
 $_secTitle  = isset($transProductSectionTitle) ? $transProductSectionTitle : 'Product &amp; Services Details';
-$_notesPh   = isset($transNotesPlaceholder)    ? $transNotesPlaceholder    : t('lbl_notes_placeholder', 'Enter your notes, say thanks, or anything else');
-$_termsPh   = isset($transTermsPlaceholder)    ? $transTermsPlaceholder    : t('lbl_terms_placeholder', 'Enter your business terms & Condition');
+$_notesPh   = isset($transNotesPlaceholder)    ? $transNotesPlaceholder    : 'Enter your notes, say thanks, or anything else';
+$_termsPh   = isset($transTermsPlaceholder)    ? $transTermsPlaceholder    : 'Enter your business terms & Condition';
 $_notesVal  = isset($transNotesContent)        ? htmlspecialchars($transNotesContent) : '';
 $_termsVal  = isset($transTermsContent)        ? htmlspecialchars($transTermsContent) : '';
 $_dropzone    = !empty($transShowDropzone);
@@ -30,7 +30,7 @@ $_showCompliment = !empty($transShowCompliment);
     <div class="d-flex align-items-center gap-2">
         <h5 class="modal-title mb-0"><i class="ph ph-shopping-cart-simple me-1"></i> <?php echo $_secTitle; ?></h5>
         <?php if (!$_hideAddProd): ?>
-        <button type="button" class="trans-add-btn btn btn-outline-primary" id="addTransProduct" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('tooltip_create_product', 'Create Product'); ?>"><i class="ph ph-plus-circle me-1"></i><?php echo t('btn_add_product', 'Product'); ?></button>
+        <button type="button" class="trans-add-btn btn btn-outline-primary" id="addTransProduct" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Create Product'; ?>"><i class="ph ph-plus-circle me-1"></i><?php echo 'Product'; ?></button>
         <?php endif; ?>
     </div>
     <!-- Right: controls -->
@@ -38,13 +38,13 @@ $_showCompliment = !empty($transShowCompliment);
         <?php if (!empty($JwtData->TransSettings->ShowProductDescription)): ?>
         <div class="form-check form-check-inline mb-0">
             <input class="form-check-input" type="checkbox" id="chkShowDesc" checked>
-            <label class="form-check-label small" for="chkShowDesc" style="cursor:pointer;"><?php echo t('lbl_show_desc', 'Show Description'); ?></label>
+            <label class="form-check-label small" for="chkShowDesc" style="cursor:pointer;"><?php echo 'Show Description'; ?></label>
         </div>
         <?php endif; ?>
 <script>window._showProductDescription = <?= !empty($JwtData->TransSettings->ShowProductDescription) ? 'true' : 'false'; ?>;</script>
         <div class="form-check form-check-inline mb-0">
             <input class="form-check-input" type="checkbox" id="chkReverseOrder">
-            <label class="form-check-label small" for="chkReverseOrder" style="cursor:pointer;"><?php echo t('lbl_reverse_order', 'Reverse Order'); ?></label>
+            <label class="form-check-label small" for="chkReverseOrder" style="cursor:pointer;"><?php echo 'Reverse Order'; ?></label>
         </div>
         <button type="button" class="btn btn-sm btn-outline-danger d-none" id="btnClearCart" style="font-size:var(--r2k-text-75);">
             <i class="ph ph-trash me-1"></i>Clear All
@@ -58,7 +58,7 @@ $_showCompliment = !empty($transShowCompliment);
         <div class="d-flex align-items-center gap-2 mb-1">
             <div style="width: 20%;">
                 <select id="prodCategory" name="prodCategory" class="form-select form-select-sm">
-                    <option label="<?php echo t('lbl_select_category', 'Select Category'); ?>"></option>
+                    <option label="<?php echo 'Select Category'; ?>"></option>
                 </select>
             </div>
             <div style="width: 35%;">
@@ -92,7 +92,7 @@ $_showCompliment = !empty($transShowCompliment);
                         <th style="width:30%;">Product Name</th>
                         <th style="width:10%;">Quantity</th>
                         <th style="width:15%;">Unit Price</th>
-                        <th style="width:15%;"><?php echo t('lbl_price_with_tax', 'Price with Tax'); ?> <i class="ph ph-info ms-1 fs-6 text-primary" style="cursor:pointer;" data-bs-toggle="tooltip" title="Click to view tax breakdown" onclick="showTaxDetails()"></i></th>
+                        <th style="width:15%;"><?php echo 'Price with Tax'; ?> <i class="ph ph-info ms-1 fs-6 text-primary" style="cursor:pointer;" data-bs-toggle="tooltip" title="Click to view tax breakdown" onclick="showTaxDetails()"></i></th>
                         <th style="width:15%;">
                             <div class="d-flex align-items-center gap-1 justify-content-center">
                                 <span class="fw-semibold text-nowrap">Discount on</span>
@@ -174,7 +174,7 @@ $_showCompliment = !empty($transShowCompliment);
                                            style="cursor:<?php echo $preCompLocked ? 'not-allowed' : 'pointer'; ?>;margin-top:0;width:0.85rem;height:0.85rem;"/>
                                     <i class="ph ph-question compliment-tip"
                                        data-bs-toggle="tooltip" data-bs-placement="top"
-                                       title="<?php echo $preCompLocked ? t('tooltip_compliment_locked', 'Compliment locked (from invoice)') : t('tooltip_compliment', 'Compliment'); ?>"
+                                       title="<?php echo $preCompLocked ? 'Compliment locked (from invoice)' : 'Compliment'; ?>"
                                        style="font-size:1rem;color:#adb5bd;cursor:default;"></i>
                                     <?php if ($preCompLocked): ?><i class="ph ph-lock-simple" style="font-size:var(--r2k-text-70);color:#adb5bd;"></i><?php endif; ?>
                                 </label>
@@ -224,7 +224,7 @@ $_showCompliment = !empty($transShowCompliment);
                                 <?php elseif ($preBrandUID > 0): ?>
                                 <div class="mt-1"><span class="brand-chip selected" data-id="<?php echo $prePid; ?>"><i class="ph ph-tag me-1"></i><?php echo $preBrandName; ?></span></div>
                                 <?php else: ?>
-                                <div class="mt-1"><span class="variant-chip empty" data-id="<?php echo $prePid; ?>"><i class="ph ph-stack me-1"></i><?php echo t('lbl_select_variant', 'Select Variant'); ?></span></div>
+                                <div class="mt-1"><span class="variant-chip empty" data-id="<?php echo $prePid; ?>"><i class="ph ph-stack me-1"></i><?php echo 'Select Variant'; ?></span></div>
                                 <?php endif; ?>
                             <?php endif; ?>
                         </td>
@@ -301,7 +301,7 @@ $_showCompliment = !empty($transShowCompliment);
             <div class="row mt-1 m-1 p-2">
                 <div class="d-flex align-items-center justify-content-between px-1">
                     <div class="col-md-4">
-                        <label for="globalDiscount" class="form-label fw-semibold mb-0"><?php echo t('lbl_apply_discount', 'Apply Discount (%) to all items in the cart'); ?></label>
+                        <label for="globalDiscount" class="form-label fw-semibold mb-0"><?php echo 'Apply Discount (%) to all items in the cart'; ?></label>
                         <div class="input-group input-group-merge input-group-sm mt-1 w-50">
                             <input type="text" inputmode="decimal" class="form-control form-control-sm" name="globalDiscount" id="globalDiscount" min="0" step="0.01" max="50" placeholder="Discount (%)" onkeydown="return handleDotOnly(event)" oninput="this.value=this.value.slice(0,this.maxLength); validatePriceInput(this, 18, 8)" maxLength="28" pattern="^\d{1,18}(\.\d{0,8})?$" onpaste="handlePricePaste(event, 18, 8)" ondrop="handlePriceDrop(event, 18, 8)" value="0" />
                             <button class="btn btn-sm btn-outline-danger" type="button" id="clearGlobalDiscount"><i class="ph ph-x"></i></button>
@@ -321,12 +321,12 @@ $_showCompliment = !empty($transShowCompliment);
 
     <div class="col-md-6">
         <div class="mb-2">
-            <label for="transNotes" class="form-label small fw-semibold"><?php echo t('lbl_notes', 'Notes'); ?></label>
+            <label for="transNotes" class="form-label small fw-semibold"><?php echo 'Notes'; ?></label>
             <textarea class="form-control" name="transNotes" id="transNotes" rows="2" placeholder="<?php echo $_notesPh; ?>"><?php echo $_notesVal; ?></textarea>
         </div>
         <?php if (empty($transHideTerms)): ?>
         <div class="mb-2">
-            <label for="transTermsCond" class="form-label small fw-semibold"><?php echo t('lbl_terms', 'Terms & Conditions'); ?></label>
+            <label for="transTermsCond" class="form-label small fw-semibold"><?php echo 'Terms & Conditions'; ?></label>
             <textarea class="form-control" name="transTermsCond" id="transTermsCond" rows="2" placeholder="<?php echo $_termsPh; ?>"><?php echo $_termsVal; ?></textarea>
         </div>
         <?php endif; ?>

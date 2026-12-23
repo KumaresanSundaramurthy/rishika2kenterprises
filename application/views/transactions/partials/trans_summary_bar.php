@@ -103,8 +103,8 @@ $_bShowPrintBtn = ($_bShowPrint === 'create_only') ? !$_bIsEdit : (!$_bIsEdit ||
         <?php if (!$_bIsEdit || $_bIsDraft): ?>
         <button type="button" class="btn btn-sm btn-outline-secondary" id="<?php echo $_bDraftId; ?>"
                 data-bs-toggle="tooltip" data-bs-placement="top"
-                title="<?php echo t('tooltip_save_draft', 'Save and continue editing later'); ?>">
-            <i class="ph-floppy-disk me-1"></i><?php echo t('btn_save_draft', 'Save as Draft'); ?>
+                title="<?php echo 'Save and continue editing later'; ?>">
+            <i class="ph-floppy-disk me-1"></i><?php echo 'Save as Draft'; ?>
         </button>
         <?php endif; ?>
 
@@ -113,30 +113,30 @@ $_bShowPrintBtn = ($_bShowPrint === 'create_only') ? !$_bIsEdit : (!$_bIsEdit ||
         <div class="btn-group">
             <button type="button" class="btn btn-sm btn-outline-primary dropdown-toggle r2k-save-print-toggle"
                     data-bs-toggle="dropdown" aria-expanded="false">
-                <i class="ph-printer me-1"></i><?php echo t('btn_save_print', 'Save &amp; Print'); ?>
+                <i class="ph-printer me-1"></i><?php echo 'Save &amp; Print'; ?>
             </button>
             <ul class="dropdown-menu dropdown-menu-end shadow dropup" style="min-width:175px;font-size:var(--r2k-text-82);">
-                <li><button type="button" class="dropdown-item py-1" <?php echo $_bAction; ?>="save_a4"><i class="ph-file text-primary me-2"></i><?php echo t('btn_save_a4', 'Save & Print A4'); ?></button></li>
-                <li><button type="button" class="dropdown-item py-1" <?php echo $_bAction; ?>="save_a5"><i class="ph-file text-info me-2"></i><?php echo t('btn_save_a5', 'Save & Print A5'); ?></button></li>
-                <li><button type="button" class="dropdown-item py-1" <?php echo $_bAction; ?>="save_thermal"><i class="ph-receipt text-success me-2"></i><?php echo t('btn_save_thermal', 'Save & Print Thermal'); ?></button></li>
+                <li><button type="button" class="dropdown-item py-1" <?php echo $_bAction; ?>="save_a4"><i class="ph-file text-primary me-2"></i><?php echo 'Save & Print A4'; ?></button></li>
+                <li><button type="button" class="dropdown-item py-1" <?php echo $_bAction; ?>="save_a5"><i class="ph-file text-info me-2"></i><?php echo 'Save & Print A5'; ?></button></li>
+                <li><button type="button" class="dropdown-item py-1" <?php echo $_bAction; ?>="save_thermal"><i class="ph-receipt text-success me-2"></i><?php echo 'Save & Print Thermal'; ?></button></li>
             </ul>
         </div>
         <?php endif; ?>
         <button type="button" class="btn btn-sm btn-primary px-3" id="<?php echo $_bSaveId; ?>"
-                <?php if ($_bSticky): ?>data-bs-toggle="tooltip" data-bs-placement="top" title="<?php echo t('tooltip_save', 'Save transaction'); ?>"<?php endif; ?>>
+                <?php if ($_bSticky): ?>data-bs-toggle="tooltip" data-bs-placement="top" title="<?php echo 'Save transaction'; ?>"<?php endif; ?>>
             <i class="ph-check me-1"></i>Save
         </button>
 
         <?php elseif ($_bBtnLayout === 'save_only'): ?>
         <button type="button" class="btn btn-sm btn-primary px-3" id="<?php echo $_bSaveId; ?>"
-                data-bs-toggle="tooltip" data-bs-placement="top" title="<?php echo t('tooltip_save', 'Save transaction'); ?>">
+                data-bs-toggle="tooltip" data-bs-placement="top" title="<?php echo 'Save transaction'; ?>">
             <i class="ph-check me-1"></i>Save
         </button>
 
         <?php else: /* split layout */ ?>
         <div class="btn-group">
             <button type="button" class="btn btn-sm btn-primary px-3" id="<?php echo $_bSaveId; ?>"
-                    <?php if ($_bSticky): ?>data-bs-toggle="tooltip" data-bs-placement="top" title="<?php echo t('tooltip_save', 'Save transaction'); ?>"<?php endif; ?>>
+                    <?php if ($_bSticky): ?>data-bs-toggle="tooltip" data-bs-placement="top" title="<?php echo 'Save transaction'; ?>"<?php endif; ?>>
                 <i class="ph-check me-1"></i>Save
             </button>
             <?php if ($_bShowPrintBtn): ?>
@@ -146,9 +146,9 @@ $_bShowPrintBtn = ($_bShowPrint === 'create_only') ? !$_bIsEdit : (!$_bIsEdit ||
             </button>
             <ul class="dropdown-menu dropdown-menu-end shadow dropup<?php echo $_bDcCls ? ' dc-save-menu' : ''; ?>"<?php if (!$_bDcCls): ?> style="min-width:195px;font-size:var(--r2k-text-82);"<?php endif; ?>>
                 <li><span class="dropdown-header py-1"<?php if (!$_bDcCls): ?> style="font-size:var(--r2k-text-65);letter-spacing:.4px;"<?php endif; ?>>SAVE &amp; PRINT</span></li>
-                <li><button type="button" class="dropdown-item py-1" <?php echo $_bAction; ?>="save_a4"><i class="ph-file text-primary me-2"></i><?php echo t('btn_save_a4', 'Save & Print A4'); ?></button></li>
-                <li><button type="button" class="dropdown-item py-1" <?php echo $_bAction; ?>="save_a5"><i class="ph-file text-info me-2"></i><?php echo t('btn_save_a5', 'Save & Print A5'); ?></button></li>
-                <li><button type="button" class="dropdown-item py-1" <?php echo $_bAction; ?>="save_thermal"><i class="ph-receipt text-success me-2"></i><?php echo t('btn_save_thermal', 'Save & Print Thermal'); ?></button></li>
+                <li><button type="button" class="dropdown-item py-1" <?php echo $_bAction; ?>="save_a4"><i class="ph-file text-primary me-2"></i><?php echo 'Save & Print A4'; ?></button></li>
+                <li><button type="button" class="dropdown-item py-1" <?php echo $_bAction; ?>="save_a5"><i class="ph-file text-info me-2"></i><?php echo 'Save & Print A5'; ?></button></li>
+                <li><button type="button" class="dropdown-item py-1" <?php echo $_bAction; ?>="save_thermal"><i class="ph-receipt text-success me-2"></i><?php echo 'Save & Print Thermal'; ?></button></li>
             </ul>
             <?php endif; ?>
         </div>

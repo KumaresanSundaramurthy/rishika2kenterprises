@@ -53,12 +53,12 @@ $this->load->view('common/transactions/header'); ?>
                             <div class="apex-filter-spacer"></div>
 
                             <!-- Fixed right: actions -->
-                            <a href="javascript:void(0);" class="apex-filter-btn pageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('page_refresh', 'Page Refresh'); ?>"><i class="ph ph-arrows-clockwise"></i></a>
+                            <a href="javascript:void(0);" class="apex-filter-btn pageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Page Refresh'; ?>"><i class="ph ph-arrows-clockwise"></i></a>
                             <?php if (($RoleModuleActions['delete'] ?? 1) != 0): ?>
                             <div class="btn-group d-none" id="ActionsDD-Div">
                                 <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-sliders"></i></button>
                                 <ul class="dropdown-menu dropdown-menu-end r2k-export-menu r2k-actions-menu">
-                                    <li class="d-none" id="DeleteOption"><a class="dropdown-item text-danger" href="javascript:void(0);" id="btnDelete"><i class="ph ph-trash me-2"></i><?php echo t('delete', 'Delete'); ?></a></li>
+                                    <li class="d-none" id="DeleteOption"><a class="dropdown-item text-danger" href="javascript:void(0);" id="btnDelete"><i class="ph ph-trash me-2"></i><?php echo 'Delete'; ?></a></li>
                                 </ul>
                             </div>
                             <?php endif; ?>
@@ -67,7 +67,7 @@ $this->load->view('common/transactions/header'); ?>
                             <?php endif; ?>
                             <a href="<?= site_url('invoices/pos-billing') ?>" class="btn btn-sm btn-outline-primary flex-shrink-0" data-bs-toggle="tooltip" data-bs-placement="bottom" title="POS Billing — fast counter mode"><i class="ph ph-barcode me-1"></i>POS</a>
                             <?php if (($RoleModuleActions['create'] ?? 1) != 0): ?>
-                            <a href="<?= site_url('invoices/create') ?>" class="btn btn-sm btn-primary flex-shrink-0" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_invoice', 'Create Invoice'); ?>"><i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
+                            <a href="<?= site_url('invoices/create') ?>" class="btn btn-sm btn-primary flex-shrink-0" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Create Invoice'; ?>"><i class="ph ph-plus me-1"></i><?php echo 'New'; ?></a>
                             <?php endif; ?>
                         </div>
 
@@ -290,7 +290,6 @@ $this->load->view('common/transactions/header'); ?>
 <script src="/js/core/col_filter.js"></script>
 <script src="/js/common/pagecheckbox.js"></script>
 <script src="/js/core/pagination.js"></script>
-<script src="/js/core/time_ago.js"></script>
 <script src="/js/transactions/invoices.js"></script>
 <?php $this->load->view('common/partials/send_reminder_modal'); ?>
 <script src="<?php echo _assetV('/js/core/send_reminder.js'); ?>"></script>

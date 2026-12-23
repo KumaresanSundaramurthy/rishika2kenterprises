@@ -40,7 +40,7 @@ class Users extends MY_Controller {
 
         } catch (Throwable $e) {
             notifyError('Users::index', $e);
-            redirect('dashboard', 'refresh');
+            redirect('dashboard');
         }
     }
 

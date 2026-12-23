@@ -142,7 +142,7 @@ if ($isEdit) {
                                 <!-- Return Date -->
                                 <div class="col-auto" style="min-width:160px;">
                                     <label for="transDate" class="trans-field-label">
-                                        <?php echo t('lbl_return_date', 'Return Date'); ?> <span class="text-danger">*</span>
+                                        <?php echo 'Return Date'; ?> <span class="text-danger">*</span>
                                     </label>
                                     <?php $_fmt = $JwtData->GenSettings->FormDateFormat ?? 'd-m-Y'; ?>
                                     <?php if ($isEdit && !$isDraftEdit): ?>
@@ -164,7 +164,7 @@ if ($isEdit) {
 
                                 <!-- Reference -->
                                 <div class="col">
-                                    <label for="referenceDetails" class="trans-field-label"><?php echo t('lbl_reference_bill', 'Reference / Bill No.'); ?></label>
+                                    <label for="referenceDetails" class="trans-field-label"><?php echo 'Reference / Bill No.'; ?></label>
                                     <input type="text" id="referenceDetails" name="referenceDetails" class="form-control form-control-sm"
                                         placeholder="e.g. INV-2025-0042, PO No..."
                                         maxlength="100"

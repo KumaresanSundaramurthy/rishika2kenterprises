@@ -18,21 +18,21 @@ $badge = $statusColors[$p->PayrollStatus ?? 'Draft'] ?? 'secondary';
 
           <div class="d-flex justify-content-end mb-3 gap-2">
             <?php if (($p->PayrollStatus ?? '') === 'Processed'): ?>
-            <button class="btn btn-sm btn-success" id="btnMarkPaid" data-uid="<?php echo (int)$p->PayrollUID; ?>"><i class="ph ph-check-circle me-1"></i><?php echo t('btn_mark_paid', 'Mark as Paid'); ?></button>
+            <button class="btn btn-sm btn-success" id="btnMarkPaid" data-uid="<?php echo (int)$p->PayrollUID; ?>"><i class="ph ph-check-circle me-1"></i><?php echo 'Mark as Paid'; ?></button>
             <?php endif; ?>
-            <a href="<?= site_url('payroll') ?>" class="btn btn-sm btn-outline-secondary"><i class="ph ph-arrow-left me-1"></i><?php echo t('btn_back', 'Back'); ?></a>
+            <a href="<?= site_url('payroll') ?>" class="btn btn-sm btn-outline-secondary"><i class="ph ph-arrow-left me-1"></i><?php echo 'Back'; ?></a>
           </div>
 
           <!-- Header info -->
           <div class="card mb-3">
             <div class="card-body">
               <div class="row g-2" style="font-size:.875rem;">
-                <div class="col-md-3"><div class="text-muted"><?php echo t('lbl_period', 'Period'); ?></div><div class="fw-semibold"><?php echo $period; ?></div></div>
-                <div class="col-md-2"><div class="text-muted"><?php echo t('col_status', 'Status'); ?></div><span class="badge bg-label-<?php echo $badge; ?>"><?php echo $p->PayrollStatus ?? '—'; ?></span></div>
-                <div class="col-md-2"><div class="text-muted"><?php echo t('lbl_employees', 'Employees'); ?></div><div class="fw-semibold"><?php echo count($lines); ?></div></div>
-                <div class="col-md-2"><div class="text-muted"><?php echo t('lbl_gross', 'Gross'); ?></div><div class="fw-semibold"><?php echo $cur . ' ' . smartDecimal((float)($p->TotalGross ?? 0)); ?></div></div>
-                <div class="col-md-2"><div class="text-muted"><?php echo t('lbl_net_payable', 'Net Payable'); ?></div><div class="fw-semibold text-success"><?php echo $cur . ' ' . smartDecimal((float)($p->TotalNetPayable ?? 0)); ?></div></div>
-                <?php if (!empty($p->Notes)): ?><div class="col-12"><div class="text-muted"><?php echo t('lbl_notes', 'Notes'); ?></div><div><?php echo htmlspecialchars($p->Notes); ?></div></div><?php endif; ?>
+                <div class="col-md-3"><div class="text-muted"><?php echo 'Period'; ?></div><div class="fw-semibold"><?php echo $period; ?></div></div>
+                <div class="col-md-2"><div class="text-muted"><?php echo 'Status'; ?></div><span class="badge bg-label-<?php echo $badge; ?>"><?php echo $p->PayrollStatus ?? '—'; ?></span></div>
+                <div class="col-md-2"><div class="text-muted"><?php echo 'Employees'; ?></div><div class="fw-semibold"><?php echo count($lines); ?></div></div>
+                <div class="col-md-2"><div class="text-muted"><?php echo 'Gross'; ?></div><div class="fw-semibold"><?php echo $cur . ' ' . smartDecimal((float)($p->TotalGross ?? 0)); ?></div></div>
+                <div class="col-md-2"><div class="text-muted"><?php echo 'Net Payable'; ?></div><div class="fw-semibold text-success"><?php echo $cur . ' ' . smartDecimal((float)($p->TotalNetPayable ?? 0)); ?></div></div>
+                <?php if (!empty($p->Notes)): ?><div class="col-12"><div class="text-muted"><?php echo 'Notes'; ?></div><div><?php echo htmlspecialchars($p->Notes); ?></div></div><?php endif; ?>
               </div>
             </div>
           </div>
@@ -40,13 +40,13 @@ $badge = $statusColors[$p->PayrollStatus ?? 'Draft'] ?? 'secondary';
           <!-- Lines table -->
           <div class="card">
             <div class="card-header d-flex justify-content-between align-items-center">
-              <h6 class="mb-0"><?php echo t('col_employee_breakdown', 'Employee Breakdown'); ?></h6>
-              <a href="<?= site_url('payslips') ?>?payroll=<?php echo (int)$p->PayrollUID; ?>" class="btn btn-sm btn-outline-primary"><i class="ph ph-file me-1"></i><?php echo t('btn_view_payslips', 'View Payslips'); ?></a>
+              <h6 class="mb-0"><?php echo 'Employee Breakdown'; ?></h6>
+              <a href="<?= site_url('payslips') ?>?payroll=<?php echo (int)$p->PayrollUID; ?>" class="btn btn-sm btn-outline-primary"><i class="ph ph-file me-1"></i><?php echo 'View Payslips'; ?></a>
             </div>
             <div class="table-responsive">
               <table class="table trans-table mb-0" style="font-size:.83rem;">
                 <thead class="r2k-thead">
-                  <tr><th><?php echo t('col_sno', '#'); ?></th><th><?php echo t('col_employee_name', 'Employee'); ?></th><th><?php echo t('col_type', 'Type'); ?></th><th><?php echo t('att_present', 'Present'); ?></th><th><?php echo t('att_absent', 'Absent'); ?></th><th><?php echo t('lbl_gross', 'Gross'); ?></th><th><?php echo t('col_advance_rec', 'Adv. Rec.'); ?></th><th><?php echo t('col_deductions', 'Deductions'); ?></th><th class="text-success"><?php echo t('lbl_net_payable', 'Net'); ?></th><th><?php echo t('col_payslip', 'Payslip'); ?></th></tr>
+                  <tr><th><?php echo '#'; ?></th><th><?php echo 'Employee'; ?></th><th><?php echo 'Type'; ?></th><th><?php echo 'Present'; ?></th><th><?php echo 'Absent'; ?></th><th><?php echo 'Gross'; ?></th><th><?php echo 'Adv. Rec.'; ?></th><th><?php echo 'Deductions'; ?></th><th class="text-success"><?php echo 'Net'; ?></th><th><?php echo 'Payslip'; ?></th></tr>
                 </thead>
                 <tbody class="r2k-tbody">
                   <?php if (!empty($lines)): $sn = 0; foreach ($lines as $ln): $sn++; ?>
@@ -64,12 +64,12 @@ $badge = $statusColors[$p->PayrollStatus ?? 'Draft'] ?? 'secondary';
                     <td class="text-danger"><?php echo $cur . ' ' . smartDecimal((float)($ln->TotalDeductions ?? 0)); ?></td>
                     <td class="text-success fw-semibold"><?php echo $cur . ' ' . smartDecimal((float)($ln->NetPayable ?? 0)); ?></td>
                     <td>
-                      <a href="<?= site_url('payslips/view/') ?><?php echo (int)$ln->PayrollLineUID; ?>" class="btn btn-icon btn-sm text-primary" title="<?php echo t('btn_view_detail', 'View Payslip'); ?>"><i class="ph ph-file"></i></a>
-                      <a href="<?= site_url('payslips/print/') ?><?php echo (int)$ln->PayrollLineUID; ?>" class="btn btn-icon btn-sm text-secondary" title="<?php echo t('btn_print', 'Print'); ?>" target="_blank"><i class="ph ph-printer"></i></a>
+                      <a href="<?= site_url('payslips/view/') ?><?php echo (int)$ln->PayrollLineUID; ?>" class="btn btn-icon btn-sm text-primary" title="<?php echo 'View Payslip'; ?>"><i class="ph ph-file"></i></a>
+                      <a href="<?= site_url('payslips/print/') ?><?php echo (int)$ln->PayrollLineUID; ?>" class="btn btn-icon btn-sm text-secondary" title="<?php echo 'Print'; ?>" target="_blank"><i class="ph ph-printer"></i></a>
                     </td>
                   </tr>
                   <?php endforeach; else: ?>
-                  <tr><td colspan="10" class="text-center text-muted py-4"><?php echo t('empty_payroll_lines', 'No payroll lines found.'); ?></td></tr>
+                  <tr><td colspan="10" class="text-center text-muted py-4"><?php echo 'No payroll lines found.'; ?></td></tr>
                   <?php endif; ?>
                 </tbody>
               </table>

@@ -128,11 +128,6 @@ function _quotEsc(s) {
     return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
-/**
- * @param {string} dt
- * @returns {string}
- */
-function _quotTimeAgo(dt) { return timeAgo(dt); }
 
 /**
  * Build HTML rows from services Data array.
@@ -210,8 +205,7 @@ function _buildQuotHtml(rows, offset) {
         /* ── Dates ── */
         var transDateFmt   = r.TransDate    ? formatDateDisplay(r.TransDate)    : '';
         var validityFmt    = r.ValidityDate ? formatDateDisplay(r.ValidityDate) : '';
-        var updatedDateFmt = r.UpdatedOn    ? formatDateDisplay(r.UpdatedOn.substring(0, 10)) : '';
-        var updatedAgo     = _quotTimeAgo(r.UpdatedOn);
+        var upd = r2kFormatDateTime(r.UpdatedOn || '');
         var updatedBy      = r.UpdatedBy || '—';
         var createdBy      = r.CreatedBy || '';
 
@@ -333,8 +327,8 @@ function _buildQuotHtml(rows, offset) {
         html += '</td>';
 
         /* Last Updated */
-        html += '<td><div class="r2k-col-date">' + _quotEsc(updatedDateFmt) + '</div>';
-        if (updatedAgo) { html += '<div class="r2k-col-date-ago">' + _quotEsc(updatedAgo) + '</div>'; }
+        html += '<td><div class="r2k-col-date">' + _quotEsc(upd.formatted) + '</div>';
+        if (upd.ago) { html += '<div class="r2k-col-date-ago">' + _quotEsc(upd.ago) + '</div>'; }
         html += '<div class="text-muted r2k-col-date-by">by ' + _quotEsc(updatedBy) + '</div></td>';
 
         /* Actions */

@@ -100,7 +100,7 @@ $editPrefixSeg    = $_prefix['seg'];
                                     <?php else: ?>
                                         <div class="d-flex align-items-center justify-content-between mb-2">
                                             <label for="vendorSearch" class="trans-field-label mb-0">Vendor <span class="text-danger">*</span></label>
-                                            <button type="button" id="addTransVendor" class="trans-add-btn btn btn-outline-primary btn-sm" style="font-size:var(--r2k-text-sm);white-space:nowrap;" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('tooltip_create_vendor', 'Create Vendor'); ?>"><i class="ph ph-plus-circle me-1"></i><?php echo t('btn_add_vendor', 'Add Vendor'); ?></button>
+                                            <button type="button" id="addTransVendor" class="trans-add-btn btn btn-outline-primary btn-sm" style="font-size:var(--r2k-text-sm);white-space:nowrap;" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Create Vendor'; ?>"><i class="ph ph-plus-circle me-1"></i><?php echo 'Add Vendor'; ?></button>
                                         </div>
                                         <select id="vendorSearch" name="vendorSearch" class="form-select form-select-sm"></select>
                                     <?php endif; ?>
@@ -108,7 +108,7 @@ $editPrefixSeg    = $_prefix['seg'];
 
                                 <!-- PO Date -->
                                 <div class="col-auto" style="min-width:160px;">
-                                    <label for="transDate" class="trans-field-label"><?php echo t('lbl_po_date', 'PO Date'); ?> <span class="text-danger">*</span></label>
+                                    <label for="transDate" class="trans-field-label"><?php echo 'PO Date'; ?> <span class="text-danger">*</span></label>
                                     <div class="input-group input-group-sm input-group-merge">
                                         <span class="input-group-text bg-white"><i class="icon-base ph ph-calendar"></i></span>
                                         <?php $_fmt = $JwtData->GenSettings->FormDateFormat ?? 'd-m-Y'; ?>
@@ -121,7 +121,7 @@ $editPrefixSeg    = $_prefix['seg'];
 
                                 <!-- Expected Delivery Date -->
                                 <div class="col-auto" style="min-width:160px;">
-                                    <label for="expectedDate" class="trans-field-label"><?php echo t('lbl_expected_delivery_date', 'Expected Delivery Date'); ?></label>
+                                    <label for="expectedDate" class="trans-field-label"><?php echo 'Expected Delivery Date'; ?></label>
                                     <div class="input-group input-group-sm input-group-merge">
                                         <span class="input-group-text bg-white"><i class="icon-base ph ph-calendar"></i></span>
                                         <input type="text" class="form-control form-control-sm bg-white" id="expectedDate_disp" readonly="readonly"
@@ -132,7 +132,7 @@ $editPrefixSeg    = $_prefix['seg'];
 
                                 <!-- Reference — takes remaining width -->
                                 <div class="col">
-                                    <label for="referenceDetails" class="trans-field-label"><?php echo t('lbl_reference', 'Reference'); ?></label>
+                                    <label for="referenceDetails" class="trans-field-label"><?php echo 'Reference'; ?></label>
                                     <input type="text" id="referenceDetails" name="referenceDetails" class="form-control form-control-sm"
                                         placeholder="Ref No, Order No..."
                                         maxlength="100"

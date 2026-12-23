@@ -49,23 +49,23 @@ class Purchasereturns extends MY_Controller {
             $this->load->view('transactions/purchasereturns/forms/form', $this->pageData);
 
         } catch (ValidationException $e) {
-            redirect('purchasereturns', 'refresh');
+            redirect('purchasereturns');
         } catch (Exception $e) {
             notifyError('Purchasereturns::create', $e);
-            redirect('purchasereturns', 'refresh');
+            redirect('purchasereturns');
         }
     }
 
     public function edit(int $transUID = 0): void {
         try {
-            if ($transUID <= 0) { redirect('purchasereturns', 'refresh'); return; }
+            if ($transUID <= 0) { redirect('purchasereturns'); return; }
 
             $this->pageData['JwtData']->ModuleUID = $this->pageModuleUID;
             $orgUID   = (int)$this->pageData['JwtData']->Org->OrgUID;
             $url      = 'api/purchasereturns/getFormData?orgId=' . $orgUID . '&TransUID=' . $transUID . '&langCode=' . $this->_uiLang();
             $formResp = services_get($url, withJwt: true);
             if (!$formResp || !empty($formResp->Error) || empty($formResp->PRData)) {
-                redirect('purchasereturns', 'refresh'); return;
+                redirect('purchasereturns'); return;
             }
 
             $this->pageData['PRData']             = $formResp->PRData;
@@ -86,10 +86,10 @@ class Purchasereturns extends MY_Controller {
             $this->load->view('transactions/purchasereturns/forms/form', $this->pageData);
 
         } catch (ValidationException $e) {
-            redirect('purchasereturns', 'refresh');
+            redirect('purchasereturns');
         } catch (Exception $e) {
             notifyError('Purchasereturns::edit', $e);
-            redirect('purchasereturns', 'refresh');
+            redirect('purchasereturns');
         }
     }
 

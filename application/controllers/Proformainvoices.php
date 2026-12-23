@@ -50,21 +50,21 @@ class Proformainvoices extends MY_Controller {
 
         } catch (Exception $e) {
             notifyError('Proformainvoices::create', $e);
-            redirect('proforma', 'refresh');
+            redirect('proformainvoices');
         }
     }
 
     //── Edit form ────────────────────────────────────────────────
     public function edit(int $transUID = 0): void {
         try {
-            if ($transUID <= 0) { redirect('proforma', 'refresh'); return; }
+            if ($transUID <= 0) { redirect('proformainvoices'); return; }
 
             $this->pageData['JwtData']->ModuleUID = $this->pageModuleUID;
             $orgUID   = (int)$this->pageData['JwtData']->Org->OrgUID;
             $url      = 'api/proforma/getFormData?orgId=' . $orgUID . '&TransUID=' . $transUID . '&langCode=' . $this->_uiLang();
             $formResp = services_get($url, withJwt: true);
             if (!$formResp || !empty($formResp->Error) || empty($formResp->PFData)) {
-                redirect('proforma', 'refresh'); return;
+                redirect('proformainvoices'); return;
             }
 
             $this->pageData['PFData']             = $formResp->PFData;
@@ -85,7 +85,7 @@ class Proformainvoices extends MY_Controller {
 
         } catch (Exception $e) {
             notifyError('Proformainvoices::edit', $e);
-            redirect('proforma', 'refresh');
+            redirect('proformainvoices');
         }
     }
 

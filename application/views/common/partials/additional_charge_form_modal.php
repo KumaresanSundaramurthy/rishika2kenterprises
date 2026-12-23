@@ -27,9 +27,9 @@ defined('BASEPATH') or exit('No direct script access allowed');
                             </div>
                         </div>
                         <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
-                            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal"><?php echo t('cancel', 'Cancel'); ?></button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal"><?php echo 'Cancel'; ?></button>
                             <button type="button" class="btn btn-primary btn-sm" id="saveAdditionalChargeBtn">
-                                <i class="ph ph-floppy-disk me-1"></i><?php echo t('save_charge', 'Save Charge'); ?>
+                                <i class="ph ph-floppy-disk me-1"></i><?php echo 'Save Charge'; ?>
                             </button>
                         </div>
                     </div>

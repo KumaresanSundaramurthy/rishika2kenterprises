@@ -80,10 +80,10 @@ class Invoices extends MY_Controller {
             $this->load->view('transactions/invoices/forms/form', $this->pageData);
 
         } catch (ValidationException $e) {
-            redirect('invoices', 'refresh');
+            redirect('invoices');
         } catch (Exception $e) {
             notifyError('Invoices::create', $e);
-            redirect('invoices', 'refresh');
+            redirect('invoices');
         }
     }
 
@@ -130,10 +130,10 @@ class Invoices extends MY_Controller {
             $this->load->view('transactions/invoices/pos', $this->pageData);
 
         } catch (ValidationException $e) {
-            redirect('invoices', 'refresh');
+            redirect('invoices');
         } catch (Exception $e) {
             notifyError('Invoices::pos', $e);
-            redirect('invoices', 'refresh');
+            redirect('invoices');
         }
     }
 
@@ -172,10 +172,10 @@ class Invoices extends MY_Controller {
             $this->load->view('transactions/invoices/forms/form', $this->pageData);
 
         } catch (ValidationException $e) {
-            redirect('invoices', 'refresh');
+            redirect('invoices');
         } catch (Exception $e) {
             notifyError('Invoices::edit', $e);
-            redirect('invoices', 'refresh');
+            redirect('invoices');
         }
     }
 

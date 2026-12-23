@@ -28,7 +28,7 @@
                                 <div class="msg-tpl-channel-topbar">
                                     <h6 class="msg-tpl-channel-title mb-0" id="MsgTplChannelTitle">&mdash;</h6>
                                     <button class="btn btn-primary btn-sm px-3" id="btnAddMsgTemplate">
-                                        <i class="ph ph-plus me-1"></i><?php echo t('btn_add_template', 'Add Template'); ?>
+                                        <i class="ph ph-plus me-1"></i><?php echo 'Add Template'; ?>
                                     </button>
                                 </div>
                                 <div class="msg-tpl-channel-body" id="MsgTplChannelArea">
@@ -65,10 +65,10 @@
                             </div>
                             <div class="d-flex align-items-center gap-2">
                                 <button type="button" class="btn btn-sm btn-primary" id="btnSaveMsgTemplate">
-                                    <i class="ph ph-floppy-disk me-1"></i><?php echo t('btn_save', 'Save'); ?>
+                                    <i class="ph ph-floppy-disk me-1"></i><?php echo 'Save'; ?>
                                 </button>
                                 <button type="button" class="btn btn-sm btn-outline-danger" data-bs-dismiss="modal">
-                                    <i class="ph ph-x me-1"></i><?php echo t('close', 'Close'); ?>
+                                    <i class="ph ph-x me-1"></i><?php echo 'Close'; ?>
                                 </button>
                             </div>
                         </div>
@@ -188,7 +188,7 @@
                                 <h5 class="modal-title mb-0" id="msgTplPreviewTitle">Template Preview</h5>
                             </div>
                             <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">
-                                <i class="ph ph-x me-1"></i><?php echo t('close', 'Close'); ?>
+                                <i class="ph ph-x me-1"></i><?php echo 'Close'; ?>
                             </button>
                         </div>
                         <div class="modal-body p-0" id="msgTplPreviewBody"></div>

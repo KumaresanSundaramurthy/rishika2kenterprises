@@ -136,7 +136,7 @@ $d       = $FormData; // shorthand, null for add
             <div class="mb-3 col-md-4">
                 <label for="CM_GroupUID" class="form-label">Customer Group
                     <a href="javascript:void(0);" class="btn btn-sm btn-outline-primary px-2 py-0 ms-1"
-                       data-bs-toggle="tooltip" data-bs-placement="right" title="<?php echo t('create_customer_group', 'Create Customer Group'); ?>"
+                       data-bs-toggle="tooltip" data-bs-placement="right" title="<?php echo 'Create Customer Group'; ?>"
                        onclick="CustomerGroupForm.open('add', null, { hideMembers: true, onSaveSuccess: function(r){ if (typeof CustomerForm !== 'undefined' && CustomerForm.clearGroupsCache) CustomerForm.clearGroupsCache(); if(r.GroupUID){ var opt = new Option(r.GroupName || r.GroupUID, r.GroupUID, true, true); $('#CM_GroupUID').append(opt).trigger('change'); } } })">+ New</a>
                 </label>
                 <select id="CM_GroupUID" name="GroupUID" class="form-select">
@@ -204,7 +204,7 @@ $d       = $FormData; // shorthand, null for add
             <h5 class="modal-title mb-0">
                 Bank Details
                 <a href="javascript:void(0)" class="btn btn-sm btn-outline-warning ms-1" id="addBankDetails" data-divid="appendBankDetails"
-                   data-bs-toggle="tooltip" data-bs-placement="right" title="<?php echo t('btn_add_bank', 'Add Bank Account'); ?>">
+                   data-bs-toggle="tooltip" data-bs-placement="right" title="<?php echo 'Add Bank Account'; ?>">
                     <i class="ph ph-plus-circle me-1"></i> Bank Accounts
                 </a>
             </h5>
@@ -263,7 +263,7 @@ $d       = $FormData; // shorthand, null for add
                     <div class="d-flex align-items-center gap-2">
                         <span class="fw-semibold small text-muted text-uppercase">Billing Address</span>
                         <a href="javascript:void(0)" class="btn btn-sm btn-outline-warning" id="addBillingAddress" data-divid="appendBillingAddress"
-                           data-bs-toggle="tooltip" data-bs-placement="right" title="<?php echo t('add_billing_addr', 'Add Billing Address'); ?>">
+                           data-bs-toggle="tooltip" data-bs-placement="right" title="<?php echo 'Add Billing Address'; ?>">
                             <i class="ph ph-plus-circle"></i>
                         </a>
                     </div>
@@ -283,7 +283,7 @@ $d       = $FormData; // shorthand, null for add
                     <div class="d-flex align-items-center gap-2">
                         <span class="fw-semibold small text-muted text-uppercase">Shipping Address</span>
                         <a href="javascript:void(0)" class="btn btn-sm btn-outline-warning" id="addShippingAddress" data-divid="appendShippingAddress"
-                           data-bs-toggle="tooltip" data-bs-placement="right" title="<?php echo t('add_shipping_addr', 'Add Shipping Address'); ?>">
+                           data-bs-toggle="tooltip" data-bs-placement="right" title="<?php echo 'Add Shipping Address'; ?>">
                             <i class="ph ph-plus-circle"></i>
                         </a>
                     </div>

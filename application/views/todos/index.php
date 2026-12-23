@@ -66,24 +66,24 @@ $_myUID    = (int)($this->pageData['JwtData']->User->UserUID ?? 0);
                 <div class="apex-filter-row">
                     <div class="r2k-search-wrap">
                         <i class="ph ph-magnifying-glass r2k-si"></i>
-                        <input type="text" id="tSearch" placeholder="<?php echo t('todo_search_ph', 'Search tasks…'); ?>">
+                        <input type="text" id="tSearch" placeholder="<?php echo 'Search tasks…'; ?>">
                         <i class="ph ph-x r2k-clear d-none" id="tClearSearch"></i>
                     </div>
                     <label class="todo-my-toggle">
                         <input type="checkbox" id="tMyOnly" checked>
-                        <?php echo t('todo_my_tasks', 'My Tasks Only'); ?>
+                        <?php echo 'My Tasks Only'; ?>
                     </label>
                     <div class="todo-pri-chip-wrap" id="tPriFilter">
-                        <span class="todo-pri-chip active" data-pri=""><?php echo t('lbl_all', 'All'); ?></span>
-                        <span class="todo-pri-chip" data-pri="Urgent"><?php echo t('todo_pri_urgent', 'Urgent'); ?></span>
-                        <span class="todo-pri-chip" data-pri="High"><?php echo t('todo_pri_high', 'High'); ?></span>
-                        <span class="todo-pri-chip" data-pri="Medium"><?php echo t('todo_pri_medium', 'Medium'); ?></span>
-                        <span class="todo-pri-chip" data-pri="Low"><?php echo t('todo_pri_low', 'Low'); ?></span>
+                        <span class="todo-pri-chip active" data-pri=""><?php echo 'All'; ?></span>
+                        <span class="todo-pri-chip" data-pri="Urgent"><?php echo 'Urgent'; ?></span>
+                        <span class="todo-pri-chip" data-pri="High"><?php echo 'High'; ?></span>
+                        <span class="todo-pri-chip" data-pri="Medium"><?php echo 'Medium'; ?></span>
+                        <span class="todo-pri-chip" data-pri="Low"><?php echo 'Low'; ?></span>
                     </div>
                     <div class="apex-filter-spacer"></div>
-                    <a href="javascript:void(0);" class="apex-filter-btn PageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('page_refresh', 'Page Refresh'); ?>"><i class="ph ph-arrows-clockwise"></i></a>
+                    <a href="javascript:void(0);" class="apex-filter-btn PageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Page Refresh'; ?>"><i class="ph ph-arrows-clockwise"></i></a>
                     <button class="btn btn-primary btn-sm" id="btnNewTodo">
-                        <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
+                        <i class="ph ph-plus me-1"></i><?php echo 'New'; ?>
                     </button>
                 </div>
 
@@ -95,7 +95,7 @@ $_myUID    = (int)($this->pageData['JwtData']->User->UserUID ?? 0);
                             <div class="todo-stat-card">
                                 <div class="todo-stat-icon todo-stat-icon-indigo"><i class="ph ph-list-bullets"></i></div>
                                 <div class="todo-stat-body">
-                                    <div class="todo-stat-label"><?php echo t('todo_stat_active', 'Active'); ?></div>
+                                    <div class="todo-stat-label"><?php echo 'Active'; ?></div>
                                     <div class="todo-stat-val" id="tStatActive"><?php echo (int)$_stats['active']; ?></div>
                                 </div>
                             </div>
@@ -104,7 +104,7 @@ $_myUID    = (int)($this->pageData['JwtData']->User->UserUID ?? 0);
                             <div class="todo-stat-card">
                                 <div class="todo-stat-icon todo-stat-icon-orange"><i class="ph ph-clock"></i></div>
                                 <div class="todo-stat-body">
-                                    <div class="todo-stat-label"><?php echo t('todo_stat_overdue', 'Overdue'); ?></div>
+                                    <div class="todo-stat-label"><?php echo 'Overdue'; ?></div>
                                     <div class="todo-stat-val" id="tStatOverdue"><?php echo (int)$_stats['overdue']; ?></div>
                                 </div>
                             </div>
@@ -113,7 +113,7 @@ $_myUID    = (int)($this->pageData['JwtData']->User->UserUID ?? 0);
                             <div class="todo-stat-card">
                                 <div class="todo-stat-icon todo-stat-icon-blue"><i class="ph ph-calendar-check"></i></div>
                                 <div class="todo-stat-body">
-                                    <div class="todo-stat-label"><?php echo t('todo_stat_today', 'Due Today'); ?></div>
+                                    <div class="todo-stat-label"><?php echo 'Due Today'; ?></div>
                                     <div class="todo-stat-val" id="tStatToday"><?php echo (int)$_stats['today']; ?></div>
                                 </div>
                             </div>
@@ -122,7 +122,7 @@ $_myUID    = (int)($this->pageData['JwtData']->User->UserUID ?? 0);
                             <div class="todo-stat-card">
                                 <div class="todo-stat-icon todo-stat-icon-green"><i class="ph ph-check-circle"></i></div>
                                 <div class="todo-stat-body">
-                                    <div class="todo-stat-label"><?php echo t('todo_stat_completed', 'Completed'); ?></div>
+                                    <div class="todo-stat-label"><?php echo 'Completed'; ?></div>
                                     <div class="todo-stat-val" id="tStatCompleted"><?php echo (int)$_stats['completed']; ?></div>
                                 </div>
                             </div>
@@ -140,27 +140,27 @@ $_myUID    = (int)($this->pageData['JwtData']->User->UserUID ?? 0);
                             <ul class="nav trans-status-tabs" id="tTabBar">
                                 <li class="nav-item">
                                     <a class="nav-link todo-tab-btn active" data-tab="open" href="javascript:void(0);">
-                                        <?php echo t('todo_tab_open', 'Open'); ?> <span class="trans-tab-count d-none">0</span>
+                                        <?php echo 'Open'; ?> <span class="trans-tab-count d-none">0</span>
                                     </a>
                                 </li>
                                 <li class="nav-item">
                                     <a class="nav-link todo-tab-btn" data-tab="overdue" href="javascript:void(0);">
-                                        <?php echo t('todo_tab_overdue', 'Overdue'); ?> <span class="trans-tab-count d-none">0</span>
+                                        <?php echo 'Overdue'; ?> <span class="trans-tab-count d-none">0</span>
                                     </a>
                                 </li>
                                 <li class="nav-item">
                                     <a class="nav-link todo-tab-btn" data-tab="duetoday" href="javascript:void(0);">
-                                        <?php echo t('todo_tab_today', 'Due Today'); ?> <span class="trans-tab-count d-none">0</span>
+                                        <?php echo 'Due Today'; ?> <span class="trans-tab-count d-none">0</span>
                                     </a>
                                 </li>
                                 <li class="nav-item">
                                     <a class="nav-link todo-tab-btn" data-tab="completed" href="javascript:void(0);">
-                                        <?php echo t('todo_tab_done', 'Completed'); ?> <span class="trans-tab-count d-none">0</span>
+                                        <?php echo 'Completed'; ?> <span class="trans-tab-count d-none">0</span>
                                     </a>
                                 </li>
                                 <li class="nav-item">
                                     <a class="nav-link todo-tab-btn" data-tab="all" href="javascript:void(0);">
-                                        <?php echo t('todo_tab_all', 'All'); ?> <span class="trans-tab-count d-none">0</span>
+                                        <?php echo 'All'; ?> <span class="trans-tab-count d-none">0</span>
                                     </a>
                                 </li>
                             </ul>
@@ -172,12 +172,12 @@ $_myUID    = (int)($this->pageData['JwtData']->User->UserUID ?? 0);
                                 <thead class="r2k-thead">
                                     <tr>
                                         <th style="width:36px"></th>
-                                        <th><?php echo t('col_priority', 'Priority'); ?></th>
-                                        <th><?php echo t('col_task_title', 'Task'); ?></th>
-                                        <th><?php echo t('col_assigned_to', 'Assigned To'); ?></th>
-                                        <th><?php echo t('col_due_date', 'Due Date'); ?></th>
-                                        <th><?php echo t('col_status', 'Status'); ?></th>
-                                        <th class="th-act text-center"><?php echo t('col_actions', 'Actions'); ?></th>
+                                        <th><?php echo 'Priority'; ?></th>
+                                        <th><?php echo 'Task'; ?></th>
+                                        <th><?php echo 'Assigned To'; ?></th>
+                                        <th><?php echo 'Due Date'; ?></th>
+                                        <th><?php echo 'Status'; ?></th>
+                                        <th class="th-act text-center"><?php echo 'Actions'; ?></th>
                                     </tr>
                                 </thead>
                                 <tbody class="r2k-tbody table-border-bottom-0" id="tTableBody"></tbody>
@@ -204,14 +204,14 @@ $_myUID    = (int)($this->pageData['JwtData']->User->UserUID ?? 0);
                     <div class="modal-doc-icon bg-primary bg-opacity-10">
                         <i class="ph ph-clipboard-text text-primary modal-doc-icon-inner"></i>
                     </div>
-                    <h5 class="modal-title mb-0" id="todoModalTitle"><?php echo t('todo_new_task', 'New Task'); ?></h5>
+                    <h5 class="modal-title mb-0" id="todoModalTitle"><?php echo 'New Task'; ?></h5>
                 </div>
                 <div class="d-flex align-items-center gap-2">
                     <button type="button" class="btn btn-sm btn-primary" id="btnSaveTodo">
-                        <i class="ph ph-check me-1"></i><?php echo t('btn_save', 'Save'); ?>
+                        <i class="ph ph-check me-1"></i><?php echo 'Save'; ?>
                     </button>
                     <button type="button" class="btn btn-sm btn-outline-danger" data-bs-dismiss="modal">
-                        <i class="ph ph-x me-1"></i><?php echo t('btn_cancel', 'Close'); ?>
+                        <i class="ph ph-x me-1"></i><?php echo 'Close'; ?>
                     </button>
                 </div>
             </div>
@@ -219,40 +219,40 @@ $_myUID    = (int)($this->pageData['JwtData']->User->UserUID ?? 0);
                 <input type="hidden" id="tTodoUID" value="0">
                 <div class="row g-3">
                     <div class="col-12">
-                        <label class="form-label"><?php echo t('lbl_task_title', 'Task Title'); ?> <span class="text-danger">*</span></label>
-                        <input type="text" class="form-control" id="tTitle" placeholder="<?php echo t('ph_task_title', 'What needs to be done?'); ?>" maxlength="255">
-                        <div class="invalid-feedback"><?php echo t('err_task_title_req', 'Task title is required.'); ?></div>
+                        <label class="form-label"><?php echo 'Task Title'; ?> <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="tTitle" placeholder="<?php echo 'What needs to be done?'; ?>" maxlength="255">
+                        <div class="invalid-feedback"><?php echo 'Task title is required.'; ?></div>
                     </div>
                     <div class="col-12">
-                        <label class="form-label"><?php echo t('lbl_description', 'Description'); ?></label>
-                        <textarea class="form-control" id="tDescription" rows="3" placeholder="<?php echo t('ph_task_desc', 'Optional details or notes…'); ?>" maxlength="2000"></textarea>
+                        <label class="form-label"><?php echo 'Description'; ?></label>
+                        <textarea class="form-control" id="tDescription" rows="3" placeholder="<?php echo 'Optional details or notes…'; ?>" maxlength="2000"></textarea>
                     </div>
                     <div class="col-md-4">
-                        <label class="form-label"><?php echo t('lbl_priority', 'Priority'); ?></label>
+                        <label class="form-label"><?php echo 'Priority'; ?></label>
                         <select class="form-select" id="tPriority">
-                            <option value="Low"><?php echo t('todo_pri_low', 'Low'); ?></option>
-                            <option value="Medium" selected><?php echo t('todo_pri_medium', 'Medium'); ?></option>
-                            <option value="High"><?php echo t('todo_pri_high', 'High'); ?></option>
-                            <option value="Urgent"><?php echo t('todo_pri_urgent', 'Urgent'); ?></option>
+                            <option value="Low"><?php echo 'Low'; ?></option>
+                            <option value="Medium" selected><?php echo 'Medium'; ?></option>
+                            <option value="High"><?php echo 'High'; ?></option>
+                            <option value="Urgent"><?php echo 'Urgent'; ?></option>
                         </select>
                     </div>
                     <div class="col-md-4">
-                        <label class="form-label"><?php echo t('lbl_status', 'Status'); ?></label>
+                        <label class="form-label"><?php echo 'Status'; ?></label>
                         <select class="form-select" id="tStatus">
-                            <option value="Open"><?php echo t('todo_stat_open', 'Open'); ?></option>
-                            <option value="InProgress"><?php echo t('todo_stat_inprogress', 'In Progress'); ?></option>
-                            <option value="OnHold"><?php echo t('todo_stat_onhold', 'On Hold'); ?></option>
-                            <option value="Completed"><?php echo t('todo_stat_completed', 'Completed'); ?></option>
-                            <option value="Cancelled"><?php echo t('todo_stat_cancelled', 'Cancelled'); ?></option>
+                            <option value="Open"><?php echo 'Open'; ?></option>
+                            <option value="InProgress"><?php echo 'In Progress'; ?></option>
+                            <option value="OnHold"><?php echo 'On Hold'; ?></option>
+                            <option value="Completed"><?php echo 'Completed'; ?></option>
+                            <option value="Cancelled"><?php echo 'Cancelled'; ?></option>
                         </select>
                     </div>
                     <div class="col-md-4">
-                        <label class="form-label"><?php echo t('lbl_due_date', 'Due Date'); ?></label>
-                        <input type="text" class="form-control" id="tDueDateDisplay" placeholder="<?php echo t('ph_pick_date', 'Pick a date'); ?>" readonly>
+                        <label class="form-label"><?php echo 'Due Date'; ?></label>
+                        <input type="text" class="form-control" id="tDueDateDisplay" placeholder="<?php echo 'Pick a date'; ?>" readonly>
                         <input type="hidden" id="tDueDate">
                     </div>
                     <div class="col-12">
-                        <label class="form-label"><?php echo t('lbl_assigned_to', 'Assign To'); ?></label>
+                        <label class="form-label"><?php echo 'Assign To'; ?></label>
                         <select class="form-select" id="tAssignedTo">
                             <?php foreach ($_userList as $_u): ?>
                             <option value="<?php echo (int)$_u->UserUID; ?>"
@@ -263,18 +263,18 @@ $_myUID    = (int)($this->pageData['JwtData']->User->UserUID ?? 0);
                         </select>
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label"><?php echo t('lbl_link_to', 'Link To (Optional)'); ?></label>
+                        <label class="form-label"><?php echo 'Link To (Optional)'; ?></label>
                         <select class="form-select" id="tRefType">
-                            <option value="General"><?php echo t('todo_ref_general', 'No Link'); ?></option>
-                            <option value="Customer"><?php echo t('lbl_customer', 'Customer'); ?></option>
-                            <option value="Vendor"><?php echo t('lbl_vendor', 'Vendor'); ?></option>
-                            <option value="Invoice"><?php echo t('lbl_invoice', 'Invoice'); ?></option>
-                            <option value="PurchaseBill"><?php echo t('lbl_purchase_bill', 'Purchase Bill'); ?></option>
-                            <option value="Expense"><?php echo t('lbl_expense', 'Expense'); ?></option>
+                            <option value="General"><?php echo 'No Link'; ?></option>
+                            <option value="Customer"><?php echo 'Customer'; ?></option>
+                            <option value="Vendor"><?php echo 'Vendor'; ?></option>
+                            <option value="Invoice"><?php echo 'Invoice'; ?></option>
+                            <option value="PurchaseBill"><?php echo 'Purchase Bill'; ?></option>
+                            <option value="Expense"><?php echo 'Expense'; ?></option>
                         </select>
                     </div>
                     <div class="col-md-6" id="tRefLabelWrap" style="display:none">
-                        <label class="form-label"><?php echo t('lbl_ref_label', 'Reference Label'); ?></label>
+                        <label class="form-label"><?php echo 'Reference Label'; ?></label>
                         <input type="text" class="form-control" id="tRefLabel" placeholder="e.g. INV-0023 – Ramesh Traders" maxlength="255">
                         <input type="hidden" id="tRefUID" value="0">
                     </div>
@@ -282,7 +282,7 @@ $_myUID    = (int)($this->pageData['JwtData']->User->UserUID ?? 0);
                         <div class="form-check form-switch mt-1">
                             <input class="form-check-input" type="checkbox" id="tIsPrivate">
                             <label class="form-check-label" for="tIsPrivate">
-                                <?php echo t('todo_private', 'Private — visible only to me'); ?>
+                                <?php echo 'Private — visible only to me'; ?>
                             </label>
                         </div>
                     </div>

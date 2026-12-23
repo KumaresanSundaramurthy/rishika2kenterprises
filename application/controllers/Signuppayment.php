@@ -16,7 +16,7 @@ class Signuppayment extends CI_Controller {
     public function index(): void {
         $jwtData = $this->pageData['JwtData'] ?? null;
         if (!$jwtData) {
-            redirect('login', 'refresh');
+            redirect('login');
             return;
         }
 
@@ -31,7 +31,7 @@ class Signuppayment extends CI_Controller {
         } elseif ($subStatus === 'Active') {
             $flow = 'upgrade';
         } else {
-            redirect('dashboard', 'refresh');
+            redirect('login');
             return;
         }
 
@@ -45,7 +45,7 @@ class Signuppayment extends CI_Controller {
         $sub = ($subResp && empty($subResp->Error) && !empty($subResp->Data)) ? $subResp->Data : null;
 
         if (!$sub && $flow !== 'upgrade') {
-            redirect('dashboard', 'refresh');
+            redirect('login');
             return;
         }
 
@@ -78,7 +78,7 @@ class Signuppayment extends CI_Controller {
         $jwtData    = $this->pageData['JwtData']    ?? null;
         $sessionKey = $this->pageData['JwtUserKey'] ?? '';
         if (!$jwtData || !$sessionKey) {
-            redirect('login', 'refresh');
+            redirect('login');
             return;
         }
         $resp = services_post('api/billing/reissueJwt', ['sessionKey' => $sessionKey], services_server_headers());

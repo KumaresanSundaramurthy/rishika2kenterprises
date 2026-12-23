@@ -351,3 +351,11 @@ $route['settings/mydrive'] = 'drive/index';
 // ── Todo Tasks ────────────────────────────────────────────────────────────────
 $route['todos'] = 'todos/index';
 
+// ── Data Import ───────────────────────────────────────────────────────────────
+$route['settings/dataimport']                       = 'dataimport/index';
+$route['settings/dataimport/upload']                = 'dataimport/upload';
+$route['settings/dataimport/validate']              = 'dataimport/validate_import';
+$route['settings/dataimport/process']               = 'dataimport/process_import';
+$route['settings/dataimport/history']               = 'dataimport/history';
+$route['settings/dataimport/template/(:any)']       = 'dataimport/download_template/$1';
+

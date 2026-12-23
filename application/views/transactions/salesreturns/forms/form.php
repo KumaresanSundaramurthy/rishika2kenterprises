@@ -138,7 +138,7 @@ if ($isEdit) {
                                 </div>
                                 <?php endif; ?>
                                 <div class="col-auto" style="min-width:155px;">
-                                    <label for="transDate" class="trans-field-label"><?php echo t('lbl_return_date', 'Return Date'); ?> <span class="text-danger">*</span></label>
+                                    <label for="transDate" class="trans-field-label"><?php echo 'Return Date'; ?> <span class="text-danger">*</span></label>
                                     <?php $_fmt = $JwtData->GenSettings->FormDateFormat ?? 'd-m-Y'; ?>
                                     <?php if ($isEdit && !$isDraftEdit): ?>
                                         <input type="hidden" id="transDate" name="transDate" value="<?php echo htmlspecialchars(format_datedisplay($SRData->TransDate, 'Y-m-d')); ?>" />
@@ -158,7 +158,7 @@ if ($isEdit) {
                                     <?php endif; ?>
                                 </div>
                                 <div class="col">
-                                    <label for="referenceDetails" class="trans-field-label"><?php echo t('lbl_reference', 'Reference'); ?></label>
+                                    <label for="referenceDetails" class="trans-field-label"><?php echo 'Reference'; ?></label>
                                     <input type="text" id="referenceDetails" name="referenceDetails" class="form-control form-control-sm"
                                         placeholder="Invoice No, Ref No..." maxlength="100"
                                         value="<?php echo $isEdit ? htmlspecialchars($SRData->Reference ?? '') : ''; ?>" />

@@ -30,10 +30,10 @@ class Purchases extends MY_Controller {
         try {
             $this->load->view('transactions/purchases/payments', $this->pageData);
         } catch (ValidationException $e) {
-            redirect('purchases', 'refresh');
+            redirect('purchases');
         } catch (Exception $e) {
             notifyError('Purchases::purchasePayments', $e);
-            redirect('purchases', 'refresh');
+            redirect('purchases');
         }
     }
 
@@ -68,23 +68,23 @@ class Purchases extends MY_Controller {
             $this->load->view('transactions/purchases/forms/form', $this->pageData);
 
         } catch (ValidationException $e) {
-            redirect('purchases', 'refresh');
+            redirect('purchases');
         } catch (Exception $e) {
             notifyError('Purchases::create', $e);
-            redirect('purchases', 'refresh');
+            redirect('purchases');
         }
     }
 
     public function edit(int $transUID = 0): void {
         try {
-            if ($transUID <= 0) { redirect('purchases', 'refresh'); return; }
+            if ($transUID <= 0) { redirect('purchases'); return; }
 
             $this->pageData['JwtData']->ModuleUID = $this->pageModuleUID;
             $orgUID   = (int)$this->pageData['JwtData']->Org->OrgUID;
             $url      = 'api/purchases/getFormData?orgId=' . $orgUID . '&TransUID=' . $transUID . '&langCode=' . $this->_uiLang();
             $formResp = services_get($url, withJwt: true);
             if (!$formResp || !empty($formResp->Error) || empty($formResp->PurchData)) {
-                redirect('purchases', 'refresh'); return;
+                redirect('purchases'); return;
             }
 
             $this->pageData['PurchData']          = $formResp->PurchData;
@@ -107,10 +107,10 @@ class Purchases extends MY_Controller {
             $this->load->view('transactions/purchases/forms/form', $this->pageData);
 
         } catch (ValidationException $e) {
-            redirect('purchases', 'refresh');
+            redirect('purchases');
         } catch (Exception $e) {
             notifyError('Purchases::edit', $e);
-            redirect('purchases', 'refresh');
+            redirect('purchases');
         }
     }
     

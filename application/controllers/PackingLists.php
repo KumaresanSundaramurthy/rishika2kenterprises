@@ -23,13 +23,13 @@ class Packinglists extends MY_Controller {
     public function form(int $transUID = 0): void {
         try {
             $transUID = (int) $transUID;
-            if ($transUID <= 0) redirect('/', 'refresh');
+            if ($transUID <= 0) redirect('deliverychallans');
 
             $resp     = services_get(
                 'api/packinglists/getFormData?orgId=' . $this->_orgUID() . '&TransUID=' . $transUID,
                 withJwt: true
             );
-            if (!$resp || !empty($resp->Error)) redirect('/', 'refresh');
+            if (!$resp || !empty($resp->Error)) redirect('deliverychallans');
 
             $this->pageData['SrcHeader'] = $resp->SrcHeader ?? null;
             $this->pageData['SrcItems']        = (array)($resp->SrcItems ?? []);
@@ -39,7 +39,7 @@ class Packinglists extends MY_Controller {
 
             $this->load->view('transactions/packing_lists/form', $this->pageData);
         } catch (Exception) {
-            redirect('/', 'refresh');
+            redirect('deliverychallans');
         }
     }
 
@@ -47,13 +47,13 @@ class Packinglists extends MY_Controller {
     public function printPL(int $transUID = 0): void {
         try {
             $transUID = (int) $transUID;
-            if ($transUID <= 0) redirect('/', 'refresh');
+            if ($transUID <= 0) redirect('deliverychallans');
 
             $resp     = services_get(
                 'api/packinglists/getPrintData?orgId=' . $this->_orgUID() . '&TransUID=' . $transUID,
                 withJwt: true
             );
-            if (!$resp || !empty($resp->Error)) redirect('/', 'refresh');
+            if (!$resp || !empty($resp->Error)) redirect('deliverychallans');
 
             $this->pageData['DCHeader'] = $resp->DCHeader ?? null;
             $this->pageData['PL']       = $resp->PL       ?? null;
@@ -62,7 +62,7 @@ class Packinglists extends MY_Controller {
 
             $this->load->view('transactions/packing_lists/print', $this->pageData);
         } catch (Exception) {
-            redirect('/', 'refresh');
+            redirect('deliverychallans');
         }
     }
 }

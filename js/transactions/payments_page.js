@@ -32,29 +32,6 @@ function _pmtSmartDec(val) {
     return n.toFixed(dec).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '') || '0';
 }
 
-/**
- * Returns "21 Aug 2026, 10:30 AM"
- * @param {string} raw
- * @returns {string}
- */
-function _pmtFmtDate(raw) {
-    if (!raw) return '—';
-    var d = new Date(raw);
-    if (isNaN(d)) return raw;
-    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    var day = d.getDate(), mon = months[d.getMonth()], yr = d.getFullYear();
-    var h = d.getHours(), m = d.getMinutes();
-    var ampm = h >= 12 ? 'PM' : 'AM';
-    h = h % 12 || 12;
-    return day + ' ' + mon + ' ' + yr + ', '
-        + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ' ' + ampm;
-}
-
-/**
- * @param {string} raw
- * @returns {string}
- */
-function _pmtFmtAgo(raw) { return timeAgo(raw); }
 
 /**
  * @param {string} name
@@ -260,8 +237,7 @@ function _generatePaymentsHtml(rows) {
         }
         actMenu += '</ul></div>';
 
-        var dateFormatted = _pmtFmtDate(row.CreatedOn);
-        var dateAgo       = _pmtFmtAgo(row.CreatedOn);
+        var pmt = r2kFormatDateTime(row.CreatedOn || '');
 
         html += '<tr class="pmt-row"'
             + ' data-uid="'            + uid + '"'
@@ -295,7 +271,7 @@ function _generatePaymentsHtml(rows) {
             + (row.PaymentUniqueNumber
                 ? '<a href="javascript:void(0);" class="trans-doc-number viewPaymentDetail" style="font-size:var(--r2k-text-82);">' + _pmtEsc(row.PaymentUniqueNumber) + '</a>'
                 : '<span class="text-muted" style="font-size:var(--r2k-text-md);">—</span>')
-            + '<div class="text-muted" style="font-size:var(--r2k-text-xs);">' + dateFormatted + '</div>'
+            + '<div class="text-muted" style="font-size:var(--r2k-text-xs);">' + pmt.formatted + '</div>'
             + '</td>'
 
             // Type badge
@@ -338,7 +314,7 @@ function _generatePaymentsHtml(rows) {
             // Created By
             + '<td>'
             + '<div style="font-size:var(--r2k-text-82);font-weight:500;">' + _pmtEsc(row.CreatedByName || '—') + '</div>'
-            + (dateAgo ? '<div style="font-size:var(--r2k-text-xs);color:#4f46e5;font-weight:500;">' + dateAgo + '</div>' : '')
+            + (pmt.ago ? '<div style="font-size:var(--r2k-text-xs);color:#4f46e5;font-weight:500;">' + pmt.ago + '</div>' : '')
             + '</td>'
 
             // Actions

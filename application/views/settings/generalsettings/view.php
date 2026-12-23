@@ -36,7 +36,7 @@ $_isTxn         = $_initTopTab === 'transaction';
                                         data-bs-toggle="tab" data-bs-target="#toptab-general-settings"
                                         role="tab" aria-controls="toptab-general-settings" aria-selected="<?php echo $_isGeneral ? 'true' : 'false'; ?>"
                                         href="javascript:void(0);">
-                                        <i class="ph ph-gear me-1"></i> <?php echo t('tab_general', 'General'); ?>
+                                        <i class="ph ph-gear me-1"></i> <?php echo 'General'; ?>
                                     </a>
                                 </li>
 
@@ -45,7 +45,7 @@ $_isTxn         = $_initTopTab === 'transaction';
                                         data-bs-toggle="tab" data-bs-target="#toptab-transaction-settings"
                                         role="tab" aria-controls="toptab-transaction-settings" aria-selected="<?php echo $_isTxn ? 'true' : 'false'; ?>"
                                         href="javascript:void(0);">
-                                        <i class="ph ph-arrows-left-right me-1"></i> <?php echo t('tab_transaction', 'Transaction'); ?>
+                                        <i class="ph ph-arrows-left-right me-1"></i> <?php echo 'Transaction'; ?>
                                     </a>
                                 </li>
 
@@ -158,7 +158,7 @@ $_isTxn         = $_initTopTab === 'transaction';
                                                     <div class="flex-shrink-0 ms-3">
                                                         <button type="button" class="btn btn-primary" id="btnSaveGeneralSettings">
                                                             <span class="spinner-border spinner-border-sm me-1 d-none" id="gsSpinner"></span>
-                                                            <?php echo t('btn_save', 'Save'); ?>
+                                                            <?php echo 'Save'; ?>
                                                         </button>
                                                     </div>
                                                 </div>
@@ -520,7 +520,7 @@ $_isTxn         = $_initTopTab === 'transaction';
                                                     <div class="flex-shrink-0 ms-3">
                                                         <button type="button" class="btn btn-primary" id="btnSaveProductSettings">
                                                             <span class="spinner-border spinner-border-sm me-1 d-none" id="psSpinner"></span>
-                                                            <?php echo t('btn_save', 'Save'); ?>
+                                                            <?php echo 'Save'; ?>
                                                         </button>
                                                     </div>
                                                 </div>
@@ -687,7 +687,7 @@ $_isTxn         = $_initTopTab === 'transaction';
                                                     <div class="flex-shrink-0 ms-3">
                                                         <button type="button" class="btn btn-primary" id="btnSaveTxnGeneral">
                                                             <span class="spinner-border spinner-border-sm me-1 d-none" id="tgSpinner"></span>
-                                                            <?php echo t('btn_save', 'Save'); ?>
+                                                            <?php echo 'Save'; ?>
                                                         </button>
                                                     </div>
                                                 </div>
@@ -884,7 +884,7 @@ $_isTxn         = $_initTopTab === 'transaction';
                                                     <div class="flex-shrink-0 ms-3">
                                                         <button type="button" class="btn btn-primary" id="btnSaveTransactionSettings">
                                                             <span class="spinner-border spinner-border-sm me-1 d-none" id="tsSpinner"></span>
-                                                            <?php echo t('btn_save', 'Save'); ?>
+                                                            <?php echo 'Save'; ?>
                                                         </button>
                                                     </div>
                                                 </div>
@@ -972,7 +972,7 @@ $_isTxn         = $_initTopTab === 'transaction';
                                                     <div class="flex-shrink-0 ms-3">
                                                         <button type="button" class="btn btn-primary" id="btnSaveSalesReturnSettings">
                                                             <span class="spinner-border spinner-border-sm me-1 d-none" id="srSpinner"></span>
-                                                            <?php echo t('btn_save', 'Save'); ?>
+                                                            <?php echo 'Save'; ?>
                                                         </button>
                                                     </div>
                                                 </div>
@@ -1080,7 +1080,7 @@ $_isTxn         = $_initTopTab === 'transaction';
                                                     <div class="flex-shrink-0 ms-3">
                                                         <button type="button" class="btn btn-primary" id="btnSavePurchaseReturnSettings">
                                                             <span class="spinner-border spinner-border-sm me-1 d-none" id="prSpinner"></span>
-                                                            <?php echo t('btn_save', 'Save'); ?>
+                                                            <?php echo 'Save'; ?>
                                                         </button>
                                                     </div>
                                                 </div>
@@ -1186,7 +1186,7 @@ $_isTxn         = $_initTopTab === 'transaction';
                                                     <div class="flex-shrink-0 ms-3">
                                                         <button type="button" class="btn btn-primary" id="btnSavePurchaseSettings">
                                                             <span class="spinner-border spinner-border-sm me-1 d-none" id="purchSpinner"></span>
-                                                            <?php echo t('btn_save', 'Save'); ?>
+                                                            <?php echo 'Save'; ?>
                                                         </button>
                                                     </div>
                                                 </div>
@@ -1323,7 +1323,7 @@ $_isTxn         = $_initTopTab === 'transaction';
                                                     <div class="flex-shrink-0 ms-3">
                                                         <button type="button" class="btn btn-primary" id="btnSaveDCSettings">
                                                             <span class="spinner-border spinner-border-sm me-1 d-none" id="dcSettingsSpinner"></span>
-                                                            <?php echo t('btn_save', 'Save'); ?>
+                                                            <?php echo 'Save'; ?>
                                                         </button>
                                                     </div>
                                                 </div>
@@ -1380,7 +1380,7 @@ $_isTxn         = $_initTopTab === 'transaction';
                                                     <div class="flex-shrink-0 ms-3">
                                                         <button type="button" class="btn btn-primary" id="btnSaveQuotationSettings">
                                                             <span class="spinner-border spinner-border-sm me-1 d-none" id="quotSettingsSpinner"></span>
-                                                            <?php echo t('btn_save', 'Save'); ?>
+                                                            <?php echo 'Save'; ?>
                                                         </button>
                                                     </div>
                                                 </div>

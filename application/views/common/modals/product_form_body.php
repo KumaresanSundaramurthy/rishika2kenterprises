@@ -29,8 +29,8 @@ if (!empty($_JwtData->GenSettings->EnableStorage)) {
             </div>
         </div>
         <div class="d-flex align-items-center gap-2">
-            <button type="submit" class="btn btn-sm btn-primary AddEditProductBtn"><i class="ph ph-check me-1"></i><?php echo t('save', 'Save'); ?></button>
-            <button type="button" class="btn btn-sm btn-outline-danger" data-bs-dismiss="modal" aria-label="Close"><i class="ph ph-x me-1"></i><?php echo t('close', 'Close'); ?></button>
+            <button type="submit" class="btn btn-sm btn-primary AddEditProductBtn"><i class="ph ph-check me-1"></i><?php echo 'Save'; ?></button>
+            <button type="button" class="btn btn-sm btn-outline-danger" data-bs-dismiss="modal" aria-label="Close"><i class="ph ph-x me-1"></i><?php echo 'Close'; ?></button>
         </div>
     </div>
 

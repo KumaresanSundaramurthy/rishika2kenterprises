@@ -218,8 +218,8 @@ $this->load->view('common/transactions/header'); ?>
             <div class="content-wrapper apex-content r2k-form-body">
 
                 <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => t('lbl_reports', 'Reports'),
-                    'pageDescription' => $totalReports . ' ' . t('lbl_reports_across', 'reports across') . ' ' . count($categories) . ' ' . t('lbl_categories', 'categories'),
+                    'pageTitle'       => 'Reports',
+                    'pageDescription' => $totalReports . ' ' . 'reports across' . ' ' . count($categories) . ' ' . 'categories',
                     'pageIconBg'      => '#dbeafe',
                     'pageIconColor'   => '#3b82f6',
                 ]); ?>
@@ -236,7 +236,7 @@ $this->load->view('common/transactions/header'); ?>
                                 <div class="rpt-nav-search">
                                     <div class="rpt-nav-search-inner">
                                         <i class="ph ph-magnifying-glass rpt-nav-search-icon"></i>
-                                        <input type="text" id="rptSearch" class="rpt-nav-search-input" placeholder="<?php echo t('lbl_search_reports', 'Search reports...'); ?>" autocomplete="off" />
+                                        <input type="text" id="rptSearch" class="rpt-nav-search-input" placeholder="<?php echo 'Search reports...'; ?>" autocomplete="off" />
                                         <i class="ph ph-x rpt-search-clear d-none" id="rptSearchClear"></i>
                                     </div>
                                 </div>
@@ -245,7 +245,7 @@ $this->load->view('common/transactions/header'); ?>
                                     <span class="rpt-nav-icon-wrap rpt-nav-icon-all">
                                         <i class="ph ph-squares-four"></i>
                                     </span>
-                                    <span class="rpt-nav-label"><?php echo t('lbl_all_reports', 'All Reports'); ?></span>
+                                    <span class="rpt-nav-label"><?php echo 'All Reports'; ?></span>
                                     <span class="rpt-nav-badge"><?php echo $totalReports; ?></span>
                                 </div>
                                 <div class="rpt-nav-divider"></div>
@@ -254,7 +254,7 @@ $this->load->view('common/transactions/header'); ?>
                                     <span class="rpt-nav-icon-wrap" data-cat="<?php echo $cat['id']; ?>">
                                         <i class="<?php echo $cat['icon']; ?>"></i>
                                     </span>
-                                    <span class="rpt-nav-label"><?php echo t('cat_' . $cat['id'], $cat['name']); ?></span>
+                                    <span class="rpt-nav-label"><?php echo $cat['name']; ?></span>
                                     <span class="rpt-nav-badge"><?php echo count($cat['reports']); ?></span>
                                 </div>
                                 <?php endforeach; ?>
@@ -267,7 +267,7 @@ $this->load->view('common/transactions/header'); ?>
 
                             <div id="rptNoResults" class="d-none text-center py-5 text-muted">
                                 <i class="ph ph-magnifying-glass rpt-no-results-icon"></i>
-                                <?php echo t('lbl_no_reports_found', 'No reports found.'); ?>
+                                <?php echo 'No reports found.'; ?>
                             </div>
 
                             <?php foreach ($categories as $cat): ?>
@@ -276,7 +276,7 @@ $this->load->view('common/transactions/header'); ?>
                                     <span class="rpt-section-icon-wrap" data-cat="<?php echo $cat['id']; ?>">
                                         <i class="<?php echo $cat['icon']; ?>"></i>
                                     </span>
-                                    <span class="rpt-section-title"><?php echo t('cat_' . $cat['id'], $cat['name']); ?></span>
+                                    <span class="rpt-section-title"><?php echo $cat['name']; ?></span>
                                     <span class="rpt-section-count"><?php echo count($cat['reports']); ?></span>
                                 </div>
                                 <div class="row g-3">

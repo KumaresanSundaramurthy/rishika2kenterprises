@@ -39,7 +39,7 @@ input,button{font:inherit}
 /* ===== LEFT BRAND PANEL ===== */
 .lr-brand{
   position:relative;display:flex;flex-direction:column;
-  justify-content:space-between;padding:36px 48px 32px;
+  justify-content:flex-start;padding:36px 48px 32px;
   background:var(--lr-bg);overflow:hidden;color:var(--lr-ink);
 }
 
@@ -71,8 +71,8 @@ input,button{font:inherit}
 
 .lr-brand-hero{
   position:relative;z-index:5;flex:1;
-  display:flex;flex-direction:column;justify-content:center;
-  padding:20px 0;max-width:580px;
+  display:flex;flex-direction:column;justify-content:flex-start;
+  padding:16px 0 20px;max-width:580px;
 }
 
 .lr-brand-logo{
@@ -109,6 +109,7 @@ input,button{font:inherit}
 /* Clock card */
 .lr-glass-card{
   position:relative;z-index:5;align-self:flex-start;
+  margin-top:auto;
   padding:14px 18px;min-width:220px;
   background:#fff;border:1px solid var(--lr-line);
   border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,.06);
@@ -143,10 +144,21 @@ input,button{font:inherit}
 .lr-form-panel{
   position:relative;display:flex;flex-direction:column;
   justify-content:center;align-items:center;
-  padding:32px 28px;background:var(--lr-surface);
+  padding:32px 28px;
+  background:
+    radial-gradient(circle, rgba(204,204,200,.55) 1px, transparent 1px),
+    radial-gradient(ellipse 380px 320px at 110% -5%, rgba(232,80,58,.09), transparent 65%),
+    radial-gradient(ellipse 300px 280px at 40% 108%, rgba(232,80,58,.07), transparent 60%),
+    var(--lr-bg);
+  background-size: 28px 28px, 100% 100%, 100% 100%, 100% 100%;
   overflow:auto;
-  /* diagonal left edge — brand panel bleeds top-right → bottom-left */
-  clip-path:polygon(120px 0,100% 0,100% 100%,0 100%);
+}
+
+/* coral accent bar — full viewport width, both columns */
+.lr-root::before{
+  content:'';position:fixed;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--lr-coral) 0%,#F09A7A 40%,transparent 100%);
+  pointer-events:none;z-index:999;
 }
 
 .lr-form-inner,.lr-form-card{

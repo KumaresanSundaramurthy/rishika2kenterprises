@@ -13,7 +13,7 @@ class Salaryadvances extends MY_Controller {
             $this->load->view('hrms/salaryadvances/view', $this->pageData);
         } catch (Exception $e) {
             notifyError('Salaryadvances::index', $e);
-            redirect('dashboard', 'refresh');
+            redirect('dashboard');
         }
     }
 

@@ -59,29 +59,6 @@ function _incFmtDate(str) {
     return fmt.replace(/[djmnYyFM]/g, function (tok) { return tokens[tok] !== undefined ? tokens[tok] : tok; });
 }
 
-/**
- * Parse a "YYYY-MM-DD HH:MM:SS" datetime string and return display info.
- * @param {string|null} str
- * @returns {{ formatted: string, ago: string|null }}
- */
-function _incFmtDt(str) {
-    if (!str) return { formatted: '—', ago: null };
-    var parsed = new Date(str.replace(' ', 'T') + 'Z');
-    if (isNaN(parsed.getTime())) return { formatted: str, ago: null };
-
-    var dy = parsed.getUTCDate(), mo = parsed.getUTCMonth(), yr = parsed.getUTCFullYear();
-    var hr = parsed.getUTCHours(), min = parsed.getUTCMinutes(), sec = parsed.getUTCSeconds();
-    var months     = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    var monthsFull = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-    var ampm = hr >= 12 ? 'PM' : 'AM';
-    var h12  = hr % 12 || 12;
-    var fmt  = (typeof _transListDateTimeFormat !== 'undefined' && _transListDateTimeFormat) ? _transListDateTimeFormat : 'd M Y H:i';
-    var t = { 'd': String(dy).padStart(2,'0'), 'j': String(dy), 'm': String(mo+1).padStart(2,'0'), 'n': String(mo+1), 'Y': String(yr), 'y': String(yr).slice(-2), 'F': monthsFull[mo], 'M': months[mo], 'H': String(hr).padStart(2,'0'), 'G': String(hr), 'h': String(h12).padStart(2,'0'), 'g': String(h12), 'i': String(min).padStart(2,'0'), 's': String(sec).padStart(2,'0'), 'A': ampm, 'a': ampm.toLowerCase() };
-    var formatted = fmt.replace(/[djmnYyFMHGhgisAa]/g, function (tok) { return t[tok] !== undefined ? t[tok] : tok; });
-
-    var ago = timeAgo(str);
-    return { formatted: formatted, ago: ago };
-}
 
 // ── Pagination builder ───────────────────────────────────────────────────────
 
@@ -127,7 +104,7 @@ function _generateIncomeHtml(data, serialStart) {
         var showPending = (status === 'Pending' || status === 'Partial') && netAmt > 0;
         var incNum     = r.IncomeNumber || '';
         var incDate    = _incFmtDate(r.IncomeDate || '');
-        var dtObj      = _incFmtDt(r.UpdatedOn || '');
+        var dtObj      = r2kFormatDateTime(r.UpdatedOn || '');
         var amtFmt     = sym + ' ' + parseFloat(netAmt).toLocaleString('en-IN', { minimumFractionDigits: dec, maximumFractionDigits: dec });
         var rawAmtFmt  = sym + ' ' + parseFloat(r.Amount || 0).toLocaleString('en-IN', { minimumFractionDigits: dec, maximumFractionDigits: dec });
 

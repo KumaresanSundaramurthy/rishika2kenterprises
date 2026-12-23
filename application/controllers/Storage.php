@@ -24,7 +24,7 @@ class Storage extends MY_Controller {
 
             $GeneralSettings = $this->pageData['JwtData']->GenSettings ?? new stdClass();
             if ($GeneralSettings->EnableStorage != 1) {
-                redirect('dashboard', 'refresh');
+                redirect('dashboard');
                 return;
             }
 
@@ -54,7 +54,7 @@ class Storage extends MY_Controller {
 
         } catch (Exception $e) {
             notifyError('Storage::index', $e);
-            redirect('dashboard', 'refresh');
+            redirect('dashboard');
         }
 
     }

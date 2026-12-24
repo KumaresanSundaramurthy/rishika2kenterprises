@@ -296,7 +296,7 @@ $_addrLines = buildDispatchAddressLines($DispatchAddress ?? null);
                                     <?php else: ?>
                                     <div class="d-flex align-items-center justify-content-between mb-1">
                                         <label for="customerSearch" class="trans-field-label mb-0">Select Customer <span class="text-danger">*</span></label>
-                                        <button type="button" id="addTransCustomer" class="trans-add-btn btn btn-outline-primary btn-sm" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('tooltip_create_customer', 'Create Customer'); ?>"><i class="ph ph-plus-circle me-1"></i><?php echo t('btn_add_customer', 'Add Customer'); ?></button>
+                                        <button type="button" id="addTransCustomer" class="trans-add-btn btn btn-outline-primary btn-sm" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Create Customer'; ?>"><i class="ph ph-plus-circle me-1"></i><?php echo 'Add Customer'; ?></button>
                                     </div>
                                     <div class="input-group input-group-sm input-group-merge customer-search-group" id="customerGroup_customerSearch">
                                         <span class="input-group-text p-2 cursor-pointer dc-cust-search-icon party-search-icon" id="openCustomerSearchModal"><i class="icon-base ph ph-magnifying-glass"></i></span>
@@ -315,7 +315,7 @@ $_addrLines = buildDispatchAddressLines($DispatchAddress ?? null);
                                     <?php endif; ?>
                                 </div>
                                 <div class="col-md-2">
-                                    <label class="form-label small fw-semibold"><?php echo t('lbl_dispatch_date', 'Dispatch Date'); ?> <span class="text-danger">*</span></label>
+                                    <label class="form-label small fw-semibold"><?php echo 'Dispatch Date'; ?> <span class="text-danger">*</span></label>
                                     <div class="input-group input-group-sm input-group-merge">
                                         <span class="input-group-text bg-white"><i class="icon-base ph ph-calendar"></i></span>
                                         <input type="text" class="form-control form-control-sm bg-white" id="transDate_disp" readonly="readonly"
@@ -334,7 +334,7 @@ $_addrLines = buildDispatchAddressLines($DispatchAddress ?? null);
                                     <input type="hidden" id="deliveryByDate" name="deliveryBy" value="<?php echo $_deliveryByDate; ?>" />
                                 </div>
                                 <div class="col-md-2" id="returnDateWrap" style="<?php echo !in_array($_challanType, ['Returnable', 'Job Work']) ? 'display:none;' : ''; ?>">
-                                    <label class="form-label small fw-semibold"><?php echo t('lbl_expected_return_date', 'Expected Return Date'); ?></label>
+                                    <label class="form-label small fw-semibold"><?php echo 'Expected Return Date'; ?></label>
                                     <div class="input-group input-group-sm input-group-merge">
                                         <span class="input-group-text bg-white"><i class="icon-base ph ph-calendar"></i></span>
                                         <input type="text" class="form-control form-control-sm bg-white" id="returnDate_disp" readonly="readonly"
@@ -343,7 +343,7 @@ $_addrLines = buildDispatchAddressLines($DispatchAddress ?? null);
                                     <input type="hidden" id="returnDate" name="returnDate" value="<?php echo $_returnDate; ?>" />
                                 </div>
                                 <div class="col-md-2">
-                                    <label class="form-label small fw-semibold"><?php echo t('lbl_reference', 'Reference'); ?></label>
+                                    <label class="form-label small fw-semibold"><?php echo 'Reference'; ?></label>
                                     <input type="text" id="vehicleNumber" name="vehicleNumber" class="form-control form-control-sm"
                                            placeholder="Vehicle / PO / Ref No." maxlength="50"
                                            value="<?php echo htmlspecialchars($_vehicleNo); ?>" />
@@ -399,6 +399,8 @@ $_addrLines = buildDispatchAddressLines($DispatchAddress ?? null);
 <?php $this->load->view('common/transactions/pricelist_select_modal'); ?>
 <script src="/js/transactions/forms/pricelist_trans.js"></script>
 <script src="/js/transactions/forms/transprefix.js"></script>
+<script src="/js/transactions/forms/form_prefix_add.js"></script>
+<script src="/js/transactions/forms/form_signature_add.js"></script>
 <script src="/js/transactions/forms/modaladdress.js"></script>
 <script src="/js/common/category_form.js"></script>
 <script src="/js/common/product_form.js"></script>

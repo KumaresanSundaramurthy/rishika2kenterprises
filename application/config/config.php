@@ -388,25 +388,8 @@ $config['sess_samesite'] = 'Lax';
 $config['sess_expiration'] = 7200;
 $config['sess_match_ip'] = FALSE;
 
-$_sess_redis_host = getenv('REDIS_HOST');
-if (!empty($_sess_redis_host)) {
-    $_sess_protocol = getenv('REDIS_PROTOCOL') ?: 'tcp';
-    $_sess_port     = getenv('REDIS_PORT')     ?: '6379';
-    $_sess_password = getenv('REDIS_PASSWORD') ?: '';
-    $_sess_username = getenv('REDIS_USERNAME') ?: '';
-    $_sess_database = getenv('REDIS_DATABASE') ?: '0';
-
-    $config['sess_driver']    = 'redis';
-    $config['sess_save_path'] = $_sess_protocol . '://' . $_sess_redis_host . ':' . $_sess_port
-        . '?auth='     . $_sess_password
-        . '&username=' . $_sess_username
-        . '&database=' . $_sess_database
-        . '&timeout=0.0';
-} else {
-    $config['sess_driver']    = 'files';
-    $config['sess_save_path'] = sys_get_temp_dir();
-}
-unset($_sess_redis_host, $_sess_protocol, $_sess_port, $_sess_password, $_sess_username, $_sess_database);
+$config['sess_driver']    = 'files';
+$config['sess_save_path'] = sys_get_temp_dir();
 $config['sess_time_to_update'] = 300;
 $config['sess_regenerate_destroy'] = FALSE;
 

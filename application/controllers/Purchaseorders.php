@@ -47,23 +47,23 @@ class Purchaseorders extends MY_Controller {
             $this->load->view('transactions/purchaseorders/forms/form', $this->pageData);
 
         } catch (ValidationException $e) {
-            redirect('purchaseorders', 'refresh');
+            redirect('purchaseorders');
         } catch (Exception $e) {
             $this->notifyError('Purchaseorders::create', $e);
-            redirect('purchaseorders', 'refresh');
+            redirect('purchaseorders');
         }
     }
 
     public function edit(int $transUID = 0): void {
         try {
-            if ($transUID <= 0) { redirect('purchaseorders', 'refresh'); return; }
+            if ($transUID <= 0) { redirect('purchaseorders'); return; }
 
             $this->pageData['JwtData']->ModuleUID = $this->pageModuleUID;
             $orgUID   = (int)$this->pageData['JwtData']->Org->OrgUID;
             $url      = 'api/purchaseorders/getFormData?orgId=' . $orgUID . '&TransUID=' . $transUID . '&langCode=' . $this->_uiLang();
             $formResp = services_get($url, withJwt: true);
             if (!$formResp || !empty($formResp->Error) || empty($formResp->POData)) {
-                redirect('purchaseorders', 'refresh'); return;
+                redirect('purchaseorders'); return;
             }
 
             $this->pageData['POData']             = $formResp->POData;
@@ -81,10 +81,10 @@ class Purchaseorders extends MY_Controller {
             $this->load->view('transactions/purchaseorders/forms/form', $this->pageData);
 
         } catch (ValidationException $e) {
-            redirect('purchaseorders', 'refresh');
+            redirect('purchaseorders');
         } catch (Exception $e) {
             $this->notifyError('Purchaseorders::edit', $e);
-            redirect('purchaseorders', 'refresh');
+            redirect('purchaseorders');
         }
     }
 

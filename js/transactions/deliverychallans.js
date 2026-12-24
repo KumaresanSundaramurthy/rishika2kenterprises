@@ -78,47 +78,6 @@ function _dcEsc(str) {
     return $('<span>').text(str || '').html();
 }
 
-/**
- * @param {string} dateStr
- * @returns {string}
- */
-function _dcFmtDate(dateStr) {
-    if (!dateStr) return '';
-    var d = new Date((dateStr + '').replace(/-/g, '/').replace('T', ' '));
-    if (isNaN(d.getTime())) return dateStr;
-    var fmt    = _transListDateFormat || 'd M Y';
-    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    var pad    = function (n) { return n < 10 ? '0' + n : n; };
-    return fmt.replace('d', pad(d.getDate()))
-              .replace('j', d.getDate())
-              .replace('M', months[d.getMonth()])
-              .replace('m', pad(d.getMonth() + 1))
-              .replace('n', d.getMonth() + 1)
-              .replace('Y', d.getFullYear())
-              .replace('y', String(d.getFullYear()).slice(-2));
-}
-
-/**
- * @param {string} dateStr
- * @param {string} updatedBy
- * @returns {string}
- */
-function _dcFmtUpdated(dateStr, updatedBy) {
-    if (!dateStr) return '<div class="r2k-col-date">—</div><div class="text-muted r2k-col-date-by">by —</div>';
-    var d = new Date((dateStr + '').replace(/-/g, '/').replace('T', ' '));
-    if (isNaN(d.getTime())) return '<div class="r2k-col-date">' + _dcEsc(dateStr) + '</div>';
-    var diff = Math.floor((Date.now() - d.getTime()) / 1000);
-    var ago  = '';
-    if (diff < 60)         { ago = 'just now'; }
-    else if (diff < 3600)  { ago = Math.floor(diff / 60) + 'm ago'; }
-    else if (diff < 86400) { ago = Math.floor(diff / 3600) + 'h ago'; }
-    else if (diff < 2592000)  { ago = Math.floor(diff / 86400) + 'd ago'; }
-    else if (diff < 31536000) { ago = Math.floor(diff / 2592000) + 'mo ago'; }
-    var html = '<div class="r2k-col-date">' + _dcFmtDate(dateStr) + '</div>';
-    if (ago) html += '<div class="r2k-col-date-ago">' + ago + '</div>';
-    html += '<div class="text-muted r2k-col-date-by">by ' + _dcEsc(updatedBy || '—') + '</div>';
-    return html;
-}
 
 /**
  * @param {string}      name
@@ -263,7 +222,7 @@ function _buildDCRows(rows, offset) {
             custHtml += '<div class="inv-contact-icons">';
             if (hasMobile) {
                 custHtml += '<a href="javascript:void(0)" class="wa inv-wa-link" data-wa-url="https://wa.me/' + waNum + '?text=' + waMsg + '" data-bs-toggle="tooltip" data-bs-trigger="hover" title="WhatsApp"><i class="ph ph-whatsapp-logo"></i></a>';
-                custHtml += '<button class="comm-send-single sms" data-commtype="SMS" data-recipienttype="Customer" data-uid="' + (r.PartyUID | 0) + '" data-name="' + _dcEsc(partyName) + '" data-mobile="' + _dcEsc(mobileNum) + '" data-email="' + _dcEsc(partyEmail) + '" data-module-uid="' + (r.ModuleUID | 0) + '" data-bs-toggle="tooltip" data-bs-trigger="hover" title="Send SMS"><i class="ph ph-chat-dots"></i></button>';
+                custHtml += '<button class="comm-send-single sms d-none" data-commtype="SMS" data-recipienttype="Customer" data-uid="' + (r.PartyUID | 0) + '" data-name="' + _dcEsc(partyName) + '" data-mobile="' + _dcEsc(mobileNum) + '" data-email="' + _dcEsc(partyEmail) + '" data-module-uid="' + (r.ModuleUID | 0) + '" data-bs-toggle="tooltip" data-bs-trigger="hover" title="Send SMS"><i class="ph ph-chat-dots"></i></button>';
             }
             if (hasEmail) {
                 custHtml += '<button class="comm-send-single em" data-commtype="Email" data-recipienttype="Customer" data-uid="' + (r.PartyUID | 0) + '" data-trans-uid="' + (r.TransUID | 0) + '" data-name="' + _dcEsc(partyName) + '" data-mobile="' + _dcEsc(mobileNum) + '" data-email="' + _dcEsc(partyEmail) + '" data-module-uid="' + (r.ModuleUID | 0) + '" data-bs-toggle="tooltip" data-bs-trigger="hover" title="Send Email"><i class="ph ph-envelope"></i></button>';
@@ -287,7 +246,7 @@ function _buildDCRows(rows, offset) {
             actHtml += '<li><hr class="dropdown-divider my-1"></li>';
             if (hasMobile) {
                 actHtml += '<li><a class="dropdown-item inv-wa-link" href="javascript:void(0)" data-wa-url="https://wa.me/' + waNum + '?text=' + waMsg + '" style="color:#25d366;"><i class="ph ph-whatsapp-logo me-2"></i>Share via WhatsApp</a></li>';
-                actHtml += '<li><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="Customer" data-uid="' + (r.PartyUID | 0) + '" data-name="' + _dcEsc(partyName) + '" data-mobile="' + _dcEsc(mobileNum) + '" data-email="' + _dcEsc(partyEmail) + '" data-module-uid="' + (r.ModuleUID | 0) + '" style="color:#0097a7;"><i class="ph ph-chat-dots me-2"></i>Send SMS</button></li>';
+                actHtml += '<li class="d-none"><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="Customer" data-uid="' + (r.PartyUID | 0) + '" data-name="' + _dcEsc(partyName) + '" data-mobile="' + _dcEsc(mobileNum) + '" data-email="' + _dcEsc(partyEmail) + '" data-module-uid="' + (r.ModuleUID | 0) + '" style="color:#0097a7;"><i class="ph ph-chat-dots me-2"></i>Send SMS</button></li>';
             }
             if (hasEmail) {
                 actHtml += '<li><button class="dropdown-item comm-send-single" data-commtype="Email" data-recipienttype="Customer" data-uid="' + (r.PartyUID | 0) + '" data-trans-uid="' + (r.TransUID | 0) + '" data-name="' + _dcEsc(partyName) + '" data-mobile="' + _dcEsc(mobileNum) + '" data-email="' + _dcEsc(partyEmail) + '" data-module-uid="' + (r.ModuleUID | 0) + '" style="color:#1565c0;"><i class="ph ph-envelope me-2"></i>Send Email</button></li>';
@@ -330,7 +289,12 @@ function _buildDCRows(rows, offset) {
         html += '<td><span class="' + typeBadgeCls + '" style="font-size:var(--r2k-text-xs);">' + _dcEsc(challanType) + '</span></td>';
         html += '<td class="inv-party-td">' + custHtml + '</td>';
         html += '<td class="' + dueClass + '">' + expHtml + '</td>';
-        html += '<td>' + _dcFmtUpdated(r.UpdatedOn, r.UpdatedBy) + '</td>';
+        var updDc = r2kFormatDateTime(r.UpdatedOn || '');
+        html += '<td>'
+            + '<div class="r2k-col-date">' + _dcEsc(updDc.formatted) + '</div>'
+            + (updDc.ago ? '<div class="r2k-col-date-ago">' + updDc.ago + '</div>' : '')
+            + '<div class="text-muted r2k-col-date-by">by ' + _dcEsc(r.UpdatedBy || '—') + '</div>'
+            + '</td>';
         html += '<td style="width:50px">' + actHtml + '</td>';
         html += '</tr>';
     });

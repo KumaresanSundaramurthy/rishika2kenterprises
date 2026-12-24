@@ -13,7 +13,7 @@ class Designations extends MY_Controller {
             $this->load->view('hrms/designations/view', $this->pageData);
         } catch (Exception $e) {
             $this->notifyError('Designations::index', $e);
-            redirect('dashboard', 'refresh');
+            redirect('dashboard');
         }
     }
 

@@ -50,7 +50,7 @@ class Inventory extends MY_Controller {
 
         } catch (Throwable $e) {
             notifyError('Inventory::index', $e);
-            redirect('dashboard', 'refresh');
+            redirect('dashboard');
         }
 
     }
@@ -82,7 +82,7 @@ class Inventory extends MY_Controller {
 
         } catch (Throwable $e) {
             notifyError('Inventory::timelinePage', $e);
-            redirect('dashboard', 'refresh');
+            redirect('inventory');
         }
 
     }
@@ -91,7 +91,7 @@ class Inventory extends MY_Controller {
 
     public function serialsPage(): void {
 
-        if (!$this->_loadPageTitle($this->pageModuleUID)) {
+        if (!$this->_loadPageTitle(121)) {
             $this->load->view('common/module_error', $this->pageData);
             return;
         }
@@ -101,14 +101,15 @@ class Inventory extends MY_Controller {
             $initStatus    = ucfirst(strtolower($this->input->get('status') ?: ''));
             if (!in_array($initStatus, $validStatuses, true)) $initStatus = '';
 
-            $this->pageData['InitStatus'] = $initStatus;
-            $this->pageData['InitSearch'] = trim($this->input->get('search') ?: '');
+            $this->pageData['PageBackUrl'] = '/inventory';
+            $this->pageData['InitStatus']  = $initStatus;
+            $this->pageData['InitSearch']  = trim($this->input->get('search') ?: '');
 
             $this->load->view('inventory/serials_view', $this->pageData);
 
         } catch (Throwable $e) {
             notifyError('Inventory::serialsPage', $e);
-            redirect('inventory', 'refresh');
+            redirect('inventory');
         }
     }
 }

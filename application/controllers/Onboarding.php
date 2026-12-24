@@ -13,7 +13,7 @@ class Onboarding extends MY_Controller {
 
         /* If already complete, send to dashboard */
         if ($jwtData && (int)($jwtData->Org->IsOnboardingComplete ?? 1) === 1) {
-            redirect('dashboard', 'refresh');
+            redirect('dashboard');
             return;
         }
 

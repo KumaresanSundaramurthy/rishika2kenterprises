@@ -1,31 +1,25 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed'); ?>
 
-<?php $this->load->view('common/header'); ?>
+<?php $this->load->view('common/transactions/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
     <div class="layout-container">
         <?php $this->load->view('common/menu_view'); ?>
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => 'Purchase Price List',
-                    'pageDescription' => 'Latest purchase price per product per vendor — updated on every purchase',
-                ]); ?>
-                <div class="container-xxl flex-grow-1">
-                    <div class="card">
-                        <div class="trans-toolbar">
-                            <div class="trans-toolbar-filters d-flex align-items-center gap-2 flex-wrap ms-2">
-                                <div class="r2k-search-wrap is-expanded">
-                                    <i class="ph ph-magnifying-glass r2k-si"></i>
-                                    <input type="text" id="pplSearchInput"
-                                           placeholder="Search product, SKU, vendor…">
-                                </div>
-                            </div>
-                            <div class="trans-toolbar-actions">
-                                <a href="#" class="r2k-icon-btn PageRefresh" title="Refresh"><i class="ph ph-arrow-clockwise"></i></a>
-                            </div>
-                        </div>
+                <?php $this->load->view('common/apex/page_header'); ?>
 
+                <div class="apex-filter-row">
+                    <div class="r2k-search-wrap is-expanded">
+                        <i class="ph ph-magnifying-glass r2k-si"></i>
+                        <input type="text" id="pplSearchInput" placeholder="Search product, SKU, vendor…">
+                    </div>
+                    <div class="apex-filter-spacer"></div>
+                    <a href="javascript:void(0);" class="apex-filter-btn pageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
+                </div>
+
+                <div class="container-xxl flex-grow-1">
+                    <div class="card apex-main-card">
                         <div class="table-responsive">
                             <table class="table trans-table MainviewTable mb-0" id="pplTable">
                                 <thead class="r2k-thead">

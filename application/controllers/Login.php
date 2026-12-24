@@ -10,13 +10,13 @@ class Login extends CI_Controller {
     }
 
     public function index() {
-        redirect('login', 'refresh');
+        redirect('dashboard');
     }
 
     public function login(): void {
         $this->load->helper('auth');
         if (is_authenticated()) {
-            redirect('dashboard', 'refresh');
+            redirect('dashboard');
             return;
         }
         $this->load->view('login/view', [
@@ -53,7 +53,7 @@ class Login extends CI_Controller {
             $PostData = $this->input->post();
             if (empty(trim($PostData['UserName'] ?? ''))) {
                 $this->session->set_flashdata('danger', 'Username is required.');
-                redirect('login', 'refresh');
+                redirect('login');
                 return;
             }
 
@@ -76,7 +76,7 @@ class Login extends CI_Controller {
                     ? (is_array($resp->message) ? implode(', ', $resp->message) : $resp->message)
                     : 'Invalid username or password.';
                 $this->session->set_flashdata('danger', $msg);
-                redirect('login', 'refresh');
+                redirect('login');
                 return;
             }
 
@@ -103,7 +103,7 @@ class Login extends CI_Controller {
             /* 180-day password expiry — store changeToken in session; NestJS validates it on submit. */
             if ($nextStep === 'FORCE_PASSWORD_CHANGE' && !empty($resp->changeToken)) {
                 $this->session->set_userdata('force_pw_token', $resp->changeToken);
-                redirect('change-password/forced', 'refresh');
+                redirect('change-password/forced');
                 return;
             }
 
@@ -112,19 +112,19 @@ class Login extends CI_Controller {
             $_paymentPages = ['subscribe', 'signuppayment'];
 
             if (in_array($nextStep, ['SUBSCRIBE', 'ONBOARDING'])) {
-                redirect('subscribe', 'refresh');
+                redirect('subscribe');
             } elseif ($nextStep === 'RENEW') {
-                redirect('subscription/renew?reason=expired', 'refresh');
+                redirect('subscription/renew?reason=expired');
             } elseif (!empty($intendedUrl) && !in_array(explode('/', $intendedUrl)[0], $_paymentPages)) {
-                redirect($intendedUrl, 'refresh');
+                redirect($intendedUrl);
             } else {
-                redirect('dashboard', 'refresh');
+                redirect('dashboard');
             }
 
         } catch (Exception $e) {
             notifyError('Login::doLoginForm', $e);
             $this->session->set_flashdata('danger', $e->getMessage());
-            redirect('login', 'refresh');
+            redirect('login');
         }
 
     }
@@ -177,14 +177,14 @@ class Login extends CI_Controller {
 
     public function forgotPassword() {
         $this->load->helper('auth');
-        if (is_authenticated()) { redirect('dashboard', 'refresh'); return; }
+        if (is_authenticated()) { redirect('dashboard'); return; }
         $this->load->view('login/forgot_password', ['OrgLogo' => $this->_getDefaultOrgLogo()]);
     }
 
     public function showResetForm($token = null): void {
         $this->load->helper('auth');
-        if (is_authenticated()) { redirect('dashboard', 'refresh'); return; }
-        if (empty($token)) { redirect('forgot-password', 'refresh'); return; }
+        if (is_authenticated()) { redirect('dashboard'); return; }
+        if (empty($token)) { redirect('forgot-password'); return; }
 
         $httpCode  = null;
         $tokenInfo = services_get('api/auth/password/reset/' . urlencode($token), services_server_headers(), 10, false, $httpCode);
@@ -192,7 +192,7 @@ class Login extends CI_Controller {
         if (!$tokenInfo) {
             /* 410 = expired token; anything else (404, network error) = invalid */
             $this->session->set_flashdata('token_error', $httpCode === 410 ? 'expired' : 'invalid');
-            redirect('forgot-password', 'refresh');
+            redirect('forgot-password');
             return;
         }
 
@@ -206,7 +206,7 @@ class Login extends CI_Controller {
         $token = trim((string)$this->input->post('ResetToken'));
         try {
             $this->load->helper('auth');
-            if (is_authenticated()) { redirect('dashboard', 'refresh'); return; }
+            if (is_authenticated()) { redirect('dashboard'); return; }
 
             $password = (string)$this->input->post('NewPassword');
             $confirm  = (string)$this->input->post('ConfirmPassword');
@@ -245,7 +245,7 @@ class Login extends CI_Controller {
                 /* 410 = expired token — send back to forgot-password to request a fresh link */
                 if ($httpCode === 410) {
                     $this->session->set_flashdata('token_error', 'expired');
-                    redirect('forgot-password', 'refresh');
+                    redirect('forgot-password');
                     return;
                 }
                 $this->session->set_flashdata('danger', $msg);
@@ -254,7 +254,7 @@ class Login extends CI_Controller {
             }
 
             $this->session->set_flashdata('success', 'Password updated successfully. You can now sign in.');
-            redirect('login', 'refresh');
+            redirect('login');
 
         } catch (Exception $e) {
             notifyError('Login::doForgotReset', $e);
@@ -267,11 +267,11 @@ class Login extends CI_Controller {
 
     public function forcedPasswordChange(): void {
         $this->load->helper('auth');
-        if (is_authenticated()) { redirect('dashboard', 'refresh'); return; }
+        if (is_authenticated()) { redirect('dashboard'); return; }
 
         $changeToken = (string)($this->session->userdata('force_pw_token') ?? '');
         if (empty($changeToken)) {
-            redirect('login', 'refresh');
+            redirect('login');
             return;
         }
 
@@ -288,13 +288,13 @@ class Login extends CI_Controller {
                     ? (is_array($resp->message) ? implode(', ', $resp->message) : $resp->message)
                     : 'Something went wrong. Please try again.';
                 $this->session->set_flashdata('danger', $msg);
-                redirect('change-password/forced', 'refresh');
+                redirect('change-password/forced');
                 return;
             }
 
             $this->session->unset_userdata('force_pw_token');
             $this->session->set_flashdata('success', 'Password updated. Please sign in with your new password.');
-            redirect('login', 'refresh');
+            redirect('login');
             return;
         }
 
@@ -432,7 +432,7 @@ class Login extends CI_Controller {
         }
         delete_cookie(getenv('JWT_COOKIE_NAME'));
         $this->session->sess_destroy();
-        redirect('login', 'refresh');
+        redirect('login');
     }
 
     /* Checks Upstash first (TTL 1 h) to avoid a cold-start NestJS call on every page load. */

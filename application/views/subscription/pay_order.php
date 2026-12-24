@@ -4,11 +4,7 @@
         <?php $this->load->view('common/menu_view'); ?>
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => 'Complete Payment',
-                    'pageDescription' => 'Review your order and pay securely via Razorpay.',
-                    'pageBackUrl'     => $backUrl,
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
 
                 <div class="container-xxl flex-grow-1 container-p-y pt-2">
                     <div class="row justify-content-center">

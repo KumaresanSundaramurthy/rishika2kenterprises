@@ -127,12 +127,14 @@ $(function () {
     transDatePickr('#dueDate_disp', '#dueDate', false, false, false, false, (_isEdit && !_isDraftEdit) ? '' : '#transDate');
 
     if (!_isEdit) {
-        var _dueDatePicker   = document.querySelector('#dueDate')    ? document.querySelector('#dueDate')._flatpickr    : null;
-        var _transDatePicker = document.querySelector('#transDate')  ? document.querySelector('#transDate')._flatpickr  : null;
+        var _dueDatePicker   = document.querySelector('#dueDate')   ? document.querySelector('#dueDate')._flatpickr   : null;
+        var _transDatePicker = document.querySelector('#transDate') ? document.querySelector('#transDate')._flatpickr : null;
         if (_dueDatePicker && _transDatePicker) {
             document.querySelector('#transDate').addEventListener('change', function () {
                 if (_transDatePicker.selectedDates[0]) {
-                    _dueDatePicker.setDate(_transDatePicker.selectedDates[0], true);
+                    var _dueDays = (typeof _invDueDays === 'number' && _invDueDays > 0) ? _invDueDays : 30;
+                    var _newDue  = new Date(_transDatePicker.selectedDates[0].getTime() + _dueDays * 86400000);
+                    _dueDatePicker.setDate(_newDue, true);
                 }
             });
         }
@@ -512,7 +514,7 @@ $(function () {
                         _pendingPrintFormat = null;
                         _isDirty = false;
                         if (response.Token) {
-                            window.open('/flow/doc/' + response.Token + '?format=' + _fmt, '_blank');
+                            window.open('/app/flow/doc/' + response.Token + '?format=' + _fmt, '_blank');
                         }
                         window._r2kRedirecting = true;
                         showUIBlock();

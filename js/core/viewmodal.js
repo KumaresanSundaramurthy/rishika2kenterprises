@@ -165,13 +165,19 @@
      * @returns {string}
      */
     function _buildActionPanel(h) {
-        var hasMobile = !!(String(h.PartyMobile || '').trim());
-        var hasEmail  = !!(String(h.PartyEmail  || '').trim());
+        var hasMobile  = !!(String(h.PartyMobile || '').trim());
+        var hasEmail   = !!(String(h.PartyEmail  || '').trim());
+        var docStatus  = String(h.DocStatus || '').toLowerCase();
+        var isPending  = (docStatus === 'issued' || docStatus === 'partial');
+        var isInvoice  = (parseInt(h.ModuleUID, 10) === 103);
 
         var commBtns = '';
         if (hasEmail)  commBtns += _apBtn('email',    'ph ph-envelope',    t('vm_act_email',    'Email'));
-        if (hasMobile) commBtns += _apBtn('sms',      'ph ph-chat-dots', t('act_send_sms',   'Send SMS'));
+        if (hasMobile) commBtns += _apBtn('sms',      'ph ph-chat-dots',   t('act_send_sms',   'Send SMS'), 'd-none');
         if (hasMobile) commBtns += _apBtn('whatsapp', 'ph ph-whatsapp-logo',   'WhatsApp');
+        if (hasEmail && isPending && isInvoice) {
+            commBtns += _apBtn('send-reminder', 'ph ph-bell-ringing', 'Send Reminder');
+        }
 
         var docBtns =
             _apBtn('print',    'ph ph-printer',  t('vm_act_print',    'Print')) +
@@ -469,6 +475,7 @@
             typeBg     : '#e0f5fb',
             hasPayments: false,
             validLabel : t('vm_valid_until', 'Valid Until'),
+            entityType : 'Quotation',
         },
         'invoice': {
             title      : t('type_invoice', 'Invoice') + ' Details',
@@ -479,6 +486,7 @@
             typeColor  : '#0d6efd',
             typeBg     : '#e8f0fe',
             hasPayments: true,
+            entityType : 'Invoice',
         },
         'purchase': {
             title      : t('type_purchase_bill', 'Purchase Bill') + ' Details',
@@ -490,6 +498,7 @@
             typeBg     : '#f0ebff',
             hasPayments: true,
             validLabel : t('vm_bill_due', 'Bill Due'),
+            entityType : 'Purchase',
         },
         'salesorder': {
             title      : t('type_sales_order', 'Sales Order') + ' Details',
@@ -501,6 +510,7 @@
             typeBg     : '#fff8e1',
             hasPayments: false,
             validLabel : t('vm_exp_delivery', 'Expected Delivery'),
+            entityType : 'SalesOrder',
         },
         'purchaseorder': {
             title      : t('type_purchase_order', 'Purchase Order') + ' Details',
@@ -512,6 +522,7 @@
             typeBg     : '#e0f5f2',
             hasPayments: false,
             validLabel : t('vm_exp_delivery', 'Expected Delivery'),
+            entityType : 'PurchaseOrder',
         },
         'salesreturn': {
             title      : 'Sales Return Details',
@@ -522,6 +533,7 @@
             typeColor  : '#0891b2',
             typeBg     : '#e0f5fb',
             hasPayments: false,
+            entityType : 'SalesReturn',
         },
         'creditnote': {
             title      : 'Credit Note Details',
@@ -532,6 +544,7 @@
             typeColor  : '#0891b2',
             typeBg     : '#e0f5fb',
             hasPayments: false,
+            entityType : 'CreditNote',
         },
         'purchasereturn': {
             title      : 'Purchase Return Details',
@@ -542,6 +555,7 @@
             typeColor  : '#d97706',
             typeBg     : '#fff8e1',
             hasPayments: false,
+            entityType : 'PurchaseReturn',
         },
         'deliverychallan': {
             title      : 'Delivery Challan Details',
@@ -553,6 +567,7 @@
             typeBg     : '#dcfce7',
             hasPayments: false,
             validLabel : t('vm_exp_return', 'Expected Return'),
+            entityType : 'DeliveryChallan',
         },
         'proformainvoice': {
             title      : 'Pro Forma Invoice Details',
@@ -564,6 +579,7 @@
             typeBg     : '#ede9fe',
             hasPayments: false,
             validLabel : t('vm_valid_until', 'Valid Until'),
+            entityType : 'ProformaInvoice',
         },
     };
 
@@ -600,6 +616,138 @@
             '<div class="row g-2">' + cards + '</div>' +
         '</div>';
     }
+
+    // ── History tab helpers ────────────────────────────────────────────────────
+    function _spinnerHtml() {
+        return '<div class="d-flex justify-content-center py-5"><div class="spinner-border text-primary"></div></div>';
+    }
+
+    /**
+     * @param {Array} items - Audit log entries
+     * @returns {string}
+     */
+    function _buildAuditRows(items) {
+        if (!items || !items.length) {
+            return '<tr><td colspan="4" class="text-center text-muted py-3">No audit history found</td></tr>';
+        }
+        var rows = '';
+        items.forEach(function (a) {
+            rows += '<tr>' +
+                '<td class="vtm-item-sub">' + _fmtDate(a.ActionDate || a.CreatedOn) + '</td>' +
+                '<td><span class="badge bg-light text-dark border">' + _esc(a.ActionType || a.Action || '—') + '</span></td>' +
+                '<td>' + _esc(a.Summary || a.Reference || '—') + '</td>' +
+                '<td class="vtm-item-sub">' + _esc(a.UserName || '—') + '</td>' +
+            '</tr>';
+        });
+        return rows;
+    }
+
+    /**
+     * @param {Array} items - Communication log entries
+     * @returns {string}
+     */
+    function _buildCommRows(items) {
+        if (!items || !items.length) {
+            return '<tr><td colspan="5" class="text-center text-muted py-3">No communications found</td></tr>';
+        }
+        var rows = '';
+        items.forEach(function (c) {
+            var stCls  = c.SentType === 'Send' ? 'bg-primary' : (c.SentType === 'Manual' ? 'bg-warning text-dark' : 'bg-secondary');
+            var staCls = c.Status  === 'Sent'  ? 'bg-success' : 'bg-danger';
+            rows += '<tr>' +
+                '<td class="vtm-item-sub">' + _fmtDate(c.SentOn) + '</td>' +
+                '<td>' +
+                    '<span class="badge ' + stCls + ' me-1">' + _esc(c.SentType || '—') + '</span>' +
+                    '<span class="badge bg-light text-secondary border">' + _esc(c.CommType || '—') + '</span>' +
+                '</td>' +
+                '<td class="vtm-item-sub">' + _esc(c.RecipientContact || c.RecipientName || '—') + '</td>' +
+                '<td class="vtm-item-sub">' + _esc(c.Subject || '—') + '</td>' +
+                '<td><span class="badge ' + staCls + '">' + _esc(c.Status || '—') + '</span></td>' +
+            '</tr>';
+        });
+        return rows;
+    }
+
+    /**
+     * Wraps detail HTML in a tab structure with lazy Audit Log and Communications tabs.
+     * @param {number} uid
+     * @param {number} moduleUID
+     * @param {string} entityType
+     * @param {string} detailHtml
+     * @returns {string}
+     */
+    function _buildTabWrapperHtml(uid, moduleUID, entityType, detailHtml) {
+        return '<div class="vtm-hist-wrapper" data-uid="' + uid + '" data-module="' + moduleUID + '" data-entity-type="' + _esc(entityType) + '">' +
+            '<ul class="nav vtm-hist-nav" id="vtmHistTabs" role="tablist">' +
+                '<li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#vtmTabDetails" type="button" role="tab">' +
+                    '<i class="ph ph-file-text me-1"></i>Details</button></li>' +
+                '<li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#vtmTabAudit" type="button" role="tab" data-loaded="0">' +
+                    '<i class="ph ph-clock-clockwise me-1"></i>Audit Log</button></li>' +
+                '<li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#vtmTabComm" type="button" role="tab" data-loaded="0">' +
+                    '<i class="ph ph-chat-dots me-1"></i>Communications</button></li>' +
+            '</ul>' +
+            '<div class="tab-content">' +
+                '<div class="tab-pane fade show active" id="vtmTabDetails" role="tabpanel">' + detailHtml + '</div>' +
+                '<div class="tab-pane fade" id="vtmTabAudit" role="tabpanel">' + _spinnerHtml() + '</div>' +
+                '<div class="tab-pane fade" id="vtmTabComm" role="tabpanel">' + _spinnerHtml() + '</div>' +
+            '</div>' +
+        '</div>';
+    }
+
+    // ── History tab lazy-load ──────────────────────────────────────────────────
+    $(document).on('show.bs.tab', '#viewTransModal [data-bs-toggle="tab"]', function () {
+        var $btn   = $(this);
+        var target = $btn.attr('data-bs-target');
+        if (target === '#vtmTabDetails') return;
+        if ($btn.data('loaded')) return;
+        $btn.data('loaded', 1);
+
+        var $w     = $btn.closest('.vtm-hist-wrapper');
+        var uid    = parseInt($w.data('uid'),          10) || 0;
+        var mod    = parseInt($w.data('module'),       10) || 0;
+        var eType  = String($w.data('entity-type')    || '');
+        var orgId  = parseInt(JwtData.Org.OrgUID,      10);
+        var $pane  = $(target);
+
+        if (target === '#vtmTabAudit') {
+            $.ajax({
+                url    : global_services_url + 'api/activitylog/getEntityHistory',
+                method : 'GET',
+                headers: { Authorization: 'Bearer ' + JwtToken },
+                data   : { orgId: orgId, EntityUID: uid, EntityType: eType },
+            }).done(function (r) {
+                var items = (r && Array.isArray(r.Data)) ? r.Data : [];
+                $pane.html(
+                    '<div class="table-responsive px-2 py-2">' +
+                    '<table class="table table-sm table-hover mb-0 vtm-hist-table">' +
+                    '<thead><tr><th>Date</th><th>Action</th><th>Summary</th><th>User</th></tr></thead>' +
+                    '<tbody>' + _buildAuditRows(items) + '</tbody>' +
+                    '</table></div>'
+                );
+            }).fail(function () {
+                $pane.html('<div class="alert alert-warning m-3">Could not load audit history.</div>');
+            });
+
+        } else if (target === '#vtmTabComm') {
+            $.ajax({
+                url    : global_services_url + 'api/activitylog/getCommLog',
+                method : 'GET',
+                headers: { Authorization: 'Bearer ' + JwtToken },
+                data   : { orgId: orgId, ModuleUID: mod, EntityUID: uid },
+            }).done(function (r) {
+                var items = (r && Array.isArray(r.Data)) ? r.Data : [];
+                $pane.html(
+                    '<div class="table-responsive px-2 py-2">' +
+                    '<table class="table table-sm table-hover mb-0 vtm-hist-table">' +
+                    '<thead><tr><th>Date</th><th>Type</th><th>Recipient</th><th>Subject</th><th>Status</th></tr></thead>' +
+                    '<tbody>' + _buildCommRows(items) + '</tbody>' +
+                    '</table></div>'
+                );
+            }).fail(function () {
+                $pane.html('<div class="alert alert-warning m-3">Could not load communication history.</div>');
+            });
+        }
+    });
 
     // ── Action panel click handler ─────────────────────────────────────────────
     $(document).on('click', '#viewTransModal [data-vtm-action]', function () {
@@ -675,6 +823,16 @@
                     });
                 }
                 break;
+
+            case 'send-reminder':
+                if (typeof openSendReminderModal === 'function') {
+                    $('#viewTransModal').modal('hide');
+                    $('#invSendReminderModal').one('hidden.bs.modal', function () {
+                        $('#viewTransModal').modal('show');
+                    });
+                    openSendReminderModal(uid, email, partyName);
+                }
+                break;
         }
     });
 
@@ -742,7 +900,10 @@
                 bodyHtml += _buildAttachSectionHtml(resp.Attachments);
             }
 
-            $('#viewTransModalBody').html(bodyHtml);
+            // Wrap in tab structure (Details / Audit Log / Communications)
+            $('#viewTransModalBody').html(
+                _buildTabWrapperHtml(uid, moduleUID, cfg.entityType || '', bodyHtml)
+            );
 
         }).fail(function () {
             ajaxLoading(1);

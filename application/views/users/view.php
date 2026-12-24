@@ -921,12 +921,12 @@ $(function () {
         if (!_userIsDirty || !_userIsCreateMode) return;
         e.preventDefault();
         Swal.fire({
-            title             : t('swal_unsaved_title',   'Unsaved Changes'),
-            text              : t('swal_unsaved_msg',     'Your changes will be lost if you close now.'),
+            title             : 'Unsaved Changes',
+            text              : 'Your changes will be lost if you close now.',
             icon              : 'warning',
             showCancelButton  : true,
-            confirmButtonText : t('swal_unsaved_confirm', 'Close Anyway'),
-            cancelButtonText  : t('swal_unsaved_cancel',  'Stay'),
+            confirmButtonText : 'Close Anyway',
+            cancelButtonText  : 'Stay',
             confirmButtonColor: '#d33',
             cancelButtonColor : '#3085d6',
         }).then(function (result) {

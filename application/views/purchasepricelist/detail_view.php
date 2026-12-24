@@ -1,5 +1,5 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed'); ?>
-<?php $this->load->view('common/reader'); ?>
+<?php $this->load->view('common/transactions/header'); ?>
 
 <?php
     $JwtData      = $JwtData      ?? null;
@@ -11,13 +11,10 @@
         <?php $this->load->view('common/menu_view'); ?>
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => 'Purchase Price Detail',
-                    'pageDescription' => 'Purchase price history per vendor',
-                    'pageBackUrl'     => '/purchasepricelist',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
 
-                <div class="container-xxl flex-grow-1 container-p-y">
+                <div class="container-xxl flex-grow-1 container-p-y pt-3">
+                <div class="px-2">
 
                     <!-- ── Info Cards ──────────────────────────────────────── -->
                     <div class="row g-3 mb-3">
@@ -26,8 +23,8 @@
                             <div class="card h-100">
                                 <div class="card-body">
                                     <div class="d-flex align-items-center gap-2 mb-3">
-                                        <div class="avatar avatar-sm bg-label-primary">
-                                            <i class="ph ph-package fs-5"></i>
+                                        <div class="apex-stat-icon" style="background:#dbeafe;">
+                                            <i class="ph ph-package" style="color:#1d4ed8;"></i>
                                         </div>
                                         <span class="fw-semibold text-muted tinysmall text-uppercase">Product</span>
                                     </div>
@@ -44,8 +41,8 @@
                             <div class="card h-100">
                                 <div class="card-body">
                                     <div class="d-flex align-items-center gap-2 mb-3">
-                                        <div class="avatar avatar-sm bg-label-warning">
-                                            <i class="ph ph-storefront fs-5"></i>
+                                        <div class="apex-stat-icon" style="background:#fef3c7;">
+                                            <i class="ph ph-storefront" style="color:#d97706;"></i>
                                         </div>
                                         <span class="fw-semibold text-muted tinysmall text-uppercase">Vendor</span>
                                     </div>
@@ -61,8 +58,8 @@
                             <div class="card h-100">
                                 <div class="card-body">
                                     <div class="d-flex align-items-center gap-2 mb-3">
-                                        <div class="avatar avatar-sm bg-label-success">
-                                            <i class="ph ph-currency-inr fs-5"></i>
+                                        <div class="apex-stat-icon" style="background:#dcfce7;">
+                                            <i class="ph ph-currency-inr" style="color:#16a34a;"></i>
                                         </div>
                                         <span class="fw-semibold text-muted tinysmall text-uppercase">Latest Price</span>
                                     </div>
@@ -78,15 +75,12 @@
                     </div>
 
                     <!-- ── Purchase History Table ──────────────────────────── -->
-                    <div class="card">
-                        <div class="trans-toolbar">
-                            <div class="trans-toolbar-filters">
-                                <span class="fw-semibold">Purchase History</span>
-                                <span class="badge text-bg-light border ms-2" id="pplDetailCount"></span>
-                            </div>
-                            <div class="trans-toolbar-actions">
-                                <a href="#" class="r2k-icon-btn PageRefresh" title="Refresh"><i class="ph ph-arrow-clockwise"></i></a>
-                            </div>
+                    <div class="card apex-main-card">
+                        <div class="apex-filter-row">
+                            <span class="fw-semibold">Purchase History</span>
+                            <span class="badge text-bg-light border ms-1" id="pplDetailCount"></span>
+                            <div class="apex-filter-spacer"></div>
+                            <a href="javascript:void(0);" class="apex-filter-btn pageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
                         </div>
 
                         <div class="table-responsive">
@@ -112,7 +106,8 @@
                         </div>
                     </div>
 
-                </div>
+                </div><!-- /.px-2 -->
+                </div><!-- /.container-xxl -->
             </div>
             <?php $this->load->view('common/footer'); ?>
         </div>
@@ -231,6 +226,7 @@
      * @returns {void}
      */
     function _loadEntry() {
+        ajaxLoading(0);
         $.ajax({
             url    : global_services_url + 'api/purchasepricelist/view/' + _priceListUID,
             method : 'GET',
@@ -348,7 +344,7 @@
 
     // ── Refresh ──────────────────────────────────────────────────────────────
 
-    $(document).on('click', '.PageRefresh', function (e) {
+    $(document).on('click', '.pageRefresh', function (e) {
         e.preventDefault();
         _loadEntry();
         _loadPage(1);

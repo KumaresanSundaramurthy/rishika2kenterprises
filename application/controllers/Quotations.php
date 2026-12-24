@@ -59,23 +59,23 @@ class Quotations extends MY_Controller {
             $this->load->view('transactions/quotations/forms/form', $this->pageData);
 
         } catch (ValidationException $e) {
-            redirect('quotations', 'refresh');
+            redirect('quotations');
         } catch (Exception $e) {
             notifyError('Quotations::create', $e);
-            redirect('quotations', 'refresh');
+            redirect('quotations');
         }
     }
 
     public function edit(int $transUID = 0): void {
         try {
-            if ($transUID <= 0) { redirect('quotations', 'refresh'); return; }
+            if ($transUID <= 0) { redirect('quotations'); return; }
 
             $this->pageData['JwtData']->ModuleUID = $this->pageModuleUID;
             $orgUID   = (int)$this->pageData['JwtData']->Org->OrgUID;
             $url      = 'api/quotations/getFormData?orgId=' . $orgUID . '&TransUID=' . $transUID . '&langCode=' . $this->_uiLang();
             $formResp = services_get($url, withJwt: true);
             if (!$formResp || !empty($formResp->Error) || empty($formResp->QuotData)) {
-                redirect('quotations', 'refresh'); return;
+                redirect('quotations'); return;
             }
 
             $this->pageData['QuotData']            = $formResp->QuotData;
@@ -97,10 +97,10 @@ class Quotations extends MY_Controller {
             $this->load->view('transactions/quotations/forms/form', $this->pageData);
 
         } catch (ValidationException $e) {
-            redirect('quotations', 'refresh');
+            redirect('quotations');
         } catch (Exception $e) {
             notifyError('Quotations::edit', $e);
-            redirect('quotations', 'refresh');
+            redirect('quotations');
         }
     }
 

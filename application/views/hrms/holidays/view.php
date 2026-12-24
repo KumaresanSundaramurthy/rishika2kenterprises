@@ -26,14 +26,14 @@
               <div class="trans-toolbar-actions">
                 <a href="#" class="r2k-icon-btn PageRefresh"><i class="ph ph-arrows-clockwise"></i></a>
                 <div class="r2k-search-wrap"><i class="ph ph-magnifying-glass r2k-si"></i><input type="text" id="SearchDetails" placeholder="Search…"><i class="ph ph-x r2k-clear d-none" id="clearSearch"></i></div>
-                <button class="btn btn-sm btn-primary" id="btnNewHoliday" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('btn_add_holiday', 'Add Holiday'); ?>"><i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></button>
+                <button class="btn btn-sm btn-primary" id="btnNewHoliday" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Add Holiday'; ?>"><i class="ph ph-plus me-1"></i><?php echo 'New'; ?></button>
               </div>
             </div>
             <div class="table-responsive">
               <table class="table trans-table MainviewTable mb-0">
                 <thead class="r2k-thead"><tr>
-                  <th class="<?php echo ($JwtData->GenSettings->SerialNoDisplay ?? 0) == 1 ? '' : 'd-none'; ?>"><?php echo t('col_sno', 'S.No'); ?></th>
-                  <th><?php echo t('col_holiday_name', 'Holiday Name'); ?></th><th><?php echo t('col_holiday_date', 'Holiday Date'); ?></th><th><?php echo t('col_day', 'Day'); ?></th><th><?php echo t('col_holiday_type', 'Holiday Type'); ?></th><th class="th-act"><?php echo t('col_actions', 'Actions'); ?></th>
+                  <th class="<?php echo ($JwtData->GenSettings->SerialNoDisplay ?? 0) == 1 ? '' : 'd-none'; ?>"><?php echo 'S.No'; ?></th>
+                  <th><?php echo 'Holiday Name'; ?></th><th><?php echo 'Holiday Date'; ?></th><th><?php echo 'Day'; ?></th><th><?php echo 'Holiday Type'; ?></th><th class="th-act"><?php echo 'Actions'; ?></th>
                 </tr></thead>
                 <tbody class="r2k-tbody table-border-bottom-0" id="HolidayTableBody"></tbody>
               </table>
@@ -60,10 +60,10 @@
         </div>
         <div class="d-flex align-items-center gap-2">
           <button type="button" class="btn btn-sm btn-primary" id="btnSaveHoliday">
-            <i class="ph ph-check me-1"></i><?php echo t('btn_save', 'Save'); ?>
+            <i class="ph ph-check me-1"></i><?php echo 'Save'; ?>
           </button>
           <button type="button" class="btn btn-sm btn-outline-danger" data-bs-dismiss="modal">
-            <i class="ph ph-x me-1"></i><?php echo t('btn_cancel', 'Close'); ?>
+            <i class="ph ph-x me-1"></i><?php echo 'Close'; ?>
           </button>
         </div>
       </div>

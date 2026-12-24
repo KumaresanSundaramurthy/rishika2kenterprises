@@ -118,7 +118,7 @@ if ($isEdit && !empty($QuotData->AdditionalChargesJson)) {
                                     <?php else: ?>
                                     <div class="d-flex align-items-center justify-content-between mb-2">
                                         <label for="customerSearch" class="trans-field-label mb-0">Select Customer <span class="text-danger">*</span></label>
-                                        <button type="button" id="addTransCustomer" class="trans-add-btn btn btn-outline-primary btn-sm" aria-label="Add new customer" style="font-size:var(--r2k-text-sm);white-space:nowrap;" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('tooltip_create_customer', 'Create Customer'); ?>"><i class="ph ph-plus-circle me-1"></i><?php echo t('btn_add_customer', 'Add Customer'); ?></button>
+                                        <button type="button" id="addTransCustomer" class="trans-add-btn btn btn-outline-primary btn-sm" aria-label="Add new customer" style="font-size:var(--r2k-text-sm);white-space:nowrap;" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Create Customer'; ?>"><i class="ph ph-plus-circle me-1"></i><?php echo 'Add Customer'; ?></button>
                                     </div>
                                     <div class="input-group input-group-sm input-group-merge customer-search-group" id="customerGroup_customerSearch">
                                         <span class="input-group-text p-2 cursor-pointer party-search-icon" id="openCustomerSearchModal" style="background:#f0efff;border-color:#d9d8ff;color:#696cff;"><i class="icon-base ph ph-magnifying-glass"></i></span>
@@ -128,7 +128,7 @@ if ($isEdit && !empty($QuotData->AdditionalChargesJson)) {
                                     <?php endif; ?>
                                 </div>
                                 <div class="col-auto" style="min-width:155px;">
-                                    <label for="transDate" class="trans-field-label"><?php echo t('lbl_quotation_date', 'Quotation Date'); ?> <span class="text-danger">*</span></label>
+                                    <label for="transDate" class="trans-field-label"><?php echo 'Quotation Date'; ?> <span class="text-danger">*</span></label>
                                     <div class="input-group input-group-sm input-group-merge">
                                         <span class="input-group-text bg-white"><i class="icon-base ph ph-calendar"></i></span>
                                         <?php $_fmt = $JwtData->GenSettings->FormDateFormat ?? 'd-m-Y'; ?>
@@ -157,7 +157,7 @@ if ($isEdit && !empty($QuotData->AdditionalChargesJson)) {
                                     </div>
                                 </div>
                                 <div class="col">
-                                    <label for="referenceDetails" class="trans-field-label"><?php echo t('lbl_reference', 'Reference'); ?></label>
+                                    <label for="referenceDetails" class="trans-field-label"><?php echo 'Reference'; ?></label>
                                     <input type="text" id="referenceDetails" name="referenceDetails" class="form-control form-control-sm"
                                         placeholder="PO Number, Sales Person, Ref No..." maxlength="100"
                                         value="<?php echo $isEdit ? htmlspecialchars($QuotData->Reference ?? '') : (!empty($CloneData->Reference) ? htmlspecialchars($CloneData->Reference) : ''); ?>" />
@@ -230,6 +230,8 @@ if ($isEdit && !empty($QuotData->AdditionalChargesJson)) {
 <?php $this->load->view('common/transactions/pricelist_select_modal'); ?>
 <script src="/js/transactions/forms/pricelist_trans.js"></script>
 <script src="/js/transactions/forms/transprefix.js"></script>
+<script src="/js/transactions/forms/form_prefix_add.js"></script>
+<script src="/js/transactions/forms/form_signature_add.js"></script>
 <script src="/js/transactions/forms/modaladdress.js"></script>
 <script src="/js/common/category_form.js"></script>
 <script src="/js/common/product_form.js"></script>

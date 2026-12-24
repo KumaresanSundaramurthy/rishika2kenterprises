@@ -24,7 +24,7 @@
                     </div>
                     <div class="ms-auto">
                         <button class="btn btn-primary btn-sm px-3" id="btnAddPrefixConfig">
-                            <i class="ph ph-plus me-1"></i><?php echo t('btn_add_prefix', 'Add Prefix'); ?>
+                            <i class="ph ph-plus me-1"></i><?php echo 'Add Prefix'; ?>
                         </button>
                     </div>
                 </div>
@@ -38,14 +38,14 @@
                             <table class="table trans-table MainviewTable" id="PrefixConfigTable">
                                 <thead class="r2k-thead">
                                     <tr>
-                                        <th class="text-center" style="width:50px;"><?php echo t('col_sno', 'S.No'); ?></th>
+                                        <th class="text-center" style="width:50px;"><?php echo 'S.No'; ?></th>
                                         <th style="min-width:120px;">Module</th>
                                         <th style="min-width:180px;">Preview</th>
-                                        <th style="min-width:80px;"><?php echo t('col_name', 'Name'); ?></th>
+                                        <th style="min-width:80px;"><?php echo 'Name'; ?></th>
                                         <th style="white-space:normal;min-width:260px;">Configuration</th>
                                         <th class="text-center" style="width:70px;">Default</th>
-                                        <th style="min-width:140px;"><?php echo t('col_last_updated', 'Last Updated'); ?></th>
-                                        <th class="text-center" style="width:90px;"><?php echo t('col_actions', 'Actions'); ?></th>
+                                        <th style="min-width:140px;"><?php echo 'Last Updated'; ?></th>
+                                        <th class="text-center" style="width:90px;"><?php echo 'Actions'; ?></th>
                                     </tr>
                                 </thead>
                                 <tbody id="PrefixConfigBody" class="r2k-tbody table-border-bottom-0">
@@ -78,10 +78,10 @@
                             </div>
                             <div class="d-flex align-items-center gap-2">
                                 <button type="button" class="btn btn-sm btn-primary" id="savePrefixConfigBtn">
-                                    <i class="ph ph-check me-1"></i><?php echo t('btn_save', 'Save'); ?>
+                                    <i class="ph ph-check me-1"></i><?php echo 'Save'; ?>
                                 </button>
                                 <button type="button" class="btn btn-sm btn-outline-danger" data-bs-dismiss="modal" aria-label="Close">
-                                    <i class="ph ph-x me-1"></i><?php echo t('close', 'Close'); ?>
+                                    <i class="ph ph-x me-1"></i><?php echo 'Close'; ?>
                                 </button>
                             </div>
                         </div>

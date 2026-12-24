@@ -55,7 +55,7 @@ class Customers extends MY_Controller {
 
         } catch (Exception $e) {
             notifyError('Customers::index', $e);
-            redirect('dashboard', 'refresh');
+            redirect('dashboard');
         }
     }
 

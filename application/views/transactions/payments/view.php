@@ -37,7 +37,7 @@
                             <?php endif; ?>
                             <?php $this->load->view('common/transactions/date_filter_btn'); ?>
                             <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" id="allPmtRefresh" class="apex-filter-btn pageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('page_refresh', 'Page Refresh'); ?>"><i class="ph ph-arrows-clockwise"></i></a>
+                            <a href="javascript:void(0);" id="allPmtRefresh" class="apex-filter-btn pageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Page Refresh'; ?>"><i class="ph ph-arrows-clockwise"></i></a>
                         </div>
 
                         <?php if (($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)): ?>
@@ -219,7 +219,6 @@ window._pmtAppUrl    = <?php echo json_encode(rtrim(getenv('HTTP_HOST_URL') ?: '
 <script src="/js/common/datefilter.js"></script>
 <script src="/js/core/col_filter.js"></script>
 <script src="<?php echo _assetV('/js/core/pagination.js'); ?>"></script>
-<script src="/js/core/time_ago.js"></script>
 <script src="/js/transactions/payments_page.js"></script>
 <script src="/js/transactions/attachments.js"></script>
 <script src="/js/core/viewmodal.js"></script>

@@ -47,23 +47,23 @@ $this->load->view('common/header'); ?>
                     </a>
                 </div>
 
-                <div class="container-xxl flex-grow-1">
-                    <div class="card">
+                <!-- Filter Row -->
+                <div class="apex-filter-row">
+                    <div class="r2k-search-wrap">
+                        <i class="ph ph-magnifying-glass r2k-si"></i>
+                        <input type="text" id="coaSearch" placeholder="Search code or name...">
+                        <i class="ph ph-x r2k-clear d-none" id="coaSearchClear"></i>
+                    </div>
+                    <div class="apex-filter-spacer"></div>
+                    <a href="javascript:void(0);" class="apex-filter-btn" id="coaRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
+                    <button class="btn btn-primary btn-sm" id="btnNewLedger"
+                            data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'New Account'; ?>">
+                        <i class="ph ph-plus me-1"></i><?php echo 'New'; ?>
+                    </button>
+                </div>
 
-                        <!-- Filter Row -->
-                        <div class="apex-filter-row">
-                            <div class="r2k-search-wrap">
-                                <i class="ph ph-magnifying-glass r2k-si"></i>
-                                <input type="text" id="coaSearch" placeholder="Search code or name...">
-                                <i class="ph ph-x r2k-clear d-none" id="coaSearchClear"></i>
-                            </div>
-                            <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" class="apex-filter-btn" id="coaRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
-                            <button class="btn btn-primary btn-sm" id="btnNewLedger"
-                                    data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_account', 'New Account'); ?>">
-                                <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
-                            </button>
-                        </div>
+                <div class="container-xxl flex-grow-1">
+                    <div class="card apex-main-card">
 
                         <!-- Tabs Row -->
                         <div class="apex-tabs-row">
@@ -340,7 +340,7 @@ $this->load->view('common/header'); ?>
      */
     function _load(page) {
         _currentPage = Math.max(1, page || 1);
-        ajaxLoading(1);
+        ajaxLoading(0);
         $.ajax({
             url:      global_services_url + 'api/accounting/getChartOfAccountsPage/' + _currentPage,
             method:   'GET',

@@ -75,7 +75,7 @@ foreach ($_qaMenus as $_qaMM) {
         <!-- Quick Access trigger -->
         <button class="apex-header-search-btn" id="apexHeaderSearch" type="button">
             <i class="ph ph-magnifying-glass"></i>
-            <span><?php echo t('search_go_module', 'Search or go to a module'); ?>...</span>
+            <span><?php echo 'Search or go to a module'; ?>...</span>
             <kbd class="apex-header-search-kbd">Ctrl K</kbd>
         </button>
         <div class="apex-nav-divider"></div>
@@ -162,7 +162,7 @@ foreach ($_qaMenus as $_qaMM) {
         <?php $_apexLang = $JwtData->User->UILanguage ?? 'en'; ?>
         <div class="apex-lang-wrap d-none" id="apexLangWrap">
             <button class="apex-lang-trigger" id="apexLangBtn" type="button"
-                    title="<?php echo t('lbl_language', 'Language'); ?>">
+                    title="<?php echo 'Language'; ?>">
                 <span class="apex-lang-label"><?php echo $_apexLang === 'ta' ? 'த' : 'En'; ?></span>
                 <i class="ph-caret-down apex-lang-caret"></i>
             </button>
@@ -178,14 +178,28 @@ foreach ($_qaMenus as $_qaMM) {
             </div>
         </div>
         <!-- Help -->
-        <button class="apex-nav-btn" id="apexHelpBtn" title="<?php echo t('lbl_help', 'Help'); ?>" type="button">
+        <button class="apex-nav-btn" id="apexHelpBtn" title="<?php echo 'Help'; ?>" type="button">
             <i class="ph ph-question"></i>
         </button>
         <!-- Notifications -->
-        <button class="apex-nav-btn" id="apexNotifBtn" title="<?php echo t('lbl_notifications', 'Notifications'); ?>" type="button">
-            <i class="ph ph-bell"></i>
-            <span class="apex-notif-badge" id="apexNotifCount" style="display:none;">0</span>
-        </button>
+        <div class="apex-notif-wrap" id="apexNotifWrap">
+            <button class="apex-nav-btn" id="apexNotifBtn" title="<?php echo 'Notifications'; ?>" type="button">
+                <i class="ph ph-bell"></i>
+                <span class="apex-notif-badge" id="apexNotifCount" style="display:none;">0</span>
+            </button>
+            <div class="apex-notif-drawer" id="apexNotifDrawer" style="display:none;">
+                <div class="apex-notif-drawer-header">
+                    <span class="apex-notif-drawer-title"><?php echo 'Notifications'; ?></span>
+                    <button class="apex-notif-mark-all" id="apexNotifMarkAll" type="button"><?php echo 'Mark all read'; ?></button>
+                </div>
+                <div class="apex-notif-list" id="apexNotifList">
+                    <div class="apex-notif-empty" id="apexNotifEmpty" style="display:none;">
+                        <i class="ph ph-bell-slash"></i>
+                        <span><?php echo 'No notifications'; ?></span>
+                    </div>
+                </div>
+            </div>
+        </div>
         <!-- User Dropdown -->
         <div class="apex-user-wrap" id="apexUserWrap">
             <button class="apex-user-btn" id="apexUserBtn" type="button">
@@ -230,7 +244,7 @@ foreach ($_qaMenus as $_qaMM) {
                         $_llTs = viewPageDateTimeFormat($_llOn, $JwtData->User->Timezone ?? 'UTC', 2);
                     ?>
                     <div class="apex-user-dd-lastlogin">
-                        <span class="apex-user-dd-ll-label"><?php echo t('last_login', 'Last login'); ?></span>
+                        <span class="apex-user-dd-ll-label"><?php echo 'Last login'; ?></span>
                         <span class="apex-user-dd-ll-time"><i class="ph ph-clock"></i><?php echo $_llTs->formatted; ?></span>
                         <?php if (!empty($JwtData->User->LastLoginDevice ?? null)): ?>
                         <span class="apex-user-dd-ll-device"><?php echo htmlspecialchars(mb_strimwidth($JwtData->User->LastLoginDevice, 0, 42, '…')); ?></span>
@@ -240,17 +254,17 @@ foreach ($_qaMenus as $_qaMM) {
                 </div>
                 <div class="apex-user-dd-divider"></div>
                 <a href="<?= site_url('settings/profile') ?>" class="apex-user-dd-item">
-                    <i class="ph ph-user"></i> <?php echo t('my_profile', 'My Profile'); ?>
+                    <i class="ph ph-user"></i> <?php echo 'My Profile'; ?>
                 </a>
                 <a href="<?= site_url('settings/generalsettings') ?>" class="apex-user-dd-item">
-                    <i class="ph ph-gear"></i> <?php echo t('settings', 'Settings'); ?>
+                    <i class="ph ph-gear"></i> <?php echo 'Settings'; ?>
                 </a>
                 <button class="apex-user-dd-item ChangePasswordBtn" type="button">
-                    <i class="ph ph-lock"></i> <?php echo t('change_password', 'Change Password'); ?>
+                    <i class="ph ph-lock"></i> <?php echo 'Change Password'; ?>
                 </button>
                 <div class="apex-user-dd-divider"></div>
                 <a href="<?= site_url('logout') ?>" class="apex-user-dd-item apex-user-dd-logout">
-                    <i class="ph ph-power"></i> <?php echo t('log_out', 'Log Out'); ?>
+                    <i class="ph ph-power"></i> <?php echo 'Log Out'; ?>
                 </a>
             </div>
         </div>
@@ -308,8 +322,8 @@ foreach ($_qaMenus as $_qaMM) {
         <!-- Header: title + subtitle + close -->
         <div class="r2k-qs-header">
             <div>
-                <div class="r2k-qs-title"><?php echo t('quick_access', 'Quick Access'); ?></div>
-                <div class="r2k-qs-subtitle"><?php echo t('search_go_module', 'Search or go to any module'); ?></div>
+                <div class="r2k-qs-title"><?php echo 'Quick Access'; ?></div>
+                <div class="r2k-qs-subtitle"><?php echo 'Search or go to any module'; ?></div>
             </div>
             <button class="r2k-qs-close" id="apexQuickAccessClose" type="button" title="Close">
                 <i class="ph ph-x"></i>
@@ -319,7 +333,7 @@ foreach ($_qaMenus as $_qaMM) {
         <div class="r2k-qs-search-row">
             <i class="ph ph-magnifying-glass r2k-qs-search-icon"></i>
             <input type="text" id="apexQuickSearchInput" class="r2k-qs-search-input"
-                   placeholder="<?php echo t('search_go_module', 'Search or go to a module'); ?>..." autocomplete="off" spellcheck="false">
+                   placeholder="<?php echo 'Search or go to a module'; ?>..." autocomplete="off" spellcheck="false">
             <span class="r2k-qs-kbd-badge"><kbd>Ctrl</kbd><kbd>K</kbd></span>
         </div>
         <div class="r2k-qs-body" id="apexQABody">
@@ -327,7 +341,7 @@ foreach ($_qaMenus as $_qaMM) {
         </div>
         <div class="r2k-qs-footer">
             <i class="ph ph-lightbulb r2k-qs-footer-tip-icon"></i>
-            <span><?php echo t('tip_ctrl_k', 'Tip: Press Ctrl K anywhere to open Quick Access'); ?></span>
+            <span><?php echo 'Tip: Press Ctrl K anywhere to open Quick Access'; ?></span>
             <span class="r2k-qs-footer-sep"></span>
             <span><kbd>ESC</kbd> to close</span>
         </div>

@@ -59,23 +59,23 @@ class Salesorders extends MY_Controller {
             $this->load->view('transactions/salesorders/forms/form', $this->pageData);
 
         } catch (ValidationException $e) {
-            redirect('salesorders', 'refresh');
+            redirect('salesorders');
         } catch (Exception $e) {
             $this->notifyError('Salesorders::create', $e);
-            redirect('salesorders', 'refresh');
+            redirect('salesorders');
         }
     }
 
     public function edit(int $transUID = 0): void {
         try {
-            if ($transUID <= 0) { redirect('salesorders', 'refresh'); return; }
+            if ($transUID <= 0) { redirect('salesorders'); return; }
 
             $this->pageData['JwtData']->ModuleUID = $this->pageModuleUID;
             $orgUID   = (int)$this->pageData['JwtData']->Org->OrgUID;
             $url      = 'api/salesorders/getFormData?orgId=' . $orgUID . '&TransUID=' . $transUID . '&langCode=' . $this->_uiLang();
             $formResp = services_get($url, withJwt: true);
             if (!$formResp || !empty($formResp->Error) || empty($formResp->SOData)) {
-                redirect('salesorders', 'refresh'); return;
+                redirect('salesorders'); return;
             }
 
             $this->pageData['SOData']             = $formResp->SOData;
@@ -94,10 +94,10 @@ class Salesorders extends MY_Controller {
             $this->load->view('transactions/salesorders/forms/form', $this->pageData);
 
         } catch (ValidationException $e) {
-            redirect('salesorders', 'refresh');
+            redirect('salesorders');
         } catch (Exception $e) {
             $this->notifyError('Salesorders::edit', $e);
-            redirect('salesorders', 'refresh');
+            redirect('salesorders');
         }
     }
 

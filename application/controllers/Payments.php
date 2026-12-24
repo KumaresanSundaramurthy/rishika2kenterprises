@@ -46,10 +46,10 @@ class Payments extends MY_Controller {
             $this->load->view('transactions/payments/view', $this->pageData);
 
         } catch (ValidationException $e) {
-            redirect('dashboard', 'refresh');
+            redirect('dashboard');
         } catch (Exception $e) {
             notifyError('Payments::index', $e);
-            redirect('dashboard', 'refresh');
+            redirect('dashboard');
         }
 
     }

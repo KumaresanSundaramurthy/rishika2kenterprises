@@ -16,32 +16,32 @@ $this->load->view('common/header'); ?>
                             <div class="row g-3 align-items-end">
                                 <div class="col-md-4">
                                     <label class="form-label small fw-semibold">
-                                        <?php echo t('lbl_bank_account', 'Bank / Cash Account'); ?> <span class="text-danger">*</span>
+                                        <?php echo 'Bank / Cash Account'; ?> <span class="text-danger">*</span>
                                     </label>
                                     <select id="brLedgerUID" class="form-select form-select-sm">
-                                        <option value="">— <?php echo t('ph_select_account', 'Select Account'); ?> —</option>
+                                        <option value="">— <?php echo 'Select Account'; ?> —</option>
                                     </select>
                                 </div>
                                 <div class="col-md-2">
-                                    <label class="form-label small fw-semibold"><?php echo t('lbl_from_date', 'From Date'); ?></label>
+                                    <label class="form-label small fw-semibold"><?php echo 'From Date'; ?></label>
                                     <input type="text" id="brDateFrom" class="form-control form-control-sm flatpickr-input" placeholder="Select" autocomplete="off" readonly>
                                 </div>
                                 <div class="col-md-2">
-                                    <label class="form-label small fw-semibold"><?php echo t('lbl_to_date', 'To Date'); ?></label>
+                                    <label class="form-label small fw-semibold"><?php echo 'To Date'; ?></label>
                                     <input type="text" id="brDateTo" class="form-control form-control-sm flatpickr-input" placeholder="Select" autocomplete="off" readonly>
                                 </div>
                                 <div class="col-md-2">
                                     <button class="btn btn-primary btn-sm w-100" id="btnLoadRecon">
                                         <span class="spinner-border spinner-border-sm me-1 d-none" id="brSpinner"></span>
                                         <i class="ph ph-magnifying-glass me-1" id="brIcon"></i>
-                                        <?php echo t('btn_load', 'Load'); ?>
+                                        <?php echo 'Load'; ?>
                                     </button>
                                 </div>
                                 <div class="col-md-2">
                                     <button class="btn btn-label-secondary btn-sm w-100 d-none" id="btnSaveRecon">
                                         <span class="spinner-border spinner-border-sm me-1 d-none" id="brSaveSpinner"></span>
                                         <i class="ph ph-floppy-disk me-1" id="brSaveIcon"></i>
-                                        <?php echo t('btn_save_recon', 'Save Status'); ?>
+                                        <?php echo 'Save Status'; ?>
                                     </button>
                                 </div>
                             </div>
@@ -53,25 +53,25 @@ $this->load->view('common/header'); ?>
                         <div class="row g-3">
                             <div class="col-6 col-md-3">
                                 <div class="card text-center py-3 h-100">
-                                    <div class="text-muted" style="font-size:var(--r2k-text-70);text-transform:uppercase;letter-spacing:.3px;"><?php echo t('lbl_opening_bal', 'Opening Balance'); ?></div>
+                                    <div class="text-muted" style="font-size:var(--r2k-text-70);text-transform:uppercase;letter-spacing:.3px;"><?php echo 'Opening Balance'; ?></div>
                                     <div class="fw-bold mt-1" id="brStatOpening" style="font-size:1rem;">—</div>
                                 </div>
                             </div>
                             <div class="col-6 col-md-3">
                                 <div class="card text-center py-3 h-100">
-                                    <div class="text-muted" style="font-size:var(--r2k-text-70);text-transform:uppercase;letter-spacing:.3px;"><?php echo t('lbl_book_balance', 'Book Closing Balance'); ?></div>
+                                    <div class="text-muted" style="font-size:var(--r2k-text-70);text-transform:uppercase;letter-spacing:.3px;"><?php echo 'Book Closing Balance'; ?></div>
                                     <div class="fw-bold mt-1" id="brStatBook" style="font-size:1rem;color:#7c3aed;">—</div>
                                 </div>
                             </div>
                             <div class="col-6 col-md-3">
                                 <div class="card text-center py-3 h-100">
-                                    <div class="text-muted" style="font-size:var(--r2k-text-70);text-transform:uppercase;letter-spacing:.3px;"><?php echo t('lbl_cleared_bal', 'Cleared Balance'); ?></div>
+                                    <div class="text-muted" style="font-size:var(--r2k-text-70);text-transform:uppercase;letter-spacing:.3px;"><?php echo 'Cleared Balance'; ?></div>
                                     <div class="fw-bold mt-1 text-success" id="brStatCleared" style="font-size:1rem;">—</div>
                                 </div>
                             </div>
                             <div class="col-6 col-md-3">
                                 <div class="card py-3 h-100">
-                                    <div class="text-muted text-center" style="font-size:var(--r2k-text-70);text-transform:uppercase;letter-spacing:.3px;"><?php echo t('lbl_bank_stmt_bal', 'Bank Statement Balance'); ?></div>
+                                    <div class="text-muted text-center" style="font-size:var(--r2k-text-70);text-transform:uppercase;letter-spacing:.3px;"><?php echo 'Bank Statement Balance'; ?></div>
                                     <div class="d-flex align-items-center justify-content-center gap-2 mt-1 px-3">
                                         <span class="text-muted fw-semibold" style="font-size:var(--r2k-text-85);" id="brCurSpan">₹</span>
                                         <input type="number" id="brStmtBalance" class="form-control form-control-sm text-end" step="0.01" placeholder="0.00" style="max-width:130px;">
@@ -94,7 +94,7 @@ $this->load->view('common/header'); ?>
                             <div class="d-flex align-items-center gap-3" style="font-size:var(--r2k-text-78);">
                                 <label class="d-flex align-items-center gap-1 mb-0">
                                     <input type="checkbox" id="brSelectAll" class="form-check-input">
-                                    <span><?php echo t('lbl_select_all', 'Select All'); ?></span>
+                                    <span><?php echo 'Select All'; ?></span>
                                 </label>
                                 <span class="text-muted" id="brClearedSummary"></span>
                             </div>
@@ -103,13 +103,13 @@ $this->load->view('common/header'); ?>
                             <table class="table table-sm table-hover align-middle mb-0">
                                 <thead class="r2k-thead">
                                     <tr>
-                                        <th style="width:44px;" class="text-center"><?php echo t('th_cleared', 'Cleared'); ?></th>
-                                        <th style="width:100px;"><?php echo t('th_date', 'Date'); ?></th>
-                                        <th style="width:140px;"><?php echo t('th_journal', 'Journal #'); ?></th>
-                                        <th style="width:120px;"><?php echo t('th_reference', 'Reference'); ?></th>
-                                        <th><?php echo t('th_description', 'Description'); ?></th>
-                                        <th class="text-end" style="width:130px;"><?php echo t('th_debit', 'Debit (Dr)'); ?></th>
-                                        <th class="text-end" style="width:130px;"><?php echo t('th_credit', 'Credit (Cr)'); ?></th>
+                                        <th style="width:44px;" class="text-center"><?php echo 'Cleared'; ?></th>
+                                        <th style="width:100px;"><?php echo 'Date'; ?></th>
+                                        <th style="width:140px;"><?php echo 'Journal #'; ?></th>
+                                        <th style="width:120px;"><?php echo 'Reference'; ?></th>
+                                        <th><?php echo 'Description'; ?></th>
+                                        <th class="text-end" style="width:130px;"><?php echo 'Debit (Dr)'; ?></th>
+                                        <th class="text-end" style="width:130px;"><?php echo 'Credit (Cr)'; ?></th>
                                     </tr>
                                 </thead>
                                 <tbody id="brEntriesBody"></tbody>
@@ -117,11 +117,11 @@ $this->load->view('common/header'); ?>
                         </div>
                         <!-- Cleared totals footer -->
                         <div class="px-3 py-2 border-top d-flex gap-4 flex-wrap" id="brTotalsBar" style="font-size:var(--r2k-text-md);">
-                            <span class="text-muted"><?php echo t('lbl_cleared', 'Cleared'); ?>:
+                            <span class="text-muted"><?php echo 'Cleared'; ?>:
                                 <strong class="text-success" id="brClDr">—</strong> Dr /
                                 <strong class="text-danger" id="brClCr">—</strong> Cr
                             </span>
-                            <span class="text-muted"><?php echo t('lbl_uncleared', 'Uncleared'); ?>:
+                            <span class="text-muted"><?php echo 'Uncleared'; ?>:
                                 <strong class="text-success" id="brUnclDr">—</strong> Dr /
                                 <strong class="text-danger" id="brUnclCr">—</strong> Cr
                             </span>
@@ -132,7 +132,7 @@ $this->load->view('common/header'); ?>
                     <div id="brEmptyState" class="text-center py-5">
                         <i class="ph ph-arrows-left-right d-block mx-auto mb-3" style="font-size:4rem;color:#bde0fe;"></i>
                         <p class="text-muted" style="font-size:var(--r2k-text-88);">
-                            <?php echo t('msg_recon_empty', 'Select a bank account and date range, then click <strong>Load</strong>'); ?>
+                            <?php echo 'Select a bank account and date range, then click <strong>Load</strong>'; ?>
                         </p>
                     </div>
 
@@ -341,7 +341,7 @@ $this->load->view('common/header'); ?>
         var uid  = $('#brLedgerUID').val();
         var from = $('#brDateFrom').val();
         var to   = $('#brDateTo').val();
-        if (!uid) { showToastNotification(t('alert_select_account', 'Please select a bank account.'), 'warning'); return; }
+        if (!uid) { showToastNotification('Please select a bank account.', 'warning'); return; }
 
         var $btn = $(this).prop('disabled', true);
         $('#brSpinner').removeClass('d-none'); $('#brIcon').addClass('d-none');
@@ -373,7 +373,7 @@ $this->load->view('common/header'); ?>
                 $('#brStatOpening').text(_fmt(_obBalance) + ' ' + _obType);
                 $('#brStatBook').text(_fmt(_bookBal) + ' ' + _bookType);
                 $('#brCardTitle').text(r.LedgerName || 'Transactions');
-                $('#brEntryCount').text(r.EntryCount + ' ' + t('lbl_entries', 'entries'));
+                $('#brEntryCount').text(r.EntryCount + ' ' + 'entries');
                 $('#brStmtBalance').val('');
                 $('#brDiffWrap').hide();
 
@@ -388,7 +388,7 @@ $this->load->view('common/header'); ?>
             error: function () {
                 $btn.prop('disabled', false);
                 $('#brSpinner').addClass('d-none'); $('#brIcon').removeClass('d-none');
-                showToastNotification(t('toast_load_failed', 'Failed to load entries.'), 'error');
+                showToastNotification('Failed to load entries.', 'error');
                 $('#brEmptyState').show();
             }
         });
@@ -428,7 +428,7 @@ $this->load->view('common/header'); ?>
         });
 
         if (cleared.length === 0 && uncleared.length === 0) {
-            showToastNotification(t('toast_no_entries', 'No entries to save.'), 'warning');
+            showToastNotification('No entries to save.', 'warning');
             return;
         }
 
@@ -455,7 +455,7 @@ $this->load->view('common/header'); ?>
                 ajaxLoading(1);
                 $btn.prop('disabled', false);
                 $('#brSaveSpinner').addClass('d-none'); $('#brSaveIcon').removeClass('d-none');
-                showAlertMessageSwal('error', '', t('toast_save_failed', 'Failed to save reconciliation status.'));
+                showAlertMessageSwal('error', '', 'Failed to save reconciliation status.');
             }
         });
     });

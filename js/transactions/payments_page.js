@@ -32,29 +32,6 @@ function _pmtSmartDec(val) {
     return n.toFixed(dec).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '') || '0';
 }
 
-/**
- * Returns "21 Aug 2026, 10:30 AM"
- * @param {string} raw
- * @returns {string}
- */
-function _pmtFmtDate(raw) {
-    if (!raw) return '—';
-    var d = new Date(raw);
-    if (isNaN(d)) return raw;
-    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    var day = d.getDate(), mon = months[d.getMonth()], yr = d.getFullYear();
-    var h = d.getHours(), m = d.getMinutes();
-    var ampm = h >= 12 ? 'PM' : 'AM';
-    h = h % 12 || 12;
-    return day + ' ' + mon + ' ' + yr + ', '
-        + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ' ' + ampm;
-}
-
-/**
- * @param {string} raw
- * @returns {string}
- */
-function _pmtFmtAgo(raw) { return timeAgo(raw); }
 
 /**
  * @param {string} name
@@ -100,13 +77,11 @@ function _pmtModeBadge(name) {
  */
 function _generatePaymentsHtml(rows) {
     if (!rows || !rows.length) {
-        return '<tr><td colspan="8">'
-            + '<div class="d-flex flex-column align-items-center justify-content-center py-5" style="gap:10px;">'
-            + '<div style="width:56px;height:56px;border-radius:50%;background:#f0f4ff;display:flex;align-items:center;justify-content:center;">'
-            + '<i class="ph ph-wallet-alt" style="font-size:1.6rem;color:#4f46e5;"></i></div>'
-            + '<div class="fw-semibold text-dark" style="font-size:.92rem;">No Payments Found</div>'
-            + '<div class="text-muted" style="font-size:var(--r2k-text-md);">Try adjusting your filters or date range.</div>'
-            + '</div></td></tr>';
+        return '<tr class="r2k-empty-row"><td colspan="8"><div class="r2k-list-empty"><div class="r2k-list-empty-inner">'
+            + '<div class="r2k-empty-icon icon-primary"><i class="ph ph-wallet-alt"></i></div>'
+            + '<div class="r2k-empty-title">No Payments Found</div>'
+            + '<div class="r2k-empty-sub">Try adjusting your filters or date range.</div>'
+            + '</div></div></td></tr>';
     }
 
     var cur     = (JwtData.GenSettings && JwtData.GenSettings.CurrenySymbol) ? JwtData.GenSettings.CurrenySymbol : '₹';
@@ -218,7 +193,7 @@ function _generatePaymentsHtml(rows) {
                 contactIcons += '<a href="javascript:void(0)" class="wa inv-wa-link" title="WhatsApp" data-wa-url="' + _pmtEsc(waUrl) + '"><i class="ph ph-whatsapp-logo"></i></a>';
             }
             if (fullMobile) {
-                contactIcons += '<button class="comm-send-single sms" title="Send SMS" data-commtype="SMS"'
+                contactIcons += '<button class="comm-send-single sms d-none" title="Send SMS" data-commtype="SMS"'
                     + ' data-recipienttype="' + partyRecipType + '" data-uid="' + parseInt(row.PartyUID || 0, 10) + '"'
                     + ' data-name="' + _pmtEsc(row.PartyName || '') + '" data-mobile="' + _pmtEsc(mobileNum) + '"'
                     + ' data-email="' + _pmtEsc(partyEmail) + '" data-module-uid="110"><i class="ph ph-chat-dots"></i></button>';
@@ -245,7 +220,7 @@ function _generatePaymentsHtml(rows) {
             actMenu += '<li><hr class="dropdown-divider my-1"></li>';
             if (fullMobile && waUrl) {
                 actMenu += '<li><a class="dropdown-item pmt-wa-link" href="javascript:void(0)" data-wa-url="' + _pmtEsc(waUrl) + '" style="color:#25d366;"><i class="ph ph-whatsapp-logo me-2"></i>Share via WhatsApp</a></li>'
-                    + '<li><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="' + partyRecipType + '" data-uid="' + parseInt(row.PartyUID || 0, 10) + '" data-name="' + _pmtEsc(row.PartyName || '') + '" data-mobile="' + _pmtEsc(mobileNum) + '" data-email="' + _pmtEsc(partyEmail) + '" data-module-uid="110" style="color:#0097a7;"><i class="ph ph-chat-dots me-2"></i>Send SMS</button></li>';
+                    + '<li class="d-none"><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="' + partyRecipType + '" data-uid="' + parseInt(row.PartyUID || 0, 10) + '" data-name="' + _pmtEsc(row.PartyName || '') + '" data-mobile="' + _pmtEsc(mobileNum) + '" data-email="' + _pmtEsc(partyEmail) + '" data-module-uid="110" style="color:#0097a7;"><i class="ph ph-chat-dots me-2"></i>Send SMS</button></li>';
             }
             if (partyEmail) {
                 actMenu += '<li><button class="dropdown-item comm-send-single" data-commtype="Email" data-recipienttype="' + partyRecipType + '" data-uid="' + parseInt(row.PartyUID || 0, 10) + '" data-name="' + _pmtEsc(row.PartyName || '') + '" data-mobile="' + _pmtEsc(mobileNum) + '" data-email="' + _pmtEsc(partyEmail) + '" data-module-uid="110" data-context=\'' + _pmtEsc(emailCtx) + '\' style="color:#1565c0;"><i class="ph ph-envelope me-2"></i>Send Email</button></li>';
@@ -262,8 +237,7 @@ function _generatePaymentsHtml(rows) {
         }
         actMenu += '</ul></div>';
 
-        var dateFormatted = _pmtFmtDate(row.CreatedOn);
-        var dateAgo       = _pmtFmtAgo(row.CreatedOn);
+        var pmt = r2kFormatDateTime(row.CreatedOn || '');
 
         html += '<tr class="pmt-row"'
             + ' data-uid="'            + uid + '"'
@@ -297,7 +271,7 @@ function _generatePaymentsHtml(rows) {
             + (row.PaymentUniqueNumber
                 ? '<a href="javascript:void(0);" class="trans-doc-number viewPaymentDetail" style="font-size:var(--r2k-text-82);">' + _pmtEsc(row.PaymentUniqueNumber) + '</a>'
                 : '<span class="text-muted" style="font-size:var(--r2k-text-md);">—</span>')
-            + '<div class="text-muted" style="font-size:var(--r2k-text-xs);">' + dateFormatted + '</div>'
+            + '<div class="text-muted" style="font-size:var(--r2k-text-xs);">' + pmt.formatted + '</div>'
             + '</td>'
 
             // Type badge
@@ -340,7 +314,7 @@ function _generatePaymentsHtml(rows) {
             // Created By
             + '<td>'
             + '<div style="font-size:var(--r2k-text-82);font-weight:500;">' + _pmtEsc(row.CreatedByName || '—') + '</div>'
-            + (dateAgo ? '<div style="font-size:var(--r2k-text-xs);color:#4f46e5;font-weight:500;">' + dateAgo + '</div>' : '')
+            + (pmt.ago ? '<div style="font-size:var(--r2k-text-xs);color:#4f46e5;font-weight:500;">' + pmt.ago + '</div>' : '')
             + '</td>'
 
             // Actions
@@ -431,7 +405,7 @@ var PaymentsPage = (function () {
             + '<span class="spinner-border spinner-border-sm text-primary me-2"></span>'
             + 'Loading…</td></tr>'
         );
-
+        ajaxLoading(0);
         $.ajax({
             url    : global_services_url + 'api/payments/getPaymentsPageDetails',
             method : 'GET',

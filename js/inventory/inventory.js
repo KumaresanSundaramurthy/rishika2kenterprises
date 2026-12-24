@@ -121,7 +121,7 @@ function _generateInventoryHtml(rows, serialStart) {
         var saleHtml = '<div class="trans-amount-main">' + InvCurrency + ' ' + parseFloat(row.SellingPrice || 0).toFixed(InvDecimals) + '</div>';
         if (parseFloat(row.TaxPercentage || 0) > 0) saleHtml += '<div class="text-muted" style="font-size:var(--r2k-text-70);">' + row.TaxPercentage + '% tax</div>';
 
-        var dt = _invFmtDt(row.UpdatedOn);
+        var dt = r2kFormatDateTime(row.UpdatedOn);
         var updHtml = '<div class="r2k-col-date">' + dt.formatted + '</div>';
         if (dt.ago) updHtml += '<div class="r2k-col-date-ago">' + dt.ago + '</div>';
         if (row.UpdatedByName) updHtml += '<div class="text-muted r2k-col-date-by">by ' + escHtml(row.UpdatedByName) + '</div>';
@@ -624,20 +624,6 @@ function invFormatDate(dateStr) {
     return d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
 }
 
-/**
- * @param {string} dateStr
- * @returns {{formatted: string, ago: string}}
- */
-function _invFmtDt(dateStr) {
-    if (!dateStr) return { formatted: '—', ago: '' };
-    var d = new Date(dateStr);
-    if (isNaN(d)) return { formatted: '—', ago: '' };
-    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    var formatted = d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear()
-        + ', ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
-    var ago = timeAgo(dateStr);
-    return { formatted: formatted, ago: ago };
-}
 
 // Returns qty without trailing zeros: 1.000→"1", 1.010→"1.01", 1.001→"1.001"
 function invSmartQty(val) {
@@ -863,6 +849,7 @@ $(document).ready(function () {
         // Sync status filter box icon
         $('#invStatusFilterIcon').css('color', st ? '#0284c7' : '');
         invLoadPage(1);
+        _pushTabUrl(st, $.trim($('#invSearchInput').val()));
     });
 
     // Description icon — open modal
@@ -884,6 +871,7 @@ $(document).ready(function () {
         _searchTimer = setTimeout(function () {
             _invFilter['Search'] = val;
             invLoadPage(1);
+            _pushTabUrl($('.inv-status-tab.active').data('status') || '', val);
         }, 1500);
     });
 

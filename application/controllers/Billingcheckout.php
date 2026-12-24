@@ -20,7 +20,7 @@ class Billingcheckout extends CI_Controller {
 
         $jwtData = $this->pageData['JwtData'] ?? null;
         if (!$jwtData) {
-            redirect('login', 'refresh');
+            redirect('login');
             return;
         }
 
@@ -30,7 +30,7 @@ class Billingcheckout extends CI_Controller {
         /* Token must be 32 lowercase hex chars */
         if (!$token || !preg_match('/^[0-9a-f]{32}$/', $token)) {
             notifyError('Billingcheckout::index', new Exception('Invalid token format — token=[' . $token . '] orgUID=' . $orgUID));
-            redirect('subscribe', 'refresh');
+            redirect('subscribe');
             return;
         }
 
@@ -40,7 +40,7 @@ class Billingcheckout extends CI_Controller {
 
         if ($cached->Error || $cached->Value === null) {
             notifyError('Billingcheckout::index', new Exception('Redis miss — key=' . $redisKey . ' msg=' . ($cached->Message ?? 'null')));
-            redirect('subscribe', 'refresh');
+            redirect('subscribe');
             return;
         }
 
@@ -51,7 +51,7 @@ class Billingcheckout extends CI_Controller {
 
         if ((int)($payload->org_uid ?? 0) !== $orgUID || $sectorPlanUID <= 0) {
             notifyError('Billingcheckout::index', new Exception('Payload mismatch — payload_org=' . ($payload->org_uid ?? 'null') . ' jwt_org=' . $orgUID . ' planUID=' . $sectorPlanUID));
-            redirect('subscribe', 'refresh');
+            redirect('subscribe');
             return;
         }
 
@@ -69,7 +69,7 @@ class Billingcheckout extends CI_Controller {
                     set_cookie(getenv('JWT_COOKIE_NAME'), $resp->token, $ttl);
                 }
             }
-            redirect('dashboard', 'refresh');
+            redirect('dashboard');
             return;
         }
 
@@ -78,7 +78,7 @@ class Billingcheckout extends CI_Controller {
         $plan = ($planResp && empty($planResp->Error) && !empty($planResp->Data)) ? $planResp->Data : null;
         if (!$plan || (float)$plan->Price <= 0) {
             notifyError('Billingcheckout::index', new Exception('Plan not found or zero price — sectorPlanUID=' . $sectorPlanUID . ' orgUID=' . $orgUID));
-            redirect('subscribe', 'refresh');
+            redirect('subscribe');
             return;
         }
 
@@ -125,7 +125,7 @@ class Billingcheckout extends CI_Controller {
         $sessionKey = $this->pageData['JwtUserKey'] ?? '';
 
         if (!$jwtData || !$sessionKey) {
-            redirect('login', 'refresh');
+            redirect('login');
             return;
         }
 
@@ -143,7 +143,7 @@ class Billingcheckout extends CI_Controller {
             set_cookie(getenv('JWT_COOKIE_NAME'), $resp->token, $ttl);
         }
 
-        redirect('dashboard', 'refresh');
+        redirect('dashboard');
     }
 
     /* ── Abandon: delete Redis token and return to plan selection ────── */
@@ -151,7 +151,7 @@ class Billingcheckout extends CI_Controller {
     public function abandon(): void {
         $jwtData = $this->pageData['JwtData'] ?? null;
         if (!$jwtData) {
-            redirect('login', 'refresh');
+            redirect('login');
             return;
         }
 

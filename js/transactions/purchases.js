@@ -41,11 +41,6 @@ function _purchEsc(s) {
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-/**
- * @param {string} dt
- * @returns {string}
- */
-function _purchTimeAgo(dt) { return timeAgo(dt); }
 
 /**
  * @param {Array}  rows
@@ -93,8 +88,7 @@ function _buildPurchHtml(rows, offset) {
         }
 
         var transDateFmt   = r.TransDate ? formatDateDisplay(r.TransDate) : '';
-        var updatedDateFmt = r.UpdatedOn ? formatDateDisplay(r.UpdatedOn.substring(0, 10)) : '';
-        var updatedAgo     = _purchTimeAgo(r.UpdatedOn);
+        var upd = r2kFormatDateTime(r.UpdatedOn || '');
         var updatedBy      = r.UpdatedBy || '—';
 
         var partyName  = r.PartyName    || '';
@@ -221,7 +215,7 @@ function _buildPurchHtml(rows, offset) {
                     ' data-wa-url="https://wa.me/' + waNum + '"' +
                     ' data-bs-toggle="tooltip" data-bs-trigger="hover" title="WhatsApp">' +
                     '<i class="ph ph-whatsapp-logo"></i></a>';
-                html += '<button class="comm-send-single sms"' +
+                html += '<button class="comm-send-single sms d-none"' +
                     ' data-commtype="SMS" data-recipienttype="Vendor"' +
                     ' data-uid="' + parseInt(r.PartyUID, 10) + '"' +
                     ' data-trans-uid="' + parseInt(r.TransUID, 10) + '"' +
@@ -249,8 +243,8 @@ function _buildPurchHtml(rows, offset) {
         html += '</td>';
 
         /* Last Updated */
-        html += '<td><div class="r2k-col-date">' + _purchEsc(updatedDateFmt) + '</div>';
-        if (updatedAgo) { html += '<div class="r2k-col-date-ago">' + _purchEsc(updatedAgo) + '</div>'; }
+        html += '<td><div class="r2k-col-date">' + _purchEsc(upd.formatted) + '</div>';
+        if (upd.ago) { html += '<div class="r2k-col-date-ago">' + _purchEsc(upd.ago) + '</div>'; }
         html += '<div class="text-muted r2k-col-date-by">by ' + _purchEsc(updatedBy) + '</div></td>';
 
         /* Actions */
@@ -304,7 +298,7 @@ function _buildPurchHtml(rows, offset) {
             html += '<li><hr class="dropdown-divider my-1"></li>';
             if (mobile) {
                 html += '<li><a class="dropdown-item purcr-wa-link" href="javascript:void(0)" data-wa-url="https://wa.me/' + waNum + '" style="color:#25d366;"><i class="ph ph-whatsapp-logo me-2"></i>Share via WhatsApp</a></li>';
-                html += '<li><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="Vendor"' +
+                html += '<li class="d-none"><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="Vendor"' +
                     ' data-uid="' + parseInt(r.PartyUID, 10) + '" data-trans-uid="' + parseInt(r.TransUID, 10) + '"' +
                     ' data-name="' + _purchEsc(partyName) + '" data-mobile="' + _purchEsc(mobile) + '" data-email="' + _purchEsc(email) + '"' +
                     ' data-module-uid="' + purchModUID + '" style="color:#0097a7;"><i class="ph ph-chat-dots me-2"></i>Send SMS</button></li>';
@@ -367,7 +361,7 @@ function getPurchasesDetails(pageNo, rowLimit, filter, afterLoad) {
     );
     $('#purchPagination').addClass('d-none').empty();
     $('.purch-status-tab .trans-tab-count').text('').addClass('d-none');
-
+    ajaxLoading(0);
     $.ajax({
         url    : global_services_url + 'api/transactions/getPageDetails/105/' + pageNo,
         method : 'GET',

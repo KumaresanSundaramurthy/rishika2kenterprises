@@ -176,7 +176,7 @@
             + '</td></tr>'
         );
         $('#pplPagination').empty().addClass('r2k-pag-hidden');
-
+        ajaxLoading(0);
         $.ajax({
             url    : global_services_url + 'api/purchasepricelist/getPageDetails',
             method : 'GET',
@@ -230,7 +230,7 @@
 
     // ── Refresh ───────────────────────────────────────────────────────────────
 
-    $(document).on('click', '.PageRefresh', function (e) {
+    $(document).on('click', '.pageRefresh', function (e) {
         e.preventDefault();
         _loadPage(1);
     });

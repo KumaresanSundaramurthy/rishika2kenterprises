@@ -19,7 +19,7 @@ class Branches extends MY_Controller {
             $resp = services_get('api/branches/getBranchTypes', withJwt: true);
             $this->pageData['BranchTypes'] = $resp->Data ?? [];
             $this->load->view('settings/branches/view', $this->pageData);
-        } catch (Exception $e) { notifyError('Branches::index', $e); redirect('dashboard', 'refresh'); }
+        } catch (Exception $e) { notifyError('Branches::index', $e); redirect('dashboard'); }
     }
     
 }

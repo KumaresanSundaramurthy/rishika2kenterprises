@@ -279,7 +279,6 @@ $(document).on('click', '.comm-send-single', function () {
 // ── Communication: bulk show/hide ─────────────────────────────────────────
 function _updateBulkCommOptions() {
     var checked = $('.vendorsCheck:checked').length > 0;
-    $('#BulkSmsOption').toggleClass('d-none', !checked);
     $('#BulkEmailOption').toggleClass('d-none', !checked);
 }
 
@@ -322,25 +321,7 @@ function _escHtmlAttr(str) {
         .replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-/**
- * @param {string|null} dateTimeStr
- * @returns {{ formatted: string, ago: string|null }}
- */
-function _vendFormatDateTime(dateTimeStr) {
-    if (!dateTimeStr) return { formatted: '—', ago: null };
-    var parsed = new Date(dateTimeStr.replace(' ', 'T') + 'Z');
-    if (isNaN(parsed.getTime())) return { formatted: dateTimeStr, ago: null };
-    var dy = parsed.getUTCDate(), mo = parsed.getUTCMonth(), yr = parsed.getUTCFullYear();
-    var hr = parsed.getUTCHours(), min = parsed.getUTCMinutes(), sec = parsed.getUTCSeconds();
-    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    var monthsFull = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-    var ampm = hr >= 12 ? 'PM' : 'AM', h12 = hr % 12 || 12;
-    var fmt = (typeof _transListDateTimeFormat !== 'undefined' && _transListDateTimeFormat) ? _transListDateTimeFormat : 'd M Y h:i A';
-    var tokens = { 'd': String(dy).padStart(2,'0'), 'j': String(dy), 'm': String(mo+1).padStart(2,'0'), 'n': String(mo+1), 'Y': String(yr), 'y': String(yr).slice(-2), 'F': monthsFull[mo], 'M': months[mo], 'H': String(hr).padStart(2,'0'), 'G': String(hr), 'h': String(h12).padStart(2,'0'), 'g': String(h12), 'i': String(min).padStart(2,'0'), 's': String(sec).padStart(2,'0'), 'A': ampm, 'a': ampm.toLowerCase() };
-    var formatted = fmt.replace(/[djmnYyFMHGhgisAa]/g, function (tok) { return tokens[tok] !== undefined ? tokens[tok] : tok; });
-    var ago = timeAgo(dateTimeStr);
-    return { formatted: formatted, ago: ago };
-}
+
 
 /**
  * Build tbody rows for the vendor list from services JSON.
@@ -410,7 +391,7 @@ function generateVendorsHtml(data, serialStart) {
         var balHtml  = '<div class="fw-semibold ' + balClass + '">' + sym + ' ' + (typeof smartDecimal === 'function' ? smartDecimal(bal) : bal) + '</div>'
                      + '<div style="font-size:var(--r2k-text-sm);color:#aaa;">' + balLabel + '</div>';
 
-        var dtObj    = _vendFormatDateTime(list.UpdatedOn);
+        var dtObj    = r2kFormatDateTime(list.UpdatedOn);
         var dateHtml = '<div class="r2k-col-date">' + dtObj.formatted + '</div>'
                      + (dtObj.ago ? '<div class="r2k-col-date-ago">' + dtObj.ago + '</div>' : '')
                      + '<div class="text-muted r2k-col-date-by">by ' + _escHtml(list.UpdatedBy || '—') + '</div>';
@@ -419,7 +400,7 @@ function generateVendorsHtml(data, serialStart) {
         if (list.MobileNumber) {
             var waMob = list.MobileNumber.replace(/[^0-9]/g, '');
             waItem = '<li><a class="dropdown-item" href="https://wa.me/' + _escHtmlAttr(waMob) + '?text=Hi" target="_blank"><i class="ph ph-whatsapp-logo me-2 text-success"></i>Send WhatsApp</a></li>'
-                   + '<li><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="Vendor" data-uid="' + uid + '" data-name="' + _escHtmlAttr(list.Name || '') + '" data-mobile="' + _escHtmlAttr(list.MobileNumber || '') + '" data-email="' + _escHtmlAttr(list.EmailAddress || '') + '"><i class="ph ph-chat-circle me-2 text-info"></i>Send SMS</button></li>';
+                   + '<li class="d-none"><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="Vendor" data-uid="' + uid + '" data-name="' + _escHtmlAttr(list.Name || '') + '" data-mobile="' + _escHtmlAttr(list.MobileNumber || '') + '" data-email="' + _escHtmlAttr(list.EmailAddress || '') + '"><i class="ph ph-chat-circle me-2 text-info"></i>Send SMS</button></li>';
         }
         if (list.EmailAddress) {
             emailItem = '<li><button class="dropdown-item comm-send-single" data-commtype="Email" data-recipienttype="Vendor" data-uid="' + uid + '" data-name="' + _escHtmlAttr(list.Name || '') + '" data-mobile="' + _escHtmlAttr(list.MobileNumber || '') + '" data-email="' + _escHtmlAttr(list.EmailAddress || '') + '"><i class="ph ph-envelope me-2 text-primary"></i>Send Email</button></li>';

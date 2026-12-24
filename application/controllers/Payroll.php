@@ -13,7 +13,7 @@ class Payroll extends MY_Controller {
         if (!$this->_loadPageTitle($this->pageModuleUID)) { $this->load->view('common/module_error', $this->pageData); return; }
         try {
             $this->load->view('hrms/payroll/view', $this->pageData);
-        } catch (Exception $e) { $this->notifyError('Payroll::index', $e); redirect('dashboard', 'refresh'); }
+        } catch (Exception $e) { $this->notifyError('Payroll::index', $e); redirect('dashboard'); }
     }
 
     // ── Process page (select month + view employee calculations) ─────────────
@@ -26,7 +26,7 @@ class Payroll extends MY_Controller {
             $this->pageData['CurrentMonth']  = (int)($resp->Data->CurrentMonth  ?? date('m'));
             $this->pageData['CurrentYear']   = (int)($resp->Data->CurrentYear   ?? date('Y'));
             $this->load->view('hrms/payroll/process', $this->pageData);
-        } catch (Exception $e) { $this->notifyError('Payroll::process', $e); redirect('payroll', 'refresh'); }
+        } catch (Exception $e) { $this->notifyError('Payroll::process', $e); redirect('hrms/payroll'); }
     }
 
     // ── View payroll detail page ──────────────────────────────────────────────
@@ -38,10 +38,10 @@ class Payroll extends MY_Controller {
                 'api/payroll/viewPayroll/' . $uid . '?orgId=' . $this->_orgUID(),
                 withJwt: true
             );
-            if (!$resp || !($resp->Data->Payroll ?? null)) { redirect('payroll', 'refresh'); return; }
+            if (!$resp || !($resp->Data->Payroll ?? null)) { redirect('hrms/payroll'); return; }
             $this->pageData['Payroll']      = $resp->Data->Payroll      ?? null;
             $this->pageData['PayrollLines'] = (array)($resp->Data->PayrollLines ?? []);
             $this->load->view('hrms/payroll/detail', $this->pageData);
-        } catch (Exception $e) { $this->notifyError('Payroll::viewPayroll', $e); redirect('payroll', 'refresh'); }
+        } catch (Exception $e) { $this->notifyError('Payroll::viewPayroll', $e); redirect('hrms/payroll'); }
     }
 }

@@ -358,10 +358,7 @@ $(document).ready(function () {
 
     $('#SettingsMenuBarBtn').on('click', function(e) {
         e.preventDefault();
-        var modBar = document.getElementById('ModulesMenuBar');
-        modBar.scrollTop = 0;
-        $('#ModulesMenuBar').addClass('d-none');
-        $('#SettingsMenuBar').removeClass('d-none');
+        window.location.href = $(this).attr('href');
     });
 
     $('#SettingsBackMenuBarBtn').on('click', function(e) {

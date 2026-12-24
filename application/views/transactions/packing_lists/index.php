@@ -26,21 +26,21 @@ $this->load->view('common/transactions/header'); ?>
                     </div>
                 </div>
 
-                <div class="container-xxl flex-grow-1">
-                    <div class="card">
+                <!-- Filter row -->
+                <div class="apex-filter-row">
+                    <div class="r2k-search-wrap">
+                        <i class="ph ph-magnifying-glass r2k-si"></i>
+                        <input type="text" id="plSearch" placeholder="PL # or party or transporter...">
+                        <i class="ph ph-x r2k-clear d-none"></i>
+                    </div>
+                    <div class="apex-filter-spacer"></div>
+                    <a href="javascript:void(0);" class="apex-filter-btn pageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Page Refresh'; ?>">
+                        <i class="ph ph-arrows-clockwise"></i>
+                    </a>
+                </div>
 
-                        <!-- Filter row -->
-                        <div class="apex-filter-row">
-                            <div class="r2k-search-wrap">
-                                <i class="ph ph-magnifying-glass r2k-si"></i>
-                                <input type="text" id="plSearch" placeholder="PL # or party or transporter...">
-                                <i class="ph ph-x r2k-clear d-none"></i>
-                            </div>
-                            <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" class="apex-filter-btn pageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('page_refresh', 'Page Refresh'); ?>">
-                                <i class="ph ph-arrows-clockwise"></i>
-                            </a>
-                        </div>
+                <div class="container-xxl flex-grow-1">
+                    <div class="card apex-main-card">
 
                         <!-- Table -->
                         <div class="table-responsive">
@@ -77,5 +77,4 @@ $this->load->view('common/transactions/header'); ?>
 <?php $this->load->view('common/transactions/footer'); ?>
 
 <script src="/js/core/pagination.js"></script>
-<script src="/js/core/time_ago.js"></script>
 <script src="/js/transactions/packinglists.js"></script>

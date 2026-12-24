@@ -44,11 +44,6 @@ function _invEsc(s) {
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-/**
- * @param {string} dt
- * @returns {string}
- */
-function _invTimeAgo(dt) { return timeAgo(dt); }
 
 /**
  * @param {Array}  rows
@@ -96,8 +91,7 @@ function _buildInvHtml(rows, offset) {
         }
 
         var transDateFmt   = r.TransDate ? formatDateDisplay(r.TransDate) : '';
-        var updatedDateFmt = r.UpdatedOn ? formatDateDisplay(r.UpdatedOn.substring(0, 10)) : '';
-        var updatedAgo     = _invTimeAgo(r.UpdatedOn);
+        var upd = r2kFormatDateTime(r.UpdatedOn || '');
         var updatedBy      = r.UpdatedBy || '—';
 
         var partyName  = r.PartyName    || '';
@@ -242,7 +236,7 @@ function _buildInvHtml(rows, offset) {
                     ' data-wa-url="https://wa.me/' + waNum + '"' +
                     ' data-bs-toggle="tooltip" data-bs-trigger="hover" title="WhatsApp">' +
                     '<i class="ph ph-whatsapp-logo"></i></a>';
-                html += '<button class="comm-send-single sms"' +
+                html += '<button class="comm-send-single sms d-none"' +
                     ' data-commtype="SMS" data-recipienttype="Customer"' +
                     ' data-uid="' + parseInt(r.PartyUID, 10) + '"' +
                     ' data-name="' + _invEsc(partyName) + '"' +
@@ -269,8 +263,8 @@ function _buildInvHtml(rows, offset) {
         html += '</td>';
 
         /* Last Updated */
-        html += '<td><div class="r2k-col-date">' + _invEsc(updatedDateFmt) + '</div>';
-        if (updatedAgo) { html += '<div class="r2k-col-date-ago">' + _invEsc(updatedAgo) + '</div>'; }
+        html += '<td><div class="r2k-col-date">' + _invEsc(upd.formatted) + '</div>';
+        if (upd.ago) { html += '<div class="r2k-col-date-ago">' + _invEsc(upd.ago) + '</div>'; }
         html += '<div class="text-muted r2k-col-date-by">by ' + _invEsc(updatedBy) + '</div></td>';
 
         /* Actions */
@@ -308,7 +302,7 @@ function _buildInvHtml(rows, offset) {
                 ' data-total="' + netAmt + '"' +
                 ' data-paid="' + paidAmt + '"' +
                 ' data-pending="' + pendingAmt + '">' +
-                '<i class="ph ph-money-withdraw me-2 text-success"></i>Receive Payment</button></li>';
+                '<i class="ph ph-hand-coins me-2 text-success"></i>Receive Payment</button></li>';
             html += '<li><hr class="dropdown-divider my-1"></li>';
         }
 
@@ -322,7 +316,7 @@ function _buildInvHtml(rows, offset) {
             html += '<li><hr class="dropdown-divider my-1"></li>';
             if (mobile) {
                 html += '<li><a class="dropdown-item inv-wa-link" href="javascript:void(0)" data-wa-url="https://wa.me/' + waNum + '" style="color:#25d366;"><i class="ph ph-whatsapp-logo me-2"></i>Share via WhatsApp</a></li>';
-                html += '<li><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="Customer"' +
+                html += '<li class="d-none"><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="Customer"' +
                     ' data-uid="' + parseInt(r.PartyUID, 10) + '" data-name="' + _invEsc(partyName) + '"' +
                     ' data-mobile="' + _invEsc(mobile) + '" data-email="' + _invEsc(email) + '"' +
                     ' data-module-uid="' + invModUID + '" style="color:#0097a7;"><i class="ph ph-chat-dots me-2"></i>Send SMS</button></li>';
@@ -332,6 +326,13 @@ function _buildInvHtml(rows, offset) {
                     ' data-uid="' + parseInt(r.PartyUID, 10) + '" data-trans-uid="' + parseInt(r.TransUID, 10) + '"' +
                     ' data-name="' + _invEsc(partyName) + '" data-mobile="' + _invEsc(mobile) + '" data-email="' + _invEsc(email) + '"' +
                     ' data-module-uid="' + invModUID + '" style="color:#1565c0;"><i class="ph ph-envelope me-2"></i>Send Email</button></li>';
+                if (showPending) {
+                    html += '<li><button class="dropdown-item inv-send-reminder"' +
+                        ' data-uid="' + parseInt(r.TransUID, 10) + '"' +
+                        ' data-email="' + _invEsc(email) + '"' +
+                        ' data-name="' + _invEsc(partyName) + '">' +
+                        '<i class="ph ph-bell-ringing me-2 text-primary"></i>Send Reminder</button></li>';
+                }
             }
         }
 
@@ -364,6 +365,16 @@ function _buildInvHtml(rows, offset) {
 
     return html;
 }
+
+// -- Send Reminder (manual) --------------------------------------------------
+$(document).on('click', '.inv-send-reminder', function () {
+    var transUID = parseInt($(this).data('uid'), 10);
+    var email    = String($(this).data('email') || '');
+    var name     = String($(this).data('name')  || '');
+    if (typeof openSendReminderModal === 'function') {
+        openSendReminderModal(transUID, email, name);
+    }
+});
 
 // -- WhatsApp link handler ---------------------------------------------------
 $(document).on('click', '.inv-wa-link', function (e) {
@@ -426,6 +437,7 @@ function getInvoicesDetails(pageNo, rowLimit, filter, afterLoad) {
     $('#invPagination').addClass('r2k-pag-hidden').empty();
     $('.inv-status-tab .trans-tab-count').text('').addClass('d-none');
 
+    ajaxLoading(0);
     $.ajax({
         url    : global_services_url + 'api/transactions/getPageDetails/103/' + pageNo,
         method : 'GET',

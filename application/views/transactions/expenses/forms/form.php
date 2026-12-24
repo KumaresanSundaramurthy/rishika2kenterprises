@@ -81,7 +81,7 @@ if ($isEdit) {
                     <!-- ── Sticky action bar — full width, directly below page header ── -->
                     <div class="exp-form-action-bar trans-theme d-flex align-items-center justify-content-between px-4 py-2">
                         <div class="d-flex align-items-center gap-3">
-                            <span class="text-muted" style="font-size:var(--r2k-text-82);"><?php echo t('lbl_with_tax', 'With Tax'); ?></span>
+                            <span class="text-muted" style="font-size:var(--r2k-text-82);"><?php echo 'With Tax'; ?></span>
                             <div class="form-check form-switch mb-0">
                                 <input class="form-check-input" type="checkbox" id="taxToggle"
                                        <?php echo $taxApplicable ? 'checked' : ''; ?>
@@ -90,10 +90,10 @@ if ($isEdit) {
                         </div>
                         <div class="d-flex align-items-center gap-2">
                             <button type="submit" class="btn btn-sm btn-primary px-4" id="submitBtn">
-                                <i class="ph ph-check me-1"></i><?php echo $isEdit ? t('btn_update', 'Update') : t('btn_save', 'Save'); ?>
+                                <i class="ph ph-check me-1"></i><?php echo $isEdit ? 'Update' : 'Save'; ?>
                             </button>
                             <a href="<?= site_url('expenses') ?>" class="btn btn-sm btn-outline-danger px-3">
-                                <i class="ph ph-x me-1"></i><?php echo t('cancel', 'Cancel'); ?>
+                                <i class="ph ph-x me-1"></i><?php echo 'Cancel'; ?>
                             </a>
                         </div>
                     </div>
@@ -149,7 +149,7 @@ if ($isEdit) {
 
                                             <!-- Expense Date | Supplier Invoice Date -->
                                             <div class="col-md-6">
-                                                <label for="expDate_disp" class="form-label"><?php echo t('lbl_expense_date', 'Expense Date'); ?> <span class="text-danger">*</span></label>
+                                                <label for="expDate_disp" class="form-label"><?php echo 'Expense Date'; ?> <span class="text-danger">*</span></label>
                                                 <div class="input-group input-group-merge">
                                                     <span class="input-group-text"><i class="ph ph-calendar"></i></span>
                                                     <input type="text" class="form-control" id="expDate_disp"
@@ -158,7 +158,7 @@ if ($isEdit) {
                                                 </div>
                                             </div>
                                             <div class="col-md-6 with-tax-field" style="display:<?php echo $taxApplicable ? 'block' : 'none'; ?>;">
-                                                <label for="supplierDate_disp" class="form-label"><?php echo t('lbl_supplier_invoice_date', 'Supplier Invoice Date'); ?> <span class="fw-normal text-muted">(Optional)</span></label>
+                                                <label for="supplierDate_disp" class="form-label"><?php echo 'Supplier Invoice Date'; ?> <span class="fw-normal text-muted">(Optional)</span></label>
                                                 <div class="input-group input-group-merge">
                                                     <span class="input-group-text"><i class="ph ph-calendar"></i></span>
                                                     <input type="text" class="form-control" id="supplierDate_disp"
@@ -1572,12 +1572,12 @@ $(function () {
         e.preventDefault();
         var href = $(this).attr('href');
         Swal.fire({
-            title             : t('swal_unsaved_title',   'Unsaved Changes'),
-            text              : t('swal_unsaved_msg',     'Your changes will be lost if you close now.'),
+            title             : 'Unsaved Changes',
+            text              : 'Your changes will be lost if you close now.',
             icon              : 'warning',
             showCancelButton  : true,
-            confirmButtonText : t('swal_unsaved_confirm', 'Close Anyway'),
-            cancelButtonText  : t('swal_unsaved_cancel',  'Stay'),
+            confirmButtonText : 'Close Anyway',
+            cancelButtonText  : 'Stay',
             confirmButtonColor: '#d33',
             cancelButtonColor : '#3085d6',
         }).then(function (result) {

@@ -105,6 +105,25 @@
     padding-top: 0 !important;
 }
 
+/* ── Active sub-menu item background — softer than main menu active highlight ── */
+/* Sneat sets transparent bg on active sub-links; override with a subtle tint  */
+#layout-menu .menu-sub > .menu-item.active > .menu-link {
+    background-color: rgba(105, 108, 255, 0.18) !important;
+    border-radius: 6px;
+}
+
+/* ── Sidebar menu spacing — slight increase to default Sneat values ──────────── */
+#layout-menu {
+    --bs-menu-vertical-link-padding-y:      0.52rem;   /* was 0.3125rem (~5px) → ~8px */
+    --bs-menu-vertical-menu-link-padding-y: 0.52rem;
+    --bs-menu-item-spacer:                  0.22rem;   /* was 0.125rem (2px)   → ~3.5px */
+}
+
+/* Sub-menu items get a touch more top margin for visual separation */
+#layout-menu .menu-vertical .menu-sub .menu-item {
+    margin-block-start: 0.18rem;
+}
+
 /* Suppress Sneat horizontal-menu placeholder padding that creates blank space */
 .layout-menu-fixed .layout-horizontal .layout-page .menu-horizontal {
     display: none !important;
@@ -912,6 +931,20 @@
 .apex-main-card {
     margin: 0.5rem 1rem 1rem;
 }
+.card.apex-main-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+[data-bs-theme="dark"] .card.apex-main-card,
+:root[data-theme="dark"] .card.apex-main-card {
+    border-color: #334155;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+.card.apex-main-card .tab-content {
+    padding: 0;
+}
 
 /* ══════════════════════════════════════════════════════════════════
    Tabs Row
@@ -988,6 +1021,14 @@
     flex-shrink: 0;
     margin: 0 2px;
     align-self: center;
+}
+.apex-tabs-row .trans-status-tabs .nav-link.active {
+    color: #0d6efd;
+    border-bottom: 2px solid #0d6efd;
+}
+.apex-tabs-row .trans-status-tabs .nav-link.active .trans-tab-count {
+    background: #0d6efd;
+    color: #fff;
 }
 
 /* ══════════════════════════════════════════════════════════════════
@@ -1718,11 +1759,12 @@ tr:hover .apex-party-actions {
    ══════════════════════════════════════════════════════════════════ */
 .gs-top-tabs { border-bottom: none; }
 .gs-top-tabs .gs-top-link {
-    color: var(--bs-body-color);
+    color: var(--bs-secondary-color);
+    font-weight: 600;
     border-radius: 0;
-    border-bottom: 3px solid transparent;
+    border-bottom: 2px solid transparent;
     padding: 0.65rem 1.1rem;
-    font-size:var(--r2k-text-90);
+    font-size: var(--r2k-text-90);
     transition: color 0.15s, border-color 0.15s;
 }
 .gs-top-tabs .gs-top-link:hover {
@@ -1732,10 +1774,25 @@ tr:hover .apex-party-actions {
 }
 .gs-top-tabs .gs-top-link.active {
     color: var(--bs-primary);
-    border-bottom: 3px solid var(--bs-primary);
+    border-bottom: 2px solid var(--bs-primary);
     background: transparent;
-    font-weight: 600;
 }
+
+/* ── Activity Log page tabs ─────────────────────────────────────────────── */
+.al-tabs { border-bottom: 1px solid var(--bs-border-color); margin-bottom: 0; }
+.al-tabs .nav-link {
+    font-size: .82rem;
+    font-weight: 600;
+    color: var(--bs-secondary-color);
+    padding: 10px 18px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    transition: color 0.15s, border-color 0.15s;
+}
+.al-tabs .nav-link i { font-size: .92rem; }
+.al-tabs .nav-link:hover { color: var(--bs-primary); border-bottom-color: var(--bs-primary); background: transparent; }
+.al-tabs .nav-link.active { color: var(--bs-primary); border-bottom-color: var(--bs-primary); background: none; }
 
 .gs-nav-pills .gs-tab-link {
     border-radius: 0;
@@ -3537,3 +3594,230 @@ body.apex-help-open {
 :root[data-theme="dark"] .r2k-grace-banner-icon { color: #f59e0b; }
 :root[data-theme="dark"] .r2k-grace-banner-btn { background: #b45309; }
 :root[data-theme="dark"] .r2k-grace-banner-btn:hover { background: #92400e; }
+
+/* ══════════════════════════════════════════════════════════════════
+   Notifications drawer
+   ══════════════════════════════════════════════════════════════════ */
+.apex-notif-wrap {
+    position: relative;
+    flex-shrink: 0;
+}
+.apex-notif-drawer {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: -8px;
+    width: 320px;
+    max-height: 420px;
+    display: flex;
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border: 1px solid rgba(196, 198, 248, 0.45);
+    border-radius: 14px;
+    box-shadow: 0 8px 32px rgba(99, 102, 241, 0.12), 0 2px 8px rgba(0,0,0,.08);
+    z-index: 1050;
+    overflow: hidden;
+}
+.apex-notif-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px 8px;
+    border-bottom: 1px solid rgba(196, 198, 248, 0.35);
+    flex-shrink: 0;
+}
+.apex-notif-drawer-title {
+    font-size: var(--r2k-text-md);
+    font-weight: 600;
+    color: #1e293b;
+}
+.apex-notif-mark-all {
+    font-size: var(--r2k-text-75);
+    color: #696cff;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 2px 4px;
+    border-radius: 4px;
+    transition: background .12s;
+}
+.apex-notif-mark-all:hover { background: rgba(99, 102, 241, 0.08); }
+.apex-notif-list {
+    overflow-y: auto;
+    flex: 1 1 auto;
+    padding: 4px 0;
+}
+.apex-notif-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    cursor: pointer;
+    transition: background .12s;
+    border-left: 3px solid transparent;
+}
+.apex-notif-item:hover { background: rgba(99, 102, 241, 0.05); }
+.apex-notif-item.unread {
+    border-left-color: #696cff;
+    background: rgba(99, 102, 241, 0.04);
+}
+.apex-notif-item-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(99, 102, 241, 0.12);
+    color: #696cff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1rem;
+}
+.apex-notif-item-body { flex: 1 1 0; min-width: 0; }
+.apex-notif-item-title {
+    font-size: var(--r2k-text-78);
+    font-weight: 600;
+    color: #1e293b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.apex-notif-item.unread .apex-notif-item-title { color: #4f46e5; }
+.apex-notif-item-text {
+    font-size: var(--r2k-text-75);
+    color: #64748b;
+    margin-top: 2px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.apex-notif-item-time {
+    font-size: var(--r2k-text-65);
+    color: #94a3b8;
+    margin-top: 3px;
+    white-space: nowrap;
+}
+.apex-notif-item-action {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    padding-top: 2px;
+}
+.apex-notif-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 14px;
+    font-size: var(--r2k-text-78);
+    font-weight: 600;
+    color: #696cff;
+    text-decoration: none;
+    border-top: 1px solid rgba(196, 198, 248, 0.35);
+    transition: background .12s;
+}
+.apex-notif-footer:hover {
+    background: rgba(99, 102, 241, 0.06);
+    color: #4f46e5;
+    text-decoration: none;
+}
+.apex-notif-read-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 50%;
+    transition: background .15s, color .15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #696cff;
+    font-size: 1.1rem;
+    line-height: 1;
+}
+.apex-notif-read-btn:hover {
+    background: rgba(99, 102, 241, 0.12);
+    color: #4f46e5;
+}
+.apex-notif-read-done {
+    color: #cbd5e1;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    padding: 4px;
+}
+.apex-notif-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+    gap: 8px;
+    color: #94a3b8;
+    font-size: var(--r2k-text-md);
+}
+.apex-notif-empty i { font-size: 2rem; }
+
+/* Dark mode */
+[data-theme="dark"] .apex-notif-drawer,
+.dark-layout .apex-notif-drawer {
+    background: rgba(22, 24, 44, 0.82);
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+[data-theme="dark"] .apex-notif-drawer-title,
+.dark-layout .apex-notif-drawer-title { color: #e2e8f0; }
+[data-theme="dark"] .apex-notif-item-title,
+.dark-layout .apex-notif-item-title { color: #cbd5e1; }
+[data-theme="dark"] .apex-notif-item.unread .apex-notif-item-title,
+.dark-layout .apex-notif-item.unread .apex-notif-item-title { color: #a5b4fc; }
+[data-theme="dark"] .apex-notif-item-text,
+.dark-layout .apex-notif-item-text { color: #94a3b8; }
+[data-theme="dark"] .apex-notif-drawer-header,
+.dark-layout .apex-notif-drawer-header { border-bottom-color: rgba(255,255,255,0.07); }
+
+/* ── Reminders page ───────────────────────────────────────────────────────── */
+.rmd-days-input        { width: 90px;  }
+.rmd-direction-select  { width: 130px; }
+.modal-rmd-delete      { max-width: 380px; }
+.rmd-manual-desc       { font-size: 0.875rem; color: #566a7f; }
+.rmd-manual-desc-empty { font-size: 0.8125rem; }
+
+.rmd-section-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 1.15rem;
+}
+.rmd-section-title   { font-size: 0.9375rem; font-weight: 600; margin-bottom: 0.15rem; }
+.rmd-section-desc    { font-size: 0.8125rem; }
+
+/* Card border + shadow — matches profile dropdown aesthetic */
+.rmd-card-manual {
+    border: 1px solid rgba(105, 108, 255, 0.28) !important;
+    box-shadow: 0 4px 18px rgba(99, 102, 241, 0.09), 0 1px 4px rgba(0, 0, 0, 0.06) !important;
+}
+.rmd-card-auto {
+    border: 1px solid rgba(255, 171, 0, 0.32) !important;
+    box-shadow: 0 4px 18px rgba(255, 171, 0, 0.1), 0 1px 4px rgba(0, 0, 0, 0.06) !important;
+}
+[data-theme="dark"] .rmd-card-manual,
+.dark-layout .rmd-card-manual {
+    border-color: rgba(105, 108, 255, 0.22) !important;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3), 0 1px 4px rgba(99, 102, 241, 0.12) !important;
+}
+[data-theme="dark"] .rmd-card-auto,
+.dark-layout .rmd-card-auto {
+    border-color: rgba(255, 171, 0, 0.22) !important;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3), 0 1px 4px rgba(255, 171, 0, 0.1) !important;
+}
+.msg-tpl-card {
+    border: 1px solid rgba(3, 195, 236, 0.3) !important;
+    box-shadow: 0 4px 18px rgba(3, 195, 236, 0.09), 0 1px 4px rgba(0, 0, 0, 0.06) !important;
+}
+[data-theme="dark"] .msg-tpl-card,
+.dark-layout .msg-tpl-card {
+    border-color: rgba(3, 195, 236, 0.2) !important;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3), 0 1px 4px rgba(3, 195, 236, 0.1) !important;
+}

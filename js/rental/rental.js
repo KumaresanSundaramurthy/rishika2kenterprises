@@ -24,10 +24,13 @@ var _rtnIsDirty = false;
  */
 function _buildRntRows(rows, offset) {
     if (!rows || !rows.length) {
-        return '<tr><td colspan="11"><div class="d-flex flex-column align-items-center py-5">'
-            + '<span class="text-muted" style="font-size:var(--r2k-text-90);">No rentals found</span>'
-            + '<button type="button" class="btn btn-primary btn-sm px-4 mt-3" id="rntNewBtnEmpty">'
-            + '<i class="ph ph-plus me-1"></i>New Rental</button></div></td></tr>';
+        return '<tr class="r2k-empty-row"><td colspan="11"><div class="r2k-list-empty"><div class="r2k-list-empty-inner">'
+            + '<div class="r2k-empty-icon icon-secondary"><i class="ph ph-bicycle"></i></div>'
+            + '<div class="r2k-empty-title">No Rentals Found</div>'
+            + '<div class="r2k-empty-sub">No rental records match your current filters.</div>'
+            + '<button type="button" class="btn btn-primary btn-sm px-4 mt-2" id="rntNewBtnEmpty">'
+            + '<i class="ph ph-plus me-1"></i>New Rental</button>'
+            + '</div></div></td></tr>';
     }
     var showSerial = typeof JwtData !== 'undefined' && JwtData.GenSettings && JwtData.GenSettings.SerialNoDisplay == 1;
     var dec = RntDecimals || 2;

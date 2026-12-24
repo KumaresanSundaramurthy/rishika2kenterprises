@@ -8,6 +8,31 @@ class Settings extends MY_Controller {
         parent::__construct();
     }
 
+    // ── Settings overview (card grid landing page) ───────────────────────────
+    public function index(): void {
+        $this->pageData['pageTitle']       = 'Settings';
+        $this->pageData['pageIcon']        = 'ph ph-gear-six';
+        $this->pageData['pageIconBg']      = '#eef2ff';
+        $this->pageData['pageIconColor']   = '#696cff';
+        $this->pageData['pageDescription'] = 'Manage your organisation, users, configurations, and preferences.';
+        $this->load->view('common/header',          $this->pageData);
+        $this->load->view('settings/overview/view', $this->pageData);
+        $this->load->view('common/footer');
+    }
+
+    // ── Reminders ────────────────────────────────────────────────────────────
+    public function reminders(): void {
+        try {
+            $this->_loadPageTitle(28);
+        } catch (Exception $e) {
+            notifyError('Settings::reminders', $e);
+        }
+        $this->load->view('common/header',              $this->pageData);
+        $this->load->view('settings/reminders/view',    $this->pageData);
+        $this->load->view('common/footer');
+        $this->load->view('settings/reminders/view_script');
+    }
+
     // ── General Settings page ────────────────────────────────────────────────
     public function generalsettings() {
         try {
@@ -17,8 +42,9 @@ class Settings extends MY_Controller {
         }
         try {
             $orgUID   = (int) $this->pageData['JwtData']->Org->OrgUID;
-            $resp     = services_get('api/settings/generalsettings?orgId=' . $orgUID, withJwt: true);
-            $data     = $resp->Data ?? null;
+            $resp = services_get('api/settings/generalsettings?orgId=' . $orgUID, withJwt: true);
+            /* ciSuccess() spreads the payload flat — no Data wrapper; access $resp directly */
+            $data = $resp;
             $this->pageData['GenSettings']    = $data->GenSettings    ?? ($this->pageData['JwtData']->GenSettings  ?? new stdClass());
             $this->pageData['ProdSettings']   = $data->ProdSettings   ?? ($this->pageData['JwtData']->ProdSettings ?? new stdClass());
             $this->pageData['TransSettings']  = $data->TransSettings  ?? new stdClass();
@@ -28,10 +54,33 @@ class Settings extends MY_Controller {
             $this->pageData['TaxDetInfo']     = (array)($data->TaxDetInfo     ?? []);
             $this->pageData['SalutationList'] = (array)($data->SalutationList ?? []);
 
+            $tabSectionMap = [
+                'general'     => ['preferences' => 'tab-general',                'products'           => 'tab-product'],
+                'transaction' => [
+                    'general'           => 'tab-txn-general',
+                    'invoice'           => 'tab-invoice-settings',
+                    'sales-return'      => 'tab-sales-return-settings',
+                    'purchase-return'   => 'tab-purchase-return-settings',
+                    'purchase'          => 'tab-purchase-settings',
+                    'delivery-challans' => 'tab-dc-settings',
+                    'quotation'         => 'tab-quotation-settings',
+                ],
+            ];
+            $initTopTab  = strtolower(trim($this->input->get('tab') ?: 'general'));
+            $initSection = strtolower(trim($this->input->get('section') ?: ''));
+            if (!isset($tabSectionMap[$initTopTab])) { $initTopTab = 'general'; }
+            $defaultSection = ['general' => 'preferences', 'transaction' => 'general'];
+            if (!isset($tabSectionMap[$initTopTab][$initSection])) {
+                $initSection = $defaultSection[$initTopTab];
+            }
+            $this->pageData['InitTopTab']    = $initTopTab;
+            $this->pageData['InitSection']   = $initSection;
+            $this->pageData['InitSubPaneId'] = $tabSectionMap[$initTopTab][$initSection];
+
             $this->load->view('settings/generalsettings/view', $this->pageData);
         } catch (Exception $e) {
             notifyError('Settings::generalsettings', $e);
-            redirect('dashboard', 'refresh');
+            redirect('settings');
         }
     }
 
@@ -56,7 +105,7 @@ class Settings extends MY_Controller {
             $this->load->view('settings/banks/view', $this->pageData);
         } catch (Exception $e) {
             notifyError('Settings::banks', $e);
-            redirect('dashboard', 'refresh');
+            redirect('settings');
         }
     }
 
@@ -88,6 +137,19 @@ class Settings extends MY_Controller {
             notifyError('Settings::additionalcharges', $e);
         }
         $this->load->view('settings/additionalcharges/view', $this->pageData);
+    }
+
+    // ── Workflow Rules page ──────────────────────────────────────────────────
+    public function workflowrules(): void {
+        try {
+            $this->_loadPageTitle(41);
+        } catch (Exception $e) {
+            notifyError('Settings::workflowrules', $e);
+        }
+        $this->load->view('common/header',                   $this->pageData);
+        $this->load->view('settings/workflowrules/view',     $this->pageData);
+        $this->load->view('common/footer');
+        $this->load->view('settings/workflowrules/view_script');
     }
 
 }

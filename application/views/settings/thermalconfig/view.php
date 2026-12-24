@@ -38,8 +38,8 @@
                                         <th>Paper Width</th>
                                         <th style="white-space:normal;min-width:240px;">Receipt Elements</th>
                                         <th>Font Sizes</th>
-                                        <th><?php echo t('col_last_updated', 'Last Updated'); ?></th>
-                                        <th class="text-center"><?php echo t('col_actions', 'Actions'); ?></th>
+                                        <th><?php echo 'Last Updated'; ?></th>
+                                        <th class="text-center"><?php echo 'Actions'; ?></th>
                                     </tr>
                                 </thead>
                                 <tbody id="ThermalConfigBody" class="r2k-tbody table-border-bottom-0">
@@ -68,10 +68,10 @@
                             </div>
                             <div class="d-flex align-items-center gap-2 ms-auto">
                                 <button type="button" class="btn btn-sm btn-primary" id="saveThermalConfigBtn">
-                                    <i class="ph ph-floppy-disk me-1"></i><?php echo t('btn_save', 'Save'); ?>
+                                    <i class="ph ph-floppy-disk me-1"></i><?php echo 'Save'; ?>
                                 </button>
                                 <button type="button" class="btn btn-sm btn-danger" data-bs-dismiss="modal">
-                                    <i class="ph ph-x me-1"></i><?php echo t('btn_cancel', 'Cancel'); ?>
+                                    <i class="ph ph-x me-1"></i><?php echo 'Cancel'; ?>
                                 </button>
                             </div>
                         </div>

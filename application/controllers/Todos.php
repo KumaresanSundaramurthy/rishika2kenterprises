@@ -19,7 +19,7 @@ class Todos extends MY_Controller {
             $this->load->view('todos/index', $this->pageData);
         } catch (Exception $e) {
             notifyError('Todos::index', $e);
-            redirect('dashboard', 'refresh');
+            redirect('dashboard');
         }
     }
 }

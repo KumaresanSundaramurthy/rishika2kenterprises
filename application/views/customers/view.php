@@ -47,17 +47,17 @@
                             </a>
                             <div class="apex-filter-spacer"></div>
                             <!-- Customer-only controls -->
-                            <a href="javascript:void(0);" class="apex-filter-btn cust-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>" id="btnSyncCustomersCache" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('sync_cache', 'Sync Cache'); ?>"><i class="ph ph-cloud-arrow-up"></i></a>
+                            <a href="javascript:void(0);" class="apex-filter-btn cust-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>" id="btnSyncCustomersCache" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Sync Cache'; ?>"><i class="ph ph-cloud-arrow-up"></i></a>
                             <!-- Group-only sync -->
-                            <a href="javascript:void(0);" class="apex-filter-btn grp-only-ctrl<?php echo $initIsGroups ? '' : ' d-none'; ?>" id="btnSyncCustomerGroupsCache" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('sync_groups_cache', 'Sync Groups Cache'); ?>"><i class="ph ph-cloud-arrow-up"></i></a>
-                            <a href="javascript:void(0);" class="apex-filter-btn PageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('page_refresh', 'Page Refresh'); ?>"><i class="ph ph-arrows-clockwise"></i></a>
+                            <a href="javascript:void(0);" class="apex-filter-btn grp-only-ctrl<?php echo $initIsGroups ? '' : ' d-none'; ?>" id="btnSyncCustomerGroupsCache" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Sync Groups Cache'; ?>"><i class="ph ph-cloud-arrow-up"></i></a>
+                            <a href="javascript:void(0);" class="apex-filter-btn PageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Page Refresh'; ?>"><i class="ph ph-arrows-clockwise"></i></a>
                             <?php if (($RoleModuleActions['delete'] ?? 1) != 0): ?>
                             <div class="btn-group d-none cust-only-ctrl" id="ActionsDD-Div">
-                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="actionsDropdown" data-bs-toggle="dropdown" aria-expanded="false" title="<?php echo t('lbl_actions', 'Actions'); ?>">
+                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="actionsDropdown" data-bs-toggle="dropdown" aria-expanded="false" title="<?php echo 'Actions'; ?>">
                                     <i class="ph ph-dots-three-vertical"></i>
                                 </button>
                                 <ul class="dropdown-menu dropdown-menu-end r2k-export-menu r2k-actions-menu" aria-labelledby="actionsDropdown">
-                                    <li class="d-none" id="DeleteOption"><a class="dropdown-item text-danger" href="javascript:void(0);" id="btnDelete"><i class="ph ph-trash me-2"></i><?php echo t('delete', 'Delete'); ?></a></li>
+                                    <li class="d-none" id="DeleteOption"><a class="dropdown-item text-danger" href="javascript:void(0);" id="btnDelete"><i class="ph ph-trash me-2"></i><?php echo 'Delete'; ?></a></li>
                                 </ul>
                             </div>
                             <?php endif; ?>
@@ -71,14 +71,14 @@
                             <?php endif; ?>
                             <?php if (($RoleModuleActions['create'] ?? 1) != 0): ?>
                             <a href="javascript:void(0);" class="btn btn-primary cust-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>" id="btnCreateCustomerHeader"
-                               data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_customer', 'Create Customer'); ?>">
-                                <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
+                               data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Create Customer'; ?>">
+                                <i class="ph ph-plus me-1"></i><?php echo 'New'; ?>
                             </a>
                             <?php endif; ?>
                             <!-- Group-only button -->
                             <button type="button" id="btnNewGroup" class="btn btn-primary grp-only-ctrl<?php echo $initIsGroups ? '' : ' d-none'; ?>"
-                                    data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_item_group', 'Create Group'); ?>">
-                                <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
+                                    data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Create Group'; ?>">
+                                <i class="ph ph-plus me-1"></i><?php echo 'New'; ?>
                             </button>
                         </div>
 
@@ -148,7 +148,7 @@
                             <ul class="nav trans-status-tabs" id="custStatusTabs" role="tablist" data-trans-path="/customers">
                                 <?php $_custRoleTabs = $RoleTabs ?? []; ?>
                                 <?php if (empty($_custRoleTabs) || ($_custRoleTabs['all'] ?? 0) == 1): ?>
-                                <li class="nav-item"><a class="nav-link<?php echo ($InitTab ?? 'All') === 'All' ? ' active' : ''; ?> cust-tab" data-status="All" data-url-tab="all" href="javascript:void(0);"><?php echo t('tab_all_customers', 'All Customers'); ?> <span class="trans-tab-count d-none"></span></a></li>
+                                <li class="nav-item"><a class="nav-link<?php echo ($InitTab ?? 'All') === 'All' ? ' active' : ''; ?> cust-tab" data-status="All" data-url-tab="all" href="javascript:void(0);"><?php echo 'All Customers'; ?> <span class="trans-tab-count d-none"></span></a></li>
                                 <?php endif; ?>
                                 <?php if (empty($_custRoleTabs) || ($_custRoleTabs['groups'] ?? 0) == 1): ?>
                                 <li class="nav-item">
@@ -160,10 +160,10 @@
                                 <?php $grpStatsVis = ($InitTab ?? 'All') === 'Groups'; ?>
                                 <!-- Group stats — visible only in groups mode; populated by JS via services -->
                                 <li id="grpTabStats" class="<?php echo $grpStatsVis ? 'd-flex' : 'd-none'; ?> align-items-center gap-3 ms-auto pe-2" style="font-size:.81rem;list-style:none;">
-                                    <span class="text-muted"><?php echo t('lbl_total', 'Total'); ?>: <strong class="cg-stat-total text-body">—</strong></span>
-                                    <span class="text-muted"><?php echo t('lbl_active', 'Active'); ?>: <strong class="cg-stat-active text-success">—</strong></span>
-                                    <span class="text-muted"><?php echo t('lbl_inactive', 'Inactive'); ?>: <strong class="cg-stat-inactive text-danger">—</strong></span>
-                                    <span class="text-muted"><?php echo t('col_members', 'Members'); ?>: <strong class="cg-stat-members text-body">—</strong></span>
+                                    <span class="text-muted"><?php echo 'Total'; ?>: <strong class="cg-stat-total text-body">—</strong></span>
+                                    <span class="text-muted"><?php echo 'Active'; ?>: <strong class="cg-stat-active text-success">—</strong></span>
+                                    <span class="text-muted"><?php echo 'Inactive'; ?>: <strong class="cg-stat-inactive text-danger">—</strong></span>
+                                    <span class="text-muted"><?php echo 'Members'; ?>: <strong class="cg-stat-members text-body">—</strong></span>
                                 </li>
                             </ul>
                         </div>
@@ -175,7 +175,7 @@
                             <i class="ph ph-info"></i>
                             <span id="custSelectAllMsg"></span>
                             <a href="javascript:void(0);" id="custSelectAllLink" class="r2k-sal-link"></a>
-                            <a href="javascript:void(0);" id="custSelectAllClear" class="r2k-sal-clear d-none"><?php echo t('lbl_clear_selection', 'Clear selection'); ?></a>
+                            <a href="javascript:void(0);" id="custSelectAllClear" class="r2k-sal-clear d-none"><?php echo 'Clear selection'; ?></a>
                         </div>
                         <div class="table-responsive">
                             <table class="table trans-table MainviewTable mb-0" id="CustomersTable">
@@ -188,15 +188,15 @@
                                         </th>
                                         <th class="th-sno <?php echo $JwtData->GenSettings->SerialNoDisplay == 1 ? '' : 'd-none'; ?>" style="width:44px">#</th>
                                         <th class="cust-name-sortable cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                            <span class="sort-label"><?php echo t('col_customer', 'Customer'); ?> <i class="ph-arrows-down-up sort-icon ms-1"></i></span>
+                                            <span class="sort-label"><?php echo 'Customer'; ?> <i class="ph-arrows-down-up sort-icon ms-1"></i></span>
                                         </th>
-                                        <th class="cust-area-sortable cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo t('col_area', 'Area'); ?> <i class="ph-arrows-down-up sort-icon ms-1"></i></th>
-                                        <th><?php echo t('col_mobile', 'Mobile'); ?></th>
-                                        <th><?php echo t('col_gstin', 'GSTIN / Company'); ?></th>
-                                        <th class="cust-bal-sortable cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo t('col_balance', 'Balance'); ?> <i class="ph-arrows-down-up sort-icon ms-1"></i></th>
-                                        <th><?php echo t('col_customer_type', 'Customer Type'); ?></th>
-                                        <th><?php echo t('col_last_updated', 'Last Updated'); ?></th>
-                                        <th class="th-act" style="width:80px"><?php echo t('col_actions', 'Actions'); ?></th>
+                                        <th class="cust-area-sortable cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo 'Area'; ?> <i class="ph-arrows-down-up sort-icon ms-1"></i></th>
+                                        <th><?php echo 'Mobile'; ?></th>
+                                        <th><?php echo 'GSTIN / Company'; ?></th>
+                                        <th class="cust-bal-sortable cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo 'Balance'; ?> <i class="ph-arrows-down-up sort-icon ms-1"></i></th>
+                                        <th><?php echo 'Customer Type'; ?></th>
+                                        <th><?php echo 'Last Updated'; ?></th>
+                                        <th class="th-act" style="width:80px"><?php echo 'Actions'; ?></th>
                                     </tr>
                                 </thead>
                                 <tbody class="r2k-tbody table-border-bottom-0">
@@ -221,14 +221,14 @@
                                                     <input class="form-check-input table-chkbox grpHeaderCheck" type="checkbox">
                                                 </div>
                                             </th>
-                                            <th><?php echo t('col_group_name', 'Group Name'); ?></th>
-                                            <th style="width:110px;"><?php echo t('col_code', 'Code'); ?></th>
-                                            <th style="width:140px;"><?php echo t('col_type', 'Type'); ?></th>
-                                            <th class="text-center" style="width:90px;"><?php echo t('col_members', 'Members'); ?></th>
-                                            <th style="width:150px;"><?php echo t('col_contact', 'Contact'); ?></th>
-                                            <th class="text-end" style="width:140px;"><?php echo t('col_outstanding', 'Outstanding'); ?></th>
-                                            <th style="width:90px;"><?php echo t('col_status', 'Status'); ?></th>
-                                            <th class="text-center" style="width:100px;"><?php echo t('col_actions', 'Actions'); ?></th>
+                                            <th><?php echo 'Group Name'; ?></th>
+                                            <th style="width:110px;"><?php echo 'Code'; ?></th>
+                                            <th style="width:140px;"><?php echo 'Type'; ?></th>
+                                            <th class="text-center" style="width:90px;"><?php echo 'Members'; ?></th>
+                                            <th style="width:150px;"><?php echo 'Contact'; ?></th>
+                                            <th class="text-end" style="width:140px;"><?php echo 'Outstanding'; ?></th>
+                                            <th style="width:90px;"><?php echo 'Status'; ?></th>
+                                            <th class="text-center" style="width:100px;"><?php echo 'Actions'; ?></th>
                                         </tr>
                                     </thead>
                                     <tbody id="GroupsTableBody" class="r2k-tbody table-border-bottom-0">
@@ -374,7 +374,6 @@
 <script src="<?php echo _assetV('/js/core/col_filter.js'); ?>"></script>
 <script src="<?php echo _assetV('/js/common/party_filter.js'); ?>"></script>
 <script src="<?php echo _assetV('/js/core/pagination.js'); ?>"></script>
-<script src="<?php echo _assetV('/js/core/time_ago.js'); ?>"></script>
 <script src="<?php echo _assetV('/js/customers/customers.js'); ?>"></script>
 <script src="<?php echo _assetV('/js/common/pagecheckbox.js'); ?>"></script>
 <script src="/js/common/communication.js"></script>

@@ -128,11 +128,6 @@ function _quotEsc(s) {
     return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
-/**
- * @param {string} dt
- * @returns {string}
- */
-function _quotTimeAgo(dt) { return timeAgo(dt); }
 
 /**
  * Build HTML rows from services Data array.
@@ -210,8 +205,7 @@ function _buildQuotHtml(rows, offset) {
         /* ── Dates ── */
         var transDateFmt   = r.TransDate    ? formatDateDisplay(r.TransDate)    : '';
         var validityFmt    = r.ValidityDate ? formatDateDisplay(r.ValidityDate) : '';
-        var updatedDateFmt = r.UpdatedOn    ? formatDateDisplay(r.UpdatedOn.substring(0, 10)) : '';
-        var updatedAgo     = _quotTimeAgo(r.UpdatedOn);
+        var upd = r2kFormatDateTime(r.UpdatedOn || '');
         var updatedBy      = r.UpdatedBy || '—';
         var createdBy      = r.CreatedBy || '';
 
@@ -289,7 +283,7 @@ function _buildQuotHtml(rows, offset) {
                     ' data-wa-url="https://wa.me/' + waNum + '"' +
                     ' data-bs-toggle="tooltip" data-bs-trigger="hover" title="WhatsApp">' +
                     '<i class="ph ph-whatsapp-logo"></i></a>';
-                html += '<button class="comm-send-single sms"' +
+                html += '<button class="comm-send-single sms d-none"' +
                     ' data-commtype="SMS" data-recipienttype="Customer"' +
                     ' data-uid="' + parseInt(r.PartyUID, 10) + '"' +
                     ' data-name="' + _quotEsc(partyName) + '"' +
@@ -333,8 +327,8 @@ function _buildQuotHtml(rows, offset) {
         html += '</td>';
 
         /* Last Updated */
-        html += '<td><div class="r2k-col-date">' + _quotEsc(updatedDateFmt) + '</div>';
-        if (updatedAgo) { html += '<div class="r2k-col-date-ago">' + _quotEsc(updatedAgo) + '</div>'; }
+        html += '<td><div class="r2k-col-date">' + _quotEsc(upd.formatted) + '</div>';
+        if (upd.ago) { html += '<div class="r2k-col-date-ago">' + _quotEsc(upd.ago) + '</div>'; }
         html += '<div class="text-muted r2k-col-date-by">by ' + _quotEsc(updatedBy) + '</div></td>';
 
         /* Actions */
@@ -358,7 +352,7 @@ function _buildQuotHtml(rows, offset) {
             if (hasSep) { html += '<li><hr class="dropdown-divider my-1"></li>'; }
             if (mobile) {
                 html += '<li><a class="dropdown-item inv-wa-link" href="javascript:void(0)" data-wa-url="https://wa.me/' + waNum + '" style="color:#25d366;"><i class="ph ph-whatsapp-logo me-2"></i>Share via WhatsApp</a></li>';
-                html += '<li><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="Customer" data-uid="' + parseInt(r.PartyUID, 10) + '" data-name="' + _quotEsc(partyName) + '" data-mobile="' + _quotEsc(mobile) + '" data-email="' + _quotEsc(email) + '" data-module-uid="' + quotModUID + '" style="color:#0097a7;"><i class="ph ph-chat-dots me-2"></i>Send SMS</button></li>';
+                html += '<li class="d-none"><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="Customer" data-uid="' + parseInt(r.PartyUID, 10) + '" data-name="' + _quotEsc(partyName) + '" data-mobile="' + _quotEsc(mobile) + '" data-email="' + _quotEsc(email) + '" data-module-uid="' + quotModUID + '" style="color:#0097a7;"><i class="ph ph-chat-dots me-2"></i>Send SMS</button></li>';
             }
             if (email) {
                 html += '<li><button class="dropdown-item comm-send-single" data-commtype="Email" data-recipienttype="Customer" data-uid="' + parseInt(r.PartyUID, 10) + '" data-trans-uid="' + parseInt(r.TransUID, 10) + '" data-name="' + _quotEsc(partyName) + '" data-mobile="' + _quotEsc(mobile) + '" data-email="' + _quotEsc(email) + '" data-module-uid="' + quotModUID + '" style="color:#1565c0;"><i class="ph ph-envelope me-2"></i>Send Email</button></li>';
@@ -411,7 +405,7 @@ function getQuotationsDetails(pageNo, rowLimit, filter, afterLoad) {
     );
     $('#quotPagination').addClass('d-none').empty();
     $('.quot-status-tab .trans-tab-count').text('').addClass('d-none');
-
+    ajaxLoading(0);
     $.ajax({
         url    : global_services_url + 'api/transactions/getPageDetails/101/' + pageNo,
         method : 'GET',

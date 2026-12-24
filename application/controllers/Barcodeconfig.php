@@ -2,6 +2,8 @@
 
 class Barcodeconfig extends MY_Controller {
 
+    protected $pageModuleUID = 38;
+
     public function __construct() {
         parent::__construct();
     }
@@ -9,7 +11,7 @@ class Barcodeconfig extends MY_Controller {
     /* ── Page load ──────────────────────────────────────────────────────── */
     public function index() {
 
-        if (!$this->_loadPageTitle()) {
+        if (!$this->_loadPageTitle($this->pageModuleUID)) {
             $this->load->view('common/module_error', $this->pageData);
             return;
         }
@@ -60,11 +62,9 @@ class Barcodeconfig extends MY_Controller {
         $BarcodeConfig->IsEnabled = (int)(bool)$BarcodeConfig->IsEnabled;
         $QRConfig->IsEnabled      = (int)(bool)$QRConfig->IsEnabled;
 
-        $this->load->view('settings/barcodeconfig/view', [
-            'JwtData'       => $this->pageData['JwtData'],
-            'BarcodeConfig' => $BarcodeConfig,
-            'QRConfig'      => $QRConfig,
-        ]);
+        $this->pageData['BarcodeConfig'] = $BarcodeConfig;
+        $this->pageData['QRConfig']      = $QRConfig;
+        $this->load->view('settings/barcodeconfig/view', $this->pageData);
     }
 
 }

@@ -91,6 +91,58 @@ class Upstashservice {
     }
 
     /**
+     * GET a cache value and decode it as a PHP object (not associative array).
+     * Used by Redisservice::getCache() so callers that access $data->PropertyName still work.
+     * Returns the decoded stdClass on hit, null on miss or error.
+     *
+     * @param  string $key
+     * @return mixed  stdClass|array|scalar|null
+     */
+    public function getCacheValue(string $key) {
+        if (!$this->enabled) return null;
+        try {
+            $raw = $this->cmd(['GET', $key]);
+            if ($raw === null) return null;
+            $str = is_string($raw) ? $raw : json_encode($raw);
+            $decoded = json_decode($str);
+            return (json_last_error() === JSON_ERROR_NONE) ? $decoded : $str;
+        } catch (Exception $e) {
+            notifyError('Upstashservice::getCacheValue', $e);
+            $this->log("GETCACHE [{$key}]", $e->getMessage());
+            return null;
+        }
+    }
+
+    /**
+     * GET a session blob and return the same shape as redisservice->getCache():
+     *   {Error:false, Value:stdClass}      on hit
+     *   {Error:true,  IsConnectionError:false, Value:null}  on miss
+     *   {Error:true,  IsConnectionError:true,  Value:null}  on network error
+     *
+     * @param  string $key
+     * @return object
+     */
+    public function getSession(string $key): object {
+        $r = new stdClass();
+        $r->Error             = true;
+        $r->IsConnectionError = false;
+        $r->Value             = null;
+        if (!$this->enabled) return $r;
+        try {
+            $raw = $this->cmd(['GET', $key]);
+            if ($raw === null) return $r;
+            $r->Error = false;
+            $r->Value = json_decode(is_string($raw) ? $raw : json_encode($raw));
+            return $r;
+        } catch (Exception $e) {
+            notifyError('Upstashservice::getSession', $e);
+            $this->log("GET-SESSION [{$key}]", $e->getMessage());
+            $r->IsConnectionError = true;
+            return $r;
+        }
+    }
+
+    /**
      * SET a value with TTL.
      *
      * @param  string $key

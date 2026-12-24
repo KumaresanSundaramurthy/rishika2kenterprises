@@ -15,10 +15,10 @@
                 <div class="apex-filter-row">
                     <div class="ms-auto d-flex gap-2">
                         <button class="btn btn-outline-secondary btn-sm px-3" id="btnTransferFunds">
-                            <i class="ph ph-arrows-left-right me-1"></i><?php echo t('btn_transfer_funds', 'Transfer Funds'); ?>
+                            <i class="ph ph-arrows-left-right me-1"></i><?php echo 'Transfer Funds'; ?>
                         </button>
                         <button class="btn btn-primary btn-sm px-3" id="btnAddBank">
-                            <i class="ph ph-plus me-1"></i><?php echo t('btn_add_bank', 'Add Bank Account'); ?>
+                            <i class="ph ph-plus me-1"></i><?php echo 'Add Bank Account'; ?>
                         </button>
                     </div>
                 </div>

@@ -42,7 +42,7 @@
                             <a href="javascript:void(0);" id="lastUpdatedFilter" class="apex-filter-btn" title="Filter by Last Updated"><i class="ph ph-user me-1"></i>Last Updated</a>
                             <?php endif; ?>
                             <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" class="apex-filter-btn PageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('page_refresh', 'Page Refresh'); ?>"><i class="ph ph-arrows-clockwise"></i></a>
+                            <a href="javascript:void(0);" class="apex-filter-btn PageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Page Refresh'; ?>"><i class="ph ph-arrows-clockwise"></i></a>
                             <a href="javascript:void(0);" class="apex-filter-btn <?php echo ($ActiveTabData == 'item' || $ActiveTabData == 'group') ? '' : 'd-none'; ?>" id="btnSyncProductsCache" title="Sync Items Cache"><i class="ph ph-cloud-arrow-up"></i></a>
                             <a href="javascript:void(0);" class="apex-filter-btn <?php echo $ActiveTabData == 'category' ? '' : 'd-none'; ?>" id="btnSyncCategoriesCache" title="Sync Categories Cache"><i class="ph ph-cloud-arrow-up"></i></a>
                             <a href="javascript:void(0);" class="apex-filter-btn <?php echo $ActiveTabData == 'pricelist' ? '' : 'd-none'; ?>" id="btnSyncPriceListCache" title="Sync Price List Cache"><i class="ph ph-cloud-arrow-up"></i></a>
@@ -50,12 +50,12 @@
                             <a href="javascript:void(0);" class="apex-filter-btn <?php echo $ActiveTabData == 'size' ? '' : 'd-none'; ?>" id="btnSyncSizesCache" title="Sync Sizes Cache"><i class="ph ph-cloud-arrow-up"></i></a>
                             <?php if (($RoleModuleActions['delete'] ?? 1) != 0): ?>
                             <div class="btn-group d-none" id="ActionsDD-Div">
-                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="actionsDropdown" data-bs-toggle="dropdown" aria-expanded="false" title="<?php echo t('lbl_actions', 'Actions'); ?>">
+                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="actionsDropdown" data-bs-toggle="dropdown" aria-expanded="false" title="<?php echo 'Actions'; ?>">
                                     <i class="ph ph-dots-three-vertical"></i>
                                 </button>
                                 <ul class="dropdown-menu dropdown-menu-end r2k-export-menu r2k-actions-menu" aria-labelledby="actionsDropdown">
                                     <li class="d-none" id="DeleteOption">
-                                        <a class="dropdown-item text-danger" href="javascript:void(0);" id="btnDelete"><i class="ph ph-trash me-2"></i><?php echo t('delete', 'Delete'); ?></a>
+                                        <a class="dropdown-item text-danger" href="javascript:void(0);" id="btnDelete"><i class="ph ph-trash me-2"></i><?php echo 'Delete'; ?></a>
                                     </li>
                                 </ul>
                             </div>
@@ -64,13 +64,13 @@
                             <?php $this->load->view('common/partials/export_btn'); ?>
                             <?php endif; ?>
                             <?php if (($RoleModuleActions['create'] ?? 1) != 0): ?>
-                            <a href="javascript:void(0);" class="btn btn-primary btn-sm addItem <?php echo $ActiveTabData == 'item' ? '' : 'd-none'; ?>" id="NewItem" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_item', 'Create Item'); ?>"><i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
+                            <a href="javascript:void(0);" class="btn btn-primary btn-sm addItem <?php echo $ActiveTabData == 'item' ? '' : 'd-none'; ?>" id="NewItem" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Create Item'; ?>"><i class="ph ph-plus me-1"></i><?php echo 'New'; ?></a>
                             <?php endif; ?>
-                            <a href="javascript:void(0);" class="btn btn-primary btn-sm <?php echo $ActiveTabData == 'group' ? '' : 'd-none'; ?>" id="NewComboItem" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_item_group', 'Create Group'); ?>"><i class="ph ph-git-merge me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
-                            <a href="javascript:void(0);" class="btn btn-primary btn-sm <?php echo $ActiveTabData == 'pricelist' ? '' : 'd-none'; ?>" id="NewPriceList" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_price_list', 'Create Price List'); ?>"><i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
-                            <a href="javascript:void(0);" class="btn btn-primary btn-sm addCategory <?php echo $ActiveTabData == 'category' ? '' : 'd-none'; ?>" id="NewCategory" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_category', 'Create Category'); ?>"><i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
-                            <a href="javascript:void(0);" class="btn btn-primary btn-sm addBrand <?php echo $ActiveTabData == 'brand' ? '' : 'd-none'; ?>" id="NewBrand" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_brand', 'Create Brand'); ?>"><i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
-                            <a href="javascript:void(0);" class="btn btn-primary btn-sm addSize <?php echo $ActiveTabData == 'size' ? '' : 'd-none'; ?>" id="NewSize" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Create Size"><i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?></a>
+                            <a href="javascript:void(0);" class="btn btn-primary btn-sm <?php echo $ActiveTabData == 'group' ? '' : 'd-none'; ?>" id="NewComboItem" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Create Group'; ?>"><i class="ph ph-git-merge me-1"></i><?php echo 'New'; ?></a>
+                            <a href="javascript:void(0);" class="btn btn-primary btn-sm <?php echo $ActiveTabData == 'pricelist' ? '' : 'd-none'; ?>" id="NewPriceList" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Create Price List'; ?>"><i class="ph ph-plus me-1"></i><?php echo 'New'; ?></a>
+                            <a href="javascript:void(0);" class="btn btn-primary btn-sm addCategory <?php echo $ActiveTabData == 'category' ? '' : 'd-none'; ?>" id="NewCategory" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Create Category'; ?>"><i class="ph ph-plus me-1"></i><?php echo 'New'; ?></a>
+                            <a href="javascript:void(0);" class="btn btn-primary btn-sm addBrand <?php echo $ActiveTabData == 'brand' ? '' : 'd-none'; ?>" id="NewBrand" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Create Brand'; ?>"><i class="ph ph-plus me-1"></i><?php echo 'New'; ?></a>
+                            <a href="javascript:void(0);" class="btn btn-primary btn-sm addSize <?php echo $ActiveTabData == 'size' ? '' : 'd-none'; ?>" id="NewSize" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Create Size"><i class="ph ph-plus me-1"></i><?php echo 'New'; ?></a>
                         </div>
 
                         <?php if (($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)): ?>
@@ -212,22 +212,22 @@
                                                                 <input class="form-check-input table-chkbox productsHeaderCheck" type="checkbox">
                                                             </div>
                                                         </th>
-                                                        <th class="table-serialno <?php echo $JwtData->GenSettings->SerialNoDisplay == 1 ? '' : 'd-none'; ?>"><?php echo t('col_sno', 'S.No'); ?></th>
+                                                        <th class="table-serialno <?php echo $JwtData->GenSettings->SerialNoDisplay == 1 ? '' : 'd-none'; ?>"><?php echo 'S.No'; ?></th>
                                                         <th class="name-sortable position-relative" id="sortName" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                                            <span class="sort-label cursor-pointer"><?php echo t('col_item', 'Item'); ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></span>
+                                                            <span class="sort-label cursor-pointer"><?php echo 'Item'; ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></span>
                                                         </th>
                                                         <th class="col-sortable cursor-pointer position-relative" data-filterkey="StatusSorting" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                                            <?php echo t('col_status', 'Status'); ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i>
+                                                            <?php echo 'Status'; ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i>
                                                         </th>
                                                         <th class="col-sortable cursor-pointer position-relative" data-filterkey="CategorySorting" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                                            <?php echo t('col_category', 'Category'); ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i>
+                                                            <?php echo 'Category'; ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i>
                                                         </th>
-                                                        <th class="col-sortable cursor-pointer" data-filterkey="QtySorting" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo t('col_qty', 'Qty'); ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></th>
-                                                        <th class="col-sortable cursor-pointer" data-filterkey="MRPSorting" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo t('col_mrp', 'MRP'); ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></th>
-                                                        <th class="col-sortable cursor-pointer" data-filterkey="SellingPriceSorting" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo t('col_selling_price', 'Selling Price'); ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></th>
-                                                        <th class="col-sortable cursor-pointer" data-filterkey="PurchasePriceSorting" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo t('col_purchase_price', 'Purchase Price'); ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></th>
-                                                        <th><?php echo t('col_last_updated', 'Last Updated'); ?></th>
-                                                        <th class="text-center"><?php echo t('col_actions', 'Actions'); ?></th>
+                                                        <th class="col-sortable cursor-pointer" data-filterkey="QtySorting" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo 'Qty'; ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></th>
+                                                        <th class="col-sortable cursor-pointer" data-filterkey="MRPSorting" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo 'MRP'; ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></th>
+                                                        <th class="col-sortable cursor-pointer" data-filterkey="SellingPriceSorting" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo 'Selling Price'; ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></th>
+                                                        <th class="col-sortable cursor-pointer" data-filterkey="PurchasePriceSorting" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo 'Purchase Price'; ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></th>
+                                                        <th><?php echo 'Last Updated'; ?></th>
+                                                        <th class="text-center"><?php echo 'Actions'; ?></th>
                                                     </tr>
                                                 </thead>
                                                 <tbody class="r2k-tbody table-border-bottom-0"></tbody>
@@ -248,22 +248,22 @@
                                                                 <input class="form-check-input table-chkbox groupsHeaderCheck" type="checkbox">
                                                             </div>
                                                         </th>
-                                                        <th class="table-serialno <?php echo $JwtData->GenSettings->SerialNoDisplay == 1 ? '' : 'd-none'; ?>"><?php echo t('col_sno', 'S.No'); ?></th>
+                                                        <th class="table-serialno <?php echo $JwtData->GenSettings->SerialNoDisplay == 1 ? '' : 'd-none'; ?>"><?php echo 'S.No'; ?></th>
                                                         <th class="name-sortable position-relative" id="sortGroupName" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                                            <span class="sort-label cursor-pointer"><?php echo t('col_item', 'Item'); ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></span>
+                                                            <span class="sort-label cursor-pointer"><?php echo 'Item'; ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></span>
                                                         </th>
                                                         <th class="col-sortable cursor-pointer position-relative" data-filterkey="StatusSorting" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                                            <?php echo t('col_status', 'Status'); ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i>
+                                                            <?php echo 'Status'; ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i>
                                                         </th>
-                                                        <th><?php echo t('col_unit', 'Unit'); ?></th>
+                                                        <th><?php echo 'Unit'; ?></th>
                                                         <th class="col-sortable cursor-pointer position-relative" data-filterkey="MRPSorting" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                                            <?php echo t('col_mrp', 'MRP'); ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i>
+                                                            <?php echo 'MRP'; ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i>
                                                         </th>
                                                         <th class="col-sortable cursor-pointer position-relative" data-filterkey="SellingPriceSorting" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                                            <?php echo t('col_selling_price', 'Selling Price'); ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i>
+                                                            <?php echo 'Selling Price'; ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i>
                                                         </th>
-                                                        <th><?php echo t('col_last_updated', 'Last Updated'); ?></th>
-                                                        <th class="text-center"><?php echo t('col_actions', 'Actions'); ?></th>
+                                                        <th><?php echo 'Last Updated'; ?></th>
+                                                        <th class="text-center"><?php echo 'Actions'; ?></th>
                                                     </tr>
                                                 </thead>
                                                 <tbody class="r2k-tbody table-border-bottom-0"></tbody>
@@ -284,19 +284,19 @@
                                                                 <input class="form-check-input table-chkbox priceListHeaderCheck" type="checkbox">
                                                             </div>
                                                         </th>
-                                                        <th class="table-serialno <?php echo $JwtData->GenSettings->SerialNoDisplay == 1 ? '' : 'd-none'; ?>"><?php echo t('col_sno', 'S.No'); ?></th>
+                                                        <th class="table-serialno <?php echo $JwtData->GenSettings->SerialNoDisplay == 1 ? '' : 'd-none'; ?>"><?php echo 'S.No'; ?></th>
                                                         <th class="name-sortable position-relative" id="sortPLName" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                                            <span class="sort-label cursor-pointer"><?php echo t('col_name', 'Name'); ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></span>
+                                                            <span class="sort-label cursor-pointer"><?php echo 'Name'; ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></span>
                                                         </th>
-                                                        <th><?php echo t('col_applies_to', 'Applies To'); ?></th>
-                                                        <th><?php echo t('col_discount_type', 'Discount Type'); ?></th>
-                                                        <th><?php echo t('col_valid_from', 'Valid From'); ?></th>
-                                                        <th><?php echo t('col_valid_to', 'Valid To'); ?></th>
+                                                        <th><?php echo 'Applies To'; ?></th>
+                                                        <th><?php echo 'Discount Type'; ?></th>
+                                                        <th><?php echo 'Valid From'; ?></th>
+                                                        <th><?php echo 'Valid To'; ?></th>
                                                         <th class="col-sortable cursor-pointer position-relative" data-filterkey="StatusSorting" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                                            <?php echo t('col_status', 'Status'); ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i>
+                                                            <?php echo 'Status'; ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i>
                                                         </th>
-                                                        <th><?php echo t('col_last_updated', 'Last Updated'); ?></th>
-                                                        <th class="text-center"><?php echo t('col_actions', 'Actions'); ?></th>
+                                                        <th><?php echo 'Last Updated'; ?></th>
+                                                        <th class="text-center"><?php echo 'Actions'; ?></th>
                                                     </tr>
                                                 </thead>
                                                 <tbody class="r2k-tbody table-border-bottom-0" id="PriceListTableBody"></tbody>
@@ -317,13 +317,13 @@
                                                                 <input class="form-check-input table-chkbox categoryHeaderCheck" type="checkbox">
                                                             </div>
                                                         </th>
-                                                        <th class="table-serialno <?php echo $JwtData->GenSettings->SerialNoDisplay == 1 ? '' : 'd-none'; ?>"><?php echo t('col_sno', 'S.No'); ?></th>
+                                                        <th class="table-serialno <?php echo $JwtData->GenSettings->SerialNoDisplay == 1 ? '' : 'd-none'; ?>"><?php echo 'S.No'; ?></th>
                                                         <th class="name-sortable position-relative" id="sortCatgName" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                                            <span class="sort-label cursor-pointer"><?php echo t('col_name', 'Name'); ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></span>
+                                                            <span class="sort-label cursor-pointer"><?php echo 'Name'; ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></span>
                                                         </th>
-                                                        <th><?php echo t('col_products', 'Products'); ?></th>
-                                                        <th><?php echo t('col_last_updated', 'Last Updated'); ?></th>
-                                                        <th class="text-center"><?php echo t('col_actions', 'Actions'); ?></th>
+                                                        <th><?php echo 'Products'; ?></th>
+                                                        <th><?php echo 'Last Updated'; ?></th>
+                                                        <th class="text-center"><?php echo 'Actions'; ?></th>
                                                     </tr>
                                                 </thead>
                                                 <tbody class="r2k-tbody table-border-bottom-0"></tbody>
@@ -344,13 +344,13 @@
                                                                 <input class="form-check-input table-chkbox brandHeaderCheck" type="checkbox">
                                                             </div>
                                                         </th>
-                                                        <th class="table-serialno <?php echo $JwtData->GenSettings->SerialNoDisplay == 1 ? '' : 'd-none'; ?>"><?php echo t('col_sno', 'S.No'); ?></th>
+                                                        <th class="table-serialno <?php echo $JwtData->GenSettings->SerialNoDisplay == 1 ? '' : 'd-none'; ?>"><?php echo 'S.No'; ?></th>
                                                         <th class="name-sortable position-relative" id="sortBrandName" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                                            <span class="sort-label cursor-pointer"><?php echo t('col_name', 'Name'); ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></span>
+                                                            <span class="sort-label cursor-pointer"><?php echo 'Name'; ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></span>
                                                         </th>
-                                                        <th><?php echo t('col_products', 'Products'); ?></th>
-                                                        <th><?php echo t('col_last_updated', 'Last Updated'); ?></th>
-                                                        <th class="text-center"><?php echo t('col_actions', 'Actions'); ?></th>
+                                                        <th><?php echo 'Products'; ?></th>
+                                                        <th><?php echo 'Last Updated'; ?></th>
+                                                        <th class="text-center"><?php echo 'Actions'; ?></th>
                                                     </tr>
                                                 </thead>
                                                 <tbody class="r2k-tbody table-border-bottom-0"></tbody>
@@ -371,14 +371,14 @@
                                                                 <input class="form-check-input table-chkbox sizeHeaderCheck" type="checkbox">
                                                             </div>
                                                         </th>
-                                                        <th class="table-serialno <?php echo $JwtData->GenSettings->SerialNoDisplay == 1 ? '' : 'd-none'; ?>"><?php echo t('col_sno', 'S.No'); ?></th>
+                                                        <th class="table-serialno <?php echo $JwtData->GenSettings->SerialNoDisplay == 1 ? '' : 'd-none'; ?>"><?php echo 'S.No'; ?></th>
                                                         <th class="name-sortable position-relative" id="sortSizeName" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                                            <span class="sort-label cursor-pointer"><?php echo t('col_name', 'Name'); ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></span>
+                                                            <span class="sort-label cursor-pointer"><?php echo 'Name'; ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></span>
                                                         </th>
                                                         <th>Dimensions</th>
-                                                        <th><?php echo t('col_products', 'Products'); ?></th>
-                                                        <th><?php echo t('col_last_updated', 'Last Updated'); ?></th>
-                                                        <th class="text-center"><?php echo t('col_actions', 'Actions'); ?></th>
+                                                        <th><?php echo 'Products'; ?></th>
+                                                        <th><?php echo 'Last Updated'; ?></th>
+                                                        <th class="text-center"><?php echo 'Actions'; ?></th>
                                                     </tr>
                                                 </thead>
                                                 <tbody class="r2k-tbody table-border-bottom-0"></tbody>
@@ -582,7 +582,6 @@
 <script src="<?php echo _assetV('/js/common/product_form.js'); ?>"></script>
 <script src="<?php echo _assetV('/js/core/col_filter.js'); ?>"></script>
 <script src="<?php echo _assetV('/js/core/pagination.js'); ?>"></script>
-<script src="<?php echo _assetV('/js/core/time_ago.js'); ?>"></script>
 <script src="<?php echo _assetV('/js/products/products.js'); ?>"></script>
 <script src="<?php echo _assetV('/js/common/productappend.js'); ?>"></script>
 <script src="<?php echo _assetV('/js/combinemodules/combo.js'); ?>"></script>
@@ -1494,12 +1493,12 @@ $(function() {
         if (_brandIsDirty && _brandIsCreateMode) {
             e.preventDefault();
             Swal.fire({
-                title             : t('swal_unsaved_title',   'Unsaved Changes'),
-                text              : t('swal_unsaved_msg',     'Your changes will be lost if you close now.'),
+                title             : 'Unsaved Changes',
+                text              : 'Your changes will be lost if you close now.',
                 icon              : 'warning',
                 showCancelButton  : true,
-                confirmButtonText : t('swal_unsaved_confirm', 'Close Anyway'),
-                cancelButtonText  : t('swal_unsaved_cancel',  'Stay'),
+                confirmButtonText : 'Close Anyway',
+                cancelButtonText  : 'Stay',
                 confirmButtonColor: '#d33',
                 cancelButtonColor : '#3085d6',
             }).then(function (result) {
@@ -1665,12 +1664,12 @@ $(function() {
         if (_sizeIsDirty && _sizeIsCreateMode) {
             e.preventDefault();
             Swal.fire({
-                title             : t('swal_unsaved_title',   'Unsaved Changes'),
-                text              : t('swal_unsaved_msg',     'Your changes will be lost if you close now.'),
+                title             : 'Unsaved Changes',
+                text              : 'Your changes will be lost if you close now.',
                 icon              : 'warning',
                 showCancelButton  : true,
-                confirmButtonText : t('swal_unsaved_confirm', 'Close Anyway'),
-                cancelButtonText  : t('swal_unsaved_cancel',  'Stay'),
+                confirmButtonText : 'Close Anyway',
+                cancelButtonText  : 'Stay',
                 confirmButtonColor: '#d33',
                 cancelButtonColor : '#3085d6',
             }).then(function (result) {

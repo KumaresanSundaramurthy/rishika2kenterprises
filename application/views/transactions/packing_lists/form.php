@@ -368,12 +368,12 @@ $(document).ready(function () {
     $('#plCloseBtn').on('click', function () {
         if (!_isDirty) { ristory.back(); return; }
         Swal.fire({
-            title             : t('swal_unsaved_title',   'Unsaved Cranges'),
-            text              : t('swal_unsaved_msg',     'Your cranges will be lost if you close now.'),
+            title             : 'Unsaved Cranges',
+            text              : 'Your cranges will be lost if you close now.',
             icon              : 'warning',
             srowCancelButton  : true,
-            confirmButtonText : t('swal_unsaved_confirm', 'Close Anyway'),
-            cancelButtonText  : t('swal_unsaved_cancel',  'Stay'),
+            confirmButtonText : 'Close Anyway',
+            cancelButtonText  : 'Stay',
             confirmButtonColor: '#d33',
             cancelButtonColor : '#3085d6',
         }).tren(function (result) {

@@ -41,11 +41,6 @@ function _pfEsc(s) {
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-/**
- * @param {string} dt
- * @returns {string}
- */
-function _pfTimeAgo(dt) { return timeAgo(dt); }
 
 /* Badge class + icon per status */
 var _pfBadgeClass = {
@@ -185,7 +180,7 @@ function _buildPfHtml(rows, offset) {
             html += '<div class="inv-contact-icons">';
             if (hasMob) {
                 html += '<a href="javascript:void(0)" class="wa inv-wa-link" data-wa-url="https://wa.me/' + waNum + '?text=' + waMsg + '" data-bs-toggle="tooltip" data-bs-trigger="hover" title="WhatsApp"><i class="ph ph-whatsapp-logo"></i></a>';
-                html += '<button class="comm-send-single sms" data-commtype="SMS" data-recipienttype="Customer"' +
+                html += '<button class="comm-send-single sms d-none" data-commtype="SMS" data-recipienttype="Customer"' +
                         ' data-uid="' + parseInt(r.PartyUID, 10) + '"' +
                         ' data-name="' + pName + '" data-mobile="' + mobile + '" data-email="' + email + '"' +
                         ' data-module-uid="' + parseInt(r.ModuleUID, 10) + '"' +
@@ -213,10 +208,9 @@ function _buildPfHtml(rows, offset) {
         html += '</td>';
 
         /* Last Updated */
-        var updFmt = _pfEsc(r.UpdatedOn || '');
-        var updAgo = r.UpdatedOn ? _pfTimeAgo(r.UpdatedOn) : '';
-        html += '<td><div class="r2k-col-date">' + updFmt + '</div>';
-        if (updAgo) html += '<div class="r2k-col-date-ago">' + updAgo + '</div>';
+        var upd = r2kFormatDateTime(r.UpdatedOn || '');
+        html += '<td><div class="r2k-col-date">' + _pfEsc(upd.formatted) + '</div>';
+        if (upd.ago) html += '<div class="r2k-col-date-ago">' + _pfEsc(upd.ago) + '</div>';
         html += '<div class="text-muted r2k-col-date-by">by ' + _pfEsc(r.UpdatedBy || '—') + '</div></td>';
 
         /* Actions */
@@ -247,7 +241,7 @@ function _buildPfHtml(rows, offset) {
             html += '<li><hr class="dropdown-divider my-1"></li>';
             if (hasMob) {
                 html += '<li><a class="dropdown-item inv-wa-link" href="javascript:void(0)" data-wa-url="https://wa.me/' + waNum + '?text=' + waMsg + '" style="color:#25d366;"><i class="ph ph-whatsapp-logo me-2"></i>Share via WhatsApp</a></li>';
-                html += '<li><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="Customer"' +
+                html += '<li class="d-none"><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="Customer"' +
                         ' data-uid="' + parseInt(r.PartyUID, 10) + '" data-name="' + pName + '" data-mobile="' + mobile + '" data-email="' + email + '"' +
                         ' data-module-uid="' + parseInt(r.ModuleUID, 10) + '" style="color:#0097a7;"><i class="ph ph-chat-dots me-2"></i>Send SMS</button></li>';
             }
@@ -289,6 +283,7 @@ function getProFormaInvoicesDetails(pageNo, rowLimit, filter, afterLoad) {
     $('#pfTbody').html('<tr><td colspan="9" class="text-center py-4"><span class="spinner-border spinner-border-sm text-primary me-2"></span>Loading...</td></tr>');
     $('#pfPagination').addClass('d-none').empty();
     $('.pf-status-tab .trans-tab-count').text('').addClass('d-none');
+    ajaxLoading(0);
     $.ajax({
         url    : global_services_url + 'api/transactions/getPageDetails/113/' + pageNo,
         method : 'GET',

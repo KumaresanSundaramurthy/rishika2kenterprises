@@ -60,7 +60,7 @@ class Login_model extends CI_Model {
             /* Org timezone (IANA string, e.g. "Asia/Kolkata") for server-side datetime formatting */
             $this->ReadDb->db_debug = FALSE;
             $_tzRow = $this->ReadDb->select('T.Timezone')
-                ->from('Organisation.OrganisationTbl O')
+			->from('Organisation.OrganisationTbl O')
                 ->join('Global.TimezoneTbl T', 'T.TimezoneUID = O.TimezoneUID', 'left')
                 ->where('O.OrgUID', (int)$UserData->UserOrgUID)
                 ->limit(1)

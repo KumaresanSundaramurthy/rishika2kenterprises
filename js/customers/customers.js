@@ -186,59 +186,7 @@ function _escHtmlAttr(str) {
         .replace(/>/g, '&gt;');
 }
 
-/**
- * Parse a "YYYY-MM-DD HH:MM:SS" datetime string and return display info.
- * @param {string|null} dateTimeStr
- * @returns {{ formatted: string, ago: string|null }}
- */
-function _custFormatDateTime(dateTimeStr) {
-    if (!dateTimeStr) return { formatted: '—', ago: null };
 
-    /* Parse "YYYY-MM-DD HH:MM:SS" — treat as UTC to match PHP server time */
-    var parsed = new Date(dateTimeStr.replace(' ', 'T') + 'Z');
-    if (isNaN(parsed.getTime())) return { formatted: dateTimeStr, ago: null };
-
-    var dy  = parsed.getUTCDate();
-    var mo  = parsed.getUTCMonth();       // 0-based
-    var yr  = parsed.getUTCFullYear();
-    var hr  = parsed.getUTCHours();
-    var min = parsed.getUTCMinutes();
-    var sec = parsed.getUTCSeconds();
-
-    var months     = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    var monthsFull = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-    var ampm       = hr >= 12 ? 'PM' : 'AM';
-    var h12        = hr % 12 || 12;
-
-    /* Use ListDateTimeFormat (same setting PHP uses for FormatType=2) */
-    var fmt = (typeof _transListDateTimeFormat !== 'undefined' && _transListDateTimeFormat)
-              ? _transListDateTimeFormat : 'd M Y h:i A';
-
-    var tokens = {
-        'd': String(dy).padStart(2, '0'),
-        'j': String(dy),
-        'm': String(mo + 1).padStart(2, '0'),
-        'n': String(mo + 1),
-        'Y': String(yr),
-        'y': String(yr).slice(-2),
-        'F': monthsFull[mo],
-        'M': months[mo],
-        'H': String(hr).padStart(2, '0'),
-        'G': String(hr),
-        'h': String(h12).padStart(2, '0'),
-        'g': String(h12),
-        'i': String(min).padStart(2, '0'),
-        's': String(sec).padStart(2, '0'),
-        'A': ampm,
-        'a': ampm.toLowerCase()
-    };
-    var formatted = fmt.replace(/[djmnYyFMHGhgisAa]/g, function (tok) {
-        return tokens[tok] !== undefined ? tokens[tok] : tok;
-    });
-
-    var ago = timeAgo(dateTimeStr);
-    return { formatted: formatted, ago: ago };
-}
 
 /**
  * Build table row HTML for the customer list from Nest.js JSON data.
@@ -330,7 +278,7 @@ function generateCustomersHtml(data, serialStart) {
                      + '<div style="font-size:var(--r2k-text-sm);color:#aaa;">' + balLabel + '</div>';
 
         /* Updated On */
-        var dtObj    = _custFormatDateTime(list.UpdatedOn);
+        var dtObj    = r2kFormatDateTime(list.UpdatedOn);
         var dateHtml = '<div class="r2k-col-date">' + dtObj.formatted + '</div>'
                      + (dtObj.ago ? '<div class="r2k-col-date-ago">' + dtObj.ago + '</div>' : '')
                      + '<div class="text-muted r2k-col-date-by">by ' + _escHtml(list.UpdatedBy || '—') + '</div>';
@@ -346,7 +294,7 @@ function generateCustomersHtml(data, serialStart) {
         if (list.MobileNumber) {
             var waMobileNum = list.MobileNumber.replace(/[^0-9]/g, '');
             waItem = '<li><a class="dropdown-item" href="https://wa.me/' + _escHtmlAttr(waMobileNum) + '?text=Hi" target="_blank"><i class="ph ph-whatsapp-logo me-2 text-success"></i>Send WhatsApp</a></li>'
-                   + '<li><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="Customer"'
+                   + '<li class="d-none"><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="Customer"'
                    + ' data-uid="' + uid + '" data-name="' + _escHtmlAttr(list.Name || '') + '" data-mobile="' + _escHtmlAttr(list.MobileNumber || '') + '" data-email="' + _escHtmlAttr(list.EmailAddress || '') + '">'
                    + '<i class="ph ph-chat-circle me-2 text-info"></i>Send SMS</button></li>';
         }
@@ -655,7 +603,6 @@ $(document).on('click', '.comm-send-single', function () {
 // ── Communication: bulk show/hide ─────────────────────────────────────────
 function _updateBulkCommOptions() {
     var checked = $('.customerCheck:checked').length > 0;
-    $('#BulkSmsOption').toggleClass('d-none', !checked);
     $('#BulkEmailOption').toggleClass('d-none', !checked);
 }
 

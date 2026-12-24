@@ -33,10 +33,10 @@ class Expenses extends MY_Controller {
             $this->load->view('transactions/expenses/view', $this->pageData);
 
         } catch (ValidationException $e) {
-            redirect('dashboard', 'refresh');
+            redirect('dashboard');
         } catch (Throwable $e) {
             notifyError('Expenses::index', $e);
-            redirect('dashboard', 'refresh');
+            redirect('dashboard');
         }
     }
 
@@ -59,10 +59,10 @@ class Expenses extends MY_Controller {
             $this->pageData['ExpenseAttachments']  = [];
             $this->load->view('transactions/expenses/forms/form', $this->pageData);
         } catch (ValidationException $e) {
-            redirect('expenses', 'refresh');
+            redirect('expenses');
         } catch (Throwable $e) {
             notifyError('Expenses::openCreate', $e);
-            redirect('expenses', 'refresh');
+            redirect('expenses');
         }
     }
 
@@ -80,7 +80,7 @@ class Expenses extends MY_Controller {
                 withJwt: true
             );
             if (!$formResp || !empty($formResp->Error) || empty($formResp->ExpenseData)) {
-                redirect('expenses', 'refresh'); return;
+                redirect('expenses'); return;
             }
 
             $this->_loadUpstashConfig();
@@ -95,10 +95,10 @@ class Expenses extends MY_Controller {
             $this->load->view('transactions/expenses/forms/form', $this->pageData);
         } catch (ValidationException $e) {
             notifyError('Expenses::openEdit', $e);
-            redirect('expenses', 'refresh');
+            redirect('expenses');
         } catch (Throwable $e) {
             notifyError('Expenses::openEdit', $e);
-            redirect('expenses', 'refresh');
+            redirect('expenses');
         }
     }
 

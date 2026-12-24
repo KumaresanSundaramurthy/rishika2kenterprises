@@ -1568,27 +1568,6 @@ function _escHtml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&
 /* ── List render helpers ─────────────────────────────────────────────────── */
 
 /**
- * Format a "YYYY-MM-DD HH:MM:SS" UTC string for list display.
- * @param {string|null} str
- * @returns {{ formatted: string, ago: string|null }}
- */
-function _prodFormatDateTime(str) {
-    if (!str) return { formatted: '—', ago: null };
-    var d = new Date(str.replace(' ', 'T') + 'Z');
-    if (isNaN(d.getTime())) return { formatted: str, ago: null };
-    var months     = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    var monthsFull = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-    var dy  = d.getUTCDate(),  mo  = d.getUTCMonth(), yr  = d.getUTCFullYear();
-    var hr  = d.getUTCHours(), min = d.getUTCMinutes();
-    var ampm = hr >= 12 ? 'PM' : 'AM', h12 = hr % 12 || 12;
-    var fmt = (typeof _transListDateTimeFormat !== 'undefined' && _transListDateTimeFormat) ? _transListDateTimeFormat : 'd M Y h:i A';
-    var tok = { d: String(dy).padStart(2,'0'), j: String(dy), m: String(mo+1).padStart(2,'0'), n: String(mo+1), Y: String(yr), y: String(yr).slice(-2), F: monthsFull[mo], M: months[mo], H: String(hr).padStart(2,'0'), G: String(hr), h: String(h12).padStart(2,'0'), g: String(h12), i: String(min).padStart(2,'0'), s: String(d.getUTCSeconds()).padStart(2,'0'), A: ampm, a: ampm.toLowerCase() };
-    var formatted = fmt.replace(/[djmnYyFMHGhgisAa]/g, function(t) { return tok[t] !== undefined ? tok[t] : t; });
-    var ago = timeAgo(str);
-    return { formatted: formatted, ago: ago };
-}
-
-/**
  * Format a date string with ListDateFormat (date only).
  * @param {string|null} str
  * @returns {string}
@@ -1622,7 +1601,7 @@ function _prodFmtNum(n) {
  * @returns {string}
  */
 function _prodDateCell(updatedOn, updatedBy) {
-    var ts = _prodFormatDateTime(updatedOn);
+    var ts = r2kFormatDateTime(updatedOn);
     return '<div class="r2k-col-date">' + _escHtml(ts.formatted) + '</div>'
         + (ts.ago ? '<div class="r2k-col-date-ago">' + _escHtml(ts.ago) + '</div>' : '')
         + '<div class="text-muted r2k-col-date-by">by ' + _escHtml(updatedBy || '—') + '</div>';
@@ -1900,7 +1879,7 @@ function generatePriceListHtml(data, serialStart) {
         var uid  = parseInt(r.PriceListUID, 10);
         var at   = r.AssignedToType || 'All';
         var sc   = r.Scope || 'All';
-        var ts   = _prodFormatDateTime(r.UpdatedAt || r.UpdatedOn);
+        var ts   = r2kFormatDateTime(r.UpdatedAt || r.UpdatedOn);
         html += '<tr class="pl-list-row">'
             + '<td class="table-checkbox text-center align-middle"><div class="form-check d-flex justify-content-center align-items-center mb-0"><input class="form-check-input table-chkbox priceListCheck" type="checkbox" value="' + uid + '"></div></td>'
             + '<td class="' + (showSno ? '' : 'd-none') + '">' + sno + '</td>'

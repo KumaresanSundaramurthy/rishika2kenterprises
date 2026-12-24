@@ -18,12 +18,12 @@
                     <div class="apex-filter-spacer"></div>
                     <a href="javascript:void(0);" class="apex-filter-btn PageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
                     <button class="btn btn-primary btn-sm px-3" id="btnNewTheme"
-                            data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_theme', 'Add Theme'); ?>">
-                        <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
+                            data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Add Theme'; ?>">
+                        <i class="ph ph-plus me-1"></i><?php echo 'New'; ?>
                     </button>
                     <button class="btn btn-primary btn-sm px-3 d-none" id="btnNewTemplate"
-                            data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo t('create_template', 'Add Template'); ?>">
-                        <i class="ph ph-plus me-1"></i><?php echo t('lbl_new', 'New'); ?>
+                            data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Add Template'; ?>">
+                        <i class="ph ph-plus me-1"></i><?php echo 'New'; ?>
                     </button>
                 </div>
 

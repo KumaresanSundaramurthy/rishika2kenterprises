@@ -8,79 +8,76 @@ $this->load->view('common/transactions/header'); ?>
 
         <div class="layout-page">
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header', [
-                    'pageTitle'       => $PageTitle,
-                    'pageDescription' => $PageDescription ?? '',
-                ]); ?>
+                <?php $this->load->view('common/apex/page_header'); ?>
+                <?php
+                    $cur           = htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹');
+                    $dec           = (int)($JwtData->GenSettings->DecimalPoints ?? 2);
+                    $defaultFilter = $DefaultFilter ?? ['DateFrom' => date('Y-m-01'), 'DateTo' => date('Y-m-t')];
+                    $categories    = $Categories ?? [];
+                ?>
+
+                <!-- Filter Row -->
+                <div class="apex-filter-row">
+                    <button type="button" id="tlItemFilterBtn" class="apex-filter-btn">
+                        <i class="ph ph-package me-1"></i>Items
+                    </button>
+                    <button type="button" id="tlSourceFilterBtn" class="apex-filter-btn">
+                        <i class="ph ph-arrows-left-right me-1"></i>Source
+                    </button>
+                    <button type="button" id="tlCategoryFilterBtn" class="apex-filter-btn">
+                        <i class="ph ph-squares-four me-1"></i>Category
+                    </button>
+                    <select id="tlMovementFilter" class="form-select form-select-sm tl-movement-select">
+                        <option value="">All Movements</option>
+                        <option value="IN">Stock In only</option>
+                        <option value="OUT">Stock Out only</option>
+                    </select>
+                    <?php $this->load->view('common/transactions/date_filter_btn'); ?>
+                    <div class="apex-filter-spacer"></div>
+                    <a href="javascript:void(0);" class="apex-filter-btn PageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button"
+                                data-bs-toggle="dropdown" data-bs-auto-close="true" aria-expanded="false"
+                                title="Export">
+                            <i class="ph ph-export me-1"></i>Export
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end r2k-export-menu" style="min-width:260px;font-size:var(--r2k-text-82);">
+                            <li>
+                                <a class="dropdown-item" href="javascript:void(0);" onclick="invExportTimeline('Print')">
+                                    <i class="ph ph-printer me-2 text-secondary"></i>Print Preview
+                                    <small class="text-muted ms-1">(Preview before printing)</small>
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider my-1"></li>
+                            <li>
+                                <a class="dropdown-item" href="javascript:void(0);" onclick="invExportTimeline('CSV')">
+                                    <i class="ph ph-file me-2 text-success"></i>CSV
+                                    <small class="text-muted ms-1">(Comma Separated, opens in any spreadsheet)</small>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="javascript:void(0);" onclick="invExportTimeline('Excel')">
+                                    <i class="ph ph-file-arrow-up me-2 text-success"></i>Excel
+                                    <small class="text-muted ms-1">(Microsoft Excel .xlsx format)</small>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="javascript:void(0);" onclick="invExportTimeline('Pdf')">
+                                    <i class="ph ph-file-pdf me-2 text-danger"></i>PDF
+                                    <small class="text-muted ms-1">(Fixed layout, best for sharing)</small>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="<?= site_url('inventory') ?>" class="btn btn-sm btn-outline-secondary">
+                        <i class="ph ph-arrow-left me-1"></i>Inventory
+                    </a>
+                </div>
+
                 <div class="container-xxl flex-grow-1">
 
-                    <?php
-                        $cur           = htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹');
-                        $dec           = (int)($JwtData->GenSettings->DecimalPoints ?? 2);
-                        $defaultFilter = $DefaultFilter ?? ['DateFrom' => date('Y-m-01'), 'DateTo' => date('Y-m-t')];
-                        $categories    = $Categories ?? [];
-                    ?>
-
                     <!-- ── Main Card ──────────────────────────────────────── -->
-                    <div class="card">
-
-                        <!-- ── Action Row: filter buttons left, actions right ── -->
-                        <div class="apex-filter-row">
-                            <button type="button" id="tlItemFilterBtn" class="apex-filter-btn">
-                                <i class="ph ph-package me-1"></i>Items
-                            </button>
-                            <button type="button" id="tlSourceFilterBtn" class="apex-filter-btn">
-                                <i class="ph ph-arrows-left-right me-1"></i>Source
-                            </button>
-                            <button type="button" id="tlCategoryFilterBtn" class="apex-filter-btn">
-                                <i class="ph ph-squares-four me-1"></i>Category
-                            </button>
-                            <select id="tlMovementFilter" class="form-select form-select-sm tl-movement-select">
-                                <option value="">All Movements</option>
-                                <option value="IN">Stock In only</option>
-                                <option value="OUT">Stock Out only</option>
-                            </select>
-                            <?php $this->load->view('common/transactions/date_filter_btn'); ?>
-                            <div class="apex-filter-spacer"></div>
-                            <a href="javascript:void(0);" class="apex-filter-btn PageRefresh" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Refresh"><i class="ph ph-arrows-clockwise"></i></a>
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button"
-                                        data-bs-toggle="dropdown" data-bs-auto-close="true" aria-expanded="false"
-                                        title="Export">
-                                    <i class="ph ph-export me-1"></i>Export
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end r2k-export-menu" style="min-width:260px;font-size:var(--r2k-text-82);">
-                                    <li>
-                                        <a class="dropdown-item" href="javascript:void(0);" onclick="invExportTimeline('Print')">
-                                            <i class="ph ph-printer me-2 text-secondary"></i>Print Preview
-                                            <small class="text-muted ms-1">(Preview before printing)</small>
-                                        </a>
-                                    </li>
-                                    <li><hr class="dropdown-divider my-1"></li>
-                                    <li>
-                                        <a class="dropdown-item" href="javascript:void(0);" onclick="invExportTimeline('CSV')">
-                                            <i class="ph ph-file me-2 text-success"></i>CSV
-                                            <small class="text-muted ms-1">(Comma Separated, opens in any spreadsheet)</small>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="dropdown-item" href="javascript:void(0);" onclick="invExportTimeline('Excel')">
-                                            <i class="ph ph-file-arrow-up me-2 text-success"></i>Excel
-                                            <small class="text-muted ms-1">(Microsoft Excel .xlsx format)</small>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="dropdown-item" href="javascript:void(0);" onclick="invExportTimeline('Pdf')">
-                                            <i class="ph ph-file-pdf me-2 text-danger"></i>PDF
-                                            <small class="text-muted ms-1">(Fixed layout, best for sharing)</small>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </div>
-                            <a href="<?= site_url('inventory') ?>" class="btn btn-sm btn-outline-secondary">
-                                <i class="ph ph-arrow-left me-1"></i>Inventory
-                            </a>
-                        </div>
+                    <div class="card apex-main-card">
 
                         <!-- Table -->
                         <div class="table-responsive">
@@ -250,7 +247,6 @@ $this->load->view('common/transactions/header'); ?>
 <script src="/js/core/col_filter.js"></script>
 <script src="/js/core/viewmodal.js"></script>
 <script src="/js/common/datefilter.js"></script>
-<script src="/js/core/time_ago.js"></script>
 <script src="/js/inventory/inventory.js"></script>
 <script src="/js/inventory/inventory_timeline.js"></script>
 

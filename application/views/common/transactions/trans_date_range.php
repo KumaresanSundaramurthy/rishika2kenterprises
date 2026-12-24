@@ -137,7 +137,7 @@
                 <span id="r2kCrDisplay" class="text-muted" style="font-size:var(--r2k-text-82);"></span>
                 <div class="d-flex gap-2">
                     <button type="button" class="btn btn-outline-secondary btn-sm px-4"
-                            id="r2kCrCancel"><?php echo t('cancel', 'Cancel'); ?></button>
+                            id="r2kCrCancel"><?php echo 'Cancel'; ?></button>
                     <button type="button" class="btn btn-primary btn-sm px-4"
                             id="r2kCrApply" disabled>Apply</button>
                 </div>

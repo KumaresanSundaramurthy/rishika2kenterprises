@@ -15,12 +15,12 @@ function r2kFormatDateTime(dateTimeStr) {
     var parsed = new Date(dateTimeStr.replace(' ', 'T') + 'Z');
     if (isNaN(parsed.getTime())) return { formatted: dateTimeStr, ago: null };
 
-    var dy  = parsed.getUTCDate();
-    var mo  = parsed.getUTCMonth();
-    var yr  = parsed.getUTCFullYear();
-    var hr  = parsed.getUTCHours();
-    var min = parsed.getUTCMinutes();
-    var sec = parsed.getUTCSeconds();
+    var dy  = parsed.getDate();
+    var mo  = parsed.getMonth();
+    var yr  = parsed.getFullYear();
+    var hr  = parsed.getHours();
+    var min = parsed.getMinutes();
+    var sec = parsed.getSeconds();
 
     var months     = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
     var monthsFull = ['January','February','March','April','May','June','July','August','September','October','November','December'];

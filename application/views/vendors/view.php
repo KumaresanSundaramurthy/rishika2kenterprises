@@ -138,7 +138,7 @@
                             <ul class="nav trans-status-tabs" id="vendStatusTabs" role="tablist" data-trans-path="/vendors">
                                 <?php $_vendRoleTabs = $RoleTabs ?? []; ?>
                                 <?php if (empty($_vendRoleTabs) || ($_vendRoleTabs['all'] ?? 0) == 1): ?>
-                                <li class="nav-item"><a class="nav-link<?php echo ($InitTab ?? 'All') === 'All' ? ' active' : ''; ?> vend-tab" data-status="All" data-url-tab="all" href="javascript:void(0);"> All <span class="trans-tab-count d-none"></span></a></li>
+                                <li class="nav-item"><a class="nav-link<?php echo ($InitTab ?? 'All') === 'All' ? ' active' : ''; ?> vend-tab" data-status="All" data-url-tab="all" href="javascript:void(0);"> All Vendors <span class="trans-tab-count d-none"></span></a></li>
                                 <?php endif; ?>
                                 <?php if (empty($_vendRoleTabs) || ($_vendRoleTabs['groups'] ?? 0) == 1): ?>
                                 <li class="nav-item">

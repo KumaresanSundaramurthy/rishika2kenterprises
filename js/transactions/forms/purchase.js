@@ -1,6 +1,44 @@
 // ── Purchase form — init, submit, and sticky bar ─────────────────────────────
 // PHP data is injected by form.php as window._transFormData before this file loads.
 
+/* Cost Centers — load on page init to populate #transCostCenter */
+var _transCostCentersLoaded = false;
+
+/**
+ * @returns {void}
+ */
+function _loadTransCostCenters() {
+    if (_transCostCentersLoaded) return;
+    var cacheKey = typeof UpstashService !== 'undefined' ? UpstashService.orgKey('cost-centers') : null;
+    var _fill = function (list) {
+        if (_transCostCentersLoaded) return;
+        _transCostCentersLoaded = true;
+        var $sel = $('#transCostCenter');
+        var cur  = $sel.val();
+        $sel.find('option:not(:first)').remove();
+        list.forEach(function (cc) {
+            $sel.append(new Option(cc.Name, cc.CostCenterUID));
+        });
+        if (cur) $sel.val(cur);
+    };
+    var _ajax = function () {
+        $.ajax({
+            url    : global_services_url + 'api/cost-centers/getList',
+            method : 'GET',
+            headers: { Authorization: 'Bearer ' + JwtToken },
+            data   : { orgId: parseInt(JwtData.Org.OrgUID, 10) },
+            success: function (resp) { if (!resp.Error && Array.isArray(resp.Data)) _fill(resp.Data); }
+        });
+    };
+    if (cacheKey && typeof UpstashService !== 'undefined' && UpstashService.isEnabled()) {
+        UpstashService.get(cacheKey).then(function (cached) {
+            if (Array.isArray(cached) && cached.length) { _fill(cached); } else { _ajax(); }
+        }).catch(_ajax);
+    } else {
+        _ajax();
+    }
+}
+
 var _cfg = window._transFormData || {};
 
 // ── Purchase-price update helpers ─────────────────────────────────────────────
@@ -208,6 +246,8 @@ $(function () {
 
     _isPopulating = false;
 
+    _loadTransCostCenters();
+
     var _formId = _cfg.formId || 'purchForm';
     var $form   = $('#' + _formId);
     if ($form.length) {
@@ -272,6 +312,7 @@ $(function () {
                 supplierInvoiceNo      : $.trim($('#supplierInvoiceNo').val()),
                 referenceDetails       : $.trim($('#referenceDetails').val()),
                 transNotes             : $.trim($('#transNotes').val()),
+                costCenterUID          : parseInt($('#transCostCenter').val()) || 0,
                 placeOfSupplyCode      : $('#placeOfSupplyCode').val() || '',
                 placeOfSupplyName      : $('#placeOfSupplyName').val() || '',
                 isInterState           : $('#isInterStateHidden').val(),

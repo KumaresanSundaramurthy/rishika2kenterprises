@@ -41,6 +41,7 @@
                                 ['icon' => 'ph ph-gear-six',      'label' => 'General Settings',    'url' => 'settings/generalsettings'],
                                 ['icon' => 'ph ph-hash',          'label' => 'Transaction Prefix',  'url' => 'settings/prefixconfig'],
                                 ['icon' => 'ph ph-plus-circle',   'label' => 'Additional Charges',  'url' => 'settings/additionalcharges'],
+                                ['icon' => 'ph ph-funnel',         'label' => 'Cost Centers',         'url' => 'costcenters'],
                                 ['icon' => 'ph ph-chat-text',     'label' => 'Message Templates',   'url' => 'settings/msgtemplates'],
                                 ['icon' => 'ph ph-bank',          'label' => 'Bank Accounts',       'url' => 'settings/banks'],
                                 ['icon' => 'ph ph-printer',       'label' => 'Thermal Print',       'url' => 'settings/thermalconfig'],

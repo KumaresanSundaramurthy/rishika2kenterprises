@@ -13,6 +13,16 @@ $initModule = $this->pageData['InitModule'] ?? '';
                 <!-- ── Filter row (matches products page style) ── -->
                 <div class="apex-filter-row">
                     <div class="apex-filter-spacer"></div>
+                    <div class="dropdown">
+                        <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown" data-bs-auto-close="true" aria-expanded="false">
+                            <i class="ph ph-download-simple me-1"></i>Download Template
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end r2k-export-menu" style="min-width:260px;font-size:.83rem;">
+                            <li><a class="dropdown-item" href="<?php echo site_url('settings/dataimport/template/customers'); ?>"><i class="ph ph-users-three me-2 text-primary"></i>Customers <small class="text-muted ms-1">(Sample CSV for customer import)</small></a></li>
+                            <li><a class="dropdown-item" href="<?php echo site_url('settings/dataimport/template/vendors'); ?>"><i class="ph ph-storefront me-2 text-warning"></i>Vendors <small class="text-muted ms-1">(Sample CSV for vendor import)</small></a></li>
+                            <li><a class="dropdown-item" href="<?php echo site_url('settings/dataimport/template/products'); ?>"><i class="ph ph-package me-2 text-success"></i>Products <small class="text-muted ms-1">(Sample CSV for product import)</small></a></li>
+                        </ul>
+                    </div>
                     <a href="<?php echo site_url('settings/dataimport/history'); ?>" class="apex-filter-btn" title="View Import History">
                         <i class="ph ph-clock-clockwise me-1"></i>History
                     </a>
@@ -67,15 +77,6 @@ $initModule = $this->pageData['InitModule'] ?? '';
                                             <span>Products</span>
                                         </label>
                                     </div>
-                                </div>
-
-                                <!-- Template download hint -->
-                                <div class="di-template-hint" id="diTemplateHint" style="display:none;">
-                                    <i class="ph ph-file-csv"></i>
-                                    <span>Download our sample CSV template to get started:</span>
-                                    <a href="#" id="diTemplateLink" class="fw-semibold">
-                                        <i class="ph ph-download-simple me-1"></i>Download Template
-                                    </a>
                                 </div>
 
                                 <!-- Drop zone -->

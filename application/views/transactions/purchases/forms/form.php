@@ -244,6 +244,8 @@ if ($isEdit) {
                                     'paymentPartyType' => 'V',
                                 ] : null,
                                 'transEditItems'        => $isEdit ? ($PurchItems ?? []) : [],
+                                'TransCostCenterUID'    => $isEdit ? (int)($PurchData->CostCenterUID ?? 0) : 0,
+                                'TransCostCenterName'   => $isEdit ? htmlspecialchars($PurchData->CostCenterName ?? '') : '',
                             ]); ?>
 
                             <?php $this->load->view('transactions/partials/trans_summary_bar', ['_barIsSticky' => false, '_barSections' => 'full4', '_barButtonLayout' => 'save_only', '_barShowPrint' => 'draft_or_create', '_barUseDcClasses' => false, '_barIsEdit' => $isEdit, '_barIsDraftEdit' => $isDraftEdit]); ?>

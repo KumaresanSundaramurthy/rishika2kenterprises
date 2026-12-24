@@ -67,12 +67,6 @@ $(function () {
      */
     function _syncModuleUI() {
         _module = $('input[name="diModule"]:checked').val() || '';
-        if (_module) {
-            $('#diTemplateHint').show();
-            $('#diTemplateLink').attr('href', DI_TEMPLATE_URLS[_module] || '#');
-        } else {
-            $('#diTemplateHint').hide();
-        }
         _syncUploadBtn();
     }
 

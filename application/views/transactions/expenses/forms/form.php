@@ -488,6 +488,19 @@ if ($isEdit) {
                                     </div>
                                 </div>
 
+                                <!-- Cost Center (optional) -->
+                                <div class="card mb-3">
+                                    <div class="card-body py-3 px-3">
+                                        <label for="expCostCenter" class="form-label fw-semibold mb-2" style="font-size:var(--r2k-text-85);">Cost Center <span class="fw-normal text-muted">(Optional)</span></label>
+                                        <select class="form-select form-select-sm" name="CostCenterUID" id="expCostCenter">
+                                            <option value="">— None —</option>
+                                            <?php if ($isEdit && !empty($expense->CostCenterUID)): ?>
+                                            <option value="<?php echo (int)$expense->CostCenterUID; ?>" selected><?php echo htmlspecialchars($expense->CostCenterName ?? ''); ?></option>
+                                            <?php endif; ?>
+                                        </select>
+                                    </div>
+                                </div>
+
                                 <!-- Hidden fields -->
                                 <input type="hidden" name="TaxApplicable"  id="taxApplicableVal"  value="<?php echo $taxApplicable; ?>">
                                 <input type="hidden" name="TaxPercentage"  id="taxPctHidden"      value="<?php echo $taxPct; ?>">
@@ -693,6 +706,46 @@ $(function () {
     var vendorStateCode   = '<?php echo addslashes($vendorStateCode); ?>';
     var isInterState      = <?php echo $isInterState ? 'true' : 'false'; ?>;
     var _deletedItemUIDs  = [];
+
+    // ── Cost Centers — lazy-load dropdown ───────────────────────────────────────
+    var _expCostCentersLoaded = false;
+
+    /**
+     * @returns {void}
+     */
+    function _loadExpCostCenters() {
+        if (_expCostCentersLoaded) return;
+        var cacheKey = typeof UpstashService !== 'undefined' ? UpstashService.orgKey('cost-centers') : null;
+        var _fill = function (list) {
+            if (_expCostCentersLoaded) return;
+            _expCostCentersLoaded = true;
+            var $sel = $('#expCostCenter');
+            var cur  = $sel.val();
+            $sel.find('option:not(:first)').remove();
+            list.forEach(function (cc) {
+                $sel.append(new Option(cc.Name, cc.CostCenterUID));
+            });
+            if (cur) $sel.val(cur);
+        };
+        var _ajax = function () {
+            $.ajax({
+                url    : global_services_url + 'api/cost-centers/getList',
+                method : 'GET',
+                headers: { Authorization: 'Bearer ' + JwtToken },
+                data   : { orgId: parseInt(JwtData.Org.OrgUID, 10) },
+                success: function (resp) { if (!resp.Error && Array.isArray(resp.Data)) _fill(resp.Data); }
+            });
+        };
+        if (cacheKey && typeof UpstashService !== 'undefined' && UpstashService.isEnabled()) {
+            UpstashService.get(cacheKey).then(function (cached) {
+                if (Array.isArray(cached) && cached.length) { _fill(cached); } else { _ajax(); }
+            }).catch(_ajax);
+        } else {
+            _ajax();
+        }
+    }
+
+    _loadExpCostCenters();
 
     // ── Vendor — Upstash-cached search (create mode only; edit shows readonly display) ──
     <?php if (!$isEdit): ?>

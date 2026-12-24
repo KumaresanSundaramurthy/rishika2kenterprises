@@ -31,6 +31,44 @@ var _fromQuotItems    = !_isEdit ? (_cfg.fromQuotItems     || [])   : [];
 var _fromChallan      = !_isEdit ? (_cfg.fromChallan       || null) : null;
 var _fromChallanItems = !_isEdit ? (_cfg.fromChallanItems  || [])   : [];
 
+/* Cost Centers — load on page init to populate #transCostCenter */
+var _transCostCentersLoaded = false;
+
+/**
+ * @returns {void}
+ */
+function _loadTransCostCenters() {
+    if (_transCostCentersLoaded) return;
+    var cacheKey = typeof UpstashService !== 'undefined' ? UpstashService.orgKey('cost-centers') : null;
+    var _fill = function (list) {
+        if (_transCostCentersLoaded) return;
+        _transCostCentersLoaded = true;
+        var $sel = $('#transCostCenter');
+        var cur  = $sel.val();
+        $sel.find('option:not(:first)').remove();
+        list.forEach(function (cc) {
+            $sel.append(new Option(cc.Name, cc.CostCenterUID));
+        });
+        if (cur) $sel.val(cur);
+    };
+    var _ajax = function () {
+        $.ajax({
+            url    : global_services_url + 'api/cost-centers/getList',
+            method : 'GET',
+            headers: { Authorization: 'Bearer ' + JwtToken },
+            data   : { orgId: parseInt(JwtData.Org.OrgUID, 10) },
+            success: function (resp) { if (!resp.Error && Array.isArray(resp.Data)) _fill(resp.Data); }
+        });
+    };
+    if (cacheKey && typeof UpstashService !== 'undefined' && UpstashService.isEnabled()) {
+        UpstashService.get(cacheKey).then(function (cached) {
+            if (Array.isArray(cached) && cached.length) { _fill(cached); } else { _ajax(); }
+        }).catch(_ajax);
+    } else {
+        _ajax();
+    }
+}
+
 $(function () {
     'use strict';
     _isPopulating = true;
@@ -294,6 +332,8 @@ $(function () {
 
     _isPopulating = false;
 
+    _loadTransCostCenters();
+
     var _formId = _cfg.formId || 'invForm';
     var $form   = $('#' + _formId);
     if ($form.length) {
@@ -446,6 +486,7 @@ $(function () {
             fd.append('referenceDetails',       $.trim($('#referenceDetails').val()));
             fd.append('transNotes',             $.trim($('#transNotes').val()));
             fd.append('transTermsCond',         $.trim($('#transTermsCond').val()));
+            fd.append('costCenterUID',          parseInt($('#transCostCenter').val()) || 0);
             fd.append('extraDiscount',          extraDisc);
             fd.append('extDiscountType',        $('#extDiscountType').val() || '');
             fd.append('SubTotal',               subTotal);

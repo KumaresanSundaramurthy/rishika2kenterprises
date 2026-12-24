@@ -351,6 +351,10 @@ $route['settings/mydrive'] = 'drive/index';
 // ── Todo Tasks ────────────────────────────────────────────────────────────────
 $route['todos'] = 'todos/index';
 
+// ── Cost Centers ──────────────────────────────────────────────────────────────
+$route['costcenters']          = 'costcenters/index';
+$route['costcenters/report']   = 'costcenters/report';
+
 // ── Data Import ───────────────────────────────────────────────────────────────
 $route['settings/dataimport']                       = 'dataimport/index';
 $route['settings/dataimport/upload']                = 'dataimport/upload';

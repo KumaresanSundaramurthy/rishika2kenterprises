@@ -236,10 +236,18 @@ $this->load->view('common/transactions/header'); ?>
                                 </div>
 
                                 <!-- Notes -->
-                                <div class="mb-0">
+                                <div class="mb-3">
                                     <label class="form-label fw-semibold">Notes</label>
                                     <textarea class="form-control" id="imNotes" rows="3"
                                               placeholder="Notes or description..."></textarea>
+                                </div>
+
+                                <!-- Cost Center (optional) -->
+                                <div class="mb-0">
+                                    <label class="form-label fw-semibold">Cost Center <span class="fw-normal text-muted">(Optional)</span></label>
+                                    <select class="form-select form-select-sm" id="imCostCenter">
+                                        <option value="">— None —</option>
+                                    </select>
                                 </div>
 
                             </div>
@@ -510,6 +518,78 @@ const ModuleTable  = '#incTable';
 const ModulePag    = '.incPagination';
 const ModuleHeader = '.incHeaderCheck';
 const ModuleRow    = '.incCheck';
+
+/* Cost Centers — lazy-load on first modal open */
+var _incCostCentersLoaded = false;
+
+/**
+ * @returns {void}
+ */
+function _loadIncCostCenters() {
+    if (_incCostCentersLoaded) return;
+    var cacheKey = UpstashService.orgKey('cost-centers');
+    UpstashService.get(cacheKey).then(function (cached) {
+        if (Array.isArray(cached) && cached.length) {
+            _fillIncCostCenterSelect(cached);
+        } else {
+            $.ajax({
+                url    : global_services_url + 'api/cost-centers/getList',
+                method : 'GET',
+                headers: { Authorization: 'Bearer ' + JwtToken },
+                data   : { orgId: parseInt(JwtData.Org.OrgUID, 10) },
+                success: function (resp) {
+                    if (!resp.Error && Array.isArray(resp.Data)) _fillIncCostCenterSelect(resp.Data);
+                }
+            });
+        }
+    }).catch(function () {
+        $.ajax({
+            url    : global_services_url + 'api/cost-centers/getList',
+            method : 'GET',
+            headers: { Authorization: 'Bearer ' + JwtToken },
+            data   : { orgId: parseInt(JwtData.Org.OrgUID, 10) },
+            success: function (resp) {
+                if (!resp.Error && Array.isArray(resp.Data)) _fillIncCostCenterSelect(resp.Data);
+            }
+        });
+    });
+}
+
+/**
+ * @param {Array} list
+ * @returns {void}
+ */
+function _fillIncCostCenterSelect(list) {
+    if (_incCostCentersLoaded) return;
+    _incCostCentersLoaded = true;
+    var $sel = $('#imCostCenter');
+    var cur  = $sel.val();
+    $sel.find('option:not(:first)').remove();
+    list.forEach(function (cc) {
+        $sel.append(new Option(cc.Name, cc.CostCenterUID));
+    });
+    if (cur) $sel.val(cur);
+}
+
+/**
+ * @param {number} uid
+ * @param {string} name
+ * @returns {void}
+ */
+function _setIncCostCenter(uid, name) {
+    if (!uid) { $('#imCostCenter').val(''); return; }
+    if (_incCostCentersLoaded) {
+        $('#imCostCenter').val(uid);
+        return;
+    }
+    /* options not yet loaded — ensure the saved option exists so it can be selected after load */
+    var $sel = $('#imCostCenter');
+    if (!$sel.find('option[value="' + uid + '"]').length) {
+        $sel.append(new Option(name || 'Cost Center ' + uid, uid));
+    }
+    $sel.val(uid);
+    _loadIncCostCenters();
+}
 
 $(function () {
     'use strict';
@@ -942,6 +1022,7 @@ $(function () {
         $('#imCategory').val('');
         if ($.fn.select2 && $('#imCategory').data('select2')) $('#imCategory').trigger('change');
         $('#imNotes').val('');
+        $('#imCostCenter').val('');
         $('#imMarkReceivedBtn').removeClass('btn-outline-secondary').addClass('btn-success')
             .html('<i class="ph ph-check me-1"></i>Received');
         $('#imPaymentSection').show();
@@ -971,6 +1052,7 @@ $(function () {
         $('#imCategory').val(d.CategoryUID || '');
         if ($.fn.select2 && $('#imCategory').data('select2')) $('#imCategory').trigger('change');
         $('#imNotes').val(d.Notes || '');
+        _setIncCostCenter(d.CostCenterUID || 0, d.CostCenterName || '');
         if (typeof renderTransAttachmentsFromData === 'function') renderTransAttachmentsFromData(d.Attachments || []);
     }
 
@@ -992,6 +1074,7 @@ $(function () {
 
     document.getElementById('incomeModal').addEventListener('shown.bs.modal', function () {
         _ensureIncDatePickers();
+        _loadIncCostCenters();
     });
 
     // ── Open for Add ─────────────────────────────────────────
@@ -1288,6 +1371,7 @@ $(function () {
         fd.append('IncomeDate',      $('#imDate').val());
         fd.append('CategoryUID',     $('#imCategory').val());
         fd.append('Notes',           $('#imNotes').val());
+        fd.append('CostCenterUID',   parseInt($('#imCostCenter').val()) || 0);
         fd.append('IsReceived',      isReceived ? 1 : 0);
         fd.append('PaymentDate',     $('#imPmtDate').val());
         fd.append('PaymentTypeUID',  $('#imPmtTypeUID').val());

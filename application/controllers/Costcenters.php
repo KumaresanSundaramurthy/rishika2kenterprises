@@ -3,7 +3,7 @@
 class Costcenters extends MY_Controller {
 
     public  $pageData     = [];
-    protected $pageModuleUID = 121;
+    protected $pageModuleUID = 47;
 
     public function __construct() { parent::__construct(); }
 

@@ -675,7 +675,8 @@ $_isTxn         = $_initTopTab === 'transaction';
                                             $tgsShowStats     = isset($tgs->ShowTransactionStats)   ? (int)$tgs->ShowTransactionStats   : 1;
                                             $tgsComboDist     = $tgs->ComboPriceDistribution ?? 'ratio';
                                             $tgsDefaultType   = strtolower($tgs->DefaultTransactionType ?? 'regular');
-                                            $tgsAutoDraftSave = isset($tgs->AutoDraftSave) ? (int)$tgs->AutoDraftSave : 1;
+                                            $tgsAutoDraftSave     = isset($tgs->AutoDraftSave)     ? (int)$tgs->AutoDraftSave     : 1;
+                                            $tgsEnableCostCenter  = isset($tgs->EnableCostCenter)  ? (int)$tgs->EnableCostCenter  : 0;
                                             ?>
                                             <div class="tab-pane fade<?php echo $_initSubPaneId === 'tab-txn-general' ? ' show active' : ''; ?>" id="tab-txn-general" role="tabpanel" aria-labelledby="tab-txn-general-tab">
 
@@ -750,6 +751,23 @@ $_isTxn         = $_initTopTab === 'transaction';
                                                                     Show summary stats strip on all transaction list pages
                                                                 </label>
                                                                 <div class="form-text mt-0">When enabled, the summary cards (totals strip) appear at the top of every transaction list page — Invoices, Sales Orders, Purchases, etc. Disable globally for a cleaner, faster view.</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-12">
+                                                        <label class="form-label fw-semibold">Cost Center</label>
+                                                        <div class="d-flex align-items-center gap-3 p-3 border rounded">
+                                                            <div class="form-check form-switch mb-0">
+                                                                <input class="form-check-input" type="checkbox"
+                                                                       id="txn_EnableCostCenter" name="EnableCostCenter"
+                                                                       value="1" <?php echo $tgsEnableCostCenter ? 'checked' : ''; ?>>
+                                                            </div>
+                                                            <div>
+                                                                <label class="form-check-label fw-semibold mb-0" for="txn_EnableCostCenter">
+                                                                    Show Cost Center field on transaction forms
+                                                                </label>
+                                                                <div class="form-text mt-0">When enabled, a Cost Center dropdown appears on all transaction create/edit pages. Assign transactions to departments, projects, or branches for P&amp;L tracking.</div>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -1602,6 +1620,7 @@ RowLimit               : $('#gs_RowLimit').val(),
                 HideNavOnTransForm         : $('#txn_HideNavOnTransForm').is(':checked') ? 1 : 0,
                 ShowProductDescription     : $('#txn_ShowProductDescription').is(':checked') ? 1 : 0,
                 ShowTransactionStats       : $('#txn_ShowTransactionStats').is(':checked')   ? 1 : 0,
+                EnableCostCenter           : $('#txn_EnableCostCenter').is(':checked') ? 1 : 0,
                 ComboPriceDistribution     : $('input[name="ComboPriceDistribution"]:checked').val() || 'ratio',
                 BelowPurchasePriceAction   : $('input[name="BelowPurchasePriceAction"]:checked').val() || 'warn',
                 DefaultTransactionType     : $('#txn_DefaultTransactionType').val() || 'regular',
@@ -1745,6 +1764,7 @@ RowLimit               : $('#gs_RowLimit').val(),
                 HideNavOnTransForm         : $('#txn_HideNavOnTransForm').is(':checked') ? 1 : 0,
                 ShowProductDescription     : $('#txn_ShowProductDescription').is(':checked') ? 1 : 0,
                 ShowTransactionStats       : $('#txn_ShowTransactionStats').is(':checked')   ? 1 : 0,
+                EnableCostCenter           : $('#txn_EnableCostCenter').is(':checked') ? 1 : 0,
                 ComboPriceDistribution     : $('input[name="ComboPriceDistribution"]:checked').val() || 'ratio',
                 PurchaseShowSignature      : $('#purch_ShowSignature').is(':checked') ? 1 : 0,
                 PurchaseShowTerms          : $('#purch_ShowTerms').is(':checked')    ? 1 : 0,
@@ -1801,6 +1821,7 @@ RowLimit               : $('#gs_RowLimit').val(),
                 HideNavOnTransForm         : $('#txn_HideNavOnTransForm').is(':checked') ? 1 : 0,
                 ShowProductDescription     : $('#txn_ShowProductDescription').is(':checked') ? 1 : 0,
                 ShowTransactionStats       : $('#txn_ShowTransactionStats').is(':checked')   ? 1 : 0,
+                EnableCostCenter           : $('#txn_EnableCostCenter').is(':checked') ? 1 : 0,
                 ComboPriceDistribution     : $('input[name="ComboPriceDistribution"]:checked').val() || 'ratio',
                 PurchaseShowSignature      : $('#purch_ShowSignature').is(':checked') ? 1 : 0,
                 PurchaseShowTerms          : $('#purch_ShowTerms').is(':checked')    ? 1 : 0,
@@ -1871,6 +1892,7 @@ RowLimit               : $('#gs_RowLimit').val(),
                 HideNavOnTransForm         : $('#txn_HideNavOnTransForm').is(':checked') ? 1 : 0,
                 ShowProductDescription     : $('#txn_ShowProductDescription').is(':checked') ? 1 : 0,
                 ShowTransactionStats       : $('#txn_ShowTransactionStats').is(':checked')   ? 1 : 0,
+                EnableCostCenter           : $('#txn_EnableCostCenter').is(':checked') ? 1 : 0,
                 ComboPriceDistribution     : $('input[name="ComboPriceDistribution"]:checked').val() || 'ratio',
                 DCDefaultReturnDays        : $('#dc_DefaultReturnDays').val(),
                 QuotValidityDays           : $('#quot_ValidityDays').val(),
@@ -1922,6 +1944,7 @@ RowLimit               : $('#gs_RowLimit').val(),
                 HideNavOnTransForm         : $('#txn_HideNavOnTransForm').is(':checked') ? 1 : 0,
                 ShowProductDescription     : $('#txn_ShowProductDescription').is(':checked') ? 1 : 0,
                 ShowTransactionStats       : $('#txn_ShowTransactionStats').is(':checked')   ? 1 : 0,
+                EnableCostCenter           : $('#txn_EnableCostCenter').is(':checked') ? 1 : 0,
                 ComboPriceDistribution     : $('input[name="ComboPriceDistribution"]:checked').val() || 'ratio',
                 DefaultTransactionType     : $('#txn_DefaultTransactionType').val() || 'regular',
                 orgId                  : parseInt(JwtData.Org.OrgUID, 10),
@@ -1971,6 +1994,7 @@ RowLimit               : $('#gs_RowLimit').val(),
                 HideNavOnTransForm         : $('#txn_HideNavOnTransForm').is(':checked') ? 1 : 0,
                 ShowProductDescription     : $('#txn_ShowProductDescription').is(':checked') ? 1 : 0,
                 ShowTransactionStats       : $('#txn_ShowTransactionStats').is(':checked')   ? 1 : 0,
+                EnableCostCenter           : $('#txn_EnableCostCenter').is(':checked') ? 1 : 0,
                 ComboPriceDistribution     : $('input[name="ComboPriceDistribution"]:checked').val() || 'ratio',
                 PurchaseShowSignature      : $('#purch_ShowSignature').is(':checked') ? 1 : 0,
                 PurchaseShowTerms          : $('#purch_ShowTerms').is(':checked')    ? 1 : 0,
@@ -2030,6 +2054,7 @@ RowLimit               : $('#gs_RowLimit').val(),
                 HideNavOnTransForm         : $('#txn_HideNavOnTransForm').is(':checked') ? 1 : 0,
                 ShowProductDescription     : $('#txn_ShowProductDescription').is(':checked') ? 1 : 0,
                 ShowTransactionStats       : $('#txn_ShowTransactionStats').is(':checked')   ? 1 : 0,
+                EnableCostCenter           : $('#txn_EnableCostCenter').is(':checked') ? 1 : 0,
                 ComboPriceDistribution     : $('input[name="ComboPriceDistribution"]:checked').val() || 'ratio',
                 DefaultTransactionType     : $('#txn_DefaultTransactionType').val() || 'regular',
                 orgId                  : parseInt(JwtData.Org.OrgUID, 10),

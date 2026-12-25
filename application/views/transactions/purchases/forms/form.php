@@ -128,7 +128,22 @@ if ($isEdit) {
                             $_purchType = !empty($PurchData->DocType ?? '') ? $PurchData->DocType : $_tsDefault;
                             ?>
                             <!-- ── Toolbar: Type & Deliver To ──────────────────────────────── -->
-                            <?php $this->load->view('transactions/partials/trans_toolbar_type', ['_tbTypeValue' => $_purchType, '_tbFieldId' => 'purchaseType', '_tbFieldName' => 'purchaseType', '_tbEditGuardStrict' => true, '_tbDispatchLabel' => 'Deliver To', '_tbShowOnAccount' => false, '_tbVendorMode' => true, '_tbIsEdit' => $isEdit, '_tbIsDraftEdit' => $isDraftEdit]); ?>
+                            <?php
+                            $_ccEnabled = (bool)($JwtData->TransSettings->EnableCostCenter ?? 0);
+                            $this->load->view('transactions/partials/trans_toolbar_type', [
+                                '_tbTypeValue'       => $_purchType,
+                                '_tbFieldId'         => 'purchaseType',
+                                '_tbFieldName'       => 'purchaseType',
+                                '_tbEditGuardStrict' => true,
+                                '_tbDispatchLabel'   => 'Deliver To',
+                                '_tbShowOnAccount'   => false,
+                                '_tbVendorMode'      => true,
+                                '_tbIsEdit'          => $isEdit,
+                                '_tbIsDraftEdit'     => $isDraftEdit,
+                                '_tbShowCostCenter'  => $_ccEnabled,
+                                '_tbCostCenterUID'   => $isEdit ? (int)($PurchData->CostCenterUID  ?? 0) : 0,
+                                '_tbCostCenterName'  => $isEdit ? ($PurchData->CostCenterName ?? '') : '',
+                            ]); ?>
 
                             <!-- ── Row 1: Vendor | Supplier Invoice Date | Payment By | Reference ── -->
                             <div class="row g-2 align-items-end mb-2">
@@ -244,8 +259,7 @@ if ($isEdit) {
                                     'paymentPartyType' => 'V',
                                 ] : null,
                                 'transEditItems'        => $isEdit ? ($PurchItems ?? []) : [],
-                                'TransCostCenterUID'    => $isEdit ? (int)($PurchData->CostCenterUID ?? 0) : 0,
-                                'TransCostCenterName'   => $isEdit ? htmlspecialchars($PurchData->CostCenterName ?? '') : '',
+                                'transHideCostCenter'   => true,
                             ]); ?>
 
                             <?php $this->load->view('transactions/partials/trans_summary_bar', ['_barIsSticky' => false, '_barSections' => 'full4', '_barButtonLayout' => 'save_only', '_barShowPrint' => 'draft_or_create', '_barUseDcClasses' => false, '_barIsEdit' => $isEdit, '_barIsDraftEdit' => $isDraftEdit]); ?>
@@ -301,7 +315,8 @@ var _transFormData = <?php echo json_encode([
     'isDraftEdit'   => $isDraftEdit,
     'transType'     => 'Purchase',
     'moduleUID'     => 105,
-    'enableStorage' => (bool)$JwtData->GenSettings->EnableStorage,
+    'enableStorage'    => (bool)$JwtData->GenSettings->EnableStorage,
+    'enableCostCenter' => (bool)($JwtData->TransSettings->EnableCostCenter ?? 0),
     'formId'        => $formId,
     'formAction'    => $formAction,
     'updateAction'  => 'purchases/updatePurchase',

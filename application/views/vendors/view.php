@@ -3,7 +3,7 @@
 <?php $this->load->view('common/header'); ?>
 
 <!-- Layout wrapper -->
-<div class="layout-wrapper layout-horizontal layout-content-navbar">
+<div class="layout-wrapper layout-horizontal layout-content-navbar apex-vend-page">
     <div class="layout-container">
 
         <?php $this->load->view('common/menu_view'); ?>
@@ -69,6 +69,12 @@
                                     data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Create Group'; ?>">
                                 <i class="ph ph-plus me-1"></i><?php echo 'New'; ?>
                             </button>
+                            <!-- Mobile-only filter chip row -->
+                            <div class="vend-mobile-filter-row">
+                                <button type="button" id="vendMobileFilterBtn" class="apex-vend-filter-chip">
+                                    <i class="ph ph-sliders-horizontal"></i> Filters
+                                </button>
+                            </div>
                 </div>
 
                 <?php if (($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)): ?>
@@ -135,6 +141,17 @@
 
                         <!-- Tabs Row -->
                         <div class="apex-tabs-row">
+                            <!-- Mobile tab dropdown -->
+                            <div class="vend-tab-dropdown-wrap">
+                                <select id="vendTabDropdown" class="vend-tab-select">
+                                    <?php if (empty($_vendRoleTabs) || ($_vendRoleTabs['all'] ?? 0) == 1): ?>
+                                    <option value="All">All Vendors</option>
+                                    <?php endif; ?>
+                                    <?php if (empty($_vendRoleTabs) || ($_vendRoleTabs['groups'] ?? 0) == 1): ?>
+                                    <option value="Groups">Groups</option>
+                                    <?php endif; ?>
+                                </select>
+                            </div>
                             <ul class="nav trans-status-tabs" id="vendStatusTabs" role="tablist" data-trans-path="/vendors">
                                 <?php $_vendRoleTabs = $RoleTabs ?? []; ?>
                                 <?php if (empty($_vendRoleTabs) || ($_vendRoleTabs['all'] ?? 0) == 1): ?>
@@ -170,6 +187,8 @@
 
                         <!-- Vendor table section -->
                         <div id="vendTableSection"<?php echo ($InitTab ?? 'All') === 'Groups' ? ' style="display:none;"' : ''; ?>>
+                            <!-- Mobile card view (populated by JS on mobile only) -->
+                            <div id="vendMobileCards" class="vend-mobile-cards"></div>
                             <div class="table-responsive">
                                 <table class="table trans-table MainviewTable mb-0" id="VendorsTable">
                                     <thead class="r2k-thead">
@@ -306,6 +325,27 @@
         'icon'  => 'ph ph-storefront',
     ],
 ]); ?>
+
+<!-- ── Mobile Filter Offcanvas (vendors page, bottom-sheet) ─────────────── -->
+<div class="offcanvas offcanvas-bottom vend-filter-offcanvas" tabindex="-1" id="vendMobileFilterCanvas" aria-labelledby="vendMobileFilterTitle">
+    <div class="offcanvas-header">
+        <span class="offcanvas-title" id="vendMobileFilterTitle"><i class="ph ph-sliders-horizontal me-2"></i>Filters</span>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+        <div class="vend-filter-section-title">Vendor Filters</div>
+        <button type="button" class="vend-filter-btn-full vend-only-ctrl" id="vendMobileTagFilter"><i class="ph ph-tag"></i> Tag</button>
+        <button type="button" class="vend-filter-btn-full vend-only-ctrl" id="vendMobileStatusFilter"><i class="ph ph-toggle-left"></i> Status</button>
+        <?php if ($showUserBtn): ?>
+        <button type="button" class="vend-filter-btn-full vend-only-ctrl" id="vendMobileUserFilter"><i class="ph ph-user"></i> Updated By</button>
+        <?php endif; ?>
+        <div class="vgrp-only-ctrl d-none">
+            <div class="vend-filter-section-title mt-3">Group Filters</div>
+            <button type="button" class="vend-filter-btn-full" id="vendMobileGrpTypeFilter"><i class="ph ph-squares-four"></i> Group Type</button>
+            <button type="button" class="vend-filter-btn-full" id="vendMobileGrpPartyFilter"><i class="ph ph-storefront"></i> Vendor</button>
+        </div>
+    </div>
+</div>
 
 <!-- ── Vendor Group Detail Modal ───────────────────────────────────────── -->
 <div class="modal fade" id="vgrpDetailModal" tabindex="-1" aria-hidden="true">
@@ -1819,6 +1859,50 @@ $(function() {
             }).observe(_vendTbody, { childList: true });
         }
     }
+
+    // ── Mobile: tab dropdown → trigger real tab click ────────────────────────
+    $(document).on('change', '#vendTabDropdown', function () {
+        var val = $(this).val();
+        if (val === 'Groups') {
+            $('#vendGroupsViewTab').trigger('click');
+        } else {
+            $('.vend-tab[data-status="All"]').trigger('click');
+        }
+    });
+
+    /* Keep dropdown in sync when real tabs are clicked */
+    $(document).on('click', '.vend-tab', function () {
+        $('#vendTabDropdown').val($(this).data('status') || 'All');
+    });
+    $(document).on('click', '.vgrp-view-tab', function () {
+        $('#vendTabDropdown').val('Groups');
+    });
+
+    // ── Mobile: filter offcanvas open ────────────────────────────────────────
+    var _vendMobileCanvas = null;
+    $(document).on('click', '#vendMobileFilterBtn', function () {
+        if (!_vendMobileCanvas) {
+            var el = document.getElementById('vendMobileFilterCanvas');
+            if (el) _vendMobileCanvas = new bootstrap.Offcanvas(el);
+        }
+        if (_vendMobileCanvas) _vendMobileCanvas.show();
+    });
+
+    /* Offcanvas filter buttons → trigger the real desktop filter buttons */
+    $(document).on('click', '#vendMobileTagFilter',      function () { if (_vendMobileCanvas) _vendMobileCanvas.hide(); $('#vendTagFilter').trigger('click'); });
+    $(document).on('click', '#vendMobileStatusFilter',   function () { if (_vendMobileCanvas) _vendMobileCanvas.hide(); $('#vendStatusFilterBtn').trigger('click'); });
+    $(document).on('click', '#vendMobileUserFilter',     function () { if (_vendMobileCanvas) _vendMobileCanvas.hide(); $('#vendUserFilterBtn').trigger('click'); });
+    $(document).on('click', '#vendMobileGrpTypeFilter',  function () { if (_vendMobileCanvas) _vendMobileCanvas.hide(); $('#vendGrpTypeFilterBtn').trigger('click'); });
+    $(document).on('click', '#vendMobileGrpPartyFilter', function () { if (_vendMobileCanvas) _vendMobileCanvas.hide(); $('#vendGrpPartyFilterBtn').trigger('click'); });
+
+    // ── Mobile pagination for cards (simple prev/next) ───────────────────────
+    $(document).on('click', '.vend-card-prev', function () {
+        if (PageNo > 1) { PageNo--; getVendorsDetails(PageNo, RowLimit, Filter); $('html,body').animate({ scrollTop: 0 }, 200); }
+    });
+    $(document).on('click', '.vend-card-next', function () {
+        var $btn = $(this);
+        if (!$btn.prop('disabled')) { PageNo++; getVendorsDetails(PageNo, RowLimit, Filter); $('html,body').animate({ scrollTop: 0 }, 200); }
+    });
 
 });
 </script>

@@ -78,6 +78,10 @@ function getVendorsDetails(PageNo, RowLimit, Filter, onDone) {
                 var cnt = _vendTotalRecords;
                 $('.vend-tab .trans-tab-count').text(cnt > 0 ? cnt : '').toggleClass('d-none', cnt === 0);
                 $(window).trigger('scroll');
+                /* render mobile cards when in mobile viewport */
+                if (window.innerWidth <= 767) {
+                    $('#vendMobileCards').html(generateVendorsMobileCards(response.Data, serialStart, _vendTotalRecords, PageNo, RowLimit));
+                }
             }
             executeTablePagnCommonFunc(response, false);
             _vendUpdateSelectAllBanner();
@@ -322,6 +326,113 @@ function _escHtmlAttr(str) {
 }
 
 
+
+/**
+ * Build mobile card view for vendor list (mobile viewport only).
+ * @param {Array}  data
+ * @param {number} serialStart
+ * @param {number} totalCount
+ * @param {number} pageNo
+ * @param {number} rowLimit
+ * @returns {string}
+ */
+function generateVendorsMobileCards(data, serialStart, totalCount, pageNo, rowLimit) {
+    var sym = (typeof currencySymbol !== 'undefined') ? currencySymbol : '₹';
+    if (!data || !data.length) {
+        return '<div class="r2k-vcard-empty"><i class="ph ph-buildings"></i><p>No vendors found</p></div>';
+    }
+
+    var html = '';
+    $.each(data, function (i, list) {
+        var uid  = parseInt(list.TablePrimaryUID || list.VendorUID, 10);
+        var sal  = list.SalutationName ? _escHtml(list.SalutationName) + '. ' : '';
+        var name = sal + _escHtml(list.Name || '—');
+
+        var words    = (list.Name || '').trim().split(/\s+/);
+        var initials = (words[0] ? words[0][0] : '').toUpperCase();
+        if (words[1]) initials += words[1][0].toUpperCase();
+
+        var imgSrc = list.PrimaryImageUrl || (list.Image ? CDN_URL + list.Image : null);
+        var avatarHtml = imgSrc
+            ? '<img src="' + _escHtmlAttr(imgSrc) + '" alt="' + _escHtmlAttr(list.Name || '') + '" />'
+            : initials;
+
+        var isActive   = parseInt(list.IsActive, 10) === 1;
+        var badgeClass = isActive ? 'bg-label-success' : 'bg-label-danger';
+        var badgeText  = isActive ? 'Active' : 'In-Active';
+
+        var detailsHtml = '';
+        if (list.MobileNumber) {
+            var fullMobile = (list.CountryCode ? list.CountryCode + ' ' : '') + list.MobileNumber;
+            detailsHtml += '<span class="r2k-vcard-detail"><i class="ph ph-phone"></i>' + _escHtml(fullMobile) + '</span>';
+        }
+        if (list.Area) {
+            detailsHtml += '<span class="r2k-vcard-detail"><i class="ph ph-map-pin"></i>' + _escHtml(list.Area) + '</span>';
+        }
+
+        var bal      = Math.round(parseFloat(list.ClosingBalance) || 0);
+        var balType  = list.ClosingBalanceType || 'Credit';
+        var balPill  = '';
+        if (bal === 0) {
+            balPill = '<span class="r2k-vbal-pill r2k-vbal-settled"><span class="r2k-vbal-dot"></span>Settled</span>';
+        } else if (balType === 'Debit') {
+            balPill = '<span class="r2k-vbal-pill r2k-vbal-collect"><span class="r2k-vbal-dot"></span>' + sym + ' ' + (typeof smartDecimal === 'function' ? smartDecimal(bal) : bal) + ' to collect</span>';
+        } else {
+            balPill = '<span class="r2k-vbal-pill r2k-vbal-pay"><span class="r2k-vbal-dot"></span>' + sym + ' ' + (typeof smartDecimal === 'function' ? smartDecimal(bal) : bal) + ' to pay</span>';
+        }
+
+        var gstinHtml = '';
+        if (list.GSTIN) gstinHtml = '<span class="r2k-vcard-gstin">' + _escHtml(list.GSTIN) + '</span>';
+        else if (list.CompanyName) gstinHtml = '<span class="r2k-vcard-gstin">' + _escHtml(list.CompanyName) + '</span>';
+
+        var waItem = '', emailItem = '';
+        if (list.MobileNumber) {
+            var waMob = ((list.CountryCode || '') + list.MobileNumber).replace(/[^0-9]/g, '');
+            waItem = '<li><a class="dropdown-item" href="https://wa.me/' + _escHtmlAttr(waMob) + '?text=Hi" target="_blank"><i class="ph ph-whatsapp-logo me-2 text-success"></i>WhatsApp</a></li>';
+        }
+        if (list.EmailAddress) {
+            emailItem = '<li><button class="dropdown-item comm-send-single" data-commtype="Email" data-recipienttype="Vendor" data-uid="' + uid + '" data-name="' + _escHtmlAttr(list.Name || '') + '" data-mobile="' + _escHtmlAttr(list.MobileNumber || '') + '" data-email="' + _escHtmlAttr(list.EmailAddress || '') + '"><i class="ph ph-envelope me-2 text-primary"></i>Email</button></li>';
+        }
+
+        html += '<div class="r2k-vend-card">'
+            + '<div class="r2k-vcard-top">'
+            +   '<div class="r2k-vcard-avatar">' + avatarHtml + '</div>'
+            +   '<div class="r2k-vcard-info">'
+            +     '<div class="r2k-vcard-name-row">'
+            +       '<a href="javascript:void(0);" class="r2k-vcard-name vend-profile-link" data-uid="' + uid + '">' + name + '</a>'
+            +       '<div class="dropdown">'
+            +         '<button class="r2k-vcard-menu" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-dots-three-vertical"></i></button>'
+            +         '<ul class="dropdown-menu dropdown-menu-end r2k-action-menu">'
+            +           '<li><button class="dropdown-item vend-edit-btn" data-uid="' + uid + '"><i class="ph ph-note-pencil me-2 text-warning"></i>Edit</button></li>'
+            +           '<li><button class="dropdown-item vend-clone-btn" data-uid="' + uid + '"><i class="ph ph-copy me-2 text-secondary"></i>Clone</button></li>'
+            +           waItem + emailItem
+            +           '<li><hr class="dropdown-divider my-1"></li>'
+            +           '<li><button class="dropdown-item text-danger DeleteVendor" data-vendoruid="' + uid + '" data-name="' + _escHtmlAttr(name) + '"><i class="ph ph-trash me-2"></i>Delete</button></li>'
+            +         '</ul>'
+            +       '</div>'
+            +     '</div>'
+            +     '<div class="r2k-vcard-status"><span class="badge ' + badgeClass + '" style="font-size:10px;">' + badgeText + '</span></div>'
+            +     (list.CompanyName ? '<div class="r2k-vcard-company">' + _escHtml(list.CompanyName) + '</div>' : '')
+            +     (detailsHtml ? '<div class="r2k-vcard-details">' + detailsHtml + '</div>' : '')
+            +   '</div>'
+            + '</div>'
+            + '<div class="r2k-vcard-foot">' + balPill + gstinHtml + '</div>'
+            + '</div>';
+    });
+
+    /* simple prev/next pagination for card view */
+    var totalPages = Math.ceil(totalCount / rowLimit);
+    if (totalPages > 1) {
+        html += '<div class="d-flex align-items-center justify-content-between mt-3 px-1">'
+            + '<span style="font-size:12px;color:#66736E;">Page ' + pageNo + ' of ' + totalPages + '</span>'
+            + '<div class="d-flex gap-2">'
+            + '<button class="btn btn-sm btn-outline-secondary vend-card-prev"' + (pageNo <= 1 ? ' disabled' : '') + '><i class="ph ph-caret-left"></i></button>'
+            + '<button class="btn btn-sm btn-outline-secondary vend-card-next"' + (pageNo >= totalPages ? ' disabled' : '') + '><i class="ph ph-caret-right"></i></button>'
+            + '</div></div>';
+    }
+
+    return html;
+}
 
 /**
  * Build tbody rows for the vendor list from services JSON.

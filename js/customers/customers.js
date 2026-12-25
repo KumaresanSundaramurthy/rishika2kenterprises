@@ -312,6 +312,13 @@ function generateCustomersHtml(data, serialStart) {
             +     '<div class="avatar avatar-sm me-1">' + avatarHtml + '</div>'
             +     '<div>'
             +       '<a href="javascript:void(0);" class="cust-profile-link r2k-profile-link fw-semibold text-body text-decoration-none" data-uid="' + uid + '" title="View Profile">' + partyHtml + '</a>'
+            +       (list.CompanyName ? '<div class="cust-company-sub">' + _escHtml(list.CompanyName) + '</div>' : '')
+            +       ((list.MobileNumber || list.Area) ? (
+                        '<div class="cust-mobile-contact-row">'
+            +           (list.MobileNumber ? '<span class="cust-mcr-phone"><i class="ph ph-phone cust-mcr-icon"></i>' + _escHtml((list.CountryCode ? list.CountryCode + ' ' : '') + list.MobileNumber) + '</span>' : '')
+            +           (list.Area ? '<span class="cust-mcr-area"><i class="ph ph-map-pin cust-mcr-icon"></i>' + _escHtml(list.Area) + '</span>' : '')
+            +           '</div>'
+                    ) : '')
             +       '<div class="mt-1"><div class="dropdown d-inline-block">'
             +         '<span class="badge ' + badgeClass + ' cursor-pointer" style="font-size:var(--r2k-text-xs);" data-bs-toggle="dropdown">' + badgeText + ' <i class="ph-caret-down" style="font-size:var(--r2k-text-65);"></i></span>'
             +         '<ul class="dropdown-menu r2k-action-menu"><li><button class="dropdown-item cust-status-toggle" data-uid="' + uid + '" data-newstatus="' + toggleSt + '">' + toggleIcon + '</button></li></ul>'
@@ -329,8 +336,10 @@ function generateCustomersHtml(data, serialStart) {
             +   '<div class="d-flex align-items-center justify-content-end gap-1">'
             +     '<button class="btn btn-icon btn-sm text-warning cust-edit-btn" data-uid="' + uid + '" title="Edit"><i class="ph ph-note-pencil"></i></button>'
             +     '<div class="dropdown">'
-            +       '<button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-dots-three-vertical fs-5"></i></button>'
+            +       '<button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-dots-three-vertical fs-5 cust-dd-icon-desk"></i><i class="ph ph-dots-three fs-5 cust-dd-icon-mobile"></i></button>'
             +       '<ul class="dropdown-menu dropdown-menu-end r2k-action-menu">'
+            +         '<li class="cust-mobile-edit-li"><button class="dropdown-item cust-edit-btn" data-uid="' + uid + '"><i class="ph ph-note-pencil me-2 text-warning"></i>Edit</button></li>'
+            +         '<li class="cust-mobile-edit-sep"><hr class="dropdown-divider my-1"></li>'
             +         '<li><button class="dropdown-item cust-clone-btn" data-uid="' + uid + '"><i class="ph ph-copy me-2 text-secondary"></i>Clone</button></li>'
             +         waItem
             +         emailItem

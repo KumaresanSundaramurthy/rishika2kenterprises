@@ -3821,3 +3821,424 @@ body.apex-help-open {
     border-color: rgba(3, 195, 236, 0.2) !important;
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3), 0 1px 4px rgba(3, 195, 236, 0.1) !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════
+   Mobile Responsive — Header
+   ══════════════════════════════════════════════════════════════════ */
+
+/* Hamburger button — hidden on desktop, flex on mobile */
+.apex-mobile-menu-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 34px; height: 34px;
+    border: none; border-radius: 8px;
+    background: transparent;
+    color: #566a7f;
+    font-size: 1.3rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    padding: 0;
+    line-height: 1;
+}
+.apex-mobile-menu-btn:hover { background: #f1f5f9; }
+
+/* Desktop: show caret, hide X */
+.menu-toggle-mobile-icon { display: none; }
+.menu-toggle-desktop-icon { display: inline; }
+
+/* ── Mobile sidebar overlay (≤1199px — matches template breakpoint) ── */
+@media (max-width: 1199.98px) {
+    /* Swap icons: show X close, hide caret */
+    .menu-toggle-desktop-icon { display: none !important; }
+    .menu-toggle-mobile-icon  { display: inline !important; }
+
+    /* Full-width sidebar — template uses logical `inline-size`, not `width` */
+    #layout-menu {
+        --bs-menu-width: 100vw;
+        inline-size: 100vw !important;
+        width:        100vw !important;
+        min-width:    100vw !important;
+        max-width:    100vw !important;
+    }
+
+    /* Brand row — logo aligned with menu icons, X aligned with > arrows */
+    #layout-menu .app-brand {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        padding-block: 0.75rem !important;
+        padding-inline-start: 1.5rem !important;
+        padding-inline-end: 1.5rem !important;
+        inline-size: 100% !important;
+        width: 100% !important;
+    }
+
+    /* Brand link — force left, override template's margin-inline:auto centering */
+    #layout-menu .app-brand .app-brand-link {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        margin-inline: 0 !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        flex: 1;
+        min-width: 0;
+    }
+
+    /* Override template's margin-inline:auto on logo + text individually */
+    #layout-menu .app-brand .app-brand-logo,
+    #layout-menu .app-brand .app-brand-text {
+        margin-inline: 0 !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    /* Brand name — left-aligned, visible */
+    #layout-menu .app-brand-logo ~ .app-brand-text {
+        display: block !important;
+        opacity: 1 !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        margin-inline-start: 0.5rem !important;
+        font-size: 0.95rem !important;
+        font-weight: 700 !important;
+    }
+
+    /* Close button — plain small icon, no background, no circle */
+    #layout-menu .app-brand .layout-menu-toggle {
+        opacity: 1 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: auto !important;
+        height: auto !important;
+        min-width: unset !important;
+        border-radius: 0 !important;
+        background: none !important;
+        border: none !important;
+        margin-inline-start: auto !important;
+        inset-inline-start: auto !important;
+        position: static !important;
+        padding: 4px !important;
+        flex-shrink: 0;
+    }
+    #layout-menu .app-brand .layout-menu-toggle i {
+        font-size: 0.95rem !important;
+        line-height: 1;
+        color: rgba(255,255,255,.65);
+    }
+    #layout-menu .app-brand .layout-menu-toggle:hover i {
+        color: rgba(255,255,255,.95);
+    }
+
+    /* ── Menu items — override collapsed/compact desktop state ── */
+
+    /* Restore menu item text (collapsed hides with opacity:0) */
+    #layout-menu .menu-inner > .menu-item div:not(.menu-block),
+    #layout-menu .menu-sub .menu-item div:not(.menu-block) {
+        opacity: 1 !important;
+        overflow: visible !important;
+        white-space: nowrap;
+    }
+
+    /* Left-align all menu links */
+    #layout-menu .menu-link {
+        justify-content: flex-start !important;
+        padding-inline: 1rem 1.25rem !important;
+        min-block-size: 48px !important;
+    }
+
+    /* Icon — restore left margin, remove centered alignment */
+    #layout-menu .menu-link .menu-icon {
+        margin-inline-end: 0.85rem !important;
+        text-align: left !important;
+        flex-shrink: 0;
+    }
+
+    /* Sub-menu toggle arrow — force visible */
+    #layout-menu .menu-toggle::after {
+        display: block !important;
+        opacity: 1 !important;
+    }
+
+    /* Sub-menus — allow expand (collapsed state hides open sub-menus) */
+    #layout-menu .menu-inner > .menu-item > .menu-sub {
+        display: none;
+    }
+    #layout-menu .menu-inner > .menu-item.open > .menu-sub {
+        display: block !important;
+    }
+
+    /* Sub-menu items — indent */
+    #layout-menu .menu-sub .menu-link {
+        padding-inline-start: 2.75rem !important;
+        min-block-size: 44px !important;
+    }
+
+    /* Sub-sub-menu items — deeper indent */
+    #layout-menu .menu-sub .menu-sub .menu-link {
+        padding-inline-start: 3.5rem !important;
+    }
+}
+
+/* ── Sidebar profile card (bottom of menu, all screen sizes) ── */
+.menu-profile-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 16px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    background: rgba(0,0,0,0.18);
+    flex-shrink: 0;
+}
+.menu-profile-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+}
+.menu-profile-img {
+    width: 36px; height: 36px;
+    border-radius: 50%; object-fit: cover;
+    flex-shrink: 0;
+}
+.menu-profile-initials {
+    width: 36px; height: 36px;
+    border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(99,108,255,0.28);
+    color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .5px;
+}
+.menu-profile-info { min-width: 0; flex: 1; }
+.menu-profile-name {
+    font-size: 13px; font-weight: 600;
+    color: rgba(255,255,255,0.88);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    line-height: 1.25;
+}
+.menu-profile-role {
+    font-size: 11px; color: rgba(255,255,255,0.42);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    margin-top: 2px; line-height: 1;
+}
+.menu-profile-actions { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+.menu-profile-action {
+    display: flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: 8px;
+    color: rgba(255,255,255,0.45); font-size: 18px;
+    text-decoration: none;
+    transition: background .15s, color .15s;
+}
+.menu-profile-action:hover { background: rgba(255,255,255,0.10); color: rgba(255,255,255,0.90); }
+.menu-profile-action.menu-profile-logout:hover { background: rgba(255,80,80,.14); color: #ff7777; }
+
+/* ── Vendor page mobile — base declarations (all widths) ── */
+/* Tab dropdown and mobile filter row hidden on desktop */
+.vend-mobile-filter-row { display: none; }
+.vend-tab-dropdown-wrap  { display: none; }
+/* Mobile cards hidden on desktop */
+.vend-mobile-cards { display: none; padding: 0 12px 12px; }
+
+/* ── Vendor page — mobile theme ── */
+@media (max-width: 767.98px) {
+    /* Page background */
+    .apex-vend-page .layout-page { background: #F9F7F4; }
+
+    /* Filter row: search full-width, hide desktop filter chips */
+    .apex-vend-page .apex-filter-row { flex-wrap: wrap; gap: 0; padding: 10px 12px 0; background: #fff; border-bottom: 1px solid #E5E5E3; }
+    .apex-vend-page .apex-filter-row .r2k-search-wrap { flex: 1 1 100%; min-width: 0; margin-bottom: 10px; }
+    .apex-vend-page .apex-filter-row > .apex-filter-btn,
+    .apex-vend-page .apex-filter-row > .apex-filter-spacer,
+    .apex-vend-page .apex-filter-row > div:not(.r2k-search-wrap):not(.vend-mobile-filter-row) { display: none !important; }
+    .apex-vend-page .apex-filter-row > .btn-primary { display: inline-flex !important; }
+
+    /* Mobile filter row (chip + new button) */
+    .apex-vend-page .vend-mobile-filter-row { display: flex !important; align-items: center; gap: 8px; padding-bottom: 10px; width: 100%; }
+    .apex-vend-filter-chip {
+        display: inline-flex; align-items: center; gap: 7px;
+        flex: 1; justify-content: center;
+        padding: 9px 14px; border: 1px solid #E6E1D8; background: #FAFAF9;
+        border-radius: 9px; font-size: 13px; font-weight: 600; color: #3B4743;
+        cursor: pointer; line-height: 1;
+    }
+    .apex-vend-filter-chip i { font-size: 15px; color: #66736E; }
+    .apex-vend-filter-chip.has-active { border-color: #E8503A; color: #E8503A; background: #FFF3F1; }
+    .apex-vend-filter-chip.has-active i { color: #E8503A; }
+
+    /* Stats strip — horizontal scroll */
+    .apex-vend-page .apex-stats-strip { background: #fff; border-bottom: 1px solid #E5E5E3; overflow-x: auto; scrollbar-width: none; }
+    .apex-vend-page .apex-stats-strip::-webkit-scrollbar { display: none; }
+
+    /* Main card surface */
+    .apex-vend-page .apex-main-card { background: #fff; border: 1px solid #E5E5E3; border-radius: 12px; overflow: hidden; margin: 0 12px 12px; }
+
+    /* Tab row: MTS dropdown handles mobile tabs; hide the old select wrapper */
+    .apex-vend-page .vend-tab-dropdown-wrap { display: none !important; }
+
+    /* Hide table, show mobile cards */
+    .apex-vend-page #vendTableSection .table-responsive { display: none !important; }
+    .apex-vend-page #vendTableSection .apex-pag-sticky  { display: none !important; }
+    .apex-vend-page .vend-mobile-cards { display: block !important; }
+
+    /* ── Vendor card styles ── */
+    .r2k-vend-card {
+        background: #FFFDFC; border: 1px solid #E6E1D8;
+        border-radius: 14px; padding: 14px 14px 0;
+        margin-bottom: 10px;
+        box-shadow: 0 2px 10px rgba(18,26,23,.05);
+    }
+    .r2k-vcard-top { display: flex; gap: 12px; align-items: flex-start; }
+    .r2k-vcard-avatar {
+        width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 700; font-size: 14px; color: #1F3D2B;
+        background: linear-gradient(160deg, #EDF3EF 0%, #D6E8DC 100%);
+        border: 1px solid #C8DDD0;
+    }
+    .r2k-vcard-avatar img { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; }
+    .r2k-vcard-info { flex: 1; min-width: 0; }
+    .r2k-vcard-name-row { display: flex; align-items: flex-start; gap: 6px; justify-content: space-between; margin-bottom: 2px; }
+    .r2k-vcard-name { font-size: 15px; font-weight: 700; color: #121A17; text-decoration: none; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+    .r2k-vcard-name:hover { color: #E8503A; }
+    .r2k-vcard-menu { background: none; border: none; padding: 2px 4px; color: #8A948F; font-size: 18px; line-height: 1; cursor: pointer; flex-shrink: 0; }
+    .r2k-vcard-status { font-size: 11px; margin-top: 3px; }
+    .r2k-vcard-company { font-size: 12px; color: #66736E; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .r2k-vcard-details { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; }
+    .r2k-vcard-detail { font-size: 12px; color: #3B4743; display: inline-flex; align-items: center; gap: 5px; }
+    .r2k-vcard-detail i { color: #81908A; font-size: 13px; }
+    .r2k-vcard-foot {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        margin-top: 12px; padding: 10px 0;
+        border-top: 1px dashed #E6E1D8;
+    }
+    .r2k-vbal-pill {
+        display: inline-flex; align-items: center; gap: 5px;
+        padding: 5px 10px; border-radius: 999px;
+        font-size: 12px; font-weight: 700;
+    }
+    .r2k-vbal-collect { background: #ECFDF5; color: #157A5A; }
+    .r2k-vbal-pay     { background: #FFF7ED; color: #C2520A; }
+    .r2k-vbal-settled { background: #F3F1ED; color: #6F7A75; }
+    .r2k-vbal-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; display: inline-block; flex-shrink: 0; }
+    .r2k-vcard-gstin { font-size: 11px; color: #66736E; font-variant-numeric: tabular-nums; letter-spacing: .01em; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .r2k-vcard-empty { text-align: center; padding: 48px 20px; color: #66736E; }
+    .r2k-vcard-empty i { font-size: 2.5rem; color: #C8DDD0; display: block; margin-bottom: 10px; }
+    .r2k-vcard-empty p { margin: 0; font-size: 14px; }
+
+    /* Mobile pagination */
+    .apex-vend-page .vend-mobile-pagination { display: flex !important; }
+
+    /* Vendor filter offcanvas — full-height, brand-themed */
+    .vend-filter-offcanvas {
+        height: 100% !important; max-height: 100% !important;
+        border-radius: 0 !important;
+        background: #F9F7F4 !important;
+        display: flex; flex-direction: column;
+    }
+    .vend-filter-offcanvas .offcanvas-header {
+        background: #1F3D2B;
+        padding: 18px 20px; border-bottom: none !important; flex-shrink: 0;
+    }
+    .vend-filter-offcanvas .offcanvas-title {
+        font-size: 16px; font-weight: 700; color: #fff;
+        display: flex; align-items: center; gap: 8px;
+    }
+    .vend-filter-offcanvas .offcanvas-title i { font-size: 18px; }
+    .vend-filter-offcanvas .btn-close { filter: invert(1); opacity: 0.75; }
+    .vend-filter-offcanvas .btn-close:hover { opacity: 1; }
+    .vend-filter-offcanvas .offcanvas-body { padding: 20px 18px; overflow-y: auto; flex: 1; }
+    .vend-filter-section-title {
+        font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+        color: #81908A; margin-bottom: 12px; margin-top: 4px;
+    }
+    .vend-filter-btn-full {
+        display: flex; align-items: center; gap: 12px; width: 100%;
+        padding: 14px 16px; border: 1.5px solid #E6E1D8; background: #fff;
+        border-radius: 12px; font-size: 14px; font-weight: 600; color: #121A17;
+        margin-bottom: 10px; cursor: pointer; text-align: left;
+        box-shadow: 0 1px 4px rgba(18,26,23,.04);
+        transition: background .15s, border-color .15s;
+    }
+    .vend-filter-btn-full i { font-size: 17px; color: #66736E; flex-shrink: 0; }
+    .vend-filter-btn-full:hover, .vend-filter-btn-full:active { background: #F2F5F3; border-color: #1F3D2B; }
+    .vend-filter-btn-full.active { border-color: #E8503A; color: #E8503A; background: #FFF3F1; }
+    .vend-filter-btn-full.active i { color: #E8503A; }
+}
+
+/* ── Mobile Tab Switcher — 80/10/10 row (all pages, ≤767px) ── */
+.mts-wrap { display: none; }
+
+@media (max-width: 767.98px) {
+    /* Hide desktop tabs */
+    .apex-tabs-row .trans-status-tabs { display: none !important; }
+    .apex-tabs-row #grpTabStats,
+    .apex-tabs-row #vgrpTabStats { display: none !important; }
+
+    /* Wrapper */
+    .mts-wrap {
+        display: block;
+        padding: 8px 14px;
+        background: #fff;
+        border-bottom: 1px solid #E5E5E3;
+    }
+
+    /* Three-part row: [fill tab] [44px filter] [44px add] */
+    .mts-row { display: flex; align-items: stretch; gap: 6px; }
+    .mts-tab-cell { flex: 1; min-width: 0; }
+
+    /* Tab dropdown card */
+    .mts-inner {
+        position: relative;
+        background: #F7F7F5; border: 1.5px solid #E5E5E3; border-radius: 14px;
+        padding: 7px 12px;
+        display: flex; align-items: center; justify-content: space-between;
+        cursor: pointer; height: 100%; box-sizing: border-box;
+        transition: border-color .15s, background .15s;
+    }
+    .mts-inner:active { border-color: #1F3D2B; background: #F2F5F3; }
+    .mts-left { display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
+    .mts-label { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #9BA8A3; line-height: 1; white-space: nowrap; }
+    .mts-name { font-size: 14px; font-weight: 700; color: #121A17; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mts-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; margin-left: 6px; }
+    .mts-count { background: #1F3D2B; color: #fff; border-radius: 20px; padding: 2px 7px; font-size: 11px; font-weight: 700; }
+    .mts-caret { font-size: 16px; color: #66736E; flex-shrink: 0; }
+    .mts-select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: none; background: transparent; font-size: 16px; }
+
+    /* Action icon buttons — fixed 40px, matches reduced tab card height */
+    .mts-action-btn {
+        flex: 0 0 40px; width: 40px; height: 40px;
+        display: flex; align-items: center; justify-content: center;
+        background: #F7F7F5; border: 1.5px solid #E5E5E3; border-radius: 12px;
+        color: #3B4743; font-size: 16px; text-decoration: none;
+        cursor: pointer; padding: 0;
+        transition: background .15s, border-color .15s;
+    }
+    .mts-action-btn:hover,
+    .mts-action-btn:active { background: #EDEDE9; border-color: #D6D6D2; color: #121A17; }
+    .mts-add-btn { background: #1F3D2B !important; border-color: #1F3D2B !important; color: #fff !important; }
+    .mts-add-btn:hover,
+    .mts-add-btn:active { background: #2d5c3f !important; border-color: #2d5c3f !important; color: #fff !important; }
+
+    /* Mobile filter chip rows — filter lives in MTS row now; keep them in DOM but hidden */
+    .cust-mobile-filter-row,
+    .vend-mobile-filter-row { display: none !important; }
+}
+
+/* ── Mobile header (≤767px) ── */
+@media (max-width: 767.98px) {
+    /* Show hamburger */
+    .apex-mobile-menu-btn { display: inline-flex; }
+
+    /* Hide the entire right panel — search, notifications, profile, page actions all on mobile are elsewhere */
+    .apex-page-header-right { display: none !important; }
+
+    /* Ensure page title fills the space and doesn't clip */
+    .apex-page-header-left { flex: 1; min-width: 0; overflow: hidden; }
+    .apex-page-title { font-size: .88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .apex-page-icon { flex-shrink: 0; }
+}

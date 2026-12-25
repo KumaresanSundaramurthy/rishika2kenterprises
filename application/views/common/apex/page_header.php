@@ -52,6 +52,10 @@ foreach ($_qaMenus as $_qaMM) {
 
 <div class="apex-page-header">
     <div class="apex-page-header-left">
+        <!-- Hamburger — mobile only; hooks into template's sidebar toggle -->
+        <button class="apex-mobile-menu-btn layout-menu-toggle" type="button" title="Menu">
+            <i class="ph ph-list"></i>
+        </button>
         <?php if (!empty($_backUrl)): ?>
         <a href="<?php echo htmlspecialchars($_backUrl, ENT_QUOTES); ?>" class="apex-back-btn" title="Back">
             <i class="ph ph-arrow-left"></i>

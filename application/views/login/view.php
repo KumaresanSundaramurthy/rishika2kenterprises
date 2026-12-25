@@ -338,7 +338,6 @@
                         <div class="lr-input-wrap">
                             <input type="password" id="UserPassword" name="UserPassword"
                                    placeholder="Enter your password" autocomplete="current-password" required />
-                            <i class="ph ph-lock-simple lr-input-icon"></i>
                             <button type="button" class="lr-pw-toggle" id="pwToggle" aria-label="Toggle password visibility">
                                 <i class="ph ph-eye-slash" id="pwIcon"></i>
                             </button>
@@ -395,7 +394,6 @@
                 <label for="UserPassword">Password</label>
                 <div class="lr-input-wrap">
                     <input type="password" id="UserPassword" name="UserPassword" placeholder="Enter your password" autocomplete="current-password" required />
-                    <i class="ph ph-lock-simple lr-input-icon"></i>
                     <button type="button" class="lr-pw-toggle" id="pwToggle" aria-label="Toggle password visibility">
                         <i class="ph ph-eye-slash" id="pwIcon"></i>
                     </button>

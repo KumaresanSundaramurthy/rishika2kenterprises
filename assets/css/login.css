@@ -227,6 +227,11 @@ input,button{font:inherit}
   font-size:17px;transition:color var(--lr-transition);
 }
 .lr-pw-toggle:hover{color:var(--lr-ink)}
+/* Suppress browser-native password reveal icon (Edge ::-ms-reveal, Chrome autofill overlay) */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear{display:none}
+input[type="password"]::-webkit-contacts-auto-fill-button,
+input[type="password"]::-webkit-credentials-auto-fill-button{display:none!important}
 
 /* Primary button */
 .lr-btn{

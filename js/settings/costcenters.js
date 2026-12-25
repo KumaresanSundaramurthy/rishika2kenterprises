@@ -1,4 +1,4 @@
-/* global $, global_services_url, JwtData, JwtToken, RowLimit, ajaxLoading, showToastNotification, Swal, UpstashService */
+/* global $, global_services_url, JwtData, JwtToken, RowLimit, ajaxLoading, showTabSpinner, showToastNotification, Swal, UpstashService */
 'use strict';
 (function () {
 
@@ -22,19 +22,31 @@
    */
   function _renderRows(rows, offset) {
     if (!rows || !rows.length) {
-      return '<tr><td colspan="5" class="text-center text-muted py-4"><i class="ph ph-funnel me-1"></i>No cost centers found.</td></tr>';
+      return '<tr class="r2k-empty-row"><td colspan="6">' +
+        '<div class="r2k-list-empty"><div class="r2k-list-empty-inner">' +
+        '<div class="r2k-empty-icon icon-primary"><i class="ph ph-buildings"></i></div>' +
+        '<div class="r2k-empty-title">No cost centers yet</div>' +
+        '<div class="r2k-empty-sub">Create cost centers to tag transactions to departments, projects or branches and track P&amp;L per unit.</div>' +
+        '<a href="javascript:void(0);" class="btn btn-primary px-4" id="btnNewCCEmpty"><i class="ph ph-plus me-1"></i> New Cost Center</a>' +
+        '</div></div></td></tr>';
     }
     var snoClass = (JwtData && JwtData.GenSettings && parseInt(JwtData.GenSettings.SerialNoDisplay || 0, 10) === 1) ? '' : 'd-none';
     var html = '';
     $.each(rows, function (i, row) {
-      var uid      = row.CostCenterUID;
-      var isActive = parseInt(row.IsActive || 0, 10);
+      var uid       = row.CostCenterUID;
+      var isActive  = parseInt(row.IsActive  || 0, 10);
+      var isDefault = parseInt(row.IsDefault || 0, 10);
       html += '<tr>'
         + '<td class="' + snoClass + '">' + (offset + i + 1) + '</td>'
         + '<td class="fw-semibold">' + _esc(row.Name || '—') + '</td>'
         + '<td class="text-muted">' + _esc(row.Description || '—') + '</td>'
+        + '<td>'
+        + (isDefault
+            ? '<span class="badge bg-label-primary"><i class="ph ph-star-fill me-1"></i>Default</span>'
+            : '<button class="btn btn-icon btn-sm text-muted cc-setdefault-btn" data-uid="' + uid + '" title="Set as Default"><i class="ph ph-star"></i></button>')
+        + '</td>'
         + '<td><span class="badge bg-label-' + (isActive ? 'success' : 'warning') + '">' + (isActive ? 'Active' : 'Inactive') + '</span></td>'
-        + '<td><div class="d-flex align-items-center gap-1">'
+        + '<td class="text-center"><div class="d-flex align-items-center justify-content-center gap-1">'
         + '<button class="btn btn-icon btn-sm text-primary cc-edit-btn"'
         + ' data-uid="' + uid + '"'
         + ' data-name="' + _esc(row.Name || '') + '"'
@@ -84,22 +96,25 @@
   function loadPage(page, filter) {
     currentPage = page || 1;
     if (filter !== undefined) filterData = filter;
-    ajaxLoading(1);
+    ajaxLoading(0);
+    showTabSpinner('.MainviewTable', '#CCPagination');
     $.ajax({
       url:      global_services_url + 'api/cost-centers/getPageDetails/' + currentPage,
       method:   'GET',
       data:     { orgId: parseInt(JwtData.Org.OrgUID, 10), RowLimit: RowLimit, SearchAllData: filterData.SearchAllData || '' },
       dataType: 'json',
-      success:  function (r) {
+      success: function (r) {
+        ajaxLoading(1);
         if (r.Error) { showToastNotification(r.Message || 'Failed to load.', 'error'); return; }
-        var rows   = (r.Data && r.Data.Data)       ? r.Data.Data                     : [];
-        var total  = (r.Data && r.Data.TotalCount) ? parseInt(r.Data.TotalCount, 10) : 0;
+        var rows   = Array.isArray(r.Data) ? r.Data : [];
+        var total  = parseInt(r.TotalCount || 0, 10);
         var offset = (currentPage - 1) * RowLimit;
         $('#CCTableBody').html(_renderRows(rows, offset));
-        $('#CCPagination').html(_buildPagination(total, currentPage, RowLimit));
+        var paginationHtml = _buildPagination(total, currentPage, RowLimit);
+        $('#CCPagination').html(paginationHtml).toggleClass('d-none', !paginationHtml);
+        $('#CCPaginationHr').toggleClass('d-none', !paginationHtml);
       },
-      error:    function () { showToastNotification('Failed to load cost centers.', 'error'); },
-      complete: function () { ajaxLoading(0); },
+      error: function () { ajaxLoading(1); showToastNotification('Failed to load cost centers.', 'error'); },
     });
   }
 
@@ -115,7 +130,7 @@
   }
 
   // New
-  $(document).on('click', '#btnNewCC', function () {
+  $(document).on('click', '#btnNewCC, #btnNewCCEmpty', function () {
     _resetModal();
     $('#ccModalTitle').text('New Cost Center');
     $('#ccModal').modal('show');
@@ -197,6 +212,25 @@
       dataType:    'json',
       success: function (r) {
         if (!r.Error) { UpstashService.del(UpstashService.orgKey('cost-centers')); showToastNotification(r.Message || 'Updated.', 'success'); loadPage(currentPage); }
+        else showToastNotification(r.Message || 'Failed.', 'error');
+      },
+      error: function () { showToastNotification('Request failed.', 'error'); },
+    });
+  });
+
+  // Set as default
+  $(document).on('click', '.cc-setdefault-btn', function () {
+    var uid     = parseInt($(this).data('uid') || 0, 10);
+    var payload = { orgId: parseInt(JwtData.Org.OrgUID, 10), userId: parseInt(JwtData.User.UserUID, 10), CostCenterUID: uid };
+    $.ajax({
+      url:         global_services_url + 'api/cost-centers/setDefault',
+      method:      'POST',
+      headers:     { Authorization: 'Bearer ' + JwtToken },
+      contentType: 'application/json',
+      data:        JSON.stringify(payload),
+      dataType:    'json',
+      success: function (r) {
+        if (!r.Error) { UpstashService.del(UpstashService.orgKey('cost-centers')); showToastNotification('Default updated.', 'success'); loadPage(currentPage); }
         else showToastNotification(r.Message || 'Failed.', 'error');
       },
       error: function () { showToastNotification('Request failed.', 'error'); },

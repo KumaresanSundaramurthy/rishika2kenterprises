@@ -324,6 +324,7 @@ $_showCompliment = !empty($transShowCompliment);
             <label for="transNotes" class="form-label small fw-semibold"><?php echo 'Notes'; ?></label>
             <textarea class="form-control" name="transNotes" id="transNotes" rows="2" placeholder="<?php echo $_notesPh; ?>"><?php echo $_notesVal; ?></textarea>
         </div>
+        <?php if (empty($transHideCostCenter)): ?>
         <div class="mb-2">
             <label for="transCostCenter" class="form-label small fw-semibold">Cost Center <span class="fw-normal text-muted">(Optional)</span></label>
             <select class="form-select form-select-sm" name="costCenterUID" id="transCostCenter">
@@ -333,6 +334,7 @@ $_showCompliment = !empty($transShowCompliment);
                 <?php endif; ?>
             </select>
         </div>
+        <?php endif; ?>
         <?php if (empty($transHideTerms)): ?>
         <div class="mb-2">
             <label for="transTermsCond" class="form-label small fw-semibold"><?php echo 'Terms & Conditions'; ?></label>

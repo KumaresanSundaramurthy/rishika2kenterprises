@@ -1,8 +1,10 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <?php $this->load->view('common/header'); ?>
+<link rel="stylesheet" href="<?php echo _assetV('/assets/css/customers-responsive.css'); ?>">
+<link rel="stylesheet" href="<?php echo _assetV('/assets/css/customers-image-preview.css'); ?>">
 
-<div class="layout-wrapper layout-horizontal layout-content-navbar">
+<div class="layout-wrapper layout-horizontal layout-content-navbar customers-page<?php echo !(isset($JwtData->GenSettings->StatsDefaultOpen) ? (bool)$JwtData->GenSettings->StatsDefaultOpen : true) ? ' cust-stats-hidden' : ''; ?>">
     <div class="layout-container">
 
         <?php $this->load->view('common/menu_view'); ?>
@@ -10,7 +12,14 @@
         <div class="layout-page">
 
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header'); ?>
+                <?php
+                $pageTitle       = 'Customers';
+                $pageDescription = 'Manage your customer relationships, balances, and groups in one place.';
+                $pageIcon        = 'ph ph-users-three';
+                $pageIconBg      = '#E3ECE7';
+                $pageIconColor   = '#1F3D2B';
+                $this->load->view('common/apex/page_header');
+                ?>
 
                 <?php $cur = htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹'); ?>
 
@@ -24,6 +33,9 @@
                                 <input type="text" id="SearchDetails" placeholder="<?php echo $initIsGroups ? 'Group name, code, type...' : 'Name, mobile, GSTIN...'; ?>" value="<?php echo htmlspecialchars($InitSearch ?? ''); ?>">
                                 <i class="ph ph-x r2k-clear<?php echo !empty($InitSearch) ? '' : ' d-none'; ?>" id="clearSearch"></i>
                             </div>
+                            <button type="button" id="custClearFiltersBtn" class="d-none" title="Clear all filters">
+                                <i class="ph ph-x-circle"></i><span>Clear</span>
+                            </button>
                             <a href="javascript:void(0);" id="custTagFilterBtn" class="apex-filter-btn cust-only-ctrl d-none" title="Filter by Tag">
                                 <i class="ph ph-tag"></i>Tags
                             </a>
@@ -80,6 +92,12 @@
                                     data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Create Group'; ?>">
                                 <i class="ph ph-plus me-1"></i><?php echo 'New'; ?>
                             </button>
+                            <!-- Mobile-only: single filter chip button -->
+                            <div class="cust-mobile-filter-row">
+                                <button type="button" id="custMobileFilterBtn" class="cust-mobile-filter-chip">
+                                    <i class="ph ph-sliders-horizontal"></i> Filters
+                                </button>
+                            </div>
                         </div>
 
                         <?php if (($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)): ?>
@@ -177,7 +195,11 @@
                             <a href="javascript:void(0);" id="custSelectAllLink" class="r2k-sal-link"></a>
                             <a href="javascript:void(0);" id="custSelectAllClear" class="r2k-sal-clear d-none"><?php echo 'Clear selection'; ?></a>
                         </div>
-                        <div class="table-responsive">
+                        <div class="cust-list-head" style="display:none;">
+                            <span class="cust-list-info">Showing <strong id="custListShowing">1–10</strong> of <strong id="custListTotal">0</strong> customers</span>
+                            <button type="button" class="cust-sort-btn" id="custCardSortBtn" title="Sort by name"><i class="ph ph-arrows-down-up"></i> Sort</button>
+                        </div>
+                        <div class="table-responsive customers-table-wrap">
                             <table class="table trans-table MainviewTable mb-0" id="CustomersTable">
                                 <thead class="r2k-thead">
                                     <tr>
@@ -212,7 +234,7 @@
                         <!-- Groups table section -->
                         <?php $isGroupsTab = ($InitTab ?? 'All') === 'Groups'; ?>
                         <div id="grpTableSection"<?php echo $isGroupsTab ? '' : ' style="display:none;"'; ?>>
-                            <div class="table-responsive">
+                            <div class="table-responsive groups-table-wrap">
                                 <table class="table trans-table MainviewTable mb-0" id="GroupsTable">
                                     <thead class="r2k-thead">
                                         <tr>
@@ -252,6 +274,28 @@
             <?php $this->load->view('common/footer_desc'); ?>
         </div>
 
+    </div>
+</div>
+
+<!-- ── Mobile Filter Offcanvas (customers page, bottom-sheet) ─────────────── -->
+<div class="offcanvas offcanvas-bottom cust-filter-offcanvas" tabindex="-1" id="custMobileFilterCanvas" aria-labelledby="custMobileFilterTitle">
+    <div class="offcanvas-header">
+        <span class="offcanvas-title" id="custMobileFilterTitle"><i class="ph ph-sliders-horizontal me-2"></i>Filters</span>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+        <div class="cust-filter-section-title">Customer Filters</div>
+        <button type="button" class="cust-filter-btn-full cust-only-ctrl" id="custMobileTagFilter"><i class="ph ph-tag"></i> Tags</button>
+        <button type="button" class="cust-filter-btn-full cust-only-ctrl" id="custMobileTypeFilter"><i class="ph ph-identification-badge"></i> Customer Type</button>
+        <button type="button" class="cust-filter-btn-full cust-only-ctrl" id="custMobileStatusFilter"><i class="ph ph-toggle-left"></i> Status</button>
+        <?php if ($showUserBtn): ?>
+        <button type="button" class="cust-filter-btn-full cust-only-ctrl" id="custMobileUserFilter"><i class="ph ph-user"></i> Updated By</button>
+        <?php endif; ?>
+        <div class="grp-only-ctrl d-none">
+            <div class="cust-filter-section-title mt-3">Group Filters</div>
+            <button type="button" class="cust-filter-btn-full" id="custMobileGrpTypeFilter"><i class="ph ph-squares-four"></i> Group Type</button>
+            <button type="button" class="cust-filter-btn-full" id="custMobileGrpCustFilter"><i class="ph ph-user"></i> Customer</button>
+        </div>
     </div>
 </div>
 
@@ -375,6 +419,7 @@
 <script src="<?php echo _assetV('/js/common/party_filter.js'); ?>"></script>
 <script src="<?php echo _assetV('/js/core/pagination.js'); ?>"></script>
 <script src="<?php echo _assetV('/js/customers/customers.js'); ?>"></script>
+<script src="<?php echo _assetV('/js/customers/customers_image_preview.js'); ?>"></script>
 <script src="<?php echo _assetV('/js/common/pagecheckbox.js'); ?>"></script>
 <script src="/js/common/communication.js"></script>
 
@@ -398,6 +443,66 @@ var _custInitSearch = <?php echo json_encode($InitSearch ?? ''); ?>;
 var _custShowStats  = <?php echo (int)(($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)); ?>;
 // TODO: replace with Redis cache read once role-module-actions cache is implemented
 var _pageActions = <?php echo json_encode($RoleModuleActions ?? (object)[]); ?>;
+
+/* ── Responsive card layout helpers (Customers page only) ───────────────── */
+(function () {
+    'use strict';
+    var $page = $('.customers-page');
+    var $filterRow = $page.find('.apex-filter-row');
+
+    /* Move the New Customer / New Group CTA into the page header (design topbar) */
+    var $hdrRight = $page.find('.apex-page-header-right');
+    var $createBtns = $('#btnCreateCustomerHeader, #btnNewGroup');
+    if ($hdrRight.length && $createBtns.length) {
+        $hdrRight.prepend($createBtns);
+    }
+
+    /* Group filter chips into a single horizontally scrollable row on mobile */
+    if ($filterRow.length && !$filterRow.find('.cust-chip-scroll').length) {
+        var $chips = $filterRow.children('.apex-filter-btn').filter(function () {
+            var $b = $(this);
+            var id = $b.attr('id') || '';
+            if (id === 'btnSyncCustomersCache' || id === 'btnSyncCustomerGroupsCache' || $b.hasClass('PageRefresh')) {
+                return false;
+            }
+            return $.trim($b.text()).length > 0;
+        });
+        if ($chips.length) {
+            $chips.wrapAll('<div class="cust-chip-scroll"></div>');
+        }
+    }
+
+    /* Keep the card list "Showing X–Y of Z" header in sync with pagination */
+    if (typeof window.generateCustomersPagination === 'function') {
+        var _custBasePagination = window.generateCustomersPagination;
+        window.generateCustomersPagination = function (totalCount, pageNo, rowLimit) {
+            var html = _custBasePagination.apply(this, arguments);
+            var t = parseInt(totalCount, 10) || 0;
+            var p = parseInt(pageNo, 10) || 1;
+            var l = parseInt(rowLimit, 10) || 10;
+            var start = t ? ((p - 1) * l) + 1 : 0;
+            var end = Math.min(p * l, t);
+            $('#custListShowing').text(start + '–' + end);
+            $('#custListTotal').text(t);
+            return html;
+        };
+    }
+
+    /* Sort button for the mobile/tablet card view */
+    $(document).on('click', '#custCardSortBtn', function () {
+        var $tbody = $('#CustomersTable tbody');
+        var $rows = $tbody.children('tr').not('.r2k-empty-row').get();
+        if (!$rows.length) return;
+        var asc = $(this).data('asc') !== true;
+        $(this).data('asc', asc);
+        $rows.sort(function (a, b) {
+            var na = $.trim($(a).find('.r2k-profile-link').text()).toLowerCase();
+            var nb = $.trim($(b).find('.r2k-profile-link').text()).toLowerCase();
+            return asc ? na.localeCompare(nb) : nb.localeCompare(na);
+        });
+        $.each($rows, function (_, row) { $tbody.append(row); });
+    });
+})();
 
 $(function () {
     'use strict';
@@ -780,6 +885,7 @@ $(function () {
 
         PageNo = 1;
         getCustomersDetails(PageNo, RowLimit, Filter);
+        _syncCustClearBtn();
     });
 
     // ── All tab click (also exits groups mode) ──
@@ -1084,6 +1190,7 @@ $(function () {
             if (state.Tags && state.Tags.length) Filter.Tags = state.Tags;
             else delete Filter.Tags;
             PageNo = 1; getCustomersDetails(PageNo, RowLimit, Filter);
+            _syncCustClearBtn();
         }
     });
 
@@ -1098,6 +1205,7 @@ $(function () {
             if (state.CustomerTypeUIDs && state.CustomerTypeUIDs.length) Filter.CustomerTypeUIDs = state.CustomerTypeUIDs;
             else delete Filter.CustomerTypeUIDs;
             PageNo = 1; getCustomersDetails(PageNo, RowLimit, Filter);
+            _syncCustClearBtn();
         }
     });
 
@@ -1151,6 +1259,7 @@ $(function () {
                 else delete Filter.UpdatedByUIDs;
                 PageNo = 1;
                 getCustomersDetails(PageNo, RowLimit, Filter);
+                _syncCustClearBtn();
             }
         });
     }
@@ -1168,6 +1277,7 @@ $(function () {
                 Filter['IsActive'] = parseInt(state.IsActive[0], 10);
             }
             PageNo = 1; getCustomersDetails(PageNo, RowLimit, Filter);
+            _syncCustClearBtn();
         }
     });
 
@@ -2229,6 +2339,84 @@ $(function () {
         $('#cpTabContent .cp-tab-pane').empty();
     });
 
+    /* ── Customer Profile Modal — mobile tab switcher (MTS-style) ─────────── */
+    (function () {
+        var $cpMts = null;
+
+        /**
+         * Build the "Viewing" dropdown and inject it before #cpTabNav.
+         * @returns {void}
+         */
+        function _buildCpMts() {
+            if ($cpMts) return;
+
+            var tabs = [];
+            $('#cpTabNav .cp-tab-link').each(function (idx) {
+                var $el = $(this);
+                var $clone = $el.clone();
+                $clone.find('i').remove();
+                tabs.push({ idx: idx, $el: $el, tab: $el.data('tab'), name: $clone.text().trim() });
+            });
+            if (!tabs.length) return;
+
+            var activeIdx = 0;
+            $.each(tabs, function (i, t) { if (t.$el.hasClass('active')) activeIdx = i; });
+
+            var optHtml = $.map(tabs, function (t) {
+                return '<option value="' + t.tab + '"' + (t.idx === activeIdx ? ' selected' : '') + '>' + t.name + '</option>';
+            }).join('');
+
+            $cpMts = $(
+                '<div class="cp-mts-wrap">' +
+                    '<div class="cp-mts-inner">' +
+                        '<div class="cp-mts-left">' +
+                            '<span class="cp-mts-label">Viewing</span>' +
+                            '<span class="cp-mts-name">' + tabs[activeIdx].name + '</span>' +
+                        '</div>' +
+                        '<i class="ph ph-caret-down cp-mts-caret"></i>' +
+                        '<select class="cp-mts-select" aria-label="Switch tab">' + optHtml + '</select>' +
+                    '</div>' +
+                '</div>'
+            );
+
+            $cpMts.find('.cp-mts-select').on('change', function () {
+                var tab = $(this).val();
+                $('#cpTabNav .cp-tab-link[data-tab="' + tab + '"]').trigger('click');
+            });
+
+            $.each(tabs, function (i, t) {
+                t.$el.on('click.cpmts', function () {
+                    if ($cpMts) {
+                        $cpMts.find('.cp-mts-name').text(t.name);
+                        $cpMts.find('.cp-mts-select').val(t.tab);
+                    }
+                });
+            });
+
+            $('#cpTabNav').before($cpMts);
+        }
+
+        /**
+         * Remove the mobile switcher and unbind events.
+         * @returns {void}
+         */
+        function _destroyCpMts() {
+            if ($cpMts) {
+                $cpMts.remove();
+                $cpMts = null;
+                $('#cpTabNav .cp-tab-link').off('click.cpmts');
+            }
+        }
+
+        $('#customerProfileModal')
+            .on('show.bs.modal', function () {
+                if ($(window).width() <= 767) _buildCpMts();
+            })
+            .on('hidden.bs.modal', function () {
+                _destroyCpMts();
+            });
+    }());
+
     // ── Statement tab helpers ───────────────────────────────────────────────
     /**
      * Fetches org info from Upstash org-info key (cached after first call).
@@ -2423,6 +2611,184 @@ $(function () {
             }).observe(_custTbody, { childList: true });
         }
     }
+
+    // ── Mobile: filter offcanvas ──────────────────────────────────────────────
+    var _custMobileCanvas = null;
+    $(document).on('click', '#custMobileFilterBtn', function () {
+        if (!_custMobileCanvas) {
+            var el = document.getElementById('custMobileFilterCanvas');
+            if (el) _custMobileCanvas = new bootstrap.Offcanvas(el);
+        }
+        if (_custMobileCanvas) _custMobileCanvas.show();
+    });
+
+    /* ── Clear all filters button ───────────────────────────────────────────
+       Shown on mobile when any filter is active. Checks the Filter object for
+       any active filter key (excludes SearchAllData which is the search box).
+    ─────────────────────────────────────────────────────────────────────── */
+    var _custFilterKeys = ['Tags', 'CustomerTypeUIDs', 'IsActive', 'UpdatedByUIDs', 'BalanceType', 'GroupType', 'GroupCustomerUID'];
+
+    /** @returns {void} */
+    function _syncCustClearBtn() {
+        var hasFilters = _custFilterKeys.some(function (k) { return Filter[k] !== undefined; });
+        if (hasFilters) {
+            $('#custClearFiltersBtn').removeClass('d-none');
+            $('.apex-filter-row').addClass('has-active-filters');
+        } else {
+            $('#custClearFiltersBtn').addClass('d-none');
+            $('.apex-filter-row').removeClass('has-active-filters');
+        }
+    }
+
+    $(document).on('click', '#custClearFiltersBtn', function () {
+        custTagFilter.reset();
+        custTypeFilter.reset();
+        custStatusFilter.reset();
+        if (CustShowUserFilter && typeof custUserFilter !== 'undefined') custUserFilter.reset();
+        if (typeof GrpTypeFilter !== 'undefined') GrpTypeFilter.reset();
+        if (typeof GrpCustomerFilter !== 'undefined') GrpCustomerFilter.reset();
+        _custFilterKeys.forEach(function (k) { delete Filter[k]; });
+        _syncCustClearBtn();
+        PageNo = 1;
+        getCustomersDetails(PageNo, RowLimit, Filter);
+    });
+
+    /* ── Mobile filter sheet ────────────────────────────────────────────────
+       When a filter button is tapped in the offcanvas, the col_filter box is
+       physically moved into a branded bottom sheet that slides up from the
+       bottom. All existing col_filter JS bindings work without change because
+       we operate on the same DOM element. On close the box is restored to its
+       original DOM position (hidden). Desktop is completely unaffected.
+    ─────────────────────────────────────────────────────────────────────── */
+
+    var _mfsSheet     = null;   // current .cust-mobile-filter-sheet element
+    var _mfsBox       = null;   // the trans-col-filterbox we moved into the sheet
+    var _mfsBoxParent = null;   // where to restore the box on close
+    var _mfsTrigger   = null;   // the desktop trigger button (for lazy loaders)
+
+    /**
+     * @param {jQuery} $filterBox - the hidden .trans-col-filterbox element
+     * @param {jQuery} $triggerBtn - the hidden desktop trigger <a> element
+     * @returns {void}
+     */
+    function _custShowFilterSheet($filterBox, $triggerBtn) {
+        if (_mfsSheet) return; // already open
+
+        _mfsBox       = $filterBox;
+        _mfsBoxParent = $filterBox.parent();
+        _mfsTrigger   = $triggerBtn;
+
+        if (_custMobileCanvas) {
+            /* Close offcanvas first; show sheet once it has fully hidden */
+            $('#custMobileFilterCanvas').one('hidden.bs.offcanvas', function () {
+                _custDoShowFilterSheet();
+            });
+            _custMobileCanvas.hide();
+        } else {
+            _custDoShowFilterSheet();
+        }
+    }
+
+    /** @returns {void} */
+    function _custDoShowFilterSheet() {
+        var $filterBox  = _mfsBox;
+        var $triggerBtn = _mfsTrigger;
+
+        /* Trigger the real desktop button — fires lazy loaders + col_filter._toggle()
+           which sets the box to display:flex with inline top/left positioning */
+        $triggerBtn.trigger('click');
+
+        /* Clear the inline position col_filter just wrote; keep display:flex */
+        $filterBox.css({ position: '', top: '', left: '', right: '', display: 'flex' });
+
+        /* Build sheet and backdrop */
+        $('<div id="custFilterBackdrop"></div>').appendTo('body');
+        var $sheet = $('<div class="cust-mobile-filter-sheet"></div>').appendTo('body');
+        _mfsSheet = $sheet;
+
+        /* Move the filter box into the sheet — all jQuery .on() bindings stay */
+        $filterBox.detach().appendTo($sheet);
+
+        /* Direct search handler — delegated input event on col_filter's _$box may not
+           fire reliably after the box is physically moved to a new DOM location. */
+        $filterBox.find('.tcf-search-input').on('input.mfsheet', function () {
+            var q = $(this).val().trim().toLowerCase();
+            $(this).siblings('.catg-search-clear').toggle(q.length > 0);
+            $filterBox.find('.catg-list-item').each(function () {
+                var text = $(this).find('span').text().toLowerCase();
+                $(this).css('display', (q === '' || text.indexOf(q) !== -1) ? '' : 'none');
+            });
+        });
+
+        /* Prevent col_filter's document outside-click from firing for in-sheet clicks */
+        $sheet.on('click', function (e) {
+            e.stopPropagation();
+            /* Close sheet after col_filter's own Apply/Reset/Close handler runs */
+            if ($(e.target).closest('.tcf-apply-btn, .tcf-reset-btn, .tcf-close-btn').length) {
+                setTimeout(function () { _custCloseFilterSheet(); }, 20);
+            }
+        });
+
+        /* Backdrop tap closes sheet */
+        $('#custFilterBackdrop').on('click', function (e) {
+            e.stopPropagation();
+            $filterBox.hide();  // tell col_filter the box is closed
+            _custCloseFilterSheet();
+        });
+
+        /* ESC closes sheet (col_filter's ESC also fires; both are harmless) */
+        $(document).on('keydown.mfsheet', function (e) {
+            if (e.key === 'Escape') {
+                $filterBox.hide();
+                _custCloseFilterSheet();
+            }
+        });
+    }
+
+    /** @returns {void} */
+    function _custCloseFilterSheet() {
+        $(document).off('keydown.mfsheet');
+        if (_mfsBox) { _mfsBox.find('.tcf-search-input').off('.mfsheet'); }
+        if (_mfsBox && _mfsBoxParent) {
+            _mfsBox.detach().appendTo(_mfsBoxParent).hide();
+        }
+        if (_mfsSheet) { _mfsSheet.remove(); }
+        $('#custFilterBackdrop').remove();
+        _mfsSheet = _mfsBox = _mfsBoxParent = _mfsTrigger = null;
+    }
+
+    $(document).on('click', '#custMobileTagFilter',     function () { _custShowFilterSheet($('#custTagFilterBox'),      $('#custTagFilterBtn')); });
+    $(document).on('click', '#custMobileTypeFilter',    function () { _custShowFilterSheet($('#custTypeFilterBox'),     $('#custTypeFilterBtn')); });
+    $(document).on('click', '#custMobileStatusFilter',  function () { _custShowFilterSheet($('#custStatusFilterBox'),   $('#custStatusFilterBtn')); });
+    $(document).on('click', '#custMobileUserFilter',    function () { _custShowFilterSheet($('#custUserFilterBox'),     $('#custUserFilterBtn')); });
+    $(document).on('click', '#custMobileGrpTypeFilter', function () { _custShowFilterSheet($('#grpTypeFilterBox'),      $('#grpTypeFilterBtn')); });
+    $(document).on('click', '#custMobileGrpCustFilter', function () { _custShowFilterSheet($('#grpCustomerFilterBox'),  $('#grpCustomerFilterBtn')); });
+
+    /* On mobile: inject an Edit item at the top of each row's three-dot dropdown,
+       since the standalone edit button is hidden on mobile. */
+    if ($(window).width() <= 767) {
+        $(document).on('show.bs.dropdown', '#CustomersTable .dropdown, #GroupsTable .dropdown', function () {
+            var $menu = $(this).find('.dropdown-menu');
+            if ($menu.find('.cust-mobile-edit-li').length) return;
+            var $editBtn = $(this).closest('td').find('.cust-edit-btn, .grp-edit-btn').first();
+            if (!$editBtn.length) return;
+            var uid = $editBtn.data('uid');
+            var cls = $editBtn.hasClass('grp-edit-btn') ? 'grp-edit-btn' : 'cust-edit-btn';
+            $('<li class="cust-mobile-edit-li"><button class="dropdown-item ' + cls + '" data-uid="' + uid + '"><i class="ph ph-note-pencil me-2 text-warning"></i>Edit</button></li><li><hr class="dropdown-divider my-1"></li>')
+                .prependTo($menu);
+        });
+    }
+
+    /* On mobile, place the MTS tab-switcher row ABOVE the search bar.
+       setTimeout(0) ensures MTS has already injected .mts-wrap (it registers
+       its own $(document).ready after this script). */
+    setTimeout(function () {
+        if ($(window).width() <= 767) {
+            var $mts = $('.mts-wrap');
+            var $fr  = $('.customers-page .apex-filter-row');
+            if ($mts.length && $fr.length) { $mts.insertBefore($fr); }
+        }
+    }, 0);
 
 });
 </script>

@@ -19,7 +19,12 @@ function _loadTransCostCenters() {
         list.forEach(function (cc) {
             $sel.append(new Option(cc.Name, cc.CostCenterUID));
         });
-        if (cur) $sel.val(cur);
+        if (cur) {
+            $sel.val(cur);
+        } else {
+            var def = list.find(function (cc) { return parseInt(cc.IsDefault || 0, 10) === 1; });
+            if (def) $sel.val(def.CostCenterUID);
+        }
     };
     var _ajax = function () {
         $.ajax({
@@ -40,6 +45,7 @@ function _loadTransCostCenters() {
 }
 
 var _cfg = window._transFormData || {};
+const EnableCostCenter = !!_cfg.enableCostCenter;
 
 // ── Purchase-price update helpers ─────────────────────────────────────────────
 
@@ -246,7 +252,7 @@ $(function () {
 
     _isPopulating = false;
 
-    _loadTransCostCenters();
+    if (EnableCostCenter) _loadTransCostCenters();
 
     var _formId = _cfg.formId || 'purchForm';
     var $form   = $('#' + _formId);

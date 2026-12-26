@@ -78,7 +78,8 @@ $ReadHostName  = getenv('READ_DB_HOSTNAME');
 $WriteHostName = getenv('WRITE_DB_HOSTNAME');
 $UserName      = getenv('DB_USERNAME');
 $Password      = getenv('DB_PASSWORD');
-$Port          = getenv('DB_PORT');
+$IsTiDBCloud   = stripos($ReadHostName . ' ' . $WriteHostName, 'tidbcloud.com') !== FALSE;
+$Port          = $IsTiDBCloud ? 4000 : (int) (getenv('DB_PORT') ?: 3306);
 
 /*
 | -------------------------------------------------------------------

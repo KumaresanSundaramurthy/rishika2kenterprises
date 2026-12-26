@@ -84,6 +84,24 @@ $SSLConfig = [
     'ssl_verify' => TRUE
 ];
 
+error_log('[DB DEBUG] Environment: ' . ENVIRONMENT);
+
+error_log('[DB DEBUG] PHP Version: ' . PHP_VERSION);
+
+error_log('[DB DEBUG] MySQL Client: ' .
+    mysqli_get_client_info());
+
+error_log('[DB DEBUG] SSL Enabled: ' .
+    ($DBSSLEnabled ? 'YES' : 'NO'));
+
+error_log('[DB DEBUG] CA Path: ' .
+    ($SSLConfig['ssl_ca'] ?? 'Not configured'));
+
+error_log('[DB DEBUG] CA Readable: ' .
+    (is_readable($SSLConfig['ssl_ca'] ?? '') ? 'YES' : 'NO'));
+
+error_log('[DB DEBUG] DB Port: ' . $Port);
+
 // $HostName = "host.docker.internal";
 // $UserName = "kumaresan";
 // $Password = "Kumaresan@123";

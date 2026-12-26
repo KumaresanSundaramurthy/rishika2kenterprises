@@ -40,6 +40,14 @@ RUN printf "upload_max_filesize = 50M\npost_max_size = 50M\n" > /usr/local/etc/p
 # Permissions
 RUN chown -R www-data:www-data /var/www/html
 
+# Enable PHP error logging
+RUN printf "log_errors = On\ndisplay_errors = Off\nerror_reporting = E_ALL\nerror_log = /proc/self/fd/2\n" \
+    > /usr/local/etc/php/conf.d/error-logging.ini
+
+# Forward PHP-FPM worker errors to container logs
+RUN printf "[www]\ncatch_workers_output = yes\ndecorate_workers_output = no\n" \
+    > /usr/local/etc/php-fpm.d/zz-error-logging.conf
+
 # Expose port 10000 for Render
 EXPOSE 10000
 

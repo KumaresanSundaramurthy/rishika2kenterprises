@@ -5,8 +5,10 @@
 $_htmlLang  = (isset($JwtData) && !empty($JwtData->User->UILanguage)) ? $JwtData->User->UILanguage : 'en';
 $_rtlLangs  = ['ar', 'he', 'fa', 'ur'];
 $_htmlDir   = in_array($_htmlLang, $_rtlLangs) ? 'rtl' : 'ltr';
+$_mobileTheme = isset($JwtData) ? ($JwtData->GenSettings->MobileTheme ?? 'classic') : 'classic';
+if (!in_array($_mobileTheme, ['classic', 'ocean', 'violet', 'sunset'], true)) { $_mobileTheme = 'classic'; }
 ?>
-<html lang="<?php echo $_htmlLang; ?>" dir="<?php echo $_htmlDir; ?>" class="layout-menu-fixed layout-compact" data-layout="vertical" data-topbar="dark" data-sidebar-size="lg" data-sidebar="light" data-sidebar-image="none" data-preloader="disable" data-skin="default" data-assets-path="/assets/" data-template="vertical-menu-template" data-bs-theme="light">
+<html lang="<?php echo $_htmlLang; ?>" dir="<?php echo $_htmlDir; ?>" class="layout-menu-fixed layout-compact" data-layout="vertical" data-topbar="dark" data-sidebar-size="lg" data-sidebar="light" data-sidebar-image="none" data-preloader="disable" data-skin="default" data-assets-path="/assets/" data-template="vertical-menu-template" data-bs-theme="light" data-mobile-theme="<?php echo htmlspecialchars($_mobileTheme, ENT_QUOTES, 'UTF-8'); ?>">
 
 <head>
 
@@ -31,7 +33,13 @@ unset($_tk, $_env, $_envFlag);
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23696cff'/><text x='16' y='22.5' font-family='system-ui' font-size='17' font-weight='800' text-anchor='middle' fill='%23fff'>R</text></svg>" type="image/svg+xml">
     <link rel="icon" href="/images/logo/favicon_io/favicon.ico?v=2" type="image/x-icon">
     <link rel="apple-touch-icon" href="/images/logo/favicon_io/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#696cff">
+    <meta name="theme-color" media="(max-width: 767px)" content="#009b68">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="R2K ERP">
+    <script defer src="/assets/js/pwa-register.js"></script>
 
     <!-- Fonts -->
     <link rel="stylesheet" href="<?php echo _assetV('/assets/vendor/fonts/public-sans/public-sans.css'); ?>" />
@@ -62,6 +70,7 @@ unset($_tk, $_env, $_envFlag);
 
     <!-- Apex Theme (versioned) -->
     <link rel="stylesheet" href="<?php echo _assetV('/css/apex-theme.css'); ?>">
+    <link rel="stylesheet" href="<?php echo _assetV('/assets/css/mobile-themes.css'); ?>">
 
     <!-- Page CSS -->
 

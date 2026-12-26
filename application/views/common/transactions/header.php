@@ -1,5 +1,10 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?><!doctype html>
-<html lang="en" class="layout-compact layout-menu-fixed" data-layout="horizontal" data-topbar="dark" data-sidebar-size="lg" data-sidebar="light" data-sidebar-image="none" data-preloader="disable" dir="ltr" data-skin="default" data-assets-path="/assets/" data-template="vertical-menu-template" data-bs-theme="light">
+<?php
+defined('BASEPATH') or exit('No direct script access allowed');
+$_mobileTheme = isset($JwtData) ? ($JwtData->GenSettings->MobileTheme ?? 'classic') : 'classic';
+if (!in_array($_mobileTheme, ['classic', 'ocean', 'violet', 'sunset'], true)) { $_mobileTheme = 'classic'; }
+?>
+<!doctype html>
+<html lang="en" class="layout-compact layout-menu-fixed" data-layout="horizontal" data-topbar="dark" data-sidebar-size="lg" data-sidebar="light" data-sidebar-image="none" data-preloader="disable" dir="ltr" data-skin="default" data-assets-path="/assets/" data-template="vertical-menu-template" data-bs-theme="light" data-mobile-theme="<?php echo htmlspecialchars($_mobileTheme, ENT_QUOTES, 'UTF-8'); ?>">
 <head>
 
     <meta charset="utf-8">
@@ -53,6 +58,7 @@
 
     <!-- Apex Theme (versioned) -->
     <link rel="stylesheet" href="<?php echo _assetV('/css/apex-theme.css'); ?>">
+    <link rel="stylesheet" href="<?php echo _assetV('/assets/css/mobile-themes.css'); ?>">
 
     <!-- Helpers -->
     <script src="/assets/vendor/js/helpers.js"></script>

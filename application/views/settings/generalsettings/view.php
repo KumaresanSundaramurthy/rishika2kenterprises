@@ -4,6 +4,8 @@ $_initTopTab    = $InitTopTab    ?? 'general';
 $_initSubPaneId = $InitSubPaneId ?? 'tab-general';
 $_isGeneral     = $_initTopTab === 'general';
 $_isTxn         = $_initTopTab === 'transaction';
+$gsMobileTheme  = $GenSettings->MobileTheme ?? 'classic';
+if (!in_array($gsMobileTheme, ['classic', 'ocean', 'violet', 'sunset'], true)) { $gsMobileTheme = 'classic'; }
 ?>
 
 <?php $this->load->view('common/header'); ?>
@@ -79,6 +81,13 @@ $_isTxn         = $_initTopTab === 'transaction';
                                                 role="tab" aria-controls="tab-product" aria-selected="<?php echo $_initSubPaneId === 'tab-product' ? 'true' : 'false'; ?>"
                                                 href="javascript:void(0);">
                                                 <i class="ph ph-cube me-2"></i>Product
+                                            </a>
+
+                                            <a class="nav-link gs-tab-link gs-mobile-appearance-link<?php echo $_initSubPaneId === 'tab-appearance' ? ' active' : ''; ?> px-4 py-3" id="tab-appearance-tab"
+                                                data-bs-toggle="pill" data-bs-target="#tab-appearance"
+                                                role="tab" aria-controls="tab-appearance" aria-selected="<?php echo $_initSubPaneId === 'tab-appearance' ? 'true' : 'false'; ?>"
+                                                href="javascript:void(0);">
+                                                <i class="ph ph-palette me-2"></i>Appearance
                                             </a>
 
                                         </div>
@@ -588,6 +597,48 @@ $_isTxn         = $_initTopTab === 'transaction';
 
                                             </div>
                                             <!-- / Sub-Tab 4: Product Settings -->
+
+                                            <div class="tab-pane fade<?php echo $_initSubPaneId === 'tab-appearance' ? ' show active' : ''; ?>" id="tab-appearance" role="tabpanel" aria-labelledby="tab-appearance-tab">
+                                                <div class="mobile-appearance-panel">
+                                                    <div class="d-flex align-items-start justify-content-between gap-3 mb-4">
+                                                        <div>
+                                                            <h5 class="mb-1">Mobile appearance</h5>
+                                                            <p class="text-muted mb-0 small">Choose the color style used across the app on phones. Your preview updates immediately; save to keep it for your organisation.</p>
+                                                        </div>
+                                                        <button type="button" class="btn btn-primary flex-shrink-0" id="btnSaveMobileAppearance">
+                                                            <span class="spinner-border spinner-border-sm me-1 d-none" id="mobileAppearanceSpinner"></span>
+                                                            Save
+                                                        </button>
+                                                    </div>
+
+                                                    <div class="mobile-theme-grid" role="radiogroup" aria-label="Mobile appearance theme">
+                                                        <?php
+                                                        $mobileThemeOptions = [
+                                                            'classic' => ['Classic', 'Warm cream and forest green', '#1F3D2B', '#F7F5F1'],
+                                                            'ocean'   => ['Ocean', 'Calm blue and light mist', '#176B87', '#F2F8FA'],
+                                                            'violet'  => ['Violet', 'Soft lavender and plum', '#6650A4', '#F7F5FB'],
+                                                            'sunset'  => ['Sunset', 'Warm terracotta and sand', '#A84F3B', '#FBF6F2'],
+                                                        ];
+                                                        foreach ($mobileThemeOptions as $themeKey => $themeOption):
+                                                        ?>
+                                                        <button type="button"
+                                                                class="mobile-theme-choice<?php echo $gsMobileTheme === $themeKey ? ' is-selected' : ''; ?>"
+                                                                data-mobile-theme-choice="<?php echo $themeKey; ?>"
+                                                                role="radio"
+                                                                aria-checked="<?php echo $gsMobileTheme === $themeKey ? 'true' : 'false'; ?>">
+                                                            <span class="mobile-theme-preview" style="--preview-accent:<?php echo $themeOption[2]; ?>;--preview-bg:<?php echo $themeOption[3]; ?>">
+                                                                <span class="mobile-theme-preview-top"></span>
+                                                                <span class="mobile-theme-preview-card"><i></i><i></i><b></b></span>
+                                                            </span>
+                                                            <span class="mobile-theme-choice-title"><?php echo htmlspecialchars($themeOption[0], ENT_QUOTES, 'UTF-8'); ?></span>
+                                                            <span class="mobile-theme-choice-sub"><?php echo htmlspecialchars($themeOption[1], ENT_QUOTES, 'UTF-8'); ?></span>
+                                                        </button>
+                                                        <?php endforeach; ?>
+                                                    </div>
+                                                    <div class="mobile-appearance-note"><i class="ph ph-device-mobile me-1"></i> This appearance setting is applied only at mobile widths. Desktop colors stay unchanged.</div>
+                                                </div>
+                                            </div>
+                                            <!-- / Mobile Appearance -->
 
                                         </div>
                                     </div>
@@ -1469,6 +1520,73 @@ var CsrfToken = '<?php echo $this->security->get_csrf_hash(); ?>';
 
 $(document).ready(function () {
     'use strict';
+
+    var savedMobileTheme = <?php echo json_encode($gsMobileTheme); ?>;
+    var selectedMobileTheme = savedMobileTheme;
+    function setMobileThemePreview(theme) {
+        var allowed = ['classic', 'ocean', 'violet', 'sunset'];
+        if (allowed.indexOf(theme) === -1) theme = 'classic';
+        selectedMobileTheme = theme;
+        document.documentElement.setAttribute('data-mobile-theme', theme);
+        $('.mobile-theme-choice').each(function () {
+            var selected = $(this).data('mobile-theme-choice') === theme;
+            $(this).toggleClass('is-selected', selected).attr('aria-checked', selected ? 'true' : 'false');
+        });
+    }
+
+    $('.mobile-theme-choice').on('click', function () {
+        setMobileThemePreview($(this).data('mobile-theme-choice'));
+    });
+
+    var appearanceMobileQuery = window.matchMedia('(max-width: 767.98px)');
+    function keepAppearanceTabMobileOnly() {
+        if (!appearanceMobileQuery.matches && $('#tab-appearance-tab').hasClass('active')) {
+            bootstrap.Tab.getOrCreateInstance(document.getElementById('tab-general-tab')).show();
+        }
+    }
+    if (appearanceMobileQuery.addEventListener) {
+        appearanceMobileQuery.addEventListener('change', keepAppearanceTabMobileOnly);
+    } else if (appearanceMobileQuery.addListener) {
+        appearanceMobileQuery.addListener(keepAppearanceTabMobileOnly);
+    }
+    keepAppearanceTabMobileOnly();
+
+    $('#btnSaveMobileAppearance').on('click', function () {
+        var $btn = $(this);
+        var $spinner = $('#mobileAppearanceSpinner');
+        $btn.prop('disabled', true);
+        $spinner.removeClass('d-none');
+        ajaxLoading(1);
+
+        $.ajax({
+            url: global_services_url + 'api/settings/updateMobileAppearance',
+            method: 'POST',
+            headers: { Authorization: 'Bearer ' + JwtToken },
+            data: {
+                MobileTheme: selectedMobileTheme,
+                orgId: parseInt(JwtData.Org.OrgUID, 10),
+                userId: parseInt(JwtData.User.UserUID, 10)
+            },
+            success: function (resp) {
+                if (resp.Error) {
+                    showToastNotification(resp.Message || 'Unable to save mobile appearance.', 'error');
+                    return;
+                }
+                savedMobileTheme = selectedMobileTheme;
+                if (!JwtData.GenSettings) JwtData.GenSettings = {};
+                JwtData.GenSettings.MobileTheme = selectedMobileTheme;
+                showToastNotification(resp.Message || 'Mobile appearance saved successfully.', 'success');
+            },
+            error: function () {
+                showToastNotification('Request failed. Please try again.', 'error');
+            },
+            complete: function () {
+                $btn.prop('disabled', false);
+                $spinner.addClass('d-none');
+                ajaxLoading(0);
+            }
+        });
+    });
 
     $('#btnSaveGeneralSettings').on('click', function () {
         var $btn     = $(this);

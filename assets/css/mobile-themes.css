@@ -1,0 +1,393 @@
+/* Organization-selected mobile palettes. Desktop styling remains unchanged. */
+html[data-mobile-theme="classic"] {
+    --mobile-accent: #1F3D2B;
+    --mobile-accent-hover: #2D5A3F;
+    --mobile-accent-soft: #E5EFE8;
+    --mobile-accent-rgb: 31, 61, 43;
+    --mobile-page-bg: #F7F5F1;
+    --mobile-surface: #FFFDFC;
+    --mobile-surface-soft: #F2EEE8;
+    --mobile-ink: #121A17;
+    --mobile-ink-soft: #3B4743;
+    --mobile-ink-muted: #66736E;
+    --mobile-line: #E6E1D8;
+    --mobile-line-strong: #D6CFC2;
+}
+
+html[data-mobile-theme="ocean"] {
+    --mobile-accent: #176B87;
+    --mobile-accent-hover: #11566E;
+    --mobile-accent-soft: #E3F2F7;
+    --mobile-accent-rgb: 23, 107, 135;
+    --mobile-page-bg: #F2F8FA;
+    --mobile-surface: #FFFFFF;
+    --mobile-surface-soft: #EAF3F6;
+    --mobile-ink: #14262D;
+    --mobile-ink-soft: #36525D;
+    --mobile-ink-muted: #657E87;
+    --mobile-line: #DCE8EC;
+    --mobile-line-strong: #C4D9E0;
+}
+
+html[data-mobile-theme="violet"] {
+    --mobile-accent: #6650A4;
+    --mobile-accent-hover: #523D8C;
+    --mobile-accent-soft: #EEEAF8;
+    --mobile-accent-rgb: 102, 80, 164;
+    --mobile-page-bg: #F7F5FB;
+    --mobile-surface: #FFFFFF;
+    --mobile-surface-soft: #F0EDF7;
+    --mobile-ink: #211B31;
+    --mobile-ink-soft: #49415D;
+    --mobile-ink-muted: #777087;
+    --mobile-line: #E5E0EF;
+    --mobile-line-strong: #D2C9E4;
+}
+
+html[data-mobile-theme="sunset"] {
+    --mobile-accent: #A84F3B;
+    --mobile-accent-hover: #8F3E2D;
+    --mobile-accent-soft: #F8EAE5;
+    --mobile-accent-rgb: 168, 79, 59;
+    --mobile-page-bg: #FBF6F2;
+    --mobile-surface: #FFFEFC;
+    --mobile-surface-soft: #F7EEE8;
+    --mobile-ink: #2C1D19;
+    --mobile-ink-soft: #5B4038;
+    --mobile-ink-muted: #816D65;
+    --mobile-line: #EDE0D8;
+    --mobile-line-strong: #DCC8BD;
+}
+
+@media (max-width: 767.98px) {
+    html[data-mobile-theme] {
+        --bs-primary: var(--mobile-accent);
+        --bs-primary-rgb: var(--mobile-accent-rgb);
+        --cust-green: var(--mobile-accent);
+        --cust-green-hover: var(--mobile-accent-hover);
+        --cust-sage: var(--mobile-accent);
+        --cust-accent-soft: var(--mobile-accent-soft);
+        --cust-accent-soft-strong: var(--mobile-accent-soft);
+        --cust-accent-line: var(--mobile-line-strong);
+        --cust-accent-rgb: var(--mobile-accent-rgb);
+    }
+
+    html[data-mobile-theme] .customers-page {
+        --cust-bg: var(--mobile-page-bg);
+        --cust-bg-warm: var(--mobile-surface-soft);
+        --cust-ink: var(--mobile-ink);
+        --cust-ink-soft: var(--mobile-ink-soft);
+        --cust-ink-muted: var(--mobile-ink-muted);
+        --cust-line: var(--mobile-line);
+        --cust-line-strong: var(--mobile-line-strong);
+        --cust-white: var(--mobile-surface);
+        --cust-green: var(--mobile-accent);
+        --cust-green-hover: var(--mobile-accent-hover);
+        --cust-sage: var(--mobile-accent);
+        --cust-accent-soft: var(--mobile-accent-soft);
+        --cust-accent-soft-strong: var(--mobile-accent-soft);
+        --cust-accent-line: var(--mobile-line-strong);
+        --cust-accent-rgb: var(--mobile-accent-rgb);
+        --cust-shadow: 0 10px 30px rgba(var(--mobile-accent-rgb), .06);
+    }
+
+    html[data-mobile-theme] .apex-vend-page {
+        --vend-bg: var(--mobile-page-bg);
+        --vend-ink: var(--mobile-ink);
+        --vend-ink-soft: var(--mobile-ink-soft);
+        --vend-ink-muted: var(--mobile-ink-muted);
+        --vend-line: var(--mobile-line);
+        --vend-line-strong: var(--mobile-line-strong);
+        --vend-white: var(--mobile-surface);
+        --vend-green: var(--mobile-accent);
+        --vend-shadow: 0 10px 30px rgba(var(--mobile-accent-rgb), .06);
+    }
+
+    body,
+    .layout-page,
+    .content-wrapper.apex-content {
+        background-color: var(--mobile-page-bg) !important;
+        color: var(--mobile-ink);
+    }
+
+    .apex-page-header,
+    .apex-filter-row,
+    .mts-wrap,
+    .mts-row,
+    .mts-inner {
+        background-color: var(--mobile-surface) !important;
+        border-color: var(--mobile-line) !important;
+    }
+
+    .card,
+    .apex-main-card,
+    .modal-content,
+    .offcanvas {
+        border-color: var(--mobile-line) !important;
+    }
+
+    .card,
+    .modal-content,
+    .offcanvas {
+        background-color: var(--mobile-surface);
+        color: var(--mobile-ink);
+    }
+
+    .form-control,
+    .form-select,
+    .input-group-text {
+        border-color: var(--mobile-line-strong);
+        background-color: var(--mobile-surface);
+        color: var(--mobile-ink);
+    }
+
+    .btn-primary,
+    .btn-primary:hover,
+    .btn-primary:focus-visible,
+    .btn-primary:active {
+        border-color: var(--mobile-accent) !important;
+        background-color: var(--mobile-accent) !important;
+        color: #fff !important;
+    }
+
+    /* The shared mobile tab switcher builds its own CTA, so it does not inherit
+       the page header's .btn-primary styles. Keep it tied to the saved palette. */
+    html[data-mobile-theme] .customers-page .mts-add-btn,
+    html[data-mobile-theme] .customers-page .mts-add-btn:hover,
+    html[data-mobile-theme] .customers-page .mts-add-btn:focus,
+    html[data-mobile-theme] .customers-page .mts-add-btn:focus-visible,
+    html[data-mobile-theme] .customers-page .mts-add-btn:active,
+    html[data-mobile-theme] .apex-vend-page .mts-add-btn,
+    html[data-mobile-theme] .apex-vend-page .mts-add-btn:hover,
+    html[data-mobile-theme] .apex-vend-page .mts-add-btn:focus,
+    html[data-mobile-theme] .apex-vend-page .mts-add-btn:focus-visible,
+    html[data-mobile-theme] .apex-vend-page .mts-add-btn:active {
+        background: var(--mobile-accent) !important;
+        background-color: var(--mobile-accent) !important;
+        border-color: var(--mobile-accent) !important;
+        color: #fff !important;
+    }
+
+    html[data-mobile-theme] .customers-page .mts-add-btn:hover,
+    html[data-mobile-theme] .customers-page .mts-add-btn:active,
+    html[data-mobile-theme] .apex-vend-page .mts-add-btn:hover,
+    html[data-mobile-theme] .apex-vend-page .mts-add-btn:active {
+        background: var(--mobile-accent-hover) !important;
+        background-color: var(--mobile-accent-hover) !important;
+        border-color: var(--mobile-accent-hover) !important;
+    }
+
+    html[data-mobile-theme] .customers-page #btnCreateCustomerHeader,
+    html[data-mobile-theme] .customers-page #btnNewGroup,
+    html[data-mobile-theme] .apex-vend-page #btnCreateVendorHeader,
+    html[data-mobile-theme] .apex-vend-page #btnNewVendorGroup,
+    html[data-mobile-theme] .customers-page #btnCreateCustomerHeader:hover,
+    html[data-mobile-theme] .customers-page #btnNewGroup:hover,
+    html[data-mobile-theme] .apex-vend-page #btnCreateVendorHeader:hover,
+    html[data-mobile-theme] .apex-vend-page #btnNewVendorGroup:hover,
+    html[data-mobile-theme] .customers-page #btnCreateCustomerHeader:focus,
+    html[data-mobile-theme] .customers-page #btnNewGroup:focus,
+    html[data-mobile-theme] .apex-vend-page #btnCreateVendorHeader:focus,
+    html[data-mobile-theme] .apex-vend-page #btnNewVendorGroup:focus,
+    html[data-mobile-theme] .customers-page #btnCreateCustomerHeader:active,
+    html[data-mobile-theme] .customers-page #btnNewGroup:active,
+    html[data-mobile-theme] .apex-vend-page #btnCreateVendorHeader:active,
+    html[data-mobile-theme] .apex-vend-page #btnNewVendorGroup:active {
+        background: var(--mobile-accent) !important;
+        background-color: var(--mobile-accent) !important;
+        border-color: var(--mobile-accent) !important;
+        color: #fff !important;
+    }
+
+    html[data-mobile-theme] .customers-page #btnCreateCustomerHeader:hover,
+    html[data-mobile-theme] .customers-page #btnNewGroup:hover,
+    html[data-mobile-theme] .customers-page #btnCreateCustomerHeader:active,
+    html[data-mobile-theme] .customers-page #btnNewGroup:active,
+    html[data-mobile-theme] .apex-vend-page #btnCreateVendorHeader:hover,
+    html[data-mobile-theme] .apex-vend-page #btnNewVendorGroup:hover,
+    html[data-mobile-theme] .apex-vend-page #btnCreateVendorHeader:active,
+    html[data-mobile-theme] .apex-vend-page #btnNewVendorGroup:active {
+        background: var(--mobile-accent-hover) !important;
+        background-color: var(--mobile-accent-hover) !important;
+        border-color: var(--mobile-accent-hover) !important;
+    }
+
+    /* Vendor mobile cards and the shared tab controls also had legacy green
+       declarations in apex-theme.css; override only their brand accents. */
+    html[data-mobile-theme] .apex-vend-page .r2k-vcard-avatar {
+        border-color: var(--mobile-line-strong) !important;
+        background: linear-gradient(160deg, var(--mobile-accent-soft), var(--mobile-line)) !important;
+        color: var(--mobile-accent) !important;
+    }
+
+    html[data-mobile-theme] .apex-vend-page .mts-count {
+        background: var(--mobile-accent) !important;
+        color: #fff !important;
+    }
+
+    html[data-mobile-theme] .apex-vend-page .mts-inner:active,
+    html[data-mobile-theme] .apex-vend-page .vend-filter-btn-full:hover,
+    html[data-mobile-theme] .apex-vend-page .vend-filter-btn-full:active {
+        border-color: var(--mobile-accent) !important;
+        background-color: var(--mobile-accent-soft) !important;
+    }
+
+    .btn-outline-primary {
+        border-color: var(--mobile-accent) !important;
+        color: var(--mobile-accent) !important;
+    }
+
+    .btn-outline-primary:hover,
+    .btn-outline-primary:active {
+        background-color: var(--mobile-accent) !important;
+        color: #fff !important;
+    }
+
+    .form-check-input:checked {
+        border-color: var(--mobile-accent) !important;
+        background-color: var(--mobile-accent) !important;
+    }
+
+    .nav-pills .nav-link.active,
+    .nav-tabs .nav-link.active {
+        background-color: var(--mobile-accent) !important;
+        border-color: var(--mobile-accent) !important;
+        color: #fff !important;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: var(--mobile-accent) !important;
+        box-shadow: 0 0 0 .2rem rgba(var(--mobile-accent-rgb), .16) !important;
+    }
+
+    .apex-page-icon,
+    .mts-action-btn,
+    .apex-vend-filter-chip.has-active,
+    .cust-mobile-filter-chip.has-active {
+        color: var(--mobile-accent) !important;
+    }
+
+    .apex-vend-page .apex-content .container-xxl,
+    .customers-page .apex-content .container-xxl {
+        background-color: var(--mobile-page-bg) !important;
+    }
+
+    #tab-appearance-tab.gs-mobile-appearance-link {
+        display: flex !important;
+    }
+
+    .mobile-appearance-panel {
+        padding: 2px 0 8px;
+    }
+
+    .mobile-theme-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .mobile-theme-choice {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px;
+        border: 1px solid var(--mobile-line);
+        border-radius: 14px;
+        background: var(--mobile-surface);
+        color: var(--mobile-ink);
+        text-align: left;
+        transition: border-color .15s, box-shadow .15s, transform .15s;
+    }
+
+    .mobile-theme-choice:active { transform: scale(.985); }
+    .mobile-theme-choice:focus-visible {
+        outline: 3px solid rgba(var(--mobile-accent-rgb), .28);
+        outline-offset: 2px;
+    }
+    .mobile-theme-choice.is-selected {
+        border: 2px solid var(--mobile-accent);
+        padding: 9px;
+        box-shadow: 0 0 0 3px rgba(var(--mobile-accent-rgb), .10);
+    }
+
+    .mobile-theme-preview {
+        position: relative;
+        display: flex;
+        height: 82px;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 9px;
+        padding: 9px;
+        overflow: hidden;
+        border-radius: 9px;
+        background: var(--preview-bg);
+    }
+
+    .mobile-theme-preview-top {
+        display: block;
+        width: 100%;
+        height: 13px;
+        border-radius: 5px;
+        background: var(--preview-accent);
+    }
+
+    .mobile-theme-preview-card {
+        display: flex;
+        height: 34px;
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+        padding: 5px 7px;
+        border: 1px solid rgba(0, 0, 0, .06);
+        border-radius: 6px;
+        background: #fff;
+    }
+
+    .mobile-theme-preview-card i {
+        display: block;
+        width: 60%;
+        height: 3px;
+        border-radius: 4px;
+        background: #D9DEE2;
+    }
+    .mobile-theme-preview-card i:first-child { width: 38%; }
+    .mobile-theme-preview-card b {
+        position: absolute;
+        right: 13px;
+        bottom: 17px;
+        width: 20px;
+        height: 8px;
+        border-radius: 5px;
+        background: var(--preview-accent);
+    }
+
+    .mobile-theme-choice-title {
+        font-size: 13px;
+        font-weight: 700;
+    }
+    .mobile-theme-choice-sub {
+        margin-top: 2px;
+        color: var(--mobile-ink-muted);
+        font-size: 10px;
+        line-height: 1.35;
+    }
+
+    .mobile-appearance-note {
+        margin-top: 14px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: var(--mobile-surface-soft);
+        color: var(--mobile-ink-muted);
+        font-size: 11px;
+        line-height: 1.45;
+    }
+}
+
+@media (min-width: 768px) {
+    #tab-appearance-tab.gs-mobile-appearance-link,
+    #tab-appearance {
+        display: none !important;
+    }
+}

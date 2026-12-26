@@ -1,6 +1,7 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <?php $this->load->view('common/header'); ?>
+<link rel="stylesheet" href="<?php echo _assetV('/assets/css/vendors-responsive.css'); ?>">
 
 <!-- Layout wrapper -->
 <div class="layout-wrapper layout-horizontal layout-content-navbar apex-vend-page">
@@ -54,7 +55,7 @@
                                 </ul>
                             </div>
                             <?php if (($RoleModuleActions['export'] ?? 1) != 0): ?>
-                            <div class="vend-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>">
+                            <div id="vendExportWrapper" class="vend-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>">
                                 <?php $this->load->view('common/partials/export_btn'); ?>
                             </div>
                             <?php endif; ?>
@@ -187,8 +188,10 @@
 
                         <!-- Vendor table section -->
                         <div id="vendTableSection"<?php echo ($InitTab ?? 'All') === 'Groups' ? ' style="display:none;"' : ''; ?>>
-                            <!-- Mobile card view (populated by JS on mobile only) -->
-                            <div id="vendMobileCards" class="vend-mobile-cards"></div>
+                            <div class="vend-list-head">
+                                <span class="vend-list-info">Showing <strong id="vendListShowing">1–10</strong> of <strong id="vendListTotal">0</strong> vendors</span>
+                                <button type="button" class="vend-sort-btn" id="vendCardSortBtn" title="Sort by name"><i class="ph ph-arrows-down-up"></i> Sort</button>
+                            </div>
                             <div class="table-responsive">
                                 <table class="table trans-table MainviewTable mb-0" id="VendorsTable">
                                     <thead class="r2k-thead">
@@ -249,6 +252,29 @@
 
                     </div>
 
+                    <!-- Mobile/tablet sticky bulk actions, matching Customers -->
+                    <div id="vendBulkBar" class="vend-bulk-bar" aria-hidden="true">
+                        <div class="vend-bulk-bar__count">
+                            <span id="vendBulkCount">0 selected</span>
+                            <small id="vendBulkScope">Vendors</small>
+                        </div>
+                        <button type="button" class="vend-bulk-bar__btn" id="vendBulkSelectPageBtn" title="Select all on this page" aria-label="Select all on this page">
+                            <i class="ph ph-check-square"></i><span class="vend-bulk-label">Select page</span>
+                        </button>
+                        <?php if (($RoleModuleActions['export'] ?? 1) != 0): ?>
+                        <button type="button" class="vend-bulk-bar__btn vend-only-ctrl<?php echo $initIsGroups ? ' d-none' : ''; ?>" id="vendBulkExportBtn" title="Export selected" aria-label="Export selected">
+                            <i class="ph ph-export"></i><span class="vend-bulk-label">Export</span>
+                        </button>
+                        <?php endif; ?>
+                        <?php if (($RoleModuleActions['delete'] ?? 1) != 0): ?>
+                        <button type="button" class="vend-bulk-bar__btn vend-bulk-bar__btn--danger" id="vendBulkDeleteBtn" title="Delete selected" aria-label="Delete selected">
+                            <i class="ph ph-trash"></i><span class="vend-bulk-label">Delete</span>
+                        </button>
+                        <?php endif; ?>
+                        <button type="button" class="vend-bulk-bar__btn" id="vendBulkClearBtn" title="Clear selection" aria-label="Clear selection">
+                            <i class="ph ph-x"></i><span class="vend-bulk-label">Clear</span>
+                        </button>
+                    </div>
 
                 </div>
 
@@ -392,14 +418,17 @@
 <script src="<?php echo _assetV('/js/common/attachments.js'); ?>"></script>
 <script src="/js/common/phone_cc_dropdown.js"></script>
 <script src="<?php echo _assetV('/js/common/vendor_form.js'); ?>"></script>
+<script src="<?php echo _assetV('/js/vendors/vendors_form_mobile.js'); ?>"></script>
 <script src="<?php echo _assetV('/js/core/pagination.js'); ?>"></script>
 <script src="<?php echo _assetV('/js/vendors/vendors.js'); ?>"></script>
+<script src="<?php echo _assetV('/js/vendors/vendors_profile_mobile.js'); ?>"></script>
 <script src="<?php echo _assetV('/js/common/pagecheckbox.js'); ?>"></script>
 <script src="<?php echo _assetV('/js/common/communication.js'); ?>"></script>
 <script src="<?php echo _assetV('/js/common/gstin_fetch.js'); ?>"></script>
 <script src="<?php echo _assetV('/js/common/bankdetails.js'); ?>"></script>
 <script src="<?php echo _assetV('/js/common/address.js'); ?>"></script>
 <script src="/js/common/vendor_group_form.js"></script>
+<script src="<?php echo _assetV('/js/vendors/vendors_group_form_mobile.js'); ?>"></script>
 
 <script>
 $(function () {
@@ -524,7 +553,7 @@ $(function () {
                 var balColor = balType === 'Credit' ? '#dc3545' : '#28a745';
                 if (balType === 'Debit')   totalRec += bal;
                 if (balType === 'Credit')  totalPay += bal;
-                return '<tr>' +
+                return '<tr class="vgrp-member-row">' +
                     '<td class="text-muted text-center" style="width:36px;">' + (i + 1) + '</td>' +
                     '<td>' +
                         '<div class="fw-semibold">' + _vesc(m.Name) +
@@ -540,7 +569,7 @@ $(function () {
                 '</tr>';
             }).join('');
         } else {
-            membersBody = '<tr><td colspan="4" class="text-center py-4 text-muted">No members in this group.</td></tr>';
+            membersBody = '<tr class="vgrp-empty-row"><td colspan="4" class="text-center py-4 text-muted">No members in this group.</td></tr>';
         }
 
         var footerParts = [];
@@ -551,6 +580,10 @@ $(function () {
             : '';
 
         var membersHtml =
+            '<div class="vgrp-detail-members-title">' +
+                '<span class="vgrp-detail-members-title-main"><i class="ph ph-users-three"></i>Group Members</span>' +
+                '<span class="vgrp-detail-members-count">' + memberCnt + ' total</span>' +
+            '</div>' +
             '<div class="px-4 pb-4">' +
             '<table class="table table-hover align-middle mb-0" style="font-size:var(--r2k-text-85);">' +
             '<thead class="r2k-thead"><tr>' +
@@ -603,6 +636,38 @@ var _vendShowStats  = <?php echo (int)(($JwtData->GenSettings->ShowStats ?? 1) &
 // TODO: replace with Redis cache read once role-module-actions cache is implemented
 var _pageActions = <?php echo json_encode($RoleModuleActions ?? (object)[]); ?>;
 
+/* Move the primary action before the shared mobile tab switcher initializes. */
+(function () {
+    var $page = $('.apex-vend-page');
+    var $headerActions = $page.find('.apex-page-header-right');
+    var $newButtons = $('#btnCreateVendorHeader, #btnNewVendorGroup');
+    if ($headerActions.length && $newButtons.length) $headerActions.prepend($newButtons);
+
+    function syncVendorFilterFallback() {
+        window.setTimeout(function () {
+            var isPhone = window.matchMedia && window.matchMedia('(max-width: 767.98px)').matches;
+            $page.toggleClass('vend-no-mobile-switcher', !!isPhone && !$('.mts-wrap').length);
+        }, 0);
+    }
+    $(window).on('resize.vendMobileFilterFallback', syncVendorFilterFallback);
+    $(syncVendorFilterFallback);
+}());
+
+/* Keep the Customers-style card-list count in sync with shared pagination. */
+if (typeof window.generateVendorsPagination === 'function') {
+    var _vendBasePagination = window.generateVendorsPagination;
+    window.generateVendorsPagination = function (totalCount, pageNo, rowLimit) {
+        var html = _vendBasePagination.apply(this, arguments);
+        var total = parseInt(totalCount, 10) || 0;
+        var page = parseInt(pageNo, 10) || 1;
+        var limit = parseInt(rowLimit, 10) || 10;
+        var start = total ? ((page - 1) * limit) + 1 : 0;
+        $('#vendListShowing').text(start + '–' + Math.min(page * limit, total));
+        $('#vendListTotal').text(total);
+        return html;
+    };
+}
+
 $(function() {
     'use strict'
 
@@ -617,11 +682,17 @@ $(function() {
     });
     baseRefreshPageFunc('.PageRefresh', getVendorsDetails);
 
+    // Mobile/tablet sort mirrors the desktop vendor-name sort cycle.
+    $(document).on('click', '#vendCardSortBtn', function () {
+        $('.vend-name-sortable').trigger('click');
+    });
+
     // ── Banner interactions ──
     $(document).on('click', '#vendSelectAllLink', function (e) {
         e.preventDefault();
         _vendSelectAllMode = true;
         _vendUpdateSelectAllBanner();
+        if (typeof window._vendSyncBulkBar === 'function') window._vendSyncBulkBar();
     });
     $(document).on('click', '#vendSelectAllClear', function (e) {
         e.preventDefault();
@@ -630,6 +701,7 @@ $(function() {
         $(ModuleHeader).prop('checked', false).prop('indeterminate', false);
         _vendClearSelectAll();
         MultipleDeleteOption();
+        if (typeof window._vendSyncBulkBar === 'function') window._vendSyncBulkBar();
     });
 
     // ── Sync vendors to Upstash cache ───────────────────────────────────────
@@ -980,6 +1052,137 @@ $(function() {
     var _vgrpFilter    = {};
     var _vgrpLoaded    = false;
     var _vendDataLoaded = (_vendInitTab !== 'Groups'); // false when page loaded with ?tab=groups (Option B)
+
+    // Mobile/tablet sticky bulk actions reuse the existing vendor/group selection and handlers.
+    (function () {
+        var mq = window.matchMedia ? window.matchMedia('(max-width: 1024px)') : null;
+        function isCompact() { return !!(mq && mq.matches); }
+
+        function selectedCount() {
+            if (_inVgrpMode) return $('#VendorGroupsTableBody .vgrpCheck:checked').length;
+            if (_vendSelectAllMode) return _vendTotalRecords || SelectedUIDs.length;
+            return SelectedUIDs.length;
+        }
+
+        function syncBar() {
+            var $bar = $('#vendBulkBar');
+            if (!$bar.length) return;
+            $(ModuleTable + ' tbody ' + ModuleRow).each(function () {
+                $(this).closest('tr').toggleClass('row-sel', $(this).is(':checked'));
+            });
+            $('#VendorGroupsTableBody .vgrpCheck').each(function () {
+                $(this).closest('tr').toggleClass('row-sel', $(this).is(':checked'));
+            });
+            var count = selectedCount();
+            var show = isCompact() && count > 0;
+            $bar.toggleClass('is-visible', show).attr('aria-hidden', show ? 'false' : 'true');
+            $('body').toggleClass('vend-bulk-bar-open', show);
+            $('#vendBulkCount').text(count + ' selected');
+            $('#vendBulkScope').text(_inVgrpMode ? 'Groups' : (_vendSelectAllMode ? 'All matching vendors' : 'Vendors'));
+            if (isCompact()) $('#ActionsDD-Div').addClass('d-none');
+            else {
+                if (typeof MultipleDeleteOption === 'function') MultipleDeleteOption();
+                var anyAction = $('#DeleteOption, #BulkSmsOption, #BulkEmailOption')
+                    .filter(function () { return !$(this).hasClass('d-none'); }).length > 0;
+                $('#ActionsDD-Div').toggleClass('d-none', !anyAction);
+            }
+        }
+        window._vendSyncBulkBar = syncBar;
+
+        $(document).on('change click', '.vendorsCheck, .vendorHeaderCheck, .vgrpCheck, .vgrpHeaderCheck', function () {
+            setTimeout(syncBar, 0);
+        });
+
+        [
+            document.querySelector('#VendorsTable tbody'),
+            document.getElementById('VendorGroupsTableBody')
+        ].forEach(function (el) {
+            if (el && window.MutationObserver) {
+                new MutationObserver(function () { setTimeout(syncBar, 0); })
+                    .observe(el, { childList: true, subtree: false });
+            }
+        });
+        var deleteOption = document.getElementById('DeleteOption');
+        if (deleteOption && window.MutationObserver) {
+            new MutationObserver(function () { setTimeout(syncBar, 0); })
+                .observe(deleteOption, { attributes: true, attributeFilter: ['class'] });
+        }
+
+        $('#vendBulkSelectPageBtn').on('click', function (e) {
+            e.preventDefault();
+            if (_inVgrpMode) {
+                var $groupRows = $('#VendorGroupsTableBody .vgrpCheck');
+                var allGroupsChecked = $groupRows.length && $groupRows.filter(':checked').length === $groupRows.length;
+                $('.vgrpHeaderCheck').prop('checked', !allGroupsChecked).prop('indeterminate', false).trigger('change');
+            } else {
+                var $vendorRows = $(ModuleTable + ' tbody ' + ModuleRow);
+                var allVendorsChecked = $vendorRows.length && $vendorRows.filter(':checked').length === $vendorRows.length;
+                if (allVendorsChecked) {
+                    _vendSelectAllMode = false;
+                    SelectedUIDs = [];
+                    unSelectTableRecords(ModuleTable, ModuleRow);
+                    $(ModuleHeader).prop('checked', false).prop('indeterminate', false);
+                    _vendClearSelectAll();
+                } else {
+                    selectTableRecords(ModuleTable, ModuleRow);
+                    $(ModuleTable + ' tbody ' + ModuleRow).closest('tr').addClass('row-sel');
+                    $(ModuleHeader).prop('checked', true).prop('indeterminate', false);
+                }
+                MultipleDeleteOption();
+                _vendUpdateSelectAllBanner();
+            }
+            syncBar();
+        });
+
+        $('#vendBulkClearBtn').on('click', function (e) {
+            e.preventDefault();
+            if (_inVgrpMode) {
+                SelectedUIDs = [];
+                $('#VendorGroupsTableBody .vgrpCheck').prop('checked', false).closest('tr').removeClass('row-sel');
+                $('.vgrpHeaderCheck').prop('checked', false).prop('indeterminate', false);
+            } else {
+                _vendSelectAllMode = false;
+                SelectedUIDs = [];
+                unSelectTableRecords(ModuleTable, ModuleRow);
+                $(ModuleHeader).prop('checked', false).prop('indeterminate', false);
+                _vendClearSelectAll();
+            }
+            MultipleDeleteOption();
+            syncBar();
+        });
+
+        $('#vendBulkDeleteBtn').on('click', function (e) {
+            e.preventDefault();
+            if (selectedCount()) $('#btnDelete').trigger('click');
+        });
+
+        $('#vendBulkExportBtn').on('click', function (e) {
+            e.preventDefault();
+            var $wrap = $('#vendExportWrapper');
+            var $button = $wrap.find('.r2k-export-btn[data-format="csv"]').first();
+            if (!$button.length) $button = $wrap.find('.r2k-export-btn').first();
+            if ($button.length) {
+                var wasHidden = $wrap.hasClass('d-none');
+                if (wasHidden) {
+                    $wrap.removeClass('d-none');
+                    $wrap[0].style.setProperty('display', 'block', 'important');
+                    $wrap.css({ position: 'fixed', left: '-9999px', bottom: '90px', visibility: 'hidden' });
+                }
+                $button.trigger('click');
+                if (wasHidden) setTimeout(function () {
+                    $wrap.css({ position: '', left: '', bottom: '', visibility: '' });
+                    $wrap[0].style.removeProperty('display');
+                    $wrap.addClass('d-none');
+                }, 80);
+            }
+        });
+
+        $(document).on('click', '.vend-tab, .vgrp-view-tab', function () { setTimeout(syncBar, 60); });
+        if (mq && mq.addEventListener) mq.addEventListener('change', syncBar);
+        else if (mq && mq.addListener) mq.addListener(syncBar);
+        $(window).on('resize.vendBulkBar', function () { setTimeout(syncBar, 50); });
+        setTimeout(syncBar, 0);
+    }());
 
     // ── Groups tab click ──
     $(document).on('click', '.vgrp-view-tab', function (e) {
@@ -1894,15 +2097,6 @@ $(function() {
     $(document).on('click', '#vendMobileUserFilter',     function () { if (_vendMobileCanvas) _vendMobileCanvas.hide(); $('#vendUserFilterBtn').trigger('click'); });
     $(document).on('click', '#vendMobileGrpTypeFilter',  function () { if (_vendMobileCanvas) _vendMobileCanvas.hide(); $('#vendGrpTypeFilterBtn').trigger('click'); });
     $(document).on('click', '#vendMobileGrpPartyFilter', function () { if (_vendMobileCanvas) _vendMobileCanvas.hide(); $('#vendGrpPartyFilterBtn').trigger('click'); });
-
-    // ── Mobile pagination for cards (simple prev/next) ───────────────────────
-    $(document).on('click', '.vend-card-prev', function () {
-        if (PageNo > 1) { PageNo--; getVendorsDetails(PageNo, RowLimit, Filter); $('html,body').animate({ scrollTop: 0 }, 200); }
-    });
-    $(document).on('click', '.vend-card-next', function () {
-        var $btn = $(this);
-        if (!$btn.prop('disabled')) { PageNo++; getVendorsDetails(PageNo, RowLimit, Filter); $('html,body').animate({ scrollTop: 0 }, 200); }
-    });
 
 });
 </script>

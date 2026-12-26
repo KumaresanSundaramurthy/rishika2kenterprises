@@ -55,7 +55,7 @@ class Settings extends MY_Controller {
             $this->pageData['SalutationList'] = (array)($data->SalutationList ?? []);
 
             $tabSectionMap = [
-                'general'     => ['preferences' => 'tab-general',                'products'           => 'tab-product'],
+                'general'     => ['preferences' => 'tab-general',                'products'           => 'tab-product', 'appearance' => 'tab-appearance'],
                 'transaction' => [
                     'general'           => 'tab-txn-general',
                     'invoice'           => 'tab-invoice-settings',

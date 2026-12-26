@@ -1,0 +1,2946 @@
+/* Responsive Vendor form, group form, profile, and group detail modals.
+   The existing desktop layout and vendor list/card behavior are unchanged. */
+
+.vgrp-detail-members-title {
+    display: none;
+}
+
+@media (max-width: 1024px) {
+    #VendorFormModal,
+    #VendorGroupFormModal,
+    #vendorProfileModal,
+    #vgrpDetailModal {
+        padding: 0 !important;
+    }
+
+    #VendorFormModal .modal-dialog,
+    #VendorGroupFormModal .modal-dialog,
+    #vendorProfileModal .modal-dialog,
+    #vgrpDetailModal .modal-dialog {
+        width: 100% !important;
+        min-width: 100% !important;
+        max-width: none !important;
+        height: 100vh !important;
+        min-height: 100vh !important;
+        max-height: 100vh !important;
+        height: 100dvh !important;
+        min-height: 100dvh !important;
+        max-height: 100dvh !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    #VendorFormModal .modal-content,
+    #VendorGroupFormModal .modal-content,
+    #vendorProfileModal .modal-content,
+    #vgrpDetailModal .modal-content {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100%;
+        height: 100vh !important;
+        max-height: 100vh !important;
+        height: 100dvh !important;
+        min-height: 0 !important;
+        max-height: 100dvh !important;
+        overflow: hidden !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+
+    /* Vendor create/edit form */
+    #VendorFormModal .modal-header,
+    #VendorGroupFormModal .modal-header {
+        flex: 0 0 auto;
+        gap: 10px;
+        padding: 10px 14px !important;
+        background: #FFFDFC !important;
+        border: 0 !important;
+        border-bottom: 1px solid #E6E1D8 !important;
+    }
+
+    #VendorFormModal .modal-doc-icon {
+        display: flex;
+        flex: 0 0 38px;
+        align-items: center;
+        justify-content: center;
+        width: 38px !important;
+        height: 38px !important;
+        border-radius: 11px !important;
+        background: #FFF3D6 !important;
+    }
+
+    #VendorFormModal .modal-doc-icon-inner {
+        color: #A96800 !important;
+        font-size: 19px !important;
+    }
+
+    #VendorFormModal #VendorFormModalTitle,
+    #VendorGroupFormModal #VGroupModalTitle {
+        color: #121A17 !important;
+        font-size: 15px !important;
+        font-weight: 800 !important;
+        line-height: 1.25;
+    }
+
+    #VendorFormModal .modal-header [data-bs-dismiss="modal"],
+    #VendorGroupFormModal .modal-header [data-bs-dismiss="modal"] {
+        display: inline-flex;
+        flex: 0 0 36px;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        padding: 0 !important;
+        border: 1px solid #E6E1D8 !important;
+        border-radius: 10px !important;
+        background: #F2EEE8 !important;
+        color: #3B4743 !important;
+        font-size: 0 !important;
+    }
+
+    #VendorFormModal .modal-header [data-bs-dismiss="modal"] i,
+    #VendorGroupFormModal .modal-header [data-bs-dismiss="modal"] i {
+        margin: 0 !important;
+        font-size: 17px !important;
+    }
+
+    #VendorFormModal .modal-header #VendorFormSaveBtn,
+    #VendorGroupFormModal .modal-header #VGroupSaveBtn {
+        display: none !important;
+    }
+
+    #VendorFormModal #VendorFormModalBody,
+    #VendorGroupFormModal #VendorGroupFormModalBody {
+        flex: 1 1 auto !important;
+        min-height: 0;
+        padding: 12px 12px 18px !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        background: #F7F5F1 !important;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+    }
+
+    #VendorModalForm > .gstin-hint-strip {
+        margin: 0 0 12px !important;
+        border-radius: 12px !important;
+    }
+
+    #VendorModalForm > .p-4,
+    #VGroupModalForm > .p-4 {
+        display: flex !important;
+        flex-direction: column;
+        gap: 12px;
+        padding: 0 !important;
+    }
+
+    #VendorModalForm hr,
+    #VGroupModalForm hr {
+        display: none !important;
+    }
+
+    .vend-form-card,
+    .vgrp-form-card {
+        min-width: 0;
+        padding: 0 13px 13px;
+        border: 1px solid #E6E1D8;
+        border-radius: 14px;
+        background: #FFFDFC;
+        box-shadow: 0 8px 24px rgba(18, 26, 23, .05);
+    }
+
+    .vend-form-card > .card-header.modal-header-center-sticky,
+    .vgrp-form-card > .card-header.modal-header-center-sticky {
+        position: static !important;
+        display: flex !important;
+        align-items: center;
+        min-height: 44px;
+        flex-wrap: wrap;
+        margin: 0 !important;
+        padding: 12px 0 10px !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
+    .vend-form-card > .card-header .modal-title,
+    .vgrp-form-card > .card-header .modal-title {
+        margin: 0 !important;
+        color: #121A17 !important;
+        font-size: 12px !important;
+        font-weight: 800 !important;
+    }
+
+    #VendorModalForm .vend-form-card .row,
+    #VGroupModalForm .vgrp-form-card .row {
+        --bs-gutter-x: 12px;
+        --bs-gutter-y: 8px;
+        margin-right: calc(var(--bs-gutter-x) * -.5);
+        margin-left: calc(var(--bs-gutter-x) * -.5);
+    }
+
+    #VendorModalForm .form-label,
+    #VGroupModalForm .form-label {
+        margin-bottom: 5px;
+        color: #3B4743;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    #VendorModalForm .form-control,
+    #VendorModalForm .form-select,
+    #VGroupModalForm .form-control,
+    #VGroupModalForm .form-select {
+        min-height: 42px;
+        border-color: #D9D5CC;
+        border-radius: 10px;
+        background-color: #fff;
+        color: #18221D;
+        font-size: 14px;
+    }
+
+    #VendorModalForm textarea.form-control,
+    #VGroupModalForm textarea.form-control {
+        min-height: 78px;
+    }
+
+    #VendorModalForm .input-group-text,
+    #VendorModalForm .r2k-cc-btn,
+    #VGroupModalForm .input-group-text,
+    #VGroupModalForm .r2k-cc-btn {
+        min-height: 42px;
+        border-radius: 10px;
+    }
+
+    #VendorModalForm .table-responsive,
+    #VGroupModalForm .table-responsive {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #VendorModalForm .table-responsive table {
+        min-width: 620px;
+    }
+
+    #VendorFormModal .vend-form-foot,
+    #VendorGroupFormModal .vgrp-form-foot {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 10px;
+        min-height: 66px;
+        padding: 10px 14px max(10px, env(safe-area-inset-bottom, 0px));
+        border-top: 1px solid #E6E1D8;
+        background: #FFFDFC;
+    }
+
+    #VendorFormModal .vend-form-foot.is-hidden,
+    #VendorGroupFormModal .vgrp-form-foot.is-hidden {
+        display: none !important;
+    }
+
+    .vend-form-foot-info,
+    .vgrp-form-foot-label {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        color: #66736E;
+        font-size: 11px;
+        font-weight: 700;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .vend-form-foot-actions,
+    .vgrp-form-foot-actions {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 8px;
+        margin-left: auto;
+    }
+
+    .vend-form-foot-cancel,
+    .vgrp-form-foot-cancel {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 42px;
+        padding: 0 14px;
+        border: 1px solid #D9D5CC;
+        border-radius: 11px;
+        background: #F2EEE8;
+        color: #3B4743;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    #VendorFormModal #VendorFormSaveBtn,
+    #VendorGroupFormModal #VGroupSaveBtn {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        min-width: 116px;
+        min-height: 42px;
+        margin: 0 !important;
+        padding: 0 17px !important;
+        border: 0 !important;
+        border-radius: 11px !important;
+        background: #A96800 !important;
+        color: #fff !important;
+        font-size: 13px !important;
+        font-weight: 800 !important;
+        box-shadow: 0 4px 10px rgba(169, 104, 0, .18);
+    }
+
+    /* Vendor profile */
+    #vendorProfileModal .modal-content {
+        min-height: 0 !important;
+        background: #F7F5F1;
+    }
+
+    #vendorProfileModal .vtm-banner {
+        flex: 0 0 auto;
+        padding: 11px 14px;
+        border-left-width: 0;
+        border-bottom: 1px solid #E6E1D8;
+    }
+
+    #vendorProfileModal .vtm-banner-inner {
+        flex-wrap: nowrap;
+        gap: 8px;
+    }
+
+    #vendorProfileModal .vtm-banner-left {
+        min-width: 0;
+        gap: 9px;
+    }
+
+    #vendorProfileModal .vtm-banner-icon {
+        flex: 0 0 40px;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+    }
+
+    #vendorProfileModal .vtm-doc-number,
+    #vendorProfileModal .vtm-doc-meta {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    #vendorProfileModal .vtm-doc-number {
+        font-size: 14px;
+        font-weight: 800;
+    }
+
+    #vendorProfileModal .vtm-doc-meta {
+        font-size: 10px;
+    }
+
+    #vendorProfileModal .vtm-banner-right {
+        flex: 0 0 auto;
+        flex-wrap: nowrap;
+        gap: 5px;
+        margin-left: auto;
+    }
+
+    #vendorProfileModal .vtm-banner-right .cp-qa-btn,
+    #vendorProfileModal .vtm-banner-right .vtm-edit-btn,
+    #vendorProfileModal .vtm-banner-right .vtm-close-btn {
+        min-height: 36px;
+        border-radius: 10px;
+    }
+
+    #vendorProfileModal .vtm-banner-right .cp-qa-btn {
+        width: 36px;
+        padding: 0 !important;
+        overflow: hidden;
+        font-size: 0 !important;
+    }
+
+    #vendorProfileModal .vtm-banner-right .cp-qa-btn i {
+        margin: 0 !important;
+        font-size: 16px;
+    }
+
+    #vendorProfileModal .vtm-banner-right .vtm-edit-btn {
+        width: 36px;
+        padding: 0 !important;
+        overflow: hidden;
+        font-size: 0 !important;
+    }
+
+    #vendorProfileModal .vtm-banner-right .vtm-edit-btn i {
+        font-size: 16px;
+    }
+
+    #vendorProfileModal .vtm-banner-right .vtm-close-btn {
+        width: 36px;
+        padding: 0;
+    }
+
+    #vpTabNav {
+        flex: 0 0 auto;
+        padding: 0 8px !important;
+        overflow-x: auto !important;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        background: #FFFDFC !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #vpTabNav::-webkit-scrollbar { display: none; }
+
+    #vpTabNav .nav-tabs {
+        min-width: max-content;
+        gap: 2px;
+    }
+
+    #vpTabNav .nav-link {
+        min-height: 44px;
+        padding: 11px 12px !important;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    /* Replace the crowded horizontal tab strip with the same native-select
+       switcher used by the Customer profile on narrow screens. */
+    #vendorProfileModal #vpTabNav {
+        display: none !important;
+    }
+
+    #vendorProfileModal .mts-wrap.vp-mts-wrap {
+        display: block !important;
+        flex: 0 0 auto;
+        padding: 8px 12px;
+        border-bottom: 1px solid #E6E1D8;
+        background: #FFFDFC;
+    }
+
+    #vendorProfileModal .vp-mts-wrap .mts-row {
+        display: flex;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    #vendorProfileModal .vp-mts-wrap .mts-tab-cell {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    #vendorProfileModal .vp-mts-wrap .mts-inner {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-sizing: border-box;
+        min-height: 42px;
+        padding: 0 11px;
+        border: 1px solid #D6CFC2;
+        border-radius: 10px;
+        background: #FFFDFC;
+        box-shadow: 0 4px 14px rgba(18, 26, 23, .04);
+    }
+
+    #vendorProfileModal .vp-mts-wrap .mts-left {
+        display: flex;
+        min-width: 0;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    #vendorProfileModal .vp-mts-wrap .mts-name {
+        overflow: hidden;
+        color: #121A17;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.25;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    #vendorProfileModal .vp-mts-wrap .mts-right {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        margin-left: 8px;
+    }
+
+    #vendorProfileModal .vp-mts-wrap .mts-caret {
+        color: #A96800;
+        font-size: 15px;
+    }
+
+    #vendorProfileModal .vp-mts-wrap .mts-select {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: transparent;
+        font-size: 16px;
+        opacity: 0;
+    }
+
+    #vpTabContent {
+        flex: 1 1 auto !important;
+        min-height: 0;
+        overflow-x: hidden;
+        overflow-y: auto !important;
+        background: #F7F5F1;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #vpTabContent .vp-tab-pane {
+        min-width: 0;
+    }
+
+    #vpTabContent_overview > .p-3 > .row.g-4 {
+        display: flex !important;
+        flex-direction: column;
+        gap: 10px !important;
+        margin: 0 !important;
+    }
+
+    #vpTabContent_overview > .p-3 > .row.g-4 > .col-md-7,
+    #vpTabContent_overview > .p-3 > .row.g-4 > .col-md-5 {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 0 0 100% !important;
+        padding-right: 0 !important;
+        padding-left: 0 !important;
+    }
+
+    #vpTabContent_overview .card,
+    #vpTabContent_overview .card-body,
+    #vpTabContent_overview .card-header {
+        min-width: 0;
+    }
+
+    #vpTabContent_overview .card-body [class*="col-"] > div:last-child {
+        overflow-wrap: anywhere;
+    }
+
+    #vpTabContent .vp-tab-pane > .p-3,
+    #vpTabContent .vp-tab-pane > .p-4 {
+        padding: 12px !important;
+    }
+
+    #vpTabContent .vp-tab-pane .card {
+        border-color: #E6E1D8 !important;
+        border-radius: 13px !important;
+        background: #FFFDFC;
+    }
+
+    #vpTabContent .vp-tab-pane .card-header {
+        border-bottom-color: #EEEAE3;
+        border-radius: 13px 13px 0 0;
+    }
+
+    #vpTabContent #vpStmtControls {
+        align-items: stretch !important;
+        padding: 12px !important;
+        gap: 8px !important;
+    }
+
+    #vpTabContent #vpStmtControls .form-control,
+    #vpTabContent #vpStmtControls .flatpickr-input {
+        min-height: 40px;
+        font-size: 13px;
+    }
+
+    #vpTabContent #vpStmtControls .cp-stmt-btn {
+        min-height: 40px;
+        border-radius: 10px;
+    }
+
+    #vpTabContent .table-responsive {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #vpTabContent .cp-stmt-table {
+        min-width: 690px;
+        font-size: 11px !important;
+    }
+
+    #vpTabContent .cp-stmt-table th,
+    #vpTabContent .cp-stmt-table td {
+        padding: 8px 9px !important;
+        white-space: nowrap;
+    }
+
+    #vpTabContent #vpNoteEditor {
+        min-height: 150px;
+    }
+
+    /* Vendor group detail */
+    #vgrpDetailModal .modal-content {
+        background: #F7F5F1;
+    }
+
+    #vgrpDetailModal .modal-header {
+        flex: 0 0 auto;
+        align-items: center !important;
+        gap: 10px;
+        padding: 11px 14px !important;
+        overflow: hidden !important;
+        border: 0 !important;
+        border-bottom: 1px solid #E6E1D8 !important;
+        background: #FFFDFC !important;
+    }
+
+    #vgrpDetailModal .modal-header > .d-flex:first-child {
+        flex: 1 1 auto;
+        min-width: 0 !important;
+        gap: 10px !important;
+        overflow: hidden !important;
+    }
+
+    #vgrpDetailModal #vgrpDetailIconWrap {
+        flex: 0 0 40px !important;
+        width: 40px !important;
+        height: 40px !important;
+        border-radius: 12px !important;
+    }
+
+    #vgrpDetailModal #vgrpDetailTitle {
+        display: -webkit-box;
+        max-width: 100%;
+        overflow: hidden;
+        color: #121A17 !important;
+        font-size: 15px !important;
+        font-weight: 800 !important;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+        white-space: normal !important;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+    }
+
+    #vgrpDetailModal #vgrpDetailModalBody {
+        flex: 1 1 auto !important;
+        min-height: 0;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        background: #F7F5F1;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #vgrpDetailModal #vgrpDetailModalBody > .row.g-3.p-4.pb-3 {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px !important;
+        margin: 0 !important;
+        padding: 14px 14px 12px !important;
+    }
+
+    #vgrpDetailModal #vgrpDetailModalBody > .row.g-3.p-4.pb-3 > [class*="col-"] {
+        width: auto !important;
+        max-width: none !important;
+        min-width: 0 !important;
+        flex: initial !important;
+        padding: 0 !important;
+    }
+
+    #vgrpDetailModal #vgrpDetailModalBody .p-3.rounded-3.text-center {
+        display: flex;
+        min-width: 0;
+        min-height: 88px;
+        flex-direction: column;
+        justify-content: center;
+        padding: 10px 8px !important;
+        border: 1px solid #E6E1D8;
+        border-radius: 13px !important;
+        background: #FFFDFC !important;
+        box-shadow: 0 4px 12px rgba(18, 26, 23, .04);
+    }
+
+    #vgrpDetailModal .vgrp-detail-members-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin: 0 14px 9px;
+        color: #121A17;
+        font-size: 13px;
+        font-weight: 800;
+    }
+
+    #vgrpDetailModal .vgrp-detail-members-title-main {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+    }
+
+    #vgrpDetailModal .vgrp-detail-members-count {
+        color: #66736E;
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    #vgrpDetailModal #vgrpDetailModalBody > .px-4.pb-4 {
+        margin: 0 !important;
+        padding: 0 14px 16px !important;
+        overflow: visible !important;
+    }
+
+    #vgrpDetailModal #vgrpDetailModalBody table.table {
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        border: 1px solid #E6E1D8;
+        border-radius: 12px;
+        background: #FFFDFC;
+        font-size: 12px !important;
+    }
+
+    #vgrpDetailModal #vgrpDetailModalBody table th,
+    #vgrpDetailModal #vgrpDetailModalBody table td {
+        padding: 10px 11px !important;
+        vertical-align: middle !important;
+    }
+
+    #vgrpDetailModal #vgrpDetailModalBody table thead th {
+        background: #F2EEE8;
+        color: #66736E;
+        font-size: 10px;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 767.98px) {
+    /* Vendor Groups list: convert the wide table rows into touch-friendly cards. */
+    #vgrpTableSection .table-responsive {
+        overflow: visible !important;
+    }
+
+    #VendorGroupsTable {
+        display: block;
+        width: 100%;
+        min-width: 0 !important;
+        border: 0;
+        background: transparent;
+    }
+
+    #VendorGroupsTable thead {
+        display: none !important;
+    }
+
+    #VendorGroupsTable tbody {
+        display: grid;
+        gap: 10px;
+        padding: 10px 12px 12px;
+    }
+
+    #VendorGroupsTable tbody tr.vgrp-list-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px 10px;
+        padding: 12px;
+        border: 1px solid #E6E1D8;
+        border-radius: 14px;
+        background: #FFFDFC;
+        box-shadow: 0 4px 12px rgba(18, 26, 23, .05);
+    }
+
+    #VendorGroupsTable tbody tr.vgrp-list-row > td {
+        min-width: 0;
+        padding: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+        text-align: left !important;
+    }
+
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(1) {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+        align-self: start;
+    }
+
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(2) {
+        grid-column: 1;
+        grid-row: 1;
+        padding-right: 6px !important;
+        color: #121A17;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(2) .btn-link {
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(3),
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(4),
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(5),
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(6),
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(7),
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(8) {
+        font-size: 11px;
+        overflow-wrap: anywhere;
+    }
+
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(3) {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(3)::before,
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(4)::before,
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(5)::before,
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(6)::before,
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(7)::before,
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(8)::before {
+        display: inline-block;
+        margin-right: 5px;
+        color: #8A948F;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+    }
+
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(3)::before { content: "Code"; }
+
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(4) {
+        grid-column: 1 / -1;
+        grid-row: 3;
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(4)::before { content: "Type"; }
+
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(5) {
+        grid-column: 2;
+        grid-row: 2;
+        justify-self: end;
+        text-align: right !important;
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(5)::before { content: "Members"; }
+
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(6) {
+        grid-column: 1;
+        grid-row: 4;
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(6)::before { content: "Contact"; }
+
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(7) {
+        grid-column: 2;
+        grid-row: 4;
+        justify-self: end;
+        text-align: right !important;
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(7)::before { content: "Balance"; }
+
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(8) {
+        grid-column: 1;
+        grid-row: 5;
+        align-self: center;
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(8)::before { content: "Status"; }
+
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(9) {
+        grid-column: 2;
+        grid-row: 5;
+        justify-self: end;
+    }
+
+    #VendorGroupsTable tbody tr.vgrp-list-empty {
+        display: block;
+        padding: 12px;
+        border: 1px solid #E6E1D8;
+        border-radius: 14px;
+        background: #FFFDFC;
+    }
+
+    #VendorGroupsTable tbody tr.vgrp-list-empty > td {
+        display: block;
+        padding: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+    }
+
+    #VendorFormModal .modal-header,
+    #VendorGroupFormModal .modal-header {
+        padding: 9px 11px !important;
+    }
+
+    #VendorFormModal #VendorFormModalBody,
+    #VendorGroupFormModal #VendorGroupFormModalBody {
+        padding: 10px 10px 14px !important;
+    }
+
+    #VendorModalForm > .p-4,
+    #VGroupModalForm > .p-4 {
+        gap: 9px;
+    }
+
+    .vend-form-card,
+    .vgrp-form-card {
+        padding: 0 11px 12px;
+    }
+
+    #VendorModalForm .vend-form-card .row > [class*="col-"],
+    #VGroupModalForm .vgrp-form-card .row > [class*="col-"] {
+        width: 100%;
+        max-width: 100%;
+        flex: 0 0 100%;
+    }
+
+    #VendorFormModal .vend-form-foot,
+    #VendorGroupFormModal .vgrp-form-foot {
+        gap: 7px;
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .vend-form-foot-info,
+    .vgrp-form-foot-label {
+        font-size: 10px;
+    }
+
+    .vend-form-foot-cancel,
+    .vgrp-form-foot-cancel {
+        min-height: 42px;
+        padding: 0 10px;
+        font-size: 12px;
+    }
+
+    #VendorFormModal #VendorFormSaveBtn,
+    #VendorGroupFormModal #VGroupSaveBtn {
+        min-width: 100px;
+        padding: 0 12px !important;
+    }
+
+    #vendorProfileModal .vtm-banner {
+        padding: 9px 10px;
+    }
+
+    #vendorProfileModal .vtm-banner-left {
+        gap: 7px;
+    }
+
+    #vendorProfileModal .vtm-banner-icon {
+        flex-basis: 34px;
+        width: 34px;
+        height: 34px;
+    }
+
+    #vendorProfileModal .vtm-doc-number {
+        font-size: 12px;
+    }
+
+    #vendorProfileModal .vtm-doc-meta {
+        max-width: 42vw;
+        font-size: 9px;
+    }
+
+    #vendorProfileModal .vtm-banner-right .cp-qa-btn,
+    #vendorProfileModal .vtm-banner-right .vtm-edit-btn,
+    #vendorProfileModal .vtm-banner-right .vtm-close-btn {
+        width: 34px;
+        min-height: 34px;
+        height: 34px;
+    }
+
+    #vpTabNav .nav-link {
+        min-height: 42px;
+        padding: 10px 9px !important;
+        font-size: 11px;
+    }
+
+    #vpTabContent .vp-tab-pane > .p-3,
+    #vpTabContent .vp-tab-pane > .p-4 {
+        padding: 10px !important;
+    }
+
+    #vpTabContent .cp-stmt-table {
+        min-width: 650px;
+    }
+
+    #vgrpDetailModal .modal-header {
+        padding: 10px 12px !important;
+    }
+
+    #vgrpDetailModal #vgrpDetailEditBtn {
+        width: 36px;
+        min-width: 36px;
+        padding: 0 !important;
+        font-size: 0 !important;
+    }
+
+    #vgrpDetailModal #vgrpDetailEditBtn i {
+        margin: 0 !important;
+        font-size: 16px !important;
+    }
+
+    #vgrpDetailModal #vgrpDetailModalBody > .row.g-3.p-4.pb-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px !important;
+        padding: 12px 12px 10px !important;
+    }
+
+    #vgrpDetailModal #vgrpDetailModalBody .p-3.rounded-3.text-center {
+        min-height: 80px;
+        padding: 9px 7px !important;
+    }
+
+    #vgrpDetailModal .vgrp-detail-members-title {
+        margin: 2px 12px 8px;
+    }
+
+    #vgrpDetailModal #vgrpDetailModalBody > .px-4.pb-4 {
+        padding: 0 12px 14px !important;
+    }
+
+    #vgrpDetailModal #vgrpDetailModalBody table.table {
+        display: block;
+        border: 0;
+        border-radius: 0;
+        overflow: visible;
+        background: transparent;
+    }
+
+    #vgrpDetailModal #vgrpDetailModalBody table thead {
+        display: none !important;
+    }
+
+    #vgrpDetailModal #vgrpDetailModalBody table tbody {
+        display: grid;
+        gap: 9px;
+    }
+
+    #vgrpDetailModal #vgrpDetailModalBody table tbody tr.vgrp-member-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+        gap: 8px 12px;
+        padding: 12px;
+        border: 1px solid #E6E1D8;
+        border-radius: 13px;
+        background: #FFFDFC;
+        box-shadow: 0 6px 16px rgba(18, 26, 23, .05);
+    }
+
+    #vgrpDetailModal #vgrpDetailModalBody table tbody tr.vgrp-member-row > td {
+        display: block;
+        min-width: 0;
+        padding: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+        text-align: left !important;
+    }
+
+    #vgrpDetailModal #vgrpDetailModalBody table tbody tr.vgrp-member-row > td:first-child {
+        display: none !important;
+    }
+
+    #vgrpDetailModal #vgrpDetailModalBody table tbody tr.vgrp-member-row > td:nth-child(2) {
+        grid-column: 1 / -1;
+        color: #121A17 !important;
+        font-size: 13px;
+    }
+
+    #vgrpDetailModal #vgrpDetailModalBody table tbody tr.vgrp-member-row > td:nth-child(2) > div:first-child {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px;
+        overflow-wrap: anywhere;
+    }
+
+    #vgrpDetailModal #vgrpDetailModalBody table tbody tr.vgrp-member-row > td:nth-child(3) {
+        grid-column: 1;
+        grid-row: 2;
+        color: #3B4743;
+        font-size: 11px;
+        overflow-wrap: anywhere;
+    }
+
+    #vgrpDetailModal #vgrpDetailModalBody table tbody tr.vgrp-member-row > td:nth-child(3)::before,
+    #vgrpDetailModal #vgrpDetailModalBody table tbody tr.vgrp-member-row > td:nth-child(4)::before {
+        display: block;
+        margin-bottom: 3px;
+        color: #8A948F;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+    }
+
+    #vgrpDetailModal #vgrpDetailModalBody table tbody tr.vgrp-member-row > td:nth-child(3)::before {
+        content: "Mobile";
+    }
+
+    #vgrpDetailModal #vgrpDetailModalBody table tbody tr.vgrp-member-row > td:nth-child(4) {
+        grid-column: 2;
+        grid-row: 2;
+        justify-self: end;
+        color: #157A5A;
+        font-size: 12px;
+        font-weight: 800;
+        text-align: right !important;
+        white-space: nowrap;
+    }
+
+    #vgrpDetailModal #vgrpDetailModalBody table tbody tr.vgrp-member-row > td:nth-child(4)::before {
+        content: "Balance";
+        text-align: right;
+    }
+
+    #vgrpDetailModal #vgrpDetailModalBody table tbody tr.vgrp-member-row > td:nth-child(4) > div {
+        margin-top: 3px;
+        color: #66736E !important;
+        font-size: 10px;
+        font-weight: 600 !important;
+    }
+
+    #vgrpDetailModal #vgrpDetailModalBody table tbody tr.vgrp-empty-row {
+        display: block;
+        border: 1px dashed #D6CFC2;
+        border-radius: 12px;
+        background: #FFFDFC;
+    }
+
+    #vgrpDetailModal #vgrpDetailModalBody table tbody tr.vgrp-empty-row > td {
+        display: block !important;
+        padding: 18px 12px !important;
+        border: 0 !important;
+        text-align: center !important;
+    }
+
+    #vgrpDetailModal #vgrpDetailModalBody table tfoot,
+    #vgrpDetailModal #vgrpDetailModalBody table tfoot tr,
+    #vgrpDetailModal #vgrpDetailModalBody table tfoot td {
+        display: block;
+        width: 100%;
+    }
+
+    #vgrpDetailModal #vgrpDetailModalBody table tfoot {
+        margin-top: 9px;
+    }
+
+    #vgrpDetailModal #vgrpDetailModalBody table tfoot td {
+        padding: 10px 12px !important;
+        border: 1px solid #E6E1D8 !important;
+        border-radius: 12px;
+        background: #FFFDFC !important;
+        text-align: left !important;
+        white-space: normal;
+    }
+}
+
+/* Vendor list: mirror Customers' responsive table-to-card layout.
+   The desktop table is intentionally untouched. */
+/* Vendor Groups: match the Customers Groups card layout on tablets as well. */
+@media (min-width: 768px) and (max-width: 1024px) {
+    #vgrpTableSection .table-responsive { overflow: visible !important; }
+    #VendorGroupsTable {
+        display: block;
+        width: 100%;
+        min-width: 0 !important;
+        border: 0;
+        background: transparent;
+    }
+    #VendorGroupsTable thead { display: none !important; }
+    #VendorGroupsTable tbody {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        padding: 0 0 14px;
+        background: transparent;
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-row {
+        display: grid;
+        grid-template-columns: 22px minmax(0, 1fr) auto;
+        grid-auto-rows: min-content;
+        align-items: center;
+        gap: 8px 10px;
+        width: 100%;
+        min-width: 0;
+        padding: 14px;
+        border: 1px solid #E6E1D8;
+        border-radius: 16px;
+        background: #FFFDFC;
+        box-shadow: 0 10px 30px rgba(18, 26, 23, .06);
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-row > td {
+        display: block !important;
+        min-width: 0;
+        padding: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+        text-align: left !important;
+        vertical-align: middle !important;
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(1) {
+        grid-column: 1;
+        grid-row: 1;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        min-width: 22px;
+        height: 42px;
+        margin: 0;
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(1) .form-check,
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(1) .form-check-input {
+        margin: 0 !important;
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(2) {
+        grid-column: 2;
+        grid-row: 1;
+        min-width: 0;
+        overflow: hidden;
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(2) .vgrp-view-btn {
+        display: inline-block;
+        max-width: 100%;
+        overflow: hidden;
+        color: #121A17 !important;
+        font-size: 15px !important;
+        line-height: 1.3;
+        text-align: left;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(2) > div + div {
+        overflow: hidden;
+        color: #66736E !important;
+        font-size: 11px !important;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(9) {
+        grid-column: 3;
+        grid-row: 1;
+        justify-self: end;
+        width: auto;
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(9) > .d-flex {
+        justify-content: flex-end !important;
+        gap: 4px !important;
+        min-height: 38px;
+        white-space: nowrap;
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(4) {
+        grid-column: 2;
+        grid-row: 3;
+        justify-self: start;
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(4) .badge {
+        max-width: 100%;
+        overflow: hidden;
+        border-radius: 999px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(3) {
+        grid-column: 3;
+        grid-row: 3;
+        justify-self: end;
+        overflow: hidden;
+        color: #66736E;
+        font-size: 11px;
+        text-align: right !important;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(6) {
+        grid-column: 2 / -1;
+        grid-row: 4;
+        overflow: hidden;
+        color: #3B4743;
+        font-size: 12px;
+        text-overflow: ellipsis;
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(5) {
+        grid-column: 2;
+        grid-row: 5;
+        justify-self: start;
+        color: #66736E;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(5)::before {
+        content: "Members";
+        margin-right: 6px;
+        color: #66736E;
+        font-size: 11px;
+        font-weight: 600;
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(8) {
+        grid-column: 3;
+        grid-row: 5;
+        justify-self: end;
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(8) .badge {
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(7) {
+        grid-column: 2 / -1;
+        grid-row: 6;
+        display: flex !important;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+        padding: 8px 10px !important;
+        border-radius: 10px !important;
+        background: #F3F1ED !important;
+        color: #3B4743 !important;
+        font-size: 12px;
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(7) > div {
+        display: inline;
+        min-width: 0;
+        overflow: hidden;
+        color: inherit !important;
+        font-size: inherit !important;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-empty {
+        display: block;
+        grid-column: 1 / -1;
+        padding: 12px;
+        border: 1px solid #E6E1D8;
+        border-radius: 14px;
+        background: #FFFDFC;
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-empty > td {
+        display: block;
+        padding: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+    }
+
+    /* Keep the checkbox in its own column instead of over the group name. */
+    #VendorGroupsTable tbody tr.vgrp-list-row {
+        grid-template-columns: 20px minmax(0, 1fr) auto;
+        align-items: start;
+        column-gap: 8px;
+        row-gap: 6px;
+        padding: 12px 10px 10px 8px;
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(1) {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
+        align-self: center;
+        display: flex;
+        width: 20px;
+        min-width: 20px;
+        padding-top: 0 !important;
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(2) {
+        grid-column: 2;
+        grid-row: 1;
+        padding: 0 !important;
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(9) {
+        grid-column: 3;
+        grid-row: 1;
+        align-self: start;
+        padding: 0 !important;
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(3) {
+        grid-column: 3;
+        grid-row: 3;
+        justify-self: end;
+        margin: 0 !important;
+        text-align: right !important;
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(4) {
+        grid-column: 2;
+        grid-row: 3;
+        margin: 0 !important;
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(5) {
+        grid-column: 2;
+        grid-row: 5;
+        margin: 0 !important;
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(6) {
+        grid-column: 2 / -1;
+        grid-row: 4;
+        margin: 0 !important;
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(7) {
+        grid-column: 2 / -1;
+        grid-row: 6;
+        margin: 0 !important;
+    }
+    #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(8) {
+        grid-column: 3;
+        grid-row: 5;
+        justify-self: end;
+        margin: 0 !important;
+    }
+}
+
+.apex-vend-page .vend-list-head { display: none; }
+.apex-vend-page .vend-company-sub,
+.apex-vend-page #VendorsTable .vend-mobile-contact-row,
+.apex-vend-page #VendorsTable .vend-mobile-edit-li,
+.apex-vend-page #VendorsTable .vend-mobile-edit-sep,
+.apex-vend-page #VendorsTable .vend-mobile-status-item,
+.apex-vend-page #VendorsTable .vend-dd-icon-mobile { display: none; }
+.apex-vend-page #VendorsTable .vend-dd-icon-desk { display: inline; }
+.apex-vend-page .vend-bulk-bar { display: none; }
+
+@media (max-width: 1024px) {
+    .apex-vend-page {
+        --vend-bg: #F7F5F1;
+        --vend-ink: #121A17;
+        --vend-ink-soft: #3B4743;
+        --vend-ink-muted: #66736E;
+        --vend-line: #E6E1D8;
+        --vend-line-strong: #D6CFC2;
+        --vend-white: #FFFDFC;
+        --vend-green: #1F3D2B;
+        --vend-shadow: 0 10px 30px rgba(18, 26, 23, .06);
+    }
+
+    .apex-vend-page .apex-main-card {
+        background: transparent !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+    }
+
+    .apex-vend-page .vend-list-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 0 2px 12px;
+    }
+    .apex-vend-page .vend-list-info {
+        color: var(--vend-ink-muted);
+        font-size: 12px;
+    }
+    .apex-vend-page .vend-list-info strong { color: var(--vend-ink-soft); }
+    .apex-vend-page .vend-sort-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 8px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--vend-ink-soft);
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+    .apex-vend-page .vend-sort-btn:hover,
+    .apex-vend-page .vend-sort-btn:focus-visible {
+        background: var(--vend-white);
+        color: var(--vend-green);
+    }
+
+    .apex-vend-page #vendTableSection .table-responsive {
+        display: block !important;
+        overflow: visible !important;
+    }
+    .apex-vend-page #VendorsTable {
+        display: block;
+        width: 100%;
+        min-width: 0 !important;
+        margin: 0;
+        border: 0;
+        background: transparent;
+    }
+    .apex-vend-page #VendorsTable thead { display: none !important; }
+    .apex-vend-page #VendorsTable tbody {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        padding: 0 0 16px;
+        background: transparent;
+    }
+    .apex-vend-page #VendorsTable tbody tr:not(.r2k-empty-row):not(.r2k-loading-row) {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 8px 12px;
+        width: 100%;
+        padding: 14px 16px;
+        border: 1px solid var(--vend-line);
+        border-radius: 16px;
+        background: var(--vend-white);
+        box-shadow: var(--vend-shadow);
+        transition: border-color .15s, box-shadow .15s;
+    }
+    .apex-vend-page #VendorsTable tbody tr:not(.r2k-empty-row):not(.r2k-loading-row):hover {
+        border-color: var(--vend-line-strong);
+        box-shadow: 0 12px 32px rgba(18, 26, 23, .09);
+    }
+    .apex-vend-page #VendorsTable tbody tr.r2k-empty-row {
+        display: block;
+        grid-column: 1 / -1;
+        padding: 12px;
+        border: 1px solid var(--vend-line);
+        border-radius: 14px;
+        background: var(--vend-white);
+    }
+    .apex-vend-page #VendorsTable tbody tr.r2k-empty-row > td {
+        display: block;
+        padding: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+    }
+    .apex-vend-page #VendorsTable tbody tr.r2k-loading-row {
+        display: block !important;
+        grid-column: 1 / -1 !important;
+        width: 100% !important;
+        min-height: 220px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+    .apex-vend-page #VendorsTable tbody tr.r2k-loading-row::before {
+        display: none !important;
+        content: none !important;
+    }
+    .apex-vend-page #VendorsTable tbody tr.r2k-loading-row > td {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        min-height: 220px !important;
+        padding: 24px 16px !important;
+        border: 0 !important;
+        background: transparent !important;
+        text-align: center !important;
+    }
+    .apex-vend-page #VendorsTable .r2k-loading-inline {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 8px;
+        margin: 0 auto;
+    }
+    .apex-vend-page #VendorsTable tbody tr.row-sel {
+        border-color: var(--mobile-line-strong, #9DB7A7) !important;
+        box-shadow: 0 0 0 1px var(--mobile-line-strong, #9DB7A7),
+            0 10px 24px rgba(var(--mobile-accent-rgb, 31, 61, 43), .10) !important;
+        background: var(--mobile-accent-soft, #F7FAF8) !important;
+    }
+    .apex-vend-page #VendorsTable tbody tr:not(.r2k-empty-row):not(.r2k-loading-row)::before {
+        content: "";
+        display: block;
+        grid-column: 1 / -1;
+        grid-row: 2;
+        height: 1px;
+        background: var(--vend-line);
+    }
+    .apex-vend-page #VendorsTable tbody tr > td {
+        display: block;
+        min-width: 0;
+        padding: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+        text-align: left !important;
+        vertical-align: middle !important;
+    }
+    .apex-vend-page #VendorsTable tbody tr:hover > td {
+        background: transparent !important;
+        color: inherit !important;
+    }
+
+    /* Checkbox stays reachable without taking a grid cell. */
+    .apex-vend-page #VendorsTable tbody tr > td:nth-child(1) {
+        position: absolute !important;
+        top: 16px;
+        left: 12px;
+        z-index: 3;
+        display: flex !important;
+        width: 18px;
+        min-width: 18px;
+        height: 18px;
+        align-items: center;
+        justify-content: center;
+    }
+    .apex-vend-page #VendorsTable td:nth-child(1) .form-check {
+        min-height: 18px;
+        margin: 0;
+        padding: 0;
+        line-height: 1;
+    }
+    .apex-vend-page #VendorsTable td:nth-child(1) .form-check-input {
+        width: 18px;
+        height: 18px;
+        margin: 0;
+        border-color: var(--vend-line-strong);
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    .apex-vend-page #VendorsTable td:nth-child(1) .form-check-input:checked {
+        background-color: var(--vend-green);
+        border-color: var(--vend-green);
+    }
+    .apex-vend-page #VendorsTable td:nth-child(2) { display: none !important; }
+
+    /* Name/action row. */
+    .apex-vend-page #VendorsTable td.vend-name-cell {
+        grid-column: 1;
+        grid-row: 1;
+        padding-left: 24px !important;
+        padding-right: 4px !important;
+    }
+    .apex-vend-page #VendorsTable td.vend-name-cell > .d-flex {
+        align-items: flex-start;
+        gap: 10px !important;
+    }
+    .apex-vend-page #VendorsTable td.vend-name-cell .avatar.avatar-sm {
+        width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+        margin: 0 !important;
+        border-radius: 13px !important;
+        overflow: hidden;
+    }
+    .apex-vend-page #VendorsTable td.vend-name-cell .avatar img,
+    .apex-vend-page #VendorsTable td.vend-name-cell .avatar .avatar-initial {
+        width: 42px;
+        height: 42px;
+        object-fit: cover;
+    }
+    .apex-vend-page #VendorsTable .vend-name-content { min-width: 0; }
+    .apex-vend-page #VendorsTable .vend-profile-link {
+        display: inline-block;
+        max-width: 100%;
+        color: var(--vend-ink) !important;
+        font-size: 14px;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+    .apex-vend-page #VendorsTable .vend-status-dropdown { margin-top: 3px; }
+    .apex-vend-page #VendorsTable td:nth-child(9) {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+        align-self: start;
+    }
+    .apex-vend-page #VendorsTable td:nth-child(9) > .d-flex {
+        justify-content: flex-end !important;
+        gap: 2px !important;
+    }
+    .apex-vend-page #VendorsTable .vend-edit-btn-inline {
+        display: inline-flex;
+        width: 30px;
+        height: 30px;
+        align-items: center;
+        justify-content: center;
+        color: var(--vend-ink-muted) !important;
+        border-radius: 8px;
+    }
+    .apex-vend-page #VendorsTable .trans-actions-btn {
+        padding: 2px 4px;
+        border: 0 !important;
+        background: transparent !important;
+        color: #8A948F !important;
+        line-height: 1;
+    }
+
+    /* Tablet keeps the full contact fields; phone layout moves them into the name cell. */
+    .apex-vend-page #VendorsTable td:nth-child(4) {
+        grid-column: 2;
+        grid-row: 3;
+        color: var(--vend-ink-soft);
+        font-size: 11px;
+        text-align: right !important;
+    }
+    .apex-vend-page #VendorsTable td:nth-child(4)::before,
+    .apex-vend-page #VendorsTable td:nth-child(5)::before {
+        display: block;
+        margin-bottom: 3px;
+        color: var(--vend-ink-muted);
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+    }
+    .apex-vend-page #VendorsTable td:nth-child(4)::before { content: "Area"; }
+    .apex-vend-page #VendorsTable td:nth-child(5) {
+        grid-column: 1;
+        grid-row: 3;
+        color: var(--vend-ink-soft);
+        font-size: 11px;
+    }
+    .apex-vend-page #VendorsTable td:nth-child(5)::before { content: "Mobile"; }
+    .apex-vend-page #VendorsTable td:nth-child(8) {
+        grid-column: 1 / -1;
+        grid-row: 5;
+        display: flex !important;
+        align-items: center;
+        color: var(--vend-ink-muted);
+        font-size: 11px;
+    }
+    .apex-vend-page #VendorsTable td:nth-child(8) .r2k-col-date-by,
+    .apex-vend-page #VendorsTable td:nth-child(8) .r2k-col-date-ago { display: none; }
+    .apex-vend-page #VendorsTable td.vend-gstin-cell {
+        grid-column: 1;
+        grid-row: 4;
+        color: var(--vend-ink-soft);
+        font-size: 11px;
+        overflow-wrap: anywhere;
+    }
+    .apex-vend-page #VendorsTable td.vend-gstin-cell::before {
+        content: "GSTIN / Company";
+        display: block;
+        margin-bottom: 3px;
+        color: var(--vend-ink-muted);
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+    }
+    .apex-vend-page #VendorsTable td:nth-child(7) {
+        grid-column: 2;
+        grid-row: 4;
+        justify-self: end;
+        text-align: right !important;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+    .apex-vend-page #VendorsTable td:nth-child(7)::before {
+        content: "Balance";
+        display: block;
+        margin-bottom: 3px;
+        color: var(--vend-ink-muted);
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+    }
+    .apex-vend-page #VendorsTable td:nth-child(7) > div:last-child {
+        font-size: 10px !important;
+        font-weight: 600 !important;
+    }
+
+    .apex-vend-page #vendTableSection .apex-pag-sticky { display: flex !important; }
+
+    /* Filter chip is only a fallback when the shared tab/filter switcher fails to initialize. */
+    .apex-vend-page .vend-mobile-filter-row { display: none !important; }
+    .apex-vend-page.vend-no-mobile-switcher .vend-mobile-filter-row {
+        display: flex !important;
+        flex: 1 1 100%;
+        order: 4;
+    }
+
+    /* Selection action bar, same tablet/mobile behavior as Customers. */
+    .apex-vend-page .vend-bulk-bar {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        z-index: 1065;
+        display: none;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: var(--mobile-accent, #1F3D2B);
+        color: #F6F3ED;
+        box-shadow: 0 14px 30px rgba(18, 26, 23, .28);
+    }
+    .apex-vend-page .vend-bulk-bar.is-visible { display: flex; }
+    .apex-vend-page .vend-bulk-bar__count {
+        min-width: 0;
+        margin-right: auto;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+    .apex-vend-page .vend-bulk-bar__count small {
+        display: block;
+        color: rgba(246,243,237,.78);
+        font-size: 10px;
+        font-weight: 500;
+    }
+    .apex-vend-page .vend-bulk-bar__btn {
+        display: inline-flex;
+        height: 36px;
+        align-items: center;
+        gap: 6px;
+        padding: 0 12px;
+        border: 1px solid rgba(246,243,237,.22);
+        border-radius: 10px;
+        background: rgba(255,255,255,.08);
+        color: #F6F3ED;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+    .apex-vend-page .vend-bulk-bar__btn:hover,
+    .apex-vend-page .vend-bulk-bar__btn:active { background: rgba(255,255,255,.14); color: #fff; }
+    .apex-vend-page .vend-bulk-bar__btn--danger { border-color: #B94A3A; background: #B94A3A; }
+    .apex-vend-page .vend-bulk-bar__btn--danger:hover,
+    .apex-vend-page .vend-bulk-bar__btn--danger:active { background: #A84032; }
+    .apex-vend-page .vend-bulk-bar__btn i { font-size: 14px; }
+    body.vend-bulk-bar-open .apex-vend-page #VendorsPagination { padding-bottom: 84px !important; }
+}
+
+@media (max-width: 767.98px) {
+    .apex-vend-page .apex-main-card {
+        margin: 0 12px 12px !important;
+        padding: 0 12px;
+    }
+    .apex-vend-page #vendTableSection .table-responsive { display: block !important; }
+    .apex-vend-page #vendTableSection .apex-pag-sticky { display: flex !important; }
+    .apex-vend-page #VendorsTable tbody {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    .apex-vend-page #VendorsTable tbody tr:not(.r2k-empty-row):not(.r2k-loading-row) {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px 10px;
+        padding: 14px;
+        border-radius: 14px;
+    }
+    .apex-vend-page #VendorsTable tbody tr:not(.r2k-empty-row):not(.r2k-loading-row)::before { grid-row: 2; }
+    .apex-vend-page #VendorsTable td.vend-name-cell {
+        padding-left: 0 !important;
+        padding-right: 8px !important;
+    }
+    .apex-vend-page #VendorsTable td.vend-name-cell .avatar.avatar-sm {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+    }
+    .apex-vend-page #VendorsTable td.vend-name-cell .avatar img,
+    .apex-vend-page #VendorsTable td.vend-name-cell .avatar .avatar-initial {
+        width: 40px;
+        height: 40px;
+    }
+    .apex-vend-page #VendorsTable .vend-company-sub {
+        display: block;
+        margin-top: 2px;
+        overflow: hidden;
+        color: var(--vend-ink-muted);
+        font-size: 12px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .apex-vend-page #VendorsTable .vend-gstin-company-repeat { display: none; }
+    .apex-vend-page #VendorsTable .vend-status-dropdown { display: none !important; }
+    .apex-vend-page #VendorsTable .vend-mobile-contact-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 12px;
+        margin-top: 5px;
+        color: var(--vend-ink-soft);
+        font-size: 11px;
+    }
+    .apex-vend-page #VendorsTable .vend-mcr-phone,
+    .apex-vend-page #VendorsTable .vend-mcr-area {
+        display: inline-flex;
+        min-width: 0;
+        align-items: center;
+        gap: 4px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .apex-vend-page #VendorsTable .vend-mcr-area { color: var(--vend-ink-muted); }
+    .apex-vend-page #VendorsTable .vend-mcr-icon {
+        flex: 0 0 13px;
+        font-size: 13px;
+        opacity: .8;
+    }
+    .apex-vend-page #VendorsTable td.vend-gstin-cell {
+        grid-column: 1;
+        grid-row: 3;
+    }
+    .apex-vend-page #VendorsTable td.vend-gstin-no-value { display: none !important; }
+    .apex-vend-page #VendorsTable tbody tr:has(.vend-gstin-no-value) td:nth-child(7) {
+        grid-column: 1 / -1;
+        justify-self: start;
+        text-align: left !important;
+    }
+    .apex-vend-page #VendorsTable td:nth-child(4),
+    .apex-vend-page #VendorsTable td:nth-child(5),
+    .apex-vend-page #VendorsTable td:nth-child(8) { display: none !important; }
+    .apex-vend-page #VendorsTable td:nth-child(7) {
+        grid-column: 2;
+        grid-row: 3;
+    }
+    .apex-vend-page #VendorsTable td:nth-child(9) { grid-row: 1; }
+    .apex-vend-page #VendorsTable .vend-edit-btn-inline { display: none !important; }
+    .apex-vend-page #VendorsTable .vend-mobile-edit-li,
+    .apex-vend-page #VendorsTable .vend-mobile-edit-sep,
+    .apex-vend-page #VendorsTable .vend-mobile-status-item { display: list-item !important; }
+    .apex-vend-page #VendorsTable .vend-mobile-edit-li .vend-edit-btn { display: block !important; }
+    .apex-vend-page #VendorsTable .vend-dd-icon-desk { display: none !important; }
+    .apex-vend-page #VendorsTable .vend-dd-icon-mobile { display: inline !important; }
+    .apex-vend-page .vend-bulk-bar { gap: 8px; padding: 10px; }
+    .apex-vend-page .vend-bulk-bar__btn { min-width: 38px; justify-content: center; padding: 0 10px; }
+
+    /* A real checkbox column prevents it from covering the vendor avatar. */
+    .apex-vend-page #VendorsTable tbody tr:not(.r2k-empty-row):not(.r2k-loading-row) {
+        grid-template-columns: 20px minmax(0, 1fr) auto;
+        align-items: start;
+    }
+    .apex-vend-page #VendorsTable tbody tr:not(.r2k-empty-row):not(.r2k-loading-row) > td:nth-child(1) {
+        position: static !important;
+        grid-column: 1;
+        grid-row: 1;
+        display: flex !important;
+        width: 20px;
+        min-width: 20px;
+        height: 42px;
+        align-items: center;
+        justify-content: center;
+        padding: 0 !important;
+    }
+    .apex-vend-page #VendorsTable td.vend-name-cell {
+        grid-column: 2;
+        grid-row: 1;
+        padding: 0 !important;
+    }
+    .apex-vend-page #VendorsTable td:nth-child(9) {
+        grid-column: 3;
+        grid-row: 1;
+    }
+    .apex-vend-page #VendorsTable td.vend-gstin-cell {
+        grid-column: 2 / -1;
+        grid-row: 3;
+    }
+    .apex-vend-page #VendorsTable td:nth-child(7) {
+        grid-column: 2 / -1;
+        grid-row: 4;
+        justify-self: start;
+        max-width: 100%;
+        text-align: left !important;
+    }
+    .apex-vend-page #VendorsTable tbody tr:has(.vend-gstin-no-value) td:nth-child(7) {
+        grid-column: 2 / -1;
+        grid-row: 3;
+    }
+}
+
+@media (max-width: 420px) {
+    .apex-vend-page .vend-bulk-bar__btn .vend-bulk-label { display: none; }
+}
+
+@media (min-width: 1025px) {
+    .apex-vend-page #vendBulkBar { display: none !important; }
+}
+
+/* Apply the organization-selected palette to every Vendor mobile surface.
+   Kept at the end so these rules win over legacy amber/green declarations and
+   inline presentation colors in the responsive modal markup. */
+@media (max-width: 767.98px) {
+    /* Main Vendor list, tab/filter chrome and group cards. */
+    html[data-mobile-theme] .apex-vend-page .apex-stats-strip,
+    html[data-mobile-theme] .apex-vend-page .apex-stat-item,
+    html[data-mobile-theme] .apex-vend-page .apex-main-card,
+    html[data-mobile-theme] .apex-vend-page #VendorGroupsTable tbody tr.vgrp-list-row,
+    html[data-mobile-theme] .apex-vend-page #VendorGroupsTable tbody tr.vgrp-list-empty {
+        border-color: var(--mobile-line) !important;
+        background-color: var(--mobile-surface) !important;
+        color: var(--mobile-ink);
+    }
+
+    html[data-mobile-theme] .apex-vend-page .apex-stat-item.active {
+        border-color: var(--mobile-accent) !important;
+        box-shadow: 0 0 0 1px var(--mobile-accent), 0 8px 22px rgba(var(--mobile-accent-rgb), .12) !important;
+    }
+
+    html[data-mobile-theme] .apex-vend-page #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(2),
+    html[data-mobile-theme] .apex-vend-page #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(2) .vgrp-view-btn {
+        color: var(--mobile-ink) !important;
+    }
+
+    html[data-mobile-theme] .apex-vend-page #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(3),
+    html[data-mobile-theme] .apex-vend-page #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(5),
+    html[data-mobile-theme] .apex-vend-page #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(6),
+    html[data-mobile-theme] .apex-vend-page #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(7),
+    html[data-mobile-theme] .apex-vend-page #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(5)::before {
+        color: var(--mobile-ink-soft) !important;
+    }
+
+    html[data-mobile-theme] .apex-vend-page #VendorGroupsTable tbody tr.vgrp-list-row > td:nth-child(7) {
+        background: var(--mobile-surface-soft) !important;
+    }
+
+    html[data-mobile-theme] .apex-vend-page #VendorGroupsTable .form-check-input:checked,
+    html[data-mobile-theme] .apex-vend-page #VendorsTable .form-check-input:checked {
+        border-color: var(--mobile-accent) !important;
+        background-color: var(--mobile-accent) !important;
+    }
+
+    html[data-mobile-theme] .apex-vend-page .apex-vend-filter-chip.has-active,
+    html[data-mobile-theme] .apex-vend-page .apex-vend-filter-chip.has-active i {
+        border-color: var(--mobile-accent) !important;
+        background: var(--mobile-accent-soft) !important;
+        color: var(--mobile-accent) !important;
+    }
+
+    html[data-mobile-theme] #vendMobileFilterCanvas {
+        border-color: var(--mobile-line) !important;
+        background: var(--mobile-page-bg) !important;
+    }
+
+    html[data-mobile-theme] #vendMobileFilterCanvas .offcanvas-header {
+        border-color: var(--mobile-line-strong) !important;
+        background: var(--mobile-accent) !important;
+    }
+
+    html[data-mobile-theme] #vendMobileFilterCanvas .offcanvas-title,
+    html[data-mobile-theme] #vendMobileFilterCanvas .offcanvas-title i {
+        color: #fff !important;
+    }
+
+    html[data-mobile-theme] #vendMobileFilterCanvas .offcanvas-body {
+        background: var(--mobile-page-bg) !important;
+    }
+
+    html[data-mobile-theme] #vendMobileFilterCanvas .vend-filter-section-title {
+        color: var(--mobile-accent) !important;
+    }
+
+    html[data-mobile-theme] #vendMobileFilterCanvas .vend-filter-btn-full,
+    html[data-mobile-theme] #vendMobileFilterCanvas .vend-filter-btn-full i {
+        border-color: var(--mobile-line) !important;
+        background: var(--mobile-surface) !important;
+        color: var(--mobile-ink) !important;
+    }
+
+    html[data-mobile-theme] #vendMobileFilterCanvas .vend-filter-btn-full i {
+        color: var(--mobile-accent) !important;
+    }
+
+    html[data-mobile-theme] #vendMobileFilterCanvas .vend-filter-btn-full:hover,
+    html[data-mobile-theme] #vendMobileFilterCanvas .vend-filter-btn-full:focus-visible,
+    html[data-mobile-theme] #vendMobileFilterCanvas .vend-filter-btn-full:active,
+    html[data-mobile-theme] #vendMobileFilterCanvas .vend-filter-btn-full.active,
+    html[data-mobile-theme] #vendMobileFilterCanvas .vend-filter-btn-full.active i {
+        border-color: var(--mobile-accent) !important;
+        background: var(--mobile-accent-soft) !important;
+        color: var(--mobile-accent) !important;
+    }
+
+    /* The table filter popovers are rendered at body level, outside the page
+       wrapper, so target the Vendor-specific panel IDs directly. */
+    html[data-mobile-theme] #vendTagFilterBox,
+    html[data-mobile-theme] #vendStatusFilterBox,
+    html[data-mobile-theme] #vendUserFilterBox,
+    html[data-mobile-theme] #vendGrpTypeFilterBox,
+    html[data-mobile-theme] #vendGrpPartyFilterBox {
+        border-color: var(--mobile-line) !important;
+        background: var(--mobile-surface) !important;
+        color: var(--mobile-ink) !important;
+    }
+
+    html[data-mobile-theme] #vendTagFilterBox .catg-filter-header,
+    html[data-mobile-theme] #vendStatusFilterBox .catg-filter-header,
+    html[data-mobile-theme] #vendUserFilterBox .catg-filter-header,
+    html[data-mobile-theme] #vendGrpTypeFilterBox .catg-filter-header,
+    html[data-mobile-theme] #vendGrpPartyFilterBox .catg-filter-header {
+        border-color: var(--mobile-accent) !important;
+        background: var(--mobile-accent) !important;
+    }
+
+    html[data-mobile-theme] #vendTagFilterBox .catg-filter-title,
+    html[data-mobile-theme] #vendStatusFilterBox .catg-filter-title,
+    html[data-mobile-theme] #vendUserFilterBox .catg-filter-title,
+    html[data-mobile-theme] #vendGrpTypeFilterBox .catg-filter-title,
+    html[data-mobile-theme] #vendGrpPartyFilterBox .catg-filter-title,
+    html[data-mobile-theme] #vendTagFilterBox .catg-filter-header .badge,
+    html[data-mobile-theme] #vendStatusFilterBox .catg-filter-header .badge,
+    html[data-mobile-theme] #vendUserFilterBox .catg-filter-header .badge,
+    html[data-mobile-theme] #vendGrpTypeFilterBox .catg-filter-header .badge,
+    html[data-mobile-theme] #vendGrpPartyFilterBox .catg-filter-header .badge {
+        color: #fff !important;
+    }
+
+    html[data-mobile-theme] #vendTagFilterBox .catg-filter-header .badge,
+    html[data-mobile-theme] #vendStatusFilterBox .catg-filter-header .badge,
+    html[data-mobile-theme] #vendUserFilterBox .catg-filter-header .badge,
+    html[data-mobile-theme] #vendGrpTypeFilterBox .catg-filter-header .badge,
+    html[data-mobile-theme] #vendGrpPartyFilterBox .catg-filter-header .badge {
+        background: rgba(255,255,255,.18) !important;
+    }
+
+    html[data-mobile-theme] #vendTagFilterBox .catg-filter-search-wrap,
+    html[data-mobile-theme] #vendStatusFilterBox .catg-filter-search-wrap,
+    html[data-mobile-theme] #vendUserFilterBox .catg-filter-search-wrap,
+    html[data-mobile-theme] #vendGrpTypeFilterBox .catg-filter-search-wrap,
+    html[data-mobile-theme] #vendGrpPartyFilterBox .catg-filter-search-wrap,
+    html[data-mobile-theme] #vendTagFilterBox .catg-select-all-wrap,
+    html[data-mobile-theme] #vendStatusFilterBox .catg-select-all-wrap,
+    html[data-mobile-theme] #vendUserFilterBox .catg-select-all-wrap,
+    html[data-mobile-theme] #vendGrpTypeFilterBox .catg-select-all-wrap,
+    html[data-mobile-theme] #vendGrpPartyFilterBox .catg-select-all-wrap,
+    html[data-mobile-theme] #vendTagFilterBox .catg-filter-footer,
+    html[data-mobile-theme] #vendStatusFilterBox .catg-filter-footer,
+    html[data-mobile-theme] #vendUserFilterBox .catg-filter-footer,
+    html[data-mobile-theme] #vendGrpTypeFilterBox .catg-filter-footer,
+    html[data-mobile-theme] #vendGrpPartyFilterBox .catg-filter-footer {
+        border-color: var(--mobile-line) !important;
+        background: var(--mobile-surface-soft) !important;
+        color: var(--mobile-ink) !important;
+    }
+
+    html[data-mobile-theme] #vendTagFilterBox .catg-list-item:hover,
+    html[data-mobile-theme] #vendStatusFilterBox .catg-list-item:hover,
+    html[data-mobile-theme] #vendUserFilterBox .catg-list-item:hover,
+    html[data-mobile-theme] #vendGrpTypeFilterBox .catg-list-item:hover,
+    html[data-mobile-theme] #vendGrpPartyFilterBox .catg-list-item:hover {
+        background: var(--mobile-accent-soft) !important;
+        color: var(--mobile-accent) !important;
+    }
+
+    /* Vendor and Vendor Group Add/Edit forms */
+    html[data-mobile-theme] #VendorFormModal .modal-content,
+    html[data-mobile-theme] #VendorGroupFormModal .modal-content {
+        background: var(--mobile-page-bg) !important;
+    }
+
+    html[data-mobile-theme] #VendorFormModal .modal-header,
+    html[data-mobile-theme] #VendorGroupFormModal .modal-header,
+    html[data-mobile-theme] #VendorFormModal .vend-form-foot,
+    html[data-mobile-theme] #VendorGroupFormModal .vgrp-form-foot {
+        border-color: var(--mobile-line) !important;
+        background: var(--mobile-surface) !important;
+    }
+
+    html[data-mobile-theme] #VendorFormModal #VendorFormModalBody,
+    html[data-mobile-theme] #VendorGroupFormModal #VendorGroupFormModalBody {
+        background: var(--mobile-page-bg) !important;
+    }
+
+    html[data-mobile-theme] #VendorFormModal .modal-doc-icon,
+    html[data-mobile-theme] #VendorGroupFormModal .modal-doc-icon {
+        border-color: var(--mobile-line-strong) !important;
+        background: var(--mobile-accent-soft) !important;
+    }
+
+    html[data-mobile-theme] #VendorFormModal .modal-doc-icon-inner,
+    html[data-mobile-theme] #VendorGroupFormModal .modal-doc-icon-inner {
+        color: var(--mobile-accent) !important;
+    }
+
+    html[data-mobile-theme] #VendorFormModal #VendorFormModalTitle,
+    html[data-mobile-theme] #VendorGroupFormModal #VGroupModalTitle,
+    html[data-mobile-theme] #VendorModalForm .modal-title,
+    html[data-mobile-theme] #VGroupModalForm .modal-title {
+        color: var(--mobile-ink) !important;
+    }
+
+    html[data-mobile-theme] #VendorModalForm .vend-form-card,
+    html[data-mobile-theme] #VGroupModalForm .vgrp-form-card {
+        border-color: var(--mobile-line) !important;
+        background: var(--mobile-surface) !important;
+        box-shadow: 0 8px 24px rgba(var(--mobile-accent-rgb), .06) !important;
+    }
+
+    html[data-mobile-theme] #VendorModalForm .vend-form-card > .card-header,
+    html[data-mobile-theme] #VGroupModalForm .vgrp-form-card > .card-header {
+        border-color: var(--mobile-line) !important;
+        color: var(--mobile-ink) !important;
+    }
+
+    html[data-mobile-theme] #VendorModalForm .form-label,
+    html[data-mobile-theme] #VGroupModalForm .form-label {
+        color: var(--mobile-ink-soft) !important;
+    }
+
+    html[data-mobile-theme] #VendorModalForm .form-control,
+    html[data-mobile-theme] #VendorModalForm .form-select,
+    html[data-mobile-theme] #VendorModalForm .input-group-text,
+    html[data-mobile-theme] #VendorModalForm .r2k-cc-btn,
+    html[data-mobile-theme] #VGroupModalForm .form-control,
+    html[data-mobile-theme] #VGroupModalForm .form-select,
+    html[data-mobile-theme] #VGroupModalForm .input-group-text,
+    html[data-mobile-theme] #VGroupModalForm .r2k-cc-btn {
+        border-color: var(--mobile-line-strong) !important;
+        background-color: var(--mobile-surface) !important;
+        color: var(--mobile-ink) !important;
+    }
+
+    html[data-mobile-theme] #VendorModalForm .r2k-cc-dropdown,
+    html[data-mobile-theme] #VGroupModalForm .r2k-cc-dropdown {
+        border-color: var(--mobile-accent) !important;
+        background: var(--mobile-surface) !important;
+        color: var(--mobile-ink) !important;
+    }
+
+    html[data-mobile-theme] #VendorModalForm .country-code-hint,
+    html[data-mobile-theme] #VGroupModalForm .country-code-hint {
+        color: var(--mobile-accent) !important;
+    }
+
+    html[data-mobile-theme] #VendorModalForm .form-control:focus,
+    html[data-mobile-theme] #VendorModalForm .form-select:focus,
+    html[data-mobile-theme] #VGroupModalForm .form-control:focus,
+    html[data-mobile-theme] #VGroupModalForm .form-select:focus {
+        border-color: var(--mobile-accent) !important;
+        box-shadow: 0 0 0 .2rem rgba(var(--mobile-accent-rgb), .16) !important;
+    }
+
+    html[data-mobile-theme] #VendorFormModal .vend-form-foot-info,
+    html[data-mobile-theme] #VendorGroupFormModal .vgrp-form-foot-label {
+        color: var(--mobile-ink-muted) !important;
+    }
+
+    html[data-mobile-theme] #VendorFormModal .vend-form-foot-cancel,
+    html[data-mobile-theme] #VendorGroupFormModal .vgrp-form-foot-cancel {
+        border-color: var(--mobile-line-strong) !important;
+        background: var(--mobile-surface-soft) !important;
+        color: var(--mobile-ink-soft) !important;
+    }
+
+    html[data-mobile-theme] #VendorFormModal #VendorFormSaveBtn,
+    html[data-mobile-theme] #VendorGroupFormModal #VGroupSaveBtn {
+        border-color: var(--mobile-accent) !important;
+        background: var(--mobile-accent) !important;
+        color: #fff !important;
+        box-shadow: 0 4px 12px rgba(var(--mobile-accent-rgb), .2) !important;
+    }
+
+    html[data-mobile-theme] #VendorFormModal #VendorFormSaveBtn:hover,
+    html[data-mobile-theme] #VendorFormModal #VendorFormSaveBtn:active,
+    html[data-mobile-theme] #VendorGroupFormModal #VGroupSaveBtn:hover,
+    html[data-mobile-theme] #VendorGroupFormModal #VGroupSaveBtn:active {
+        border-color: var(--mobile-accent-hover) !important;
+        background: var(--mobile-accent-hover) !important;
+    }
+
+    /* Vendor profile: banner, action controls, tabs and dynamically rendered
+       overview/transactions/statement/notes content. */
+    html[data-mobile-theme] #vendorProfileModal .modal-content,
+    html[data-mobile-theme] #vpTabContent {
+        background: var(--mobile-page-bg) !important;
+        color: var(--mobile-ink);
+    }
+
+    html[data-mobile-theme] #vendorProfileModal .vtm-banner {
+        --vtm-color: var(--mobile-accent) !important;
+        --vtm-bg: var(--mobile-accent-soft) !important;
+        --vtm-icon-bg: rgba(var(--mobile-accent-rgb), .14) !important;
+        border-color: var(--mobile-line) !important;
+        background: var(--mobile-accent-soft) !important;
+    }
+
+    html[data-mobile-theme] #vendorProfileModal .vtm-doc-number,
+    html[data-mobile-theme] #vendorProfileModal .vtm-doc-meta,
+    html[data-mobile-theme] #vendorProfileModal .cp-avatar-initials {
+        color: var(--mobile-accent) !important;
+    }
+
+    html[data-mobile-theme] #vendorProfileModal .vtm-banner-icon,
+    html[data-mobile-theme] #vendorProfileModal .cp-avatar-initials {
+        border-color: var(--mobile-line-strong) !important;
+        background: var(--mobile-accent-soft) !important;
+    }
+
+    html[data-mobile-theme] #vendorProfileModal .vtm-banner-right .cp-qa-btn,
+    html[data-mobile-theme] #vendorProfileModal .vtm-banner-right .vtm-edit-btn,
+    html[data-mobile-theme] #vendorProfileModal #vpStmtApplyBtn,
+    html[data-mobile-theme] #vendorProfileModal #vpNoteSaveBtn {
+        border-color: var(--mobile-accent) !important;
+        background: var(--mobile-accent) !important;
+        color: #fff !important;
+    }
+
+    html[data-mobile-theme] #vendorProfileModal .vtm-banner-right .cp-qa-btn:hover,
+    html[data-mobile-theme] #vendorProfileModal .vtm-banner-right .vtm-edit-btn:hover,
+    html[data-mobile-theme] #vendorProfileModal #vpStmtApplyBtn:hover,
+    html[data-mobile-theme] #vendorProfileModal #vpNoteSaveBtn:hover,
+    html[data-mobile-theme] #vendorProfileModal .vtm-banner-right .cp-qa-btn:active,
+    html[data-mobile-theme] #vendorProfileModal .vtm-banner-right .vtm-edit-btn:active,
+    html[data-mobile-theme] #vendorProfileModal #vpStmtApplyBtn:active,
+    html[data-mobile-theme] #vendorProfileModal #vpNoteSaveBtn:active {
+        border-color: var(--mobile-accent-hover) !important;
+        background: var(--mobile-accent-hover) !important;
+    }
+
+    html[data-mobile-theme] #vendorProfileModal #vpTabNav {
+        border-color: var(--mobile-line) !important;
+        background: var(--mobile-surface) !important;
+    }
+
+    html[data-mobile-theme] #vendorProfileModal #vpTabNav .nav-link {
+        border-color: transparent !important;
+        color: var(--mobile-ink-muted) !important;
+    }
+
+    html[data-mobile-theme] #vendorProfileModal #vpTabNav .nav-link.active {
+        border-color: var(--mobile-line) var(--mobile-line) var(--mobile-surface) !important;
+        background: var(--mobile-surface) !important;
+        color: var(--mobile-accent) !important;
+        box-shadow: inset 0 -2px 0 var(--mobile-accent);
+    }
+
+    html[data-mobile-theme] #vendorProfileModal .vp-mts-wrap {
+        border-color: var(--mobile-line) !important;
+        background: var(--mobile-surface) !important;
+    }
+
+    html[data-mobile-theme] #vendorProfileModal .vp-mts-wrap .mts-inner {
+        border-color: var(--mobile-line-strong) !important;
+        background: var(--mobile-surface) !important;
+    }
+
+    html[data-mobile-theme] #vendorProfileModal .vp-mts-wrap .mts-name {
+        color: var(--mobile-ink) !important;
+    }
+
+    html[data-mobile-theme] #vendorProfileModal .vp-mts-wrap .mts-caret {
+        color: var(--mobile-accent) !important;
+    }
+
+    html[data-mobile-theme] #vendorProfileModal #vpTabContent .vp-tab-pane > .p-3,
+    html[data-mobile-theme] #vendorProfileModal #vpTabContent .vp-tab-pane > .p-4,
+    html[data-mobile-theme] #vendorProfileModal #vpTabContent .card,
+    html[data-mobile-theme] #vendorProfileModal #vpTabContent .accordion-item {
+        border-color: var(--mobile-line) !important;
+        background-color: var(--mobile-surface) !important;
+        color: var(--mobile-ink);
+    }
+
+    html[data-mobile-theme] #vendorProfileModal #vpTabContent .card-header,
+    html[data-mobile-theme] #vendorProfileModal #vpTabContent .accordion-button,
+    html[data-mobile-theme] #vendorProfileModal #vpTabContent .table-light > *,
+    html[data-mobile-theme] #vendorProfileModal #vpTabContent .table-active > * {
+        border-color: var(--mobile-line) !important;
+        background-color: var(--mobile-surface-soft) !important;
+        color: var(--mobile-ink-soft) !important;
+    }
+
+    html[data-mobile-theme] #vendorProfileModal #vpTabContent_overview .card-header .text-warning,
+    html[data-mobile-theme] #vendorProfileModal #vpTabContent_overview .bg-label-primary,
+    html[data-mobile-theme] #vendorProfileModal #vpTabContent_overview .bg-label-warning,
+    html[data-mobile-theme] #vendorProfileModal #vpTabContent_transactions .accordion-button .bg-label-warning,
+    html[data-mobile-theme] #vendorProfileModal #vpTabContent_notes .bg-label-warning {
+        border-color: var(--mobile-line-strong) !important;
+        background-color: var(--mobile-accent-soft) !important;
+        color: var(--mobile-accent) !important;
+    }
+
+    html[data-mobile-theme] #vendorProfileModal #vpTabContent_overview [style*="background:#fffbe6"],
+    html[data-mobile-theme] #vendorProfileModal #vpTabContent_overview [style*="background: #fffbe6"] {
+        border-color: var(--mobile-line-strong) !important;
+        background: var(--mobile-accent-soft) !important;
+    }
+
+    html[data-mobile-theme] #vendorProfileModal #vpTabContent_overview [style*="background:#f59e0b"],
+    html[data-mobile-theme] #vendorProfileModal #vpTabContent_overview [style*="background: #f59e0b"] {
+        background: var(--mobile-accent) !important;
+    }
+
+    html[data-mobile-theme] #vendorProfileModal .vp-tx-new-btn,
+    html[data-mobile-theme] #vendorProfileModal .cp-stmt-btn,
+    html[data-mobile-theme] #vendorProfileModal .cp-tx-new-btn {
+        border-color: var(--mobile-line-strong) !important;
+        color: var(--mobile-accent) !important;
+    }
+
+    html[data-mobile-theme] #vendorProfileModal .vp-tx-new-btn:hover,
+    html[data-mobile-theme] #vendorProfileModal .cp-tx-new-btn:hover {
+        background: var(--mobile-accent-soft) !important;
+    }
+
+    html[data-mobile-theme] #vendorProfileModal .cp-note-quill-wrap,
+    html[data-mobile-theme] #vendorProfileModal .cp-note-quill-wrap .ql-toolbar,
+    html[data-mobile-theme] #vendorProfileModal .cp-note-quill-wrap .ql-container,
+    html[data-mobile-theme] #vendorProfileModal #vpTabContent_notes .cp-note-card,
+    html[data-mobile-theme] #vendorProfileModal #vpStmtPrintArea,
+    html[data-mobile-theme] #vendorProfileModal #vpStmtControls {
+        border-color: var(--mobile-line) !important;
+        background-color: var(--mobile-surface) !important;
+    }
+
+    html[data-mobile-theme] #vendorProfileModal .stmt-title {
+        color: var(--mobile-accent) !important;
+    }
+
+    html[data-mobile-theme] #vendorProfileModal .stmt-divider {
+        border-color: var(--mobile-line-strong) !important;
+    }
+
+    html[data-mobile-theme] #vendorProfileModal #vpNotesEmpty i,
+    html[data-mobile-theme] #vendorProfileModal #vpTabContent_overview .card-header .text-warning {
+        color: var(--mobile-accent) !important;
+    }
+
+    html[data-mobile-theme] #vendorProfileModal .cp-note-quill-wrap .ql-toolbar .ql-stroke,
+    html[data-mobile-theme] #vendorProfileModal .cp-note-quill-wrap .ql-toolbar .ql-fill,
+    html[data-mobile-theme] #vendorProfileModal .cp-note-quill-wrap .ql-toolbar button {
+        color: var(--mobile-accent) !important;
+        fill: var(--mobile-accent) !important;
+        stroke: var(--mobile-accent) !important;
+    }
+
+    html[data-mobile-theme] #vendorProfileModal .cp-stmt-label,
+    html[data-mobile-theme] #vendorProfileModal .stmt-bill-label {
+        color: var(--mobile-accent) !important;
+    }
+
+    html[data-mobile-theme] #vendorProfileModal .cp-stmt-input {
+        border-color: var(--mobile-line-strong) !important;
+        background: var(--mobile-surface) !important;
+        color: var(--mobile-ink) !important;
+    }
+
+    html[data-mobile-theme] #vendorProfileModal .cp-stmt-input:focus {
+        border-color: var(--mobile-accent) !important;
+        box-shadow: 0 0 0 .2rem rgba(var(--mobile-accent-rgb), .16) !important;
+    }
+
+    /* Send Communication shares its markup with Customers, but Vendors load
+       this stylesheet independently. Apply the saved palette only at phone
+       widths; keep validation/status colors semantically unchanged. */
+    html[data-mobile-theme] #SendCommModal .modal-content,
+    html[data-mobile-theme] #SendCommModal .modal-body {
+        background: var(--mobile-page-bg) !important;
+        color: var(--mobile-ink);
+    }
+
+    html[data-mobile-theme] #SendCommModal #CommModalHeader.vtm-banner,
+    html[data-mobile-theme] #SendCommModal .modal-footer {
+        background: var(--mobile-accent) !important;
+    }
+
+    html[data-mobile-theme] #SendCommModal .modal-body .comm-from-box,
+    html[data-mobile-theme] #SendCommModal .modal-body .comm-to-box,
+    html[data-mobile-theme] #SendCommModal .comm-editor,
+    html[data-mobile-theme] #SendCommModal #CommEmailSubject.form-control,
+    html[data-mobile-theme] #SendCommModal #CommTokenToggleBtn,
+    html[data-mobile-theme] #SendCommModal #CommTypeTabs .comm-type-tab.active,
+    html[data-mobile-theme] #SendCommModal #CommTypeTabs .comm-type-tab.btn-primary,
+    html[data-mobile-theme] #SendCommModal #commAttachList .prod-attach-item {
+        border-color: var(--mobile-line) !important;
+        background-color: var(--mobile-surface) !important;
+        color: var(--mobile-ink) !important;
+    }
+
+    html[data-mobile-theme] #SendCommModal #CommTypeTabs,
+    html[data-mobile-theme] #SendCommModal .comm-editor .ql-toolbar.ql-snow,
+    html[data-mobile-theme] #SendCommModal #CommPdfAttachAlert,
+    html[data-mobile-theme] #SendCommModal #commAttachZone.prod-attach-zone {
+        border-color: var(--mobile-line) !important;
+        background-color: var(--mobile-surface-soft) !important;
+    }
+
+    html[data-mobile-theme] #SendCommModal #CommTypeTabs .comm-type-tab.active,
+    html[data-mobile-theme] #SendCommModal #CommTypeTabs .comm-type-tab.btn-primary,
+    html[data-mobile-theme] #SendCommModal #CommEmailSubject:focus,
+    html[data-mobile-theme] #SendCommModal #CommTokenToggleBtn,
+    html[data-mobile-theme] #SendCommModal #CommPdfAttachAlert #CommPdfAttachAlertText,
+    html[data-mobile-theme] #SendCommModal #CommPdfAttachAlert #CommPdfAttachAlertIcon,
+    html[data-mobile-theme] #SendCommModal #CommSmsFields .text-primary {
+        color: var(--mobile-accent) !important;
+    }
+
+    html[data-mobile-theme] #SendCommModal #CommEmailSubject:focus {
+        border-color: var(--mobile-accent) !important;
+        box-shadow: 0 0 0 .2rem rgba(var(--mobile-accent-rgb), .16) !important;
+    }
+
+    html[data-mobile-theme] #SendCommModal .comm-from-box i,
+    html[data-mobile-theme] #SendCommModal .comm-to-box > .d-flex > i,
+    html[data-mobile-theme] #SendCommModal #commAttachIcon {
+        background: var(--mobile-accent-soft) !important;
+        color: var(--mobile-accent) !important;
+    }
+
+    html[data-mobile-theme] #SendCommModal .comm-field-label,
+    html[data-mobile-theme] #SendCommModal .modal-footer #SendCommBtn.btn-primary .spinner-border {
+        color: var(--mobile-accent) !important;
+    }
+
+    html[data-mobile-theme] #SendCommModal #SendCommBtn.btn-primary {
+        border-color: var(--mobile-surface) !important;
+        background: var(--mobile-surface) !important;
+        color: var(--mobile-accent) !important;
+    }
+
+    html[data-mobile-theme] #SendCommModal .modal-footer .btn-outline-secondary {
+        border-color: rgba(255, 255, 255, .35) !important;
+        background: rgba(255, 255, 255, .12) !important;
+        color: #fff !important;
+    }
+
+    /* Vendor Group detail modal and dynamically generated group-type icon. */
+    html[data-mobile-theme] #vgrpDetailModal .modal-content,
+    html[data-mobile-theme] #vgrpDetailModal #vgrpDetailModalBody {
+        background: var(--mobile-page-bg) !important;
+    }
+
+    html[data-mobile-theme] #vgrpDetailModal .modal-header {
+        border-color: var(--mobile-line) !important;
+        background: var(--mobile-surface) !important;
+    }
+
+    html[data-mobile-theme] #vgrpDetailModal #vgrpDetailIconWrap {
+        border: 1px solid var(--mobile-line-strong) !important;
+        background: var(--mobile-accent-soft) !important;
+        color: var(--mobile-accent) !important;
+    }
+
+    html[data-mobile-theme] #vgrpDetailModal #vgrpDetailBadges .badge[style*="background"] {
+        border-color: var(--mobile-line-strong) !important;
+        background: var(--mobile-accent-soft) !important;
+        color: var(--mobile-accent) !important;
+    }
+
+    html[data-mobile-theme] #vgrpDetailModal #vgrpDetailModalBody .p-3.rounded-3.text-center,
+    html[data-mobile-theme] #vgrpDetailModal #vgrpDetailModalBody table.table,
+    html[data-mobile-theme] #vgrpDetailModal #vgrpDetailModalBody table tbody tr.vgrp-member-row,
+    html[data-mobile-theme] #vgrpDetailModal #vgrpDetailModalBody table tfoot td {
+        border-color: var(--mobile-line) !important;
+        background: var(--mobile-surface) !important;
+    }
+
+    html[data-mobile-theme] #vgrpDetailModal #vgrpDetailModalBody table thead th {
+        border-color: var(--mobile-line-strong) !important;
+        background: var(--mobile-surface-soft) !important;
+    }
+
+    html[data-mobile-theme] #vgrpDetailModal #vgrpDetailModalBody > .row.g-3.p-4.pb-3 > [class*="col-"]:first-child .p-3.rounded-3.text-center > div:first-child,
+    html[data-mobile-theme] #vgrpDetailModal #vgrpDetailModalBody > .row.g-3.p-4.pb-3 > [class*="col-"]:last-child .p-3.rounded-3.text-center > div:first-child {
+        color: var(--mobile-accent) !important;
+    }
+}
+
+
+/* Shared responsive Send Communication styles; adapted from Customers page. */
+@media (max-width: 1024px) {
+
+  #SendCommModal .modal-dialog {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #SendCommModal .modal-content {
+    height: 100% !important;
+    max-height: 100% !important;
+    background: #F7F5F1 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    overflow: hidden !important;
+    box-shadow: none !important;
+  }
+
+  /* Ã¢â€â‚¬Ã¢â€â‚¬ Deep-green banner header Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ */
+  #SendCommModal #CommModalHeader.vtm-banner {
+    background: var(--cust-green, #1F3D2B) !important;
+    border-left: 0 !important;
+    padding: 14px 16px !important;
+    flex-shrink: 0;
+  }
+  #SendCommModal .vtm-banner-inner {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 10px;
+  }
+  #SendCommModal .vtm-banner-left {
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+  #SendCommModal .vtm-banner-icon {
+    width: 42px !important;
+    height: 42px !important;
+    flex: 0 0 42px;
+    border-radius: 12px !important;
+    background: rgba(255, 255, 255, .16) !important;
+    border: 1px solid rgba(255, 255, 255, .28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #SendCommModal #CommHeaderIconI {
+    color: #F6F3ED !important;
+    font-size: 1.25rem !important;
+  }
+  #SendCommModal #SendCommModalTitle {
+    color: #FFFFFF !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    line-height: 1.2;
+  }
+  #SendCommModal #CommModalHeader .vtm-banner-left > div:last-child > div:last-child {
+    color: rgba(255, 255, 255, .78) !important;
+    font-size: 10.5px !important;
+    margin-top: 3px !important;
+  }
+  #SendCommModal .vtm-close-btn {
+    width: 30px !important;
+    height: 30px !important;
+    border-radius: 9px !important;
+    background: rgba(255, 255, 255, .14) !important;
+    border: 1px solid rgba(255, 255, 255, .25) !important;
+    box-shadow: none !important;
+  }
+  #SendCommModal .vtm-close-btn i {
+    color: #F6F3ED !important;
+    font-size: 1.15rem !important;
+  }
+
+  /* Ã¢â€â‚¬Ã¢â€â‚¬ Body Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ */
+  #SendCommModal .modal-body {
+    flex: 1 1 auto !important;
+    min-height: 0;
+    padding: 14px 14px 18px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    background: #F7F5F1;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+  #SendCommModal .modal-body .row.g-2 {
+    --bs-gutter-x: 8px;
+    --bs-gutter-y: 8px;
+    margin-bottom: 12px !important;
+  }
+
+  /* From / To cards */
+  #SendCommModal .comm-from-box,
+  #SendCommModal .comm-to-box {
+    background: #FFFDFC !important;
+    border: 1px solid #E6E1D8 !important;
+    border-radius: 11px !important;
+    padding: 10px 11px !important;
+    box-shadow: 0 4px 14px rgba(18, 26, 23, .04);
+    min-height: 66px;
+    display: flex;
+    align-items: center;
+  }
+  #SendCommModal .comm-from-box > .d-flex,
+  #SendCommModal .comm-to-box > .d-flex {
+    width: 100%;
+    gap: 9px;
+  }
+  #SendCommModal .comm-from-box i,
+  #SendCommModal .comm-to-box > .d-flex > i {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 10px;
+    background: var(--cust-accent-soft, #E3ECE7) !important;
+    color: var(--cust-green, #1F3D2B) !important;
+    font-size: 1.05rem !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+  #SendCommModal .comm-field-label {
+    font-size: 9.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--cust-sage, #6F8F7A) !important;
+    margin-bottom: 2px;
+  }
+  #SendCommModal .comm-from-box .fw-semibold,
+  #SendCommModal .comm-to-name {
+    color: #121A17 !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+  }
+  #SendCommModal .comm-from-box .text-muted,
+  #SendCommModal .comm-to-contact {
+    color: #66736E !important;
+    font-size: 10px !important;
+  }
+  #SendCommModal #CommNoContactWarning .badge {
+    background: #FFF7ED !important;
+    color: #D4621A !important;
+    font-size: 9.5px;
+    padding: 4px 7px;
+  }
+
+  /* Ã¢â€â‚¬Ã¢â€â‚¬ Email / SMS segmented control Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ */
+  #SendCommModal #CommTypeTabs {
+    background: #F2EEE8;
+    border: 1px solid #E6E1D8;
+    border-radius: 10px;
+    padding: 3px;
+    gap: 3px !important;
+    margin-bottom: 12px !important;
+    display: flex !important;
+    flex-direction: row-reverse; /* Email first, then SMS Ã¢â‚¬â€ matches design */
+  }
+  #SendCommModal #CommTypeTabs .comm-type-tab {
+    flex: 1;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    padding: 8px 10px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    background: transparent !important;
+    color: #66736E !important;
+    box-shadow: none !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background .15s, color .15s;
+  }
+  #SendCommModal #CommTypeTabs .comm-type-tab.active,
+  #SendCommModal #CommTypeTabs .comm-type-tab.btn-primary {
+    background: #FFFDFC !important;
+    color: var(--cust-green, #1F3D2B) !important;
+    box-shadow: 0 2px 8px rgba(18, 26, 23, .06) !important;
+  }
+  #SendCommModal #CommTypeTabs .comm-type-tab i {
+    margin-right: 0 !important;
+  }
+
+  /* Ã¢â€â‚¬Ã¢â€â‚¬ Labels & inputs Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ */
+  #SendCommModal .form-label {
+    color: #3B4743 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    margin-bottom: 5px !important;
+  }
+  #SendCommModal .form-label .text-danger {
+    color: #C0392B !important;
+  }
+  #SendCommModal .form-label .text-muted {
+    color: #8A948F !important;
+    font-weight: 500 !important;
+  }
+  #SendCommModal #CommEmailSubject.form-control {
+    height: 40px;
+    background: #FFFDFC !important;
+    border: 1px solid #D6CFC2 !important;
+    border-radius: 9px !important;
+    padding: 0 11px !important;
+    font-size: 12.5px !important;
+    color: #121A17 !important;
+    box-shadow: none !important;
+  }
+  #SendCommModal #CommEmailSubject::placeholder {
+    color: #9AA39E;
+  }
+  #SendCommModal #CommEmailSubject:focus {
+    border-color: var(--cust-green, #1F3D2B) !important;
+    box-shadow: 0 0 0 3px rgba(var(--cust-accent-rgb, 31, 61, 43), .10) !important;
+  }
+  #SendCommModal #CommTokenToggleBtn {
+    border-radius: 7px !important;
+    border-color: #D6CFC2 !important;
+    background: #FFFDFC !important;
+    color: var(--cust-green, #1F3D2B) !important;
+  }
+
+  /* Ã¢â€â‚¬Ã¢â€â‚¬ Quill editor cards Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ */
+  #SendCommModal .comm-editor {
+    background: #FFFDFC !important;
+    border: 1px solid #D6CFC2 !important;
+    border-radius: 11px !important;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(18, 26, 23, .04);
+  }
+  #SendCommModal .comm-email-editor {
+    min-height: 150px !important;
+  }
+  #SendCommModal .comm-editor .ql-toolbar.ql-snow {
+    border: 0 !important;
+    border-bottom: 1px solid #E6E1D8 !important;
+    background: #FAF8F4;
+    padding: 7px 10px;
+  }
+  #SendCommModal .comm-editor .ql-container.ql-snow {
+    border: 0 !important;
+    min-height: 110px;
+    font-size: 12.5px;
+    color: #121A17;
+  }
+  #SendCommModal .comm-editor .ql-editor {
+    padding: 11px 12px;
+    min-height: 110px;
+  }
+  #SendCommModal .comm-editor .ql-editor.ql-blank::before {
+    color: #9AA39E;
+    font-style: normal;
+  }
+  #SendCommModal .comm-editor .ql-snow .ql-stroke {
+    stroke: #66736E;
+  }
+  #SendCommModal .comm-editor .ql-snow .ql-fill {
+    fill: #66736E;
+  }
+  #SendCommModal .comm-editor .ql-snow .ql-picker {
+    color: #66736E;
+  }
+  #SendCommModal #CommSmsFields .d-flex.justify-content-between {
+    font-size: 10px !important;
+    color: #8A948F !important;
+  }
+  #SendCommModal #CommSmsFields .text-primary {
+    color: var(--cust-green, #1F3D2B) !important;
+  }
+
+  /* Ã¢â€â‚¬Ã¢â€â‚¬ PDF alert + attachment dropzone Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ */
+  #SendCommModal #CommPdfAttachAlert {
+    background: #F2EEE8 !important;
+    border: 1px solid #D6CFC2 !important;
+    border-radius: 10px !important;
+    padding: 9px 11px !important;
+    margin-bottom: 8px !important;
+  }
+  #SendCommModal #CommPdfAttachAlert #CommPdfAttachAlertText,
+  #SendCommModal #CommPdfAttachAlert #CommPdfAttachAlertIcon {
+    color: var(--cust-green, #1F3D2B) !important;
+    font-size: 11px !important;
+  }
+  #SendCommModal #CommPdfAttachAlert .ph-file-pdf {
+    color: #D4621A !important;
+  }
+  #SendCommModal #CommPdfAttachAlert .spinner-border {
+    color: var(--cust-green, #1F3D2B) !important;
+  }
+  #SendCommModal #commAttachZone.prod-attach-zone {
+    height: 88px;
+    border: 1.5px dashed #D6CFC2 !important;
+    border-radius: 12px !important;
+    background: #FAF8F4 !important;
+    padding: 14px;
+  }
+  #SendCommModal #commAttachZone:hover,
+  #SendCommModal #commAttachZone.drag-over {
+    border-color: var(--cust-green, #1F3D2B) !important;
+    background: var(--cust-accent-soft, #E3ECE7) !important;
+  }
+  #SendCommModal #commAttachIcon {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: var(--cust-accent-soft, #E3ECE7);
+    color: var(--cust-green, #1F3D2B) !important;
+    font-size: 1.2rem !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 8px !important;
+  }
+  #SendCommModal #commAttachLabel {
+    color: #3B4743 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+  }
+  #SendCommModal #commAttachZone::after {
+    content: 'or tap to browse from device';
+    display: block;
+    font-size: 10px;
+    color: #8A948F;
+    margin-top: 3px;
+  }
+  #SendCommModal #commAttachHint {
+    color: #8A948F !important;
+    font-size: 10px !important;
+    margin-top: 5px !important;
+  }
+  #SendCommModal #commAttachList .prod-attach-item,
+  #SendCommModal #commAttachList .prod-attach-item.is-existing,
+  #SendCommModal #commAttachList .prod-attach-item.comm-preview-active {
+    background: #FFFDFC !important;
+    border-color: #E6E1D8 !important;
+    border-radius: 10px !important;
+    padding: 8px 10px !important;
+  }
+  #SendCommModal #commAttachList .prod-attach-item.comm-preview-active {
+    border-color: var(--cust-green, #1F3D2B) !important;
+    background: var(--cust-accent-soft, #E3ECE7) !important;
+  }
+  #SendCommModal #commAttachList .prod-attach-item .attach-name {
+    color: #121A17 !important;
+    font-size: 11.5px !important;
+  }
+  #SendCommModal #commAttachList .prod-attach-item .attach-size {
+    color: #8A948F !important;
+  }
+  #SendCommModal #commAttachList .prod-attach-item .attach-file-icon {
+    background: #F2EEE8 !important;
+    border-color: #E6E1D8 !important;
+  }
+
+  /* Ã¢â€â‚¬Ã¢â€â‚¬ Sticky deep-green footer with Cancel + Send Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ */
+  #SendCommModal .modal-footer {
+    background: var(--cust-green, #1F3D2B) !important;
+    border-top: 0 !important;
+    padding: 14px 14px 16px !important;
+    gap: 8px !important;
+    flex-shrink: 0;
+  }
+  #SendCommModal .modal-footer .btn {
+    flex: 1;
+    height: 40px;
+    border-radius: 10px !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 0 !important;
+    padding: 0 12px !important;
+    box-shadow: none !important;
+  }
+  #SendCommModal .modal-footer .btn-outline-secondary {
+    background: rgba(255, 255, 255, .12) !important;
+    border: 1px solid rgba(255, 255, 255, .22) !important;
+    color: #F6F3ED !important;
+  }
+  #SendCommModal #SendCommBtn.btn-primary {
+    background: #F6F3ED !important;
+    border: 1px solid #F6F3ED !important;
+    color: var(--cust-green, #1F3D2B) !important;
+  }
+  #SendCommModal #SendCommBtn:disabled {
+    opacity: .65;
+  }
+  #SendCommModal #SendCommBtn .spinner-border {
+    color: var(--cust-green, #1F3D2B) !important;
+  }
+}
+
+/* Ã¢â€â‚¬Ã¢â€â‚¬ Mobile: stacked From/To cards Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ */
+@media (max-width: 767.98px) {
+  #SendCommModal .modal-body .row.g-2 > .col-6 {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+  }
+  #SendCommModal .modal-footer {
+    padding-bottom: 18px !important;
+  }
+}
+

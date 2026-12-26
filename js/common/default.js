@@ -69,12 +69,25 @@ function inputDelay(callback, ms) {
  */
 function showTabSpinner(tableSelector, paginationSelector) {
     var cols = $(tableSelector + ' thead tr:first th:visible').length || 6;
-    $(tableSelector + ' tbody').html(
-        '<tr><td colspan="' + cols + '" class="text-center py-4">' +
-        '<span class="spinner-border spinner-border-sm text-primary me-2"></span>' +
-        '<span class="text-muted" style="font-size:var(--r2k-text-85);">Loading...</span>' +
-        '</td></tr>'
-    );
+    var isResponsivePartyTable =
+        (document.querySelector('.customers-page') && String(tableSelector).indexOf('CustomersTable') !== -1) ||
+        (document.querySelector('.apex-vend-page') && String(tableSelector).indexOf('VendorsTable') !== -1);
+
+    if (isResponsivePartyTable) {
+        $(tableSelector + ' tbody').html(
+            '<tr class="r2k-loading-row"><td colspan="' + cols + '" class="text-center py-4 r2k-loading-cell">' +
+            '<div class="r2k-loading-inline"><span class="spinner-border spinner-border-sm text-primary me-2"></span>' +
+            '<span class="text-muted" style="font-size:var(--r2k-text-85);">Loading...</span></div>' +
+            '</td></tr>'
+        );
+    } else {
+        $(tableSelector + ' tbody').html(
+            '<tr><td colspan="' + cols + '" class="text-center py-4">' +
+            '<span class="spinner-border spinner-border-sm text-primary me-2"></span>' +
+            '<span class="text-muted" style="font-size:var(--r2k-text-85);">Loading...</span>' +
+            '</td></tr>'
+        );
+    }
     if (paginationSelector) $(paginationSelector).empty();
 }
 

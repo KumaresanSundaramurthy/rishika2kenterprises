@@ -72,17 +72,25 @@
         /* ── Find action targets ── */
         var $filterTrigger = $('[id$="MobileFilterBtn"]').first();
 
-        /* Primary CTA: look in page header actions (even if currently hidden) */
-        var $newSource = $('.apex-page-header-right').find('.btn-primary').first();
+        /* Primary CTA(s): some pages switch between tab-specific create buttons. */
+        var $newSources = $('.apex-page-header-right').find('.btn-primary');
+        function _activeNewSource() {
+            return $newSources.filter(function () {
+                var $source = $(this);
+                return !$source.hasClass('d-none') && !$source.parents('.d-none').length;
+            }).first();
+        }
+        var $newSource = _activeNewSource();
+        if (!$newSource.length) $newSource = $newSources.first();
         var newHref    = null;
-        if ($newSource.is('a')) {
+        if ($newSources.length === 1 && $newSource.is('a')) {
             var _h = $newSource.attr('href') || '';
             if (_h && _h !== '#' && _h.indexOf('javascript') === -1) newHref = _h;
         }
 
         /* ── Build add button HTML ── */
         var addBtnHtml = '';
-        if ($newSource.length) {
+        if ($newSources.length) {
             addBtnHtml = newHref
                 ? '<a href="' + newHref + '" class="mts-action-btn mts-add-btn" title="Add New"><i class="ph ph-plus"></i></a>'
                 : '<button type="button" class="mts-action-btn mts-add-btn" title="Add New"><i class="ph ph-plus"></i></button>';
@@ -95,7 +103,6 @@
                     '<div class="mts-tab-cell">' +
                         '<div class="mts-inner">' +
                             '<div class="mts-left">' +
-                                '<span class="mts-label">Viewing</span>' +
                                 '<span class="mts-name">' + activeName + '</span>' +
                             '</div>' +
                             '<div class="mts-right">' +
@@ -138,18 +145,26 @@
         });
 
         /* Add icon → trigger button click (links already navigate via href) */
-        if ($newSource.length && !newHref) {
+        if ($newSources.length && !newHref) {
             $switcher.find('.mts-add-btn').on('click', function () {
-                $newSource.trigger('click');
+                var $activeSource = _activeNewSource();
+                if ($activeSource.length) $activeSource.trigger('click');
             });
         }
     }
 
-    $(function () {
+    function _syncSwitchers() {
         if (!_isMobile()) return;
         $('.apex-tabs-row').each(function () {
             _buildSwitcher($(this));
         });
+    }
+
+    $(function () {
+        _syncSwitchers();
+        /* A viewport can cross the mobile breakpoint after page load. Build
+           the switcher then as well, so hidden desktop tabs remain reachable. */
+        $(window).on('resize.mts', _syncSwitchers);
     });
 
 }(jQuery));

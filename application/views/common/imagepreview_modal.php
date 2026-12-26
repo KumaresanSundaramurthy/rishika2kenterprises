@@ -11,7 +11,7 @@
 <!-- Usage (JS): openPdfPreview(url, name, isBlob)  — included here so it loads with imagepreview_modal everywhere -->
 <div class="modal fade" id="imagePreviewModal" tabindex="-1" aria-hidden="true"
      data-bs-backdrop="false" style="z-index:2000;">
-    <div class="modal-dialog modal-dialog-centered" style="max-width:min(92vw,860px);">
+    <div class="modal-dialog modal-dialog-centered" style="width:100vw;max-width:100vw;margin:0;">
         <div class="modal-content border-0 shadow-lg" style="background:#0f172a;border-radius:14px;overflow:hidden;">
 
             <!-- Header bar -->

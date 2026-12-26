@@ -1325,3 +1325,16 @@ td.vp-col-sprice          { font-weight: 600; font-variant-numeric: tabular-nums
 
 .var-row-locked { background-color: rgba(var(--bs-warning-rgb), 0.06); }
 .var-locked-badge { font-size: 0.65rem; vertical-align: middle; }
+
+/* Shared customer form header label: used on Customers and transaction pages. */
+@media (max-width: 1024px) {
+    #CustomerFormModal #CustomerFormModalTitle::before {
+        content: "CUSTOMER";
+        display: block;
+        margin-bottom: 2px;
+        color: #6F8F7A;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: .12em;
+    }
+}

@@ -9,6 +9,10 @@
             <!-- ── Modal Header (vtm-banner theme) ──────────────────────── -->
             <div class="vtm-banner flex-shrink-0"
                  style="--vtm-color:#696cff;--vtm-bg:#eff0ff;--vtm-icon-bg:rgba(105,108,255,.18);">
+                <div class="cp-profile-hero-bg" aria-hidden="true">
+                    <div class="cp-profile-hero-layer is-active"></div>
+                    <div class="cp-profile-hero-layer"></div>
+                </div>
                 <div class="vtm-banner-inner">
                     <div class="vtm-banner-left">
                         <div class="vtm-banner-icon">

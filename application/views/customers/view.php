@@ -2,7 +2,6 @@
 
 <?php $this->load->view('common/header'); ?>
 <link rel="stylesheet" href="<?php echo _assetV('/assets/css/customers-responsive.css'); ?>">
-<link rel="stylesheet" href="<?php echo _assetV('/assets/css/customers-image-preview.css'); ?>">
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar customers-page<?php echo !(isset($JwtData->GenSettings->StatsDefaultOpen) ? (bool)$JwtData->GenSettings->StatsDefaultOpen : true) ? ' cust-stats-hidden' : ''; ?>">
     <div class="layout-container">
@@ -265,6 +264,26 @@
                 </div>
             </div>
 
+            <!-- Point 16: mobile/tablet sticky bulk action bar -->
+            <div id="custBulkBar" class="cust-bulk-bar" aria-hidden="true">
+                <div class="cust-bulk-bar__count">
+                    <span id="custBulkCount">0 selected</span>
+                    <small id="custBulkScope">Customers</small>
+                </div>
+                <button type="button" class="cust-bulk-bar__btn" id="custBulkSelectPageBtn" title="Select all on this page" aria-label="Select all on this page">
+                    <i class="ph ph-check-square"></i><span class="cust-bulk-label">Select page</span>
+                </button>
+                <button type="button" class="cust-bulk-bar__btn" id="custBulkExportBtn" title="Export selected" aria-label="Export selected">
+                    <i class="ph ph-export"></i><span class="cust-bulk-label">Export</span>
+                </button>
+                <button type="button" class="cust-bulk-bar__btn cust-bulk-bar__btn--danger" id="custBulkDeleteBtn" title="Delete selected" aria-label="Delete selected">
+                    <i class="ph ph-trash"></i><span class="cust-bulk-label">Delete</span>
+                </button>
+                <button type="button" class="cust-bulk-bar__btn" id="custBulkClearBtn" title="Clear selection" aria-label="Clear selection">
+                    <i class="ph ph-x"></i><span class="cust-bulk-label">Clear</span>
+                </button>
+            </div>
+
             <?php $this->load->view('common/imagepreview_modal'); ?>
             <?php $this->load->view('common/modals/send_communication'); ?>
 
@@ -420,6 +439,10 @@
 <script src="<?php echo _assetV('/js/core/pagination.js'); ?>"></script>
 <script src="<?php echo _assetV('/js/customers/customers.js'); ?>"></script>
 <script src="<?php echo _assetV('/js/customers/customers_image_preview.js'); ?>"></script>
+<script src="<?php echo _assetV('/js/customers/customers_empty_state.js'); ?>"></script>
+<script src="<?php echo _assetV('/js/customers/customers_form_mobile.js'); ?>"></script>
+<script src="<?php echo _assetV('/js/customers/customers_group_form_mobile.js'); ?>"></script>
+<script src="<?php echo _assetV('/js/customers/customers_profile_mobile.js'); ?>"></script>
 <script src="<?php echo _assetV('/js/common/pagecheckbox.js'); ?>"></script>
 <script src="/js/common/communication.js"></script>
 
@@ -456,6 +479,18 @@ var _pageActions = <?php echo json_encode($RoleModuleActions ?? (object)[]); ?>;
     if ($hdrRight.length && $createBtns.length) {
         $hdrRight.prepend($createBtns);
     }
+
+    /* If the page is resized from desktop to phone width, the shared tab
+       switcher was not built at startup. Keep the filter entry point available
+       in that case; on normal phone loads the switcher owns it. */
+    function syncMobileFilterFallback() {
+        window.setTimeout(function () {
+            var isPhone = window.matchMedia && window.matchMedia('(max-width: 767.98px)').matches;
+            $page.toggleClass('cust-no-mobile-switcher', !!isPhone && !$('.mts-wrap').length);
+        }, 0);
+    }
+    $(window).on('resize.custMobileFilterFallback', syncMobileFilterFallback);
+    $(syncMobileFilterFallback);
 
     /* Group filter chips into a single horizontally scrollable row on mobile */
     if ($filterRow.length && !$filterRow.find('.cust-chip-scroll').length) {
@@ -635,7 +670,7 @@ $(function () {
                 var balColor = balType === 'Credit' ? '#dc3545' : '#28a745';
                 if (balType === 'Debit')  totalRec += bal;
                 if (balType === 'Credit') totalPay += bal;
-                return '<tr>' +
+                return '<tr class="grp-member-row">' +
                     '<td class="text-muted text-center" style="width:36px;">' + (i + 1) + '</td>' +
                     '<td>' +
                         '<div class="fw-semibold">' + _esc(m.Name) +
@@ -651,7 +686,7 @@ $(function () {
                 '</tr>';
             }).join('');
         } else {
-            membersBody = '<tr><td colspan="4" class="text-center py-4 text-muted">No members in this group.</td></tr>';
+            membersBody = '<tr class="grp-empty-row"><td colspan="4" class="text-center py-4 text-muted">No members in this group.</td></tr>';
         }
 
         var footerParts = [];
@@ -662,6 +697,10 @@ $(function () {
             : '';
 
         var membersHtml =
+            '<div class="grp-detail-members-title">' +
+                '<div class="grp-detail-members-title-main"><i class="ph ph-users-three"></i><span>Group Members</span></div>' +
+                '<span class="grp-detail-members-count">' + memberCnt + ' total</span>' +
+            '</div>' +
             '<div class="px-4 pb-4">' +
             '<table class="table table-hover align-middle mb-0" style="font-size:var(--r2k-text-85);">' +
             '<thead class="r2k-thead"><tr>' +
@@ -859,6 +898,12 @@ $(function () {
 
     // Header "New Customer" button
     $(document).on('click', '#btnCreateCustomerHeader, #btnCreateCustomerEmpty', function () {
+        // The shared page header can remain the active CTA while the Groups view
+        // is being restored; never let a Groups-mode create action open Customers.
+        if (_inGroupsMode) {
+            CustomerGroupForm.open('add', null, { onSaveSuccess: function (res) { _applyGrpData(res); } });
+            return;
+        }
         CustomerForm.open('add', null, { onSaveSuccess: _custPageSaveSuccess });
     });
 
@@ -1373,7 +1418,7 @@ $(function () {
         _grpPageNo = page || 1;
         var serialStart = (_grpPageNo - 1) * parseInt(RowLimit, 10);
         ajaxLoading(0);
-        $('#GroupsTableBody').html('<tr><td colspan="9" class="text-center py-4"><span class="spinner-border spinner-border-sm text-primary" role="status"></span></td></tr>');
+        $('#GroupsTableBody').html('<tr class="r2k-loading-row"><td colspan="9" class="text-center py-4 r2k-loading-cell"><div class="r2k-loading-inline"><span class="spinner-border spinner-border-sm text-primary" role="status"></span><span class="text-muted ms-2" style="font-size:var(--r2k-text-85);">Loading...</span></div></td></tr>');
         $.ajax({
             url     : global_services_url + 'api/customers/getGroupsData/' + _grpPageNo,
             method  : 'GET',
@@ -1459,7 +1504,7 @@ $(function () {
             confirmButtonText: 'Yes, change it',
         }).then(function (r) {
             if (!r.isConfirmed) return;
-            $('#GroupsTableBody').html('<tr><td colspan="9" class="text-center py-4"><span class="spinner-border spinner-border-sm text-primary" role="status"></span></td></tr>');
+            $('#GroupsTableBody').html('<tr class="r2k-loading-row"><td colspan="9" class="text-center py-4 r2k-loading-cell"><div class="r2k-loading-inline"><span class="spinner-border spinner-border-sm text-primary" role="status"></span><span class="text-muted ms-2" style="font-size:var(--r2k-text-85);">Loading...</span></div></td></tr>');
             ajaxLoading(0);
             $.ajax({
                 url      : global_services_url + 'api/customers/toggleGroupStatus',
@@ -1493,7 +1538,7 @@ $(function () {
             confirmButtonText : 'Yes, delete',
         }).then(function (r) {
             if (!r.isConfirmed) return;
-            $('#GroupsTableBody').html('<tr><td colspan="9" class="text-center py-4"><span class="spinner-border spinner-border-sm text-danger" role="status"></span></td></tr>');
+            $('#GroupsTableBody').html('<tr class="r2k-loading-row"><td colspan="9" class="text-center py-4 r2k-loading-cell"><div class="r2k-loading-inline"><span class="spinner-border spinner-border-sm text-danger" role="status"></span><span class="text-muted ms-2" style="font-size:var(--r2k-text-85);">Loading...</span></div></td></tr>');
             ajaxLoading(0);
             $.ajax({
                 url     : global_services_url + 'api/customers/deleteGroup',
@@ -1657,7 +1702,11 @@ $(function () {
     }
 
     if (window.location.search.indexOf('action=create') !== -1) {
-        $('#btnCreateCustomerHeader').trigger('click');
+        if (_inGroupsMode) {
+            CustomerGroupForm.open('add', null, { onSaveSuccess: function (res) { _applyGrpData(res); } });
+        } else {
+            $('#btnCreateCustomerHeader').trigger('click');
+        }
     }
 
     /**
@@ -1677,8 +1726,94 @@ $(function () {
     var _cpTabLoaded    = {};
     var _cpOrgInfo      = null; // lazily fetched from Upstash org-info key
     var _cpCurrentStmtData = null; // cached for CSV / Excel / PDF export
+    var _cpProfileHeroImages = [];
+    var _cpProfileHeroTimer = null;
+    var _cpProfileHeroMq = window.matchMedia('(max-width: 1024px)');
 
     /* ── Tab render helpers ─────────────────────────────────────────────────── */
+
+    /**
+     * Convert a customer image path or URL into a usable URL.
+     * @param {string|object} item
+     * @returns {string}
+     */
+    function _cpProfileHeroUrl(item) {
+        var value = (item && typeof item === 'object')
+            ? (item.url || item.Url || item.ImageUrl || item.Image || item.FilePath || '')
+            : item;
+        value = String(value || '').trim();
+        if (!value) return '';
+        if (/^(https?:)?\/\//i.test(value) || /^(data:image\/|blob:)/i.test(value)) return value;
+        return (typeof CDN_URL !== 'undefined' ? CDN_URL : '') + value;
+    }
+
+    /**
+     * Apply the current customer's images to the responsive profile banner.
+     * @returns {void}
+     */
+    function _cpApplyProfileHeroImages() {
+        if (_cpProfileHeroTimer) {
+            window.clearInterval(_cpProfileHeroTimer);
+            _cpProfileHeroTimer = null;
+        }
+
+        var $banner = $('#customerProfileModal .vtm-banner');
+        var $layers = $banner.find('.cp-profile-hero-layer');
+        $banner.removeClass('cp-profile-has-images');
+        $layers.removeClass('is-active').each(function () {
+            this.style.backgroundImage = 'none';
+        });
+
+        if (!_cpProfileHeroMq.matches || !_cpProfileHeroImages.length || !$layers.length) return;
+
+        $banner.addClass('cp-profile-has-images');
+        var layerIndex = 0;
+        var imageIndex = 0;
+
+        function _setLayer(layer, imageUrl) {
+            layer.style.backgroundImage = 'url(' + JSON.stringify(imageUrl) + ')';
+        }
+
+        _setLayer($layers[0], _cpProfileHeroImages[0]);
+        $layers.eq(0).addClass('is-active');
+
+        if (_cpProfileHeroImages.length < 2) return;
+
+        _cpProfileHeroTimer = window.setInterval(function () {
+            imageIndex = (imageIndex + 1) % _cpProfileHeroImages.length;
+            var nextLayerIndex = layerIndex === 0 ? 1 : 0;
+            _setLayer($layers[nextLayerIndex], _cpProfileHeroImages[imageIndex]);
+            $layers.eq(nextLayerIndex).addClass('is-active');
+            $layers.eq(layerIndex).removeClass('is-active');
+            layerIndex = nextLayerIndex;
+        }, 3000);
+    }
+
+    /**
+     * Set/normalize the customer gallery used by the profile banner.
+     * @param {Array|string|object} images
+     * @returns {void}
+     */
+    function _cpSetProfileHeroImages(images) {
+        if (typeof images === 'string') {
+            try { images = JSON.parse(images); } catch (e) { images = [images]; }
+        }
+        if (!Array.isArray(images)) images = images ? [images] : [];
+
+        var seen = {};
+        _cpProfileHeroImages = images.map(_cpProfileHeroUrl).filter(function (url) {
+            if (!url || seen[url]) return false;
+            seen[url] = true;
+            return true;
+        });
+        _cpApplyProfileHeroImages();
+    }
+
+    if (typeof _cpProfileHeroMq.addEventListener === 'function') {
+        _cpProfileHeroMq.addEventListener('change', _cpApplyProfileHeroImages);
+    } else if (typeof _cpProfileHeroMq.addListener === 'function') {
+        _cpProfileHeroMq.addListener(_cpApplyProfileHeroImages);
+    }
 
     /**
      * Formats a date string (Y-m-d) into the user's display format.
@@ -1731,6 +1866,10 @@ $(function () {
      */
     function _renderCPOverview(d) {
         var c         = d.Cust || d.customer || {};
+        if (!_cpProfileHeroImages.length) {
+            var customerImage = c.PrimaryImageUrl || c.Image || c.image || '';
+            if (customerImage) _cpSetProfileHeroImages([customerImage]);
+        }
         var health    = d.HealthData || d.healthData || {};
         var ageing    = d.Ageing    || d.ageing    || {};
         var profit    = d.Profitability || d.profitability || {};
@@ -2240,9 +2379,10 @@ $(function () {
      * Opens the customer profile modal and loads the overview tab.
      * @param {number} uid
      */
-    window.openCustomerProfile = function (uid) {
+    window.openCustomerProfile = function (uid, profileImages) {
         _cpCurrentUID = uid;
         _cpTabLoaded  = {};
+        _cpSetProfileHeroImages(profileImages || []);
         $('#cpTabContent .cp-tab-pane').empty().removeClass('d-block').addClass('d-none');
         $('#cpTabContent_overview').removeClass('d-none').addClass('d-block');
         $('#cpTabNav .cp-tab-link').removeClass('active');
@@ -2304,7 +2444,20 @@ $(function () {
     $(document).on('click', '.cust-profile-link', function (e) {
         e.preventDefault();
         e.stopPropagation();
-        openCustomerProfile(parseInt($(this).data('uid'), 10));
+        var $row = $(this).closest('tr');
+        var $avatarImage = $row.find('.cust-list-img').first();
+        var profileImages = [];
+        var imagesJson = $avatarImage.attr('data-images');
+        if (imagesJson) {
+            try {
+                var parsedImages = JSON.parse(imagesJson);
+                if (Array.isArray(parsedImages)) profileImages = parsedImages;
+            } catch (ignore) {}
+        }
+        if (!profileImages.length && $avatarImage.attr('src')) {
+            profileImages.push($avatarImage.attr('src'));
+        }
+        openCustomerProfile(parseInt($(this).data('uid'), 10), profileImages);
     });
 
     // Edit button inside modal — close modal, then open edit form
@@ -2334,6 +2487,12 @@ $(function () {
 
     // Reset state when modal is fully hidden
     $('#customerProfileModal').on('hidden.bs.modal', function () {
+        if (_cpProfileHeroTimer) {
+            window.clearInterval(_cpProfileHeroTimer);
+            _cpProfileHeroTimer = null;
+        }
+        _cpProfileHeroImages = [];
+        _cpApplyProfileHeroImages();
         _cpTabLoaded  = {};
         _cpCurrentUID = 0;
         $('#cpTabContent .cp-tab-pane').empty();
@@ -2367,19 +2526,24 @@ $(function () {
             }).join('');
 
             $cpMts = $(
-                '<div class="cp-mts-wrap">' +
-                    '<div class="cp-mts-inner">' +
-                        '<div class="cp-mts-left">' +
-                            '<span class="cp-mts-label">Viewing</span>' +
-                            '<span class="cp-mts-name">' + tabs[activeIdx].name + '</span>' +
+                '<div class="mts-wrap cp-mts-wrap">' +
+                    '<div class="mts-row">' +
+                        '<div class="mts-tab-cell">' +
+                            '<div class="mts-inner">' +
+                                '<div class="mts-left">' +
+                                    '<span class="mts-name">' + tabs[activeIdx].name + '</span>' +
+                                '</div>' +
+                                '<div class="mts-right">' +
+                                    '<i class="ph ph-caret-down mts-caret"></i>' +
+                                '</div>' +
+                                '<select class="mts-select" aria-label="Switch profile tab">' + optHtml + '</select>' +
+                            '</div>' +
                         '</div>' +
-                        '<i class="ph ph-caret-down cp-mts-caret"></i>' +
-                        '<select class="cp-mts-select" aria-label="Switch tab">' + optHtml + '</select>' +
                     '</div>' +
                 '</div>'
             );
 
-            $cpMts.find('.cp-mts-select').on('change', function () {
+            $cpMts.find('.mts-select').on('change', function () {
                 var tab = $(this).val();
                 $('#cpTabNav .cp-tab-link[data-tab="' + tab + '"]').trigger('click');
             });
@@ -2387,8 +2551,8 @@ $(function () {
             $.each(tabs, function (i, t) {
                 t.$el.on('click.cpmts', function () {
                     if ($cpMts) {
-                        $cpMts.find('.cp-mts-name').text(t.name);
-                        $cpMts.find('.cp-mts-select').val(t.tab);
+                        $cpMts.find('.mts-name').text(t.name);
+                        $cpMts.find('.mts-select').val(t.tab);
                     }
                 });
             });
@@ -2410,11 +2574,17 @@ $(function () {
 
         $('#customerProfileModal')
             .on('show.bs.modal', function () {
-                if ($(window).width() <= 767) _buildCpMts();
+                if ($(window).width() <= 1024) _buildCpMts();
             })
             .on('hidden.bs.modal', function () {
                 _destroyCpMts();
             });
+
+        $(window).on('resize.cpmts', function () {
+            if (!$('#customerProfileModal').hasClass('show')) return;
+            if ($(window).width() <= 1024) _buildCpMts();
+            else _destroyCpMts();
+        });
     }());
 
     // ── Statement tab helpers ───────────────────────────────────────────────
@@ -2709,15 +2879,33 @@ $(function () {
         /* Move the filter box into the sheet — all jQuery .on() bindings stay */
         $filterBox.detach().appendTo($sheet);
 
+        /* Point 05: selected/total count indicator (mobile/tablet bottom sheet) */
+        var chkClass = $filterBox.data('chk-class') || $filterBox.attr('data-chk-class') || '';
+        var $selAllWrap = $filterBox.find('.catg-select-all-wrap');
+        if ($selAllWrap.length && !$selAllWrap.find('.tcf-selected-count').length) {
+            $selAllWrap.append('<span class="tcf-selected-count" aria-live="polite"></span>');
+        }
+        function _mfsSyncCount() {
+            var $items = chkClass ? $filterBox.find('.' + chkClass) : $filterBox.find('.catg-list-item input[type="checkbox"]');
+            var total = $items.length;
+            var checked = $items.filter(':checked').length;
+            $filterBox.find('.tcf-selected-count').text(checked + '/' + total + ' selected');
+        }
+        _mfsSyncCount();
+        $filterBox.off('change.mfscount click.mfscount').on('change.mfscount click.mfscount', function () {
+            setTimeout(_mfsSyncCount, 0);
+        });
+
         /* Direct search handler — delegated input event on col_filter's _$box may not
            fire reliably after the box is physically moved to a new DOM location. */
-        $filterBox.find('.tcf-search-input').on('input.mfsheet', function () {
+        $filterBox.find('.tcf-search-input').off('input.mfsheet').on('input.mfsheet', function () {
             var q = $(this).val().trim().toLowerCase();
             $(this).siblings('.catg-search-clear').toggle(q.length > 0);
             $filterBox.find('.catg-list-item').each(function () {
                 var text = $(this).find('span').text().toLowerCase();
                 $(this).css('display', (q === '' || text.indexOf(q) !== -1) ? '' : 'none');
             });
+            setTimeout(_mfsSyncCount, 0);
         });
 
         /* Prevent col_filter's document outside-click from firing for in-sheet clicks */
@@ -2789,6 +2977,140 @@ $(function () {
             if ($mts.length && $fr.length) { $mts.insertBefore($fr); }
         }
     }, 0);
+
+    /* ------------------------------------------------------------------
+     * Point 16: mobile/tablet sticky bulk action bar (<=1024px)
+     * Uses existing SelectedUIDs / pagecheckbox.js / bulk handlers.
+     * ------------------------------------------------------------------ */
+    (function () {
+        var mqBulk = window.matchMedia ? window.matchMedia('(max-width: 1024px)') : null;
+        function isBulkMobile() { return !!(mqBulk && mqBulk.matches); }
+
+        function getSelectedCount() {
+            if (_inGroupsMode) return $('#GroupsTable tbody .grpCheck:checked').length;
+            if (_custSelectAllMode) return (_custTotalRecords || (Array.isArray(SelectedUIDs) ? SelectedUIDs.length : 0));
+            return (Array.isArray(SelectedUIDs) ? SelectedUIDs.length : 0);
+        }
+
+        function syncBulkBar() {
+            var $bar = $('#custBulkBar');
+            if (!$bar.length) return;
+            var count = getSelectedCount();
+            var show = isBulkMobile() && count > 0;
+            $bar.toggleClass('is-visible', show).attr('aria-hidden', show ? 'false' : 'true');
+            $('body').toggleClass('cust-bulk-bar-open', show);
+            $('#custBulkCount').text(count + ' selected');
+            $('#custBulkScope').text(_inGroupsMode ? 'Groups' : (_custSelectAllMode ? 'All matching customers' : 'Customers'));
+            if (isBulkMobile()) {
+                $('#ActionsDD-Div').addClass('d-none');
+            } else {
+                if (typeof MultipleDeleteOption === 'function') { MultipleDeleteOption(); }
+            }
+        }
+
+        window._custSyncBulkBar = syncBulkBar;
+
+        $(document).on('change click', '.customerCheck, .grpCheck, .customerHeaderCheck, .grpHeaderCheck', function () {
+            setTimeout(syncBulkBar, 0);
+        });
+
+        function observeBody(id) {
+            var el = document.getElementById(id);
+            if (!el || !window.MutationObserver) return;
+            new MutationObserver(function () { setTimeout(syncBulkBar, 0); }).observe(el, { childList: true, subtree: false });
+        }
+        observeBody('CustomersTableBody');
+        observeBody('GroupsTableBody');
+
+        var delOpt = document.getElementById('DeleteOption');
+        if (delOpt && window.MutationObserver) {
+            new MutationObserver(function () { setTimeout(syncBulkBar, 0); }).observe(delOpt, { attributes: true, attributeFilter: ['class'] });
+        }
+
+        $('#custBulkSelectPageBtn').on('click', function (e) {
+            e.preventDefault();
+            if (_inGroupsMode) {
+                var $rows = $('#GroupsTable tbody .grpCheck');
+                var allChecked = $rows.length && $rows.filter(':checked').length === $rows.length;
+                $rows.prop('checked', !allChecked).trigger('change');
+            } else {
+                var $rowsC = $(ModuleTable + ' tbody ' + ModuleRow);
+                var allCheckedC = $rowsC.length && $rowsC.filter(':checked').length === $rowsC.length;
+                if (allCheckedC) {
+                    unSelectTableRecords(ModuleTable, ModuleRow);
+                    $(ModuleHeader).prop('checked', false).prop('indeterminate', false);
+                } else {
+                    selectTableRecords(ModuleTable, ModuleRow);
+                    $(ModuleHeader).prop('checked', true).prop('indeterminate', false);
+                }
+                MultipleDeleteOption();
+                if (typeof _updateBulkCommOptions === 'function') _updateBulkCommOptions();
+            }
+            syncBulkBar();
+        });
+
+        $('#custBulkClearBtn').on('click', function (e) {
+            e.preventDefault();
+            if (_inGroupsMode) {
+                SelectedUIDs = [];
+                $('#GroupsTable tbody .grpCheck').prop('checked', false).closest('tr').removeClass('row-sel');
+                $('.grpHeaderCheck').prop('checked', false).prop('indeterminate', false);
+                MultipleDeleteOption();
+            } else {
+                _custSelectAllMode = false;
+                SelectedUIDs = [];
+                unSelectTableRecords(ModuleTable, ModuleRow);
+                $(ModuleHeader).prop('checked', false);
+                _custClearSelectAll();
+                MultipleDeleteOption();
+                if (typeof _updateBulkCommOptions === 'function') _updateBulkCommOptions();
+            }
+            syncBulkBar();
+        });
+
+        $('#custBulkDeleteBtn').on('click', function (e) {
+            e.preventDefault();
+            if (!getSelectedCount()) return;
+            $('#btnDelete').trigger('click');
+        });
+
+        $('#custBulkExportBtn').on('click', function (e) {
+            e.preventDefault();
+            var $wrap = _inGroupsMode ? $('#custExportBtnGrp') : $('#custExportBtnCust');
+            var $btn = $wrap.find('.r2k-export-btn[data-format="csv"]').first();
+            if (!$btn.length) $btn = $wrap.find('.r2k-export-btn').first();
+            if ($btn.length) {
+                var hadDNone = $wrap.hasClass('d-none');
+                if (hadDNone) {
+                    $wrap.removeClass('d-none');
+                    $wrap[0].style.setProperty('display', 'block', 'important');
+                    $wrap.css({ position: 'fixed', left: '-9999px', bottom: '90px', visibility: 'hidden' });
+                }
+                $btn.trigger('click');
+                if (hadDNone) {
+                    setTimeout(function () {
+                        $wrap.css({ position: '', left: '', bottom: '', visibility: '' });
+                        $wrap[0].style.removeProperty('display');
+                        $wrap.addClass('d-none');
+                    }, 80);
+                }
+                return;
+            }
+            var $toggle = $wrap.find('.dropdown-toggle').first();
+            if ($toggle.length) {
+                var had = $wrap.hasClass('d-none');
+                if (had) { $wrap.removeClass('d-none'); $wrap[0].style.setProperty('display','block','important'); $wrap.css({position:'fixed',left:'-9999px',bottom:'90px',visibility:'hidden'}); }
+                $toggle.trigger('click');
+                if (had) setTimeout(function(){ $wrap.css({position:'',left:'',bottom:'',visibility:''}); $wrap[0].style.removeProperty('display'); $wrap.addClass('d-none'); }, 80);
+            }
+        });
+
+        $(document).on('click', '.grp-view-tab, .cust-tab', function () { setTimeout(syncBulkBar, 60); });
+        if (mqBulk && mqBulk.addEventListener) mqBulk.addEventListener('change', syncBulkBar);
+        else if (mqBulk && mqBulk.addListener) mqBulk.addListener(syncBulkBar);
+        $(window).on('resize', function () { setTimeout(syncBulkBar, 50); });
+        setTimeout(syncBulkBar, 0);
+    })();
 
 });
 </script>

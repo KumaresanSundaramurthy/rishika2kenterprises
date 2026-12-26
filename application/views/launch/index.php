@@ -9,7 +9,13 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23182A25'/><text x='16' y='22.5' font-family='Georgia,serif' font-size='18' font-weight='700' text-anchor='middle' fill='%23F6F3ED'>R</text></svg>" type="image/svg+xml">
 <link rel="icon" href="/images/logo/favicon_io/favicon.ico?v=2" type="image/x-icon">
 <link rel="apple-touch-icon" href="/images/logo/favicon_io/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#182A25">
+<meta name="theme-color" media="(max-width: 767px)" content="#009b68">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="R2K ERP">
+<script defer src="/assets/js/pwa-register.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">

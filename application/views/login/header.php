@@ -12,7 +12,13 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23182A25'/><text x='16' y='22.5' font-family='Georgia,serif' font-size='18' font-weight='700' text-anchor='middle' fill='%23F6F3ED'>R</text></svg>" type="image/svg+xml">
     <link rel="icon" href="/images/logo/favicon_io/favicon.ico?v=2" type="image/x-icon">
     <link rel="apple-touch-icon" href="/images/logo/favicon_io/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#182A25">
+    <meta name="theme-color" media="(max-width: 767px)" content="#009b68">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="R2K ERP">
+    <script defer src="/assets/js/pwa-register.js"></script>
 
     <!-- Upstash REST client config (global keys only - no org prefix on public pages) -->
     <meta name="upstash-url"    content="<?= htmlspecialchars(getenv('UPSTASH_REDIS_REST_URL')   ?: '') ?>">

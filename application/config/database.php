@@ -91,8 +91,8 @@ error_log('[DB DEBUG] PHP Version: ' . PHP_VERSION);
 error_log('[DB DEBUG] MySQL Client: ' .
     mysqli_get_client_info());
 
-error_log('[DB DEBUG] SSL Enabled: ' .
-    ($DBSSLEnabled ? 'YES' : 'NO'));
+error_log('[DB DEBUG] SSL Configured: ' .
+    (!empty($SSLConfig) ? 'YES' : 'NO'));
 
 error_log('[DB DEBUG] CA Path: ' .
     ($SSLConfig['ssl_ca'] ?? 'Not configured'));

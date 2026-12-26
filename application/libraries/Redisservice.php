@@ -244,7 +244,6 @@ class RedisService {
             } catch (Exception $e) {}
         }
         if (!$userUID) return null;
-        print_r($this->userScopedKey($type, $userUID)); die();
         return $this->getCache($this->userScopedKey($type, $userUID))->Value;
     }
 

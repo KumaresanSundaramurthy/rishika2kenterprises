@@ -18,8 +18,6 @@
     $UserMainModule = $this->redisservice->getUserCache('menus')    ?? [];
     $UserSubModule  = $this->redisservice->getUserCache('submenus') ?? [];
 
-    print_r($UserMainModule); die();
-
     /* Cache miss — rebuild from DB and re-store with full session TTL */
     if (empty($UserMainModule) || empty($UserSubModule)) {
         $JwtData  = $CI->pageData['JwtData'] ?? null;

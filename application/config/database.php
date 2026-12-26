@@ -79,6 +79,11 @@ $UserName = getenv('DB_USERNAME');
 $Password = getenv('DB_PASSWORD');
 $Port = getenv('DB_PORT');
 
+$SSLConfig = [
+    'ssl_ca'     => '/etc/ssl/certs/ca-certificates.crt',
+    'ssl_verify' => TRUE
+];
+
 // $HostName = "host.docker.internal";
 // $UserName = "kumaresan";
 // $Password = "Kumaresan@123";
@@ -100,7 +105,7 @@ $db['ReadDB'] = array(
 	'char_set' => 'utf8',
 	'dbcollat' => 'utf8_general_ci',
 	'swap_pre' => '',
-	'encrypt' => FALSE,
+	'encrypt' => $SSLConfig,
 	'compress' => FALSE,
 	// 'stricton' => FALSE,
 	'failover' => array(),
@@ -124,7 +129,7 @@ $db['WriteDB'] = array(
 	'char_set' => 'utf8',
 	'dbcollat' => 'utf8_general_ci',
 	'swap_pre' => '',
-	'encrypt' => FALSE,
+	'encrypt' => $SSLConfig,
 	'compress' => FALSE,
 	// 'stricton' => FALSE,
 	'failover' => array(),
@@ -147,7 +152,7 @@ $db['default'] = array(
 	'char_set' => 'utf8',
 	'dbcollat' => 'utf8_general_ci',
 	'swap_pre' => '',
-	'encrypt' => FALSE,
+	'encrypt' => $SSLConfig,
 	'compress' => FALSE,
 	'init_command' => "SET sql_mode=''",
 	// 'stricton' => FALSE,

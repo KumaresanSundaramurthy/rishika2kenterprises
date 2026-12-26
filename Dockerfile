@@ -4,7 +4,8 @@ FROM php:8.1-fpm
 RUN apt-get update --fix-missing && \
     apt-get install -y nginx supervisor libzip-dev unzip zip git libpng-dev \
     libjpeg-dev libfreetype6-dev libonig-dev libxml2-dev build-essential pkg-config \
-    libicu-dev && \
+    libicu-dev ca-certificates && \
+    update-ca-certificates && \
     apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # Install PHP extensions (configure gd first)

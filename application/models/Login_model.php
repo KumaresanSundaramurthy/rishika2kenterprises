@@ -10,9 +10,17 @@ class Login_model extends CI_Model {
 
 	function __construct() {
         parent::__construct();
+    }
 
-		$this->ReadDb = $this->load->database('ReadDB', TRUE);
-
+    /**
+     * Open the database only when a query is actually needed.
+     * Menu lookups may be served entirely from Redis.
+     */
+    private function readDb() {
+        if ($this->ReadDb === NULL) {
+            $this->ReadDb = $this->load->database('ReadDB', TRUE);
+        }
+        return $this->ReadDb;
     }
 
     public function formatJWTPayload(object $UserData): object {
@@ -58,8 +66,8 @@ class Login_model extends CI_Model {
             $JwtOrgData['IsOnboardingComplete'] = (int)($UserData->IsOnboardingComplete ?? 1);
 
             /* Org timezone (IANA string, e.g. "Asia/Kolkata") for server-side datetime formatting */
-            $this->ReadDb->db_debug = FALSE;
-            $_tzRow = $this->ReadDb->select('T.Timezone')
+            $this->readDb()->db_debug = FALSE;
+            $_tzRow = $this->readDb()->select('T.Timezone')
 			->from('Organisation.OrganisationTbl O')
                 ->join('Global.TimezoneTbl T', 'T.TimezoneUID = O.TimezoneUID', 'left')
                 ->where('O.OrgUID', (int)$UserData->UserOrgUID)
@@ -98,7 +106,7 @@ class Login_model extends CI_Model {
             $jwtPayload = array('User' => $JwtUserData, 'Org' => $JwtOrgData, 'UserMainModule' => $MainModule, 'UserSubModule' => $SubModule, 'GenSettings' => $GeneralSettings, 'ProdSettings' => $ProductSettings, 'TransSettings' => $TransSettings, 'ModuleInfo' => $ModuleInfo, 'AttachCfg' => $AttachCfg, 'Subscription' => $Subscription);
 
             try {
-                $plResult  = $this->ReadDb->query('SELECT COUNT(*) AS cnt FROM Products.PriceListTbl WHERE OrgUID = ? AND Status = 1 AND IsDeleted = 0', [(int)$UserData->UserOrgUID]);
+                $plResult  = $this->readDb()->query('SELECT COUNT(*) AS cnt FROM Products.PriceListTbl WHERE OrgUID = ? AND Status = 1 AND IsDeleted = 0', [(int)$UserData->UserOrgUID]);
                 $plRow     = $plResult ? $plResult->row() : null;
                 $plFlagKey = $this->redisservice->orgKey('has-price-lists', $UserData->OrgToken ?? '');
                 $this->upstashservice->set($plFlagKey, ($plRow && (int)$plRow->cnt > 0), 0);
@@ -167,6 +175,10 @@ class Login_model extends CI_Model {
 
             $cacheKey    = $this->redisservice->orgKey('role-menus-' . $RoleUID, $OrgToken);
             $cacheResult = $this->redisservice->getCache($cacheKey);
+            if (getenv('MENU_CACHE_DEBUG') === 'true') {
+                error_log('[ROLE MENU CACHE] type=main roleUID=' . $RoleUID . ' key=' . $cacheKey
+                    . ' status=' . ((!$cacheResult->Error && $cacheResult->Value !== null) ? 'HIT' : 'MISS'));
+            }
             if (!$cacheResult->Error && $cacheResult->Value !== null) {
                 $this->EndReturnData->Error   = FALSE;
                 $this->EndReturnData->Message = 'Success';
@@ -174,19 +186,28 @@ class Login_model extends CI_Model {
                 return $this->EndReturnData;
             }
 
-            $this->ReadDb->select('RMM.RoleMainMenuUID, RMM.MainMenuUID, MainMenu.Name as MainMenuName, MainMenu.PhosphorIcon as MainMenuPhosphorIcon, MainMenu.IsDirectLink, MainMenu.DirectUrl, RMM.Sorting, RMM.CanView');
-            $this->ReadDb->from('UserRole.RoleMainMenusTbl as RMM');
-            $this->ReadDb->join('Modules.MainMenusTbl as MainMenu', 'MainMenu.MainMenuUID = RMM.MainMenuUID', 'left');
-            $this->ReadDb->where('RMM.RoleUID', $RoleUID);
-            $this->ReadDb->where('RMM.IsActive', 1);
-            $this->ReadDb->where('RMM.IsDeleted', 0);
-            $this->ReadDb->where('RMM.CanView', 1);
+            $this->readDb()->db_debug = FALSE;
+            $this->readDb()->select('RMM.RoleMainMenuUID, RMM.MainMenuUID, MainMenu.Name as MainMenuName, MainMenu.PhosphorIcon as MainMenuPhosphorIcon, MainMenu.IsDirectLink, MainMenu.DirectUrl, RMM.Sorting, RMM.CanView');
+            $this->readDb()->from('UserRole.RoleMainMenusTbl as RMM');
+            $this->readDb()->join('Modules.MainMenusTbl as MainMenu', 'MainMenu.MainMenuUID = RMM.MainMenuUID', 'left');
+            $this->readDb()->where('RMM.RoleUID', $RoleUID);
+            $this->readDb()->where('RMM.IsActive', 1);
+            $this->readDb()->where('RMM.IsDeleted', 0);
+            $this->readDb()->where('RMM.CanView', 1);
             /* Scope to this org so shared global roles don't leak other orgs' menus */
             if ($OrgUID > 0) {
-                $this->ReadDb->where('RMM.OrgUID', $OrgUID);
+                $this->readDb()->where('RMM.OrgUID', $OrgUID);
             }
-            $this->ReadDb->order_by('RMM.Sorting', 'ASC');
-            $result = $this->ReadDb->get()->result();
+            $this->readDb()->order_by('RMM.Sorting', 'ASC');
+            $query = $this->readDb()->get();
+            if ($query === FALSE) {
+                $dbError = $this->readDb()->error();
+                throw new RuntimeException(
+                    'Role main-menu query failed (' . ($dbError['code'] ?? 'unknown') . '): ' .
+                    ($dbError['message'] ?? 'unknown database error')
+                );
+            }
+            $result = $query->result();
 
             $loginTTL = (int)(getenv('LOGIN_EXPIRE_SECS') ?: 7200);
             $this->redisservice->setCache($cacheKey, $result, $loginTTL);
@@ -199,6 +220,7 @@ class Login_model extends CI_Model {
 
         } catch(Exception $e) {
 
+            error_log('[MENU DB] getRoleMainMenus failed: ' . $e->getMessage());
             $this->EndReturnData->Error   = TRUE;
             $this->EndReturnData->Message = $e->getMessage();
             throw new Exception($this->EndReturnData->Message);
@@ -214,6 +236,10 @@ class Login_model extends CI_Model {
 
             $cacheKey    = $this->redisservice->orgKey('role-submenus-' . $RoleUID, $OrgToken);
             $cacheResult = $this->redisservice->getCache($cacheKey);
+            if (getenv('MENU_CACHE_DEBUG') === 'true') {
+                error_log('[ROLE MENU CACHE] type=submenus roleUID=' . $RoleUID . ' key=' . $cacheKey
+                    . ' status=' . ((!$cacheResult->Error && $cacheResult->Value !== null) ? 'HIT' : 'MISS'));
+            }
             if (!$cacheResult->Error && $cacheResult->Value !== null) {
                 $this->EndReturnData->Error   = FALSE;
                 $this->EndReturnData->Message = 'Success';
@@ -221,20 +247,29 @@ class Login_model extends CI_Model {
                 return $this->EndReturnData;
             }
 
-            $this->ReadDb->select("RSM.RoleSubMenuUID, Sub.MainMenuUID, RSM.SubMenuUID, Sub.Name as SubMenuName, Sub.UrlPath, Sub.ParentSubMenuUID, Sub.IsParent, Sub.PhosphorIcon as SubMenuPhosphorIcon, COALESCE(Mod.ControllerName, '') as ControllerName, RSM.Sorting, RSM.CanView");
-            $this->ReadDb->from('UserRole.RoleSubMenusTbl as RSM');
-            $this->ReadDb->join('Modules.SubMenusTbl Sub', 'Sub.SubMenuUID = RSM.SubMenuUID AND Sub.IsDeleted = 0');
-            $this->ReadDb->join('Modules.ModuleTbl Mod', 'Mod.ModuleUID = Sub.ModuleUID AND Mod.IsDeleted = 0', 'left');
-            $this->ReadDb->where('RSM.RoleUID', $RoleUID);
-            $this->ReadDb->where('RSM.IsActive', 1);
-            $this->ReadDb->where('RSM.IsDeleted', 0);
-            $this->ReadDb->where('RSM.CanView', 1);
+            $this->readDb()->db_debug = FALSE;
+            $this->readDb()->select("RSM.RoleSubMenuUID, Sub.MainMenuUID, RSM.SubMenuUID, Sub.Name as SubMenuName, Sub.UrlPath, Sub.ParentSubMenuUID, Sub.IsParent, Sub.PhosphorIcon as SubMenuPhosphorIcon, COALESCE(Mod.ControllerName, '') as ControllerName, RSM.Sorting, RSM.CanView");
+            $this->readDb()->from('UserRole.RoleSubMenusTbl as RSM');
+            $this->readDb()->join('Modules.SubMenusTbl Sub', 'Sub.SubMenuUID = RSM.SubMenuUID AND Sub.IsDeleted = 0');
+            $this->readDb()->join('Modules.ModuleTbl Mod', 'Mod.ModuleUID = Sub.ModuleUID AND Mod.IsDeleted = 0', 'left');
+            $this->readDb()->where('RSM.RoleUID', $RoleUID);
+            $this->readDb()->where('RSM.IsActive', 1);
+            $this->readDb()->where('RSM.IsDeleted', 0);
+            $this->readDb()->where('RSM.CanView', 1);
             /* Scope to this org so shared global roles don't leak other orgs' sub-menus */
             if ($OrgUID > 0) {
-                $this->ReadDb->where('RSM.OrgUID', $OrgUID);
+                $this->readDb()->where('RSM.OrgUID', $OrgUID);
             }
-            $this->ReadDb->order_by('RSM.Sorting', 'ASC');
-            $result = $this->ReadDb->get()->result();
+            $this->readDb()->order_by('RSM.Sorting', 'ASC');
+            $query = $this->readDb()->get();
+            if ($query === FALSE) {
+                $dbError = $this->readDb()->error();
+                throw new RuntimeException(
+                    'Role sub-menu query failed (' . ($dbError['code'] ?? 'unknown') . '): ' .
+                    ($dbError['message'] ?? 'unknown database error')
+                );
+            }
+            $result = $query->result();
 
             $loginTTL = (int)(getenv('LOGIN_EXPIRE_SECS') ?: 7200);
             $this->redisservice->setCache($cacheKey, $result, $loginTTL);
@@ -247,6 +282,7 @@ class Login_model extends CI_Model {
 
         } catch(Exception $e) {
 
+            error_log('[MENU DB] getRoleSubMenus failed: ' . $e->getMessage());
             $this->EndReturnData->Error   = TRUE;
             $this->EndReturnData->Message = $e->getMessage();
             throw new Exception($this->EndReturnData->Message);
@@ -260,11 +296,11 @@ class Login_model extends CI_Model {
         $this->EndReturnData = new stdClass();
         try {
 
-            $this->ReadDb->select("GeneralSettg.CurrenySymbol, GeneralSettg.RowLimit, GeneralSettg.EnableStorage, GeneralSettg.MandatoryStorage, GeneralSettg.SerialNoDisplay, GeneralSettg.QtyMaxLength, GeneralSettg.FYStartMonth, GeneralSettg.MaxShippingAddr, GeneralSettg.DefaultSalutationUID, COALESCE(GeneralSettg.FormDateFormat,'d-m-Y') AS FormDateFormat, COALESCE(GeneralSettg.ListDateFormat,'d-m-Y') AS ListDateFormat, COALESCE(GeneralSettg.PrintDateFormat,'d-m-Y') AS PrintDateFormat, COALESCE(GeneralSettg.FormDateTimeFormat,'d-m-Y H:i') AS FormDateTimeFormat, COALESCE(GeneralSettg.ListDateTimeFormat,'d-m-Y H:i') AS ListDateTimeFormat, COALESCE(GeneralSettg.PrintDateTimeFormat,'d-m-Y H:i') AS PrintDateTimeFormat, COALESCE(GeneralSettg.ShowStats, 1) AS ShowStats, COALESCE(GeneralSettg.StatsDefaultOpen, 1) AS StatsDefaultOpen, COALESCE(GeneralSettg.EmpCodePrefix,'EMP') AS EmpCodePrefix, COALESCE(GeneralSettg.EmpCodeSeparator,'-') AS EmpCodeSeparator, COALESCE(GeneralSettg.EmpCodeDigits, 4) AS EmpCodeDigits, COALESCE(GeneralSettg.EnableAIAssistant,'No') AS EnableAIAssistant");
-            $this->ReadDb->from('Settings.OrgSettingsTbl as GeneralSettg');
-            $this->ReadDb->where('GeneralSettg.OrgUID', $OrgUID);
-            $this->ReadDb->limit(1);
-            $query = $this->ReadDb->get();
+            $this->readDb()->select("GeneralSettg.CurrenySymbol, GeneralSettg.RowLimit, GeneralSettg.EnableStorage, GeneralSettg.MandatoryStorage, GeneralSettg.SerialNoDisplay, GeneralSettg.QtyMaxLength, GeneralSettg.FYStartMonth, GeneralSettg.MaxShippingAddr, GeneralSettg.DefaultSalutationUID, COALESCE(GeneralSettg.FormDateFormat,'d-m-Y') AS FormDateFormat, COALESCE(GeneralSettg.ListDateFormat,'d-m-Y') AS ListDateFormat, COALESCE(GeneralSettg.PrintDateFormat,'d-m-Y') AS PrintDateFormat, COALESCE(GeneralSettg.FormDateTimeFormat,'d-m-Y H:i') AS FormDateTimeFormat, COALESCE(GeneralSettg.ListDateTimeFormat,'d-m-Y H:i') AS ListDateTimeFormat, COALESCE(GeneralSettg.PrintDateTimeFormat,'d-m-Y H:i') AS PrintDateTimeFormat, COALESCE(GeneralSettg.ShowStats, 1) AS ShowStats, COALESCE(GeneralSettg.StatsDefaultOpen, 1) AS StatsDefaultOpen, COALESCE(GeneralSettg.EmpCodePrefix,'EMP') AS EmpCodePrefix, COALESCE(GeneralSettg.EmpCodeSeparator,'-') AS EmpCodeSeparator, COALESCE(GeneralSettg.EmpCodeDigits, 4) AS EmpCodeDigits, COALESCE(GeneralSettg.EnableAIAssistant,'No') AS EnableAIAssistant");
+            $this->readDb()->from('Settings.OrgSettingsTbl as GeneralSettg');
+            $this->readDb()->where('GeneralSettg.OrgUID', $OrgUID);
+            $this->readDb()->limit(1);
+            $query = $this->readDb()->get();
 
             $this->EndReturnData->Error = FALSE;
             $this->EndReturnData->Message = 'Success';
@@ -286,12 +322,12 @@ class Login_model extends CI_Model {
 
         $this->EndReturnData = new stdClass();
         try {
-            $this->ReadDb->db_debug = FALSE;
-            $this->ReadDb->select('DefaultProductTypeUID, DefaultDiscountTypeUID, DefaultProductTaxUID, DefaultTaxDetailUID');
-            $this->ReadDb->from('Settings.OrgProductSettingsTbl');
-            $this->ReadDb->where('OrgUID', (int) $OrgUID);
-            $this->ReadDb->limit(1);
-            $query = $this->ReadDb->get();
+            $this->readDb()->db_debug = FALSE;
+            $this->readDb()->select('DefaultProductTypeUID, DefaultDiscountTypeUID, DefaultProductTaxUID, DefaultTaxDetailUID');
+            $this->readDb()->from('Settings.OrgProductSettingsTbl');
+            $this->readDb()->where('OrgUID', (int) $OrgUID);
+            $this->readDb()->limit(1);
+            $query = $this->readDb()->get();
             $this->EndReturnData->Error = FALSE;
             $this->EndReturnData->Data  = $query->result();
             return $this->EndReturnData;
@@ -308,12 +344,12 @@ class Login_model extends CI_Model {
 
         $this->EndReturnData = new stdClass();
         try {
-            $this->ReadDb->db_debug = FALSE;
-            $this->ReadDb->select('*');
-            $this->ReadDb->from('Settings.TransactionSettingsTbl');
-            $this->ReadDb->where('OrgUID', (int) $OrgUID);
-            $this->ReadDb->limit(1);
-            $query = $this->ReadDb->get();
+            $this->readDb()->db_debug = FALSE;
+            $this->readDb()->select('*');
+            $this->readDb()->from('Settings.TransactionSettingsTbl');
+            $this->readDb()->where('OrgUID', (int) $OrgUID);
+            $this->readDb()->limit(1);
+            $query = $this->readDb()->get();
             $rows  = ($query && $query->num_rows() > 0) ? $query->result() : [];
             $row   = !empty($rows) ? $rows[0] : new stdClass();
 
@@ -358,11 +394,11 @@ class Login_model extends CI_Model {
                 return $this->EndReturnData;
             }
 
-            $this->ReadDb->select('Module.ModuleUID as ModuleUID, Module.Name as Name, Module.DisplayName as DisplayName, Module.Description as Description, Module.PhosphorIcon as PhosphorIcon, Module.IconBg as IconBg, Module.IconColor as IconColor, Module.ControllerName as ControllerName');
-            $this->ReadDb->from('Modules.ModuleTbl as Module');
-            $this->ReadDb->where('Module.IsDeleted', 0);
-            $this->ReadDb->where('Module.IsActive', 1);
-            $result = $this->ReadDb->get()->result();
+            $this->readDb()->select('Module.ModuleUID as ModuleUID, Module.Name as Name, Module.DisplayName as DisplayName, Module.Description as Description, Module.PhosphorIcon as PhosphorIcon, Module.IconBg as IconBg, Module.IconColor as IconColor, Module.ControllerName as ControllerName');
+            $this->readDb()->from('Modules.ModuleTbl as Module');
+            $this->readDb()->where('Module.IsDeleted', 0);
+            $this->readDb()->where('Module.IsActive', 1);
+            $result = $this->readDb()->get()->result();
 
             $this->redisservice->setCache($cacheKey, $result, 86400);
 
@@ -421,10 +457,10 @@ class Login_model extends CI_Model {
                 return (array)$cacheResult->Value;
             }
 
-            $this->ReadDb->db_debug = FALSE;
-            $this->ReadDb->select('SlotKey, IsEnabled, MaxFiles, MaxFileSizeMB, MaxTotalSizeMB, AllowMultiple, AcceptedTypes');
-            $this->ReadDb->from('Modules.AttachmentSlotConfigTbl');
-            $rows = $this->ReadDb->get();
+            $this->readDb()->db_debug = FALSE;
+            $this->readDb()->select('SlotKey, IsEnabled, MaxFiles, MaxFileSizeMB, MaxTotalSizeMB, AllowMultiple, AcceptedTypes');
+            $this->readDb()->from('Modules.AttachmentSlotConfigTbl');
+            $rows = $this->readDb()->get();
             if (!$rows) return [];
             $cfg = [];
             foreach ($rows->result() as $row) {
@@ -455,8 +491,8 @@ class Login_model extends CI_Model {
         $sub->IsExpired      = false;
 
         try {
-            $this->ReadDb->db_debug = FALSE;
-            $row = $this->ReadDb->select('COALESCE(sp.PlanName, \'Free Trial\') AS PlanName, os.Status, os.EndDate, os.GracePeriodDays')
+            $this->readDb()->db_debug = FALSE;
+            $row = $this->readDb()->select('COALESCE(sp.PlanName, \'Free Trial\') AS PlanName, os.Status, os.EndDate, os.GracePeriodDays')
                 ->from('Billing.OrgSubscriptionTbl os')
                 ->join('Billing.SectorPlanTbl spt', 'spt.SectorPlanUID = os.SectorPlanUID', 'left')
                 ->join('Billing.SubscriptionPlansTbl sp', 'sp.PlanUID = spt.PlanUID', 'left')
@@ -486,7 +522,7 @@ class Login_model extends CI_Model {
 
     private function _loadAccessibleBranches(int $userUID, int $orgUID): array {
         try {
-            $query = $this->ReadDb->query(
+            $query = $this->readDb()->query(
                 'SELECT b.BranchUID, b.Name AS BranchName, b.BranchCode,
                         BIT_COUNT(uba.IsDefault) AS IsDefault
                  FROM Users.UserBranchAccessTbl uba

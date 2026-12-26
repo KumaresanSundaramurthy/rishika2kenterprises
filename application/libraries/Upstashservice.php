@@ -109,6 +109,12 @@ class Upstashservice {
         } catch (Exception $e) {
             notifyError('Upstashservice::getCacheValue', $e);
             $this->log("GETCACHE [{$key}]", $e->getMessage());
+            if (
+                getenv('MENU_CACHE_DEBUG') === 'true'
+                && (strpos($key, '-menus-') !== FALSE || strpos($key, '-submenus-') !== FALSE)
+            ) {
+                error_log('[MENU CACHE][UPSTASH ERROR] key=' . $key . ' error=' . $e->getMessage());
+            }
             return null;
         }
     }

@@ -225,7 +225,22 @@ class RedisService {
      */
     public function setUserCache(string $type, $userUID, $value, int $ttl = 0, string $token = ''): object {
         $ttl = $ttl ?: (int)(getenv('LOGIN_EXPIRE_SECS') ?: 7200);
-        return $this->setCache($this->userScopedKey($type, $userUID, $token), $value, $ttl);
+        $result = $this->setCache($this->userScopedKey($type, $userUID, $token), $value, $ttl);
+        if (
+            getenv('MENU_CACHE_DEBUG') === 'true'
+            && in_array($type, ['menus', 'submenus'], true)
+        ) {
+            error_log(sprintf(
+                '[MENU CACHE WRITE] type=%s uid=%s key=%s status=%s message=%s items=%d',
+                $type,
+                $userUID,
+                $result->Key ?? '(unknown)',
+                empty($result->Error) ? 'STORED' : 'FAILED',
+                $result->Message ?? '(no message)',
+                is_countable($value) ? count($value) : 0
+            ));
+        }
+        return $result;
     }
 
     /**
@@ -237,14 +252,37 @@ class RedisService {
      * @return mixed
      */
     public function getUserCache($type, $userUID = 0) {
+        $debugMenuCache = (getenv('MENU_CACHE_DEBUG') === 'true')
+            && in_array($type, ['menus', 'submenus'], true);
         if (!$userUID) {
             try {
                 $CI      = &get_instance();
                 $userUID = $CI->pageData['JwtData']->User->UserUID ?? 0;
             } catch (Exception $e) {}
         }
-        if (!$userUID) return null;
-        return $this->getCache($this->userScopedKey($type, $userUID))->Value;
+        if (!$userUID) {
+            if ($debugMenuCache) {
+                error_log('[MENU CACHE] type=' . $type . ' status=NO_USER_UID');
+            }
+            return null;
+        }
+
+        $key    = $this->userScopedKey($type, $userUID);
+        $result = $this->getCache($key);
+        if ($debugMenuCache) {
+            $value  = $result->Value ?? null;
+            $status = ($value === null) ? 'MISS' : (empty($value) ? 'EMPTY' : 'HIT');
+            $count  = is_countable($value) ? count($value) : 0;
+            error_log(sprintf(
+                '[MENU CACHE] type=%s uid=%s key=%s status=%s items=%d',
+                $type,
+                $userUID,
+                $key,
+                $status,
+                $count
+            ));
+        }
+        return $result->Value;
     }
 
     /**

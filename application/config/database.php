@@ -73,16 +73,29 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 $active_group = 'ReadDB';
 $query_builder = TRUE;
 
-$ReadHostName = getenv('READ_DB_HOSTNAME');
+// Database environment variables
+$ReadHostName  = getenv('READ_DB_HOSTNAME');
 $WriteHostName = getenv('WRITE_DB_HOSTNAME');
-$UserName = getenv('DB_USERNAME');
-$Password = getenv('DB_PASSWORD');
-$Port = getenv('DB_PORT');
+$UserName      = getenv('DB_USERNAME');
+$Password      = getenv('DB_PASSWORD');
+$Port          = getenv('DB_PORT');
+
+/*
+| -------------------------------------------------------------------
+| SSL CONFIGURATION
+| -------------------------------------------------------------------
+*/
 
 $SSLConfig = [
     'ssl_ca'     => '/etc/ssl/certs/ca-certificates.crt',
     'ssl_verify' => TRUE
 ];
+
+/*
+| -------------------------------------------------------------------
+| TEMPORARY DATABASE DEBUGGING
+| -------------------------------------------------------------------
+*/
 
 error_log('[DB DEBUG] Environment: ' . ENVIRONMENT);
 
@@ -102,78 +115,261 @@ error_log('[DB DEBUG] CA Readable: ' .
 
 error_log('[DB DEBUG] DB Port: ' . $Port);
 
-// $HostName = "host.docker.internal";
-// $UserName = "kumaresan";
-// $Password = "Kumaresan@123";
+error_log('[DB DEBUG] Read Host Configured: ' .
+    (!empty($ReadHostName) ? 'YES' : 'NO'));
+
+error_log('[DB DEBUG] Write Host Configured: ' .
+    (!empty($WriteHostName) ? 'YES' : 'NO'));
+
+error_log('[DB DEBUG] Username Configured: ' .
+    (!empty($UserName) ? 'YES' : 'NO'));
+
+error_log('[DB DEBUG] Password Configured: ' .
+    (!empty($Password) ? 'YES' : 'NO'));
+
+/*
+| -------------------------------------------------------------------
+| TEMPORARY DIRECT MYSQLI CONNECTION TEST
+| -------------------------------------------------------------------
+| Enable using DB_CONNECTION_TEST=true in Render.
+| Remove this section after troubleshooting.
+| -------------------------------------------------------------------
+*/
+
+if (filter_var(
+    getenv('DB_CONNECTION_TEST'),
+    FILTER_VALIDATE_BOOLEAN
+)) {
+
+    $MysqliDriver = new mysqli_driver();
+    $PreviousReportMode = $MysqliDriver->report_mode;
+
+    mysqli_report(
+        MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT
+    );
+
+    try {
+
+        $TestConnections = [
+            'ReadDB' => [
+                'hostname' => $ReadHostName,
+                'database' => NULL
+            ],
+            'WriteDB' => [
+                'hostname' => $WriteHostName,
+                'database' => NULL
+            ],
+            'default' => [
+                'hostname' => $WriteHostName,
+                'database' => 'organisation'
+            ]
+        ];
+
+        foreach ($TestConnections as $Group => $Config) {
+
+            $Connection = NULL;
+            $Connected = FALSE;
+
+            error_log('[DB TEST][' . $Group . '] Starting connection test');
+
+            try {
+
+                if (empty($Config['hostname'])) {
+                    throw new RuntimeException(
+                        'Database hostname is missing'
+                    );
+                }
+
+                if (empty($Port)) {
+                    throw new RuntimeException(
+                        'Database port is missing'
+                    );
+                }
+
+                if (!is_readable($SSLConfig['ssl_ca'])) {
+                    throw new RuntimeException(
+                        'SSL CA certificate is not readable'
+                    );
+                }
+
+                $Connection = mysqli_init();
+
+                if (!$Connection) {
+                    throw new RuntimeException(
+                        'Unable to initialize mysqli'
+                    );
+                }
+
+                $Connection->options(
+                    MYSQLI_OPT_CONNECT_TIMEOUT,
+                    10
+                );
+
+                $Connection->options(
+                    MYSQLI_OPT_SSL_VERIFY_SERVER_CERT,
+                    TRUE
+                );
+
+                $Connection->ssl_set(
+                    NULL,
+                    NULL,
+                    $SSLConfig['ssl_ca'],
+                    NULL,
+                    NULL
+                );
+
+                $Connected = $Connection->real_connect(
+                    $Config['hostname'],
+                    $UserName,
+                    $Password,
+                    $Config['database'],
+                    (int) $Port,
+                    NULL,
+                    MYSQLI_CLIENT_SSL
+                );
+
+                if (!$Connected) {
+                    throw new RuntimeException(
+                        $Connection->connect_error,
+                        $Connection->connect_errno
+                    );
+                }
+
+                error_log(
+                    '[DB TEST][' . $Group . '] Connection SUCCESS'
+                );
+
+                $Result = $Connection->query(
+                    "SHOW SESSION STATUS LIKE 'Ssl_cipher'"
+                );
+
+                $Row = $Result->fetch_assoc();
+
+                error_log(
+                    '[DB TEST][' . $Group . '] SSL Cipher: ' .
+                    ($Row['Value'] ?? 'Unknown')
+                );
+
+                $Result->free();
+
+                error_log(
+                    '[DB TEST][' . $Group . '] Test completed'
+                );
+
+            } catch (Throwable $e) {
+
+                error_log(
+                    '[DB TEST][' . $Group . '] Connection FAILED'
+                );
+
+                error_log(
+                    '[DB TEST][' . $Group . '] Error Code: ' .
+                    $e->getCode()
+                );
+
+                error_log(
+                    '[DB TEST][' . $Group . '] Error Message: ' .
+                    $e->getMessage()
+                );
+
+            } finally {
+
+                if ($Connected && $Connection instanceof mysqli) {
+                    $Connection->close();
+                }
+            }
+        }
+
+    } finally {
+
+        // Restore the original mysqli reporting mode
+        mysqli_report($PreviousReportMode);
+    }
+}
+
+/*
+| -------------------------------------------------------------------
+| READ DATABASE
+| -------------------------------------------------------------------
+*/
 
 $db['ReadDB'] = array(
-	'dsn'	=> '',
-	'hostname' => $ReadHostName,
-	'username' => $UserName,
-	'password' => $Password,
-	'port' => $Port,
-	'database' => '',
-	'dbdriver' => 'mysqli',
-	'dbprefix' => '',
-	'pconnect' => FALSE,
-	'reconnect' => TRUE,
-	'db_debug' => (ENVIRONMENT !== 'production'),
-	'cache_on' => FALSE,
-	'cachedir' => '',
-	'char_set' => 'utf8',
-	'dbcollat' => 'utf8_general_ci',
-	'swap_pre' => '',
-	'encrypt' => $SSLConfig,
-	'compress' => FALSE,
-	// 'stricton' => FALSE,
-	'failover' => array(),
-	'save_queries' => TRUE
+    'dsn'          => '',
+    'hostname'     => $ReadHostName,
+    'username'     => $UserName,
+    'password'     => $Password,
+    'port'         => $Port,
+    'database'     => '',
+    'dbdriver'     => 'mysqli',
+    'dbprefix'     => '',
+    'pconnect'     => FALSE,
+    'reconnect'    => TRUE,
+    'db_debug'     => (ENVIRONMENT !== 'production'),
+    'cache_on'     => FALSE,
+    'cachedir'     => '',
+    'char_set'     => 'utf8',
+    'dbcollat'     => 'utf8_general_ci',
+    'swap_pre'     => '',
+    'encrypt'      => $SSLConfig,
+    'compress'     => FALSE,
+    'failover'     => array(),
+    'save_queries' => TRUE
 );
+
+/*
+| -------------------------------------------------------------------
+| WRITE DATABASE
+| -------------------------------------------------------------------
+*/
 
 $db['WriteDB'] = array(
-	'dsn'	=> '',
-	'hostname' => $WriteHostName,
-	'username' => $UserName,
-	'password' => $Password,
-	'port' => $Port,
-	'database' => '',
-	'dbdriver' => 'mysqli',
-	'dbprefix' => '',
-	'pconnect' => FALSE,
-	'reconnect' => TRUE,
-	'db_debug' => (ENVIRONMENT !== 'production'),
-	'cache_on' => FALSE,
-	'cachedir' => '',
-	'char_set' => 'utf8',
-	'dbcollat' => 'utf8_general_ci',
-	'swap_pre' => '',
-	'encrypt' => $SSLConfig,
-	'compress' => FALSE,
-	// 'stricton' => FALSE,
-	'failover' => array(),
-	'save_queries' => TRUE
+    'dsn'          => '',
+    'hostname'     => $WriteHostName,
+    'username'     => $UserName,
+    'password'     => $Password,
+    'port'         => $Port,
+    'database'     => '',
+    'dbdriver'     => 'mysqli',
+    'dbprefix'     => '',
+    'pconnect'     => FALSE,
+    'reconnect'    => TRUE,
+    'db_debug'     => (ENVIRONMENT !== 'production'),
+    'cache_on'     => FALSE,
+    'cachedir'     => '',
+    'char_set'     => 'utf8',
+    'dbcollat'     => 'utf8_general_ci',
+    'swap_pre'     => '',
+    'encrypt'      => $SSLConfig,
+    'compress'     => FALSE,
+    'failover'     => array(),
+    'save_queries' => TRUE
 );
 
+/*
+| -------------------------------------------------------------------
+| DEFAULT DATABASE
+| -------------------------------------------------------------------
+*/
+
 $db['default'] = array(
-	'dsn'	=> '',
-	'hostname' => $WriteHostName,
-	'username' => $UserName,
-	'password' => $Password,
-	'database' => 'organisation',
-	'port' => $Port,
-	'dbdriver' => 'mysqli',
-	'dbprefix' => '',
-	'pconnect' => FALSE,
-	'db_debug' => (ENVIRONMENT !== 'production'),
-	'cache_on' => FALSE,
-	'cachedir' => '',
-	'char_set' => 'utf8',
-	'dbcollat' => 'utf8_general_ci',
-	'swap_pre' => '',
-	'encrypt' => $SSLConfig,
-	'compress' => FALSE,
-	'init_command' => "SET sql_mode=''",
-	// 'stricton' => FALSE,
-	'failover' => array(),
-	'save_queries' => TRUE
+    'dsn'          => '',
+    'hostname'     => $WriteHostName,
+    'username'     => $UserName,
+    'password'     => $Password,
+    'database'     => 'organisation',
+    'port'         => $Port,
+    'dbdriver'     => 'mysqli',
+    'dbprefix'     => '',
+    'pconnect'     => FALSE,
+    'db_debug'     => (ENVIRONMENT !== 'production'),
+    'cache_on'     => FALSE,
+    'cachedir'     => '',
+    'char_set'     => 'utf8',
+    'dbcollat'     => 'utf8_general_ci',
+    'swap_pre'     => '',
+    'encrypt'      => $SSLConfig,
+    'compress'     => FALSE,
+    'init_command' => "SET sql_mode=''",
+    'failover'     => array(),
+    'save_queries' => TRUE
 );

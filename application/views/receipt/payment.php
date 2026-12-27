@@ -69,6 +69,8 @@ body { font-family: 'Public Sans', sans-serif; background:#f0f2f5; color:#222; f
     .no-print { display:none; }
 }
 </style>
+
+    <link rel="stylesheet" href="/assets/css/global-scrollbar.css?v=<?php echo file_exists(FCPATH . 'assets/css/global-scrollbar.css') ? filemtime(FCPATH . 'assets/css/global-scrollbar.css') : time(); ?>" />
 </head>
 <body>
 

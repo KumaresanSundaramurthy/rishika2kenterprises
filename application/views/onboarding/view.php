@@ -18,6 +18,8 @@ $_obPrefix  = $_obTk ? ($_obFlag !== '' ? $_obTk . '-' . $_obFlag : $_obTk) : ''
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
     <link rel="stylesheet" href="/assets/css/onboarding.css">
+
+    <link rel="stylesheet" href="/assets/css/global-scrollbar.css?v=<?php echo file_exists(FCPATH . 'assets/css/global-scrollbar.css') ? filemtime(FCPATH . 'assets/css/global-scrollbar.css') : time(); ?>" />
 </head>
 <body>
 <?php

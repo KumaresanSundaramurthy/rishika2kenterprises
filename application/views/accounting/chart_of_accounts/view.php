@@ -248,7 +248,7 @@ $this->load->view('common/header'); ?>
             if (!isSys) {
                 html += '<button class="btn btn-icon btn-sm text-warning coa-edit-btn" title="Edit"><i class="ph ph-note-pencil"></i></button>';
                 html += '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown"><i class="ph ph-dots-three-vertical fs-5"></i></button>';
-                html += '<ul class="dropdown-menu dropdown-menu-end shadow-sm" style="font-size:var(--r2k-text-82);min-width:160px;">';
+                html += '<ul class="dropdown-menu dropdown-menu-end shadow-sm r2k-action-menu" style="font-size:var(--r2k-text-82);min-width:160px;">';
                 html += '<li><button class="dropdown-item coa-toggle-btn" data-uid="' + uid + '" data-newstatus="' + (active ? 0 : 1) + '">';
                 if (active) html += '<i class="ph ph-x-circle me-2 text-warning"></i>Deactivate';
                 else html += '<i class="ph ph-check-circle me-2 text-success"></i>Activate';

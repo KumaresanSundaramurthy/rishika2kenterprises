@@ -56,6 +56,8 @@
         .btn-outline   { background: transparent; border: 1.5px solid #696cff; color: #696cff; }
         .contact-line  { margin-top: 24px; font-size:var(--r2k-text-85); color: #aaa; }
     </style>
+
+    <link rel="stylesheet" href="/assets/css/global-scrollbar.css?v=<?php echo file_exists(FCPATH . 'assets/css/global-scrollbar.css') ? filemtime(FCPATH . 'assets/css/global-scrollbar.css') : time(); ?>" />
 </head>
 <body>
     <div class="card">

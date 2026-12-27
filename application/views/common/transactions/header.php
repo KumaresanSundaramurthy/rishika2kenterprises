@@ -72,6 +72,8 @@ include APPPATH . 'views/common/partials/appearance_init.php';
     <!--? Config:  Mandatory theme config file contain global vars & default theme options, Set your preferred theme option in this file.  -->
     <script src="<?php echo _assetV('/assets/js/config.js'); ?>"></script>
     
+
+    <link rel="stylesheet" href="/assets/css/global-scrollbar.css?v=<?php echo file_exists(FCPATH . 'assets/css/global-scrollbar.css') ? filemtime(FCPATH . 'assets/css/global-scrollbar.css') : time(); ?>" />
 </head>
 <body>
 <?php

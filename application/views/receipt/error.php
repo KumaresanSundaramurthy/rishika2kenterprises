@@ -15,6 +15,8 @@ body { font-family:'Public Sans',sans-serif; background:#f0f2f5; display:flex; a
 .title { font-size:18px; font-weight:700; color:#222; margin-bottom:8px; }
 .msg { font-size:14px; color:#666; }
 </style>
+
+    <link rel="stylesheet" href="/assets/css/global-scrollbar.css?v=<?php echo file_exists(FCPATH . 'assets/css/global-scrollbar.css') ? filemtime(FCPATH . 'assets/css/global-scrollbar.css') : time(); ?>" />
 </head>
 <body>
 <div class="box">

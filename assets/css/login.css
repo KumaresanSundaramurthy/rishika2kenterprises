@@ -428,3 +428,22 @@ input[type="password"]::-webkit-credentials-auto-fill-button{display:none!import
   .lr-form-head h3{font-size:28px}
   .lr-brand-logo{width:48px;height:48px}
 }
+
+/* Remember me */
+.lr-bottom-row--spread{justify-content:space-between;gap:10px}
+.lr-remember{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--lr-ink-muted);cursor:pointer;user-select:none;white-space:nowrap}
+.lr-remember:hover{color:var(--lr-ink)}
+.lr-remember input[type=checkbox]{width:15px;height:15px;margin:0;accent-color:var(--lr-coral);cursor:pointer}
+
+/* Remember-me suggestion panel (browser-autofill style) */
+.lr-field{position:relative}
+.lr-suggest{position:absolute;top:calc(100% + 6px);left:0;right:0;display:none;background:#FFFFFF;border:1px solid var(--lr-line);border-radius:11px;box-shadow:0 14px 34px rgba(18,26,23,.18);padding:6px;z-index:60}
+.lr-suggest.open{display:block;animation:lrSuggestIn .16s ease}
+@@keyframes lrSuggestIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.lr-suggest-item{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:10px;border-radius:8px;font-size:13.5px;font-weight:600;color:var(--lr-ink);cursor:pointer;text-align:left;font-family:inherit}
+.lr-suggest-item:hover,.lr-suggest-item:focus-visible{background:var(--lr-coral-soft);outline:none}
+.lr-suggest-item i{font-size:17px;color:var(--lr-ink-muted);flex:0 0 auto}
+.lr-suggest-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lr-suggest-hint{flex:0 0 auto;font-size:11.5px;font-weight:500;color:var(--lr-ink-muted)}
+.lr-suggest-sep{height:1px;background:var(--lr-line);margin:4px 8px}
+.lr-suggest-item--sub{font-weight:500;color:var(--lr-ink-muted);font-size:13px}

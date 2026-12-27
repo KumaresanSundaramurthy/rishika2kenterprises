@@ -61,6 +61,19 @@ html[data-mobile-theme="sunset"] {
 
 @media (max-width: 767.98px) {
     html[data-mobile-theme] {
+        /* Re-skin the shared pagination + copyright footer strip with the
+           organization-selected palette on phones. */
+        --r2k-pag-surface: var(--mobile-surface);
+        --r2k-pag-footer-bg: var(--mobile-surface);
+        --r2k-pag-ink: var(--mobile-ink);
+        --r2k-pag-muted: var(--mobile-ink-muted);
+        --r2k-pag-line: var(--mobile-line);
+        --r2k-pag-accent: var(--mobile-accent);
+        --r2k-pag-accent-2: var(--mobile-accent-hover);
+        --r2k-pag-accent-rgb: var(--mobile-accent-rgb);
+        --r2k-pag-accent-soft: var(--mobile-accent-soft);
+        --r2k-pag-shadow: 0 -10px 26px rgba(var(--mobile-accent-rgb), .16);
+
         --bs-primary: var(--mobile-accent);
         --bs-primary-rgb: var(--mobile-accent-rgb);
         --cust-green: var(--mobile-accent);

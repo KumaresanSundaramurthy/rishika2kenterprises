@@ -1,0 +1,38 @@
+/* ── Global slim scrollbars — every page in the project ────────────────────
+   Thin 8px pill thumb on a transparent track. On application pages the color
+   rides the shared --r2k-pag-accent-rgb token (and the org's saved mobile
+   palette at phone widths); on public pages (launch, login, signup, pay,
+   errors…) it falls back to the brand green.
+   More-specific rules that hide or resize a scrollbar always still win.      */
+html,
+body,
+* {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(var(--r2k-pag-accent-rgb, 31, 61, 43), .34) transparent;
+}
+html::-webkit-scrollbar,
+*::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+html::-webkit-scrollbar-track,
+*::-webkit-scrollbar-track {
+    background: transparent;
+}
+html::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-thumb {
+    background: rgba(var(--r2k-pag-accent-rgb, 31, 61, 43), .30);
+    border-radius: 999px;
+}
+html::-webkit-scrollbar-thumb:hover,
+*::-webkit-scrollbar-thumb:hover {
+    background: rgba(var(--r2k-pag-accent-rgb, 31, 61, 43), .48);
+}
+html::-webkit-scrollbar-thumb:active,
+*::-webkit-scrollbar-thumb:active {
+    background: rgba(var(--r2k-pag-accent-rgb, 31, 61, 43), .58);
+}
+html::-webkit-scrollbar-corner,
+*::-webkit-scrollbar-corner {
+    background: transparent;
+}

@@ -41,6 +41,8 @@
     <!-- jQuery -->
     <script src="/assets/vendor/libs/jquery/jquery.js"></script>
 
+
+    <link rel="stylesheet" href="/assets/css/global-scrollbar.css?v=<?php echo file_exists(FCPATH . 'assets/css/global-scrollbar.css') ? filemtime(FCPATH . 'assets/css/global-scrollbar.css') : time(); ?>" />
 </head>
 
 <body>

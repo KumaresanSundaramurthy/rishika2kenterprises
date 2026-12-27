@@ -87,5 +87,7 @@ unset($_tk, $_env, $_envFlag);
     <script src="<?php echo _assetV('/assets/js/config.js'); ?>"></script>
 
 
+
+    <link rel="stylesheet" href="/assets/css/global-scrollbar.css?v=<?php echo file_exists(FCPATH . 'assets/css/global-scrollbar.css') ? filemtime(FCPATH . 'assets/css/global-scrollbar.css') : time(); ?>" />
 </head>
 <body>

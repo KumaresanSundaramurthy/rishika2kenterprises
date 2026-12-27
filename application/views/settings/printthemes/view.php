@@ -278,7 +278,9 @@ function _buildLivePreview(forceReload) {
             + 'body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;'
             + 'font-family:Arial,sans-serif;background:#f8f9fa;}'
             + '.msg{text-align:center;color:#6c757d;user-select:none;pointer-events:none;}'
-            + '</style></head><body>'
+            + '</style>
+    <link rel="stylesheet" href="/assets/css/global-scrollbar.css?v=<?php echo file_exists(FCPATH . 'assets/css/global-scrollbar.css') ? filemtime(FCPATH . 'assets/css/global-scrollbar.css') : time(); ?>" />
+</head><body>'
             + '<div class="msg">'
             + '<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24"'
             + ' fill="none" stroke="#dee2e6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"'

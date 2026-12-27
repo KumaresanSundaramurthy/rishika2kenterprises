@@ -17,6 +17,8 @@ body{font-family:'Public Sans',sans-serif;background:#f0f4f8;display:flex;align-
 .brand{margin-top:28px;padding-top:18px;border-top:1px solid #f1f5f9;font-size:11px;color:#94a3b8;letter-spacing:.5px;}
 .brand span{font-weight:700;color:#f59e0b;}
 </style>
+
+    <link rel="stylesheet" href="/assets/css/global-scrollbar.css?v=<?php echo file_exists(FCPATH . 'assets/css/global-scrollbar.css') ? filemtime(FCPATH . 'assets/css/global-scrollbar.css') : time(); ?>" />
 </head>
 <body>
 <div class="box">

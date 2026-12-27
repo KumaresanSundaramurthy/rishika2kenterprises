@@ -553,9 +553,12 @@ html[data-app-theme] #layout-menu .menu-item.active > .menu-link:not(.menu-toggl
 
 /* Page header */
 html[data-app-theme] .apex-page-header {
-    background-color: var(--t-header-bg) !important;
+    /* Opaque surface — backdrop-filter here creates a group-compositing layer
+       that (a) makes dropdown panels extending past the header box bleed the
+       page content through when the blur is dropped, and (b) was unnecessary:
+       a solid surface reads cleaner behind the profile dropdown. */
+    background: var(--t-surface) !important;
     border-bottom: 1px solid var(--t-border) !important;
-    backdrop-filter: blur(8px);
 }
 html[data-app-theme] .apex-page-title {
     color: var(--t-ink) !important;

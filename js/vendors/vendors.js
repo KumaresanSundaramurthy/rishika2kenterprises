@@ -535,7 +535,7 @@ function generateVendorGroupsHtml(data) {
                  '<button type="button" class="btn btn-icon btn-sm text-info vgrp-view-btn" data-uid="' + uid + '" title="View Detail"><i class="ph ph-eye"></i></button>' +
                  '<button type="button" class="btn btn-icon btn-sm text-warning vgrp-edit-btn" data-uid="' + uid + '" title="Edit"><i class="ph ph-note-pencil"></i></button>' +
                  '<div class="dropdown"><button type="button" class="btn btn-icon btn-sm text-secondary" data-bs-toggle="dropdown" aria-expanded="false" title="More options"><i class="ph ph-dots-three-vertical"></i></button>' +
-                 '<ul class="dropdown-menu dropdown-menu-end shadow-sm" style="min-width:140px;font-size:var(--r2k-text-82);">' +
+                 '<ul class="dropdown-menu dropdown-menu-end shadow-sm r2k-action-menu" style="min-width:140px;font-size:var(--r2k-text-82);">' +
                      '<li class="vgrp-mobile-edit-li"><button class="dropdown-item vgrp-edit-btn" data-uid="' + uid + '"><i class="ph ph-note-pencil me-2 text-warning"></i>Edit</button></li>' +
                      '<li class="vgrp-mobile-edit-sep"><hr class="dropdown-divider my-1"></li>' +
                      '<li><button class="dropdown-item text-danger vgrp-delete-btn" data-uid="' + uid + '"><i class="ph ph-trash me-2"></i>Delete</button></li>' +

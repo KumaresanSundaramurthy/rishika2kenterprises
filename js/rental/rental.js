@@ -88,7 +88,7 @@ function _buildRntRows(rows, offset) {
         var actHtml = '<div class="dropdown">'
             + '<button type="button" class="btn btn-icon btn-sm dropdown-toggle hide-arrow" data-bs-toggle="dropdown" aria-expanded="false">'
             + '<i class="ph ph-dots-three-vertical fs-5"></i></button>'
-            + '<ul class="dropdown-menu dropdown-menu-end">';
+            + '<ul class="dropdown-menu dropdown-menu-end r2k-action-menu">';
         if (!isClosed) {
             actHtml += '<li><a class="dropdown-item rntRecordPayBtn" href="javascript:void(0);"'
                 + ' data-uid="' + rentalUID + '" data-num="' + rentalNum + '"'

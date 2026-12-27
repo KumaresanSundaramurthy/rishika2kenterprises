@@ -107,6 +107,34 @@ class Login extends CI_Controller {
                 return;
             }
 
+            /* Remember me — reached only after the credentials validated successfully.
+               Checked: store {username, obfuscated password} in a JS-readable cookie
+               so the login page can prefill next time. A later successful login with
+               a different password overwrites it automatically.
+               Unchecked: clear any previously stored credentials. */
+            $rememberCookie = 'r2k_remember';
+            if (!empty($PostData['RememberMe'])) {
+                $payload = json_encode([
+                    'u' => (string)($PostData['UserName'] ?? ''),
+                    'p' => $this->_rememberEncode((string)($PostData['UserPassword'] ?? '')),
+                ]);
+                setcookie($rememberCookie, base64_encode($payload), [
+                    'expires'  => time() + 30 * 86400,
+                    'path'     => '/',
+                    'httponly' => false,
+                    'samesite' => 'Lax',
+                    'secure'   => $isHttps,
+                ]);
+            } else {
+                setcookie($rememberCookie, '', [
+                    'expires'  => time() - 3600,
+                    'path'     => '/',
+                    'httponly' => false,
+                    'samesite' => 'Lax',
+                    'secure'   => $isHttps,
+                ]);
+            }
+
             $intendedUrl   = $this->session->userdata('intended_url') ?? '';
             $this->session->unset_userdata('intended_url');
             $_paymentPages = ['subscribe', 'signuppayment'];
@@ -408,6 +436,26 @@ class Login extends CI_Controller {
             ->set_output(json_encode($payload))
             ->_display();
         exit;
+    }
+
+    /**
+     * Reversible XOR + base64 obfuscation for the remember-me password.
+     * This is NOT encryption — it only keeps the raw password out of the
+     * cookie value. The login page JS mirrors this algorithm with the same
+     * key (REMEMBER_KEY env, shared inline in the view) to decode it back
+     * into the password field.
+     *
+     * @param string $plain
+     * @returns string base64 of the XOR'd bytes
+     */
+    private function _rememberEncode(string $plain): string {
+        $key  = (string)(getenv('REMEMBER_KEY') ?: 'R2K-RM-2026-Kx');
+        $klen = strlen($key);
+        $out  = '';
+        for ($i = 0, $n = strlen($plain); $i < $n; $i++) {
+            $out .= $plain[$i] ^ $key[$i % $klen];
+        }
+        return base64_encode($out);
     }
 
     /**

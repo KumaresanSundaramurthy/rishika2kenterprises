@@ -120,7 +120,7 @@
                             <!-- ── Component Builder ─────────────────────── -->
                             <div class="mb-4">
                                 <label class="form-label fw-semibold">
-                                    <i class="ph-arrows-down-up me-1 text-muted"></i>Number Components
+                                    <i class="ph ph-arrows-down-up me-1 text-muted"></i>Number Components
                                     <small class="text-muted fw-normal ms-1">drag to reorder &middot; toggle optional parts</small>
                                 </label>
                                 <div id="pcComponentList" class="pc-comp-list"></div>

@@ -118,7 +118,7 @@ function getCustomersDetails(PageNo, RowLimit, Filter, onDone) {
                         $img.next('.avatar-initial').removeClass('d-none');
                     }
                 });
-                $('#custStickyPagination .CustomersPagination').html(pagHtml);
+                if (window._custScheduleFloatingPagination) window._custScheduleFloatingPagination();
                 _custTotalRecords = parseInt(response.TotalCount) || 0;
                 _custPageCount    = $(ModuleTable + ' tbody ' + ModuleRow).length;
                 var cnt = _custTotalRecords;
@@ -367,7 +367,7 @@ function generateCustomersHtml(data, serialStart) {
             +           '</div>'
                     ) : '')
             +       '<div class="mt-1"><div class="dropdown d-inline-block">'
-            +         '<span class="badge ' + badgeClass + ' cursor-pointer" style="font-size:var(--r2k-text-xs);" data-bs-toggle="dropdown">' + badgeText + ' <i class="ph-caret-down" style="font-size:var(--r2k-text-65);"></i></span>'
+            +         '<span class="badge ' + badgeClass + ' cursor-pointer" style="font-size:var(--r2k-text-xs);" data-bs-toggle="dropdown">' + badgeText + ' <i class="ph ph-caret-down" style="font-size:var(--r2k-text-65);"></i></span>'
             +         '<ul class="dropdown-menu r2k-action-menu"><li><button class="dropdown-item cust-status-toggle" data-uid="' + uid + '" data-newstatus="' + toggleSt + '">' + toggleIcon + '</button></li></ul>'
             +       '</div></div>'
             +     '</div>'
@@ -496,7 +496,7 @@ function generateGroupsHtml(data, serialStart) {
             '<td>' +
                 '<div class="dropdown d-inline-block">' +
                     '<span class="badge ' + (isActive ? 'bg-label-success' : 'bg-label-danger') + ' cursor-pointer" style="font-size:var(--r2k-text-xs);" data-bs-toggle="dropdown">' +
-                        (isActive ? 'Active' : 'Inactive') + ' <i class="ph-caret-down" style="font-size:var(--r2k-text-65);"></i>' +
+                        (isActive ? 'Active' : 'Inactive') + ' <i class="ph ph-caret-down" style="font-size:var(--r2k-text-65);"></i>' +
                     '</span>' +
                     '<ul class="dropdown-menu r2k-action-menu">' +
                         '<li><button class="dropdown-item grp-status-toggle" data-uid="' + uid + '" data-newstatus="' + (isActive ? 0 : 1) + '">' +

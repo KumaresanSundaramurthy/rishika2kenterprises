@@ -70,10 +70,14 @@
         var activeCount = _tabCount(tabs[activeIdx].$el);
 
         /* ── Find action targets ── */
+        /* Only show the filter shortcut when this page has a mobile trigger. */
         var $filterTrigger = $('[id$="MobileFilterBtn"]').first();
 
         /* Primary CTA(s): some pages switch between tab-specific create buttons. */
         var $newSources = $('.apex-page-header-right').find('.btn-primary');
+        if (!$newSources.length) {
+            $newSources = $('.apex-filter-row').find('.btn-primary');
+        }
         function _activeNewSource() {
             return $newSources.filter(function () {
                 var $source = $(this);
@@ -92,9 +96,12 @@
         var addBtnHtml = '';
         if ($newSources.length) {
             addBtnHtml = newHref
-                ? '<a href="' + newHref + '" class="mts-action-btn mts-add-btn" title="Add New"><i class="ph ph-plus"></i></a>'
-                : '<button type="button" class="mts-action-btn mts-add-btn" title="Add New"><i class="ph ph-plus"></i></button>';
+                ? '<a href="' + newHref + '" class="mts-action-btn mts-add-btn" title="Add New" aria-label="Add new"><i class="ph ph-plus" aria-hidden="true"></i></a>'
+                : '<button type="button" class="mts-action-btn mts-add-btn" title="Add New" aria-label="Add new"><i class="ph ph-plus" aria-hidden="true"></i></button>';
         }
+        var filterBtnHtml = $filterTrigger.length
+            ? '<button type="button" class="mts-action-btn mts-filter-btn" title="Filters" aria-label="Open filters"><i class="ph ph-sliders-horizontal" aria-hidden="true"></i></button>'
+            : '';
 
         /* ── Build switcher HTML ── */
         var $switcher = $(
@@ -112,7 +119,7 @@
                             '<select class="mts-select" aria-label="Switch tab">' + optionsHtml + '</select>' +
                         '</div>' +
                     '</div>' +
-                    '<button type="button" class="mts-action-btn mts-filter-btn" title="Filters"><i class="ph ph-sliders-horizontal"></i></button>' +
+                    filterBtnHtml +
                     addBtnHtml +
                 '</div>' +
             '</div>'

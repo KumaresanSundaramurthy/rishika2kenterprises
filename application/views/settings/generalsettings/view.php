@@ -1,4 +1,4 @@
-﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php
 $_initTopTab    = $InitTopTab    ?? 'general';
 $_initSubPaneId = $InitSubPaneId ?? 'tab-general';
@@ -6,6 +6,56 @@ $_isGeneral     = $_initTopTab === 'general';
 $_isTxn         = $_initTopTab === 'transaction';
 $gsMobileTheme  = $GenSettings->MobileTheme ?? 'classic';
 if (!in_array($gsMobileTheme, ['classic', 'ocean', 'violet', 'sunset'], true)) { $gsMobileTheme = 'classic'; }
+$gsFontFamily   = $GenSettings->fontFamily ?? ($JwtData->GenSettings->fontFamily ?? 'public-sans');
+$appFontOptions = [
+    'public-sans' => [
+        'name'    => 'Public Sans',
+        'family'  => "'Public Sans', 'Noto Sans Tamil', sans-serif",
+        'badge'   => 'Default',
+        'desc'    => 'Neutral, classic ERP readability',
+        'cdn'     => '',
+    ],
+    'plus-jakarta-sans' => [
+        'name'    => 'Plus Jakarta Sans',
+        'family'  => "'Plus Jakarta Sans', 'Noto Sans Tamil', sans-serif",
+        'badge'   => 'Recommended',
+        'desc'    => 'Warm, modern executive SaaS feel',
+        'cdn'     => 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap',
+    ],
+    'inter' => [
+        'name'    => 'Inter',
+        'family'  => "'Inter', 'Noto Sans Tamil', sans-serif",
+        'badge'   => 'Free',
+        'desc'    => 'Ultra-crisp fintech & dense data tables',
+        'cdn'     => 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap',
+    ],
+    'dm-sans' => [
+        'name'    => 'DM Sans',
+        'family'  => "'DM Sans', 'Noto Sans Tamil', sans-serif",
+        'badge'   => 'Free',
+        'desc'    => 'Clean, minimal geometric product UI',
+        'cdn'     => 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap',
+    ],
+    'manrope' => [
+        'name'    => 'Manrope',
+        'family'  => "'Manrope', 'Noto Sans Tamil', sans-serif",
+        'badge'   => 'Free',
+        'desc'    => 'Sharp, balanced modern typography',
+        'cdn'     => 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap',
+    ],
+];
+if (!array_key_exists($gsFontFamily, $appFontOptions)) { $gsFontFamily = 'public-sans'; }
+
+$gsAppTheme   = $GenSettings->appTheme   ?? ($JwtData->GenSettings->appTheme   ?? 'light-indigo');
+$gsAppAccent  = trim((string)($GenSettings->appAccent ?? ($JwtData->GenSettings->appAccent ?? '')));
+$gsAppSidebar = $GenSettings->appSidebar ?? ($JwtData->GenSettings->appSidebar ?? 'dark');
+$gsAppDensity = $GenSettings->appDensity ?? ($JwtData->GenSettings->appDensity ?? 'comfortable');
+$gsAppRadius  = $GenSettings->appRadius  ?? ($JwtData->GenSettings->appRadius  ?? 'default');
+$gsAppSurface = $GenSettings->appSurface ?? ($JwtData->GenSettings->appSurface ?? 'elevated');
+$gsAppMode    = str_starts_with($gsAppTheme, 'dark-')
+    ? 'dark'
+    : (str_starts_with($gsAppTheme, 'moderate-') ? 'moderate' : 'light');
+$gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
 ?>
 
 <?php $this->load->view('common/header'); ?>
@@ -83,11 +133,11 @@ if (!in_array($gsMobileTheme, ['classic', 'ocean', 'violet', 'sunset'], true)) {
                                                 <i class="ph ph-cube me-2"></i>Product
                                             </a>
 
-                                            <a class="nav-link gs-tab-link gs-mobile-appearance-link<?php echo $_initSubPaneId === 'tab-appearance' ? ' active' : ''; ?> px-4 py-3" id="tab-appearance-tab"
+                                            <a class="nav-link gs-tab-link<?php echo $_initSubPaneId === 'tab-appearance' ? ' active' : ''; ?> px-4 py-3" id="tab-appearance-tab"
                                                 data-bs-toggle="pill" data-bs-target="#tab-appearance"
                                                 role="tab" aria-controls="tab-appearance" aria-selected="<?php echo $_initSubPaneId === 'tab-appearance' ? 'true' : 'false'; ?>"
                                                 href="javascript:void(0);">
-                                                <i class="ph ph-palette me-2"></i>Appearance
+                                                <i class="ph ph-palette me-2"></i>Appearances
                                             </a>
 
                                         </div>
@@ -599,46 +649,363 @@ if (!in_array($gsMobileTheme, ['classic', 'ocean', 'violet', 'sunset'], true)) {
                                             <!-- / Sub-Tab 4: Product Settings -->
 
                                             <div class="tab-pane fade<?php echo $_initSubPaneId === 'tab-appearance' ? ' show active' : ''; ?>" id="tab-appearance" role="tabpanel" aria-labelledby="tab-appearance-tab">
+                                                <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap">
                                                 <div class="mobile-appearance-panel">
-                                                    <div class="d-flex align-items-start justify-content-between gap-3 mb-4">
+                                                    <!-- Font Family Section (Desktop + Mobile) -->
+                                                    <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-3">
                                                         <div>
-                                                            <h5 class="mb-1">Mobile appearance</h5>
-                                                            <p class="text-muted mb-0 small">Choose the color style used across the app on phones. Your preview updates immediately; save to keep it for your organisation.</p>
+                                                            <h5 class="mb-1">Font Family</h5>
+                                                            <p class="text-muted mb-0 small">Choose a free font for your entire ERP application. Click any card to preview live, then click <strong>Apply Changes</strong> to save for your organisation.</p>
                                                         </div>
-                                                        <button type="button" class="btn btn-primary flex-shrink-0" id="btnSaveMobileAppearance">
-                                                            <span class="spinner-border spinner-border-sm me-1 d-none" id="mobileAppearanceSpinner"></span>
-                                                            Save
+                                                        <button type="button" class="btn btn-primary flex-shrink-0" id="btnSaveFontAppearance">
+                                                            <span class="spinner-border spinner-border-sm me-1 d-none" id="fontAppearanceSpinner"></span>
+                                                            Apply Changes
                                                         </button>
                                                     </div>
 
-                                                    <div class="mobile-theme-grid" role="radiogroup" aria-label="Mobile appearance theme">
-                                                        <?php
-                                                        $mobileThemeOptions = [
-                                                            'classic' => ['Classic', 'Warm cream and forest green', '#1F3D2B', '#F7F5F1'],
-                                                            'ocean'   => ['Ocean', 'Calm blue and light mist', '#176B87', '#F2F8FA'],
-                                                            'violet'  => ['Violet', 'Soft lavender and plum', '#6650A4', '#F7F5FB'],
-                                                            'sunset'  => ['Sunset', 'Warm terracotta and sand', '#A84F3B', '#FBF6F2'],
-                                                        ];
-                                                        foreach ($mobileThemeOptions as $themeKey => $themeOption):
-                                                        ?>
+                                                    <div class="app-font-grid" role="radiogroup" aria-label="Application font family">
+                                                        <?php foreach ($appFontOptions as $fontKey => $fontMeta): ?>
                                                         <button type="button"
-                                                                class="mobile-theme-choice<?php echo $gsMobileTheme === $themeKey ? ' is-selected' : ''; ?>"
-                                                                data-mobile-theme-choice="<?php echo $themeKey; ?>"
+                                                                class="app-font-choice<?php echo $gsFontFamily === $fontKey ? ' is-selected' : ''; ?>"
+                                                                data-app-font-choice="<?php echo $fontKey; ?>"
                                                                 role="radio"
-                                                                aria-checked="<?php echo $gsMobileTheme === $themeKey ? 'true' : 'false'; ?>">
-                                                            <span class="mobile-theme-preview" style="--preview-accent:<?php echo $themeOption[2]; ?>;--preview-bg:<?php echo $themeOption[3]; ?>">
-                                                                <span class="mobile-theme-preview-top"></span>
-                                                                <span class="mobile-theme-preview-card"><i></i><i></i><b></b></span>
+                                                                aria-checked="<?php echo $gsFontFamily === $fontKey ? 'true' : 'false'; ?>">
+                                                            <span class="app-font-choice-top">
+                                                                <span class="app-font-choice-name" style="font-family:<?php echo $fontMeta['family']; ?>"><?php echo htmlspecialchars($fontMeta['name'], ENT_QUOTES, 'UTF-8'); ?></span>
+                                                                <span class="app-font-choice-badge"><?php echo htmlspecialchars($fontMeta['badge'], ENT_QUOTES, 'UTF-8'); ?></span>
                                                             </span>
-                                                            <span class="mobile-theme-choice-title"><?php echo htmlspecialchars($themeOption[0], ENT_QUOTES, 'UTF-8'); ?></span>
-                                                            <span class="mobile-theme-choice-sub"><?php echo htmlspecialchars($themeOption[1], ENT_QUOTES, 'UTF-8'); ?></span>
+                                                            <span class="app-font-choice-preview" style="font-family:<?php echo $fontMeta['family']; ?>">
+                                                                <span class="d-block app-font-preview-heading">Rishika Enterprises</span>
+                                                                <span class="d-block app-font-preview-meta">₹ 1,24,500.00 · INV-2026-0042</span>
+                                                            </span>
+                                                            <span class="app-font-choice-sub"><?php echo htmlspecialchars($fontMeta['desc'], ENT_QUOTES, 'UTF-8'); ?></span>
                                                         </button>
                                                         <?php endforeach; ?>
                                                     </div>
-                                                    <div class="mobile-appearance-note"><i class="ph ph-device-mobile me-1"></i> This appearance setting is applied only at mobile widths. Desktop colors stay unchanged.</div>
+
+                                                    <div class="mobile-appearance-note"><i class="ph ph-info me-1"></i> Applies across authenticated ERP pages for your organisation. Login, signup, launch, and print/PDF templates keep their own typography.</div>
+
+                                                    <div class="appearance-section-divider"></div>
+
+                                                    <!-- Desktop App Themes Section (Desktop ONLY >= 992px — Frontend Preview) -->
+                                                    <div class="d-none d-lg-block" id="desktopAppThemeSection">
+                                                        <?php
+                                                        $desktopThemeGroups = [
+                                                            'light' => [
+                                                                'label' => 'Light',
+                                                                'icon'  => 'ph ph-sun',
+                                                                'items' => [
+                                                                    'light-indigo'   => ['Indigo Crisp',   'Clean Stripe / Linear style',   '#f4f5f9', '#1e1b4b', '#ffffff', '#ffffff', '#e2e8f0', '#0f172a', '#4f46e5', '79, 70, 229'],
+                                                                    'light-emerald'  => ['Emerald Luxe',   'Refined fintech green',         '#f3f7f5', '#064e3b', '#ffffff', '#ffffff', '#d7e6df', '#0b1f18', '#059669', '5, 150, 105'],
+                                                                    'light-sapphire' => ['Sapphire Cloud', 'Crisp modern SaaS blue',        '#f2f6fb', '#0c2340', '#ffffff', '#ffffff', '#d9e4f2', '#0b192c', '#2563eb', '37, 99, 235'],
+                                                                    'light-obsidian' => ['Obsidian Mono',  'Minimal monochrome luxury',     '#f6f6f6', '#111113', '#ffffff', '#ffffff', '#e4e4e7', '#09090b', '#18181b', '24, 24, 27'],
+                                                                    'light-plum'     => ['Royal Plum',     'Sleek executive violet',        '#f7f5fc', '#2e1065', '#ffffff', '#ffffff', '#e4def3', '#1e1338', '#7c3aed', '124, 58, 237'],
+                                                                ],
+                                                            ],
+                                                            'moderate' => [
+                                                                'label' => 'Moderate',
+                                                                'icon'  => 'ph ph-cloud-sun',
+                                                                'items' => [
+                                                                    'moderate-linen'    => ['Warm Linen',    'Soft cream & amber paper',   '#efe9df', '#3d2c1e', '#f6f1e9', '#faf7f2', '#dfd4c3', '#291f16', '#b45309', '180, 83, 9'],
+                                                                    'moderate-sage'     => ['Sage Mist',     'Calm botanical green tint',  '#e4ece6', '#1b3626', '#eef4f0', '#f4f8f5', '#cbdacd', '#12241a', '#15603a', '21, 96, 58'],
+                                                                    'moderate-slate'    => ['Slate Horizon', 'Cool steel-grey workspace',  '#e4eaf2', '#1e293b', '#eef2f7', '#f4f7fb', '#cbd5e1', '#0f172a', '#2563eb', '37, 99, 235'],
+                                                                    'moderate-lavender' => ['Lavender Dusk', 'Soft iris-tinted studio',    '#ebe7f5', '#2b2147', '#f1eef9', '#f7f5fc', '#d5cceb', '#1e1635', '#6d28d9', '109, 40, 217'],
+                                                                    'moderate-nordic'   => ['Nordic Fog',    'Muted Scandinavian teal',    '#e2ecec', '#133136', '#ecf4f4', '#f3f8f8', '#c5d9da', '#0f2426', '#0f766e', '15, 118, 110'],
+                                                                ],
+                                                            ],
+                                                            'dark' => [
+                                                                'label' => 'Dark',
+                                                                'icon'  => 'ph ph-moon-stars',
+                                                                'items' => [
+                                                                    'dark-midnight' => ['Midnight Indigo', 'Linear / Raycast dark mode',  '#0f111a', '#0b0d14', '#141722', '#171a26', '#262b3d', '#f1f5f9', '#818cf8', '129, 140, 248'],
+                                                                    'dark-carbon'   => ['Carbon Emerald',  'Supabase-inspired dark green','#101412', '#0b0e0c', '#141916', '#171d1a', '#26312c', '#ecfdf5', '#34d399', '52, 211, 153'],
+                                                                    'dark-ocean'    => ['Deep Ocean',      'Rich navy slate & sky cyan',  '#0b1220', '#070d18', '#0f1829', '#111b2e', '#1e2f4a', '#f0f9ff', '#38bdf8', '56, 189, 248'],
+                                                                    'dark-graphite' => ['Graphite Amber',  'Executive charcoal & gold',   '#141416', '#0d0d0f', '#18181c', '#1c1c20', '#2c2c33', '#fafafa', '#f59e0b', '245, 158, 11'],
+                                                                    'dark-velvet'   => ['Velvet Rose',     'Plum charcoal & coral glow',  '#161019', '#0f0a12', '#1a131f', '#1f1724', '#33263b', '#fdf2f8', '#fb7185', '251, 113, 133'],
+                                                                ],
+                                                            ],
+                                                        ];
+                                                        ?>
+                                                        <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-3">
+                                                            <div>
+                                                                <h5 class="mb-1">Theme Customizer</h5>
+                                                                <p class="text-muted mb-0 small">Combine a curated surface theme with any button accent and sidebar style. Click to preview live, then click <strong>Apply Changes</strong> to save for your organisation.</p>
+                                                            </div>
+                                                            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                                                                <button type="button" class="btn btn-outline-secondary btn-sm" id="btnResetAppThemePreview">Reset</button>
+                                                                <button type="button" class="btn btn-primary btn-sm" id="btnApplyAppThemePreview">
+                                                                    <span class="spinner-border spinner-border-sm me-1 d-none" id="appThemeSpinner"></span>
+                                                                    Apply Changes
+                                                                </button>
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- Live Mini-App Preview (Customers / Dashboard Mockup) -->
+                                                        <div class="theme-live-mockup" id="appThemeLivePreview" aria-hidden="true">
+                                                            <div class="tlm-rail">
+                                                                <div class="tlm-logo">R</div>
+                                                                <div class="tlm-rail-icon"><i class="ph ph-squares-four"></i></div>
+                                                                <div class="tlm-rail-icon is-active"><i class="ph ph-users-three"></i></div>
+                                                                <div class="tlm-rail-icon"><i class="ph ph-receipt"></i></div>
+                                                                <div class="tlm-rail-icon"><i class="ph ph-package"></i></div>
+                                                                <div class="tlm-rail-icon"><i class="ph ph-gear-six"></i></div>
+                                                            </div>
+                                                            <div class="tlm-main">
+                                                                <div class="tlm-topbar">
+                                                                    <div class="tlm-topbar-left">
+                                                                        <div class="tlm-page-icon"><i class="ph ph-users-three"></i></div>
+                                                                        <div>
+                                                                            <div class="tlm-title">Customers</div>
+                                                                            <div class="tlm-sub">Manage relationships &amp; balances</div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="tlm-topbar-right">
+                                                                        <div class="tlm-search"><i class="ph ph-magnifying-glass"></i> Search...</div>
+                                                                        <div class="tlm-cta"><i class="ph ph-plus"></i> New Customer</div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="tlm-body">
+                                                                    <div class="tlm-kpis">
+                                                                        <div class="tlm-kpi">
+                                                                            <div class="tlm-kpi-label">Total Customers</div>
+                                                                            <div class="tlm-kpi-val">1,248</div>
+                                                                        </div>
+                                                                        <div class="tlm-kpi">
+                                                                            <div class="tlm-kpi-label">To Collect</div>
+                                                                            <div class="tlm-kpi-val">₹ 8,42,500</div>
+                                                                        </div>
+                                                                        <div class="tlm-kpi">
+                                                                            <div class="tlm-kpi-label">Active Accounts</div>
+                                                                            <div class="tlm-kpi-val">96.4%</div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="tlm-table-card">
+                                                                        <div class="tlm-thead">
+                                                                            <span>Customer</span>
+                                                                            <span>Mobile</span>
+                                                                            <span>Type</span>
+                                                                            <span class="text-end">Balance</span>
+                                                                        </div>
+                                                                        <div class="tlm-row">
+                                                                            <span class="tlm-party"><span class="tlm-avatar">AT</span>Apex Traders Pvt Ltd</span>
+                                                                            <span>+91 98401 22410</span>
+                                                                            <span><span class="tlm-pill">Wholesale</span></span>
+                                                                            <span class="tlm-amt">₹ 1,24,500</span>
+                                                                        </div>
+                                                                        <div class="tlm-row">
+                                                                            <span class="tlm-party"><span class="tlm-avatar">SM</span>Sri Murugan Textiles</span>
+                                                                            <span>+91 97890 11284</span>
+                                                                            <span><span class="tlm-pill">Retail</span></span>
+                                                                            <span class="tlm-amt">₹ 38,200</span>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- 1-Click Designer Recipes -->
+                                                        <div class="recipe-bar">
+                                                            <span class="recipe-bar-label"><i class="ph ph-sparkle me-1"></i>Quick Recipes</span>
+                                                            <button type="button" class="recipe-pill" data-recipe="stripe"><i class="recipe-dot" style="background:#4f46e5;"></i>Stripe Crisp</button>
+                                                            <button type="button" class="recipe-pill" data-recipe="linear"><i class="recipe-dot" style="background:#818cf8;"></i>Linear Dark</button>
+                                                            <button type="button" class="recipe-pill" data-recipe="supabase"><i class="recipe-dot" style="background:#10b981;"></i>Supabase Carbon</button>
+                                                            <button type="button" class="recipe-pill" data-recipe="notion"><i class="recipe-dot" style="background:#b45309;"></i>Warm Paper</button>
+                                                            <button type="button" class="recipe-pill" data-recipe="nordic"><i class="recipe-dot" style="background:#0f766e;"></i>Nordic Calm</button>
+                                                            <span class="wcag-pill d-none" id="wcagContrastBadge" title="WCAG button text contrast ratio"><i class="ph ph-check-circle"></i><span></span></span>
+                                                        </div>
+
+                                                        <!-- Layer 1: Base Theme -->
+                                                        <div class="customizer-step">
+                                                            <div class="customizer-step-label"><i class="ph ph-stack"></i> 1. Base Surface Theme</div>
+                                                            <div class="app-theme-mode-tabs" role="tablist" aria-label="Theme mode filter">
+                                                                <?php foreach ($desktopThemeGroups as $modeKey => $modeGroup): ?>
+                                                                <button type="button"
+                                                                        class="app-theme-mode-btn<?php echo $modeKey === 'light' ? ' is-active' : ''; ?>"
+                                                                        data-theme-mode-tab="<?php echo $modeKey; ?>"
+                                                                        role="tab"
+                                                                        aria-selected="<?php echo $modeKey === 'light' ? 'true' : 'false'; ?>">
+                                                                    <i class="<?php echo $modeGroup['icon']; ?>"></i>
+                                                                    <span><?php echo htmlspecialchars($modeGroup['label'], ENT_QUOTES, 'UTF-8'); ?></span>
+                                                                    <span class="app-theme-mode-count"><?php echo count($modeGroup['items']); ?></span>
+                                                                </button>
+                                                                <?php endforeach; ?>
+                                                            </div>
+
+                                                            <?php foreach ($desktopThemeGroups as $modeKey => $modeGroup): ?>
+                                                            <div class="app-theme-grid<?php echo $modeKey === 'light' ? '' : ' d-none'; ?>"
+                                                                 data-theme-mode-panel="<?php echo $modeKey; ?>"
+                                                                 role="radiogroup"
+                                                                 aria-label="<?php echo htmlspecialchars($modeGroup['label'], ENT_QUOTES, 'UTF-8'); ?> themes">
+                                                                <?php foreach ($modeGroup['items'] as $themeKey => $t): ?>
+                                                                <button type="button"
+                                                                        class="app-theme-card"
+                                                                        data-app-theme-choice="<?php echo $themeKey; ?>"
+                                                                        data-app-theme-mode="<?php echo $modeKey; ?>"
+                                                                        style="--p-bg:<?php echo $t[2]; ?>;--p-sidebar:<?php echo $t[3]; ?>;--p-header:<?php echo $t[4]; ?>;--p-surface:<?php echo $t[5]; ?>;--p-border:<?php echo $t[6]; ?>;--p-ink:<?php echo $t[7]; ?>;--p-accent:<?php echo $t[8]; ?>;--p-accent-rgb:<?php echo $t[9]; ?>;"
+                                                                        role="radio"
+                                                                        aria-checked="false">
+                                                                    <span class="app-theme-swatch">
+                                                                        <span class="app-theme-swatch-rail">
+                                                                            <i class="is-dot-active"></i><i></i><i></i><i></i>
+                                                                        </span>
+                                                                        <span class="app-theme-swatch-main">
+                                                                            <span class="app-theme-swatch-top"><b></b></span>
+                                                                            <span class="app-theme-swatch-body">
+                                                                                <span class="app-theme-swatch-card"><i></i><i></i></span>
+                                                                            </span>
+                                                                        </span>
+                                                                    </span>
+                                                                    <span class="app-theme-card-title-row">
+                                                                        <span class="app-theme-card-title"><?php echo htmlspecialchars($t[0], ENT_QUOTES, 'UTF-8'); ?></span>
+                                                                        <i class="ph ph-check-circle app-theme-card-check"></i>
+                                                                    </span>
+                                                                    <span class="app-theme-card-sub"><?php echo htmlspecialchars($t[1], ENT_QUOTES, 'UTF-8'); ?></span>
+                                                                </button>
+                                                                <?php endforeach; ?>
+                                                            </div>
+                                                            <?php endforeach; ?>
+                                                        </div>
+
+                                                        <!-- Layer 2: Accent / Button Color -->
+                                                        <div class="customizer-step">
+                                                            <div class="customizer-step-label"><i class="ph ph-drop-half-bottom"></i> 2. Accent &amp; Button Color</div>
+                                                            <?php
+                                                            $accentOptions = [
+                                                                ''         => ['Theme Default', '',        '79, 70, 229'],
+                                                                'indigo'   => ['Indigo',        '#4f46e5', '79, 70, 229'],
+                                                                'emerald'  => ['Emerald',       '#059669', '5, 150, 105'],
+                                                                'sapphire' => ['Sapphire',      '#2563eb', '37, 99, 235'],
+                                                                'violet'   => ['Violet',        '#7c3aed', '124, 58, 237'],
+                                                                'teal'     => ['Teal',          '#0f766e', '15, 118, 110'],
+                                                                'amber'    => ['Amber',         '#d97706', '217, 119, 6'],
+                                                                'rose'     => ['Rose',          '#e11d48', '225, 29, 72'],
+                                                                'obsidian' => ['Obsidian',      '#18181b', '24, 24, 27'],
+                                                            ];
+                                                            ?>
+                                                            <div class="accent-swatch-row" role="radiogroup" aria-label="Accent and button color">
+                                                                <?php foreach ($accentOptions as $accKey => $acc): ?>
+                                                                <button type="button"
+                                                                        class="accent-swatch-btn<?php echo $accKey === '' ? ' is-selected' : ''; ?>"
+                                                                        data-app-accent-choice="<?php echo $accKey; ?>"
+                                                                        style="<?php echo $acc[1] ? '--sw-color:' . $acc[1] . ';' : ''; ?>--sw-rgb:<?php echo $acc[2]; ?>;"
+                                                                        role="radio"
+                                                                        aria-checked="<?php echo $accKey === '' ? 'true' : 'false'; ?>">
+                                                                    <span class="accent-swatch-dot"></span>
+                                                                    <span><?php echo htmlspecialchars($acc[0], ENT_QUOTES, 'UTF-8'); ?></span>
+                                                                </button>
+                                                                <?php endforeach; ?>
+                                                                <label class="custom-accent-wrap" title="Pick your own brand color (auto-checks WCAG contrast)">
+                                                                    <input type="color" id="customBrandColorInput" class="custom-accent-input" value="#4f46e5">
+                                                                    <span>Custom</span>
+                                                                    <span class="custom-accent-hex" id="customBrandColorHex">#4F46E5</span>
+                                                                </label>
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- Layer 3: Sidebar Style -->
+                                                        <div class="customizer-step">
+                                                            <div class="customizer-step-label"><i class="ph ph-sidebar-simple"></i> 3. Sidebar Style</div>
+                                                            <div class="sidebar-style-grid" role="radiogroup" aria-label="Sidebar style">
+                                                                <button type="button" class="sidebar-style-card is-selected" data-app-sidebar-choice="dark" role="radio" aria-checked="true">
+                                                                    <span class="sidebar-mini-icon is-dark"><span></span><span></span></span>
+                                                                    <span>
+                                                                        <span class="d-block sidebar-style-title">Dark Contrast</span>
+                                                                        <span class="d-block sidebar-style-sub">Deep executive rail</span>
+                                                                    </span>
+                                                                </button>
+                                                                <button type="button" class="sidebar-style-card" data-app-sidebar-choice="tinted" role="radio" aria-checked="false">
+                                                                    <span class="sidebar-mini-icon is-tinted"><span></span><span></span></span>
+                                                                    <span>
+                                                                        <span class="d-block sidebar-style-title">Tinted Match</span>
+                                                                        <span class="d-block sidebar-style-sub">Blended with theme</span>
+                                                                    </span>
+                                                                </button>
+                                                                <button type="button" class="sidebar-style-card" data-app-sidebar-choice="light" role="radio" aria-checked="false">
+                                                                    <span class="sidebar-mini-icon is-light"><span></span><span></span></span>
+                                                                    <span>
+                                                                        <span class="d-block sidebar-style-title">Clean Surface</span>
+                                                                        <span class="d-block sidebar-style-sub">Minimal airy rail</span>
+                                                                    </span>
+                                                                </button>
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- Layer 4: Layout & Feel -->
+                                                        <div class="customizer-step mb-2">
+                                                            <div class="customizer-step-label"><i class="ph ph-sliders-horizontal"></i> 4. Layout &amp; Feel</div>
+                                                            <div class="layout-feel-grid">
+                                                                <div class="feel-group">
+                                                                    <div class="feel-group-title"><i class="ph ph-rows"></i> Density</div>
+                                                                    <div class="feel-seg" role="radiogroup" aria-label="Display density">
+                                                                        <button type="button" class="feel-seg-btn" data-app-density-choice="compact">Compact</button>
+                                                                        <button type="button" class="feel-seg-btn is-selected" data-app-density-choice="comfortable">Default</button>
+                                                                        <button type="button" class="feel-seg-btn" data-app-density-choice="spacious">Spacious</button>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="feel-group">
+                                                                    <div class="feel-group-title"><i class="ph ph-corners-out"></i> Corner Radius</div>
+                                                                    <div class="feel-seg" role="radiogroup" aria-label="Corner radius">
+                                                                        <button type="button" class="feel-seg-btn" data-app-radius-choice="sharp">Sharp</button>
+                                                                        <button type="button" class="feel-seg-btn is-selected" data-app-radius-choice="default">Default</button>
+                                                                        <button type="button" class="feel-seg-btn" data-app-radius-choice="rounded">Rounded</button>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="feel-group">
+                                                                    <div class="feel-group-title"><i class="ph ph-cards"></i> Surface Style</div>
+                                                                    <div class="feel-seg" role="radiogroup" aria-label="Surface style">
+                                                                        <button type="button" class="feel-seg-btn is-selected" data-app-surface-choice="elevated">Elevated</button>
+                                                                        <button type="button" class="feel-seg-btn" data-app-surface-choice="bordered">Bordered</button>
+                                                                        <button type="button" class="feel-seg-btn" data-app-surface-choice="flat">Flat</button>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="mobile-appearance-note"><i class="ph ph-desktop me-1"></i> Applies across all desktop ERP pages for your organisation. Mobile and tablet devices use Mobile Appearance.</div>
+                                                    </div>
+
+                                                    <!-- Mobile Appearance Section (Mobile / Tablet ONLY < 992px) -->
+                                                    <div class="d-lg-none" id="mobileAppearanceSection">
+                                                        <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-3">
+                                                            <div>
+                                                                <h5 class="mb-1">Mobile Appearance</h5>
+                                                                <p class="text-muted mb-0 small">Choose the color style used across the app on phones and tablets. Your preview updates immediately; save to keep it for your organisation.</p>
+                                                            </div>
+                                                            <button type="button" class="btn btn-primary flex-shrink-0" id="btnSaveMobileAppearance">
+                                                                <span class="spinner-border spinner-border-sm me-1 d-none" id="mobileAppearanceSpinner"></span>
+                                                                Save
+                                                            </button>
+                                                        </div>
+
+                                                        <div class="mobile-theme-grid" role="radiogroup" aria-label="Mobile appearance theme">
+                                                            <?php
+                                                            $mobileThemeOptions = [
+                                                                'classic' => ['Classic', 'Rich emerald and soft sage', '#15603A', '#EFF5F1'],
+                                                                'ocean'   => ['Ocean', 'Sapphire blue and crisp sky', '#0B6BCB', '#ECF3FB'],
+                                                                'violet'  => ['Violet', 'Royal violet and soft iris', '#5B34DA', '#F1EEFB'],
+                                                                'sunset'  => ['Sunset', 'Warm terracotta and amber cream', '#C2410C', '#FBF2EA'],
+                                                            ];
+                                                            foreach ($mobileThemeOptions as $themeKey => $themeOption):
+                                                            ?>
+                                                            <button type="button"
+                                                                    class="mobile-theme-choice<?php echo $gsMobileTheme === $themeKey ? ' is-selected' : ''; ?>"
+                                                                    data-mobile-theme-choice="<?php echo $themeKey; ?>"
+                                                                    role="radio"
+                                                                    aria-checked="<?php echo $gsMobileTheme === $themeKey ? 'true' : 'false'; ?>">
+                                                                <span class="mobile-theme-preview" style="--preview-accent:<?php echo $themeOption[2]; ?>;--preview-bg:<?php echo $themeOption[3]; ?>">
+                                                                    <span class="mobile-theme-preview-top"></span>
+                                                                    <span class="mobile-theme-preview-card"><i></i><i></i><b></b></span>
+                                                                </span>
+                                                                <span class="mobile-theme-choice-title"><?php echo htmlspecialchars($themeOption[0], ENT_QUOTES, 'UTF-8'); ?></span>
+                                                                <span class="mobile-theme-choice-sub"><?php echo htmlspecialchars($themeOption[1], ENT_QUOTES, 'UTF-8'); ?></span>
+                                                            </button>
+                                                            <?php endforeach; ?>
+                                                        </div>
+                                                        <div class="mobile-appearance-note"><i class="ph ph-device-mobile me-1"></i> This color theme applies on mobile and tablet widths only.</div>
+                                                    </div>
                                                 </div>
                                             </div>
-                                            <!-- / Mobile Appearance -->
+                                            <!-- / Appearances -->
 
                                         </div>
                                     </div>
@@ -1521,13 +1888,98 @@ var CsrfToken = '<?php echo $this->security->get_csrf_hash(); ?>';
 $(document).ready(function () {
     'use strict';
 
+    var savedAppFont = <?php echo json_encode($gsFontFamily); ?>;
+    var selectedAppFont = savedAppFont;
+    var appFontCdnMap = <?php echo json_encode(array_map(function ($f) { return $f['cdn']; }, $appFontOptions)); ?>;
+
+    /**
+     * Ensures the selected Google Font stylesheet is loaded in <head>.
+     * @param {string} fontKey - Font key matching appFontCdnMap.
+     * @returns {void}
+     */
+    function ensureAppFontLoaded(fontKey) {
+        var cdnUrl = appFontCdnMap[fontKey] || '';
+        if (!cdnUrl) return;
+        var $existing = $('#r2k-active-font-link');
+        if ($existing.length) {
+            if ($existing.attr('href') !== cdnUrl) $existing.attr('href', cdnUrl);
+            return;
+        }
+        $('<link>', { id: 'r2k-active-font-link', rel: 'stylesheet', href: cdnUrl }).appendTo('head');
+    }
+
+    /**
+     * Previews the selected organization font immediately without refreshing.
+     * @param {string} fontKey - Selected font key.
+     * @returns {void}
+     */
+    function setAppFontPreview(fontKey) {
+        if (!Object.prototype.hasOwnProperty.call(appFontCdnMap, fontKey)) fontKey = 'public-sans';
+        selectedAppFont = fontKey;
+        ensureAppFontLoaded(fontKey);
+        $('html').attr('data-app-font', fontKey);
+        $('.app-font-choice').each(function () {
+            var selected = $(this).data('app-font-choice') === fontKey;
+            $(this).toggleClass('is-selected', selected).attr('aria-checked', selected ? 'true' : 'false');
+        });
+    }
+
+    $('.app-font-choice').on('click', function () {
+        setAppFontPreview($(this).data('app-font-choice'));
+    });
+
+    $('#btnSaveFontAppearance').on('click', function () {
+        var $btn = $(this);
+        var $spinner = $('#fontAppearanceSpinner');
+        $btn.prop('disabled', true);
+        $spinner.removeClass('d-none');
+        ajaxLoading(1);
+
+        $.ajax({
+            url: global_services_url + 'api/settings/updateFontAppearance',
+            method: 'POST',
+            headers: { Authorization: 'Bearer ' + JwtToken },
+            data: {
+                fontFamily: selectedAppFont,
+                orgId: parseInt(JwtData.Org.OrgUID, 10),
+                userId: parseInt(JwtData.User.UserUID, 10)
+            },
+            success: function (resp) {
+                if (resp.Error) {
+                    setAppFontPreview(savedAppFont);
+                    showToastNotification(resp.Message || 'Unable to save font family.', 'error');
+                    return;
+                }
+                savedAppFont = resp.fontFamily || selectedAppFont;
+                if (!JwtData.GenSettings) JwtData.GenSettings = {};
+                JwtData.GenSettings.fontFamily = savedAppFont;
+                setAppFontPreview(savedAppFont);
+                showToastNotification(resp.Message || 'Font family updated successfully.', 'success');
+            },
+            error: function () {
+                setAppFontPreview(savedAppFont);
+                showToastNotification('Request failed. Please try again.', 'error');
+            },
+            complete: function () {
+                $btn.prop('disabled', false);
+                $spinner.addClass('d-none');
+                ajaxLoading(0);
+            }
+        });
+    });
+
     var savedMobileTheme = <?php echo json_encode($gsMobileTheme); ?>;
     var selectedMobileTheme = savedMobileTheme;
+    /**
+     * Previews the selected mobile theme and updates card selection state.
+     * @param {string} theme - Mobile theme key.
+     * @returns {void}
+     */
     function setMobileThemePreview(theme) {
         var allowed = ['classic', 'ocean', 'violet', 'sunset'];
         if (allowed.indexOf(theme) === -1) theme = 'classic';
         selectedMobileTheme = theme;
-        document.documentElement.setAttribute('data-mobile-theme', theme);
+        $('html').attr('data-mobile-theme', theme);
         $('.mobile-theme-choice').each(function () {
             var selected = $(this).data('mobile-theme-choice') === theme;
             $(this).toggleClass('is-selected', selected).attr('aria-checked', selected ? 'true' : 'false');
@@ -1538,18 +1990,344 @@ $(document).ready(function () {
         setMobileThemePreview($(this).data('mobile-theme-choice'));
     });
 
-    var appearanceMobileQuery = window.matchMedia('(max-width: 767.98px)');
-    function keepAppearanceTabMobileOnly() {
-        if (!appearanceMobileQuery.matches && $('#tab-appearance-tab').hasClass('active')) {
-            bootstrap.Tab.getOrCreateInstance(document.getElementById('tab-general-tab')).show();
+    /* Desktop Hybrid Theme Customizer (persisted via api/settings/updateAppAppearance) */
+    var savedAppAppearance = {
+        appTheme:   <?php echo json_encode($gsAppTheme); ?>,
+        appMode:    <?php echo json_encode($gsAppMode); ?>,
+        appAccent:  <?php echo json_encode($gsIsCustomHex ? '' : $gsAppAccent); ?>,
+        customHex:  <?php echo json_encode($gsIsCustomHex ? strtolower($gsAppAccent) : ''); ?>,
+        appSidebar: <?php echo json_encode($gsAppSidebar); ?>,
+        appDensity: <?php echo json_encode($gsAppDensity); ?>,
+        appRadius:  <?php echo json_encode($gsAppRadius); ?>,
+        appSurface: <?php echo json_encode($gsAppSurface); ?>
+    };
+
+    var selectedAppTheme   = savedAppAppearance.appTheme;
+    var selectedAppMode    = savedAppAppearance.appMode;
+    var selectedAppAccent  = savedAppAppearance.appAccent;
+    var selectedCustomHex  = savedAppAppearance.customHex;
+    var selectedAppSidebar = savedAppAppearance.appSidebar;
+    var selectedAppDensity = savedAppAppearance.appDensity;
+    var selectedAppRadius  = savedAppAppearance.appRadius;
+    var selectedAppSurface = savedAppAppearance.appSurface;
+
+    var themeRecipes = {
+        stripe:   { theme: 'light-indigo',     mode: 'light',    accent: 'indigo',  sidebar: 'light',  density: 'comfortable', radius: 'default', surface: 'elevated' },
+        linear:   { theme: 'dark-midnight',    mode: 'dark',     accent: 'indigo',  sidebar: 'dark',   density: 'compact',     radius: 'sharp',   surface: 'bordered' },
+        supabase: { theme: 'dark-carbon',      mode: 'dark',     accent: 'emerald', sidebar: 'dark',   density: 'compact',     radius: 'default', surface: 'bordered' },
+        notion:   { theme: 'moderate-linen',   mode: 'moderate', accent: 'amber',   sidebar: 'light',  density: 'spacious',    radius: 'rounded', surface: 'flat'     },
+        nordic:   { theme: 'moderate-nordic',  mode: 'moderate', accent: 'teal',    sidebar: 'tinted', density: 'comfortable', radius: 'default', surface: 'elevated' }
+    };
+
+    /**
+     * Converts a 6-digit hex color string into RGB values.
+     * @param {string} hex - Color string like '#4f46e5'.
+     * @returns {{r: number, g: number, b: number}} RGB components (0-255).
+     */
+    function hexToRgb(hex) {
+        var clean = String(hex || '#4f46e5').replace('#', '');
+        if (clean.length === 3) clean = clean[0] + clean[0] + clean[1] + clean[1] + clean[2] + clean[2];
+        var num = parseInt(clean, 16) || 0;
+        return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+    }
+
+    /**
+     * Computes relative luminance and picks an accessible text color + WCAG ratio.
+     * @param {string} hex - Background hex color.
+     * @returns {{ink: string, ratio: number, grade: string}} Contrast details.
+     */
+    function getButtonContrast(hex) {
+        var rgb = hexToRgb(hex);
+        var toLin = function (v) {
+            var s = v / 255;
+            return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+        };
+        var lum = 0.2126 * toLin(rgb.r) + 0.7152 * toLin(rgb.g) + 0.0722 * toLin(rgb.b);
+        var ratioWhite = (1.0 + 0.05) / (lum + 0.05);
+        var ratioDark  = (lum + 0.05) / (0.008 + 0.05);
+        var useWhite   = ratioWhite >= ratioDark;
+        var ratio      = Math.max(ratioWhite, ratioDark);
+        var grade      = ratio >= 7 ? 'AAA' : (ratio >= 4.5 ? 'AA' : 'Low');
+        return { ink: useWhite ? '#ffffff' : '#0b0f14', ratio: ratio, grade: grade };
+    }
+
+    /**
+     * Switches the visible desktop theme mode grid (light, moderate, dark).
+     * @param {string} mode - Theme mode key.
+     * @returns {void}
+     */
+    function switchAppThemeModeTab(mode) {
+        $('.app-theme-mode-btn').each(function () {
+            var active = $(this).data('theme-mode-tab') === mode;
+            $(this).toggleClass('is-active', active).attr('aria-selected', active ? 'true' : 'false');
+        });
+        $('[data-theme-mode-panel]').each(function () {
+            $(this).toggleClass('d-none', $(this).data('theme-mode-panel') !== mode);
+        });
+    }
+
+    /**
+     * Applies base theme, accent/custom hex, sidebar style, and layout tokens live.
+     * @returns {void}
+     */
+    function syncAppThemePreview() {
+        var $html = $('html');
+        var rootEl = $html.get(0);
+        if (!selectedAppTheme) {
+            $html.removeAttr('data-app-theme')
+                 .removeAttr('data-theme-mode')
+                 .removeAttr('data-app-accent')
+                 .removeAttr('data-app-sidebar')
+                 .removeAttr('data-app-density')
+                 .removeAttr('data-app-radius')
+                 .removeAttr('data-app-surface')
+                 .attr('data-bs-theme', 'light');
+            rootEl.style.removeProperty('--t-primary');
+            rootEl.style.removeProperty('--t-primary-hover');
+            rootEl.style.removeProperty('--t-primary-soft');
+            rootEl.style.removeProperty('--t-primary-rgb');
+            rootEl.style.removeProperty('--t-btn-ink');
+            $('#wcagContrastBadge').addClass('d-none');
+        } else {
+            $html.attr('data-app-theme', selectedAppTheme)
+                 .attr('data-theme-mode', selectedAppMode)
+                 .attr('data-app-sidebar', selectedAppSidebar)
+                 .attr('data-app-density', selectedAppDensity)
+                 .attr('data-app-radius', selectedAppRadius)
+                 .attr('data-app-surface', selectedAppSurface)
+                 .attr('data-bs-theme', selectedAppMode === 'dark' ? 'dark' : 'light');
+
+            if (selectedCustomHex) {
+                $html.removeAttr('data-app-accent');
+                var rgb = hexToRgb(selectedCustomHex);
+                var contrast = getButtonContrast(selectedCustomHex);
+                var hoverHex = 'rgb(' + Math.max(0, rgb.r - 22) + ', ' + Math.max(0, rgb.g - 22) + ', ' + Math.max(0, rgb.b - 22) + ')';
+                rootEl.style.setProperty('--t-primary', selectedCustomHex);
+                rootEl.style.setProperty('--t-primary-hover', hoverHex);
+                rootEl.style.setProperty('--t-primary-soft', 'rgba(' + rgb.r + ', ' + rgb.g + ', ' + rgb.b + ', 0.14)');
+                rootEl.style.setProperty('--t-primary-rgb', rgb.r + ', ' + rgb.g + ', ' + rgb.b);
+                rootEl.style.setProperty('--t-btn-ink', contrast.ink);
+            } else {
+                $('#r2k-custom-accent-style').remove();
+                rootEl.style.removeProperty('--t-primary');
+                rootEl.style.removeProperty('--t-primary-hover');
+                rootEl.style.removeProperty('--t-primary-soft');
+                rootEl.style.removeProperty('--t-primary-rgb');
+                rootEl.style.removeProperty('--t-btn-ink');
+                if (selectedAppAccent) {
+                    $html.attr('data-app-accent', selectedAppAccent);
+                } else {
+                    $html.removeAttr('data-app-accent');
+                }
+            }
+
+            /* Update live WCAG contrast indicator for active primary button */
+            var activePrimary = getComputedStyle(rootEl).getPropertyValue('--t-primary').trim() || '#4f46e5';
+            var activeCheck = getButtonContrast(activePrimary);
+            var $wcag = $('#wcagContrastBadge');
+            $wcag.removeClass('d-none')
+                 .toggleClass('is-warn', activeCheck.grade === 'Low')
+                 .find('span').text('Contrast ' + activeCheck.ratio.toFixed(1) + ':1 · ' + activeCheck.grade);
+        }
+
+        $('.app-theme-card').each(function () {
+            var isSel = $(this).data('app-theme-choice') === selectedAppTheme;
+            $(this).toggleClass('is-selected', isSel).attr('aria-checked', isSel ? 'true' : 'false');
+        });
+        $('.accent-swatch-btn').each(function () {
+            var isSel = !selectedCustomHex && String($(this).data('app-accent-choice') || '') === selectedAppAccent;
+            $(this).toggleClass('is-selected', isSel).attr('aria-checked', isSel ? 'true' : 'false');
+        });
+        $('.sidebar-style-card').each(function () {
+            var isSel = $(this).data('app-sidebar-choice') === selectedAppSidebar;
+            $(this).toggleClass('is-selected', isSel).attr('aria-checked', isSel ? 'true' : 'false');
+        });
+        $('[data-app-density-choice]').each(function () {
+            $(this).toggleClass('is-selected', $(this).data('app-density-choice') === selectedAppDensity);
+        });
+        $('[data-app-radius-choice]').each(function () {
+            $(this).toggleClass('is-selected', $(this).data('app-radius-choice') === selectedAppRadius);
+        });
+        $('[data-app-surface-choice]').each(function () {
+            $(this).toggleClass('is-selected', $(this).data('app-surface-choice') === selectedAppSurface);
+        });
+    }
+
+    /**
+     * Ensures a base theme is active before toggling secondary layout options.
+     * @returns {void}
+     */
+    function ensureBaseThemeActive() {
+        if (!selectedAppTheme) {
+            selectedAppTheme = 'light-indigo';
+            selectedAppMode = 'light';
         }
     }
-    if (appearanceMobileQuery.addEventListener) {
-        appearanceMobileQuery.addEventListener('change', keepAppearanceTabMobileOnly);
-    } else if (appearanceMobileQuery.addListener) {
-        appearanceMobileQuery.addListener(keepAppearanceTabMobileOnly);
+
+    $('.recipe-pill').on('click', function () {
+        var r = themeRecipes[$(this).data('recipe')];
+        if (!r) return;
+        selectedAppTheme   = r.theme;
+        selectedAppMode    = r.mode;
+        selectedAppAccent  = r.accent;
+        selectedCustomHex  = '';
+        selectedAppSidebar = r.sidebar;
+        selectedAppDensity = r.density;
+        selectedAppRadius  = r.radius;
+        selectedAppSurface = r.surface;
+        switchAppThemeModeTab(r.mode);
+        syncAppThemePreview();
+    });
+
+    $('.app-theme-mode-btn').on('click', function () {
+        switchAppThemeModeTab($(this).data('theme-mode-tab'));
+    });
+
+    $('.app-theme-card').on('click', function () {
+        selectedAppTheme = $(this).data('app-theme-choice');
+        selectedAppMode  = $(this).data('app-theme-mode');
+        syncAppThemePreview();
+    });
+
+    $('.accent-swatch-btn').on('click', function () {
+        selectedAppAccent = String($(this).data('app-accent-choice') || '');
+        selectedCustomHex = '';
+        ensureBaseThemeActive();
+        syncAppThemePreview();
+    });
+
+    $('#customBrandColorInput').on('input change', function () {
+        var hex = String($(this).val() || '#4f46e5');
+        selectedCustomHex = hex;
+        selectedAppAccent = '';
+        $('#customBrandColorHex').text(hex.toUpperCase());
+        ensureBaseThemeActive();
+        syncAppThemePreview();
+    });
+
+    $('.sidebar-style-card').on('click', function () {
+        selectedAppSidebar = $(this).data('app-sidebar-choice');
+        ensureBaseThemeActive();
+        syncAppThemePreview();
+    });
+
+    $('[data-app-density-choice]').on('click', function () {
+        selectedAppDensity = $(this).data('app-density-choice');
+        ensureBaseThemeActive();
+        syncAppThemePreview();
+    });
+
+    $('[data-app-radius-choice]').on('click', function () {
+        selectedAppRadius = $(this).data('app-radius-choice');
+        ensureBaseThemeActive();
+        syncAppThemePreview();
+    });
+
+    $('[data-app-surface-choice]').on('click', function () {
+        selectedAppSurface = $(this).data('app-surface-choice');
+        ensureBaseThemeActive();
+        syncAppThemePreview();
+    });
+
+    $('#btnResetAppThemePreview').on('click', function () {
+        selectedAppTheme   = 'light-indigo';
+        selectedAppMode    = 'light';
+        selectedAppAccent  = '';
+        selectedCustomHex  = '';
+        selectedAppSidebar = 'dark';
+        selectedAppDensity = 'comfortable';
+        selectedAppRadius  = 'default';
+        selectedAppSurface = 'elevated';
+        switchAppThemeModeTab('light');
+        syncAppThemePreview();
+        showToastNotification('Default theme selected. Click Apply Changes to save.', 'info');
+    });
+
+    $('#btnApplyAppThemePreview').on('click', function () {
+        var $btn = $(this);
+        var $spinner = $('#appThemeSpinner');
+        var payloadAccent = selectedCustomHex || selectedAppAccent || '';
+
+        $btn.prop('disabled', true);
+        $spinner.removeClass('d-none');
+        ajaxLoading(1);
+
+        $.ajax({
+            url: global_services_url + 'api/settings/updateAppAppearance',
+            method: 'POST',
+            headers: { Authorization: 'Bearer ' + JwtToken },
+            data: {
+                appTheme:   selectedAppTheme,
+                appAccent:  payloadAccent,
+                appSidebar: selectedAppSidebar,
+                appDensity: selectedAppDensity,
+                appRadius:  selectedAppRadius,
+                appSurface: selectedAppSurface,
+                orgId:      parseInt(JwtData.Org.OrgUID, 10),
+                userId:     parseInt(JwtData.User.UserUID, 10)
+            },
+            success: function (resp) {
+                if (resp.Error) {
+                    revertAppAppearance();
+                    showToastNotification(resp.Message || 'Unable to save theme appearance.', 'error');
+                    return;
+                }
+                var savedHex = (resp.appAccent && /^#[0-9a-fA-F]{6}$/.test(resp.appAccent)) ? resp.appAccent.toLowerCase() : '';
+                savedAppAppearance = {
+                    appTheme:   resp.appTheme   || selectedAppTheme,
+                    appMode:    selectedAppMode,
+                    appAccent:  savedHex ? '' : (resp.appAccent || ''),
+                    customHex:  savedHex,
+                    appSidebar: resp.appSidebar || selectedAppSidebar,
+                    appDensity: resp.appDensity || selectedAppDensity,
+                    appRadius:  resp.appRadius  || selectedAppRadius,
+                    appSurface: resp.appSurface || selectedAppSurface
+                };
+                if (!JwtData.GenSettings) JwtData.GenSettings = {};
+                JwtData.GenSettings.appTheme   = savedAppAppearance.appTheme;
+                JwtData.GenSettings.appAccent  = savedHex || savedAppAppearance.appAccent;
+                JwtData.GenSettings.appSidebar = savedAppAppearance.appSidebar;
+                JwtData.GenSettings.appDensity = savedAppAppearance.appDensity;
+                JwtData.GenSettings.appRadius  = savedAppAppearance.appRadius;
+                JwtData.GenSettings.appSurface = savedAppAppearance.appSurface;
+                syncAppThemePreview();
+                showToastNotification(resp.Message || 'Theme appearance saved successfully.', 'success');
+            },
+            error: function () {
+                revertAppAppearance();
+                showToastNotification('Request failed. Please try again.', 'error');
+            },
+            complete: function () {
+                $btn.prop('disabled', false);
+                $spinner.addClass('d-none');
+                ajaxLoading(0);
+            }
+        });
+    });
+
+    /**
+     * Reverts live theme controls back to the last persisted server state.
+     * @returns {void}
+     */
+    function revertAppAppearance() {
+        selectedAppTheme   = savedAppAppearance.appTheme;
+        selectedAppMode    = savedAppAppearance.appMode;
+        selectedAppAccent  = savedAppAppearance.appAccent;
+        selectedCustomHex  = savedAppAppearance.customHex;
+        selectedAppSidebar = savedAppAppearance.appSidebar;
+        selectedAppDensity = savedAppAppearance.appDensity;
+        selectedAppRadius  = savedAppAppearance.appRadius;
+        selectedAppSurface = savedAppAppearance.appSurface;
+        switchAppThemeModeTab(selectedAppMode);
+        syncAppThemePreview();
     }
-    keepAppearanceTabMobileOnly();
+
+    if (selectedCustomHex) {
+        $('#customBrandColorInput').val(selectedCustomHex);
+        $('#customBrandColorHex').text(selectedCustomHex.toUpperCase());
+    }
+    switchAppThemeModeTab(selectedAppMode);
+    syncAppThemePreview();
 
     $('#btnSaveMobileAppearance').on('click', function () {
         var $btn = $(this);

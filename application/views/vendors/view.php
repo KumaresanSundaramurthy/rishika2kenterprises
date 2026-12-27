@@ -1,7 +1,7 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <?php $this->load->view('common/header'); ?>
-<link rel="stylesheet" href="<?php echo _assetV('/assets/css/vendors-responsive.css'); ?>">
+<link rel="stylesheet" href="<?php echo _assetV('/assets/css/mobile-responsive.css'); ?>">
 
 <!-- Layout wrapper -->
 <div class="layout-wrapper layout-horizontal layout-content-navbar apex-vend-page">
@@ -203,12 +203,12 @@
                                             </th>
                                             <th class="<?php echo $JwtData->GenSettings->SerialNoDisplay == 1 ? '' : 'd-none'; ?>" style="width:44px">#</th>
                                             <th class="vend-name-sortable cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                                <span class="sort-label"><?php echo 'Vendor'; ?> <i class="ph-arrows-down-up sort-icon ms-1"></i></span>
+                                                <span class="sort-label"><?php echo 'Vendor'; ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></span>
                                             </th>
-                                            <th class="vend-area-sortable cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo 'Area'; ?> <i class="ph-arrows-down-up sort-icon ms-1"></i></th>
+                                            <th class="vend-area-sortable cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo 'Area'; ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></th>
                                             <th><?php echo 'Mobile'; ?></th>
                                             <th><?php echo 'GSTIN / Company'; ?></th>
-                                            <th class="vend-bal-sortable cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo 'Balance'; ?> <i class="ph-arrows-down-up sort-icon ms-1"></i></th>
+                                            <th class="vend-bal-sortable cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo 'Balance'; ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></th>
                                             <th><?php echo 'Last Updated'; ?></th>
                                             <th style="width:80px"><?php echo 'Actions'; ?></th>
                                         </tr>
@@ -225,6 +225,10 @@
                         <!-- Vendor Groups table section (hidden by default) -->
                         <?php $isVendGroupsTab = ($InitTab ?? 'All') === 'Groups'; ?>
                         <div id="vgrpTableSection"<?php echo $isVendGroupsTab ? '' : ' style="display:none;"'; ?>>
+                            <div class="vend-list-head vgrp-list-head">
+                                <span class="vend-list-info">Showing <strong id="vgrpListShowing">0–0</strong> of <strong id="vgrpListTotal">0</strong> groups</span>
+                                <button type="button" class="vend-sort-btn" id="vgrpCardSortBtn" title="Sort by group name"><i class="ph ph-arrows-down-up"></i> Sort</button>
+                            </div>
                             <div class="table-responsive">
                                 <table class="table trans-table MainviewTable mb-0" id="VendorGroupsTable">
                                     <thead class="r2k-thead">
@@ -636,12 +640,49 @@ var _vendShowStats  = <?php echo (int)(($JwtData->GenSettings->ShowStats ?? 1) &
 // TODO: replace with Redis cache read once role-module-actions cache is implemented
 var _pageActions = <?php echo json_encode($RoleModuleActions ?? (object)[]); ?>;
 
-/* Move the primary action before the shared mobile tab switcher initializes. */
+/* Move the primary actions into the page header on mobile/tablet only;
+   desktop keeps the original filter-row placement. */
 (function () {
     var $page = $('.apex-vend-page');
     var $headerActions = $page.find('.apex-page-header-right');
+    var $filterRow = $page.find('.apex-filter-row');
     var $newButtons = $('#btnCreateVendorHeader, #btnNewVendorGroup');
-    if ($headerActions.length && $newButtons.length) $headerActions.prepend($newButtons);
+    var $createAnchor = $newButtons.last().next();
+    var mobileTabletQuery = window.matchMedia
+        ? window.matchMedia('(max-width: 1024px)')
+        : null;
+
+    function syncVendorCreatePlacement() {
+        if (!$headerActions.length || !$newButtons.length || !$filterRow.length) return;
+        var isMobileOrTablet = mobileTabletQuery
+            ? mobileTabletQuery.matches
+            : ($(window).width() <= 1024);
+
+        if (isMobileOrTablet) {
+            if (!$newButtons.first().parent().is($headerActions)) {
+                $headerActions.prepend($newButtons);
+            }
+            return;
+        }
+
+        if ($newButtons.first().parent().is($filterRow)) return;
+        if ($createAnchor.length && $createAnchor.parent().is($filterRow)) {
+            $createAnchor.before($newButtons);
+        } else {
+            $filterRow.append($newButtons);
+        }
+    }
+
+    syncVendorCreatePlacement();
+    if (mobileTabletQuery) {
+        if (mobileTabletQuery.addEventListener) {
+            mobileTabletQuery.addEventListener('change', syncVendorCreatePlacement);
+        } else if (mobileTabletQuery.addListener) {
+            mobileTabletQuery.addListener(syncVendorCreatePlacement);
+        }
+    } else {
+        $(window).on('resize.vendCreatePlacement', syncVendorCreatePlacement);
+    }
 
     function syncVendorFilterFallback() {
         window.setTimeout(function () {
@@ -662,14 +703,38 @@ if (typeof window.generateVendorsPagination === 'function') {
         var page = parseInt(pageNo, 10) || 1;
         var limit = parseInt(rowLimit, 10) || 10;
         var start = total ? ((page - 1) * limit) + 1 : 0;
-        $('#vendListShowing').text(start + '–' + Math.min(page * limit, total));
-        $('#vendListTotal').text(total);
+        if ($('#vgrpTableSection').is(':visible')) {
+            $('#vgrpListShowing').text(start + '–' + Math.min(page * limit, total));
+            $('#vgrpListTotal').text(total);
+        } else {
+            $('#vendListShowing').text(start + '–' + Math.min(page * limit, total));
+            $('#vendListTotal').text(total);
+        }
         return html;
     };
 }
 
 $(function() {
     'use strict'
+
+    /* Match Customers: put the tab/filter/add row directly below page info,
+       before the search field, on phone-width screens. */
+    function placeVendorMobileSwitcher() {
+        window.setTimeout(function () {
+            var $page = $('.apex-vend-page');
+            var $switcher = $page.find('.mts-wrap');
+            var $filterRow = $page.find('.apex-filter-row');
+            var $tabsRow = $page.find('.apex-tabs-row').first();
+            if (!$switcher.length) return;
+            if (window.matchMedia('(max-width: 767.98px)').matches && $filterRow.length) {
+                $switcher.insertBefore($filterRow);
+            } else if ($tabsRow.length) {
+                $switcher.insertBefore($tabsRow);
+            }
+        }, 0);
+    }
+    placeVendorMobileSwitcher();
+    $(window).on('resize.vendSwitcherPlacement', placeVendorMobileSwitcher);
 
     $('#SearchDetails').val(_vendInitSearch || '');
     if (_vendInitSearch) { $('#SearchDetails').closest('.r2k-search-wrap').addClass('is-expanded r2k-search-active'); }
@@ -685,6 +750,19 @@ $(function() {
     // Mobile/tablet sort mirrors the desktop vendor-name sort cycle.
     $(document).on('click', '#vendCardSortBtn', function () {
         $('.vend-name-sortable').trigger('click');
+    });
+    $(document).on('click', '#vgrpCardSortBtn', function () {
+        var $tbody = $('#VendorGroupsTable tbody');
+        var rows = $tbody.children('tr.vgrp-list-row').get();
+        if (!rows.length) return;
+        var ascending = $(this).data('ascending') !== true;
+        $(this).data('ascending', ascending);
+        rows.sort(function (a, b) {
+            var nameA = $.trim($(a).find('.vgrp-view-btn').first().text()).toLowerCase();
+            var nameB = $.trim($(b).find('.vgrp-view-btn').first().text()).toLowerCase();
+            return ascending ? nameA.localeCompare(nameB) : nameB.localeCompare(nameA);
+        });
+        $.each(rows, function (_, row) { $tbody.append(row); });
     });
 
     // ── Banner interactions ──
@@ -1239,6 +1317,10 @@ $(function() {
                 if (res.Error) { showToastNotification(res.Message, 'error'); return; }
                 $('#VendorGroupsTableBody').html(generateVendorGroupsHtml(res.Data || []));
                 $('#VendorGroupsPagination').html(generateVendorsPagination(res.TotalCount, _vgrpPageNo, RowLimit)).toggleClass('r2k-pag-hidden', parseInt(res.TotalCount, 10) === 0);
+                var groupTotal = parseInt(res.TotalCount, 10) || 0;
+                var groupStart = groupTotal ? ((_vgrpPageNo - 1) * RowLimit) + 1 : 0;
+                $('#vgrpListShowing').text(groupStart + '–' + Math.min(_vgrpPageNo * RowLimit, groupTotal));
+                $('#vgrpListTotal').text(groupTotal);
                 if (res.Stats) _updateVgrpStats(res.Stats);
                 var cnt = parseInt(res.TotalCount, 10) || 0;
                 $('#vgrpTabCount').text(cnt > 0 ? cnt : '').toggleClass('d-none', cnt === 0);

@@ -107,7 +107,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
-                                <div class="rpt-stat-icon rpt-icon-teal"><i class="ph-arrows-down-up"></i></div>
+                                <div class="rpt-stat-icon rpt-icon-teal"><i class="ph ph-arrows-down-up"></i></div>
                                 <div class="rpt-stat-body">
                                     <div class="rpt-stat-label">Total Qty Returned</div>
                                     <div class="rpt-stat-val" id="srStatQty">—</div>

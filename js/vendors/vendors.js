@@ -426,7 +426,7 @@ function generateVendorsHtml(data, serialStart) {
             +     '<a href="javascript:void(0);" class="vend-profile-link r2k-profile-link fw-semibold text-body text-decoration-none" data-uid="' + uid + '" title="View Profile">' + name + '</a>'
             +     (list.CompanyName ? '<div class="vend-company-sub">' + _escHtml(list.CompanyName) + '</div>' : '')
             +     (mobileContactHtml ? '<div class="vend-mobile-contact-row">' + mobileContactHtml + '</div>' : '')
-            +     '<div class="mt-1"><div class="dropdown d-inline-block vend-status-dropdown"><span class="badge ' + badgeClass + ' cursor-pointer" style="font-size:var(--r2k-text-xs);" data-bs-toggle="dropdown">' + badgeText + ' <i class="ph-caret-down" style="font-size:var(--r2k-text-65);"></i></span>'
+            +     '<div class="mt-1"><div class="dropdown d-inline-block vend-status-dropdown"><span class="badge ' + badgeClass + ' cursor-pointer" style="font-size:var(--r2k-text-xs);" data-bs-toggle="dropdown">' + badgeText + ' <i class="ph ph-caret-down" style="font-size:var(--r2k-text-65);"></i></span>'
             +     '<ul class="dropdown-menu r2k-action-menu"><li><button class="dropdown-item vend-status-toggle" data-uid="' + uid + '" data-newstatus="' + toggleSt + '">' + toggleIcon + '</button></li></ul></div></div>'
             +   '</div>'
             + '</div></td>'
@@ -526,7 +526,7 @@ function generateVendorGroupsHtml(data) {
             '<td class="text-end">' + outstandingHtml + '</td>' +
             '<td><div class="dropdown d-inline-block">' +
                 '<span class="badge ' + (isActive ? 'bg-label-success' : 'bg-label-danger') + ' cursor-pointer" style="font-size:var(--r2k-text-xs);" data-bs-toggle="dropdown">' +
-                    (isActive ? 'Active' : 'Inactive') + ' <i class="ph-caret-down" style="font-size:var(--r2k-text-65);"></i></span>' +
+                    (isActive ? 'Active' : 'Inactive') + ' <i class="ph ph-caret-down" style="font-size:var(--r2k-text-65);"></i></span>' +
                 '<ul class="dropdown-menu shadow-sm" style="min-width:150px;font-size:var(--r2k-text-82);">' +
                     '<li><button class="dropdown-item vgrp-status-toggle" data-uid="' + uid + '" data-newstatus="' + (isActive ? 0 : 1) + '">' +
                         (isActive ? '<i class="ph ph-x-circle me-2 text-danger"></i>Mark Inactive' : '<i class="ph ph-check-circle me-2 text-success"></i>Mark Active') +

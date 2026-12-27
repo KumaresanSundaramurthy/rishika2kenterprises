@@ -1,6 +1,7 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <?php $this->load->view('common/header'); ?>
+<link rel="stylesheet" href="<?php echo _assetV('/assets/css/mobile-responsive.css'); ?>">
 
 <!-- Layout wrapper -->
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -12,7 +13,7 @@
         <div class="layout-page">
 
             <!-- Content wrapper -->
-            <div class="content-wrapper apex-content">
+            <div class="content-wrapper apex-content products-page">
                 <?php $this->load->view('common/apex/page_header'); ?>
 
                 <?php
@@ -71,6 +72,11 @@
                             <a href="javascript:void(0);" class="btn btn-primary btn-sm addCategory <?php echo $ActiveTabData == 'category' ? '' : 'd-none'; ?>" id="NewCategory" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Create Category'; ?>"><i class="ph ph-plus me-1"></i><?php echo 'New'; ?></a>
                             <a href="javascript:void(0);" class="btn btn-primary btn-sm addBrand <?php echo $ActiveTabData == 'brand' ? '' : 'd-none'; ?>" id="NewBrand" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Create Brand'; ?>"><i class="ph ph-plus me-1"></i><?php echo 'New'; ?></a>
                             <a href="javascript:void(0);" class="btn btn-primary btn-sm addSize <?php echo $ActiveTabData == 'size' ? '' : 'd-none'; ?>" id="NewSize" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Create Size"><i class="ph ph-plus me-1"></i><?php echo 'New'; ?></a>
+                            <div class="products-mobile-filter-row">
+                                <button type="button" id="productsMobileFilterBtn" class="products-mobile-filter-chip">
+                                    <i class="ph ph-sliders-horizontal"></i> Filters
+                                </button>
+                            </div>
                         </div>
 
                         <?php if (($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)): ?>
@@ -196,6 +202,11 @@
 
                                     <div class="tab-pane fade <?php echo $ActiveTabData == 'item' ? 'show active' : ''; ?>" id="NavItemPage" role="tabpanel">
 
+                                        <div class="products-list-head">
+                                            <span class="products-list-info">Showing <strong id="prodListShowing">0–0</strong> of <strong id="prodListTotal">0</strong> items</span>
+                                            <button type="button" class="products-sort-btn" id="prodCardSortBtn" title="Sort items by name"><i class="ph ph-arrows-down-up"></i> Sort</button>
+                                        </div>
+
                                         <!-- Select-all banner -->
                                         <div id="prodSelectAllBanner" class="r2k-select-all-banner d-none">
                                             <span id="prodSelectAllMsg"></span>
@@ -239,6 +250,11 @@
 
                                     <div class="tab-pane fade <?php echo $ActiveTabData == 'group' ? 'show active' : ''; ?>" id="NavGroupsPage" role="tabpanel">
 
+                                        <div class="products-list-head">
+                                            <span class="products-list-info">Showing <strong id="groupListShowing">0–0</strong> of <strong id="groupListTotal">0</strong> groups</span>
+                                            <button type="button" class="products-sort-btn" id="groupCardSortBtn" title="Sort groups by name"><i class="ph ph-arrows-down-up"></i> Sort</button>
+                                        </div>
+
                                         <div class="table-responsive text-nowrap h-100 tablecard">
                                             <table class="table trans-table table-hover" id="GroupsTable">
                                                 <thead class="r2k-thead">
@@ -275,6 +291,11 @@
 
                                     <div class="tab-pane fade <?php echo $ActiveTabData == 'pricelist' ? 'show active' : ''; ?>" id="NavPriceListPage" role="tabpanel">
 
+                                        <div class="products-list-head">
+                                            <span class="products-list-info">Showing <strong id="priceListListShowing">0–0</strong> of <strong id="priceListListTotal">0</strong> price lists</span>
+                                            <button type="button" class="products-sort-btn" id="priceListCardSortBtn" title="Sort price lists by name"><i class="ph ph-arrows-down-up"></i> Sort</button>
+                                        </div>
+
                                         <div class="table-responsive text-nowrap h-100 tablecard">
                                             <table class="table trans-table table-hover" id="PriceListTable">
                                                 <thead class="r2k-thead">
@@ -308,6 +329,11 @@
 
                                     <div class="tab-pane fade <?php echo $ActiveTabData == 'category' ? 'show active' : ''; ?>" id="NavCategoriesPage" role="tabpanel">
 
+                                        <div class="products-list-head">
+                                            <span class="products-list-info">Showing <strong id="categoryListShowing">0–0</strong> of <strong id="categoryListTotal">0</strong> categories</span>
+                                            <button type="button" class="products-sort-btn" id="categoryCardSortBtn" title="Sort categories by name"><i class="ph ph-arrows-down-up"></i> Sort</button>
+                                        </div>
+
                                         <div class="table-responsive text-nowrap h-100 tablecard">
                                             <table class="table trans-table table-hover" id="CategoriesTable">
                                                 <thead class="r2k-thead">
@@ -335,6 +361,11 @@
 
                                     <div class="tab-pane fade <?php echo $ActiveTabData == 'brand' ? 'show active' : ''; ?>" id="NavBrandsPage" role="tabpanel">
 
+                                        <div class="products-list-head">
+                                            <span class="products-list-info">Showing <strong id="brandListShowing">0–0</strong> of <strong id="brandListTotal">0</strong> brands</span>
+                                            <button type="button" class="products-sort-btn" id="brandCardSortBtn" title="Sort brands by name"><i class="ph ph-arrows-down-up"></i> Sort</button>
+                                        </div>
+
                                         <div class="table-responsive text-nowrap h-100 tablecard">
                                             <table class="table trans-table table-hover" id="BrandsTable">
                                                 <thead class="r2k-thead">
@@ -361,6 +392,11 @@
                                     </div>
 
                                     <div class="tab-pane fade <?php echo $ActiveTabData == 'size' ? 'show active' : ''; ?>" id="NavSizesPage" role="tabpanel">
+
+                                        <div class="products-list-head">
+                                            <span class="products-list-info">Showing <strong id="sizeListShowing">0–0</strong> of <strong id="sizeListTotal">0</strong> sizes</span>
+                                            <button type="button" class="products-sort-btn" id="sizeCardSortBtn" title="Sort sizes by name"><i class="ph ph-arrows-down-up"></i> Sort</button>
+                                        </div>
 
                                         <div class="table-responsive text-nowrap h-100 tablecard">
                                             <table class="table trans-table table-hover" id="SizesTable">
@@ -434,6 +470,48 @@
 
         </div>
 
+    </div>
+</div>
+
+<!-- Mobile filter picker; each action opens the existing filter control in a touch sheet. -->
+<div class="offcanvas offcanvas-bottom products-filter-offcanvas" tabindex="-1" id="productsMobileFilterCanvas" aria-labelledby="productsMobileFilterTitle">
+    <div class="offcanvas-header">
+        <span class="offcanvas-title" id="productsMobileFilterTitle"><i class="ph ph-sliders-horizontal me-2"></i>Filters</span>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+        <div class="products-filter-group" data-product-filter-tabs="Item">
+            <div class="products-filter-section-title">Items</div>
+            <button type="button" class="products-filter-btn-full" data-product-filter-trigger="productTypeFilter"><i class="ph ph-cube"></i> Product Type</button>
+            <button type="button" class="products-filter-btn-full" data-product-filter-trigger="statusFilter"><i class="ph ph-arrows-left-right"></i> Status</button>
+            <button type="button" class="products-filter-btn-full" data-product-filter-trigger="taxFilter"><i class="ph ph-receipt"></i> Tax</button>
+            <button type="button" class="products-filter-btn-full" data-product-filter-trigger="categoryFilter"><i class="ph ph-stack"></i> Category</button>
+        </div>
+        <div class="products-filter-group" data-product-filter-tabs="Groups">
+            <div class="products-filter-section-title">Groups</div>
+            <button type="button" class="products-filter-btn-full" data-product-filter-trigger="statusFilter"><i class="ph ph-arrows-left-right"></i> Status</button>
+            <button type="button" class="products-filter-btn-full" data-product-filter-trigger="taxFilter"><i class="ph ph-receipt"></i> Tax</button>
+        </div>
+        <div class="products-filter-group" data-product-filter-tabs="PriceLists">
+            <div class="products-filter-section-title">Price Lists</div>
+            <button type="button" class="products-filter-btn-full" data-product-filter-trigger="plStatusFilter"><i class="ph ph-arrows-left-right"></i> Status</button>
+            <button type="button" class="products-filter-btn-full" data-product-filter-trigger="plAssignedToFilter"><i class="ph ph-users"></i> Assigned To</button>
+            <button type="button" class="products-filter-btn-full" data-product-filter-trigger="plScopeFilter"><i class="ph ph-list-bullets"></i> Scope</button>
+        </div>
+        <div class="products-filter-group" data-product-filter-tabs="Categories">
+            <div class="products-filter-section-title">Categories</div>
+            <button type="button" class="products-filter-btn-full" data-product-filter-trigger="productCatgFilter"><i class="ph ph-package"></i> Product</button>
+        </div>
+        <div class="products-filter-group" data-product-filter-tabs="Brands">
+            <div class="products-filter-section-title">Brands</div>
+            <button type="button" class="products-filter-btn-full" data-product-filter-trigger="brandProductFilter"><i class="ph ph-package"></i> Product</button>
+        </div>
+        <?php if (is_array($OrgUsers) && count($OrgUsers) > 1): ?>
+        <div class="products-filter-group" data-product-filter-tabs="Item,Groups,PriceLists,Categories,Brands,Sizes">
+            <div class="products-filter-section-title">Updated By</div>
+            <button type="button" class="products-filter-btn-full" data-product-filter-trigger="lastUpdatedFilter"><i class="ph ph-user"></i> Last Updated</button>
+        </div>
+        <?php endif; ?>
     </div>
 </div>
 
@@ -583,6 +661,7 @@
 <script src="<?php echo _assetV('/js/core/col_filter.js'); ?>"></script>
 <script src="<?php echo _assetV('/js/core/pagination.js'); ?>"></script>
 <script src="<?php echo _assetV('/js/products/products.js'); ?>"></script>
+<script src="<?php echo _assetV('/js/products/products_form_mobile.js'); ?>"></script>
 <script src="<?php echo _assetV('/js/common/productappend.js'); ?>"></script>
 <script src="<?php echo _assetV('/js/combinemodules/combo.js'); ?>"></script>
 <script src="<?php echo _assetV('/js/common/pagecheckbox.js'); ?>"></script>
@@ -617,7 +696,78 @@ const PLPag    = '#PriceListPagination';
 const PLHeader = '.priceListHeaderCheck';
 const PLRow    = '.priceListCheck';
 let ActiveTabId = '<?php echo $ActiveTabName; ?>';
-let ActiveTabModuleId = 4
+let ActiveTabModuleId = 4;
+
+/* Move the tab-specific create actions into the page header on
+   mobile/tablet only; desktop keeps the original filter-row placement. */
+(function () {
+    var $page = $('.products-page');
+    var $headerActions = $page.find('.apex-page-header-right');
+    var $filterRow = $page.find('.apex-filter-row');
+    var $newButtons = $('#NewItem, #NewComboItem, #NewPriceList, #NewCategory, #NewBrand, #NewSize');
+    var $createAnchor = $newButtons.last().next();
+    var mobileTabletQuery = window.matchMedia
+        ? window.matchMedia('(max-width: 1024px)')
+        : null;
+
+    function syncProductCreatePlacement() {
+        if (!$headerActions.length || !$newButtons.length || !$filterRow.length) return;
+        var isMobileOrTablet = mobileTabletQuery
+            ? mobileTabletQuery.matches
+            : ($(window).width() <= 1024);
+
+        if (isMobileOrTablet) {
+            if (!$newButtons.first().parent().is($headerActions)) {
+                $headerActions.prepend($newButtons);
+            }
+            return;
+        }
+
+        if ($newButtons.first().parent().is($filterRow)) return;
+        if ($createAnchor.length && $createAnchor.parent().is($filterRow)) {
+            $createAnchor.before($newButtons);
+        } else {
+            $filterRow.append($newButtons);
+        }
+    }
+
+    syncProductCreatePlacement();
+    if (mobileTabletQuery) {
+        if (mobileTabletQuery.addEventListener) {
+            mobileTabletQuery.addEventListener('change', syncProductCreatePlacement);
+        } else if (mobileTabletQuery.addListener) {
+            mobileTabletQuery.addListener(syncProductCreatePlacement);
+        }
+    } else {
+        $(window).on('resize.productCreatePlacement', syncProductCreatePlacement);
+    }
+}());
+
+var _productsListSummaryTargets = {
+    Item:       ['#prodListShowing', '#prodListTotal'],
+    Groups:     ['#groupListShowing', '#groupListTotal'],
+    PriceLists: ['#priceListListShowing', '#priceListListTotal'],
+    Categories: ['#categoryListShowing', '#categoryListTotal'],
+    Brands:     ['#brandListShowing', '#brandListTotal'],
+    Sizes:      ['#sizeListShowing', '#sizeListTotal']
+};
+function updateProductsListSummary(totalCount, pageNo, rowLimit, tabId) {
+    var targets = _productsListSummaryTargets[tabId || ActiveTabId];
+    if (!targets) return;
+    var total = parseInt(totalCount, 10) || 0;
+    var page = Math.max(1, parseInt(pageNo, 10) || 1);
+    var limit = Math.max(1, parseInt(rowLimit, 10) || 10);
+    var start = total ? ((page - 1) * limit) + 1 : 0;
+    $(targets[0]).text(start + '–' + Math.min(page * limit, total));
+    $(targets[1]).text(total);
+}
+if (typeof window.generatePagination === 'function') {
+    var _productsBasePagination = window.generatePagination;
+    window.generatePagination = function (totalCount, pageNo, rowLimit) {
+        updateProductsListSummary(totalCount, pageNo, rowLimit);
+        return _productsBasePagination.apply(this, arguments);
+    };
+}
 var EnableStorage = <?php echo $JwtData->GenSettings->EnableStorage; ?>;
 var CommonRowColumnDisp = 1;
 let imgData;
@@ -634,6 +784,23 @@ var _sizeListDirty = false;
 let colSortStates = {};
 $(function() {
     'use strict';
+
+    function placeProductsMobileSwitcher() {
+        window.setTimeout(function () {
+            var $page = $('.products-page');
+            var $switcher = $page.find('.mts-wrap');
+            var $filterRow = $page.find('.apex-filter-row');
+            var $tabsRow = $page.find('.apex-tabs-row').first();
+            if (!$switcher.length) return;
+            if (window.matchMedia('(max-width: 767.98px)').matches && $filterRow.length) {
+                $switcher.insertBefore($filterRow);
+            } else if ($tabsRow.length) {
+                $switcher.insertBefore($tabsRow);
+            }
+        }, 0);
+    }
+    placeProductsMobileSwitcher();
+    $(window).on('resize.productsSwitcherPlacement', placeProductsMobileSwitcher);
 
     // Auto-show/hide Actions gear button when options become visible or hidden
     (function () {
@@ -668,6 +835,10 @@ $(function() {
         e.preventDefault();
         var TabValue = $(this).data('id');
         if (TabValue) {
+            $('.products-filter-group').each(function () {
+                var tabs = String($(this).data('product-filter-tabs') || '').split(',');
+                $(this).toggleClass('d-none', tabs.indexOf(String(TabValue)) === -1);
+            });
             SelectedUIDs = [];
             _prodClearSelectAll();
             ActiveTabId = TabValue;
@@ -770,6 +941,71 @@ $(function() {
                 }
             }
         }
+    });
+
+    // Mobile filter picker and the existing desktop filter boxes.
+    var _productsMobileCanvas = null;
+    var _productsFilterBox = null;
+    var _productsFilterParent = null;
+    var _productsFilterSheet = null;
+
+    function _closeProductsFilterSheet() {
+        $(document).off('keydown.productsFilterSheet');
+        if (_productsFilterBox && _productsFilterParent) {
+            _productsFilterBox.detach().appendTo(_productsFilterParent).hide();
+        }
+        if (_productsFilterSheet) _productsFilterSheet.remove();
+        $('#productsFilterBackdrop').remove();
+        _productsFilterBox = _productsFilterParent = _productsFilterSheet = null;
+    }
+
+    function _openProductsFilterSheet($box, $trigger) {
+        if (!$box.length || !_productsMobileCanvas) return;
+        $('#productsMobileFilterCanvas').one('hidden.bs.offcanvas', function () {
+            _productsFilterBox = $box;
+            _productsFilterParent = $box.parent();
+            $trigger.trigger('click');
+            $box.css({ position: '', top: '', left: '', right: '', display: 'flex' });
+            $('#productsFilterBackdrop').remove();
+            _productsFilterSheet = $('<div class="products-mobile-filter-sheet"></div>').appendTo('body');
+            $('<div id="productsFilterBackdrop" class="products-mobile-filter-backdrop"></div>').appendTo('body')
+                .on('click', function () { $box.hide(); _closeProductsFilterSheet(); });
+            $box.detach().appendTo(_productsFilterSheet);
+            _productsFilterSheet.on('click', function (e) {
+                e.stopPropagation();
+                if ($(e.target).closest('.tcf-apply-btn, .tcf-reset-btn, .tcf-close-btn').length) {
+                    setTimeout(_closeProductsFilterSheet, 20);
+                }
+            });
+            $(document).on('keydown.productsFilterSheet', function (e) {
+                if (e.key === 'Escape') { $box.hide(); _closeProductsFilterSheet(); }
+            });
+        });
+        _productsMobileCanvas.hide();
+    }
+
+    $(document).on('click', '#productsMobileFilterBtn', function () {
+        if (!_productsMobileCanvas) {
+            var canvasEl = document.getElementById('productsMobileFilterCanvas');
+            if (canvasEl) _productsMobileCanvas = new bootstrap.Offcanvas(canvasEl);
+        }
+        var activeTab = $('.TabPane.active').data('id') || 'Item';
+        $('.products-filter-group').each(function () {
+            var tabs = String($(this).data('product-filter-tabs') || '').split(',');
+            $(this).toggleClass('d-none', tabs.indexOf(String(activeTab)) === -1);
+        });
+        if (_productsMobileCanvas) _productsMobileCanvas.show();
+    });
+
+    $(document).on('click', '[data-product-filter-trigger]', function () {
+        var triggerId = $(this).data('product-filter-trigger');
+        _openProductsFilterSheet($('#' + triggerId + 'Box'), $('#' + triggerId));
+    });
+
+    // The filter groups should match the tab selected on initial page load too.
+    $('.products-filter-group').each(function () {
+        var tabs = String($(this).data('product-filter-tabs') || '').split(',');
+        $(this).toggleClass('d-none', tabs.indexOf(String(ActiveTabId || 'Item')) === -1);
     });
 
     $('.SearchDetails').on('input', inputDelay(function(e) {
@@ -890,6 +1126,42 @@ $(function() {
     });
 
     /** sorting operations */
+    var productCardSortTargets = {
+        Item: '#sortName',
+        Groups: '#sortGroupName',
+        PriceLists: '#sortPLName',
+        Categories: '#sortCatgName',
+        Brands: '#sortBrandName',
+        Sizes: '#sortSizeName'
+    };
+    $(document).on('click', '.products-sort-btn', function () {
+        var target = productCardSortTargets[ActiveTabId];
+        if (target) $(target).trigger('click');
+    });
+
+    /* Edit inside the three-dot dropdown applies only to the mobile/tablet
+       layouts; desktop lists keep the standalone edit icons. The width is
+       checked when the dropdown opens and injected items are removed again
+       on desktop widths. */
+    $(document).on('show.bs.dropdown', '.products-page tbody .dropdown', function () {
+        var $wrap = $(this);
+        /* Skip status-badge menus — only the actions (3-dot) menu gets Edit. */
+        if (!$wrap.children('.trans-actions-btn').length) return;
+        var $menu = $wrap.find('.dropdown-menu').first();
+        if (!window.matchMedia('(max-width: 1024px)').matches) {
+            $menu.children('.prod-mobile-edit-injected').remove();
+            return;
+        }
+        if ($menu.children('.prod-mobile-edit-injected').length) return;
+        var $edit = $wrap.closest('tr').find('.EditProduct, .editCategory, .editBrand, .editSize, .editPriceList').first();
+        if (!$edit.length) return;
+        var $li = $('<li class="prod-mobile-edit-injected"></li>');
+        $('<button type="button" class="dropdown-item"><i class="ph ph-note-pencil me-2 text-warning"></i>Edit</button>')
+            .on('click', function (e) { e.preventDefault(); e.stopPropagation(); $edit.trigger('click'); })
+            .appendTo($li);
+        $menu.prepend($li);
+    });
+
     $(document).on('click', '.name-sortable', function(e) {
         e.preventDefault();
         let defSortState = 0;
@@ -1907,7 +2179,10 @@ function _updatePLCount(n) {
 function _applyPLResponse(response) {
     $(PLPag).html(response.Pagination);
     $(PLTable + ' tbody').html(response.List);
-    if (typeof response.TotalCount !== 'undefined') _updatePLCount(response.TotalCount);
+    if (typeof response.TotalCount !== 'undefined') {
+        _updatePLCount(response.TotalCount);
+        updateProductsListSummary(response.TotalCount, PageNo, RowLimit, 'PriceLists');
+    }
     headerCheckboxTrueFalse(PLTable, PLHeader, PLRow);
     MultipleDeleteOption();
     $(window).trigger('scroll');

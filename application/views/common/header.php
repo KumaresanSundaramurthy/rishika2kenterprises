@@ -7,8 +7,9 @@ $_rtlLangs  = ['ar', 'he', 'fa', 'ur'];
 $_htmlDir   = in_array($_htmlLang, $_rtlLangs) ? 'rtl' : 'ltr';
 $_mobileTheme = isset($JwtData) ? ($JwtData->GenSettings->MobileTheme ?? 'classic') : 'classic';
 if (!in_array($_mobileTheme, ['classic', 'ocean', 'violet', 'sunset'], true)) { $_mobileTheme = 'classic'; }
+include APPPATH . 'views/common/partials/appearance_init.php';
 ?>
-<html lang="<?php echo $_htmlLang; ?>" dir="<?php echo $_htmlDir; ?>" class="layout-menu-fixed layout-compact" data-layout="vertical" data-topbar="dark" data-sidebar-size="lg" data-sidebar="light" data-sidebar-image="none" data-preloader="disable" data-skin="default" data-assets-path="/assets/" data-template="vertical-menu-template" data-bs-theme="light" data-mobile-theme="<?php echo htmlspecialchars($_mobileTheme, ENT_QUOTES, 'UTF-8'); ?>">
+<html lang="<?php echo $_htmlLang; ?>" dir="<?php echo $_htmlDir; ?>" class="layout-menu-fixed layout-compact" data-layout="vertical" data-topbar="dark" data-sidebar-size="lg" data-sidebar="light" data-sidebar-image="none" data-preloader="disable" data-skin="default" data-assets-path="/assets/" data-template="vertical-menu-template" data-mobile-theme="<?php echo htmlspecialchars($_mobileTheme, ENT_QUOTES, 'UTF-8'); ?>" <?php echo $_htmlAppearanceAttrs; ?>>
 
 <head>
 
@@ -71,6 +72,7 @@ unset($_tk, $_env, $_envFlag);
     <!-- Apex Theme (versioned) -->
     <link rel="stylesheet" href="<?php echo _assetV('/css/apex-theme.css'); ?>">
     <link rel="stylesheet" href="<?php echo _assetV('/assets/css/mobile-themes.css'); ?>">
+<?php include APPPATH . 'views/common/partials/appearance_assets.php'; ?>
 
     <!-- Page CSS -->
 

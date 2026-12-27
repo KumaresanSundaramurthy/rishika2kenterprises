@@ -292,7 +292,7 @@ $this->load->view('common/transactions/header'); ?>
                                                 <div class="rpt-card-name"><?php echo t($rptKey, $rpt['name']); ?></div>
                                                 <div class="rpt-card-desc"><?php echo t($rptKey . '_desc', $rpt['desc']); ?></div>
                                             </div>
-                                            <i class="ph-caret-right rpt-card-arrow"></i>
+                                            <i class="ph ph-caret-right rpt-card-arrow"></i>
                                         </a>
                                     </div>
                                     <?php endforeach; ?>

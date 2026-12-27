@@ -519,7 +519,7 @@
                     folders.forEach(function (f) {
                         html += '<div class="move-folder-item" data-mfuid="' + f.uid + '" data-mfname="' + esc(f.name) + '">' +
                             '<i class="ph ph-folder"></i><span class="mf-name">' + esc(f.name) + '</span>' +
-                            '<i class="ph-caret-right mf-chev"></i></div>';
+                            '<i class="ph ph-caret-right mf-chev"></i></div>';
                     });
                 }
                 $('#moveFolderList').html(html);

@@ -168,7 +168,7 @@ foreach ($_qaMenus as $_qaMM) {
             <button class="apex-lang-trigger" id="apexLangBtn" type="button"
                     title="<?php echo 'Language'; ?>">
                 <span class="apex-lang-label"><?php echo $_apexLang === 'ta' ? 'த' : 'En'; ?></span>
-                <i class="ph-caret-down apex-lang-caret"></i>
+                <i class="ph ph-caret-down apex-lang-caret"></i>
             </button>
             <div class="apex-lang-dropdown" id="apexLangDropdown">
                 <button class="apex-lang-option <?php echo $_apexLang === 'en' ? 'active' : ''; ?>" data-lang="en" type="button">
@@ -224,7 +224,7 @@ foreach ($_qaMenus as $_qaMM) {
                     <div class="apex-user-name"><?php echo htmlspecialchars($JwtData->User->FirstName . ' ' . ($JwtData->User->LastName ?? '')); ?></div>
                     <div class="apex-user-role"><?php echo htmlspecialchars($JwtData->User->RoleName ?? ''); ?></div>
                 </div>
-                <i class="ph-caret-down apex-user-caret"></i>
+                <i class="ph ph-caret-down apex-user-caret"></i>
             </button>
             <div class="apex-user-dropdown" id="apexUserDropdown">
                 <div class="apex-user-dd-header">

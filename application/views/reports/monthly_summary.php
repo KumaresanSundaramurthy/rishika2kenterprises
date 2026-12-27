@@ -99,10 +99,10 @@ $this->load->view('common/transactions/header'); ?>
                 <!-- Filter Row -->
                 <div class="apex-filter-row">
                     <div class="ms-year-wrap">
-                        <button class="ms-year-btn" id="msYearPrev" title="Previous year"><i class="ph-caret-left"></i></button>
+                        <button class="ms-year-btn" id="msYearPrev" title="Previous year"><i class="ph ph-caret-left"></i></button>
                         <span class="ms-year-label" id="msYearLabel"><?php echo $_initYear; ?></span>
                         <input type="hidden" id="msYear" value="<?php echo $_initYear; ?>" />
-                        <button class="ms-year-btn" id="msYearNext" title="Next year"><i class="ph-caret-right"></i></button>
+                        <button class="ms-year-btn" id="msYearNext" title="Next year"><i class="ph ph-caret-right"></i></button>
                     </div>
                     <div class="apex-filter-spacer"></div>
                     <?php $this->load->view('common/partials/export_btn'); ?>

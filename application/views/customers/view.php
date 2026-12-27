@@ -1,7 +1,7 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <?php $this->load->view('common/header'); ?>
-<link rel="stylesheet" href="<?php echo _assetV('/assets/css/customers-responsive.css'); ?>">
+<link rel="stylesheet" href="<?php echo _assetV('/assets/css/mobile-responsive.css'); ?>">
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar customers-page<?php echo !(isset($JwtData->GenSettings->StatsDefaultOpen) ? (bool)$JwtData->GenSettings->StatsDefaultOpen : true) ? ' cust-stats-hidden' : ''; ?>">
     <div class="layout-container">
@@ -209,12 +209,12 @@
                                         </th>
                                         <th class="th-sno <?php echo $JwtData->GenSettings->SerialNoDisplay == 1 ? '' : 'd-none'; ?>" style="width:44px">#</th>
                                         <th class="cust-name-sortable cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                            <span class="sort-label"><?php echo 'Customer'; ?> <i class="ph-arrows-down-up sort-icon ms-1"></i></span>
+                                            <span class="sort-label"><?php echo 'Customer'; ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></span>
                                         </th>
-                                        <th class="cust-area-sortable cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo 'Area'; ?> <i class="ph-arrows-down-up sort-icon ms-1"></i></th>
+                                        <th class="cust-area-sortable cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo 'Area'; ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></th>
                                         <th><?php echo 'Mobile'; ?></th>
                                         <th><?php echo 'GSTIN / Company'; ?></th>
-                                        <th class="cust-bal-sortable cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo 'Balance'; ?> <i class="ph-arrows-down-up sort-icon ms-1"></i></th>
+                                        <th class="cust-bal-sortable cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo 'Balance'; ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></th>
                                         <th><?php echo 'Customer Type'; ?></th>
                                         <th><?php echo 'Last Updated'; ?></th>
                                         <th class="th-act" style="width:80px"><?php echo 'Actions'; ?></th>
@@ -224,9 +224,8 @@
                                 </tbody>
                             </table>
                         </div>
-
                         <!-- Pagination -->
-                        <div class="row mx-0 px-3 mt-1 justify-content-between align-items-center CustomersPagination apex-pag-sticky r2k-pag-hidden" id="CustomersPagination">
+                        <div class="row mx-0 px-3 mt-1 justify-content-between align-items-center CustomersPagination apex-pag-sticky cust-pag-bar r2k-pag-hidden" id="CustomersPagination">
                         </div>
                         </div><!-- /#custTableSection -->
 
@@ -256,7 +255,7 @@
                                     </tbody>
                                 </table>
                             </div>
-                            <div class="row mx-0 px-3 mt-1 justify-content-between align-items-center apex-pag-sticky r2k-pag-hidden" id="GroupsPagination"></div>
+                            <div class="row mx-0 px-3 mt-1 justify-content-between align-items-center apex-pag-sticky cust-pag-bar r2k-pag-hidden" id="GroupsPagination"></div>
                         </div><!-- /#grpTableSection -->
 
                     </div>
@@ -290,9 +289,18 @@
             <?php $this->load->view('common/modals/customer_form'); ?>
             <?php $this->load->view('common/modals/customer_group_form'); ?>
             <?php $this->load->view('common/modals/customer_profile_modal'); ?>
+
             <?php $this->load->view('common/footer_desc'); ?>
         </div>
 
+    </div>
+
+    <!-- Floating pagination: shown only while the table's own pagination is off-screen -->
+    <div id="custFloatingPagination" class="cust-float-pag<?php echo $initIsGroups ? ' is-groups' : ''; ?>" aria-hidden="true">
+        <div class="cust-float-pag__inner">
+            <div class="row mx-0 px-3 mt-1 justify-content-between align-items-center apex-pag-sticky cust-pag-bar cust-float-pag__bar" id="custFloatCustomersPag"></div>
+            <div class="row mx-0 px-3 mt-1 justify-content-between align-items-center apex-pag-sticky cust-pag-bar cust-float-pag__bar" id="custFloatGroupsPag"></div>
+        </div>
     </div>
 </div>
 
@@ -473,11 +481,45 @@ var _pageActions = <?php echo json_encode($RoleModuleActions ?? (object)[]); ?>;
     var $page = $('.customers-page');
     var $filterRow = $page.find('.apex-filter-row');
 
-    /* Move the New Customer / New Group CTA into the page header (design topbar) */
+    /* Move the New Customer / New Group CTA into the page header on
+       mobile/tablet only; desktop keeps the original filter-row placement. */
     var $hdrRight = $page.find('.apex-page-header-right');
     var $createBtns = $('#btnCreateCustomerHeader, #btnNewGroup');
-    if ($hdrRight.length && $createBtns.length) {
-        $hdrRight.prepend($createBtns);
+    var $createAnchor = $createBtns.last().next();
+    var mobileTabletQuery = window.matchMedia
+        ? window.matchMedia('(max-width: 1024px)')
+        : null;
+
+    function syncCreateBtnPlacement() {
+        if (!$hdrRight.length || !$createBtns.length || !$filterRow.length) return;
+        var isMobileOrTablet = mobileTabletQuery
+            ? mobileTabletQuery.matches
+            : ($(window).width() <= 1024);
+
+        if (isMobileOrTablet) {
+            if (!$createBtns.first().parent().is($hdrRight)) {
+                $hdrRight.prepend($createBtns);
+            }
+            return;
+        }
+
+        if ($createBtns.first().parent().is($filterRow)) return;
+        if ($createAnchor.length && $createAnchor.parent().is($filterRow)) {
+            $createAnchor.before($createBtns);
+        } else {
+            $filterRow.append($createBtns);
+        }
+    }
+
+    syncCreateBtnPlacement();
+    if (mobileTabletQuery) {
+        if (mobileTabletQuery.addEventListener) {
+            mobileTabletQuery.addEventListener('change', syncCreateBtnPlacement);
+        } else if (mobileTabletQuery.addListener) {
+            mobileTabletQuery.addListener(syncCreateBtnPlacement);
+        }
+    } else {
+        $(window).on('resize.custCreatePlacement', syncCreateBtnPlacement);
     }
 
     /* If the page is resized from desktop to phone width, the shared tab
@@ -492,8 +534,24 @@ var _pageActions = <?php echo json_encode($RoleModuleActions ?? (object)[]); ?>;
     $(window).on('resize.custMobileFilterFallback', syncMobileFilterFallback);
     $(syncMobileFilterFallback);
 
-    /* Group filter chips into a single horizontally scrollable row on mobile */
-    if ($filterRow.length && !$filterRow.find('.cust-chip-scroll').length) {
+    /* Group filter chips into a single horizontally scrollable row on
+       mobile/tablet only; desktop keeps the original inline chip row. */
+    function syncChipScrollWrap() {
+        if (!$filterRow.length) return;
+        var isMobileOrTablet = mobileTabletQuery
+            ? mobileTabletQuery.matches
+            : ($(window).width() <= 1024);
+        var $wrap = $filterRow.children('.cust-chip-scroll');
+
+        if (!isMobileOrTablet) {
+            if ($wrap.length) {
+                $wrap.children('.apex-filter-btn').insertBefore($wrap);
+                $wrap.remove();
+            }
+            return;
+        }
+
+        if ($wrap.length) return;
         var $chips = $filterRow.children('.apex-filter-btn').filter(function () {
             var $b = $(this);
             var id = $b.attr('id') || '';
@@ -505,6 +563,17 @@ var _pageActions = <?php echo json_encode($RoleModuleActions ?? (object)[]); ?>;
         if ($chips.length) {
             $chips.wrapAll('<div class="cust-chip-scroll"></div>');
         }
+    }
+
+    syncChipScrollWrap();
+    if (mobileTabletQuery) {
+        if (mobileTabletQuery.addEventListener) {
+            mobileTabletQuery.addEventListener('change', syncChipScrollWrap);
+        } else if (mobileTabletQuery.addListener) {
+            mobileTabletQuery.addListener(syncChipScrollWrap);
+        }
+    } else {
+        $(window).on('resize.custChipScrollWrap', syncChipScrollWrap);
     }
 
     /* Keep the card list "Showing X–Y of Z" header in sync with pagination */
@@ -956,6 +1025,8 @@ $(function () {
 
             $('#custTableSection').show();
             $('#grpTableSection').hide();
+            $('#custFloatingPagination').removeClass('is-groups');
+            if (window._custScheduleFloatingPagination) window._custScheduleFloatingPagination();
             $('#grpTabStats').removeClass('d-flex').addClass('d-none');
             $('.grp-view-tab').removeClass('active');
             $('.cust-tab').removeClass('active');
@@ -1365,6 +1436,8 @@ $(function () {
         $('.grp-only-ctrl').removeClass('d-none');
         $('#custTableSection').hide();
         $('#grpTableSection').show();
+        $('#custFloatingPagination').addClass('is-groups');
+        if (window._custScheduleFloatingPagination) window._custScheduleFloatingPagination();
         $('#grpTabStats').removeClass('d-none').addClass('d-flex');
         $('.cust-tab .trans-tab-count').addClass('d-none');
 
@@ -1436,6 +1509,7 @@ $(function () {
                 var pagHtml = generateGroupsPagination(res.TotalCount, _grpPageNo, RowLimit);
                 $('#GroupsTableBody').html(generateGroupsHtml(res.Data, serialStart));
                 $('#GroupsPagination').html(pagHtml).toggleClass('r2k-pag-hidden', parseInt(res.TotalCount, 10) === 0);
+                if (window._custScheduleFloatingPagination) window._custScheduleFloatingPagination();
                 if (res.Stats) _updateGrpStats(res.Stats);
                 var cnt = parseInt(res.TotalCount, 10) || 0;
                 $('#grpTabCount').text(cnt > 0 ? cnt : '').toggleClass('d-none', cnt === 0);
@@ -1517,6 +1591,7 @@ $(function () {
                     showToastNotification(res.Message, 'success');
                     $('#GroupsTableBody').html(res.RecordHtmlData);
                     $('#GroupsPagination').html(res.Pagination);
+                    if (window._custScheduleFloatingPagination) window._custScheduleFloatingPagination();
                     _updateGrpStats(res.Stats);
                     _refreshCustomerGroupDropdown();
                 },
@@ -1551,6 +1626,7 @@ $(function () {
                     showToastNotification(res.Message, 'success');
                     $('#GroupsTableBody').html(res.RecordHtmlData);
                     $('#GroupsPagination').html(res.Pagination);
+                    if (window._custScheduleFloatingPagination) window._custScheduleFloatingPagination();
                     _updateGrpStats(res.Stats);
                     var cnt = res.TotalCount || 0;
                     $('#grpTabCount').text(cnt > 0 ? cnt : '').toggleClass('d-none', cnt === 0);
@@ -2952,20 +3028,24 @@ $(function () {
     $(document).on('click', '#custMobileGrpTypeFilter', function () { _custShowFilterSheet($('#grpTypeFilterBox'),      $('#grpTypeFilterBtn')); });
     $(document).on('click', '#custMobileGrpCustFilter', function () { _custShowFilterSheet($('#grpCustomerFilterBox'),  $('#grpCustomerFilterBtn')); });
 
-    /* On mobile: inject an Edit item at the top of each row's three-dot dropdown,
-       since the standalone edit button is hidden on mobile. */
-    if ($(window).width() <= 767) {
-        $(document).on('show.bs.dropdown', '#CustomersTable .dropdown, #GroupsTable .dropdown', function () {
-            var $menu = $(this).find('.dropdown-menu');
-            if ($menu.find('.cust-mobile-edit-li').length) return;
-            var $editBtn = $(this).closest('td').find('.cust-edit-btn, .grp-edit-btn').first();
-            if (!$editBtn.length) return;
-            var uid = $editBtn.data('uid');
-            var cls = $editBtn.hasClass('grp-edit-btn') ? 'grp-edit-btn' : 'cust-edit-btn';
-            $('<li class="cust-mobile-edit-li"><button class="dropdown-item ' + cls + '" data-uid="' + uid + '"><i class="ph ph-note-pencil me-2 text-warning"></i>Edit</button></li><li><hr class="dropdown-divider my-1"></li>')
-                .prependTo($menu);
-        });
-    }
+    /* Edit inside the three-dot dropdown applies only to the mobile/tablet
+       layouts; desktop lists keep the standalone edit button. The width is
+       checked when the dropdown opens (not when the page loads) and any
+       injected item is removed again on desktop widths. */
+    $(document).on('show.bs.dropdown', '#CustomersTable .dropdown, #GroupsTable .dropdown', function () {
+        var $menu = $(this).find('.dropdown-menu');
+        if ($(window).width() > 1024) {
+            $menu.children('.cust-mobile-edit-injected').remove();
+            return;
+        }
+        if ($menu.find('.cust-mobile-edit-li').length) return;
+        var $editBtn = $(this).closest('td').find('.cust-edit-btn, .grp-edit-btn').first();
+        if (!$editBtn.length) return;
+        var uid = $editBtn.data('uid');
+        var cls = $editBtn.hasClass('grp-edit-btn') ? 'grp-edit-btn' : 'cust-edit-btn';
+        $('<li class="cust-mobile-edit-li cust-mobile-edit-injected"><button class="dropdown-item ' + cls + '" data-uid="' + uid + '"><i class="ph ph-note-pencil me-2 text-warning"></i>Edit</button></li><li class="cust-mobile-edit-sep cust-mobile-edit-injected"><hr class="dropdown-divider my-1"></li>')
+            .prependTo($menu);
+    });
 
     /* On mobile, place the MTS tab-switcher row ABOVE the search bar.
        setTimeout(0) ensures MTS has already injected .mts-wrap (it registers
@@ -3110,6 +3190,104 @@ $(function () {
         else if (mqBulk && mqBulk.addListener) mqBulk.addListener(syncBulkBar);
         $(window).on('resize', function () { setTimeout(syncBulkBar, 50); });
         setTimeout(syncBulkBar, 0);
+    })();
+
+    /* ------------------------------------------------------------------
+     * Floating pagination: fixed copy of the active tab's pagination that
+     * appears only while the real in-table pagination is off-screen.
+     * ------------------------------------------------------------------ */
+    (function () {
+        var $float     = $('#custFloatingPagination');
+        if (!$float.length) return;
+
+        var $floatCust = $('#custFloatCustomersPag');
+        var $floatGrp  = $('#custFloatGroupsPag');
+        var $realCust  = $('#CustomersPagination');
+        var $realGrp   = $('#GroupsPagination');
+        var rafId      = null;
+
+        function isGroupsActive() {
+            return $float.hasClass('is-groups');
+        }
+
+        function activeRealEl() {
+            return (isGroupsActive() ? $realGrp : $realCust)[0] || null;
+        }
+
+        function copyBar($real, $copy) {
+            if ($real.hasClass('r2k-pag-hidden') || !$real.find('.r2k-pag-btn').length) {
+                if ($copy.children().length) $copy.empty();
+                return;
+            }
+            var html = $real.html();
+            if ($copy.html() !== html) $copy.html(html);
+        }
+
+        function syncCopies() {
+            copyBar($realCust, $floatCust);
+            copyBar($realGrp, $floatGrp);
+        }
+
+        function updateVisibility() {
+            rafId = null;
+            var real = activeRealEl();
+            var show = false;
+            if (real && !$(real).hasClass('r2k-pag-hidden') && $(real).find('.r2k-pag-btn').length) {
+                var rect = real.getBoundingClientRect();
+                var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+                var vw = window.innerWidth || document.documentElement.clientWidth || 0;
+                var inView = rect.width > 0 && rect.height > 0 &&
+                    rect.bottom > 0 && rect.top < vh &&
+                    rect.right > 0 && rect.left < vw;
+                show = !inView;
+            }
+            $float.toggleClass('is-visible', show)
+                  .attr('aria-hidden', show ? 'false' : 'true');
+        }
+
+        function schedule() {
+            syncCopies();
+            if (rafId !== null && window.cancelAnimationFrame) {
+                window.cancelAnimationFrame(rafId);
+            }
+            if (window.requestAnimationFrame) {
+                rafId = window.requestAnimationFrame(updateVisibility);
+            } else {
+                updateVisibility();
+            }
+        }
+
+        window._custScheduleFloatingPagination = schedule;
+
+        // Floating controls forward clicks to the matching real in-table control
+        $(document).on('click', '#custFloatingPagination .r2k-pag-btn:not(.disabled)', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var page = $(this).attr('data-page') || $(this).attr('data-ci-pagination-page');
+            var $real = isGroupsActive() ? $realGrp : $realCust;
+            var $target = $real.find('.r2k-pag-btn[data-page="' + page + '"]').first();
+            if ($target.length) $target.trigger('click');
+        });
+
+        function observePagination(el) {
+            if (!el || !window.MutationObserver) return;
+            new MutationObserver(function () { schedule(); }).observe(el, {
+                childList: true,
+                subtree: true,
+                characterData: true,
+                attributes: true,
+                attributeFilter: ['class']
+            });
+        }
+        observePagination($realCust[0]);
+        observePagination($realGrp[0]);
+
+        $(window).on('scroll.custFloatPag resize.custFloatPag', function () { schedule(); });
+        $(window).on('load', function () { schedule(); });
+        if (window.ResizeObserver && document.body) {
+            new ResizeObserver(function () { schedule(); }).observe(document.body);
+        }
+        schedule();
     })();
 
 });

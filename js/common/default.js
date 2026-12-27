@@ -2226,8 +2226,8 @@ $(function () {
     $outer.wrap('<div class="apex-stats-wrap"></div>');
     var $wrap = $outer.parent('.apex-stats-wrap');
 
-    var $openBtn  = $('<button type="button" class="apex-stats-toggle" id="statsOpenToggle"  title="Show stats"><i class="ph-caret-down"></i></button>');
-    var $closeBtn = $('<button type="button" class="apex-stats-toggle" id="statsCloseToggle" title="Hide stats"><i class="ph-caret-up"></i></button>');
+    var $openBtn  = $('<button type="button" class="apex-stats-toggle" id="statsOpenToggle"  title="Show stats"><i class="ph ph-caret-down"></i></button>');
+    var $closeBtn = $('<button type="button" class="apex-stats-toggle" id="statsCloseToggle" title="Hide stats"><i class="ph ph-caret-up"></i></button>');
 
     $('.apex-page-header').append($openBtn);
     $wrap.append($closeBtn);

@@ -1,62 +1,62 @@
 /* Organization-selected mobile palettes. Desktop styling remains unchanged. */
 html[data-mobile-theme="classic"] {
-    --mobile-accent: #1F3D2B;
-    --mobile-accent-hover: #2D5A3F;
-    --mobile-accent-soft: #E5EFE8;
-    --mobile-accent-rgb: 31, 61, 43;
-    --mobile-page-bg: #F7F5F1;
-    --mobile-surface: #FFFDFC;
-    --mobile-surface-soft: #F2EEE8;
-    --mobile-ink: #121A17;
-    --mobile-ink-soft: #3B4743;
-    --mobile-ink-muted: #66736E;
-    --mobile-line: #E6E1D8;
-    --mobile-line-strong: #D6CFC2;
+    --mobile-accent: #15603A;
+    --mobile-accent-hover: #0F4A2C;
+    --mobile-accent-soft: #E5F4EC;
+    --mobile-accent-rgb: 21, 96, 58;
+    --mobile-page-bg: #EFF5F1;
+    --mobile-surface: #FFFFFF;
+    --mobile-surface-soft: #E6EFE9;
+    --mobile-ink: #0D1F16;
+    --mobile-ink-soft: #264033;
+    --mobile-ink-muted: #556E61;
+    --mobile-line: #D2E2D8;
+    --mobile-line-strong: #B4CBBd;
 }
 
 html[data-mobile-theme="ocean"] {
-    --mobile-accent: #176B87;
-    --mobile-accent-hover: #11566E;
-    --mobile-accent-soft: #E3F2F7;
-    --mobile-accent-rgb: 23, 107, 135;
-    --mobile-page-bg: #F2F8FA;
+    --mobile-accent: #0B6BCB;
+    --mobile-accent-hover: #0854A1;
+    --mobile-accent-soft: #E5F0FF;
+    --mobile-accent-rgb: 11, 107, 203;
+    --mobile-page-bg: #ECF3FB;
     --mobile-surface: #FFFFFF;
-    --mobile-surface-soft: #EAF3F6;
-    --mobile-ink: #14262D;
-    --mobile-ink-soft: #36525D;
-    --mobile-ink-muted: #657E87;
-    --mobile-line: #DCE8EC;
-    --mobile-line-strong: #C4D9E0;
+    --mobile-surface-soft: #E2ECF8;
+    --mobile-ink: #0B192C;
+    --mobile-ink-soft: #243B57;
+    --mobile-ink-muted: #536C8A;
+    --mobile-line: #CCE0F4;
+    --mobile-line-strong: #ADC8E6;
 }
 
 html[data-mobile-theme="violet"] {
-    --mobile-accent: #6650A4;
-    --mobile-accent-hover: #523D8C;
-    --mobile-accent-soft: #EEEAF8;
-    --mobile-accent-rgb: 102, 80, 164;
-    --mobile-page-bg: #F7F5FB;
+    --mobile-accent: #5B34DA;
+    --mobile-accent-hover: #4724B8;
+    --mobile-accent-soft: #EDE8FF;
+    --mobile-accent-rgb: 91, 52, 218;
+    --mobile-page-bg: #F1EEFB;
     --mobile-surface: #FFFFFF;
-    --mobile-surface-soft: #F0EDF7;
-    --mobile-ink: #211B31;
-    --mobile-ink-soft: #49415D;
-    --mobile-ink-muted: #777087;
-    --mobile-line: #E5E0EF;
-    --mobile-line-strong: #D2C9E4;
+    --mobile-surface-soft: #E7E2F8;
+    --mobile-ink: #160F2E;
+    --mobile-ink-soft: #362C57;
+    --mobile-ink-muted: #635885;
+    --mobile-line: #D7CFF3;
+    --mobile-line-strong: #BCB0EA;
 }
 
 html[data-mobile-theme="sunset"] {
-    --mobile-accent: #A84F3B;
-    --mobile-accent-hover: #8F3E2D;
-    --mobile-accent-soft: #F8EAE5;
-    --mobile-accent-rgb: 168, 79, 59;
-    --mobile-page-bg: #FBF6F2;
-    --mobile-surface: #FFFEFC;
-    --mobile-surface-soft: #F7EEE8;
-    --mobile-ink: #2C1D19;
-    --mobile-ink-soft: #5B4038;
-    --mobile-ink-muted: #816D65;
-    --mobile-line: #EDE0D8;
-    --mobile-line-strong: #DCC8BD;
+    --mobile-accent: #C2410C;
+    --mobile-accent-hover: #9A3412;
+    --mobile-accent-soft: #FFEDD5;
+    --mobile-accent-rgb: 194, 65, 12;
+    --mobile-page-bg: #FBF2EA;
+    --mobile-surface: #FFFFFF;
+    --mobile-surface-soft: #F6E6D9;
+    --mobile-ink: #26120A;
+    --mobile-ink-soft: #522D1E;
+    --mobile-ink-muted: #7D5545;
+    --mobile-line: #ECCFC0;
+    --mobile-line-strong: #DBB29A;
 }
 
 @media (max-width: 767.98px) {
@@ -112,11 +112,28 @@ html[data-mobile-theme="sunset"] {
 
     .apex-page-header,
     .apex-filter-row,
-    .mts-wrap,
-    .mts-row,
-    .mts-inner {
+    .mts-wrap {
         background-color: var(--mobile-surface) !important;
         border-color: var(--mobile-line) !important;
+    }
+
+    .mts-row {
+        background-color: transparent !important;
+    }
+
+    .mts-inner {
+        background-color: var(--mobile-surface-soft) !important;
+        border-color: var(--mobile-line-strong) !important;
+    }
+
+    .mts-caret {
+        color: var(--mobile-accent) !important;
+    }
+
+    .mts-filter-btn {
+        background-color: var(--mobile-accent-soft) !important;
+        border-color: rgba(var(--mobile-accent-rgb), .26) !important;
+        color: var(--mobile-accent) !important;
     }
 
     .card,
@@ -273,121 +290,257 @@ html[data-mobile-theme="sunset"] {
         background-color: var(--mobile-page-bg) !important;
     }
 
-    #tab-appearance-tab.gs-mobile-appearance-link {
-        display: flex !important;
-    }
-
-    .mobile-appearance-panel {
-        padding: 2px 0 8px;
-    }
-
     .mobile-theme-grid {
-        display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
     }
 
-    .mobile-theme-choice {
-        display: flex;
-        min-width: 0;
-        flex-direction: column;
-        align-items: stretch;
-        padding: 10px;
-        border: 1px solid var(--mobile-line);
-        border-radius: 14px;
-        background: var(--mobile-surface);
-        color: var(--mobile-ink);
-        text-align: left;
-        transition: border-color .15s, box-shadow .15s, transform .15s;
-    }
-
-    .mobile-theme-choice:active { transform: scale(.985); }
-    .mobile-theme-choice:focus-visible {
-        outline: 3px solid rgba(var(--mobile-accent-rgb), .28);
-        outline-offset: 2px;
-    }
-    .mobile-theme-choice.is-selected {
-        border: 2px solid var(--mobile-accent);
-        padding: 9px;
-        box-shadow: 0 0 0 3px rgba(var(--mobile-accent-rgb), .10);
-    }
-
-    .mobile-theme-preview {
-        position: relative;
-        display: flex;
-        height: 82px;
-        flex-direction: column;
-        gap: 8px;
-        margin-bottom: 9px;
-        padding: 9px;
-        overflow: hidden;
-        border-radius: 9px;
-        background: var(--preview-bg);
-    }
-
-    .mobile-theme-preview-top {
-        display: block;
-        width: 100%;
-        height: 13px;
-        border-radius: 5px;
-        background: var(--preview-accent);
-    }
-
-    .mobile-theme-preview-card {
-        display: flex;
-        height: 34px;
-        flex-direction: column;
-        justify-content: center;
-        gap: 4px;
-        padding: 5px 7px;
-        border: 1px solid rgba(0, 0, 0, .06);
-        border-radius: 6px;
-        background: #fff;
-    }
-
-    .mobile-theme-preview-card i {
-        display: block;
-        width: 60%;
-        height: 3px;
-        border-radius: 4px;
-        background: #D9DEE2;
-    }
-    .mobile-theme-preview-card i:first-child { width: 38%; }
-    .mobile-theme-preview-card b {
-        position: absolute;
-        right: 13px;
-        bottom: 17px;
-        width: 20px;
-        height: 8px;
-        border-radius: 5px;
-        background: var(--preview-accent);
-    }
-
-    .mobile-theme-choice-title {
-        font-size: 13px;
-        font-weight: 700;
-    }
-    .mobile-theme-choice-sub {
-        margin-top: 2px;
-        color: var(--mobile-ink-muted);
-        font-size: 10px;
-        line-height: 1.35;
-    }
-
-    .mobile-appearance-note {
-        margin-top: 14px;
-        padding: 10px 12px;
-        border-radius: 10px;
-        background: var(--mobile-surface-soft);
-        color: var(--mobile-ink-muted);
-        font-size: 11px;
-        line-height: 1.45;
+    .app-font-grid {
+        grid-template-columns: 1fr;
     }
 }
 
-@media (min-width: 768px) {
-    #tab-appearance-tab.gs-mobile-appearance-link,
-    #tab-appearance {
-        display: none !important;
+/* ── Global Organization Font Family (applies to both desktop & mobile ERP) ── */
+html[data-app-font="public-sans"] {
+    --bs-font-sans-serif: "Public Sans", "Noto Sans Tamil", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --bs-body-font-family: var(--bs-font-sans-serif);
+}
+
+html[data-app-font="plus-jakarta-sans"] {
+    --bs-font-sans-serif: "Plus Jakarta Sans", "Noto Sans Tamil", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --bs-body-font-family: var(--bs-font-sans-serif);
+}
+
+html[data-app-font="inter"] {
+    --bs-font-sans-serif: "Inter", "Noto Sans Tamil", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --bs-body-font-family: var(--bs-font-sans-serif);
+}
+
+html[data-app-font="dm-sans"] {
+    --bs-font-sans-serif: "DM Sans", "Noto Sans Tamil", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --bs-body-font-family: var(--bs-font-sans-serif);
+}
+
+html[data-app-font="manrope"] {
+    --bs-font-sans-serif: "Manrope", "Noto Sans Tamil", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --bs-body-font-family: var(--bs-font-sans-serif);
+}
+
+html[data-app-font] body {
+    font-family: var(--bs-body-font-family);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+html[data-app-font="plus-jakarta-sans"] body,
+html[data-app-font="inter"] body,
+html[data-app-font="dm-sans"] body,
+html[data-app-font="manrope"] body {
+    font-variant-numeric: tabular-nums;
+}
+
+/* ── Appearance Settings Panel (shared across desktop & mobile) ─────────────── */
+.mobile-appearance-panel {
+    padding: 2px 0 8px;
+}
+
+.app-font-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+.app-font-choice {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 14px;
+    border: 1px solid var(--mobile-line, #e4e6e8);
+    border-radius: 12px;
+    background: var(--mobile-surface, #ffffff);
+    color: var(--mobile-ink, #22303e);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+
+.app-font-choice:hover {
+    border-color: var(--bs-primary, #696cff);
+}
+
+.app-font-choice:active {
+    transform: scale(.99);
+}
+
+.app-font-choice.is-selected {
+    border: 2px solid var(--bs-primary, #696cff);
+    padding: 13px;
+    box-shadow: 0 0 0 3px rgba(var(--bs-primary-rgb, 105, 108, 255), .12);
+}
+
+.app-font-choice-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.app-font-choice-name {
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.app-font-choice-badge {
+    font-size: 0.65rem;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(var(--bs-primary-rgb, 105, 108, 255), .1);
+    color: var(--bs-primary, #696cff);
+    white-space: nowrap;
+}
+
+.app-font-choice-preview {
+    padding: 10px 11px;
+    border-radius: 8px;
+    background: var(--mobile-surface-soft, #f8f9fb);
+    border: 1px solid rgba(0, 0, 0, .05);
+}
+
+.app-font-preview-heading {
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #1e293b;
+}
+
+.app-font-preview-meta {
+    margin-top: 2px;
+    font-size: 0.78rem;
+    color: #64748b;
+    font-variant-numeric: tabular-nums;
+}
+
+.app-font-choice-sub {
+    color: var(--mobile-ink-muted, #64748b);
+    font-size: 0.72rem;
+    line-height: 1.35;
+}
+
+.appearance-section-divider {
+    margin: 24px 0;
+    border-top: 1px solid #eceef1;
+}
+
+.mobile-theme-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+@media (max-width: 991.98px) {
+    .mobile-theme-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+}
+
+.mobile-theme-choice {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px;
+    border: 1px solid var(--mobile-line, #e4e6e8);
+    border-radius: 14px;
+    background: var(--mobile-surface, #ffffff);
+    color: var(--mobile-ink, #22303e);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+
+.mobile-theme-choice:active { transform: scale(.985); }
+.mobile-theme-choice:focus-visible {
+    outline: 3px solid rgba(var(--mobile-accent-rgb, 105, 108, 255), .28);
+    outline-offset: 2px;
+}
+.mobile-theme-choice.is-selected {
+    border: 2px solid var(--mobile-accent, #15603A);
+    padding: 9px;
+    box-shadow: 0 0 0 3px rgba(var(--mobile-accent-rgb, 21, 96, 58), .10);
+}
+
+.mobile-theme-preview {
+    position: relative;
+    display: flex;
+    height: 82px;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 9px;
+    padding: 9px;
+    overflow: hidden;
+    border-radius: 9px;
+    background: var(--preview-bg);
+}
+
+.mobile-theme-preview-top {
+    display: block;
+    width: 100%;
+    height: 13px;
+    border-radius: 5px;
+    background: var(--preview-accent);
+}
+
+.mobile-theme-preview-card {
+    display: flex;
+    height: 34px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 5px 7px;
+    border: 1px solid rgba(0, 0, 0, .06);
+    border-radius: 6px;
+    background: #fff;
+}
+
+.mobile-theme-preview-card i {
+    display: block;
+    width: 60%;
+    height: 3px;
+    border-radius: 4px;
+    background: #D9DEE2;
+}
+.mobile-theme-preview-card i:first-child { width: 38%; }
+.mobile-theme-preview-card b {
+    position: absolute;
+    right: 13px;
+    bottom: 17px;
+    width: 20px;
+    height: 8px;
+    border-radius: 5px;
+    background: var(--preview-accent);
+}
+
+.mobile-theme-choice-title {
+    font-size: 13px;
+    font-weight: 700;
+}
+.mobile-theme-choice-sub {
+    margin-top: 2px;
+    color: var(--mobile-ink-muted, #64748b);
+    font-size: 11px;
+    line-height: 1.35;
+}
+
+.mobile-appearance-note {
+    margin-top: 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--mobile-surface-soft, #f5f5f9);
+    color: var(--mobile-ink-muted, #64748b);
+    font-size: 11.5px;
+    line-height: 1.45;
 }

@@ -235,7 +235,7 @@ function _generateUsersHtml(data, serialStart) {
         } else {
             html += '<div class="dropdown d-inline-block">' +
                     '<span class="badge ' + badgeCls + ' cursor-pointer" style="font-size:var(--r2k-text-sm);" data-bs-toggle="dropdown">' +
-                    empLabel + ' <i class="ph-caret-down" style="font-size:var(--r2k-text-65);"></i></span>' +
+                    empLabel + ' <i class="ph ph-caret-down" style="font-size:var(--r2k-text-65);"></i></span>' +
                     '<ul class="dropdown-menu shadow-sm" style="min-width:150px;font-size:var(--r2k-text-82);">' +
                     '<li><button class="dropdown-item staff-status-toggle" data-uid="' + uid + '" data-newstatus="' + (isActive ? 0 : 1) + '">' +
                     (isActive ? '<i class="ph ph-x-circle me-2 text-danger"></i>Mark Inactive' : '<i class="ph ph-check-circle me-2 text-success"></i>Mark Active') +

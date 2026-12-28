@@ -304,11 +304,14 @@ $this->load->view('common/transactions/header'); ?>
                     </div>
 
                 </div>
-                <?php $this->load->view('common/footer.php'); ?>
-            </div>
-        </div>
-    </div>
-</div>
+                </div><!-- /content-wrapper -->
+
+            <?php $this->load->view('common/footer_desc'); ?>
+        </div><!-- /layout-page -->
+    </div><!-- /layout-container -->
+</div><!-- /layout-wrapper -->
+
+        <?php $this->load->view('common/footer.php'); ?>
 
 <script>
 (function () {
@@ -418,5 +421,3 @@ $this->load->view('common/transactions/header'); ?>
 
 }());
 </script>
-
-<?php $this->load->view('common/footer_desc'); ?>

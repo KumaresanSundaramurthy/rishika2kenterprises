@@ -4,10 +4,11 @@ $_year  = $this->pageData['_gstrYear']  ?? (int)date('Y');
 $this->load->view('common/transactions/header'); ?>
 
 <style>
-.rpt-filter-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid #e2e8f0}
+.rpt-filter-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid #e2e8f0}
+.rpt-filter-bar .btn{display:inline-flex;align-items:center;padding:6px 14px;font-size:var(--r2k-text-85);border-radius:8px}
 .rpt-filter-group{display:flex;flex-direction:row;align-items:center;gap:8px}
 .rpt-filter-label{font-size:var(--r2k-text-sm);font-weight:600;color:#64748b;white-space:nowrap}
-.rpt-select{min-width:130px}
+.rpt-select{min-width:130px;height:36px;padding:4px 10px;font-size:var(--r2k-text-85);border-radius:8px}
 /* GSTR-3B form-style layout */
 .g3b-section{border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;margin-bottom:0}
 .g3b-section-head{display:flex;align-items:center;gap:12px;padding:12px 16px;font-weight:700;font-size:var(--r2k-text-88)}
@@ -140,11 +141,14 @@ $this->load->view('common/transactions/header'); ?>
 
                     </div><!-- /px-3 -->
                 </div>
-                <?php $this->load->view('common/footer.php'); ?>
-            </div>
-        </div>
-    </div>
-</div>
+                </div><!-- /content-wrapper -->
+
+            <?php $this->load->view('common/footer_desc'); ?>
+        </div><!-- /layout-page -->
+    </div><!-- /layout-container -->
+</div><!-- /layout-wrapper -->
+
+        <?php $this->load->view('common/footer.php'); ?>
 
 <script>
 var _g3InitMonth = <?php echo (int)$_month; ?>;
@@ -156,4 +160,3 @@ const genSettings = <?php echo json_encode($JwtData->GenSettings ?? new stdClass
 var _transListDateFormat = '<?php echo addslashes($JwtData->GenSettings->ListDateFormat ?? 'd M Y'); ?>';
 </script>
 <script src="/js/reports/gstr3b.js"></script>
-<?php $this->load->view('common/footer_desc'); ?>

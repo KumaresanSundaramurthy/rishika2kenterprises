@@ -17,18 +17,14 @@
         <img id="lrBgImg" class="lr-img-bg" src="" alt="">
         <div class="lr-video-overlay"></div>
 
-        <!-- Home pill ΓÇö top right of brand panel -->
-        <a href="<?php echo $_homeUrl; ?>" class="lr-brand-home" title="Back to homepage">
-            <i class="ph ph-arrow-left"></i>
-            Home
-        </a>
-
         <!-- ΓöÇΓöÇ Branding hero ΓöÇΓöÇ -->
         <div class="lr-brand-hero">
-            <!-- Dark-themed SVG icon for brand panel -->
-            <?php if (!empty($OrgLogo)): ?>
-            <img class="lr-brand-logo" src="<?php echo htmlspecialchars($OrgLogo); ?>" alt="<?php echo getSiteConfiguration()->ShortName; ?>">
-            <?php endif; ?>
+            <!-- Brand row: logo + Home pill anchored together -->
+            <div class="lr-brand-top">
+                <?php if (!empty($OrgLogo)): ?>
+                <img class="lr-brand-logo" src="<?php echo htmlspecialchars($OrgLogo); ?>" alt="<?php echo getSiteConfiguration()->ShortName; ?>">
+                <?php endif; ?>
+            </div>
 
             <!-- Headline + subtitle -->
             <h1 class="lr-brand-headline">Welcome<br>back.</h1>
@@ -213,12 +209,16 @@
                         </a>
                         <?php endif; ?>
                         <h3>Sign in</h3>
+                        <a href="<?php echo $_homeUrl; ?>" class="lr-card-home" title="Back to homepage">
+                            <i class="ph ph-arrow-left"></i><span>Home</span>
+                        </a>
                     </div>
                     <p>Enter your credentials to continue</p>
                 </div>
 
-                <div id="lrStep1Error" class="lr-alerts">
-                    <div class="alert">
+                <div id="lrStep1Error" class="lr-alerts" style="display:none;">
+                    <div class="alert alert-danger">
+                        <button type="button" class="lr-alert-close" aria-label="Dismiss"></button>
                         <span id="lrStep1ErrorMsg"></span>
                         <div id="lrStep1ErrorSub" class="lr-error-sub"></div>
                         <div id="lrResendWrap" class="lr-resend-wrap">
@@ -375,6 +375,9 @@
                     </a>
                     <?php endif; ?>
                     <h3>Sign in</h3>
+                    <a href="<?php echo $_homeUrl; ?>" class="lr-card-home" title="Back to homepage">
+                        <i class="ph ph-arrow-left"></i><span>Home</span>
+                    </a>
                 </div>
                 <p>Enter your credentials to continue</p>
             </div>
@@ -1038,6 +1041,10 @@
     }
 
     // ΓöÇΓöÇ Google account picker ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+    /* ── Alert dismissal is handled globally in js/common/default.js
+     *    (login pages never load bootstrap.js, so data-bs-dismiss alone
+     *    would leave the ✕ buttons dead). */
+
     /* ── Remember me: on-click suggestion (NO auto-fill on load) ─────────
      * The cookie is written server-side (Login::doLoginForm) ONLY after a
      * successful validation. Nothing is auto-applied here. Instead, when the
@@ -1258,6 +1265,7 @@
             remember   : 'Remember me',
             suggestHint  : 'Auto-fills password',
             suggestRemove: 'Remove saved profile',
+            home         : 'Home',
             notYou     : 'Not you?',
             divider    : 'or continue with',
             btnContinue: 'Continue',
@@ -1277,6 +1285,7 @@
             remember   : 'என்னை நினைவில் வை',
             suggestHint  : 'கடவுச்சொல் தானாக நிரம்பும்',
             suggestRemove: 'சேமித்த சுயவிவரத்தை அகற்று',
+            home         : 'முகப்பு',
             notYou     : 'α«¿α»Çα«Öα»ìα«òα«│α»ì α«çα«▓α»ìα«▓α»êα«»α«╛?',
             divider    : 'α«àα«▓α»ìα«▓α«ñα»ü α«çα«ñα«⌐α»ì α««α»éα«▓α««α»ì α«ñα»èα«ƒα«░α«╡α»üα««α»ì',
             btnContinue: 'α«ñα»èα«ƒα«░α«╡α»üα««α»ì',
@@ -1318,6 +1327,7 @@
         $('label.lr-remember span').text(s.remember);
         $('.lr-suggest-hint').text(s.suggestHint);
         $('.lr-suggest-remove').text(s.suggestRemove);
+        $('.lr-card-home span').text(s.home);
         $('.lr-not-you').text(s.notYou);
         $('.lr-social-divider span').text(s.divider);
         $('#UserName').prop('placeholder', s.phUser);

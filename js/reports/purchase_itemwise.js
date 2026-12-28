@@ -149,7 +149,7 @@
         $('#piTableFoot').addClass('d-none');
         $('#piTblFooter').addClass('d-none');
 
-        ajaxLoading(1);
+        ajaxLoading(0);
         $.ajax({
             type    : 'GET',
             url     : global_services_url + 'api/reports/getPurchaseItemwiseData',
@@ -167,7 +167,7 @@
             error   : function () {
                 $tbody.html('<tr><td colspan="12" class="text-center text-danger py-4">Request failed. Please try again.</td></tr>');
             }
-        }).always(function () { ajaxLoading(0); });
+        }).always(function () { ajaxLoading(1); });
     }
 
     /**

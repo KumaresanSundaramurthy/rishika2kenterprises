@@ -115,7 +115,7 @@
         var from = $('#hsnFrom').val();
         var to   = $('#hsnTo').val();
 
-        ajaxLoading(1);
+        ajaxLoading(0);
         $('#hsnTableBody').html(
             '<tr><td colspan="11" class="rpt-loading-cell">' +
             '<div class="rpt-loading"><span class="spinner-border spinner-border-sm me-2"></span>Loading…</div>' +
@@ -140,7 +140,7 @@
                 $('#hsnTableBody').html(
                     '<tr><td colspan="11" class="text-center text-danger py-4">Request failed. Please try again.</td></tr>');
             }
-        }).always(function () { ajaxLoading(0); });
+        }).always(function () { ajaxLoading(1); });
     }
 
     /** @returns {void} */

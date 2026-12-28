@@ -58,16 +58,38 @@ input,button{font:inherit}
   pointer-events:none;
 }
 
+/* Brand row: logo + Home pill on one anchored line */
+.lr-brand-top{
+  position:relative;z-index:5;display:flex;align-items:center;gap:14px;
+  margin-bottom:24px;flex-wrap:wrap;
+}
+.lr-brand-top .lr-brand-logo{margin-bottom:0}
 .lr-brand-home{
-  position:relative;z-index:5;align-self:flex-end;
+  position:relative;z-index:5;
   display:inline-flex;align-items:center;gap:8px;
   padding:8px 16px;border-radius:999px;
-  background:rgba(255,255,255,.85);border:1px solid var(--lr-line);
+  background:#fff;border:1px solid var(--lr-line);
   color:var(--lr-ink-soft);font-size:13px;font-weight:600;
-  backdrop-filter:blur(8px);transition:all var(--lr-transition);
+  text-decoration:none;box-shadow:0 2px 8px rgba(18,26,23,.06);
+  transition:all var(--lr-transition);
 }
-.lr-brand-home:hover{background:#fff;color:var(--lr-ink);transform:translateY(-1px)}
+.lr-brand-home:hover{background:#fff;color:var(--lr-coral);border-color:var(--lr-coral);transform:translateY(-1px)}
 .lr-brand-home i{font-size:15px}
+
+/* Home pill inside the sign-in card header — same line as the "Sign in"
+   heading, pinned to the right edge; consistent across desktop/tablet/mobile */
+.lr-card-home{
+  margin-left:auto;flex:0 0 auto;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 13px;border-radius:999px;
+  background:#fff;border:1px solid var(--lr-line);
+  color:var(--lr-ink-soft);font-size:12px;font-weight:600;
+  text-decoration:none;box-shadow:0 2px 8px rgba(18,26,23,.06);
+  transition:all var(--lr-transition);
+}
+.lr-card-home:hover{color:var(--lr-coral);border-color:var(--lr-coral);transform:translateY(-1px)}
+.lr-card-home i{font-size:13px}
+.lr-form-panel{position:relative}
 
 .lr-brand-hero{
   position:relative;z-index:5;flex:1;
@@ -200,6 +222,7 @@ input,button{font:inherit}
 .alert{padding:12px 14px;border-radius:10px;font-size:13.5px;line-height:1.6;margin-bottom:10px;border:1px solid transparent}
 .alert-success{background:#EDF8F3;color:#166B57;border-color:#CFE7DA}
 .alert-danger {background:#FEF2F2;color:#B91C1C;border-color:#FECACA}
+.lr-alerts .alert-danger{font-weight:600}
 .alert-warning{background:#FFFBEB;color:#92400E;border-color:#FDE68A}
 
 /* Fields */
@@ -411,7 +434,7 @@ input[type="password"]::-webkit-credentials-auto-fill-button{display:none!import
   .lr-brand{display:none}
   .lr-form-panel{padding:24px 20px 32px;min-height:100svh;clip-path:none;border-top:none}
   .lr-form-inner,.lr-form-card{margin-left:0}
-  .lr-mobile-home{display:inline-flex}
+  .lr-mobile-home{display:none}
   .lr-brand-home{display:none}
 }
 @media (max-width:700px){
@@ -428,6 +451,20 @@ input[type="password"]::-webkit-credentials-auto-fill-button{display:none!import
   .lr-form-head h3{font-size:28px}
   .lr-brand-logo{width:48px;height:48px}
 }
+
+/* ── Alert boxes ── */
+.lr-alerts .alert{position:relative;padding-right:40px}
+.lr-alert-close{
+    position:absolute;top:8px;right:8px;
+    width:24px;height:24px;
+    display:inline-flex;align-items:center;justify-content:center;
+    border:0;background:transparent;border-radius:7px;
+    color:inherit;font-size:17px;line-height:1;cursor:pointer;opacity:.6;
+    transition:opacity .15s, background .15s;
+}
+.lr-alert-close::before{content:'\00D7'}
+.lr-alert-close:hover{opacity:1;background:rgba(0,0,0,.07)}
+.lr-alerts .alert-success{padding:12px 14px}
 
 /* Remember me */
 .lr-bottom-row--spread{justify-content:space-between;gap:10px}

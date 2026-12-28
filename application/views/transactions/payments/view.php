@@ -214,7 +214,7 @@ $this->load->view('common/transactions/payment_modal');
 <script>
 window._pmtOrgName   = <?php echo json_encode($OrgName   ?? ''); ?>;
 window._pmtOrgMobile = <?php echo json_encode($OrgMobile ?? ''); ?>;
-window._pmtAppUrl    = <?php echo json_encode(rtrim(getenv('HTTP_HOST_URL') ?: '', '/')); ?>;
+window._pmtAppUrl    = <?php echo json_encode(rtrim(base_url(), '/')); ?>;
 </script>
 <script src="/js/common/datefilter.js"></script>
 <script src="/js/core/col_filter.js"></script>

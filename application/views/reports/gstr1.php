@@ -4,20 +4,24 @@ $_year  = $this->pageData['_gstrYear']  ?? (int)date('Y');
 $this->load->view('common/transactions/header'); ?>
 
 <style>
-.rpt-filter-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid #e2e8f0}
+.rpt-filter-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid #e2e8f0}
 .rpt-filter-group{display:flex;flex-direction:row;align-items:center;gap:8px}
 .rpt-filter-label{font-size:var(--r2k-text-sm);font-weight:600;color:#64748b;white-space:nowrap}
-.rpt-select{min-width:130px}
-.rpt-stat-card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:12px}
-.rpt-stat-icon{width:40px;height:40px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
-.rpt-stat-icon i{font-size:1.2rem}
+.rpt-select{min-width:130px;height:36px;padding:4px 10px;font-size:var(--r2k-text-85);border-radius:8px}
+.rpt-filter-bar .btn{display:inline-flex;align-items:center;padding:6px 14px;font-size:var(--r2k-text-85);border-radius:8px}
+.rpt-stat-card{background:#fff;border:1px solid #e2e8f0;border-radius:9px;padding:9px 12px;display:flex;align-items:center;gap:10px}
+.rpt-stat-icon{width:30px;height:30px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.rpt-stat-icon i{font-size:.95rem}
 .rpt-icon-indigo{background:#e0e7ff}.rpt-icon-indigo i{color:#4338ca}
 .rpt-icon-blue{background:#dbeafe}.rpt-icon-blue i{color:#2563eb}
 .rpt-icon-red{background:#fee2e2}.rpt-icon-red i{color:#dc2626}
 .rpt-icon-green{background:#dcfce7}.rpt-icon-green i{color:#16a34a}
 .rpt-stat-body{flex:1;min-width:0}
 .rpt-stat-label{font-size:var(--r2k-text-sm);color:#64748b;font-weight:500;text-transform:uppercase;letter-spacing:.03em}
-.rpt-stat-val{font-size:1.05rem;font-weight:700;color:#1e293b;margin-top:1px}
+.rpt-stat-val{font-size:1rem;font-weight:700;color:#1e293b;margin-top:1px}
+/* Page-header icon: only slightly larger than the back button (this page) */
+.gstr1-page .apex-page-icon{width:36px;height:36px;border-radius:8px}
+.gstr1-page .apex-page-icon i{font-size:1.12rem}
 .rpt-tabs{display:flex;gap:2px;padding:0 16px;border-bottom:2px solid #e2e8f0;margin-bottom:0}
 .rpt-tab-btn{padding:8px 16px;font-size:var(--r2k-text-82);font-weight:600;color:#64748b;background:none;border:none;border-bottom:2px solid transparent;margin-bottom:-2px;cursor:pointer;display:flex;align-items:center;gap:6px}
 .rpt-tab-btn.active{color:#4338ca;border-bottom-color:#4338ca}
@@ -37,6 +41,8 @@ $this->load->view('common/transactions/header'); ?>
 .rpt-loading-cell{padding:48px 0!important;text-align:center}
 .rpt-loading{display:flex;align-items:center;justify-content:center;color:#64748b;font-size:var(--r2k-text-85);gap:8px}
 .rpt-empty{display:flex;flex-direction:column;align-items:center;padding:50px 20px;color:#94a3b8}
+/* Shown instead of the whole table when a tab has no rows — no forced width, no stray scrollbar */
+.rpt-empty-panel{padding:26px 20px 34px}
 .rpt-empty i{font-size:2.5rem;margin-bottom:8px;opacity:.5}
 .rpt-empty-title{font-size:var(--r2k-text-90);font-weight:600;color:#64748b;margin-bottom:4px}
 .g1-gstin-badge{display:inline-block;padding:2px 8px;border-radius:5px;font-size:var(--r2k-text-sm);font-weight:600;font-family:monospace;background:#e0e7ff;color:#4338ca;letter-spacing:.03em}
@@ -57,7 +63,7 @@ $this->load->view('common/transactions/header'); ?>
 :root[data-theme="light"] .rpt-stat-card{background:#fff;border-color:#e2e8f0}
 </style>
 
-<div class="layout-wrapper layout-horizontal layout-content-navbar">
+<div class="layout-wrapper layout-horizontal layout-content-navbar gstr1-page">
     <div class="layout-container">
         <?php $this->load->view('common/menu_view'); ?>
         <div class="layout-page">
@@ -100,7 +106,7 @@ $this->load->view('common/transactions/header'); ?>
                     <div class="px-3">
 
                     <!-- Summary cards -->
-                    <div class="row g-3 mb-3">
+                    <div class="row g-2 mb-3">
                         <div class="col-6 col-md-3">
                             <div class="rpt-stat-card">
                                 <div class="rpt-stat-icon rpt-icon-indigo"><i class="ph ph-buildings"></i></div>
@@ -205,12 +211,14 @@ $this->load->view('common/transactions/header'); ?>
                     </div><!-- /px-3 stats+table -->
 
                 </div><!-- /container-xxl -->
-                <?php $this->load->view('common/footer.php'); ?>
-            </div>
-        </div>
-    </div>
-</div>
+            </div><!-- /content-wrapper -->
 
+            <?php $this->load->view('common/footer_desc'); ?>
+        </div><!-- /layout-page -->
+    </div><!-- /layout-container -->
+</div><!-- /layout-wrapper -->
+
+<?php $this->load->view('common/footer.php'); ?>
 <script>
 var _g1InitMonth = <?php echo (int)$_month; ?>;
 var _g1InitYear  = <?php echo (int)$_year; ?>;
@@ -221,4 +229,3 @@ const genSettings = <?php echo json_encode($JwtData->GenSettings ?? new stdClass
 var _transListDateFormat = '<?php echo addslashes($JwtData->GenSettings->ListDateFormat ?? 'd M Y'); ?>';
 </script>
 <script src="/js/reports/gstr1.js"></script>
-<?php $this->load->view('common/footer_desc'); ?>

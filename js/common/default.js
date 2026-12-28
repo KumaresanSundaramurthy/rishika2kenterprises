@@ -2388,3 +2388,26 @@ $(document).on('submit', 'form', function () {
         }
     });
 }());
+
+
+/* â”€â”€ Login/auth alert dismissal â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+ * Login-area pages do not load bootstrap.js, so the bootstrap
+ * data-bs-dismiss="alert" behaviour would be dead there. This delegated
+ * handler dismisses any .lr-alert-close alert with a short fade.
+ * The step-1 login error container only hides (its ids are reused by the
+ * login flow JS); plain flash alerts are removed from the DOM. */
+$(function () {
+    $(document).on('click', '.lr-alert-close', function () {
+        var $alert = $(this).closest('.alert');
+        if ($alert.closest('#lrStep1Error').length) {
+            $('#lrStep1Error').fadeOut(140, function () {
+                $('#lrStep1ErrorMsg').text('');
+                $('#lrStep1ErrorSub').text('').hide();
+                $('#lrResendWrap').hide();
+                $('#lrRenewWrap').hide();
+            });
+            return;
+        }
+        $alert.fadeOut(140, function () { $(this).remove(); });
+    });
+});

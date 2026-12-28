@@ -53,26 +53,54 @@
     var _data = { b2b: [], b2cs: [], cdnr: [] };
 
     /**
+     * Swap a panel between the data table and a standalone empty-state block.
+     * Hiding the whole table (not just rows) stops the nowrap column headers
+     * forcing a scroll width when there is nothing to show.
+     * @param {string} panelId  @param {boolean} isEmpty  @returns {void}
+     */
+    function _setPanelEmpty(panelId, isEmpty) {
+        var panel = document.getElementById(panelId);
+        if (!panel) return;
+        var wrap = panel.querySelector('.rpt-table-wrap');
+        var box  = panel.querySelector('.rpt-empty-panel');
+        if (isEmpty) {
+            if (!box) {
+                box = document.createElement('div');
+                box.className = 'rpt-empty-panel';
+                box.innerHTML = '<div class="rpt-empty"><i class="ph ph-folder-open"></i>' +
+                    '<div class="rpt-empty-title">No records found</div>' +
+                    '<div>No transactions for selected month/year</div></div>';
+                panel.appendChild(box);
+            }
+            box.classList.remove('d-none');
+            if (wrap) wrap.classList.add('d-none');
+        } else {
+            if (box) box.classList.add('d-none');
+            if (wrap) wrap.classList.remove('d-none');
+        }
+    }
+
+    /**
      * @param {Array<Object>} rows
      * @param {string}        bodyId
      * @param {string}        footId
      * @param {string}        colCount
      * @param {boolean}       hasGstin
+     * @param {string}        panelId
      * @returns {{taxable:number, cgst:number, sgst:number, igst:number, tax:number, net:number}}
      */
-    function _renderTable(rows, bodyId, footId, colCount, hasGstin) {
+    function _renderTable(rows, bodyId, footId, colCount, hasGstin, panelId) {
         var tbody = document.getElementById(bodyId);
         var tfoot = document.getElementById(footId);
         var totTaxable = 0, totCgst = 0, totSgst = 0, totIgst = 0, totTax = 0, totNet = 0;
 
         if (!rows || rows.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="' + colCount + '">' +
-                '<div class="rpt-empty"><i class="ph ph-file"></i>' +
-                '<div class="rpt-empty-title">No records found</div>' +
-                '<div>No transactions for selected month/year</div></div></td></tr>';
+            tbody.innerHTML = '';
             tfoot.classList.add('d-none');
+            _setPanelEmpty(panelId, true);
             return { taxable: 0, cgst: 0, sgst: 0, igst: 0, tax: 0, net: 0 };
         }
+        _setPanelEmpty(panelId, false);
 
         var html = '';
         rows.forEach(function (r, i) {
@@ -119,9 +147,9 @@
 
     /** @returns {void} */
     function _render() {
-        _renderTable(_data.b2b,  'g1B2bBody',  'g1B2bFoot',  '12', true);
-        _renderTable(_data.b2cs, 'g1B2csBody', 'g1B2csFoot', '11', false);
-        _renderTable(_data.cdnr, 'g1CdnrBody', 'g1CdnrFoot', '11', true);
+        _renderTable(_data.b2b,  'g1B2bBody',  'g1B2bFoot',  '12', true,  'g1PanelB2b');
+        _renderTable(_data.b2cs, 'g1B2csBody', 'g1B2csFoot', '11', false, 'g1PanelB2cs');
+        _renderTable(_data.cdnr, 'g1CdnrBody', 'g1CdnrFoot', '11', true,  'g1PanelCdnr');
 
         var totalTax = 0;
         (_data.b2b.concat(_data.b2cs)).forEach(function (r) { totalTax += parseFloat(r.TaxAmount) || 0; });
@@ -141,7 +169,11 @@
         var month = $('#g1Month').val();
         var year  = $('#g1Year').val();
 
-        ajaxLoading(1);
+        /* Project theme (same as Customers): suppress the full-page processing
+         * overlay during this fetch and let the table show its own spinner.
+         * ajaxLoading(0) = overlay suppressed; restored to 1 when done. */
+        ajaxLoading(0);
+        ['g1PanelB2b', 'g1PanelB2cs', 'g1PanelCdnr'].forEach(function (id) { _setPanelEmpty(id, false); });
         ['g1B2bBody', 'g1B2csBody', 'g1CdnrBody'].forEach(function (id) {
             $('#' + id).html(
                 '<tr><td colspan="12" class="rpt-loading-cell">' +
@@ -172,7 +204,7 @@
                 $('#g1B2bBody').html(
                     '<tr><td colspan="12" class="text-center text-danger py-4">Request failed. Please try again.</td></tr>');
             }
-        }).always(function () { ajaxLoading(0); });
+        }).always(function () { ajaxLoading(1); });
     }
 
     /** @returns {void} */

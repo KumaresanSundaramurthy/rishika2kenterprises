@@ -23,7 +23,9 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 | a PHP script and you can easily do that on your own.
 |
 */
-$config['base_url'] = getenv('HTTP_HOST_URL');
+$baseHostUrl = rtrim(getenv('HTTP_HOST_URL') ?: '', '/');
+$baseHostUrl = preg_replace('#/app$#i', '', $baseHostUrl);
+$config['base_url'] = $baseHostUrl . '/app/';
 
 /*
 |--------------------------------------------------------------------------

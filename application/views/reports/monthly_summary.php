@@ -194,11 +194,14 @@ $this->load->view('common/transactions/header'); ?>
 
                     </div>
                 </div>
-                <?php $this->load->view('common/footer.php'); ?>
-            </div>
-        </div>
-    </div>
-</div>
+                </div><!-- /content-wrapper -->
+
+            <?php $this->load->view('common/footer_desc'); ?>
+        </div><!-- /layout-page -->
+    </div><!-- /layout-container -->
+</div><!-- /layout-wrapper -->
+
+        <?php $this->load->view('common/footer.php'); ?>
 
 <script>
 var _msToday    = '<?php echo $_today; ?>';
@@ -211,5 +214,3 @@ const genSettings = <?php echo json_encode($JwtData->GenSettings ?? new stdClass
 var _transListDateFormat = '<?php echo addslashes($JwtData->GenSettings->ListDateFormat ?? 'd M Y'); ?>';
 </script>
 <script src="/js/reports/monthly_summary.js"></script>
-
-<?php $this->load->view('common/footer_desc'); ?>

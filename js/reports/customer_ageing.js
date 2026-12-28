@@ -118,7 +118,7 @@
         $('#caTableFoot').addClass('d-none');
         $('#caTblFooter').addClass('d-none');
 
-        ajaxLoading(1);
+        ajaxLoading(0);
         $.ajax({
             url     : global_services_url + 'api/reports/getCustomerAgeingData',
             data    : { orgId: parseInt(JwtData.Org.OrgUID, 10), langCode: JwtData.User.UILanguage || 'en' },
@@ -135,7 +135,7 @@
             error   : function () {
                 $tbody.html('<tr><td colspan="9" class="text-center p-4 text-danger">Network error. Please try again.</td></tr>');
             }
-        }).always(function () { ajaxLoading(0); });
+        }).always(function () { ajaxLoading(1); });
     }
 
     /**

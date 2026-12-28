@@ -297,8 +297,8 @@
   .customers-page .apex-filter-row .r2k-search-wrap.is-expanded input,
   .customers-page .apex-filter-row .r2k-search-wrap.r2k-search-active input {
     width: 100% !important;
-    height: 42px;
-    padding: 0 38px 0 42px;
+    height: 38px;
+    padding: 0 34px 0 38px;
     border: 1px solid var(--cust-line-strong);
     border-radius: 10px;
     background: var(--cust-white);
@@ -337,11 +337,11 @@
   .customers-page .apex-filter-row .apex-filter-btn {
     background: var(--cust-white);
     border: 1px solid var(--cust-line);
-    border-radius: 10px;
+    border-radius: 9px;
     color: var(--cust-ink-soft);
     font-weight: 600;
-    padding: 10px 13px;
-    min-height: 42px;
+    padding: 7px 12px;
+    min-height: 36px;
     box-shadow: 0 4px 14px rgba(18, 26, 23, .04);
     flex: 0 0 auto;
   }
@@ -372,9 +372,9 @@
   .customers-page #custExportBtnCust .dropdown > button,
   .customers-page #custExportBtnGrp .dropdown > button {
     order: 3;
-    min-width: 42px;
-    max-width: 42px;
-    height: 42px;
+    min-width: 36px;
+    max-width: 36px;
+    height: 36px;
     padding: 0 !important;
     justify-content: center;
     border-radius: 10px !important;
@@ -407,12 +407,12 @@
     flex-direction: column;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 12px;
+    gap: 8px;
     min-width: 0;
-    padding: 14px;
+    padding: 10px 12px;
     background: var(--cust-white);
     border: 1px solid var(--cust-line);
-    border-radius: 14px;
+    border-radius: 12px;
     box-shadow: var(--cust-shadow);
     text-decoration: none;
   }
@@ -429,28 +429,28 @@
     box-shadow: 0 8px 22px rgba(var(--cust-accent-rgb, 31, 61, 43), .12);
   }
   .customers-page .apex-stats-strip .apex-stat-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
   }
   .customers-page .apex-stats-strip .apex-stat-body {
     width: 100%;
   }
   .customers-page .apex-stats-strip .apex-stat-label {
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 600;
     color: var(--cust-ink-muted);
     text-transform: none;
     letter-spacing: 0;
     white-space: normal;
-    margin-bottom: 5px;
+    margin-bottom: 2px;
   }
   .customers-page .apex-stats-strip .apex-stat-bottom {
     display: block;
   }
   .customers-page .apex-stats-strip .apex-stat-count {
     display: block;
-    font-size: 26px;
+    font-size: 18px;
     font-weight: 700;
     color: var(--cust-ink);
     line-height: 1;
@@ -1097,7 +1097,7 @@
 
   /* Search full width; hide all filter chips; show single filter button */
   .customers-page .apex-filter-row {
-    padding: 10px 12px 0;
+    padding: 8px 12px 0;
     gap: 8px;
     flex-wrap: wrap;
     align-items: center;
@@ -1110,8 +1110,8 @@
   }
   .customers-page .apex-filter-row .r2k-search-wrap input,
   .customers-page .apex-filter-row .r2k-search-wrap.is-expanded input {
-    height: 40px;
-    border-radius: 10px;
+    height: 36px;
+    border-radius: 9px;
   }
 
   /* When a filter is active: shrink search and show clear button on the same row */
@@ -1130,7 +1130,7 @@
     display: none; /* overridden by .has-active-filters */
     align-items: center;
     gap: 5px;
-    height: 40px;
+    height: 36px;
     padding: 0 13px;
     background: #FFF3F3;
     border: 1.5px solid #FFCDD2;
@@ -1180,18 +1180,18 @@
     padding: 0 12px 12px;
   }
   .customers-page .apex-stats-strip .apex-stat-item {
-    padding: 12px;
-    gap: 10px;
+    padding: 9px 10px;
+    gap: 7px;
   }
   .customers-page .apex-stats-strip .apex-stat-icon {
-    width: 34px;
-    height: 34px;
+    width: 26px;
+    height: 26px;
   }
   .customers-page .apex-stats-strip .apex-stat-count {
-    font-size: 22px;
+    font-size: 16px;
   }
   .customers-page .apex-stats-strip > .apex-stat-item:last-child {
-    padding: 10px 12px;
+    padding: 8px 10px;
   }
 
   /* Single-column customer cards */
@@ -9048,7 +9048,7 @@ body #grpDetailModal .grp-detail-members-title {
         flex-wrap: nowrap !important;
         align-items: center !important;
         gap: 8px !important;
-        padding: 10px 12px !important;
+        padding: 7px 12px !important;
         background: var(--mobile-surface, #FFFFFF) !important;
         border-bottom: 1px solid var(--mobile-line, #D2E2D8) !important;
     }
@@ -9071,10 +9071,10 @@ body #grpDetailModal .grp-detail-members-title {
     .apex-vend-page .apex-filter-row .r2k-search-wrap.is-expanded input,
     .apex-vend-page .apex-filter-row .r2k-search-wrap.r2k-search-active input {
         width: 100% !important;
-        height: 40px !important;
-        padding: 0 32px 0 36px !important;
+        height: 36px !important;
+        padding: 0 30px 0 34px !important;
         border: 1px solid var(--mobile-line-strong, #B4CBBD) !important;
-        border-radius: 10px !important;
+        border-radius: 9px !important;
         background: var(--mobile-surface-soft, #E6EFE9) !important;
         color: var(--mobile-ink, #0D1F16) !important;
         font-size: 13.5px;
@@ -9103,7 +9103,7 @@ body #grpDetailModal .grp-detail-members-title {
     }
     .apex-vend-page #vendExportWrapper .dropdown > .btn {
         display: inline-flex !important;
-        height: 40px;
+        height: 36px;
         align-items: center;
         justify-content: center;
         gap: 4px;
@@ -10450,7 +10450,7 @@ body #grpDetailModal .grp-detail-members-title {
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
-        padding: 12px 14px;
+        padding: 8px 12px;
     }
 
     .products-page .apex-filter-row .r2k-search-wrap,
@@ -10690,10 +10690,10 @@ body #grpDetailModal .grp-detail-members-title {
 
     .products-page .apex-stat-item {
         flex: 1 1 calc(50% - 8px);
-        min-height: 72px;
-        padding: 10px;
+        min-height: 56px;
+        padding: 9px 10px;
         border: 1px solid var(--mobile-line, #e6e1d8);
-        border-radius: 12px;
+        border-radius: 11px;
         background: var(--mobile-surface, #fffdfc);
     }
 
@@ -10702,9 +10702,9 @@ body #grpDetailModal .grp-detail-members-title {
     }
 
     .products-page .apex-stat-icon {
-        flex: 0 0 32px;
-        width: 32px;
-        height: 32px;
+        flex: 0 0 28px;
+        width: 28px;
+        height: 28px;
     }
 
     .products-page .apex-stat-label {
@@ -10719,7 +10719,7 @@ body #grpDetailModal .grp-detail-members-title {
 
     .products-page .apex-filter-row {
         gap: 7px;
-        padding: 10px 12px;
+        padding: 7px 12px;
         border-bottom: 0;
         background: transparent;
     }
@@ -10735,7 +10735,7 @@ body #grpDetailModal .grp-detail-members-title {
     .products-page .apex-filter-row .r2k-search-wrap.is-expanded input,
     .products-page .apex-filter-row .r2k-search-wrap.r2k-search-active input {
         width: 100% !important;
-        height: 42px;
+        height: 38px;
         border: 1px solid var(--mobile-line-strong, #d6cfc2);
         border-radius: 10px;
         background: var(--mobile-surface, #fffdfc);
@@ -10750,8 +10750,8 @@ body #grpDetailModal .grp-detail-members-title {
     }
 
     .products-page .apex-filter-row > .apex-filter-btn {
-        min-height: 36px;
-        padding: 7px 10px;
+        min-height: 32px;
+        padding: 5px 10px;
         border: 1px solid var(--mobile-line, #e6e1d8);
         border-radius: 9px;
         background: var(--mobile-surface, #fffdfc);

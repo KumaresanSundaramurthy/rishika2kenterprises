@@ -113,7 +113,7 @@
         var month = $('#g3Month').val();
         var year  = $('#g3Year').val();
 
-        ajaxLoading(1);
+        ajaxLoading(0);
         ['g3SalesCount','g3SalesTaxable','g3SalesTax','g3SalesCgst','g3SalesSgst','g3SalesIgst',
          'g3ReturnCount','g3ReturnTaxable','g3ReturnTax','g3NetTaxable','g3NetTax',
          'g3PurchaseCount','g3PurchaseTaxable','g3PurchaseTax','g3PurchaseCgst','g3PurchaseSgst','g3PurchaseIgst',
@@ -137,7 +137,7 @@
             error   : function () {
                 $('#g3LiabTotal').text('Failed');
             }
-        }).always(function () { ajaxLoading(0); });
+        }).always(function () { ajaxLoading(1); });
     }
 
     /**

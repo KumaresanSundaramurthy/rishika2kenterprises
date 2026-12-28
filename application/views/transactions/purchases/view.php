@@ -133,7 +133,7 @@ $this->load->view('common/transactions/header'); ?>
                                         <th>Payment Mode</th>
                                         <th>Vendor</th>
                                         <th>Last Updated</th>
-                                        <th style="width:50px">Actions</th>
+                                        <th class="text-center" style="width:50px">Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody class="r2k-tbody table-border-bottom-0" id="purchTbody">
@@ -164,7 +164,7 @@ $this->load->view('common/transactions/header'); ?>
                                         <th>Status</th>
                                         <th>Amount</th>
                                         <th>Created</th>
-                                        <th style="width:80px">Actions</th>
+                                        <th class="text-center" style="width:80px">Actions</th>
                                     </tr></thead>
                                     <tbody id="purchDnTableBody">
                                         <tr><td colspan="6" class="text-center text-muted py-4">Loading…</td></tr>
@@ -913,7 +913,7 @@ function _buildPurchDetailHtml(resp) {
                                 + _dnEsc(dn.SourceTransNumber || '—') + '</a>'
                             : _dnEsc(dn.SourceTransNumber || '—');
 
-                        var actions = '<div class="d-flex align-items-center justify-content-end gap-1">';
+                        var actions = '<div class="d-flex align-items-center justify-content-center gap-1">';
                         if (canAct) {
                             actions += '<button class="btn btn-icon btn-sm text-info inv-row-action dnRefundBtn"'
                                 + ' data-uid="' + parseInt(dn.DebitNoteUID, 10) + '"'

@@ -27,9 +27,9 @@ class Payments extends MY_Controller {
             $orgInfo  = $this->_getOrgInfo($orgUID)->Data ?? null;
             $this->pageData['OrgName']        = $orgInfo->BrandName ?? $orgInfo->Name ?? '';
             $this->pageData['OrgMobile']      = $orgInfo->MobileNumber ?? '';
-            $baListResp                       = services_get('api/transactions/getOrgBankAccounts?orgId=' . $orgUID, withJwt: true);
+            $baListResp                       = services_get('api/payments/getBankAccounts?orgId=' . $orgUID, withJwt: true);
             $this->pageData['BankAccounts']   = (!empty($baListResp) && !$baListResp->Error) ? (array)($baListResp->Data ?? []) : [];
-            $ptResp                           = services_get('api/transactions/getPaymentTypesList', withJwt: true);
+            $ptResp                           = services_get('api/payments/getPaymentTypes', withJwt: true);
             $this->pageData['PaymentTypes']   = (!empty($ptResp) && !$ptResp->Error) ? (array)($ptResp->Data ?? []) : [];
             $orgUsersResp                     = services_get('api/users/getOrgUsers?orgId=' . $orgUID, withJwt: true);
             $this->pageData['OrgUsers']       = (array)($orgUsersResp->Data->Users ?? []);

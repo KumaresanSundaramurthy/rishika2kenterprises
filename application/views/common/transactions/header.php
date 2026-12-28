@@ -1,5 +1,11 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?><!doctype html>
-<html lang="en" class="layout-compact layout-menu-fixed" data-layout="horizontal" data-topbar="dark" data-sidebar-size="lg" data-sidebar="light" data-sidebar-image="none" data-preloader="disable" dir="ltr" data-skin="default" data-assets-path="/assets/" data-template="vertical-menu-template" data-bs-theme="light">
+<?php
+defined('BASEPATH') or exit('No direct script access allowed');
+$_mobileTheme = isset($JwtData) ? ($JwtData->GenSettings->MobileTheme ?? 'classic') : 'classic';
+if (!in_array($_mobileTheme, ['classic', 'ocean', 'violet', 'sunset'], true)) { $_mobileTheme = 'classic'; }
+include APPPATH . 'views/common/partials/appearance_init.php';
+?>
+<!doctype html>
+<html lang="en" class="layout-compact layout-menu-fixed" data-layout="horizontal" data-topbar="dark" data-sidebar-size="lg" data-sidebar="light" data-sidebar-image="none" data-preloader="disable" dir="ltr" data-skin="default" data-assets-path="/assets/" data-template="vertical-menu-template" data-mobile-theme="<?php echo htmlspecialchars($_mobileTheme, ENT_QUOTES, 'UTF-8'); ?>" <?php echo $_htmlAppearanceAttrs; ?>>
 <head>
 
     <meta charset="utf-8">
@@ -53,6 +59,8 @@
 
     <!-- Apex Theme (versioned) -->
     <link rel="stylesheet" href="<?php echo _assetV('/css/apex-theme.css'); ?>">
+    <link rel="stylesheet" href="<?php echo _assetV('/assets/css/mobile-themes.css'); ?>">
+<?php include APPPATH . 'views/common/partials/appearance_assets.php'; ?>
 
     <!-- Helpers -->
     <script src="/assets/vendor/js/helpers.js"></script>
@@ -64,6 +72,8 @@
     <!--? Config:  Mandatory theme config file contain global vars & default theme options, Set your preferred theme option in this file.  -->
     <script src="<?php echo _assetV('/assets/js/config.js'); ?>"></script>
     
+
+    <link rel="stylesheet" href="/assets/css/global-scrollbar.css?v=<?php echo file_exists(FCPATH . 'assets/css/global-scrollbar.css') ? filemtime(FCPATH . 'assets/css/global-scrollbar.css') : time(); ?>" />
 </head>
 <body>
 <?php

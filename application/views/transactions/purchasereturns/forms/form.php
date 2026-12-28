@@ -227,6 +227,8 @@ if ($isEdit) {
                 </div>
             </div>
 
+            <?php $this->load->view('common/footer_desc'); ?>
+
             <?php $this->load->view('common/transactions/transprefix'); ?>
             <?php $this->load->view('transactions/modals/vendor_search'); ?>
             <?php if ($_prMethod !== 'Manual'): ?>

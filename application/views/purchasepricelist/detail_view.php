@@ -109,6 +109,8 @@
                 </div><!-- /.px-2 -->
                 </div><!-- /.container-xxl -->
             </div>
+
+            <?php $this->load->view('common/footer_desc'); ?>
             <?php $this->load->view('common/footer'); ?>
         </div>
     </div>

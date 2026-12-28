@@ -187,7 +187,7 @@ $_showCompliment = !empty($transShowCompliment);
                             <div class="bill-desc-wrap d-flex align-items-start gap-1 mt-1">
                                 <button type="button" class="btn p-0 editable-description" data-id="<?php echo $prePid; ?>"
                                         title="Edit description"
-                                        style="flex-shrink:0;color:#8592a3;font-size:12px;line-height:1;margin-top:2px;"><i class="ph ph-note-pencil"></i></button>
+                                        style="flex-shrink:0;color:#8592a3;font-size:0.75rem;line-height:1;margin-top:2px;"><i class="ph ph-note-pencil"></i></button>
                                 <span class="bill-desc-text transtext-small text-muted"
                                       style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-style:italic;line-height:1.4;word-break:break-word;"
                                       title="<?php echo htmlspecialchars($preDesc); ?>"><?php echo htmlspecialchars($preDesc); ?></span>
@@ -196,7 +196,7 @@ $_showCompliment = !empty($transShowCompliment);
                             <div class="bill-desc-wrap d-flex align-items-start gap-1 mt-1">
                                 <button type="button" class="btn p-0 editable-description" data-id="<?php echo $prePid; ?>"
                                         title="Add description"
-                                        style="flex-shrink:0;color:#adb5bd;font-size:12px;line-height:1;margin-top:2px;"><i class="ph ph-plus-circle"></i></button>
+                                        style="flex-shrink:0;color:#adb5bd;font-size:0.75rem;line-height:1;margin-top:2px;"><i class="ph ph-plus-circle"></i></button>
                                 <span class="bill-desc-text transtext-small" style="color:#adb5bd;font-style:italic;">Add description</span>
                             </div>
                             <?php endif; ?>
@@ -324,6 +324,7 @@ $_showCompliment = !empty($transShowCompliment);
             <label for="transNotes" class="form-label small fw-semibold"><?php echo 'Notes'; ?></label>
             <textarea class="form-control" name="transNotes" id="transNotes" rows="2" placeholder="<?php echo $_notesPh; ?>"><?php echo $_notesVal; ?></textarea>
         </div>
+        <?php if (empty($transHideCostCenter)): ?>
         <div class="mb-2">
             <label for="transCostCenter" class="form-label small fw-semibold">Cost Center <span class="fw-normal text-muted">(Optional)</span></label>
             <select class="form-select form-select-sm" name="costCenterUID" id="transCostCenter">
@@ -333,6 +334,7 @@ $_showCompliment = !empty($transShowCompliment);
                 <?php endif; ?>
             </select>
         </div>
+        <?php endif; ?>
         <?php if (empty($transHideTerms)): ?>
         <div class="mb-2">
             <label for="transTermsCond" class="form-label small fw-semibold"><?php echo 'Terms & Conditions'; ?></label>
@@ -570,7 +572,7 @@ $_showCompliment = !empty($transShowCompliment);
                     </table>
                 </div>
                 <div class="px-4 py-2 d-flex align-items-center gap-2" style="background:#fffbeb;border-top:1px solid #fde68a;font-size:.73rem;color:#92400e;">
-                    <i class="ph ph-lightbulb" style="font-size:15px;flex-shrink:0;color:#d97706;"></i>
+                    <i class="ph ph-lightbulb" style="font-size:0.9375rem;flex-shrink:0;color:#d97706;"></i>
                     Change any component's selling price — the <strong>Combo Total</strong> updates instantly. Click <strong>Apply to Bill</strong> to save changes back to the bill row.
                 </div>
             </div>

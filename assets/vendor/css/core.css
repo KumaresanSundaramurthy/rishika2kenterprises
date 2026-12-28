@@ -29569,7 +29569,7 @@ body:not(.modal-open) .layout-content-navbar .layout-navbar {
 .r2k-tbody tr.row-sel td:first-child { border-left: 3px solid #1d4ed8; }
 
 /* ── Doc number link ── */
-.trans-doc-number { font-weight: 700; font-size: .84rem; color: #696cff; text-decoration: none; }
+.trans-doc-number { font-weight: 700; color: #696cff; text-decoration: none; }
 .trans-doc-number:hover { text-decoration: underline; color: #4a4fc4; }
 
 /* ── Amount ── */

@@ -217,7 +217,7 @@
         $('#bsTableFoot').addClass('d-none');
         $('#bsTblFooter').addClass('d-none');
 
-        ajaxLoading(1);
+        ajaxLoading(0);
         $.ajax({
             url      : global_services_url + 'api/reports/getBankStatementData',
             type     : 'GET',
@@ -225,7 +225,7 @@
             headers  : { Authorization: 'Bearer ' + JwtToken },
             data     : { orgId: parseInt(JwtData.Org.OrgUID, 10), from: _from, to: _to, account: _accountUID },
             success  : function (res) {
-                ajaxLoading(0);
+                ajaxLoading(1);
                 if (!res || res.Error) {
                     $tbody.html('<tr><td colspan="9" class="rpt-loading-cell text-danger">'
                         + (res && res.Message ? res.Message : 'Server error') + '</td></tr>');
@@ -235,7 +235,7 @@
                 _render(_rows);
             },
             error: function () {
-                ajaxLoading(0);
+                ajaxLoading(1);
                 $tbody.html('<tr><td colspan="9" class="rpt-loading-cell text-danger">Request failed. Please try again.</td></tr>');
             },
         });

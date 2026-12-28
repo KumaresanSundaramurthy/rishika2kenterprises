@@ -85,20 +85,20 @@ $this->load->view('common/transactions/header'); ?>
                                 <thead class="r2k-thead">
                                     <tr>
                                         <th style="white-space:nowrap;">
-                                            <span class="tl-sortable" data-sort="ItemName" style="cursor:pointer;">Item <i class="ph-arrows-down-up tl-sort-icon" style="font-size:var(--r2k-text-md);opacity:.5;"></i></span>
+                                            <span class="tl-sortable" data-sort="ItemName" style="cursor:pointer;">Item <i class="ph ph-arrows-down-up tl-sort-icon" style="font-size:var(--r2k-text-md);opacity:.5;"></i></span>
                                         </th>
                                         <th style="text-align:right;white-space:nowrap;">Stock In</th>
                                         <th style="text-align:right;white-space:nowrap;">Stock Out</th>
                                         <th style="text-align:right;white-space:nowrap;">
-                                            <span class="tl-sortable" data-sort="Price" style="cursor:pointer;">Price <i class="ph-arrows-down-up tl-sort-icon" style="font-size:var(--r2k-text-md);opacity:.5;"></i></span>
+                                            <span class="tl-sortable" data-sort="Price" style="cursor:pointer;">Price <i class="ph ph-arrows-down-up tl-sort-icon" style="font-size:var(--r2k-text-md);opacity:.5;"></i></span>
                                         </th>
                                         <th style="white-space:nowrap;">Source</th>
                                         <th style="white-space:nowrap;">
-                                            <span class="tl-sortable" data-sort="Category" style="cursor:pointer;">Category <i class="ph-arrows-down-up tl-sort-icon" style="font-size:var(--r2k-text-md);opacity:.5;"></i></span>
+                                            <span class="tl-sortable" data-sort="Category" style="cursor:pointer;">Category <i class="ph ph-arrows-down-up tl-sort-icon" style="font-size:var(--r2k-text-md);opacity:.5;"></i></span>
                                         </th>
                                         <th style="min-width:140px;">Remarks</th>
                                         <th style="white-space:nowrap;">Date / Updated By</th>
-                                        <th style="width:80px;">Actions</th>
+                                        <th class="text-center" style="width:80px;">Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody id="tlTableBody">
@@ -114,6 +114,8 @@ $this->load->view('common/transactions/header'); ?>
 
                 </div>
             </div>
+
+            <?php $this->load->view('common/footer_desc'); ?>
             <?php $this->load->view('common/footer'); ?>
         </div>
 
@@ -247,6 +249,7 @@ $this->load->view('common/transactions/header'); ?>
 <script src="/js/core/col_filter.js"></script>
 <script src="/js/core/viewmodal.js"></script>
 <script src="/js/common/datefilter.js"></script>
+<script src="<?php echo _assetV('/js/core/pagination.js'); ?>"></script>
 <script src="/js/inventory/inventory.js"></script>
 <script src="/js/inventory/inventory_timeline.js"></script>
 

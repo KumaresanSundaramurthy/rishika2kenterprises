@@ -1,8 +1,9 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <?php $this->load->view('common/header'); ?>
+<link rel="stylesheet" href="<?php echo _assetV('/assets/css/mobile-responsive.css'); ?>">
 
-<div class="layout-wrapper layout-horizontal layout-content-navbar">
+<div class="layout-wrapper layout-horizontal layout-content-navbar customers-page<?php echo !(isset($JwtData->GenSettings->StatsDefaultOpen) ? (bool)$JwtData->GenSettings->StatsDefaultOpen : true) ? ' cust-stats-hidden' : ''; ?>">
     <div class="layout-container">
 
         <?php $this->load->view('common/menu_view'); ?>
@@ -10,7 +11,14 @@
         <div class="layout-page">
 
             <div class="content-wrapper apex-content">
-                <?php $this->load->view('common/apex/page_header'); ?>
+                <?php
+                $pageTitle       = 'Customers';
+                $pageDescription = 'Manage your customer relationships, balances, and groups in one place.';
+                $pageIcon        = 'ph ph-users-three';
+                $pageIconBg      = '#E3ECE7';
+                $pageIconColor   = '#1F3D2B';
+                $this->load->view('common/apex/page_header');
+                ?>
 
                 <?php $cur = htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹'); ?>
 
@@ -24,6 +32,9 @@
                                 <input type="text" id="SearchDetails" placeholder="<?php echo $initIsGroups ? 'Group name, code, type...' : 'Name, mobile, GSTIN...'; ?>" value="<?php echo htmlspecialchars($InitSearch ?? ''); ?>">
                                 <i class="ph ph-x r2k-clear<?php echo !empty($InitSearch) ? '' : ' d-none'; ?>" id="clearSearch"></i>
                             </div>
+                            <button type="button" id="custClearFiltersBtn" class="d-none" title="Clear all filters">
+                                <i class="ph ph-x-circle"></i><span>Clear</span>
+                            </button>
                             <a href="javascript:void(0);" id="custTagFilterBtn" class="apex-filter-btn cust-only-ctrl d-none" title="Filter by Tag">
                                 <i class="ph ph-tag"></i>Tags
                             </a>
@@ -80,6 +91,12 @@
                                     data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Create Group'; ?>">
                                 <i class="ph ph-plus me-1"></i><?php echo 'New'; ?>
                             </button>
+                            <!-- Mobile-only: single filter chip button -->
+                            <div class="cust-mobile-filter-row">
+                                <button type="button" id="custMobileFilterBtn" class="cust-mobile-filter-chip">
+                                    <i class="ph ph-sliders-horizontal"></i> Filters
+                                </button>
+                            </div>
                         </div>
 
                         <?php if (($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)): ?>
@@ -177,7 +194,11 @@
                             <a href="javascript:void(0);" id="custSelectAllLink" class="r2k-sal-link"></a>
                             <a href="javascript:void(0);" id="custSelectAllClear" class="r2k-sal-clear d-none"><?php echo 'Clear selection'; ?></a>
                         </div>
-                        <div class="table-responsive">
+                        <div class="cust-list-head" style="display:none;">
+                            <span class="cust-list-info">Showing <strong id="custListShowing">1–10</strong> of <strong id="custListTotal">0</strong> customers</span>
+                            <button type="button" class="cust-sort-btn" id="custCardSortBtn" title="Sort by name"><i class="ph ph-arrows-down-up"></i> Sort</button>
+                        </div>
+                        <div class="table-responsive customers-table-wrap">
                             <table class="table trans-table MainviewTable mb-0" id="CustomersTable">
                                 <thead class="r2k-thead">
                                     <tr>
@@ -188,31 +209,30 @@
                                         </th>
                                         <th class="th-sno <?php echo $JwtData->GenSettings->SerialNoDisplay == 1 ? '' : 'd-none'; ?>" style="width:44px">#</th>
                                         <th class="cust-name-sortable cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">
-                                            <span class="sort-label"><?php echo 'Customer'; ?> <i class="ph-arrows-down-up sort-icon ms-1"></i></span>
+                                            <span class="sort-label"><?php echo 'Customer'; ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></span>
                                         </th>
-                                        <th class="cust-area-sortable cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo 'Area'; ?> <i class="ph-arrows-down-up sort-icon ms-1"></i></th>
+                                        <th class="cust-area-sortable cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo 'Area'; ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></th>
                                         <th><?php echo 'Mobile'; ?></th>
                                         <th><?php echo 'GSTIN / Company'; ?></th>
-                                        <th class="cust-bal-sortable cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo 'Balance'; ?> <i class="ph-arrows-down-up sort-icon ms-1"></i></th>
+                                        <th class="cust-bal-sortable cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo 'Balance'; ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></th>
                                         <th><?php echo 'Customer Type'; ?></th>
                                         <th><?php echo 'Last Updated'; ?></th>
-                                        <th class="th-act" style="width:80px"><?php echo 'Actions'; ?></th>
+                                        <th class="th-act text-center" style="width:80px"><?php echo 'Actions'; ?></th>
                                     </tr>
                                 </thead>
                                 <tbody class="r2k-tbody table-border-bottom-0">
                                 </tbody>
                             </table>
                         </div>
-
                         <!-- Pagination -->
-                        <div class="row mx-0 px-3 mt-1 justify-content-between align-items-center CustomersPagination apex-pag-sticky r2k-pag-hidden" id="CustomersPagination">
+                        <div class="row mx-0 px-3 mt-1 justify-content-between align-items-center CustomersPagination apex-pag-sticky cust-pag-bar r2k-pag-hidden" id="CustomersPagination">
                         </div>
                         </div><!-- /#custTableSection -->
 
                         <!-- Groups table section -->
                         <?php $isGroupsTab = ($InitTab ?? 'All') === 'Groups'; ?>
                         <div id="grpTableSection"<?php echo $isGroupsTab ? '' : ' style="display:none;"'; ?>>
-                            <div class="table-responsive">
+                            <div class="table-responsive groups-table-wrap">
                                 <table class="table trans-table MainviewTable mb-0" id="GroupsTable">
                                     <thead class="r2k-thead">
                                         <tr>
@@ -235,12 +255,32 @@
                                     </tbody>
                                 </table>
                             </div>
-                            <div class="row mx-0 px-3 mt-1 justify-content-between align-items-center apex-pag-sticky r2k-pag-hidden" id="GroupsPagination"></div>
+                            <div class="row mx-0 px-3 mt-1 justify-content-between align-items-center apex-pag-sticky cust-pag-bar r2k-pag-hidden" id="GroupsPagination"></div>
                         </div><!-- /#grpTableSection -->
 
                     </div>
 
                 </div>
+            </div>
+
+            <!-- Point 16: mobile/tablet sticky bulk action bar -->
+            <div id="custBulkBar" class="cust-bulk-bar" aria-hidden="true">
+                <div class="cust-bulk-bar__count">
+                    <span id="custBulkCount">0 selected</span>
+                    <small id="custBulkScope">Customers</small>
+                </div>
+                <button type="button" class="cust-bulk-bar__btn" id="custBulkSelectPageBtn" title="Select all on this page" aria-label="Select all on this page">
+                    <i class="ph ph-check-square"></i><span class="cust-bulk-label">Select page</span>
+                </button>
+                <button type="button" class="cust-bulk-bar__btn" id="custBulkExportBtn" title="Export selected" aria-label="Export selected">
+                    <i class="ph ph-export"></i><span class="cust-bulk-label">Export</span>
+                </button>
+                <button type="button" class="cust-bulk-bar__btn cust-bulk-bar__btn--danger" id="custBulkDeleteBtn" title="Delete selected" aria-label="Delete selected">
+                    <i class="ph ph-trash"></i><span class="cust-bulk-label">Delete</span>
+                </button>
+                <button type="button" class="cust-bulk-bar__btn" id="custBulkClearBtn" title="Clear selection" aria-label="Clear selection">
+                    <i class="ph ph-x"></i><span class="cust-bulk-label">Clear</span>
+                </button>
             </div>
 
             <?php $this->load->view('common/imagepreview_modal'); ?>
@@ -249,9 +289,40 @@
             <?php $this->load->view('common/modals/customer_form'); ?>
             <?php $this->load->view('common/modals/customer_group_form'); ?>
             <?php $this->load->view('common/modals/customer_profile_modal'); ?>
+
             <?php $this->load->view('common/footer_desc'); ?>
         </div>
 
+    </div>
+
+    <!-- Floating pagination: shown only while the table's own pagination is off-screen -->
+    <div id="custFloatingPagination" class="cust-float-pag<?php echo $initIsGroups ? ' is-groups' : ''; ?>" aria-hidden="true">
+        <div class="cust-float-pag__inner">
+            <div class="row mx-0 px-3 mt-1 justify-content-between align-items-center apex-pag-sticky cust-pag-bar cust-float-pag__bar" id="custFloatCustomersPag"></div>
+            <div class="row mx-0 px-3 mt-1 justify-content-between align-items-center apex-pag-sticky cust-pag-bar cust-float-pag__bar" id="custFloatGroupsPag"></div>
+        </div>
+    </div>
+</div>
+
+<!-- ── Mobile Filter Offcanvas (customers page, bottom-sheet) ─────────────── -->
+<div class="offcanvas offcanvas-bottom cust-filter-offcanvas" tabindex="-1" id="custMobileFilterCanvas" aria-labelledby="custMobileFilterTitle">
+    <div class="offcanvas-header">
+        <span class="offcanvas-title" id="custMobileFilterTitle"><i class="ph ph-sliders-horizontal me-2"></i>Filters</span>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+        <div class="cust-filter-section-title">Customer Filters</div>
+        <button type="button" class="cust-filter-btn-full cust-only-ctrl" id="custMobileTagFilter"><i class="ph ph-tag"></i> Tags</button>
+        <button type="button" class="cust-filter-btn-full cust-only-ctrl" id="custMobileTypeFilter"><i class="ph ph-identification-badge"></i> Customer Type</button>
+        <button type="button" class="cust-filter-btn-full cust-only-ctrl" id="custMobileStatusFilter"><i class="ph ph-toggle-left"></i> Status</button>
+        <?php if ($showUserBtn): ?>
+        <button type="button" class="cust-filter-btn-full cust-only-ctrl" id="custMobileUserFilter"><i class="ph ph-user"></i> Updated By</button>
+        <?php endif; ?>
+        <div class="grp-only-ctrl d-none">
+            <div class="cust-filter-section-title mt-3">Group Filters</div>
+            <button type="button" class="cust-filter-btn-full" id="custMobileGrpTypeFilter"><i class="ph ph-squares-four"></i> Group Type</button>
+            <button type="button" class="cust-filter-btn-full" id="custMobileGrpCustFilter"><i class="ph ph-user"></i> Customer</button>
+        </div>
     </div>
 </div>
 
@@ -375,6 +446,11 @@
 <script src="<?php echo _assetV('/js/common/party_filter.js'); ?>"></script>
 <script src="<?php echo _assetV('/js/core/pagination.js'); ?>"></script>
 <script src="<?php echo _assetV('/js/customers/customers.js'); ?>"></script>
+<script src="<?php echo _assetV('/js/customers/customers_image_preview.js'); ?>"></script>
+<script src="<?php echo _assetV('/js/customers/customers_empty_state.js'); ?>"></script>
+<script src="<?php echo _assetV('/js/customers/customers_form_mobile.js'); ?>"></script>
+<script src="<?php echo _assetV('/js/customers/customers_group_form_mobile.js'); ?>"></script>
+<script src="<?php echo _assetV('/js/customers/customers_profile_mobile.js'); ?>"></script>
 <script src="<?php echo _assetV('/js/common/pagecheckbox.js'); ?>"></script>
 <script src="/js/common/communication.js"></script>
 
@@ -398,6 +474,139 @@ var _custInitSearch = <?php echo json_encode($InitSearch ?? ''); ?>;
 var _custShowStats  = <?php echo (int)(($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)); ?>;
 // TODO: replace with Redis cache read once role-module-actions cache is implemented
 var _pageActions = <?php echo json_encode($RoleModuleActions ?? (object)[]); ?>;
+
+/* ── Responsive card layout helpers (Customers page only) ───────────────── */
+(function () {
+    'use strict';
+    var $page = $('.customers-page');
+    var $filterRow = $page.find('.apex-filter-row');
+
+    /* Move the New Customer / New Group CTA into the page header on
+       mobile/tablet only; desktop keeps the original filter-row placement. */
+    var $hdrRight = $page.find('.apex-page-header-right');
+    var $createBtns = $('#btnCreateCustomerHeader, #btnNewGroup');
+    var $createAnchor = $createBtns.last().next();
+    var mobileTabletQuery = window.matchMedia
+        ? window.matchMedia('(max-width: 1024px)')
+        : null;
+
+    function syncCreateBtnPlacement() {
+        if (!$hdrRight.length || !$createBtns.length || !$filterRow.length) return;
+        var isMobileOrTablet = mobileTabletQuery
+            ? mobileTabletQuery.matches
+            : ($(window).width() <= 1024);
+
+        if (isMobileOrTablet) {
+            if (!$createBtns.first().parent().is($hdrRight)) {
+                $hdrRight.prepend($createBtns);
+            }
+            return;
+        }
+
+        if ($createBtns.first().parent().is($filterRow)) return;
+        if ($createAnchor.length && $createAnchor.parent().is($filterRow)) {
+            $createAnchor.before($createBtns);
+        } else {
+            $filterRow.append($createBtns);
+        }
+    }
+
+    syncCreateBtnPlacement();
+    if (mobileTabletQuery) {
+        if (mobileTabletQuery.addEventListener) {
+            mobileTabletQuery.addEventListener('change', syncCreateBtnPlacement);
+        } else if (mobileTabletQuery.addListener) {
+            mobileTabletQuery.addListener(syncCreateBtnPlacement);
+        }
+    } else {
+        $(window).on('resize.custCreatePlacement', syncCreateBtnPlacement);
+    }
+
+    /* If the page is resized from desktop to phone width, the shared tab
+       switcher was not built at startup. Keep the filter entry point available
+       in that case; on normal phone loads the switcher owns it. */
+    function syncMobileFilterFallback() {
+        window.setTimeout(function () {
+            var isPhone = window.matchMedia && window.matchMedia('(max-width: 767.98px)').matches;
+            $page.toggleClass('cust-no-mobile-switcher', !!isPhone && !$('.mts-wrap').length);
+        }, 0);
+    }
+    $(window).on('resize.custMobileFilterFallback', syncMobileFilterFallback);
+    $(syncMobileFilterFallback);
+
+    /* Group filter chips into a single horizontally scrollable row on
+       mobile/tablet only; desktop keeps the original inline chip row. */
+    function syncChipScrollWrap() {
+        if (!$filterRow.length) return;
+        var isMobileOrTablet = mobileTabletQuery
+            ? mobileTabletQuery.matches
+            : ($(window).width() <= 1024);
+        var $wrap = $filterRow.children('.cust-chip-scroll');
+
+        if (!isMobileOrTablet) {
+            if ($wrap.length) {
+                $wrap.children('.apex-filter-btn').insertBefore($wrap);
+                $wrap.remove();
+            }
+            return;
+        }
+
+        if ($wrap.length) return;
+        var $chips = $filterRow.children('.apex-filter-btn').filter(function () {
+            var $b = $(this);
+            var id = $b.attr('id') || '';
+            if (id === 'btnSyncCustomersCache' || id === 'btnSyncCustomerGroupsCache' || $b.hasClass('PageRefresh')) {
+                return false;
+            }
+            return $.trim($b.text()).length > 0;
+        });
+        if ($chips.length) {
+            $chips.wrapAll('<div class="cust-chip-scroll"></div>');
+        }
+    }
+
+    syncChipScrollWrap();
+    if (mobileTabletQuery) {
+        if (mobileTabletQuery.addEventListener) {
+            mobileTabletQuery.addEventListener('change', syncChipScrollWrap);
+        } else if (mobileTabletQuery.addListener) {
+            mobileTabletQuery.addListener(syncChipScrollWrap);
+        }
+    } else {
+        $(window).on('resize.custChipScrollWrap', syncChipScrollWrap);
+    }
+
+    /* Keep the card list "Showing X–Y of Z" header in sync with pagination */
+    if (typeof window.generateCustomersPagination === 'function') {
+        var _custBasePagination = window.generateCustomersPagination;
+        window.generateCustomersPagination = function (totalCount, pageNo, rowLimit) {
+            var html = _custBasePagination.apply(this, arguments);
+            var t = parseInt(totalCount, 10) || 0;
+            var p = parseInt(pageNo, 10) || 1;
+            var l = parseInt(rowLimit, 10) || 10;
+            var start = t ? ((p - 1) * l) + 1 : 0;
+            var end = Math.min(p * l, t);
+            $('#custListShowing').text(start + '–' + end);
+            $('#custListTotal').text(t);
+            return html;
+        };
+    }
+
+    /* Sort button for the mobile/tablet card view */
+    $(document).on('click', '#custCardSortBtn', function () {
+        var $tbody = $('#CustomersTable tbody');
+        var $rows = $tbody.children('tr').not('.r2k-empty-row').get();
+        if (!$rows.length) return;
+        var asc = $(this).data('asc') !== true;
+        $(this).data('asc', asc);
+        $rows.sort(function (a, b) {
+            var na = $.trim($(a).find('.r2k-profile-link').text()).toLowerCase();
+            var nb = $.trim($(b).find('.r2k-profile-link').text()).toLowerCase();
+            return asc ? na.localeCompare(nb) : nb.localeCompare(na);
+        });
+        $.each($rows, function (_, row) { $tbody.append(row); });
+    });
+})();
 
 $(function () {
     'use strict';
@@ -530,7 +739,7 @@ $(function () {
                 var balColor = balType === 'Credit' ? '#dc3545' : '#28a745';
                 if (balType === 'Debit')  totalRec += bal;
                 if (balType === 'Credit') totalPay += bal;
-                return '<tr>' +
+                return '<tr class="grp-member-row">' +
                     '<td class="text-muted text-center" style="width:36px;">' + (i + 1) + '</td>' +
                     '<td>' +
                         '<div class="fw-semibold">' + _esc(m.Name) +
@@ -546,7 +755,7 @@ $(function () {
                 '</tr>';
             }).join('');
         } else {
-            membersBody = '<tr><td colspan="4" class="text-center py-4 text-muted">No members in this group.</td></tr>';
+            membersBody = '<tr class="grp-empty-row"><td colspan="4" class="text-center py-4 text-muted">No members in this group.</td></tr>';
         }
 
         var footerParts = [];
@@ -557,6 +766,10 @@ $(function () {
             : '';
 
         var membersHtml =
+            '<div class="grp-detail-members-title">' +
+                '<div class="grp-detail-members-title-main"><i class="ph ph-users-three"></i><span>Group Members</span></div>' +
+                '<span class="grp-detail-members-count">' + memberCnt + ' total</span>' +
+            '</div>' +
             '<div class="px-4 pb-4">' +
             '<table class="table table-hover align-middle mb-0" style="font-size:var(--r2k-text-85);">' +
             '<thead class="r2k-thead"><tr>' +
@@ -754,6 +967,12 @@ $(function () {
 
     // Header "New Customer" button
     $(document).on('click', '#btnCreateCustomerHeader, #btnCreateCustomerEmpty', function () {
+        // The shared page header can remain the active CTA while the Groups view
+        // is being restored; never let a Groups-mode create action open Customers.
+        if (_inGroupsMode) {
+            CustomerGroupForm.open('add', null, { onSaveSuccess: function (res) { _applyGrpData(res); } });
+            return;
+        }
         CustomerForm.open('add', null, { onSaveSuccess: _custPageSaveSuccess });
     });
 
@@ -780,6 +999,7 @@ $(function () {
 
         PageNo = 1;
         getCustomersDetails(PageNo, RowLimit, Filter);
+        _syncCustClearBtn();
     });
 
     // ── All tab click (also exits groups mode) ──
@@ -805,6 +1025,8 @@ $(function () {
 
             $('#custTableSection').show();
             $('#grpTableSection').hide();
+            $('#custFloatingPagination').removeClass('is-groups');
+            if (window._custScheduleFloatingPagination) window._custScheduleFloatingPagination();
             $('#grpTabStats').removeClass('d-flex').addClass('d-none');
             $('.grp-view-tab').removeClass('active');
             $('.cust-tab').removeClass('active');
@@ -1084,6 +1306,7 @@ $(function () {
             if (state.Tags && state.Tags.length) Filter.Tags = state.Tags;
             else delete Filter.Tags;
             PageNo = 1; getCustomersDetails(PageNo, RowLimit, Filter);
+            _syncCustClearBtn();
         }
     });
 
@@ -1098,6 +1321,7 @@ $(function () {
             if (state.CustomerTypeUIDs && state.CustomerTypeUIDs.length) Filter.CustomerTypeUIDs = state.CustomerTypeUIDs;
             else delete Filter.CustomerTypeUIDs;
             PageNo = 1; getCustomersDetails(PageNo, RowLimit, Filter);
+            _syncCustClearBtn();
         }
     });
 
@@ -1151,6 +1375,7 @@ $(function () {
                 else delete Filter.UpdatedByUIDs;
                 PageNo = 1;
                 getCustomersDetails(PageNo, RowLimit, Filter);
+                _syncCustClearBtn();
             }
         });
     }
@@ -1168,6 +1393,7 @@ $(function () {
                 Filter['IsActive'] = parseInt(state.IsActive[0], 10);
             }
             PageNo = 1; getCustomersDetails(PageNo, RowLimit, Filter);
+            _syncCustClearBtn();
         }
     });
 
@@ -1210,6 +1436,8 @@ $(function () {
         $('.grp-only-ctrl').removeClass('d-none');
         $('#custTableSection').hide();
         $('#grpTableSection').show();
+        $('#custFloatingPagination').addClass('is-groups');
+        if (window._custScheduleFloatingPagination) window._custScheduleFloatingPagination();
         $('#grpTabStats').removeClass('d-none').addClass('d-flex');
         $('.cust-tab .trans-tab-count').addClass('d-none');
 
@@ -1263,7 +1491,7 @@ $(function () {
         _grpPageNo = page || 1;
         var serialStart = (_grpPageNo - 1) * parseInt(RowLimit, 10);
         ajaxLoading(0);
-        $('#GroupsTableBody').html('<tr><td colspan="9" class="text-center py-4"><span class="spinner-border spinner-border-sm text-primary" role="status"></span></td></tr>');
+        $('#GroupsTableBody').html('<tr class="r2k-loading-row"><td colspan="9" class="text-center py-4 r2k-loading-cell"><div class="r2k-loading-inline"><span class="spinner-border spinner-border-sm text-primary" role="status"></span><span class="text-muted ms-2" style="font-size:var(--r2k-text-85);">Loading...</span></div></td></tr>');
         $.ajax({
             url     : global_services_url + 'api/customers/getGroupsData/' + _grpPageNo,
             method  : 'GET',
@@ -1281,6 +1509,7 @@ $(function () {
                 var pagHtml = generateGroupsPagination(res.TotalCount, _grpPageNo, RowLimit);
                 $('#GroupsTableBody').html(generateGroupsHtml(res.Data, serialStart));
                 $('#GroupsPagination').html(pagHtml).toggleClass('r2k-pag-hidden', parseInt(res.TotalCount, 10) === 0);
+                if (window._custScheduleFloatingPagination) window._custScheduleFloatingPagination();
                 if (res.Stats) _updateGrpStats(res.Stats);
                 var cnt = parseInt(res.TotalCount, 10) || 0;
                 $('#grpTabCount').text(cnt > 0 ? cnt : '').toggleClass('d-none', cnt === 0);
@@ -1349,7 +1578,7 @@ $(function () {
             confirmButtonText: 'Yes, change it',
         }).then(function (r) {
             if (!r.isConfirmed) return;
-            $('#GroupsTableBody').html('<tr><td colspan="9" class="text-center py-4"><span class="spinner-border spinner-border-sm text-primary" role="status"></span></td></tr>');
+            $('#GroupsTableBody').html('<tr class="r2k-loading-row"><td colspan="9" class="text-center py-4 r2k-loading-cell"><div class="r2k-loading-inline"><span class="spinner-border spinner-border-sm text-primary" role="status"></span><span class="text-muted ms-2" style="font-size:var(--r2k-text-85);">Loading...</span></div></td></tr>');
             ajaxLoading(0);
             $.ajax({
                 url      : global_services_url + 'api/customers/toggleGroupStatus',
@@ -1362,6 +1591,7 @@ $(function () {
                     showToastNotification(res.Message, 'success');
                     $('#GroupsTableBody').html(res.RecordHtmlData);
                     $('#GroupsPagination').html(res.Pagination);
+                    if (window._custScheduleFloatingPagination) window._custScheduleFloatingPagination();
                     _updateGrpStats(res.Stats);
                     _refreshCustomerGroupDropdown();
                 },
@@ -1383,7 +1613,7 @@ $(function () {
             confirmButtonText : 'Yes, delete',
         }).then(function (r) {
             if (!r.isConfirmed) return;
-            $('#GroupsTableBody').html('<tr><td colspan="9" class="text-center py-4"><span class="spinner-border spinner-border-sm text-danger" role="status"></span></td></tr>');
+            $('#GroupsTableBody').html('<tr class="r2k-loading-row"><td colspan="9" class="text-center py-4 r2k-loading-cell"><div class="r2k-loading-inline"><span class="spinner-border spinner-border-sm text-danger" role="status"></span><span class="text-muted ms-2" style="font-size:var(--r2k-text-85);">Loading...</span></div></td></tr>');
             ajaxLoading(0);
             $.ajax({
                 url     : global_services_url + 'api/customers/deleteGroup',
@@ -1396,6 +1626,7 @@ $(function () {
                     showToastNotification(res.Message, 'success');
                     $('#GroupsTableBody').html(res.RecordHtmlData);
                     $('#GroupsPagination').html(res.Pagination);
+                    if (window._custScheduleFloatingPagination) window._custScheduleFloatingPagination();
                     _updateGrpStats(res.Stats);
                     var cnt = res.TotalCount || 0;
                     $('#grpTabCount').text(cnt > 0 ? cnt : '').toggleClass('d-none', cnt === 0);
@@ -1547,7 +1778,11 @@ $(function () {
     }
 
     if (window.location.search.indexOf('action=create') !== -1) {
-        $('#btnCreateCustomerHeader').trigger('click');
+        if (_inGroupsMode) {
+            CustomerGroupForm.open('add', null, { onSaveSuccess: function (res) { _applyGrpData(res); } });
+        } else {
+            $('#btnCreateCustomerHeader').trigger('click');
+        }
     }
 
     /**
@@ -1567,8 +1802,94 @@ $(function () {
     var _cpTabLoaded    = {};
     var _cpOrgInfo      = null; // lazily fetched from Upstash org-info key
     var _cpCurrentStmtData = null; // cached for CSV / Excel / PDF export
+    var _cpProfileHeroImages = [];
+    var _cpProfileHeroTimer = null;
+    var _cpProfileHeroMq = window.matchMedia('(max-width: 1024px)');
 
     /* ── Tab render helpers ─────────────────────────────────────────────────── */
+
+    /**
+     * Convert a customer image path or URL into a usable URL.
+     * @param {string|object} item
+     * @returns {string}
+     */
+    function _cpProfileHeroUrl(item) {
+        var value = (item && typeof item === 'object')
+            ? (item.url || item.Url || item.ImageUrl || item.Image || item.FilePath || '')
+            : item;
+        value = String(value || '').trim();
+        if (!value) return '';
+        if (/^(https?:)?\/\//i.test(value) || /^(data:image\/|blob:)/i.test(value)) return value;
+        return (typeof CDN_URL !== 'undefined' ? CDN_URL : '') + value;
+    }
+
+    /**
+     * Apply the current customer's images to the responsive profile banner.
+     * @returns {void}
+     */
+    function _cpApplyProfileHeroImages() {
+        if (_cpProfileHeroTimer) {
+            window.clearInterval(_cpProfileHeroTimer);
+            _cpProfileHeroTimer = null;
+        }
+
+        var $banner = $('#customerProfileModal .vtm-banner');
+        var $layers = $banner.find('.cp-profile-hero-layer');
+        $banner.removeClass('cp-profile-has-images');
+        $layers.removeClass('is-active').each(function () {
+            this.style.backgroundImage = 'none';
+        });
+
+        if (!_cpProfileHeroMq.matches || !_cpProfileHeroImages.length || !$layers.length) return;
+
+        $banner.addClass('cp-profile-has-images');
+        var layerIndex = 0;
+        var imageIndex = 0;
+
+        function _setLayer(layer, imageUrl) {
+            layer.style.backgroundImage = 'url(' + JSON.stringify(imageUrl) + ')';
+        }
+
+        _setLayer($layers[0], _cpProfileHeroImages[0]);
+        $layers.eq(0).addClass('is-active');
+
+        if (_cpProfileHeroImages.length < 2) return;
+
+        _cpProfileHeroTimer = window.setInterval(function () {
+            imageIndex = (imageIndex + 1) % _cpProfileHeroImages.length;
+            var nextLayerIndex = layerIndex === 0 ? 1 : 0;
+            _setLayer($layers[nextLayerIndex], _cpProfileHeroImages[imageIndex]);
+            $layers.eq(nextLayerIndex).addClass('is-active');
+            $layers.eq(layerIndex).removeClass('is-active');
+            layerIndex = nextLayerIndex;
+        }, 3000);
+    }
+
+    /**
+     * Set/normalize the customer gallery used by the profile banner.
+     * @param {Array|string|object} images
+     * @returns {void}
+     */
+    function _cpSetProfileHeroImages(images) {
+        if (typeof images === 'string') {
+            try { images = JSON.parse(images); } catch (e) { images = [images]; }
+        }
+        if (!Array.isArray(images)) images = images ? [images] : [];
+
+        var seen = {};
+        _cpProfileHeroImages = images.map(_cpProfileHeroUrl).filter(function (url) {
+            if (!url || seen[url]) return false;
+            seen[url] = true;
+            return true;
+        });
+        _cpApplyProfileHeroImages();
+    }
+
+    if (typeof _cpProfileHeroMq.addEventListener === 'function') {
+        _cpProfileHeroMq.addEventListener('change', _cpApplyProfileHeroImages);
+    } else if (typeof _cpProfileHeroMq.addListener === 'function') {
+        _cpProfileHeroMq.addListener(_cpApplyProfileHeroImages);
+    }
 
     /**
      * Formats a date string (Y-m-d) into the user's display format.
@@ -1621,6 +1942,10 @@ $(function () {
      */
     function _renderCPOverview(d) {
         var c         = d.Cust || d.customer || {};
+        if (!_cpProfileHeroImages.length) {
+            var customerImage = c.PrimaryImageUrl || c.Image || c.image || '';
+            if (customerImage) _cpSetProfileHeroImages([customerImage]);
+        }
         var health    = d.HealthData || d.healthData || {};
         var ageing    = d.Ageing    || d.ageing    || {};
         var profit    = d.Profitability || d.profitability || {};
@@ -2130,9 +2455,10 @@ $(function () {
      * Opens the customer profile modal and loads the overview tab.
      * @param {number} uid
      */
-    window.openCustomerProfile = function (uid) {
+    window.openCustomerProfile = function (uid, profileImages) {
         _cpCurrentUID = uid;
         _cpTabLoaded  = {};
+        _cpSetProfileHeroImages(profileImages || []);
         $('#cpTabContent .cp-tab-pane').empty().removeClass('d-block').addClass('d-none');
         $('#cpTabContent_overview').removeClass('d-none').addClass('d-block');
         $('#cpTabNav .cp-tab-link').removeClass('active');
@@ -2194,7 +2520,20 @@ $(function () {
     $(document).on('click', '.cust-profile-link', function (e) {
         e.preventDefault();
         e.stopPropagation();
-        openCustomerProfile(parseInt($(this).data('uid'), 10));
+        var $row = $(this).closest('tr');
+        var $avatarImage = $row.find('.cust-list-img').first();
+        var profileImages = [];
+        var imagesJson = $avatarImage.attr('data-images');
+        if (imagesJson) {
+            try {
+                var parsedImages = JSON.parse(imagesJson);
+                if (Array.isArray(parsedImages)) profileImages = parsedImages;
+            } catch (ignore) {}
+        }
+        if (!profileImages.length && $avatarImage.attr('src')) {
+            profileImages.push($avatarImage.attr('src'));
+        }
+        openCustomerProfile(parseInt($(this).data('uid'), 10), profileImages);
     });
 
     // Edit button inside modal — close modal, then open edit form
@@ -2224,10 +2563,105 @@ $(function () {
 
     // Reset state when modal is fully hidden
     $('#customerProfileModal').on('hidden.bs.modal', function () {
+        if (_cpProfileHeroTimer) {
+            window.clearInterval(_cpProfileHeroTimer);
+            _cpProfileHeroTimer = null;
+        }
+        _cpProfileHeroImages = [];
+        _cpApplyProfileHeroImages();
         _cpTabLoaded  = {};
         _cpCurrentUID = 0;
         $('#cpTabContent .cp-tab-pane').empty();
     });
+
+    /* ── Customer Profile Modal — mobile tab switcher (MTS-style) ─────────── */
+    (function () {
+        var $cpMts = null;
+
+        /**
+         * Build the "Viewing" dropdown and inject it before #cpTabNav.
+         * @returns {void}
+         */
+        function _buildCpMts() {
+            if ($cpMts) return;
+
+            var tabs = [];
+            $('#cpTabNav .cp-tab-link').each(function (idx) {
+                var $el = $(this);
+                var $clone = $el.clone();
+                $clone.find('i').remove();
+                tabs.push({ idx: idx, $el: $el, tab: $el.data('tab'), name: $clone.text().trim() });
+            });
+            if (!tabs.length) return;
+
+            var activeIdx = 0;
+            $.each(tabs, function (i, t) { if (t.$el.hasClass('active')) activeIdx = i; });
+
+            var optHtml = $.map(tabs, function (t) {
+                return '<option value="' + t.tab + '"' + (t.idx === activeIdx ? ' selected' : '') + '>' + t.name + '</option>';
+            }).join('');
+
+            $cpMts = $(
+                '<div class="mts-wrap cp-mts-wrap">' +
+                    '<div class="mts-row">' +
+                        '<div class="mts-tab-cell">' +
+                            '<div class="mts-inner">' +
+                                '<div class="mts-left">' +
+                                    '<span class="mts-name">' + tabs[activeIdx].name + '</span>' +
+                                '</div>' +
+                                '<div class="mts-right">' +
+                                    '<i class="ph ph-caret-down mts-caret"></i>' +
+                                '</div>' +
+                                '<select class="mts-select" aria-label="Switch profile tab">' + optHtml + '</select>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>' +
+                '</div>'
+            );
+
+            $cpMts.find('.mts-select').on('change', function () {
+                var tab = $(this).val();
+                $('#cpTabNav .cp-tab-link[data-tab="' + tab + '"]').trigger('click');
+            });
+
+            $.each(tabs, function (i, t) {
+                t.$el.on('click.cpmts', function () {
+                    if ($cpMts) {
+                        $cpMts.find('.mts-name').text(t.name);
+                        $cpMts.find('.mts-select').val(t.tab);
+                    }
+                });
+            });
+
+            $('#cpTabNav').before($cpMts);
+        }
+
+        /**
+         * Remove the mobile switcher and unbind events.
+         * @returns {void}
+         */
+        function _destroyCpMts() {
+            if ($cpMts) {
+                $cpMts.remove();
+                $cpMts = null;
+                $('#cpTabNav .cp-tab-link').off('click.cpmts');
+            }
+        }
+
+        $('#customerProfileModal')
+            .on('show.bs.modal', function () {
+                if ($(window).width() <= 1024) _buildCpMts();
+            })
+            .on('hidden.bs.modal', function () {
+                _destroyCpMts();
+            });
+
+        $(window).on('resize.cpmts', function () {
+            if (!$('#customerProfileModal').hasClass('show')) return;
+            if ($(window).width() <= 1024) _buildCpMts();
+            else _destroyCpMts();
+        });
+    }());
 
     // ── Statement tab helpers ───────────────────────────────────────────────
     /**
@@ -2423,6 +2857,438 @@ $(function () {
             }).observe(_custTbody, { childList: true });
         }
     }
+
+    // ── Mobile: filter offcanvas ──────────────────────────────────────────────
+    var _custMobileCanvas = null;
+    $(document).on('click', '#custMobileFilterBtn', function () {
+        if (!_custMobileCanvas) {
+            var el = document.getElementById('custMobileFilterCanvas');
+            if (el) _custMobileCanvas = new bootstrap.Offcanvas(el);
+        }
+        if (_custMobileCanvas) _custMobileCanvas.show();
+    });
+
+    /* ── Clear all filters button ───────────────────────────────────────────
+       Shown on mobile when any filter is active. Checks the Filter object for
+       any active filter key (excludes SearchAllData which is the search box).
+    ─────────────────────────────────────────────────────────────────────── */
+    var _custFilterKeys = ['Tags', 'CustomerTypeUIDs', 'IsActive', 'UpdatedByUIDs', 'BalanceType', 'GroupType', 'GroupCustomerUID'];
+
+    /** @returns {void} */
+    function _syncCustClearBtn() {
+        var hasFilters = _custFilterKeys.some(function (k) { return Filter[k] !== undefined; });
+        if (hasFilters) {
+            $('#custClearFiltersBtn').removeClass('d-none');
+            $('.apex-filter-row').addClass('has-active-filters');
+        } else {
+            $('#custClearFiltersBtn').addClass('d-none');
+            $('.apex-filter-row').removeClass('has-active-filters');
+        }
+    }
+
+    $(document).on('click', '#custClearFiltersBtn', function () {
+        custTagFilter.reset();
+        custTypeFilter.reset();
+        custStatusFilter.reset();
+        if (CustShowUserFilter && typeof custUserFilter !== 'undefined') custUserFilter.reset();
+        if (typeof GrpTypeFilter !== 'undefined') GrpTypeFilter.reset();
+        if (typeof GrpCustomerFilter !== 'undefined') GrpCustomerFilter.reset();
+        _custFilterKeys.forEach(function (k) { delete Filter[k]; });
+        _syncCustClearBtn();
+        PageNo = 1;
+        getCustomersDetails(PageNo, RowLimit, Filter);
+    });
+
+    /* ── Mobile filter sheet ────────────────────────────────────────────────
+       When a filter button is tapped in the offcanvas, the col_filter box is
+       physically moved into a branded bottom sheet that slides up from the
+       bottom. All existing col_filter JS bindings work without change because
+       we operate on the same DOM element. On close the box is restored to its
+       original DOM position (hidden). Desktop is completely unaffected.
+    ─────────────────────────────────────────────────────────────────────── */
+
+    var _mfsSheet     = null;   // current .cust-mobile-filter-sheet element
+    var _mfsBox       = null;   // the trans-col-filterbox we moved into the sheet
+    var _mfsBoxParent = null;   // where to restore the box on close
+    var _mfsTrigger   = null;   // the desktop trigger button (for lazy loaders)
+
+    /**
+     * @param {jQuery} $filterBox - the hidden .trans-col-filterbox element
+     * @param {jQuery} $triggerBtn - the hidden desktop trigger <a> element
+     * @returns {void}
+     */
+    function _custShowFilterSheet($filterBox, $triggerBtn) {
+        if (_mfsSheet) return; // already open
+
+        _mfsBox       = $filterBox;
+        _mfsBoxParent = $filterBox.parent();
+        _mfsTrigger   = $triggerBtn;
+
+        if (_custMobileCanvas) {
+            /* Close offcanvas first; show sheet once it has fully hidden */
+            $('#custMobileFilterCanvas').one('hidden.bs.offcanvas', function () {
+                _custDoShowFilterSheet();
+            });
+            _custMobileCanvas.hide();
+        } else {
+            _custDoShowFilterSheet();
+        }
+    }
+
+    /** @returns {void} */
+    function _custDoShowFilterSheet() {
+        var $filterBox  = _mfsBox;
+        var $triggerBtn = _mfsTrigger;
+
+        /* Trigger the real desktop button — fires lazy loaders + col_filter._toggle()
+           which sets the box to display:flex with inline top/left positioning */
+        $triggerBtn.trigger('click');
+
+        /* Clear the inline position col_filter just wrote; keep display:flex */
+        $filterBox.css({ position: '', top: '', left: '', right: '', display: 'flex' });
+
+        /* Build sheet and backdrop */
+        $('<div id="custFilterBackdrop"></div>').appendTo('body');
+        var $sheet = $('<div class="cust-mobile-filter-sheet"></div>').appendTo('body');
+        _mfsSheet = $sheet;
+
+        /* Move the filter box into the sheet — all jQuery .on() bindings stay */
+        $filterBox.detach().appendTo($sheet);
+
+        /* Point 05: selected/total count indicator (mobile/tablet bottom sheet) */
+        var chkClass = $filterBox.data('chk-class') || $filterBox.attr('data-chk-class') || '';
+        var $selAllWrap = $filterBox.find('.catg-select-all-wrap');
+        if ($selAllWrap.length && !$selAllWrap.find('.tcf-selected-count').length) {
+            $selAllWrap.append('<span class="tcf-selected-count" aria-live="polite"></span>');
+        }
+        function _mfsSyncCount() {
+            var $items = chkClass ? $filterBox.find('.' + chkClass) : $filterBox.find('.catg-list-item input[type="checkbox"]');
+            var total = $items.length;
+            var checked = $items.filter(':checked').length;
+            $filterBox.find('.tcf-selected-count').text(checked + '/' + total + ' selected');
+        }
+        _mfsSyncCount();
+        $filterBox.off('change.mfscount click.mfscount').on('change.mfscount click.mfscount', function () {
+            setTimeout(_mfsSyncCount, 0);
+        });
+
+        /* Direct search handler — delegated input event on col_filter's _$box may not
+           fire reliably after the box is physically moved to a new DOM location. */
+        $filterBox.find('.tcf-search-input').off('input.mfsheet').on('input.mfsheet', function () {
+            var q = $(this).val().trim().toLowerCase();
+            $(this).siblings('.catg-search-clear').toggle(q.length > 0);
+            $filterBox.find('.catg-list-item').each(function () {
+                var text = $(this).find('span').text().toLowerCase();
+                $(this).css('display', (q === '' || text.indexOf(q) !== -1) ? '' : 'none');
+            });
+            setTimeout(_mfsSyncCount, 0);
+        });
+
+        /* Prevent col_filter's document outside-click from firing for in-sheet clicks */
+        $sheet.on('click', function (e) {
+            e.stopPropagation();
+            /* Close sheet after col_filter's own Apply/Reset/Close handler runs */
+            if ($(e.target).closest('.tcf-apply-btn, .tcf-reset-btn, .tcf-close-btn').length) {
+                setTimeout(function () { _custCloseFilterSheet(); }, 20);
+            }
+        });
+
+        /* Backdrop tap closes sheet */
+        $('#custFilterBackdrop').on('click', function (e) {
+            e.stopPropagation();
+            $filterBox.hide();  // tell col_filter the box is closed
+            _custCloseFilterSheet();
+        });
+
+        /* ESC closes sheet (col_filter's ESC also fires; both are harmless) */
+        $(document).on('keydown.mfsheet', function (e) {
+            if (e.key === 'Escape') {
+                $filterBox.hide();
+                _custCloseFilterSheet();
+            }
+        });
+    }
+
+    /** @returns {void} */
+    function _custCloseFilterSheet() {
+        $(document).off('keydown.mfsheet');
+        if (_mfsBox) { _mfsBox.find('.tcf-search-input').off('.mfsheet'); }
+        if (_mfsBox && _mfsBoxParent) {
+            _mfsBox.detach().appendTo(_mfsBoxParent).hide();
+        }
+        if (_mfsSheet) { _mfsSheet.remove(); }
+        $('#custFilterBackdrop').remove();
+        _mfsSheet = _mfsBox = _mfsBoxParent = _mfsTrigger = null;
+    }
+
+    $(document).on('click', '#custMobileTagFilter',     function () { _custShowFilterSheet($('#custTagFilterBox'),      $('#custTagFilterBtn')); });
+    $(document).on('click', '#custMobileTypeFilter',    function () { _custShowFilterSheet($('#custTypeFilterBox'),     $('#custTypeFilterBtn')); });
+    $(document).on('click', '#custMobileStatusFilter',  function () { _custShowFilterSheet($('#custStatusFilterBox'),   $('#custStatusFilterBtn')); });
+    $(document).on('click', '#custMobileUserFilter',    function () { _custShowFilterSheet($('#custUserFilterBox'),     $('#custUserFilterBtn')); });
+    $(document).on('click', '#custMobileGrpTypeFilter', function () { _custShowFilterSheet($('#grpTypeFilterBox'),      $('#grpTypeFilterBtn')); });
+    $(document).on('click', '#custMobileGrpCustFilter', function () { _custShowFilterSheet($('#grpCustomerFilterBox'),  $('#grpCustomerFilterBtn')); });
+
+    /* Edit inside the three-dot dropdown applies only to the mobile/tablet
+       layouts; desktop lists keep the standalone edit button. The width is
+       checked when the dropdown opens (not when the page loads) and any
+       injected item is removed again on desktop widths. */
+    $(document).on('show.bs.dropdown', '#CustomersTable .dropdown, #GroupsTable .dropdown', function () {
+        var $menu = $(this).find('.dropdown-menu');
+        if ($(window).width() > 1024) {
+            $menu.children('.cust-mobile-edit-injected').remove();
+            return;
+        }
+        if ($menu.find('.cust-mobile-edit-li').length) return;
+        var $editBtn = $(this).closest('td').find('.cust-edit-btn, .grp-edit-btn').first();
+        if (!$editBtn.length) return;
+        var uid = $editBtn.data('uid');
+        var cls = $editBtn.hasClass('grp-edit-btn') ? 'grp-edit-btn' : 'cust-edit-btn';
+        $('<li class="cust-mobile-edit-li cust-mobile-edit-injected"><button class="dropdown-item ' + cls + '" data-uid="' + uid + '"><i class="ph ph-note-pencil me-2 text-warning"></i>Edit</button></li><li class="cust-mobile-edit-sep cust-mobile-edit-injected"><hr class="dropdown-divider my-1"></li>')
+            .prependTo($menu);
+    });
+
+    /* On mobile, place the MTS tab-switcher row ABOVE the search bar.
+       setTimeout(0) ensures MTS has already injected .mts-wrap (it registers
+       its own $(document).ready after this script). */
+    setTimeout(function () {
+        if ($(window).width() <= 767) {
+            var $mts = $('.mts-wrap');
+            var $fr  = $('.customers-page .apex-filter-row');
+            if ($mts.length && $fr.length) { $mts.insertBefore($fr); }
+        }
+    }, 0);
+
+    /* ------------------------------------------------------------------
+     * Point 16: mobile/tablet sticky bulk action bar (<=1024px)
+     * Uses existing SelectedUIDs / pagecheckbox.js / bulk handlers.
+     * ------------------------------------------------------------------ */
+    (function () {
+        var mqBulk = window.matchMedia ? window.matchMedia('(max-width: 1024px)') : null;
+        function isBulkMobile() { return !!(mqBulk && mqBulk.matches); }
+
+        function getSelectedCount() {
+            if (_inGroupsMode) return $('#GroupsTable tbody .grpCheck:checked').length;
+            if (_custSelectAllMode) return (_custTotalRecords || (Array.isArray(SelectedUIDs) ? SelectedUIDs.length : 0));
+            return (Array.isArray(SelectedUIDs) ? SelectedUIDs.length : 0);
+        }
+
+        function syncBulkBar() {
+            var $bar = $('#custBulkBar');
+            if (!$bar.length) return;
+            var count = getSelectedCount();
+            var show = isBulkMobile() && count > 0;
+            $bar.toggleClass('is-visible', show).attr('aria-hidden', show ? 'false' : 'true');
+            $('body').toggleClass('cust-bulk-bar-open', show);
+            $('#custBulkCount').text(count + ' selected');
+            $('#custBulkScope').text(_inGroupsMode ? 'Groups' : (_custSelectAllMode ? 'All matching customers' : 'Customers'));
+            if (isBulkMobile()) {
+                $('#ActionsDD-Div').addClass('d-none');
+            } else {
+                if (typeof MultipleDeleteOption === 'function') { MultipleDeleteOption(); }
+            }
+        }
+
+        window._custSyncBulkBar = syncBulkBar;
+
+        $(document).on('change click', '.customerCheck, .grpCheck, .customerHeaderCheck, .grpHeaderCheck', function () {
+            setTimeout(syncBulkBar, 0);
+        });
+
+        function observeBody(id) {
+            var el = document.getElementById(id);
+            if (!el || !window.MutationObserver) return;
+            new MutationObserver(function () { setTimeout(syncBulkBar, 0); }).observe(el, { childList: true, subtree: false });
+        }
+        observeBody('CustomersTableBody');
+        observeBody('GroupsTableBody');
+
+        var delOpt = document.getElementById('DeleteOption');
+        if (delOpt && window.MutationObserver) {
+            new MutationObserver(function () { setTimeout(syncBulkBar, 0); }).observe(delOpt, { attributes: true, attributeFilter: ['class'] });
+        }
+
+        $('#custBulkSelectPageBtn').on('click', function (e) {
+            e.preventDefault();
+            if (_inGroupsMode) {
+                var $rows = $('#GroupsTable tbody .grpCheck');
+                var allChecked = $rows.length && $rows.filter(':checked').length === $rows.length;
+                $rows.prop('checked', !allChecked).trigger('change');
+            } else {
+                var $rowsC = $(ModuleTable + ' tbody ' + ModuleRow);
+                var allCheckedC = $rowsC.length && $rowsC.filter(':checked').length === $rowsC.length;
+                if (allCheckedC) {
+                    unSelectTableRecords(ModuleTable, ModuleRow);
+                    $(ModuleHeader).prop('checked', false).prop('indeterminate', false);
+                } else {
+                    selectTableRecords(ModuleTable, ModuleRow);
+                    $(ModuleHeader).prop('checked', true).prop('indeterminate', false);
+                }
+                MultipleDeleteOption();
+                if (typeof _updateBulkCommOptions === 'function') _updateBulkCommOptions();
+            }
+            syncBulkBar();
+        });
+
+        $('#custBulkClearBtn').on('click', function (e) {
+            e.preventDefault();
+            if (_inGroupsMode) {
+                SelectedUIDs = [];
+                $('#GroupsTable tbody .grpCheck').prop('checked', false).closest('tr').removeClass('row-sel');
+                $('.grpHeaderCheck').prop('checked', false).prop('indeterminate', false);
+                MultipleDeleteOption();
+            } else {
+                _custSelectAllMode = false;
+                SelectedUIDs = [];
+                unSelectTableRecords(ModuleTable, ModuleRow);
+                $(ModuleHeader).prop('checked', false);
+                _custClearSelectAll();
+                MultipleDeleteOption();
+                if (typeof _updateBulkCommOptions === 'function') _updateBulkCommOptions();
+            }
+            syncBulkBar();
+        });
+
+        $('#custBulkDeleteBtn').on('click', function (e) {
+            e.preventDefault();
+            if (!getSelectedCount()) return;
+            $('#btnDelete').trigger('click');
+        });
+
+        $('#custBulkExportBtn').on('click', function (e) {
+            e.preventDefault();
+            var $wrap = _inGroupsMode ? $('#custExportBtnGrp') : $('#custExportBtnCust');
+            var $btn = $wrap.find('.r2k-export-btn[data-format="csv"]').first();
+            if (!$btn.length) $btn = $wrap.find('.r2k-export-btn').first();
+            if ($btn.length) {
+                var hadDNone = $wrap.hasClass('d-none');
+                if (hadDNone) {
+                    $wrap.removeClass('d-none');
+                    $wrap[0].style.setProperty('display', 'block', 'important');
+                    $wrap.css({ position: 'fixed', left: '-9999px', bottom: '90px', visibility: 'hidden' });
+                }
+                $btn.trigger('click');
+                if (hadDNone) {
+                    setTimeout(function () {
+                        $wrap.css({ position: '', left: '', bottom: '', visibility: '' });
+                        $wrap[0].style.removeProperty('display');
+                        $wrap.addClass('d-none');
+                    }, 80);
+                }
+                return;
+            }
+            var $toggle = $wrap.find('.dropdown-toggle').first();
+            if ($toggle.length) {
+                var had = $wrap.hasClass('d-none');
+                if (had) { $wrap.removeClass('d-none'); $wrap[0].style.setProperty('display','block','important'); $wrap.css({position:'fixed',left:'-9999px',bottom:'90px',visibility:'hidden'}); }
+                $toggle.trigger('click');
+                if (had) setTimeout(function(){ $wrap.css({position:'',left:'',bottom:'',visibility:''}); $wrap[0].style.removeProperty('display'); $wrap.addClass('d-none'); }, 80);
+            }
+        });
+
+        $(document).on('click', '.grp-view-tab, .cust-tab', function () { setTimeout(syncBulkBar, 60); });
+        if (mqBulk && mqBulk.addEventListener) mqBulk.addEventListener('change', syncBulkBar);
+        else if (mqBulk && mqBulk.addListener) mqBulk.addListener(syncBulkBar);
+        $(window).on('resize', function () { setTimeout(syncBulkBar, 50); });
+        setTimeout(syncBulkBar, 0);
+    })();
+
+    /* ------------------------------------------------------------------
+     * Floating pagination: fixed copy of the active tab's pagination that
+     * appears only while the real in-table pagination is off-screen.
+     * ------------------------------------------------------------------ */
+    (function () {
+        var $float     = $('#custFloatingPagination');
+        if (!$float.length) return;
+
+        var $floatCust = $('#custFloatCustomersPag');
+        var $floatGrp  = $('#custFloatGroupsPag');
+        var $realCust  = $('#CustomersPagination');
+        var $realGrp   = $('#GroupsPagination');
+        var rafId      = null;
+
+        function isGroupsActive() {
+            return $float.hasClass('is-groups');
+        }
+
+        function activeRealEl() {
+            return (isGroupsActive() ? $realGrp : $realCust)[0] || null;
+        }
+
+        function copyBar($real, $copy) {
+            if ($real.hasClass('r2k-pag-hidden') || !$real.find('.r2k-pag-btn').length) {
+                if ($copy.children().length) $copy.empty();
+                return;
+            }
+            var html = $real.html();
+            if ($copy.html() !== html) $copy.html(html);
+        }
+
+        function syncCopies() {
+            copyBar($realCust, $floatCust);
+            copyBar($realGrp, $floatGrp);
+        }
+
+        function updateVisibility() {
+            rafId = null;
+            var real = activeRealEl();
+            var show = false;
+            if (real && !$(real).hasClass('r2k-pag-hidden') && $(real).find('.r2k-pag-btn').length) {
+                var rect = real.getBoundingClientRect();
+                var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+                var vw = window.innerWidth || document.documentElement.clientWidth || 0;
+                var inView = rect.width > 0 && rect.height > 0 &&
+                    rect.bottom > 0 && rect.top < vh &&
+                    rect.right > 0 && rect.left < vw;
+                show = !inView;
+            }
+            $float.toggleClass('is-visible', show)
+                  .attr('aria-hidden', show ? 'false' : 'true');
+        }
+
+        function schedule() {
+            syncCopies();
+            if (rafId !== null && window.cancelAnimationFrame) {
+                window.cancelAnimationFrame(rafId);
+            }
+            if (window.requestAnimationFrame) {
+                rafId = window.requestAnimationFrame(updateVisibility);
+            } else {
+                updateVisibility();
+            }
+        }
+
+        window._custScheduleFloatingPagination = schedule;
+
+        // Floating controls forward clicks to the matching real in-table control
+        $(document).on('click', '#custFloatingPagination .r2k-pag-btn:not(.disabled)', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var page = $(this).attr('data-page') || $(this).attr('data-ci-pagination-page');
+            var $real = isGroupsActive() ? $realGrp : $realCust;
+            var $target = $real.find('.r2k-pag-btn[data-page="' + page + '"]').first();
+            if ($target.length) $target.trigger('click');
+        });
+
+        function observePagination(el) {
+            if (!el || !window.MutationObserver) return;
+            new MutationObserver(function () { schedule(); }).observe(el, {
+                childList: true,
+                subtree: true,
+                characterData: true,
+                attributes: true,
+                attributeFilter: ['class']
+            });
+        }
+        observePagination($realCust[0]);
+        observePagination($realGrp[0]);
+
+        $(window).on('scroll.custFloatPag resize.custFloatPag', function () { schedule(); });
+        $(window).on('load', function () { schedule(); });
+        if (window.ResizeObserver && document.body) {
+            new ResizeObserver(function () { schedule(); }).observe(document.body);
+        }
+        schedule();
+    })();
 
 });
 </script>

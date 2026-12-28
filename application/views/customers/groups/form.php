@@ -202,6 +202,8 @@ $pageHead = $isEdit ? 'Edit Customer Group' : 'Create Customer Group';
 
                 </div>
             </div>
+
+            <?php $this->load->view('common/footer_desc'); ?>
             <?php $this->load->view('common/footer'); ?>
 <script src="<?php echo _assetV('/js/common/gstin_fetch.js'); ?>"></script>
         </div>

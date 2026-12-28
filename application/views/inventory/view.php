@@ -134,7 +134,7 @@ $this->load->view('common/transactions/header'); ?>
                     <button type="button" class="btn btn-sm btn-outline-success" id="invBulkStockInBtn" style="display:none;"><i class="ph ph-plus-circle me-1"></i>Bulk Stock In</button>
                 </div>
 
-                <div class="container-xxl flex-grow-1 container-p-y">
+                <div class="container-xxl flex-grow-1">
 
                     <!-- ── Main Card ──────────────────────────────────────── -->
                     <div class="card apex-main-card">
@@ -171,14 +171,14 @@ $this->load->view('common/transactions/header'); ?>
                                 <thead class="r2k-thead">
                                     <tr>
                                         <th class="<?php echo $showSno ? '' : 'd-none'; ?> table-serialno" style="width:44px">S.No</th>
-                                        <th class="inv-sort-th cursor-pointer user-select-none text-nowrap" data-sort="ItemName" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">Item <i class="ph-arrows-down-up inv-sort-icon ms-1" data-col="ItemName"></i></th>
-                                        <th class="inv-sort-th cursor-pointer user-select-none text-nowrap" data-sort="CategoryName" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">Category <i class="ph-arrows-down-up inv-sort-icon ms-1" data-col="CategoryName"></i></th>
-                                        <th class="inv-sort-th cursor-pointer user-select-none text-nowrap" data-sort="Qty" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">Qty <i class="ph-arrows-down-up inv-sort-icon ms-1" data-col="Qty"></i></th>
+                                        <th class="inv-sort-th cursor-pointer user-select-none text-nowrap" data-sort="ItemName" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">Item <i class="ph ph-arrows-down-up inv-sort-icon ms-1" data-col="ItemName"></i></th>
+                                        <th class="inv-sort-th cursor-pointer user-select-none text-nowrap" data-sort="CategoryName" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">Category <i class="ph ph-arrows-down-up inv-sort-icon ms-1" data-col="CategoryName"></i></th>
+                                        <th class="inv-sort-th cursor-pointer user-select-none text-nowrap" data-sort="Qty" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">Qty <i class="ph ph-arrows-down-up inv-sort-icon ms-1" data-col="Qty"></i></th>
                                         <th class="text-nowrap">Status</th>
-                                        <th class="inv-sort-th cursor-pointer user-select-none text-nowrap" data-sort="PurchasePrice" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">Purchase Price <i class="ph-arrows-down-up inv-sort-icon ms-1" data-col="PurchasePrice"></i></th>
-                                        <th class="inv-sort-th cursor-pointer user-select-none text-nowrap" data-sort="SellingPrice" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">Sale Price <i class="ph-arrows-down-up inv-sort-icon ms-1" data-col="SellingPrice"></i></th>
+                                        <th class="inv-sort-th cursor-pointer user-select-none text-nowrap" data-sort="PurchasePrice" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">Purchase Price <i class="ph ph-arrows-down-up inv-sort-icon ms-1" data-col="PurchasePrice"></i></th>
+                                        <th class="inv-sort-th cursor-pointer user-select-none text-nowrap" data-sort="SellingPrice" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">Sale Price <i class="ph ph-arrows-down-up inv-sort-icon ms-1" data-col="SellingPrice"></i></th>
                                         <th style="white-space:nowrap;">Last Updated</th>
-                                        <th style="width:130px;">Actions</th>
+                                        <th class="text-center" style="width:130px;">Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody id="invTableBody">
@@ -195,6 +195,8 @@ $this->load->view('common/transactions/header'); ?>
 
                 </div>
             </div>
+
+            <?php $this->load->view('common/footer_desc'); ?>
             <?php $this->load->view('common/footer'); ?>
         </div>
 

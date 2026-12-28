@@ -235,7 +235,7 @@
         var $content = $('#bsContent');
         $content.html('<div class="fin-loading"><span class="spinner-border spinner-border-sm"></span>Loading…</div>');
 
-        ajaxLoading(1);
+        ajaxLoading(0);
         $.ajax({
             url      : global_services_url + 'api/reports/getBalanceSheetData',
             type     : 'GET',
@@ -243,7 +243,7 @@
             headers  : { Authorization: 'Bearer ' + JwtToken },
             data     : { orgId: parseInt(JwtData.Org.OrgUID, 10), asof: _asOf },
             success  : function (res) {
-                ajaxLoading(0);
+                ajaxLoading(1);
                 if (!res || res.Error) {
                     $content.html('<div class="fin-loading" style="color:#dc2626;">'
                         + (res && res.Message ? res.Message : 'Server error') + '</div>');
@@ -252,7 +252,7 @@
                 _render(res.rows || []);
             },
             error: function () {
-                ajaxLoading(0);
+                ajaxLoading(1);
                 $content.html('<div class="fin-loading" style="color:#dc2626;">Request failed. Please try again.</div>');
             },
         });

@@ -105,7 +105,7 @@ $this->load->view('common/transactions/header'); ?>
                                         <th style="width:130px;">Source</th>
                                         <th style="width:140px;">Transaction</th>
                                         <th style="width:110px;">Added On</th>
-                                        <th style="width:60px;"></th>
+                                        <th class="text-center" style="width:60px;"></th>
                                     </tr>
                                 </thead>
                                 <tbody id="snTableBody">
@@ -122,6 +122,8 @@ $this->load->view('common/transactions/header'); ?>
                 </div><!-- /container-xxl -->
 
             </div><!-- /content-wrapper -->
+
+            <?php $this->load->view('common/footer_desc'); ?>
             <?php $this->load->view('common/footer'); ?>
         </div><!-- /layout-page -->
     </div><!-- /layout-container -->

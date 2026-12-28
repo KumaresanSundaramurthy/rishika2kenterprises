@@ -191,8 +191,8 @@ $(document).ready(function () {
                 + '</td>'
                 + '<td><div class="d-flex flex-wrap gap-1">' + cfgBadges + '</div></td>'
                 + '<td class="text-center">' + defaultCell + '</td>'
-                + '<td class="text-end">'
-                +   '<div class="d-flex gap-2">'
+                + '<td class="text-center">'
+                +   '<div class="d-flex gap-2 justify-content-center">'
                 +     '<button type="button" class="btn btn-icon text-primary editPrefixBtn" '
                 +       'data-prefix="' + prefixJson + '" title="Edit"><i class="ph ph-note-pencil fs-6"></i></button>'
                 +     deleteBtn

@@ -142,7 +142,7 @@ $this->load->view('common/transactions/header'); ?>
                                             Return Date <i class="ph ph-arrows-down-up ms-1 sort-icon" data-col="Date"></i>
                                         </th>
                                         <th>Last Updated</th>
-                                        <th style="width:110px">Actions</th>
+                                        <th class="text-center" style="width:110px">Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody class="r2k-tbody table-border-bottom-0" id="prTbody">

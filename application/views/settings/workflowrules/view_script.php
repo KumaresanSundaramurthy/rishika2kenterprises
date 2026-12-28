@@ -431,9 +431,9 @@ function wfrRenderRules(rules) {
             '<td><span class="badge bg-label-primary">' + wfrEsc(modLabel) + '</span></td>' +
             '<td><span class="badge bg-label-warning">' + wfrEsc(evtLabel) + '</span></td>' +
             '<td class="text-center">' + (condCount ? '<span class="badge bg-label-secondary">' + condCount + '</span>' : '<span class="text-muted small">—</span>') + '</td>' +
-            '<td>' + wfrActionBadges(r.ActionTypes || '') + '</td>' +
-            '<td>' +
-                '<div class="d-flex gap-1">' +
+            '<td class="text-center">' + wfrActionBadges(r.ActionTypes || '') + '</td>' +
+            '<td class="text-center">' +
+                '<div class="d-flex gap-1 justify-content-center">' +
                     '<button class="btn btn-icon btn-sm text-warning wfr-edit-btn" data-uid="' + r.WorkflowRuleUID + '" title="Edit"><i class="ph ph-note-pencil"></i></button>' +
                     (!r.IsSystem ? '<button class="btn btn-icon btn-sm text-danger wfr-del-btn" data-uid="' + r.WorkflowRuleUID + '" data-name="' + wfrEsc(r.RuleName) + '" title="Delete"><i class="ph ph-trash"></i></button>' : '') +
                 '</div>' +

@@ -17,20 +17,23 @@
  *   bool   $_tbIsEdit          true when editing an existing transaction
  *   bool   $_tbIsDraftEdit     true when editing a Draft-status transaction
  */
-$_tbType      = $_tbTypeValue       ?? 'Regular';
-$_tbId        = $_tbFieldId         ?? 'invoiceType';
-$_tbName      = $_tbFieldName       ?? $_tbId;
-$_tbStrict    = $_tbEditGuardStrict ?? true;
-$_tbDispLabel = $_tbDispatchLabel   ?? 'Dispatch From';
-$_tbOa        = $_tbShowOnAccount    ?? false;
-$_tbOaGuard   = $_tbOnAccountGuard   ?? true;
-$_tbOaSr      = $_tbOaSrStyle        ?? false;
-$_tbVendor    = $_tbVendorMode       ?? false;
-$_tbIsEdit    = $_tbIsEdit           ?? false;
-$_tbIsDraft   = $_tbIsDraftEdit      ?? false;
-$_tbReadonly  = $_tbStrict ? ($_tbIsEdit && !$_tbIsDraft) : $_tbIsEdit;
+$_tbType        = $_tbTypeValue        ?? 'Regular';
+$_tbId          = $_tbFieldId          ?? 'invoiceType';
+$_tbName        = $_tbFieldName        ?? $_tbId;
+$_tbStrict      = $_tbEditGuardStrict  ?? true;
+$_tbDispLabel   = $_tbDispatchLabel    ?? 'Dispatch From';
+$_tbOa          = $_tbShowOnAccount    ?? false;
+$_tbOaGuard     = $_tbOnAccountGuard   ?? true;
+$_tbOaSr        = $_tbOaSrStyle        ?? false;
+$_tbVendor      = $_tbVendorMode       ?? false;
+$_tbIsEdit      = $_tbIsEdit           ?? false;
+$_tbIsDraft     = $_tbIsDraftEdit      ?? false;
+$_tbReadonly    = $_tbStrict ? ($_tbIsEdit && !$_tbIsDraft) : $_tbIsEdit;
+$_tbCC          = !empty($_tbShowCostCenter);
+$_tbCCUID       = (int)($_tbCostCenterUID   ?? 0);
+$_tbCCName      = $_tbCostCenterName  ?? '';
 ?>
-<div class="d-flex align-items-center gap-4 mb-3 pb-2 border-bottom">
+<div class="d-flex align-items-center flex-wrap gap-3 mb-3 pb-2 border-bottom">
     <div class="d-flex align-items-center gap-2">
         <span class="text-muted" style="font-size:var(--r2k-text-78);white-space:nowrap;">Type</span>
         <?php if ($_tbReadonly): ?>
@@ -44,6 +47,17 @@ $_tbReadonly  = $_tbStrict ? ($_tbIsEdit && !$_tbIsDraft) : $_tbIsEdit;
         </select>
         <?php endif; ?>
     </div>
+    <?php if ($_tbCC): ?>
+    <div class="d-flex align-items-center gap-2">
+        <span class="text-muted" style="font-size:var(--r2k-text-78);white-space:nowrap;">Cost Center</span>
+        <select class="form-select form-select-sm border-0 bg-transparent" name="costCenterUID" id="transCostCenter" style="min-width:140px;cursor:pointer;">
+            <option value="">— None —</option>
+            <?php if ($_tbCCUID > 0 && $_tbCCName !== ''): ?>
+            <option value="<?php echo $_tbCCUID; ?>" selected><?php echo htmlspecialchars($_tbCCName); ?></option>
+            <?php endif; ?>
+        </select>
+    </div>
+    <?php endif; ?>
     <?php if (!empty($DispatchAddresses) && $_tbDispLabel): ?>
     <div class="d-flex align-items-center gap-2 dispatch-from-grp" style="max-width:360px;">
         <span class="text-muted" style="font-size:var(--r2k-text-78);white-space:nowrap;"><?php echo htmlspecialchars($_tbDispLabel); ?></span>

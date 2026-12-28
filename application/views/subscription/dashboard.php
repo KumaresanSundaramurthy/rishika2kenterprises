@@ -111,6 +111,8 @@
 
                 </div><!-- /container -->
             </div>
+
+            <?php $this->load->view('common/footer_desc'); ?>
         </div>
     </div>
 </div>

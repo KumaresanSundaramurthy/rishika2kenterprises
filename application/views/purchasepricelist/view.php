@@ -46,6 +46,8 @@
                     </div>
                 </div>
             </div>
+
+            <?php $this->load->view('common/footer_desc'); ?>
             <?php $this->load->view('common/footer'); ?>
         </div>
     </div>

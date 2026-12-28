@@ -275,11 +275,14 @@ $this->load->view('common/transactions/header'); ?>
                     </div>
 
                 </div>
-                <?php $this->load->view('common/footer.php'); ?>
-            </div>
-        </div>
-    </div>
-</div>
+                </div><!-- /content-wrapper -->
+
+            <?php $this->load->view('common/footer_desc'); ?>
+        </div><!-- /layout-page -->
+    </div><!-- /layout-container -->
+</div><!-- /layout-wrapper -->
+
+        <?php $this->load->view('common/footer.php'); ?>
 
 <!-- ── Type Filter Box ───────────────────────────────────────────── -->
 <div id="dbTypeBox" class="card mp-filterbox" style="z-index:9999;display:none;position:fixed;width:240px;">
@@ -334,4 +337,3 @@ var _transListDateFormat = '<?php echo addslashes($JwtData->GenSettings->ListDat
 <script src="/js/core/viewmodal.js"></script>
 
 <?php $this->load->view('common/transactions/print_modals'); ?>
-<?php $this->load->view('common/footer_desc'); ?>

@@ -120,7 +120,7 @@ $this->load->view('common/transactions/header'); ?>
                                         <th>Customer</th>
                                         <th class="col-sortable cursor-pointer user-select-none" data-sort="Date" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order">Valid Until <i class="ph ph-arrows-down-up ms-1 sort-icon" data-col="Date"></i></th>
                                         <th>Last Updated</th>
-                                        <th style="width:50px">Actions</th>
+                                        <th class="text-center" style="width:50px">Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody class="r2k-tbody table-border-bottom-0" id="pfTbody">

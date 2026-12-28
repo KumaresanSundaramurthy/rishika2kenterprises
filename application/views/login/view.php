@@ -17,18 +17,14 @@
         <img id="lrBgImg" class="lr-img-bg" src="" alt="">
         <div class="lr-video-overlay"></div>
 
-        <!-- Home pill ΓÇö top right of brand panel -->
-        <a href="<?php echo $_homeUrl; ?>" class="lr-brand-home" title="Back to homepage">
-            <i class="ph ph-arrow-left"></i>
-            Home
-        </a>
-
         <!-- ΓöÇΓöÇ Branding hero ΓöÇΓöÇ -->
         <div class="lr-brand-hero">
-            <!-- Dark-themed SVG icon for brand panel -->
-            <?php if (!empty($OrgLogo)): ?>
-            <img class="lr-brand-logo" src="<?php echo htmlspecialchars($OrgLogo); ?>" alt="<?php echo getSiteConfiguration()->ShortName; ?>">
-            <?php endif; ?>
+            <!-- Brand row: logo + Home pill anchored together -->
+            <div class="lr-brand-top">
+                <?php if (!empty($OrgLogo)): ?>
+                <img class="lr-brand-logo" src="<?php echo htmlspecialchars($OrgLogo); ?>" alt="<?php echo getSiteConfiguration()->ShortName; ?>">
+                <?php endif; ?>
+            </div>
 
             <!-- Headline + subtitle -->
             <h1 class="lr-brand-headline">Welcome<br>back.</h1>
@@ -213,12 +209,16 @@
                         </a>
                         <?php endif; ?>
                         <h3>Sign in</h3>
+                        <a href="<?php echo $_homeUrl; ?>" class="lr-card-home" title="Back to homepage">
+                            <i class="ph ph-arrow-left"></i><span>Home</span>
+                        </a>
                     </div>
                     <p>Enter your credentials to continue</p>
                 </div>
 
-                <div id="lrStep1Error" class="lr-alerts">
-                    <div class="alert">
+                <div id="lrStep1Error" class="lr-alerts" style="display:none;">
+                    <div class="alert alert-danger">
+                        <button type="button" class="lr-alert-close" aria-label="Dismiss"></button>
                         <span id="lrStep1ErrorMsg"></span>
                         <div id="lrStep1ErrorSub" class="lr-error-sub"></div>
                         <div id="lrResendWrap" class="lr-resend-wrap">
@@ -237,7 +237,7 @@
                     <label for="UserName">Username (or) Email</label>
                     <div class="lr-input-wrap">
                         <input type="text" id="UserName" name="UserName" placeholder="Enter your username"
-                               autocomplete="username" />
+                               autocomplete="off" />
                         <i class="ph ph-user lr-input-icon"></i>
                     </div>
                 </div>
@@ -338,14 +338,17 @@
                         <div class="lr-input-wrap">
                             <input type="password" id="UserPassword" name="UserPassword"
                                    placeholder="Enter your password" autocomplete="current-password" required />
-                            <i class="ph ph-lock-simple lr-input-icon"></i>
                             <button type="button" class="lr-pw-toggle" id="pwToggle" aria-label="Toggle password visibility">
                                 <i class="ph ph-eye-slash" id="pwIcon"></i>
                             </button>
                         </div>
                     </div>
 
-                    <div class="lr-bottom-row lr-bottom-row--end">
+                    <div class="lr-bottom-row lr-bottom-row--spread">
+                        <label class="lr-remember" for="RememberMe">
+                            <input type="checkbox" id="RememberMe" name="RememberMe" value="1" />
+                            <span>Remember me</span>
+                        </label>
                         <a href="<?= site_url('forgot-password') ?>" class="lr-forgot">Forgot password?</a>
                     </div>
 
@@ -372,6 +375,9 @@
                     </a>
                     <?php endif; ?>
                     <h3>Sign in</h3>
+                    <a href="<?php echo $_homeUrl; ?>" class="lr-card-home" title="Back to homepage">
+                        <i class="ph ph-arrow-left"></i><span>Home</span>
+                    </a>
                 </div>
                 <p>Enter your credentials to continue</p>
             </div>
@@ -386,7 +392,7 @@
             <div class="lr-field">
                 <label for="UserName">Username or Email</label>
                 <div class="lr-input-wrap">
-                    <input type="text" id="UserName" name="UserName" placeholder="Enter your username" autocomplete="username" required />
+                    <input type="text" id="UserName" name="UserName" placeholder="Enter your username" autocomplete="off" required />
                     <i class="ph ph-user lr-input-icon"></i>
                 </div>
             </div>
@@ -395,14 +401,17 @@
                 <label for="UserPassword">Password</label>
                 <div class="lr-input-wrap">
                     <input type="password" id="UserPassword" name="UserPassword" placeholder="Enter your password" autocomplete="current-password" required />
-                    <i class="ph ph-lock-simple lr-input-icon"></i>
                     <button type="button" class="lr-pw-toggle" id="pwToggle" aria-label="Toggle password visibility">
                         <i class="ph ph-eye-slash" id="pwIcon"></i>
                     </button>
                 </div>
             </div>
 
-            <div class="lr-bottom-row lr-bottom-row--end">
+            <div class="lr-bottom-row lr-bottom-row--spread">
+                <label class="lr-remember" for="RememberMe">
+                    <input type="checkbox" id="RememberMe" name="RememberMe" value="1" />
+                    <span>Remember me</span>
+                </label>
                 <a href="<?= site_url('forgot-password') ?>" class="lr-forgot">Forgot password?</a>
             </div>
 
@@ -1032,6 +1041,112 @@
     }
 
     // ΓöÇΓöÇ Google account picker ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+    /* ── Alert dismissal is handled globally in js/common/default.js
+     *    (login pages never load bootstrap.js, so data-bs-dismiss alone
+     *    would leave the ✕ buttons dead). */
+
+    /* ── Remember me: on-click suggestion (NO auto-fill on load) ─────────
+     * The cookie is written server-side (Login::doLoginForm) ONLY after a
+     * successful validation. Nothing is auto-applied here. Instead, when the
+     * user clicks/focuses the username field, a browser-style suggestion card
+     * shows the remembered profile. Picking it fills the username and the
+     * decoded password. A sub-action removes the stored profile. */
+    (function () {
+        var _rmKey = <?php echo json_encode((string)(getenv('REMEMBER_KEY') ?: 'R2K-RM-2026-Kx')); ?>;
+
+        function rmReadCookie(name) {
+            var match = document.cookie.match(
+                new RegExp('(?:^|; )' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '=([^;]*)')
+            );
+            return match ? decodeURIComponent(match[1]) : null;
+        }
+
+        /** Mirrors PHP _rememberEncode: base64 -> XOR bytes -> UTF-8 string. */
+        function rmDecode(b64) {
+            try {
+                var bin = atob(b64);
+                var bytes = new Uint8Array(bin.length);
+                for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+                var key = new TextEncoder().encode(_rmKey);
+                for (var j = 0; j < bytes.length; j++) bytes[j] ^= key[j % key.length];
+                return new TextDecoder('utf-8').decode(bytes);
+            } catch (_) { return ''; }
+        }
+
+        var _rmData = null;
+        var raw = rmReadCookie('r2k_remember');
+        if (raw) {
+            try {
+                var parsed = JSON.parse(atob(raw));
+                var u = String((parsed && parsed.u) || '');
+                var p = rmDecode(String((parsed && parsed.p) || ''));
+                if (u || p) _rmData = { u: u, p: p };
+            } catch (_) {}
+        }
+        if (!_rmData) return;
+
+        var $uname = $('#UserName');
+        if (!$uname.length) return;
+
+        var $panel = $(
+            '<div class="lr-suggest" id="lrUserSuggest">' +
+                '<button type="button" class="lr-suggest-item" data-act="fill">' +
+                    '<i class="ph ph-user-circle-dotted"></i>' +
+                    '<span class="lr-suggest-name"></span>' +
+                    '<span class="lr-suggest-hint">Auto-fills password</span>' +
+                '</button>' +
+                '<div class="lr-suggest-sep"></div>' +
+                '<button type="button" class="lr-suggest-item lr-suggest-item--sub" data-act="clear">' +
+                    '<i class="ph ph-eraser"></i>' +
+                    '<span class="lr-suggest-remove">Remove saved profile</span>' +
+                '</button>' +
+            '</div>'
+        );
+        $panel.find('.lr-suggest-name').text(_rmData.u || 'Saved profile');
+        $uname.closest('.lr-field').append($panel);
+
+        function showSuggest() { $panel.addClass('open'); }
+        function hideSuggest() { $panel.removeClass('open'); }
+
+        function applyProfile() {
+            $uname.val(_rmData.u);
+            if ($('#step2UserName').length) $('#step2UserName').val(_rmData.u);
+            $('#UserPassword').val(_rmData.p);
+            $('#RememberMe').prop('checked', true);
+            hideSuggest();
+        }
+
+        /* mousedown inside the panel must not blur the input first */
+        $panel.on('mousedown', function (e) { e.preventDefault(); });
+        $panel.on('click', '.lr-suggest-item', function () {
+            if ($(this).data('act') === 'fill') {
+                applyProfile();
+                return;
+            }
+            document.cookie = 'r2k_remember=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+            _rmData = null;
+            $panel.remove();
+        });
+
+        $uname.on('focus', showSuggest);
+        $(document).on('mousedown', function (e) {
+            if (!$(e.target).closest('#UserName, #lrUserSuggest').length) hideSuggest();
+        });
+
+        /* Enter with the panel open picks the profile before the existing
+         * validation handlers run (capture phase), then continues normally. */
+        if ($uname[0]) {
+            $uname[0].addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') { hideSuggest(); return; }
+                if (e.key === 'Enter' && $panel.hasClass('open') && !_unameHasText()) {
+                    e.preventDefault();
+                    applyProfile();
+                }
+            }, true);
+        }
+        function _unameHasText() { return ($uname.val() || '').trim().length > 0; }
+    }());
+
     (function () {
         /**
          * Reads a document cookie by name.
@@ -1147,6 +1262,10 @@
             labelPass  : 'Password',
             phPass     : 'Enter your password',
             forgot     : 'Forgot password?',
+            remember   : 'Remember me',
+            suggestHint  : 'Auto-fills password',
+            suggestRemove: 'Remove saved profile',
+            home         : 'Home',
             notYou     : 'Not you?',
             divider    : 'or continue with',
             btnContinue: 'Continue',
@@ -1163,6 +1282,10 @@
             labelPass  : 'α«òα«ƒα«╡α»üα«Üα»ìα«Üα»èα«▓α»ì',
             phPass     : 'α«ëα«Öα»ìα«òα«│α»ì α«òα«ƒα«╡α»üα«Üα»ìα«Üα»èα«▓α»ìα«▓α»ê α«ëα«│α»ìα«│α«┐α«ƒα«╡α»üα««α»ì',
             forgot     : 'α«òα«ƒα«╡α»üα«Üα»ìα«Üα»èα«▓α»ì α««α«▒α«¿α»ìα«ñα»üα«╡α«┐α«ƒα»ìα«ƒα«ñα«╛?',
+            remember   : 'என்னை நினைவில் வை',
+            suggestHint  : 'கடவுச்சொல் தானாக நிரம்பும்',
+            suggestRemove: 'சேமித்த சுயவிவரத்தை அகற்று',
+            home         : 'முகப்பு',
             notYou     : 'α«¿α»Çα«Öα»ìα«òα«│α»ì α«çα«▓α»ìα«▓α»êα«»α«╛?',
             divider    : 'α«àα«▓α»ìα«▓α«ñα»ü α«çα«ñα«⌐α»ì α««α»éα«▓α««α»ì α«ñα»èα«ƒα«░α«╡α»üα««α»ì',
             btnContinue: 'α«ñα»èα«ƒα«░α«╡α»üα««α»ì',
@@ -1201,6 +1324,10 @@
         $('label[for="UserName"]').text(s.labelUser);
         $('label[for="UserPassword"]').text(s.labelPass);
         $('.lr-forgot').text(s.forgot);
+        $('label.lr-remember span').text(s.remember);
+        $('.lr-suggest-hint').text(s.suggestHint);
+        $('.lr-suggest-remove').text(s.suggestRemove);
+        $('.lr-card-home span').text(s.home);
         $('.lr-not-you').text(s.notYou);
         $('.lr-social-divider span').text(s.divider);
         $('#UserName').prop('placeholder', s.phUser);

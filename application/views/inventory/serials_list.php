@@ -94,7 +94,7 @@ if (!empty($DataLists)):
     </td>
 
     <!-- Actions -->
-    <td>
+    <td class="text-center">
         <?php if ($canEdit): ?>
         <div class="dropdown">
             <button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">

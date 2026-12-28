@@ -5,6 +5,33 @@ var _custPageCount     = 0;
 var _custReqSeq        = 0;
 
 /**
+ * Disable party hover previews on the Customers list at touch-sized widths.
+ * The profile link remains intact, so tapping a customer's name still opens
+ * the ProfileDetails modal. Restore the normal preview and title on desktop.
+ * @returns {void}
+ */
+function _custSyncPartyHoverPreview() {
+    var isTouchLayout = !!(window.matchMedia &&
+        window.matchMedia('(max-width: 1024px)').matches);
+
+    $('#CustomersTable .cust-profile-link').each(function () {
+        var $link = $(this);
+        var $trigger = $link.find('.chc-trigger');
+        if (isTouchLayout) {
+            $trigger.removeClass('chc-trigger');
+            $link.removeAttr('title');
+        } else {
+            $trigger.addClass('chc-trigger');
+            $link.attr('title', 'View Profile');
+        }
+    });
+
+    if (isTouchLayout) $('.chc-pop').hide();
+}
+
+$(window).on('resize.custPartyHoverPreview', _custSyncPartyHoverPreview);
+
+/**
  * @returns {void}
  */
 function _custUpdateSelectAllBanner() {
@@ -79,6 +106,7 @@ function getCustomersDetails(PageNo, RowLimit, Filter, onDone) {
                 var pagHtml = generateCustomersPagination(response.TotalCount, PageNo, RowLimit);
                 $(ModulePag).html(pagHtml).toggleClass('r2k-pag-hidden', parseInt(response.TotalCount, 10) === 0);
                 $(ModuleTable + ' tbody').html(generateCustomersHtml(response.Data, serialStart));
+                _custSyncPartyHoverPreview();
                 $(ModuleTable + ' tbody .cust-list-img').each(function () {
                     var $img = $(this);
                     $img.on('error', function () {
@@ -90,7 +118,7 @@ function getCustomersDetails(PageNo, RowLimit, Filter, onDone) {
                         $img.next('.avatar-initial').removeClass('d-none');
                     }
                 });
-                $('#custStickyPagination .CustomersPagination').html(pagHtml);
+                if (window._custScheduleFloatingPagination) window._custScheduleFloatingPagination();
                 _custTotalRecords = parseInt(response.TotalCount) || 0;
                 _custPageCount    = $(ModuleTable + ' tbody ' + ModuleRow).length;
                 var cnt = _custTotalRecords;
@@ -194,15 +222,34 @@ function _escHtmlAttr(str) {
  * @param {number} serialStart  Zero-based offset for the S.No column
  * @returns {string}
  */
+function _custHasActiveFiltersOrSearch() {
+    if (!window.matchMedia || !window.matchMedia('(max-width: 1024px)').matches) return false;
+    var hasSearch = $.trim($('#SearchDetails').val() || '').length >= 3;
+    var hasFilters = !$('#custClearFiltersBtn').hasClass('d-none');
+    return !!(hasSearch || hasFilters);
+}
+
 function generateCustomersHtml(data, serialStart) {
     if (!data || data.length === 0) {
         var cols = $(ModuleTable + ' thead tr:first th:visible').length || 6;
+        var filtered = _custHasActiveFiltersOrSearch();
+        var title = filtered ? 'No customers found' : 'No customers yet';
+        var sub = filtered
+            ? 'No matching customers for the current search or filters. Try changing or clearing them.'
+            : 'Add your first customer to start managing sales, contacts and payment history.';
+        var icon = filtered ? 'ph-magnifying-glass' : 'ph-users-three';
+        var actions = filtered
+            ? '<div class="cust-empty-actions">' +
+              '<button type="button" class="btn cust-empty-clear"><i class="ph ph-arrow-counter-clockwise"></i> Clear Filters</button>' +
+              '<a href="javascript:void(0);" class="btn btn-primary px-4" id="btnCreateCustomerEmpty"><i class="ph ph-plus me-1"></i> Add Customer</a>' +
+              '</div>'
+            : '<a href="javascript:void(0);" class="btn btn-primary px-4" id="btnCreateCustomerEmpty"><i class="ph ph-plus me-1"></i> Add Customer</a>';
         return '<tr class="r2k-empty-row"><td colspan="' + cols + '">' +
             '<div class="r2k-list-empty"><div class="r2k-list-empty-inner">' +
-            '<div class="r2k-empty-icon icon-primary"><i class="ph ph-users-three"></i></div>' +
-            '<div class="r2k-empty-title">No customers yet</div>' +
-            '<div class="r2k-empty-sub">Add your first customer to start managing sales, contacts and payment history.</div>' +
-            '<a href="javascript:void(0);" class="btn btn-primary px-4" id="btnCreateCustomerEmpty"><i class="ph ph-plus me-1"></i> Add Customer</a>' +
+            '<div class="r2k-empty-icon icon-primary"><i class="ph ' + icon + '"></i></div>' +
+            '<div class="r2k-empty-title">' + title + '</div>' +
+            '<div class="r2k-empty-sub">' + sub + '</div>' +
+            actions +
             '</div></div></td></tr>';
     }
 
@@ -312,8 +359,15 @@ function generateCustomersHtml(data, serialStart) {
             +     '<div class="avatar avatar-sm me-1">' + avatarHtml + '</div>'
             +     '<div>'
             +       '<a href="javascript:void(0);" class="cust-profile-link r2k-profile-link fw-semibold text-body text-decoration-none" data-uid="' + uid + '" title="View Profile">' + partyHtml + '</a>'
+            +       (list.CompanyName ? '<div class="cust-company-sub">' + _escHtml(list.CompanyName) + '</div>' : '')
+            +       ((list.MobileNumber || list.Area) ? (
+                        '<div class="cust-mobile-contact-row">'
+            +           (list.MobileNumber ? '<span class="cust-mcr-phone"><i class="ph ph-phone cust-mcr-icon"></i>' + _escHtml((list.CountryCode ? list.CountryCode + ' ' : '') + list.MobileNumber) + '</span>' : '')
+            +           (list.Area ? '<span class="cust-mcr-area"><i class="ph ph-map-pin cust-mcr-icon"></i>' + _escHtml(list.Area) + '</span>' : '')
+            +           '</div>'
+                    ) : '')
             +       '<div class="mt-1"><div class="dropdown d-inline-block">'
-            +         '<span class="badge ' + badgeClass + ' cursor-pointer" style="font-size:var(--r2k-text-xs);" data-bs-toggle="dropdown">' + badgeText + ' <i class="ph-caret-down" style="font-size:var(--r2k-text-65);"></i></span>'
+            +         '<span class="badge ' + badgeClass + ' cursor-pointer" style="font-size:var(--r2k-text-xs);" data-bs-toggle="dropdown">' + badgeText + ' <i class="ph ph-caret-down" style="font-size:var(--r2k-text-65);"></i></span>'
             +         '<ul class="dropdown-menu r2k-action-menu"><li><button class="dropdown-item cust-status-toggle" data-uid="' + uid + '" data-newstatus="' + toggleSt + '">' + toggleIcon + '</button></li></ul>'
             +       '</div></div>'
             +     '</div>'
@@ -326,11 +380,13 @@ function generateCustomersHtml(data, serialStart) {
             + '<td>' + custTypeHtml + '</td>'
             + '<td>' + dateHtml + '</td>'
             + '<td>'
-            +   '<div class="d-flex align-items-center justify-content-end gap-1">'
+            +   '<div class="d-flex align-items-center justify-content-center gap-1">'
             +     '<button class="btn btn-icon btn-sm text-warning cust-edit-btn" data-uid="' + uid + '" title="Edit"><i class="ph ph-note-pencil"></i></button>'
             +     '<div class="dropdown">'
-            +       '<button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-dots-three-vertical fs-5"></i></button>'
+            +       '<button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-dots-three-vertical fs-5 cust-dd-icon-desk"></i><i class="ph ph-dots-three fs-5 cust-dd-icon-mobile"></i></button>'
             +       '<ul class="dropdown-menu dropdown-menu-end r2k-action-menu">'
+            +         '<li class="cust-mobile-edit-li"><button class="dropdown-item cust-edit-btn" data-uid="' + uid + '"><i class="ph ph-note-pencil me-2 text-warning"></i>Edit</button></li>'
+            +         '<li class="cust-mobile-edit-sep"><hr class="dropdown-divider my-1"></li>'
             +         '<li><button class="dropdown-item cust-clone-btn" data-uid="' + uid + '"><i class="ph ph-copy me-2 text-secondary"></i>Clone</button></li>'
             +         waItem
             +         emailItem
@@ -402,15 +458,15 @@ function generateGroupsHtml(data, serialStart) {
         /* Outstanding cell */
         var outstandingHtml;
         if (receivable > 0) {
-            outstandingHtml = '<div style="font-size:var(--r2k-text-82);font-weight:600;color:#28a745;">' +
+            outstandingHtml = '<div class="grp-balance-value text-success" style="font-size:var(--r2k-text-82);font-weight:600;color:#28a745;">' +
                               currencySymbol + ' ' + smartDecimal(receivable) + '</div>' +
-                              '<div class="text-muted" style="font-size:var(--r2k-text-70);">Receivable</div>';
+                              '<div class="grp-balance-type" style="font-size:var(--r2k-text-70);">Receivable</div>';
         } else if (payable > 0) {
-            outstandingHtml = '<div style="font-size:var(--r2k-text-82);font-weight:600;color:#dc3545;">' +
+            outstandingHtml = '<div class="grp-balance-value text-danger" style="font-size:var(--r2k-text-82);font-weight:600;color:#dc3545;">' +
                               currencySymbol + ' ' + smartDecimal(payable) + '</div>' +
-                              '<div class="text-muted" style="font-size:var(--r2k-text-70);">Payable</div>';
+                              '<div class="grp-balance-type" style="font-size:var(--r2k-text-70);">Payable</div>';
         } else {
-            outstandingHtml = '<span class="text-muted" style="font-size:var(--r2k-text-md);">Settled</span>';
+            outstandingHtml = '<span class="text-muted grp-balance-settled" style="font-size:var(--r2k-text-md);">Settled</span>';
         }
 
         /* Contact cell */
@@ -428,7 +484,7 @@ function generateGroupsHtml(data, serialStart) {
             '<td><div class="form-check mb-0"><input class="form-check-input table-chkbox grpCheck" type="checkbox" value="' + uid + '"></div></td>' +
             '<td>' +
                 '<div class="fw-semibold">' +
-                    '<button type="button" class="btn btn-link p-0 text-body fw-semibold grp-view-btn" data-uid="' + uid + '" style="text-decoration:none;font-size:inherit;">' + name + '</button>' +
+                    '<button type="button" class="btn btn-link p-0 text-body fw-semibold grp-view-btn" data-uid="' + uid + '" title="View group details" aria-label="View group details: ' + name + '" style="text-decoration:none;font-size:inherit;">' + name + '</button>' +
                 '</div>' +
                 (primary ? '<div class="text-muted" style="font-size:.74rem;"><i class="ph ph-star" style="color:#f59e0b;font-size:var(--r2k-text-sm);"></i> ' + primary + '</div>' : '') +
             '</td>' +
@@ -440,22 +496,21 @@ function generateGroupsHtml(data, serialStart) {
             '<td>' +
                 '<div class="dropdown d-inline-block">' +
                     '<span class="badge ' + (isActive ? 'bg-label-success' : 'bg-label-danger') + ' cursor-pointer" style="font-size:var(--r2k-text-xs);" data-bs-toggle="dropdown">' +
-                        (isActive ? 'Active' : 'Inactive') + ' <i class="ph-caret-down" style="font-size:var(--r2k-text-65);"></i>' +
+                        (isActive ? 'Active' : 'Inactive') + ' <i class="ph ph-caret-down" style="font-size:var(--r2k-text-65);"></i>' +
                     '</span>' +
-                    '<ul class="dropdown-menu shadow-sm" style="min-width:150px;font-size:var(--r2k-text-82);">' +
+                    '<ul class="dropdown-menu r2k-action-menu">' +
                         '<li><button class="dropdown-item grp-status-toggle" data-uid="' + uid + '" data-newstatus="' + (isActive ? 0 : 1) + '">' +
                             (isActive ? '<i class="ph ph-x-circle me-2 text-danger"></i>Mark Inactive' : '<i class="ph ph-check-circle me-2 text-success"></i>Mark Active') +
                         '</button></li>' +
                     '</ul>' +
                 '</div>' +
             '</td>' +
-            '<td>' +
-                '<div class="d-flex align-items-center gap-1">' +
-                    '<button type="button" class="btn btn-icon btn-sm text-info grp-view-btn" data-uid="' + uid + '" title="View Detail"><i class="ph ph-eye"></i></button>' +
+            '<td class="text-center">' +
+                '<div class="d-flex align-items-center justify-content-center gap-1">' +
                     '<button type="button" class="btn btn-icon btn-sm text-warning grp-edit-btn" data-uid="' + uid + '" title="Edit"><i class="ph ph-note-pencil"></i></button>' +
                     '<div class="dropdown">' +
                         '<button type="button" class="btn btn-icon btn-sm text-secondary" data-bs-toggle="dropdown" aria-expanded="false" title="More options"><i class="ph ph-dots-three-vertical"></i></button>' +
-                        '<ul class="dropdown-menu dropdown-menu-end shadow-sm" style="min-width:140px;font-size:var(--r2k-text-82);">' +
+                        '<ul class="dropdown-menu dropdown-menu-end r2k-action-menu">' +
                             '<li><button class="dropdown-item text-danger grp-delete-btn" data-uid="' + uid + '"><i class="ph ph-trash me-2"></i>Delete</button></li>' +
                         '</ul>' +
                     '</div>' +

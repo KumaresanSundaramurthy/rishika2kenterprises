@@ -42,7 +42,7 @@
         + '<td class="text-danger">' + fmt(row.TotalDeductions) + '</td>'
         + '<td class="text-success fw-semibold">' + fmt(row.NetPayable) + '</td>'
         + '<td><span class="badge bg-label-' + badge + '">' + status + '</span></td>'
-        + '<td><div class="d-flex align-items-center gap-1">'
+        + '<td class="text-center"><div class="d-flex align-items-center justify-content-center gap-1">'
         + '<a href="' + global_base_url + 'payslips/view/' + uid + '" class="btn btn-icon btn-sm text-primary" title="View"><i class="ph ph-file"></i></a>'
         + '<a href="' + global_base_url + 'payslips/print/' + uid + '" class="btn btn-icon btn-sm text-secondary" title="Print" target="_blank"><i class="ph ph-printer"></i></a>'
         + '</div></td>'

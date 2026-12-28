@@ -42,7 +42,7 @@
         + '<td>' + _esc(rawDate) + '</td>'
         + '<td>' + dayOfWeek + '</td>'
         + '<td><span class="badge bg-label-' + (isOptional ? 'warning' : 'primary') + '">' + (isOptional ? 'Optional' : 'Mandatory') + '</span></td>'
-        + '<td><div class="d-flex align-items-center gap-1">'
+        + '<td class="text-center"><div class="d-flex align-items-center justify-content-center gap-1">'
         + '<button class="btn btn-icon btn-sm text-primary holiday-edit-btn"'
         + ' data-uid="' + uid + '"'
         + ' data-name="' + _esc(row.HolidayName || '') + '"'

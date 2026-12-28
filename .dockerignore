@@ -3,3 +3,20 @@
 database/
 *.md
 node_modules/
+.env
+.env.*
+!.env.example
+
+# Exclude local mutable data and keep the placeholder files needed by CI3.
+application/uploads/*
+!application/uploads/index.html
+application/cache/*
+!application/cache/index.html
+application/logs/*
+!application/logs/index.html
+application/sessions/*
+!application/sessions/index.html
+assets/temp/*
+assets/exports/*
+uploads/
+assets/uploads/

@@ -81,7 +81,7 @@ function _buildStorageRows(rows, startFrom) {
             + '<td class="r2k-col-date">' + _storageListDate(r.UpdatedOn) + '</td>'
             + '<td class="text-center"><div class="dropdown">'
             +   '<button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown"><i class="ph ph-dots-three-vertical"></i></button>'
-            +   '<div class="dropdown-menu">'
+            +   '<div class="dropdown-menu r2k-action-menu">'
             +     '<a class="dropdown-item editStorage cursor-pointer" data-uid="' + uid + '"'
             +       ' data-name="' + _storageB64(r.Name) + '"'
             +       ' data-shortname="' + _storageB64(r.ShortName) + '"'

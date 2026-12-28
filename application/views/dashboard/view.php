@@ -150,6 +150,34 @@
     background: rgba(255,255,255,.75);
     border-radius: 4px;
 }
+
+/* ── Mobile responsive ───────────────────────────────────── */
+@media (max-width: 575.98px) {
+    /* KPI value + label — tighter on small screens */
+    .kpi-tab .kpi-value,
+    .kpi-info .kpi-value { font-size: 1.05rem; }
+    .kpi-tab .kpi-label,
+    .kpi-info .kpi-label { font-size: .58rem; }
+    .kpi-tab .kpi-sub,
+    .kpi-info .kpi-sub   { font-size: .6rem; }
+    .kpi-tab .kpi-ph-ico,
+    .kpi-purch-ico,
+    .kpi-mpurch-ico      { font-size: 1rem; }
+    /* Pending strip — tighter gap on xs */
+    .pend-strip          { gap: 0.6rem !important; row-gap: 0.4rem !important; }
+    /* Chart taller when it goes full-width */
+    #salesChart          { min-height: 180px; }
+    /* Card headers — allow title to wrap */
+    .card-header .dash-card-title { font-size: var(--r2k-text-82); white-space: normal; }
+}
+@media (max-width: 767.98px) {
+    /* Recent transactions — hide Type column (3rd) on mobile */
+    .dash-recent-tbl th:nth-child(3),
+    .dash-recent-tbl td:nth-child(3) { display: none; }
+    /* Party column — clamp to prevent overflow */
+    .dash-recent-tbl th:nth-child(4),
+    .dash-recent-tbl td:nth-child(4) { max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
 </style>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -169,7 +197,7 @@
                     <div class="row g-3 mb-3">
 
                         <!-- Today's Sales -->
-                        <div class="col-6 col-md-2">
+                        <div class="col-6 col-sm-4 col-md-2">
                             <div class="card h-100 kpi-tab kpi-blue active"
                                  data-metric="sales"
                                  data-color="#0d6efd" data-rgb="13,110,253">
@@ -187,7 +215,7 @@
                         </div>
 
                         <!-- This Month Sales -->
-                        <div class="col-6 col-md-2">
+                        <div class="col-6 col-sm-4 col-md-2">
                             <div class="card h-100 kpi-tab kpi-yellow"
                                  data-metric="monthly"
                                  data-color="#f59e0b" data-rgb="245,158,11">
@@ -207,7 +235,7 @@
                         </div>
 
                         <!-- To Collect (Receivable) -->
-                        <div class="col-6 col-md-2">
+                        <div class="col-6 col-sm-4 col-md-2">
                             <div class="card h-100 kpi-tab kpi-green"
                                  data-metric="receivable"
                                  data-color="#198754" data-rgb="25,135,84">
@@ -225,7 +253,7 @@
                         </div>
 
                         <!-- To Pay (Payable) -->
-                        <div class="col-6 col-md-2">
+                        <div class="col-6 col-sm-4 col-md-2">
                             <div class="card h-100 kpi-tab kpi-red"
                                  data-metric="payable"
                                  data-color="#dc3545" data-rgb="220,53,69">
@@ -243,7 +271,7 @@
                         </div>
 
                         <!-- Today's Purchases (info card — no chart switch) -->
-                        <div class="col-6 col-md-2">
+                        <div class="col-6 col-sm-4 col-md-2">
                             <div class="card h-100 kpi-info">
                                 <div class="card-body py-3">
                                     <div class="d-flex align-items-center justify-content-between mb-2">
@@ -259,7 +287,7 @@
                         </div>
 
                         <!-- This Month Purchases (info card — no chart switch) -->
-                        <div class="col-6 col-md-2">
+                        <div class="col-6 col-sm-4 col-md-2">
                             <div class="card h-100 kpi-info">
                                 <div class="card-body py-3">
                                     <div class="d-flex align-items-center justify-content-between mb-2">

@@ -121,10 +121,6 @@ $this->load->view('common/transactions/header'); ?>
                             <a href="javascript:void(0);" id="quotSelectAllLink" class="ms-2"></a>
                             <a href="javascript:void(0);" id="quotSelectAllClear" class="ms-2 d-none">Clear selection</a>
                         </div>
-                    </div>
-
-                    <!-- ── Main Card ─────────────────────────────────────── -->
-                    <div class="card">
 
                         <!-- Table -->
                         <style>
@@ -153,7 +149,7 @@ $this->load->view('common/transactions/header'); ?>
                                             Valid Until <i class="ph ph-arrows-down-up ms-1 sort-icon" data-col="Date"></i>
                                         </th>
                                         <th>Last Updated</th>
-                                        <th style="width:50px">Actions</th>
+                                        <th class="text-center" style="width:50px">Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody class="r2k-tbody table-border-bottom-0" id="quotTbody"></tbody>

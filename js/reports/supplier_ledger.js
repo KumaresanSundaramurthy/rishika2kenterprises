@@ -180,6 +180,7 @@
         $('#slTableFoot').addClass('d-none');
         $('#slTblFooter').addClass('d-none');
 
+        /* table spinner instead of full-page overlay (project theme) */ ajaxLoading(0);
         $.ajax({
             url     : global_services_url + 'api/reports/getSupplierLedgerData',
             type    : 'GET',
@@ -197,7 +198,7 @@
             error   : function () {
                 $tbody.html('<tr><td colspan="7" class="text-center p-4 text-danger">Network error. Please try again.</td></tr>');
             }
-        });
+        }).always(function () { ajaxLoading(1); });
     }
 
     /**

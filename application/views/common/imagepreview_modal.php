@@ -11,7 +11,7 @@
 <!-- Usage (JS): openPdfPreview(url, name, isBlob)  — included here so it loads with imagepreview_modal everywhere -->
 <div class="modal fade" id="imagePreviewModal" tabindex="-1" aria-hidden="true"
      data-bs-backdrop="false" style="z-index:2000;">
-    <div class="modal-dialog modal-dialog-centered" style="max-width:min(92vw,860px);">
+    <div class="modal-dialog modal-dialog-centered" style="width:100vw;max-width:100vw;margin:0;">
         <div class="modal-content border-0 shadow-lg" style="background:#0f172a;border-radius:14px;overflow:hidden;">
 
             <!-- Header bar -->
@@ -31,7 +31,7 @@
                 <!-- Prev button -->
                 <button id="imgPreviewPrev" onclick="imgGalleryNav(-1)"
                     style="position:absolute;left:10px;top:50%;transform:translateY(-50%);z-index:10;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s;">
-                    <i class="ph-caret-left" style="font-size:1.4rem;"></i>
+                    <i class="ph ph-caret-left" style="font-size:1.4rem;"></i>
                 </button>
 
                 <img id="imagePreviewTarget" src="" alt=""
@@ -40,7 +40,7 @@
                 <!-- Next button -->
                 <button id="imgPreviewNext" onclick="imgGalleryNav(1)"
                     style="position:absolute;right:10px;top:50%;transform:translateY(-50%);z-index:10;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s;">
-                    <i class="ph-caret-right" style="font-size:1.4rem;"></i>
+                    <i class="ph ph-caret-right" style="font-size:1.4rem;"></i>
                 </button>
 
             </div>

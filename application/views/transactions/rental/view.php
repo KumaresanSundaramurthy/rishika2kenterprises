@@ -100,7 +100,7 @@ $this->load->view('common/transactions/header'); ?>
                                         <th style="text-align:right;">Total</th>
                                         <th style="text-align:right;">Paid</th>
                                         <th style="text-align:right;">Balance</th>
-                                        <th style="width:50px;"></th>
+                                        <th class="text-center" style="width:50px;"></th>
                                     </tr>
                                 </thead>
                                 <tbody class="r2k-tbody table-border-bottom-0" id="rntTableBody">

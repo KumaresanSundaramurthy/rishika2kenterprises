@@ -19,7 +19,7 @@ class Accounting extends MY_Controller {
     }
 
     public function index(): void {
-        redirect('dashboard');
+        redirect('accounting/chartofaccounts');
     }
 
     // ── Services calls ────────────────────────────────────────────────────────

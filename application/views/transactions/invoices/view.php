@@ -1095,7 +1095,7 @@ function _buildCnRows(rows, offset) {
         if (isPending) {
             actCell = '<div class="dropdown">'
                 + '<button class="trans-actions-btn" type="button" data-bs-toggle="dropdown"><i class="ph ph-dots-three-vertical fs-5"></i></button>'
-                + '<ul class="dropdown-menu dropdown-menu-end shadow-sm" style="font-size:var(--r2k-text-82);min-width:160px;">'
+                + '<ul class="dropdown-menu dropdown-menu-end shadow-sm r2k-action-menu" style="font-size:var(--r2k-text-82);min-width:160px;">'
                 + '<li><a class="dropdown-item cn-cancel-btn" href="javascript:void(0)" data-uid="' + parseInt(r.CreditNoteUID) + '" data-number="' + esc(r.CreditNoteNumber || '—') + '" data-amount="' + esc(amt) + '"><i class="ph ph-x-circle me-2 text-warning"></i>Cancel</a></li>'
                 + '<li><a class="dropdown-item cn-delete-btn" href="javascript:void(0)" data-uid="' + parseInt(r.CreditNoteUID) + '" data-number="' + esc(r.CreditNoteNumber || '—') + '" data-amount="' + esc(amt) + '"><i class="ph ph-trash me-2 text-danger"></i>Delete</a></li>'
                 + '</ul></div>';

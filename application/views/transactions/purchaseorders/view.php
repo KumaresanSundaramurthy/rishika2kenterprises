@@ -44,14 +44,14 @@ $this->load->view('common/transactions/header'); ?>
                             <button class="apex-filter-btn" id="poUserFilterBtn">
                                 <i class="ph ph-user"></i>
                                 <span id="poUserFilterLabel">All Users</span>
-                                <i class="ph-caret-down"></i>
+                                <i class="ph ph-caret-down"></i>
                             </button>
                             <?php endif; ?>
 
                             <button class="apex-filter-btn" id="poVendorFilterBtn">
                                 <i class="ph ph-storefront"></i>
                                 <span id="poVendorFilterLabel">All Vendors</span>
-                                <i class="ph-caret-down"></i>
+                                <i class="ph ph-caret-down"></i>
                             </button>
 
                             <?php $this->load->view('common/transactions/date_filter_btn'); ?>
@@ -157,7 +157,7 @@ $this->load->view('common/transactions/header'); ?>
                                         </th>
                                         <th>Expected Date</th>
                                         <th>Last Updated</th>
-                                        <th style="width:50px">Actions</th>
+                                        <th class="text-center" style="width:50px">Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody class="r2k-tbody table-border-bottom-0" id="poTbody">

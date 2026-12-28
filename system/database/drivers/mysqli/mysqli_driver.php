@@ -210,11 +210,14 @@ class CI_DB_mysqli_driver extends CI_DB {
 
 		if ($this->_mysqli->real_connect($hostname, $this->username, $this->password, $this->database, $port, $socket, $client_flags))
 		{
-			// Prior to version 5.7.3, MySQL silently downgrades to an unencrypted connection if SSL setup fails
+			// R2K: skip this legacy (libmysqlclient <= 5.7.3) check on mysqlnd —
+			// mysqlnd never completes a SSL-required connect in plaintext, and
+			// version_compare() misjudges its "mysqlnd 8.x" client_info string.
 			if (
 				($client_flags & MYSQLI_CLIENT_SSL)
+				&& stripos($this->_mysqli->client_info, 'mysqlnd') === FALSE
 				&& version_compare($this->_mysqli->client_info, '5.7.3', '<=')
-				&& empty($this->_mysqli->query("SHOW STATUS LIKE 'ssl_cipher'")->fetch_object()->Value)
+				&& empty($this->_ssl_cipher())
 			)
 			{
 				$this->_mysqli->close();
@@ -227,6 +230,33 @@ class CI_DB_mysqli_driver extends CI_DB {
 		}
 
 		return FALSE;
+	}
+
+	// --------------------------------------------------------------------
+
+	/**
+	 * R2K: active TLS cipher reported by the server; matches both 'Ssl_cipher'
+	 * (MySQL 8.x / TiDB) and 'ssl_cipher' (legacy), null-safe on empty results.
+	 *
+	 * @return	string	Cipher name, or '' when the server reports none.
+	 */
+	protected function _ssl_cipher()
+	{
+		if ( ! is_object($this->_mysqli))
+		{
+			return '';
+		}
+
+		foreach (array('Ssl_cipher', 'ssl_cipher') as $_var)
+		{
+			$_result = $this->_mysqli->query("SHOW STATUS LIKE '".$_var."'");
+			if ($_result && ($_row = $_result->fetch_object()) && !empty($_row->Value))
+			{
+				return $_row->Value;
+			}
+		}
+
+		return '';
 	}
 
 	// --------------------------------------------------------------------

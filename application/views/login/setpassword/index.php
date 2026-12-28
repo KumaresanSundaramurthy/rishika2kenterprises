@@ -49,6 +49,8 @@ $svcUrl   = rtrim(getenv('SERVICES_PUBLIC_URL') ?: getenv('SERVICES_BASE_URL') ?
         .signin-link { text-align: center; margin-top: 20px; font-size: .875rem; color: #64748b; }
         .signin-link a { color: #7c3aed; font-weight: 500; text-decoration: none; }
     </style>
+
+    <link rel="stylesheet" href="/assets/css/global-scrollbar.css?v=<?php echo file_exists(FCPATH . 'assets/css/global-scrollbar.css') ? filemtime(FCPATH . 'assets/css/global-scrollbar.css') : time(); ?>" />
 </head>
 <body>
 <div class="sp-wrapper">

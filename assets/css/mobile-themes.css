@@ -1,0 +1,816 @@
+/* Organization-selected mobile palettes. Desktop styling remains unchanged. */
+html[data-mobile-theme="classic"] {
+    --mobile-accent: #15603A;
+    --mobile-accent-hover: #0F4A2C;
+    --mobile-accent-soft: #E5F4EC;
+    --mobile-accent-rgb: 21, 96, 58;
+    --mobile-page-bg: #EFF5F1;
+    --mobile-surface: #FFFFFF;
+    --mobile-surface-soft: #E6EFE9;
+    --mobile-ink: #0D1F16;
+    --mobile-ink-soft: #264033;
+    --mobile-ink-muted: #556E61;
+    --mobile-line: #D2E2D8;
+    --mobile-line-strong: #B4CBBd;
+}
+
+html[data-mobile-theme="ocean"] {
+    --mobile-accent: #0B6BCB;
+    --mobile-accent-hover: #0854A1;
+    --mobile-accent-soft: #E5F0FF;
+    --mobile-accent-rgb: 11, 107, 203;
+    --mobile-page-bg: #ECF3FB;
+    --mobile-surface: #FFFFFF;
+    --mobile-surface-soft: #E2ECF8;
+    --mobile-ink: #0B192C;
+    --mobile-ink-soft: #243B57;
+    --mobile-ink-muted: #536C8A;
+    --mobile-line: #CCE0F4;
+    --mobile-line-strong: #ADC8E6;
+}
+
+html[data-mobile-theme="violet"] {
+    --mobile-accent: #5B34DA;
+    --mobile-accent-hover: #4724B8;
+    --mobile-accent-soft: #EDE8FF;
+    --mobile-accent-rgb: 91, 52, 218;
+    --mobile-page-bg: #F1EEFB;
+    --mobile-surface: #FFFFFF;
+    --mobile-surface-soft: #E7E2F8;
+    --mobile-ink: #160F2E;
+    --mobile-ink-soft: #362C57;
+    --mobile-ink-muted: #635885;
+    --mobile-line: #D7CFF3;
+    --mobile-line-strong: #BCB0EA;
+}
+
+html[data-mobile-theme="sunset"] {
+    --mobile-accent: #C2410C;
+    --mobile-accent-hover: #9A3412;
+    --mobile-accent-soft: #FFEDD5;
+    --mobile-accent-rgb: 194, 65, 12;
+    --mobile-page-bg: #FBF2EA;
+    --mobile-surface: #FFFFFF;
+    --mobile-surface-soft: #F6E6D9;
+    --mobile-ink: #26120A;
+    --mobile-ink-soft: #522D1E;
+    --mobile-ink-muted: #7D5545;
+    --mobile-line: #ECCFC0;
+    --mobile-line-strong: #DBB29A;
+}
+
+@media (max-width: 767.98px) {
+    html[data-mobile-theme] {
+        /* Re-skin the shared pagination + copyright footer strip with the
+           organization-selected palette on phones. */
+        --r2k-pag-surface: var(--mobile-surface);
+        --r2k-pag-footer-bg: var(--mobile-surface);
+        --r2k-pag-ink: var(--mobile-ink);
+        --r2k-pag-muted: var(--mobile-ink-muted);
+        --r2k-pag-line: var(--mobile-line);
+        --r2k-pag-accent: var(--mobile-accent);
+        --r2k-pag-accent-2: var(--mobile-accent-hover);
+        --r2k-pag-accent-rgb: var(--mobile-accent-rgb);
+        --r2k-pag-accent-soft: var(--mobile-accent-soft);
+        --r2k-pag-shadow: 0 -10px 26px rgba(var(--mobile-accent-rgb), .16);
+
+        --bs-primary: var(--mobile-accent);
+        --bs-primary-rgb: var(--mobile-accent-rgb);
+        --cust-green: var(--mobile-accent);
+        --cust-green-hover: var(--mobile-accent-hover);
+        --cust-sage: var(--mobile-accent);
+        --cust-accent-soft: var(--mobile-accent-soft);
+        --cust-accent-soft-strong: var(--mobile-accent-soft);
+        --cust-accent-line: var(--mobile-line-strong);
+        --cust-accent-rgb: var(--mobile-accent-rgb);
+    }
+
+    html[data-mobile-theme] .customers-page {
+        --cust-bg: var(--mobile-page-bg);
+        --cust-bg-warm: var(--mobile-surface-soft);
+        --cust-ink: var(--mobile-ink);
+        --cust-ink-soft: var(--mobile-ink-soft);
+        --cust-ink-muted: var(--mobile-ink-muted);
+        --cust-line: var(--mobile-line);
+        --cust-line-strong: var(--mobile-line-strong);
+        --cust-white: var(--mobile-surface);
+        --cust-green: var(--mobile-accent);
+        --cust-green-hover: var(--mobile-accent-hover);
+        --cust-sage: var(--mobile-accent);
+        --cust-accent-soft: var(--mobile-accent-soft);
+        --cust-accent-soft-strong: var(--mobile-accent-soft);
+        --cust-accent-line: var(--mobile-line-strong);
+        --cust-accent-rgb: var(--mobile-accent-rgb);
+        --cust-shadow: 0 10px 30px rgba(var(--mobile-accent-rgb), .06);
+    }
+
+    html[data-mobile-theme] .apex-vend-page {
+        --vend-bg: var(--mobile-page-bg);
+        --vend-ink: var(--mobile-ink);
+        --vend-ink-soft: var(--mobile-ink-soft);
+        --vend-ink-muted: var(--mobile-ink-muted);
+        --vend-line: var(--mobile-line);
+        --vend-line-strong: var(--mobile-line-strong);
+        --vend-white: var(--mobile-surface);
+        --vend-green: var(--mobile-accent);
+        --vend-shadow: 0 10px 30px rgba(var(--mobile-accent-rgb), .06);
+    }
+
+    body,
+    .layout-page,
+    .content-wrapper.apex-content {
+        background-color: var(--mobile-page-bg) !important;
+        color: var(--mobile-ink);
+    }
+
+    .apex-page-header,
+    .apex-filter-row,
+    .mts-wrap {
+        background-color: var(--mobile-surface) !important;
+        border-color: var(--mobile-line) !important;
+    }
+
+    .mts-row {
+        background-color: transparent !important;
+    }
+
+    .mts-inner {
+        background-color: var(--mobile-surface-soft) !important;
+        border-color: var(--mobile-line-strong) !important;
+    }
+
+    .mts-caret {
+        color: var(--mobile-accent) !important;
+    }
+
+    .mts-filter-btn {
+        background-color: var(--mobile-accent-soft) !important;
+        border-color: rgba(var(--mobile-accent-rgb), .26) !important;
+        color: var(--mobile-accent) !important;
+    }
+
+    .card,
+    .apex-main-card,
+    .modal-content,
+    .offcanvas {
+        border-color: var(--mobile-line) !important;
+    }
+
+    .card,
+    .modal-content,
+    .offcanvas {
+        background-color: var(--mobile-surface);
+        color: var(--mobile-ink);
+    }
+
+    .form-control,
+    .form-select,
+    .input-group-text {
+        border-color: var(--mobile-line-strong);
+        background-color: var(--mobile-surface);
+        color: var(--mobile-ink);
+    }
+
+    .btn-primary,
+    .btn-primary:hover,
+    .btn-primary:focus-visible,
+    .btn-primary:active {
+        border-color: var(--mobile-accent) !important;
+        background-color: var(--mobile-accent) !important;
+        color: #fff !important;
+    }
+
+    /* The shared mobile tab switcher builds its own CTA, so it does not inherit
+       the page header's .btn-primary styles. Keep it tied to the saved palette. */
+    html[data-mobile-theme] .customers-page .mts-add-btn,
+    html[data-mobile-theme] .customers-page .mts-add-btn:hover,
+    html[data-mobile-theme] .customers-page .mts-add-btn:focus,
+    html[data-mobile-theme] .customers-page .mts-add-btn:focus-visible,
+    html[data-mobile-theme] .customers-page .mts-add-btn:active,
+    html[data-mobile-theme] .apex-vend-page .mts-add-btn,
+    html[data-mobile-theme] .apex-vend-page .mts-add-btn:hover,
+    html[data-mobile-theme] .apex-vend-page .mts-add-btn:focus,
+    html[data-mobile-theme] .apex-vend-page .mts-add-btn:focus-visible,
+    html[data-mobile-theme] .apex-vend-page .mts-add-btn:active {
+        background: var(--mobile-accent) !important;
+        background-color: var(--mobile-accent) !important;
+        border-color: var(--mobile-accent) !important;
+        color: #fff !important;
+    }
+
+    html[data-mobile-theme] .customers-page .mts-add-btn:hover,
+    html[data-mobile-theme] .customers-page .mts-add-btn:active,
+    html[data-mobile-theme] .apex-vend-page .mts-add-btn:hover,
+    html[data-mobile-theme] .apex-vend-page .mts-add-btn:active {
+        background: var(--mobile-accent-hover) !important;
+        background-color: var(--mobile-accent-hover) !important;
+        border-color: var(--mobile-accent-hover) !important;
+    }
+
+    html[data-mobile-theme] .customers-page #btnCreateCustomerHeader,
+    html[data-mobile-theme] .customers-page #btnNewGroup,
+    html[data-mobile-theme] .apex-vend-page #btnCreateVendorHeader,
+    html[data-mobile-theme] .apex-vend-page #btnNewVendorGroup,
+    html[data-mobile-theme] .customers-page #btnCreateCustomerHeader:hover,
+    html[data-mobile-theme] .customers-page #btnNewGroup:hover,
+    html[data-mobile-theme] .apex-vend-page #btnCreateVendorHeader:hover,
+    html[data-mobile-theme] .apex-vend-page #btnNewVendorGroup:hover,
+    html[data-mobile-theme] .customers-page #btnCreateCustomerHeader:focus,
+    html[data-mobile-theme] .customers-page #btnNewGroup:focus,
+    html[data-mobile-theme] .apex-vend-page #btnCreateVendorHeader:focus,
+    html[data-mobile-theme] .apex-vend-page #btnNewVendorGroup:focus,
+    html[data-mobile-theme] .customers-page #btnCreateCustomerHeader:active,
+    html[data-mobile-theme] .customers-page #btnNewGroup:active,
+    html[data-mobile-theme] .apex-vend-page #btnCreateVendorHeader:active,
+    html[data-mobile-theme] .apex-vend-page #btnNewVendorGroup:active {
+        background: var(--mobile-accent) !important;
+        background-color: var(--mobile-accent) !important;
+        border-color: var(--mobile-accent) !important;
+        color: #fff !important;
+    }
+
+    html[data-mobile-theme] .customers-page #btnCreateCustomerHeader:hover,
+    html[data-mobile-theme] .customers-page #btnNewGroup:hover,
+    html[data-mobile-theme] .customers-page #btnCreateCustomerHeader:active,
+    html[data-mobile-theme] .customers-page #btnNewGroup:active,
+    html[data-mobile-theme] .apex-vend-page #btnCreateVendorHeader:hover,
+    html[data-mobile-theme] .apex-vend-page #btnNewVendorGroup:hover,
+    html[data-mobile-theme] .apex-vend-page #btnCreateVendorHeader:active,
+    html[data-mobile-theme] .apex-vend-page #btnNewVendorGroup:active {
+        background: var(--mobile-accent-hover) !important;
+        background-color: var(--mobile-accent-hover) !important;
+        border-color: var(--mobile-accent-hover) !important;
+    }
+
+    /* Vendor mobile cards and the shared tab controls also had legacy green
+       declarations in apex-theme.css; override only their brand accents. */
+    html[data-mobile-theme] .apex-vend-page .r2k-vcard-avatar {
+        border-color: var(--mobile-line-strong) !important;
+        background: linear-gradient(160deg, var(--mobile-accent-soft), var(--mobile-line)) !important;
+        color: var(--mobile-accent) !important;
+    }
+
+    html[data-mobile-theme] .apex-vend-page .mts-count {
+        background: var(--mobile-accent) !important;
+        color: #fff !important;
+    }
+
+    html[data-mobile-theme] .apex-vend-page .mts-inner:active,
+    html[data-mobile-theme] .apex-vend-page .vend-filter-btn-full:hover,
+    html[data-mobile-theme] .apex-vend-page .vend-filter-btn-full:active {
+        border-color: var(--mobile-accent) !important;
+        background-color: var(--mobile-accent-soft) !important;
+    }
+
+    .btn-outline-primary {
+        border-color: var(--mobile-accent) !important;
+        color: var(--mobile-accent) !important;
+    }
+
+    .btn-outline-primary:hover,
+    .btn-outline-primary:active {
+        background-color: var(--mobile-accent) !important;
+        color: #fff !important;
+    }
+
+    .form-check-input:checked {
+        border-color: var(--mobile-accent) !important;
+        background-color: var(--mobile-accent) !important;
+    }
+
+    .nav-pills .nav-link.active,
+    .nav-tabs .nav-link.active {
+        background-color: var(--mobile-accent) !important;
+        border-color: var(--mobile-accent) !important;
+        color: #fff !important;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: var(--mobile-accent) !important;
+        box-shadow: 0 0 0 .2rem rgba(var(--mobile-accent-rgb), .16) !important;
+    }
+
+    .apex-page-icon,
+    .mts-action-btn,
+    .apex-vend-filter-chip.has-active,
+    .cust-mobile-filter-chip.has-active {
+        color: var(--mobile-accent) !important;
+    }
+
+    .apex-vend-page .apex-content .container-xxl,
+    .customers-page .apex-content .container-xxl {
+        background-color: var(--mobile-page-bg) !important;
+    }
+
+    .mobile-theme-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .app-font-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── Global Organization Font Family (applies to both desktop & mobile ERP) ── */
+html[data-app-font="public-sans"] {
+    --bs-font-sans-serif: "Public Sans", "Noto Sans Tamil", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --bs-body-font-family: var(--bs-font-sans-serif);
+}
+
+html[data-app-font="plus-jakarta-sans"] {
+    --bs-font-sans-serif: "Plus Jakarta Sans", "Noto Sans Tamil", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --bs-body-font-family: var(--bs-font-sans-serif);
+}
+
+html[data-app-font="inter"] {
+    --bs-font-sans-serif: "Inter", "Noto Sans Tamil", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --bs-body-font-family: var(--bs-font-sans-serif);
+}
+
+html[data-app-font="dm-sans"] {
+    --bs-font-sans-serif: "DM Sans", "Noto Sans Tamil", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --bs-body-font-family: var(--bs-font-sans-serif);
+}
+
+html[data-app-font="manrope"] {
+    --bs-font-sans-serif: "Manrope", "Noto Sans Tamil", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --bs-body-font-family: var(--bs-font-sans-serif);
+}
+
+html[data-app-font] body {
+    font-family: var(--bs-body-font-family);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+html[data-app-font="plus-jakarta-sans"] body,
+html[data-app-font="inter"] body,
+html[data-app-font="dm-sans"] body,
+html[data-app-font="manrope"] body {
+    font-variant-numeric: tabular-nums;
+}
+
+/* ── Appearance Settings Panel (shared across desktop & mobile) ─────────────── */
+.mobile-appearance-panel {
+    padding: 2px 0 8px;
+}
+
+.app-font-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+.app-font-choice {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 14px;
+    border: 1px solid var(--mobile-line, #e4e6e8);
+    border-radius: 12px;
+    background: var(--mobile-surface, #ffffff);
+    color: var(--mobile-ink, #22303e);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+
+.app-font-choice:hover {
+    border-color: var(--bs-primary, #696cff);
+}
+
+.app-font-choice:active {
+    transform: scale(.99);
+}
+
+.app-font-choice.is-selected {
+    border: 2px solid var(--bs-primary, #696cff);
+    padding: 13px;
+    box-shadow: 0 0 0 3px rgba(var(--bs-primary-rgb, 105, 108, 255), .12);
+}
+
+.app-font-choice-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.app-font-choice-name {
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.app-font-choice-badge {
+    font-size: 0.65rem;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(var(--bs-primary-rgb, 105, 108, 255), .1);
+    color: var(--bs-primary, #696cff);
+    white-space: nowrap;
+}
+
+.app-font-choice-preview {
+    padding: 10px 11px;
+    border-radius: 8px;
+    background: var(--mobile-surface-soft, #f8f9fb);
+    border: 1px solid rgba(0, 0, 0, .05);
+}
+
+.app-font-preview-heading {
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #1e293b;
+}
+
+.app-font-preview-meta {
+    margin-top: 2px;
+    font-size: 0.78rem;
+    color: #64748b;
+    font-variant-numeric: tabular-nums;
+}
+
+.app-font-choice-sub {
+    color: var(--mobile-ink-muted, #64748b);
+    font-size: 0.72rem;
+    line-height: 1.35;
+}
+
+/* Font Size selector + live preview */
+.app-font-size-grid {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 10px;
+}
+
+@media (max-width: 991.98px) {
+    .app-font-size-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+    }
+}
+
+.app-font-size-choice {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 10px 6px;
+    border: 1px solid var(--t-border, var(--mobile-line, #e4e6e8));
+    border-radius: 12px;
+    background: var(--t-surface, var(--mobile-surface, #ffffff));
+    color: var(--t-ink, var(--mobile-ink, #22303e));
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+
+.app-font-size-choice:hover {
+    border-color: var(--t-primary, var(--bs-primary, #696cff));
+}
+
+.app-font-size-choice:active {
+    transform: scale(.98);
+}
+
+.app-font-size-choice:focus-visible {
+    outline: 3px solid rgba(var(--t-primary-rgb, var(--mobile-accent-rgb, 105, 108, 255)), .22);
+    outline-offset: 2px;
+}
+
+.app-font-size-choice.is-selected {
+    border: 2px solid var(--t-primary, var(--bs-primary, #696cff));
+    padding: 9px 5px;
+    box-shadow: 0 0 0 3px rgba(var(--t-primary-rgb, var(--mobile-accent-rgb, 105, 108, 255)), .14);
+}
+
+.app-font-size-sample {
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--t-ink, var(--mobile-ink, #22303e));
+}
+
+.app-font-size-value {
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.app-font-size-label {
+    font-size: 0.63rem;
+    line-height: 1.15;
+    color: var(--t-ink-muted, var(--mobile-ink-muted, #64748b));
+}
+
+.app-font-size-choice.is-selected .app-font-size-label {
+    color: var(--t-primary, var(--bs-primary, #696cff));
+    font-weight: 600;
+}
+
+.app-font-size-preview {
+    --afsp-base: 13px;
+    margin-top: 14px;
+    padding: 14px;
+    border: 1px solid var(--t-border, var(--mobile-line, #e4e6e8));
+    border-radius: 14px;
+    background: var(--t-surface-subtle, var(--mobile-surface-soft, #f7f8fc));
+}
+
+.afsp-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.afsp-kicker {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--t-ink-muted, var(--mobile-ink-muted, #64748b));
+}
+
+.afsp-current {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    background: var(--t-primary-soft, var(--mobile-accent-soft, #eef2ff));
+    color: var(--t-primary, var(--bs-primary, #696cff));
+}
+
+.afsp-sheet {
+    padding: calc(var(--afsp-base) * 1.15);
+    border: 1px solid var(--t-border, var(--mobile-line, #e4e6e8));
+    border-radius: 12px;
+    background: var(--t-surface, var(--mobile-surface, #ffffff));
+}
+
+.afsp-page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: calc(var(--afsp-base) * 0.85);
+}
+
+.afsp-title {
+    font-size: calc(var(--afsp-base) * 1.28);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--t-ink, var(--mobile-ink, #22303e));
+}
+
+.afsp-meta {
+    margin-top: 3px;
+    font-size: calc(var(--afsp-base) * 0.86);
+    color: var(--t-ink-muted, var(--mobile-ink-muted, #64748b));
+}
+
+.afsp-status {
+    align-self: flex-start;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: calc(var(--afsp-base) * 0.78);
+    font-weight: 700;
+    background: rgba(5, 150, 105, 0.12);
+    color: #059669;
+    white-space: nowrap;
+}
+
+.afsp-table {
+    overflow: hidden;
+    border: 1px solid var(--t-border, var(--mobile-line, #e4e6e8));
+    border-radius: 9px;
+}
+
+.afsp-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) 46px minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    padding: calc(var(--afsp-base) * 0.42) calc(var(--afsp-base) * 0.7);
+    border-top: 1px solid var(--t-border, var(--mobile-line, #e4e6e8));
+    font-size: calc(var(--afsp-base) * 0.95);
+    color: var(--t-ink-soft, var(--mobile-ink-soft, #334155));
+    font-variant-numeric: tabular-nums;
+}
+
+.afsp-row span:nth-child(n+2) {
+    text-align: right;
+}
+
+.afsp-row-head {
+    border-top: none;
+    background: var(--t-surface-subtle, var(--mobile-surface-soft, #f7f8fc));
+    font-size: calc(var(--afsp-base) * 0.82);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--t-ink-muted, var(--mobile-ink-muted, #64748b));
+}
+
+.afsp-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: calc(var(--afsp-base) * 1);
+    margin-top: calc(var(--afsp-base) * 1);
+}
+
+.afsp-field {
+    display: flex;
+    flex: 1;
+    min-width: 170px;
+    max-width: 300px;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.afsp-label {
+    font-size: calc(var(--afsp-base) * 0.8);
+    font-weight: 600;
+    color: var(--t-ink-muted, var(--mobile-ink-muted, #64748b));
+}
+
+.afsp-input {
+    padding: calc(var(--afsp-base) * 0.42) calc(var(--afsp-base) * 0.65);
+    border: 1px solid var(--t-border-strong, var(--mobile-line-strong, #cbd5e1));
+    border-radius: 8px;
+    background: var(--t-input-bg, var(--mobile-surface, #ffffff));
+    font-size: calc(var(--afsp-base) * 0.95);
+    color: var(--t-ink, var(--mobile-ink, #22303e));
+}
+
+.afsp-total {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.afsp-total-label {
+    font-size: calc(var(--afsp-base) * 0.82);
+    font-weight: 600;
+    color: var(--t-ink-muted, var(--mobile-ink-muted, #64748b));
+}
+
+.afsp-total-value {
+    font-size: calc(var(--afsp-base) * 1.25);
+    font-weight: 700;
+    color: var(--t-ink, var(--mobile-ink, #22303e));
+    font-variant-numeric: tabular-nums;
+}
+
+.afsp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: calc(var(--afsp-base) * 0.9);
+}
+
+.afsp-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: calc(var(--afsp-base) * 0.38) calc(var(--afsp-base) * 0.85);
+    border-radius: 8px;
+    background: var(--t-primary, var(--bs-primary, #696cff));
+    font-size: calc(var(--afsp-base) * 0.88);
+    font-weight: 600;
+    color: var(--t-btn-ink, #ffffff);
+}
+
+.afsp-btn-ghost {
+    border: 1px solid var(--t-border-strong, var(--mobile-line-strong, #cbd5e1));
+    background: transparent;
+    color: var(--t-ink-soft, var(--mobile-ink-soft, #334155));
+}
+
+.appearance-section-divider {
+    margin: 24px 0;
+    border-top: 1px solid #eceef1;
+}
+
+.mobile-theme-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+@media (max-width: 991.98px) {
+    .mobile-theme-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.mobile-theme-choice {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px;
+    border: 1px solid var(--mobile-line, #e4e6e8);
+    border-radius: 14px;
+    background: var(--mobile-surface, #ffffff);
+    color: var(--mobile-ink, #22303e);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+
+.mobile-theme-choice:active { transform: scale(.985); }
+.mobile-theme-choice:focus-visible {
+    outline: 3px solid rgba(var(--mobile-accent-rgb, 105, 108, 255), .28);
+    outline-offset: 2px;
+}
+.mobile-theme-choice.is-selected {
+    border: 2px solid var(--mobile-accent, #15603A);
+    padding: 9px;
+    box-shadow: 0 0 0 3px rgba(var(--mobile-accent-rgb, 21, 96, 58), .10);
+}
+
+.mobile-theme-preview {
+    position: relative;
+    display: flex;
+    height: 82px;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 9px;
+    padding: 9px;
+    overflow: hidden;
+    border-radius: 9px;
+    background: var(--preview-bg);
+}
+
+.mobile-theme-preview-top {
+    display: block;
+    width: 100%;
+    height: 13px;
+    border-radius: 5px;
+    background: var(--preview-accent);
+}
+
+.mobile-theme-preview-card {
+    display: flex;
+    height: 34px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 5px 7px;
+    border: 1px solid rgba(0, 0, 0, .06);
+    border-radius: 6px;
+    background: #fff;
+}
+
+.mobile-theme-preview-card i {
+    display: block;
+    width: 60%;
+    height: 3px;
+    border-radius: 4px;
+    background: #D9DEE2;
+}
+.mobile-theme-preview-card i:first-child { width: 38%; }
+.mobile-theme-preview-card b {
+    position: absolute;
+    right: 13px;
+    bottom: 17px;
+    width: 20px;
+    height: 8px;
+    border-radius: 5px;
+    background: var(--preview-accent);
+}
+
+.mobile-theme-choice-title {
+    font-size: 0.8125rem;
+    font-weight: 700;
+}
+.mobile-theme-choice-sub {
+    margin-top: 2px;
+    color: var(--mobile-ink-muted, #64748b);
+    font-size: 0.6875rem;
+    line-height: 1.35;
+}
+
+.mobile-appearance-note {
+    margin-top: 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--mobile-surface-soft, #f5f5f9);
+    color: var(--mobile-ink-muted, #64748b);
+    font-size: 0.71875rem;
+    line-height: 1.45;
+}

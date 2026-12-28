@@ -30,7 +30,7 @@
             + 'display:flex;align-items:center;justify-content:center;overflow:hidden;}'
             + '.gpo-logo{width:56px;height:56px;border-radius:50%;object-fit:cover;}'
             + '.gpo-wait-text{'
-            + 'display:none;font-size:13px;font-weight:500;color:#e0e0ff;letter-spacing:.03em;}'
+            + 'display:none;font-size:0.8125rem;font-weight:500;color:#e0e0ff;letter-spacing:.03em;}'
             + '#globalProcOverlay.gpo-wait-only .gpo-wait-text{display:block;}'
             + '.gpo-dots{display:flex;gap:7px;}'
             + '.gpo-dots span{width:7px;height:7px;border-radius:50%;background:#696cff;animation:gpoBounce .9s ease-in-out infinite;}'

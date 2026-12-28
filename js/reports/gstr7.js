@@ -133,7 +133,7 @@
         var from = $('#g7From').val();
         var to   = $('#g7To').val();
 
-        ajaxLoading(1);
+        ajaxLoading(0);
         $('#g7TableBody').html(
             '<tr><td colspan="12" class="rpt-loading-cell">' +
             '<div class="rpt-loading"><span class="spinner-border spinner-border-sm me-2"></span>Loading…</div>' +
@@ -158,7 +158,7 @@
                 $('#g7TableBody').html(
                     '<tr><td colspan="12" class="text-center text-danger py-4">Request failed. Please try again.</td></tr>');
             }
-        }).always(function () { ajaxLoading(0); });
+        }).always(function () { ajaxLoading(1); });
     }
 
     /** @returns {void} */

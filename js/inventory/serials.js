@@ -157,7 +157,7 @@
                 + '<td>' + sourceCell + '</td>'
                 + '<td>' + txCell + '</td>'
                 + '<td>' + dateCell + '</td>'
-                + '<td>' + actCell + '</td>'
+                + '<td class="text-center">' + actCell + '</td>'
                 + '</tr>';
         });
         return html;

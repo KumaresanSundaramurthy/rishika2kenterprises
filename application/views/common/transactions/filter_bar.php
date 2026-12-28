@@ -55,7 +55,7 @@ $partyLabel = ($partyType === 'vendor') ? 'Vendor' : 'Customer';
                 aria-expanded="false">
             <span class="tfb-label">Status</span>
             <i class="ph ph-x tfb-clear-x d-none" style="font-size:var(--r2k-text-md);margin-left:2px;"></i>
-            <i class="ph-caret-down" style="font-size:var(--r2k-text-sm);"></i>
+            <i class="ph ph-caret-down" style="font-size:var(--r2k-text-sm);"></i>
         </button>
         <ul class="dropdown-menu shadow" style="min-width:160px;font-size:var(--r2k-text-82);">
             <li><a class="dropdown-item tfb-status-item" href="javascript:void(0);" data-val="Pending">
@@ -81,7 +81,7 @@ $partyLabel = ($partyType === 'vendor') ? 'Vendor' : 'Customer';
                 aria-expanded="false">
             <span class="tfb-label">Mode</span>
             <i class="ph ph-x tfb-clear-x d-none" style="font-size:var(--r2k-text-md);margin-left:2px;"></i>
-            <i class="ph-caret-down" style="font-size:var(--r2k-text-sm);"></i>
+            <i class="ph ph-caret-down" style="font-size:var(--r2k-text-sm);"></i>
         </button>
         <ul class="dropdown-menu shadow" style="min-width:160px;font-size:var(--r2k-text-82);">
             <?php foreach ($paymentTypes as $pt): ?>
@@ -106,7 +106,7 @@ $partyLabel = ($partyType === 'vendor') ? 'Vendor' : 'Customer';
             <i class="ph ph-user" style="font-size:var(--r2k-text-md);"></i>
             <span class="tfb-label"><?php echo $partyLabel; ?></span>
             <i class="ph ph-x tfb-clear-x d-none" style="font-size:var(--r2k-text-md);margin-left:2px;"></i>
-            <i class="ph-caret-down" style="font-size:var(--r2k-text-sm);"></i>
+            <i class="ph ph-caret-down" style="font-size:var(--r2k-text-sm);"></i>
         </button>
         <div class="dropdown-menu shadow tfb-party-dropdown p-0" style="min-width:230px;font-size:var(--r2k-text-82);">
             <div class="p-2 border-bottom">
@@ -131,7 +131,7 @@ $partyLabel = ($partyType === 'vendor') ? 'Vendor' : 'Customer';
             <i class="ph ph-user-check" style="font-size:var(--r2k-text-md);"></i>
             <span class="tfb-label">User</span>
             <i class="ph ph-x tfb-clear-x d-none" style="font-size:var(--r2k-text-md);margin-left:2px;"></i>
-            <i class="ph-caret-down" style="font-size:var(--r2k-text-sm);"></i>
+            <i class="ph ph-caret-down" style="font-size:var(--r2k-text-sm);"></i>
         </button>
         <ul class="dropdown-menu shadow" style="min-width:180px;font-size:var(--r2k-text-82);max-height:220px;overflow-y:auto;">
             <?php foreach ($orgUsers as $u): ?>

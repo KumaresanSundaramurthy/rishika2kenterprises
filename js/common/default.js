@@ -69,12 +69,25 @@ function inputDelay(callback, ms) {
  */
 function showTabSpinner(tableSelector, paginationSelector) {
     var cols = $(tableSelector + ' thead tr:first th:visible').length || 6;
-    $(tableSelector + ' tbody').html(
-        '<tr><td colspan="' + cols + '" class="text-center py-4">' +
-        '<span class="spinner-border spinner-border-sm text-primary me-2"></span>' +
-        '<span class="text-muted" style="font-size:var(--r2k-text-85);">Loading...</span>' +
-        '</td></tr>'
-    );
+    var isResponsivePartyTable =
+        (document.querySelector('.customers-page') && String(tableSelector).indexOf('CustomersTable') !== -1) ||
+        (document.querySelector('.apex-vend-page') && String(tableSelector).indexOf('VendorsTable') !== -1);
+
+    if (isResponsivePartyTable) {
+        $(tableSelector + ' tbody').html(
+            '<tr class="r2k-loading-row"><td colspan="' + cols + '" class="text-center py-4 r2k-loading-cell">' +
+            '<div class="r2k-loading-inline"><span class="spinner-border spinner-border-sm text-primary me-2"></span>' +
+            '<span class="text-muted" style="font-size:var(--r2k-text-85);">Loading...</span></div>' +
+            '</td></tr>'
+        );
+    } else {
+        $(tableSelector + ' tbody').html(
+            '<tr><td colspan="' + cols + '" class="text-center py-4">' +
+            '<span class="spinner-border spinner-border-sm text-primary me-2"></span>' +
+            '<span class="text-muted" style="font-size:var(--r2k-text-85);">Loading...</span>' +
+            '</td></tr>'
+        );
+    }
     if (paginationSelector) $(paginationSelector).empty();
 }
 
@@ -882,10 +895,24 @@ window._r2kRedirecting = false;
 
 window._gpoUsingManualProgress = false;
 
-jQuery(document).ajaxStart(function () {
-    if (window.AjaxLoading == 1) {
+var _r2kActionRequests = 0;
+
+function _isR2kDataRequest(settings) {
+    return String(settings && settings.type || 'GET').toUpperCase() === 'GET';
+}
+
+// Data requests already render their own table/loading state.  The full-page
+// processing overlay is reserved for actions and uploads.
+jQuery(document).ajaxSend(function (event, jqXHR, settings) {
+    if (_isR2kDataRequest(settings) || settings.global === false) return;
+    _r2kActionRequests++;
+    if (window.AjaxLoading == 1 && !window._gpoUsingManualProgress) {
         showUIBlock();
     }
+}).ajaxComplete(function (event, jqXHR, settings) {
+    if (_isR2kDataRequest(settings) || settings.global === false) return;
+    _r2kActionRequests = Math.max(0, _r2kActionRequests - 1);
+    if (_r2kActionRequests === 0 && !window._r2kRedirecting) hideUIBlock();
 }).ajaxStop(function () {
     if (!window._r2kRedirecting) hideUIBlock();
 });
@@ -2213,8 +2240,8 @@ $(function () {
     $outer.wrap('<div class="apex-stats-wrap"></div>');
     var $wrap = $outer.parent('.apex-stats-wrap');
 
-    var $openBtn  = $('<button type="button" class="apex-stats-toggle" id="statsOpenToggle"  title="Show stats"><i class="ph-caret-down"></i></button>');
-    var $closeBtn = $('<button type="button" class="apex-stats-toggle" id="statsCloseToggle" title="Hide stats"><i class="ph-caret-up"></i></button>');
+    var $openBtn  = $('<button type="button" class="apex-stats-toggle" id="statsOpenToggle"  title="Show stats"><i class="ph ph-caret-down"></i></button>');
+    var $closeBtn = $('<button type="button" class="apex-stats-toggle" id="statsCloseToggle" title="Hide stats"><i class="ph ph-caret-up"></i></button>');
 
     $('.apex-page-header').append($openBtn);
     $wrap.append($closeBtn);
@@ -2375,3 +2402,26 @@ $(document).on('submit', 'form', function () {
         }
     });
 }());
+
+
+/* â”€â”€ Login/auth alert dismissal â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+ * Login-area pages do not load bootstrap.js, so the bootstrap
+ * data-bs-dismiss="alert" behaviour would be dead there. This delegated
+ * handler dismisses any .lr-alert-close alert with a short fade.
+ * The step-1 login error container only hides (its ids are reused by the
+ * login flow JS); plain flash alerts are removed from the DOM. */
+$(function () {
+    $(document).on('click', '.lr-alert-close', function () {
+        var $alert = $(this).closest('.alert');
+        if ($alert.closest('#lrStep1Error').length) {
+            $('#lrStep1Error').fadeOut(140, function () {
+                $('#lrStep1ErrorMsg').text('');
+                $('#lrStep1ErrorSub').text('').hide();
+                $('#lrResendWrap').hide();
+                $('#lrRenewWrap').hide();
+            });
+            return;
+        }
+        $alert.fadeOut(140, function () { $(this).remove(); });
+    });
+});

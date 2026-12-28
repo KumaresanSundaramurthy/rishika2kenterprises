@@ -126,7 +126,7 @@ function _generateInventoryHtml(rows, serialStart) {
         if (dt.ago) updHtml += '<div class="r2k-col-date-ago">' + dt.ago + '</div>';
         if (row.UpdatedByName) updHtml += '<div class="text-muted r2k-col-date-by">by ' + escHtml(row.UpdatedByName) + '</div>';
 
-        var actHtml = '<div class="d-flex align-items-center justify-content-end gap-1">'
+        var actHtml = '<div class="d-flex align-items-center justify-content-center gap-1">'
             + '<button class="btn btn-sm btn-success invStockInBtn px-2 py-1"'
             + ' data-uid="' + (row.ProductUID | 0) + '" data-name="' + escHtml(row.ItemName) + '"'
             + ' data-unit="' + escHtml(row.UnitName || '') + '" data-purchase-price="' + parseFloat(row.PurchasePrice || 0) + '"'
@@ -154,7 +154,7 @@ function _generateInventoryHtml(rows, serialStart) {
             + '<td>' + purchHtml + '</td>'
             + '<td>' + saleHtml + '</td>'
             + '<td>' + updHtml + '</td>'
-            + '<td style="width:130px;text-align:right;">' + actHtml + '</td>'
+            + '<td style="width:130px;text-align:center;">' + actHtml + '</td>'
             + '</tr>';
 
         if (parseInt(row.IsBrandApplicable || 0) === 1) {

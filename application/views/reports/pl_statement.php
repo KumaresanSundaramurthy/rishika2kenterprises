@@ -7,17 +7,17 @@ $_initTo   = $_initTo   ?? $_today;
 $this->load->view('common/transactions/header'); ?>
 
 <style>
-.rpt-stat-card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:12px;transition:box-shadow .15s}
+.rpt-stat-card{background:#fff;border:1px solid #e2e8f0;border-radius:9px;padding:9px 12px;display:flex;align-items:center;gap:10px;transition:box-shadow .15s}
 .rpt-stat-card:hover{box-shadow:0 2px 12px rgba(0,0,0,.07)}
-.rpt-stat-icon{width:40px;height:40px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
-.rpt-stat-icon i{font-size:1.2rem}
+.rpt-stat-icon{width:30px;height:30px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.rpt-stat-icon i{font-size:.95rem}
 .rpt-icon-red{background:#fee2e2}.rpt-icon-red i{color:#dc2626}
 .rpt-icon-green{background:#dcfce7}.rpt-icon-green i{color:#16a34a}
 .rpt-icon-blue{background:#dbeafe}.rpt-icon-blue i{color:#2563eb}
 .rpt-icon-purple{background:#ede9fe}.rpt-icon-purple i{color:#7c3aed}
 .rpt-stat-body{flex:1;min-width:0}
 .rpt-stat-label{font-size:var(--r2k-text-sm);color:#64748b;font-weight:500;text-transform:uppercase;letter-spacing:.03em}
-.rpt-stat-val{font-size:1.05rem;font-weight:700;color:#1e293b;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rpt-stat-val{font-size:1rem;font-weight:700;color:#1e293b;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rpt-date-group{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .rpt-date-label{font-size:var(--r2k-text-75);color:#64748b;font-weight:600;white-space:nowrap}
 .rpt-date-input-wrap{display:flex;align-items:center;gap:4px;background:#fff;border:1.5px solid #e2e8f0;border-radius:7px;padding:0 8px;height:34px;cursor:pointer;transition:border-color .12s}
@@ -159,11 +159,14 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                     </div>
                 </div>
-                <?php $this->load->view('common/footer.php'); ?>
-            </div>
-        </div>
-    </div>
-</div>
+                </div><!-- /content-wrapper -->
+
+            <?php $this->load->view('common/footer_desc'); ?>
+        </div><!-- /layout-page -->
+    </div><!-- /layout-container -->
+</div><!-- /layout-wrapper -->
+
+        <?php $this->load->view('common/footer.php'); ?>
 
 <script>
 var _plToday    = '<?php echo $_today; ?>';
@@ -177,4 +180,3 @@ const genSettings = <?php echo json_encode($JwtData->GenSettings ?? new stdClass
 var _transListDateFormat = '<?php echo addslashes($JwtData->GenSettings->ListDateFormat ?? 'd M Y'); ?>';
 </script>
 <script src="/js/reports/pl_statement.js"></script>
-<?php $this->load->view('common/footer_desc'); ?>

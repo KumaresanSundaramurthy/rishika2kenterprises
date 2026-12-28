@@ -31,8 +31,8 @@
                                         <th class="wfr-col-module">Module</th>
                                         <th class="wfr-col-event">Trigger Event</th>
                                         <th class="wfr-col-count text-center">Conditions</th>
-                                        <th class="wfr-col-actions">Actions</th>
-                                        <th class="wfr-col-manage">Manage</th>
+                                        <th class="wfr-col-actions text-center">Actions</th>
+                                        <th class="wfr-col-manage text-center">Manage</th>
                                     </tr>
                                 </thead>
                                 <tbody id="wfrBody" class="r2k-tbody table-border-bottom-0">
@@ -591,15 +591,15 @@
 .wfr-branded-header[data-theme="purple"]  { background: linear-gradient(135deg,#1a0a28,#2d1a4f); }
 .wfr-branded-header[data-theme="crimson"] { background: linear-gradient(135deg,#280a0a,#4f1a1a); }
 .wfr-branded-header[data-theme="slate"]   { background: linear-gradient(135deg,#2d3748,#4a5568); }
-.wfr-branded-org { font-size: 16px; font-weight: 800; color: #f59e0b; }
+.wfr-branded-org { font-size: 1rem; font-weight: 800; color: #f59e0b; }
 .wfr-branded-org[data-theme="green"]   { color: #4ade80; }
 .wfr-branded-org[data-theme="purple"]  { color: #c084fc; }
 .wfr-branded-org[data-theme="crimson"] { color: #f87171; }
 .wfr-branded-org[data-theme="slate"]   { color: #e2e8f0; }
-.wfr-branded-module { margin: 4px 0 0; font-size: 10px; color: rgba(255,255,255,.5); letter-spacing: 2px; text-transform: uppercase; }
-.wfr-branded-body { padding: 28px; font-size: 13.5px; color: #374151; line-height: 1.8; }
+.wfr-branded-module { margin: 4px 0 0; font-size: 0.625rem; color: rgba(255,255,255,.5); letter-spacing: 2px; text-transform: uppercase; }
+.wfr-branded-body { padding: 28px; font-size: 0.84375rem; color: #374151; line-height: 1.8; }
 .wfr-branded-footer { background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 12px 28px; text-align: center; }
-.wfr-branded-footer-text { margin: 0; font-size: 11px; color: #94a3b8; }
+.wfr-branded-footer-text { margin: 0; font-size: 0.6875rem; color: #94a3b8; }
 
 /* ── Email body preview modal ── */
 .wfr-email-preview { font-size: .9rem; line-height: 1.7; color: var(--bs-body-color); }

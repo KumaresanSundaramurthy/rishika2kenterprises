@@ -91,7 +91,7 @@ function _dcPartyAvatar(name, imagePath) {
     var initials = (name || '?').split(/\s+/).map(function (w) { return w.charAt(0).toUpperCase(); }).slice(0, 2).join('');
     var clrs = ['#696cff','#71dd37','#ff3e1d','#03c3ec','#ffab00','#2b2c40'];
     var bg   = clrs[(name ? name.charCodeAt(0) : 0) % clrs.length];
-    return '<div style="background:' + bg + ';color:#fff;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0;">' + initials + '</div>';
+    return '<div style="background:' + bg + ';color:#fff;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:600;flex-shrink:0;">' + initials + '</div>';
 }
 
 /**
@@ -231,7 +231,7 @@ function _buildDCRows(rows, offset) {
         }
 
         // Actions
-        var actHtml = '<div class="d-flex align-items-center justify-content-end gap-1">';
+        var actHtml = '<div class="d-flex align-items-center justify-content-center gap-1">';
         if (!isTerminal && (isDraft || status === 'Dispatched')) {
             actHtml += '<a class="btn btn-icon btn-sm text-warning" href="' + global_base_url + 'deliverychallan/' + (r.TransUID | 0) + '/edit" title="Edit"><i class="ph ph-note-pencil"></i></a>';
         }

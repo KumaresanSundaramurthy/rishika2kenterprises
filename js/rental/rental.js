@@ -88,7 +88,7 @@ function _buildRntRows(rows, offset) {
         var actHtml = '<div class="dropdown">'
             + '<button type="button" class="btn btn-icon btn-sm dropdown-toggle hide-arrow" data-bs-toggle="dropdown" aria-expanded="false">'
             + '<i class="ph ph-dots-three-vertical fs-5"></i></button>'
-            + '<ul class="dropdown-menu dropdown-menu-end">';
+            + '<ul class="dropdown-menu dropdown-menu-end r2k-action-menu">';
         if (!isClosed) {
             actHtml += '<li><a class="dropdown-item rntRecordPayBtn" href="javascript:void(0);"'
                 + ' data-uid="' + rentalUID + '" data-num="' + rentalNum + '"'
@@ -114,7 +114,7 @@ function _buildRntRows(rows, offset) {
             + '<td class="text-end"><span style="font-size:var(--r2k-text-90);">' + fmt(grandTotal) + '</span></td>'
             + '<td class="text-end"><span style="font-size:var(--r2k-text-90);">' + fmt(totalPaid) + '</span></td>'
             + '<td class="text-end"><span style="font-size:var(--r2k-text-90);color:' + (balance > 0 ? '#d97706' : 'inherit') + ';">' + fmt(balance) + '</span></td>'
-            + '<td>' + actHtml + '</td>'
+            + '<td class="text-center">' + actHtml + '</td>'
             + '</tr>';
     });
     return html;

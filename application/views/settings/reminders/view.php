@@ -35,7 +35,7 @@
                                     <tr>
                                         <th style="width:35%;">Name</th>
                                         <th>Description</th>
-                                        <th style="width:90px;">Actions</th>
+                                        <th class="text-center" style="width:90px;">Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody id="manualBody" class="r2k-tbody table-border-bottom-0">
@@ -71,7 +71,7 @@
                                         <th>Schedule</th>
                                         <th>Subject</th>
                                         <th style="width:110px;">Status</th>
-                                        <th style="width:90px;">Actions</th>
+                                        <th class="text-center" style="width:90px;">Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody id="autoBody" class="r2k-tbody table-border-bottom-0">

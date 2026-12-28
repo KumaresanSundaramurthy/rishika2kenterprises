@@ -38,6 +38,10 @@ var _prTransitions = {
     Draft    : [{ db: 'Approved',  label: 'Approve Return' }],
     Approved : [{ db: 'Cancelled', label: 'Cancel Return'  }],
 };
+var _prTransitionMenuIcons = {
+    Approved  : 'ph ph-check-circle me-2 text-success',
+    Cancelled : 'ph ph-x-circle me-2 text-danger',
+};
 
 /**
  * @param {string} name
@@ -114,21 +118,23 @@ function _buildPrHtml(rows, offset) {
 
         if (transitions.length) {
             statusBadgeHtml = '<div class="dropdown d-inline-block">' +
-                '<button class="trans-status-badge ' + badgeClass + ' dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">' +
-                '<i class="' + badgeIcon + ' me-1"></i>' + _prEsc(status) + '</button>' +
+                '<button class="trans-badge ' + badgeClass + ' dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">' +
+                '<i class="' + badgeIcon + ' me-1" style="font-size:var(--r2k-text-md);"></i>' + _prEsc(status) +
+                '<i class="ph ph-caret-down ms-1"></i></button>' +
                 '<ul class="dropdown-menu r2k-action-menu">';
             $.each(transitions, function (_, t) {
+                var menuIcon = _prTransitionMenuIcons[t.db] || 'ph ph-arrow-right me-2';
                 statusBadgeHtml += '<li><button class="dropdown-item pr-status-update"' +
                     ' data-uid="'    + parseInt(r.TransUID, 10) + '"' +
                     ' data-num="'    + _prEsc(r.UniqueNumber || 'Draft') + '"' +
                     ' data-refund="' + paidAmt + '"' +
                     ' data-status="' + _prEsc(t.db) + '">' +
-                    _prEsc(t.label) + '</button></li>';
+                    '<i class="' + menuIcon + '"></i>' + _prEsc(t.label) + '</button></li>';
             });
             statusBadgeHtml += '</ul></div>';
         } else {
-            statusBadgeHtml = '<span class="trans-status-badge ' + badgeClass + '">' +
-                '<i class="' + badgeIcon + ' me-1"></i>' + _prEsc(status) + '</span>';
+            statusBadgeHtml = '<span class="trans-badge ' + badgeClass + '">' +
+                '<i class="' + badgeIcon + ' me-1" style="font-size:var(--r2k-text-md);"></i>' + _prEsc(status) + '</span>';
         }
 
         var transDateFmt   = r.TransDate  ? formatDateDisplay(r.TransDate)  : '';
@@ -208,7 +214,7 @@ function _buildPrHtml(rows, offset) {
 
         /* Vendor */
         html += '<td><div class="d-flex align-items-center gap-2">';
-        html += '<div class="trans-party-avatar" style="background:var(--r2k-avatar-bg);color:var(--r2k-avatar-fg);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0;">' + _prEsc(initials) + '</div>';
+        html += '<div class="trans-party-avatar" style="background:var(--r2k-avatar-bg);color:var(--r2k-avatar-fg);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:600;flex-shrink:0;">' + _prEsc(initials) + '</div>';
         html += '<div><div class="trans-party-name">' + _prEsc(partyName) + '</div>';
         if (area) { html += '<div style="font-size:var(--r2k-text-70);color:#888;margin-top:1px;"><i class="ph ph-map-pin" style="font-size:var(--r2k-text-sm);"></i> ' + _prEsc(area) + '</div>'; }
         if (mobile) { html += '<div class="trans-party-mobile" style="font-size:var(--r2k-text-sm);color:#666;margin-top:1px;">' + (cc ? _prEsc(cc) + ' ' : '') + _prEsc(mobile) + '</div>'; }
@@ -223,7 +229,7 @@ function _buildPrHtml(rows, offset) {
         html += '<div class="text-muted r2k-col-date-by">by ' + _prEsc(updatedBy) + '</div></td>';
 
         /* Actions */
-        html += '<td style="width:110px"><div class="d-flex align-items-center justify-content-end gap-1">';
+        html += '<td style="width:110px"><div class="d-flex align-items-center justify-content-center gap-1">';
 
         if (showPending && status === 'Approved') {
             html += '<button type="button" class="btn inv-pay-quick-btn prReceivePayment"' +

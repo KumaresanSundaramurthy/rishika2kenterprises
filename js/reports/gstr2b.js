@@ -182,7 +182,7 @@
         var month = $('#g2Month').val();
         var year  = $('#g2Year').val();
 
-        ajaxLoading(1);
+        ajaxLoading(0);
         $('#g2TableBody').html(
             '<tr><td colspan="12" class="rpt-loading-cell">' +
             '<div class="rpt-loading"><span class="spinner-border spinner-border-sm me-2"></span>Loading…</div>' +
@@ -207,7 +207,7 @@
                 $('#g2TableBody').html(
                     '<tr><td colspan="12" class="text-center text-danger py-4">Request failed. Please try again.</td></tr>');
             }
-        }).always(function () { ajaxLoading(0); });
+        }).always(function () { ajaxLoading(1); });
     }
 
     /** @returns {void} */

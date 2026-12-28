@@ -184,6 +184,8 @@ $editPrefixSeg    = $_prefix['seg'];
                 </div>
             </div>
 
+            <?php $this->load->view('common/footer_desc'); ?>
+
             <?php $this->load->view('common/transactions/transprefix'); ?>
             <?php $this->load->view('transactions/modals/vendor_search'); ?>
             <?php $this->load->view('common/modals/vendor_form'); ?>

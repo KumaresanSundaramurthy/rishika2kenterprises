@@ -5,6 +5,7 @@ var _cfg = window._transFormData || {};
 
 // Globals — kept at file scope because other transaction scripts reference them
 const EnableStorage    = !!_cfg.enableStorage;
+const EnableCostCenter = !!_cfg.enableCostCenter;
 var _formModuleUID     = _cfg.moduleUID  || 0;
 var _isEdit            = !!_cfg.isEdit;
 var _isDraftEdit       = !!_cfg.isDraftEdit;
@@ -49,7 +50,12 @@ function _loadTransCostCenters() {
         list.forEach(function (cc) {
             $sel.append(new Option(cc.Name, cc.CostCenterUID));
         });
-        if (cur) $sel.val(cur);
+        if (cur) {
+            $sel.val(cur);
+        } else {
+            var def = list.find(function (cc) { return parseInt(cc.IsDefault || 0, 10) === 1; });
+            if (def) $sel.val(def.CostCenterUID);
+        }
     };
     var _ajax = function () {
         $.ajax({
@@ -332,7 +338,7 @@ $(function () {
 
     _isPopulating = false;
 
-    _loadTransCostCenters();
+    if (EnableCostCenter) _loadTransCostCenters();
 
     var _formId = _cfg.formId || 'invForm';
     var $form   = $('#' + _formId);

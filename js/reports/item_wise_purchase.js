@@ -106,7 +106,7 @@
         $('#iwpTableFoot').addClass('d-none');
         $('#iwpTblFooter').addClass('d-none');
 
-        ajaxLoading(1);
+        ajaxLoading(0);
         $.ajax({
             url     : global_services_url + 'api/reports/getItemWisePurchaseData',
             type    : 'GET',
@@ -123,7 +123,7 @@
             error   : function () {
                 $tbody.html('<tr><td colspan="8" class="text-center p-4 text-danger">Network error. Please try again.</td></tr>');
             }
-        }).always(function () { ajaxLoading(0); });
+        }).always(function () { ajaxLoading(1); });
     }
 
     /**

@@ -199,7 +199,7 @@
 }
 .sov-badge {
     margin-left: auto;
-    font-size: 10px;
+    font-size: 0.625rem;
     font-weight: 600;
     padding: 2px 7px;
     border-radius: 20px;

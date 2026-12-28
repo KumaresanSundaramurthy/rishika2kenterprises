@@ -11,6 +11,7 @@ $this->load->view('common/transactions/header'); ?>
 
                 <?php $this->load->view('common/apex/page_header'); ?>
 
+                <?php if (($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)): ?>
                 <!-- Stats strip -->
                 <div class="apex-stats-strip">
                     <div class="apex-stat-item active" style="--stat-color:#696cff;">
@@ -25,6 +26,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
                     </div>
                 </div>
+                <?php endif; ?>
 
                 <!-- Filter row -->
                 <div class="apex-filter-row">
@@ -54,7 +56,7 @@ $this->load->view('common/transactions/header'); ?>
                                         <th>PL Date</th>
                                         <th>Transporter</th>
                                         <th>Vehicle</th>
-                                        <th style="width:90px"></th>
+                                        <th class="text-center" style="width:90px"></th>
                                     </tr>
                                 </thead>
                                 <tbody class="r2k-tbody table-border-bottom-0" id="plTbody"></tbody>

@@ -57,8 +57,11 @@ class Upstashservice {
                 'Authorization: Bearer ' . $this->token,
                 'Content-Type: application/json',
             ],
-            CURLOPT_TIMEOUT        => 4,
-            CURLOPT_CONNECTTIMEOUT => 2,
+            CURLOPT_TIMEOUT        => 10,
+            CURLOPT_CONNECTTIMEOUT => 5,
+            CURLOPT_DNS_CACHE_TIMEOUT => 300,
+            CURLOPT_TCP_KEEPALIVE  => 1,
+            CURLOPT_NOSIGNAL       => 1,
             CURLOPT_SSL_VERIFYPEER => true,
         ]);
         $body    = curl_exec($ch);
@@ -322,11 +325,13 @@ class Upstashservice {
                 'Authorization: Bearer ' . $this->token,
                 'Content-Type: application/json',
             ],
-            CURLOPT_TIMEOUT        => 3,
-            CURLOPT_CONNECTTIMEOUT => 2,
+            CURLOPT_TIMEOUT        => 10,
+            CURLOPT_CONNECTTIMEOUT => 5,
+            CURLOPT_DNS_CACHE_TIMEOUT => 300,
+            CURLOPT_TCP_KEEPALIVE  => 1,
+            CURLOPT_NOSIGNAL       => 1,
             CURLOPT_SSL_VERIFYPEER => true,
         ]);
-
         $body    = curl_exec($ch);
         $status  = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         $curlErr = curl_error($ch);

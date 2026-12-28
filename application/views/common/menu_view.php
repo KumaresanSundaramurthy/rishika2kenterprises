@@ -63,7 +63,8 @@
             <span class="app-brand-text demo menu-text fw-bolder ms-2"><?php echo strtoupper(getSiteConfiguration()->MenuName); ?></span>
         </a>
         <a href="javascript: void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
-            <i class="ph ph-caret-left align-middle"></i>
+            <i class="ph ph-caret-left align-middle menu-toggle-desktop-icon"></i>
+            <i class="ph ph-x align-middle menu-toggle-mobile-icon"></i>
         </a>
     </div>
 
@@ -98,9 +99,16 @@
 
                 // Use $firstSeg (URL path) for matching; lowercase both sides for reliability.
                 // Stop after the first match so only one main menu item is ever active.
+                // A sub-menu may point to a route slug instead of the module's controller name
+                // (for example, packing-list => packinglists). Match both so its parent opens.
+                $leafRouteKeys = array_values(array_unique(array_filter(array_map(function ($sm) {
+                    $routePath = strtolower(strtok(ltrim($sm->UrlPath ?? $sm->ControllerName ?? '', '/'), '?'));
+                    $controller = strtolower($sm->ControllerName ?? '');
+                    return $routePath !== '' ? $routePath : $controller;
+                }, $leafSubMenus))));
                 $isMenuActive = !$menuActiveFound && ($isDirectLink
                     ? ($firstSeg === strtolower(ltrim($MMVal->DirectUrl ?? '', '/')))
-                    : in_array($firstSeg, array_map('strtolower', array_column($leafSubMenus, 'ControllerName'))));
+                    : in_array($firstSeg, $leafRouteKeys));
                 if ($isMenuActive) $menuActiveFound = true;
                 ?>
 
@@ -201,6 +209,40 @@
                 </a>
             </li>
         </ul>
+    </div>
+
+    <!-- Static profile card — always at the bottom of the sidebar -->
+    <?php
+    $_mpInitials = strtoupper(
+        substr($JwtData->User->FirstName ?? '', 0, 1) .
+        substr($JwtData->User->LastName  ?? '', 0, 1)
+    );
+    $_mpName = htmlspecialchars(trim(($JwtData->User->FirstName ?? '') . ' ' . ($JwtData->User->LastName ?? '')));
+    $_mpRole = htmlspecialchars($JwtData->User->RoleName ?? '');
+    $_mpImg  = !empty($JwtData->User->UserImage) ? htmlspecialchars(avatarUrl($JwtData->User->UserImage), ENT_QUOTES) : '';
+    ?>
+    <div class="menu-profile-card">
+        <div class="menu-profile-left">
+            <?php if ($_mpImg): ?>
+                <img src="<?php echo $_mpImg; ?>" alt="" class="menu-profile-img"
+                     onerror="this.classList.add('d-none');this.nextElementSibling.classList.remove('d-none');">
+                <div class="menu-profile-initials d-none"><?php echo $_mpInitials; ?></div>
+            <?php else: ?>
+                <div class="menu-profile-initials"><?php echo $_mpInitials; ?></div>
+            <?php endif; ?>
+            <div class="menu-profile-info">
+                <div class="menu-profile-name"><?php echo $_mpName; ?></div>
+                <div class="menu-profile-role"><?php echo $_mpRole; ?></div>
+            </div>
+        </div>
+        <div class="menu-profile-actions">
+            <a href="<?= site_url('settings/profile') ?>" class="menu-profile-action" title="My Profile">
+                <i class="ph ph-user-circle"></i>
+            </a>
+            <a href="<?= site_url('logout') ?>" class="menu-profile-action menu-profile-logout" title="Log Out">
+                <i class="ph ph-sign-out"></i>
+            </a>
+        </div>
     </div>
 
 </aside>

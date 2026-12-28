@@ -700,6 +700,10 @@ html[data-app-theme] .mobile-appearance-note {
 html[data-app-theme] .appearance-section-divider {
     border-top-color: var(--t-border);
 }
+html[data-theme-mode="dark"] .afsp-status {
+    background: rgba(52, 211, 153, 0.18);
+    color: #34d399;
+}
 html[data-app-theme] .app-theme-mode-tabs {
     background-color: var(--t-surface-subtle);
     border-color: var(--t-border);

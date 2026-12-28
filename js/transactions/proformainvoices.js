@@ -214,7 +214,7 @@ function _buildPfHtml(rows, offset) {
         html += '<div class="text-muted r2k-col-date-by">by ' + _pfEsc(r.UpdatedBy || '—') + '</div></td>';
 
         /* Actions */
-        html += '<td style="width:50px"><div class="d-flex align-items-center justify-content-end gap-1">';
+        html += '<td style="width:50px"><div class="d-flex align-items-center justify-content-center gap-1">';
         if (!isTerminal) {
             html += '<a class="btn btn-icon btn-sm text-warning" href="/proforma/' + parseInt(r.TransUID, 10) + '/edit" title="Edit"><i class="ph ph-note-pencil"></i></a>';
         }

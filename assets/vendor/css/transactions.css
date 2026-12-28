@@ -185,7 +185,7 @@
     background: #fff;
     border: 1px solid #e0e0e0;
     padding: 6px 10px;
-    font-size: 13px;
+    font-size: 0.8125rem;
     color: #000;
     border-radius: 6px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.15);
@@ -227,7 +227,7 @@
     line-height: 18px;
     border-radius: 3px;
     margin-right: 6px;
-    font-size: 13px;
+    font-size: 0.8125rem;
 }
 
 .tax-summary-section {

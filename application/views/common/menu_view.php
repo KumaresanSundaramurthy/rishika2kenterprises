@@ -99,9 +99,16 @@
 
                 // Use $firstSeg (URL path) for matching; lowercase both sides for reliability.
                 // Stop after the first match so only one main menu item is ever active.
+                // A sub-menu may point to a route slug instead of the module's controller name
+                // (for example, packing-list => packinglists). Match both so its parent opens.
+                $leafRouteKeys = array_values(array_unique(array_filter(array_map(function ($sm) {
+                    $routePath = strtolower(strtok(ltrim($sm->UrlPath ?? $sm->ControllerName ?? '', '/'), '?'));
+                    $controller = strtolower($sm->ControllerName ?? '');
+                    return $routePath !== '' ? $routePath : $controller;
+                }, $leafSubMenus))));
                 $isMenuActive = !$menuActiveFound && ($isDirectLink
                     ? ($firstSeg === strtolower(ltrim($MMVal->DirectUrl ?? '', '/')))
-                    : in_array($firstSeg, array_map('strtolower', array_column($leafSubMenus, 'ControllerName'))));
+                    : in_array($firstSeg, $leafRouteKeys));
                 if ($isMenuActive) $menuActiveFound = true;
                 ?>
 

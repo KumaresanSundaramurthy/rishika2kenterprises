@@ -269,7 +269,7 @@ function _generatePaymentsHtml(rows) {
             // Date / Ref No
             + '<td class="ps-3">'
             + (row.PaymentUniqueNumber
-                ? '<a href="javascript:void(0);" class="trans-doc-number viewPaymentDetail" style="font-size:var(--r2k-text-82);">' + _pmtEsc(row.PaymentUniqueNumber) + '</a>'
+                ? '<a href="javascript:void(0);" class="trans-doc-number viewPaymentDetail">' + _pmtEsc(row.PaymentUniqueNumber) + '</a>'
                 : '<span class="text-muted" style="font-size:var(--r2k-text-md);">—</span>')
             + '<div class="text-muted" style="font-size:var(--r2k-text-xs);">' + pmt.formatted + '</div>'
             + '</td>'
@@ -280,7 +280,7 @@ function _generatePaymentsHtml(rows) {
 
             // Amount
             + '<td>'
-            + '<div class="fw-semibold ' + amtClass + '" style="font-size:var(--r2k-text-88);">' + _pmtEsc(cur) + ' ' + _pmtSmartDec(row.Amount) + '</div>'
+            + '<div class="fw-semibold ' + amtClass + '">' + _pmtEsc(cur) + ' ' + _pmtSmartDec(row.Amount) + '</div>'
             + amtBadge
             + (row.ReferenceNo ? '<div class="text-muted" style="font-size:var(--r2k-text-xs);font-family:monospace;">' + _pmtEsc(row.ReferenceNo) + '</div>' : '')
             + '</td>'
@@ -299,7 +299,7 @@ function _generatePaymentsHtml(rows) {
             + '<div class="d-flex align-items-center gap-2">'
             + _pmtPartyAvatar(row.PartyName || '')
             + '<div>'
-            + '<div style="font-size:var(--r2k-text-82);font-weight:600;">' + _pmtEsc(row.PartyName || '—') + '</div>'
+            + '<div style="font-weight:600;">' + _pmtEsc(row.PartyName || '—') + '</div>'
             + (hasParty ? '<span style="font-size:.62rem;font-weight:600;padding:1px 5px;border-radius:6px;background:' + partyTypeBg + ';color:' + partyTypeClr + ';">' + partyTypeTxt + '</span>' : '')
             + (row.PartyArea ? '<div style="font-size:var(--r2k-text-xs);color:#888;margin-top:1px;"><i class="ph ph-map-pin" style="font-size:var(--r2k-text-70);"></i> ' + _pmtEsc(row.PartyArea) + '</div>' : '')
             + (fullMobile ? '<div style="font-size:var(--r2k-text-xs);color:#666;">' + _pmtEsc(fullMobile) + '</div>' : '')
@@ -313,12 +313,12 @@ function _generatePaymentsHtml(rows) {
 
             // Created By
             + '<td>'
-            + '<div style="font-size:var(--r2k-text-82);font-weight:500;">' + _pmtEsc(row.CreatedByName || '—') + '</div>'
+            + '<div style="font-weight:500;">' + _pmtEsc(row.CreatedByName || '—') + '</div>'
             + (pmt.ago ? '<div style="font-size:var(--r2k-text-xs);color:#4f46e5;font-weight:500;">' + pmt.ago + '</div>' : '')
             + '</td>'
 
             // Actions
-            + '<td class="text-end pe-3">' + actMenu + '</td>'
+            + '<td class="text-center pe-3">' + actMenu + '</td>'
             + '</tr>';
     });
 

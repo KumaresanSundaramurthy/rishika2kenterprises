@@ -380,7 +380,7 @@ function generateCustomersHtml(data, serialStart) {
             + '<td>' + custTypeHtml + '</td>'
             + '<td>' + dateHtml + '</td>'
             + '<td>'
-            +   '<div class="d-flex align-items-center justify-content-end gap-1">'
+            +   '<div class="d-flex align-items-center justify-content-center gap-1">'
             +     '<button class="btn btn-icon btn-sm text-warning cust-edit-btn" data-uid="' + uid + '" title="Edit"><i class="ph ph-note-pencil"></i></button>'
             +     '<div class="dropdown">'
             +       '<button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-dots-three-vertical fs-5 cust-dd-icon-desk"></i><i class="ph ph-dots-three fs-5 cust-dd-icon-mobile"></i></button>'
@@ -505,8 +505,8 @@ function generateGroupsHtml(data, serialStart) {
                     '</ul>' +
                 '</div>' +
             '</td>' +
-            '<td>' +
-                '<div class="d-flex align-items-center gap-1">' +
+            '<td class="text-center">' +
+                '<div class="d-flex align-items-center justify-content-center gap-1">' +
                     '<button type="button" class="btn btn-icon btn-sm text-warning grp-edit-btn" data-uid="' + uid + '" title="Edit"><i class="ph ph-note-pencil"></i></button>' +
                     '<div class="dropdown">' +
                         '<button type="button" class="btn btn-icon btn-sm text-secondary" data-bs-toggle="dropdown" aria-expanded="false" title="More options"><i class="ph ph-dots-three-vertical"></i></button>' +

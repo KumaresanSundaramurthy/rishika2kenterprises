@@ -217,7 +217,7 @@
                                         <th class="cust-bal-sortable cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo 'Balance'; ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></th>
                                         <th><?php echo 'Customer Type'; ?></th>
                                         <th><?php echo 'Last Updated'; ?></th>
-                                        <th class="th-act" style="width:80px"><?php echo 'Actions'; ?></th>
+                                        <th class="th-act text-center" style="width:80px"><?php echo 'Actions'; ?></th>
                                     </tr>
                                 </thead>
                                 <tbody class="r2k-tbody table-border-bottom-0">

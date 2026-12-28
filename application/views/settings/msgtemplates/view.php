@@ -275,11 +275,11 @@
 .mtpv-branded-bg { background: #f1f5f9; padding: 20px 16px; }
 .mtpv-branded-card { max-width: 560px; margin: 0 auto; background: #ffffff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 14px rgba(0,0,0,.08); }
 .mtpv-branded-header { background: linear-gradient(135deg,#0a1628,#1a2d4f); padding: 22px 28px; }
-.mtpv-branded-org { font-size: 16px; font-weight: 800; color: #f59e0b; }
-.mtpv-branded-module { margin: 4px 0 0; font-size: 10px; color: #64748b; letter-spacing: 2px; text-transform: uppercase; }
-.mtpv-branded-body { padding: 28px; font-size: 13.5px; color: #374151; line-height: 1.8; }
+.mtpv-branded-org { font-size: 1rem; font-weight: 800; color: #f59e0b; }
+.mtpv-branded-module { margin: 4px 0 0; font-size: 0.625rem; color: #64748b; letter-spacing: 2px; text-transform: uppercase; }
+.mtpv-branded-body { padding: 28px; font-size: 0.84375rem; color: #374151; line-height: 1.8; }
 .mtpv-branded-footer { background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 12px 28px; text-align: center; }
-.mtpv-branded-footer-text { margin: 0; font-size: 11px; color: #94a3b8; }
+.mtpv-branded-footer-text { margin: 0; font-size: 0.6875rem; color: #94a3b8; }
 
 /* ── Message Template Modal layout ─────────────────────────────────── */
 .msg-tpl-dialog { height: 92vh; max-height: 92vh; margin: 4vh auto; max-width: 1300px; width: 96vw; }

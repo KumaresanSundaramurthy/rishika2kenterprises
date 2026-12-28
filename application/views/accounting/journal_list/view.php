@@ -85,7 +85,7 @@ $this->load->view('common/header'); ?>
                                         <th class="text-end" style="width:130px;">Debit Total</th>
                                         <th class="text-end" style="width:130px;">Credit Total</th>
                                         <th class="text-center" style="width:70px;">Lines</th>
-                                        <th class="th-act" style="width:90px;">Actions</th>
+                                        <th class="th-act text-center" style="width:90px;">Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody class="r2k-tbody table-border-bottom-0" id="jlTableBody"></tbody>
@@ -172,7 +172,7 @@ $this->load->view('common/header'); ?>
                                 <th class="text-end" style="width:160px;"><?php echo 'Debit (Dr)'; ?></th>
                                 <th class="text-end" style="width:160px;"><?php echo 'Credit (Cr)'; ?></th>
                                 <th style="width:200px;"><?php echo 'Particulars'; ?></th>
-                                <th style="width:44px;"></th>
+                                <th class="text-center" style="width:44px;"></th>
                             </tr>
                         </thead>
                         <tbody id="mjLinesBody"></tbody>

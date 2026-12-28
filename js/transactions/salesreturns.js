@@ -213,7 +213,7 @@ function _buildSrHtml(rows, offset) {
 
         /* Customer */
         html += '<td class="inv-party-td"><div class="d-flex align-items-center gap-2">';
-        html += '<div class="trans-party-avatar" style="background:var(--r2k-avatar-bg);color:var(--r2k-avatar-fg);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0;">' + _srEsc(initials) + '</div>';
+        html += '<div class="trans-party-avatar" style="background:var(--r2k-avatar-bg);color:var(--r2k-avatar-fg);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:600;flex-shrink:0;">' + _srEsc(initials) + '</div>';
         html += '<div><div class="trans-party-name">' + _srEsc(partyName) + '</div>';
         if (area)   { html += '<div style="font-size:var(--r2k-text-70);color:#888;margin-top:1px;"><i class="ph ph-map-pin" style="font-size:var(--r2k-text-sm);"></i> ' + _srEsc(area) + '</div>'; }
         if (mobile) { html += '<div class="trans-party-mobile" style="font-size:var(--r2k-text-sm);color:#666;margin-top:1px;">' + (cc ? _srEsc(cc) + ' ' : '') + _srEsc(mobile) + '</div>'; }
@@ -257,7 +257,7 @@ function _buildSrHtml(rows, offset) {
         html += '<div class="text-muted r2k-col-date-by">by ' + _srEsc(updatedBy) + '</div></td>';
 
         /* Actions */
-        html += '<td style="width:110px"><div class="d-flex align-items-center justify-content-end gap-1">';
+        html += '<td style="width:110px"><div class="d-flex align-items-center justify-content-center gap-1">';
 
         if (showPending) {
             html += '<button type="button" class="btn inv-pay-quick-btn srReceivePayment"' +

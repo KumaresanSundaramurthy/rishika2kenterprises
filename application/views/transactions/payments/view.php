@@ -535,8 +535,49 @@ $(function () {
     });
 
     // ── A4 Print ─────────────────────────────────────────────────────────────
+    var _a4Html = null;
+    var _pmtA4BlobUrl = null;
+
+    function _pmtA4ClearPreview() {
+        if (_pmtA4BlobUrl) {
+            URL.revokeObjectURL(_pmtA4BlobUrl);
+            _pmtA4BlobUrl = null;
+        }
+    }
+
+    function _pmtA4SetLoading(show) {
+        if (show) {
+            $('#a4PreviewStage').html(
+                '<div class="d-flex justify-content-center align-items-center" style="height:200px;">' +
+                '<div class="spinner-border text-secondary"></div></div>'
+            );
+        }
+    }
+
+    function _pmtA4ShowPreview() {
+        if (!_a4Html) return;
+        _pmtA4ClearPreview();
+        var html = _a4Html;
+        if (($('input[name="a4PaperSize"]:checked').val() || 'A4') === 'A5') {
+            html = html.replace(/@page\s*\{[^}]*\}/, '@page{size:A5;margin:0;}');
+        }
+        _pmtA4BlobUrl = URL.createObjectURL(new Blob([html], { type: 'text/html; charset=utf-8' }));
+        $('#a4PreviewStage').html(
+            '<iframe id="a4PmtFrame" src="' + _pmtA4BlobUrl + '" ' +
+            'style="width:100%;height:calc(100vh - 170px);border:none;display:block;background:#fff;" ' +
+            'scrolling="yes"></iframe>'
+        );
+    }
+
     $(document).on('click', '.pmtA4Print', function () {
         var paymentUID = $(this).data('payment-uid');
+        _a4Html = null;
+        _a4Header = null;
+        _pmtA4ClearPreview();
+        $('#a4CopyOptions').hide();
+        $('#a4ModalTitle').text('Payment Receipt');
+        $('#a4PrintModal').modal('show');
+        _pmtA4SetLoading(true);
         _pmtLoadPrintData(paymentUID, 'a4', function (resp) {
             if (!resp.PrintHtml) {
                 $('#a4PrintModal').modal('hide');
@@ -544,16 +585,22 @@ $(function () {
                 return;
             }
             _a4Html  = resp.PrintHtml;
-            _a4Title = resp.Payment.UniqueNumber || ('PMT-' + paymentUID);
+            _a4Title = (resp.Payment && resp.Payment.UniqueNumber) || ('PMT-' + paymentUID);
             _a4DownloadUid       = paymentUID;
             _a4DownloadModuleUID = 0;
             $('#a4ModalTitle').text('Payment Receipt — ' + _a4Title);
-            _a4SetLoading(false);
-            _a4ShowPreview();
+            _pmtA4SetLoading(false);
+            _pmtA4ShowPreview();
         });
+    });
+
+    $(document).on('change', '#a4PrintModal input[name="a4PaperSize"]', function () {
+        if (_a4Html) _pmtA4ShowPreview();
+    });
+
+    $('#a4PrintModal').on('hidden.bs.modal', function () {
+        _pmtA4ClearPreview();
         _a4Html = null;
-        $('#a4PrintModal').modal('show');
-        _a4SetLoading(true);
     });
 
     // ── Download PDF ─────────────────────────────────────────────────────────
@@ -575,6 +622,12 @@ $(function () {
             },
             error: function () { showToastNotification('Failed to download PDF.', 'error'); }
         });
+    });
+
+    $('#a4PrintBtn').off('click.pmt').on('click.pmt', function () {
+        if (!_a4Html) return;
+        var $frame = $('#a4PreviewStage iframe:visible').first();
+        if ($frame.length && $frame[0].contentWindow) $frame[0].contentWindow.print();
     });
 
     $('#a4DownloadBtn').off('click.pmt').on('click.pmt', function () {

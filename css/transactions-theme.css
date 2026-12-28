@@ -108,6 +108,11 @@
 }
 .trans-badge[data-bs-toggle="dropdown"] { cursor: pointer; }
 .trans-badge[data-bs-toggle="dropdown"]:hover { filter: brightness(0.92); }
+button.trans-badge { appearance: none; font-family: inherit; }
+.trans-badge.dropdown-toggle { border: 0; outline-offset: 2px; }
+.trans-badge.dropdown-toggle:focus { outline: 2px solid currentColor; box-shadow: none; }
+.trans-badge.dropdown-toggle::after { display: none; }
+.trans-badge.dropdown-toggle .ph-caret-down { font-size: 0.62rem; opacity: 0.75; }
 .trans-badge-Draft     { color:var(--status-draft);     background:var(--status-draft-bg); }
 .trans-badge-Issued    { color:var(--status-issued);    background:var(--status-issued-bg); }
 .trans-badge-Sent      { color:var(--status-sent);      background:var(--status-issued-bg); }
@@ -475,12 +480,12 @@
     align-items: center;
     gap: 3px;
     margin-top: 3px;
-    font-size: 10px;
+    font-size: 0.625rem;
     font-weight: 600;
     color: #4285f4;
     letter-spacing: .01em;
 }
-.pl-row-indicator i { font-size: 11px; line-height: 1; }
+.pl-row-indicator i { font-size: 0.6875rem; line-height: 1; }
 @media (prefers-color-scheme: dark) {
     .pl-active-chip               { background: #1a3a5c; border-color: #4285f4; color: #7ab4ff; }
     .pl-active-chip:hover         { background: #1e4a7a; }

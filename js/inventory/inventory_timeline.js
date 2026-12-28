@@ -141,7 +141,7 @@ function _generateTimelineHtml(rows) {
             + '<td>' + catHtml + '</td>'
             + '<td style="max-width:160px;">' + remarksHtml + '</td>'
             + '<td>' + dateHtml + '</td>'
-            + '<td>' + actHtml + '</td>'
+            + '<td class="text-center">' + actHtml + '</td>'
             + '</tr>';
     });
     return html;

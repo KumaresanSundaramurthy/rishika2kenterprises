@@ -61,7 +61,7 @@
         + '<td class="text-success fw-semibold">' + fmt(row.TotalNetPayable) + '</td>'
         + '<td><span class="badge bg-label-' + badge + '">' + status + '</span></td>'
         + '<td class="text-muted">' + _esc(row.ProcessedByName || '—') + '</td>'
-        + '<td><div class="d-flex align-items-center gap-1">' + actions + '</div></td>'
+        + '<td class="text-center"><div class="d-flex align-items-center justify-content-center gap-1">' + actions + '</div></td>'
         + '</tr>';
     });
     return html;

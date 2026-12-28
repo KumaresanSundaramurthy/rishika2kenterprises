@@ -210,7 +210,7 @@
                                             <th><?php echo 'GSTIN / Company'; ?></th>
                                             <th class="vend-bal-sortable cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Click for ascending order"><?php echo 'Balance'; ?> <i class="ph ph-arrows-down-up sort-icon ms-1"></i></th>
                                             <th><?php echo 'Last Updated'; ?></th>
-                                            <th style="width:80px"><?php echo 'Actions'; ?></th>
+                                            <th class="text-center" style="width:80px"><?php echo 'Actions'; ?></th>
                                         </tr>
                                     </thead>
                                     <tbody class="r2k-tbody table-border-bottom-0"></tbody>
@@ -245,7 +245,7 @@
                                             <th style="width:150px;"><?php echo 'Contact'; ?></th>
                                             <th class="text-end" style="width:140px;"><?php echo 'Outstanding'; ?></th>
                                             <th style="width:90px;"><?php echo 'Status'; ?></th>
-                                            <th style="width:100px;"><?php echo 'Actions'; ?></th>
+                                            <th class="text-center" style="width:100px;"><?php echo 'Actions'; ?></th>
                                         </tr>
                                     </thead>
                                     <tbody id="VendorGroupsTableBody" class="r2k-tbody table-border-bottom-0"></tbody>

@@ -113,7 +113,7 @@ $stats = $StaffStats ?? null;
                                         <th>Status</th>
                                         <th>Joining Date</th>
                                         <th>Access</th>
-                                        <th style="width:60px"></th>
+                                        <th class="text-center" style="width:60px"></th>
                                     </tr>
                                 </thead>
                                 <tbody class="r2k-tbody table-border-bottom-0" id="staffTableBody">
@@ -254,7 +254,7 @@ function _generateUsersHtml(data, serialStart) {
         }
         html += '</td>';
         /* Actions */
-        html += '<td style="width:60px"><div class="d-flex align-items-center justify-content-end gap-1">' +
+        html += '<td class="text-center" style="width:60px"><div class="d-flex align-items-center justify-content-center gap-1">' +
                 '<button class="btn btn-icon btn-sm text-warning staffEditBtn" data-uid="' + uid + '" title="Edit"><i class="ph ph-note-pencil"></i></button>' +
                 '</div></td>';
         html += '</tr>';

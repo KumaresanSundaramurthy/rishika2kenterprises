@@ -21,7 +21,7 @@ function _buildPlHtml(rows, offset) {
     if (!rows || !rows.length) {
         return '<tr class="r2k-empty-row"><td colspan="8">' +
             '<div class="r2k-list-empty"><div class="r2k-list-empty-inner">' +
-            '<div class="r2k-empty-icon icon-secondary"><i class="ph ph-box"></i></div>' +
+            '<div class="r2k-empty-icon icon-secondary"><i class="ph ph-package"></i></div>' +
             '<div class="r2k-empty-title">No packing lists yet</div>' +
             '<div class="r2k-empty-sub">Generate packing lists to accompany outgoing shipments.</div>' +
             '</div></div></td></tr>';
@@ -71,7 +71,7 @@ function _buildPlHtml(rows, offset) {
         html += '<td style="font-size:var(--r2k-text-82);">' + vehicle + '</td>';
 
         /* Actions */
-        html += '<td class="text-end"><div class="d-flex gap-1 justify-content-end">' +
+        html += '<td class="text-center"><div class="d-flex gap-1 justify-content-center">' +
             '<a href="/packing-list/' + transUID + '" class="btn btn-sm btn-outline-secondary" ' +
                 'data-bs-toggle="tooltip" title="Edit"><i class="ph ph-note-pencil-alt"></i></a>' +
             '<a href="/packing-list/' + transUID + '/print" class="btn btn-sm btn-outline-primary" ' +
@@ -102,7 +102,8 @@ function getPLDetails(pageNo, rowLimit, filter, afterLoad) {
         '<div class="spinner-border spinner-border-sm text-primary" role="status"></div>' +
         '<span class="ms-2 text-muted">Loading...</span></td></tr>'
     );
-    $('#plPagination').addClass('d-none').empty();
+    $('#plPagination').addClass('r2k-pag-hidden').empty();
+    ajaxLoading(0);
 
     $.ajax({
         url     : global_services_url + 'api/transactions/getPageDetails/119/' + pageNo,
@@ -132,12 +133,11 @@ function getPLDetails(pageNo, rowLimit, filter, afterLoad) {
             else         { $('#plPagination').addClass('r2k-pag-hidden').empty(); }
 
             initTooltips();
-            ajaxLoading(0);
             if (typeof afterLoad === 'function') afterLoad(resp);
         },
         error : function () {
             if (reqSeq !== _plReqSeq) return;
-            ajaxLoading(0);
+            ajaxLoading(1);
             $('#plTbody').html(
                 '<tr><td colspan="8" class="text-center py-4 text-danger">Failed to load packing lists. Please try again.</td></tr>'
             );

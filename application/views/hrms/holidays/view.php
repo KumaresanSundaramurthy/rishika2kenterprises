@@ -33,7 +33,7 @@
               <table class="table trans-table MainviewTable mb-0">
                 <thead class="r2k-thead"><tr>
                   <th class="<?php echo ($JwtData->GenSettings->SerialNoDisplay ?? 0) == 1 ? '' : 'd-none'; ?>"><?php echo 'S.No'; ?></th>
-                  <th><?php echo 'Holiday Name'; ?></th><th><?php echo 'Holiday Date'; ?></th><th><?php echo 'Day'; ?></th><th><?php echo 'Holiday Type'; ?></th><th class="th-act"><?php echo 'Actions'; ?></th>
+                  <th><?php echo 'Holiday Name'; ?></th><th><?php echo 'Holiday Date'; ?></th><th><?php echo 'Day'; ?></th><th><?php echo 'Holiday Type'; ?></th><th class="th-act text-center"><?php echo 'Actions'; ?></th>
                 </tr></thead>
                 <tbody class="r2k-tbody table-border-bottom-0" id="HolidayTableBody"></tbody>
               </table>

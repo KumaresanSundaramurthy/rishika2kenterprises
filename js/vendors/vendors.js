@@ -435,7 +435,7 @@ function generateVendorsHtml(data, serialStart) {
             + '<td class="vend-gstin-cell' + (list.GSTIN ? '' : ' vend-gstin-no-value') + '">' + gstinHtml + '</td>'
             + '<td>' + balHtml + '</td>'
             + '<td>' + dateHtml + '</td>'
-            + '<td><div class="d-flex align-items-center justify-content-end gap-1">'
+            + '<td class="text-center"><div class="d-flex align-items-center justify-content-center gap-1">'
             +   '<button class="btn btn-icon btn-sm text-warning vend-edit-btn vend-edit-btn-inline" data-uid="' + uid + '" title="Edit"><i class="ph ph-note-pencil"></i></button>'
             +   '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-dots-three-vertical fs-5 vend-dd-icon-desk"></i><i class="ph ph-dots-three fs-5 vend-dd-icon-mobile"></i></button>'
             +   '<ul class="dropdown-menu dropdown-menu-end r2k-action-menu">'
@@ -531,7 +531,7 @@ function generateVendorGroupsHtml(data) {
                     '<li><button class="dropdown-item vgrp-status-toggle" data-uid="' + uid + '" data-newstatus="' + (isActive ? 0 : 1) + '">' +
                         (isActive ? '<i class="ph ph-x-circle me-2 text-danger"></i>Mark Inactive' : '<i class="ph ph-check-circle me-2 text-success"></i>Mark Active') +
                     '</button></li></ul></div></td>' +
-            '<td><div class="d-flex align-items-center gap-1">' +
+            '<td class="text-center"><div class="d-flex align-items-center justify-content-center gap-1">' +
                  '<button type="button" class="btn btn-icon btn-sm text-info vgrp-view-btn" data-uid="' + uid + '" title="View Detail"><i class="ph ph-eye"></i></button>' +
                  '<button type="button" class="btn btn-icon btn-sm text-warning vgrp-edit-btn" data-uid="' + uid + '" title="Edit"><i class="ph ph-note-pencil"></i></button>' +
                  '<div class="dropdown"><button type="button" class="btn btn-icon btn-sm text-secondary" data-bs-toggle="dropdown" aria-expanded="false" title="More options"><i class="ph ph-dots-three-vertical"></i></button>' +

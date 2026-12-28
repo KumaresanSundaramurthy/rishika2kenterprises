@@ -209,7 +209,7 @@ function _generateExpensesHtml(data, serialStart) {
         row += '</td>';
 
         // ── Actions ──────────────────────────────────────────────────────────
-        row += '<td style="width:50px"><div class="d-flex align-items-center justify-content-end gap-1">';
+        row += '<td style="width:50px"><div class="d-flex align-items-center justify-content-center gap-1">';
         if (showPending) {
             row += '<button class="btn exp-pay-quick-btn expMarkPaid"'
                  + ' data-uid="' + uid + '" data-num="' + _expAttr(expNum) + '"'

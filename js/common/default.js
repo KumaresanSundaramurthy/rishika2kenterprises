@@ -895,10 +895,24 @@ window._r2kRedirecting = false;
 
 window._gpoUsingManualProgress = false;
 
-jQuery(document).ajaxStart(function () {
-    if (window.AjaxLoading == 1) {
+var _r2kActionRequests = 0;
+
+function _isR2kDataRequest(settings) {
+    return String(settings && settings.type || 'GET').toUpperCase() === 'GET';
+}
+
+// Data requests already render their own table/loading state.  The full-page
+// processing overlay is reserved for actions and uploads.
+jQuery(document).ajaxSend(function (event, jqXHR, settings) {
+    if (_isR2kDataRequest(settings) || settings.global === false) return;
+    _r2kActionRequests++;
+    if (window.AjaxLoading == 1 && !window._gpoUsingManualProgress) {
         showUIBlock();
     }
+}).ajaxComplete(function (event, jqXHR, settings) {
+    if (_isR2kDataRequest(settings) || settings.global === false) return;
+    _r2kActionRequests = Math.max(0, _r2kActionRequests - 1);
+    if (_r2kActionRequests === 0 && !window._r2kRedirecting) hideUIBlock();
 }).ajaxStop(function () {
     if (!window._r2kRedirecting) hideUIBlock();
 });

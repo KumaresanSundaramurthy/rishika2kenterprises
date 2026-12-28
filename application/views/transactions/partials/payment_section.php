@@ -378,7 +378,7 @@ $currSymbol       = $JwtData->GenSettings->CurrenySymbol ?? '₹';
 }
 
 .file-icon {
-    font-size: 24px;
+    font-size: 1.5rem;
     flex-shrink: 0;
 }
 

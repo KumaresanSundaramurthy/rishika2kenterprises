@@ -46,6 +46,20 @@ $appFontOptions = [
 ];
 if (!array_key_exists($gsFontFamily, $appFontOptions)) { $gsFontFamily = 'public-sans'; }
 
+$gsFontSizeOptions = [11, 12, 13, 14, 15, 16, 17, 18];
+$gsFontSizeLabels  = [
+    11 => 'Small',
+    12 => 'Compact',
+    13 => 'Default',
+    14 => 'Medium',
+    15 => 'Comfortable',
+    16 => 'Large',
+    17 => 'XL',
+    18 => 'XXL',
+];
+$gsAppFontSize = (int)($GenSettings->appFontSize ?? ($JwtData->GenSettings->appFontSize ?? 13));
+if (!in_array($gsAppFontSize, $gsFontSizeOptions, true)) { $gsAppFontSize = 13; }
+
 $gsAppTheme   = $GenSettings->appTheme   ?? ($JwtData->GenSettings->appTheme   ?? 'light-indigo');
 $gsAppAccent  = trim((string)($GenSettings->appAccent ?? ($JwtData->GenSettings->appAccent ?? '')));
 $gsAppSidebar = $GenSettings->appSidebar ?? ($JwtData->GenSettings->appSidebar ?? 'dark');
@@ -684,6 +698,76 @@ $gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
                                                     </div>
 
                                                     <div class="mobile-appearance-note"><i class="ph ph-info me-1"></i> Applies across authenticated ERP pages for your organisation. Login, signup, launch, and print/PDF templates keep their own typography.</div>
+
+                                                    <div class="appearance-section-divider"></div>
+
+                                                    <!-- Font Size Section (Desktop + Mobile) -->
+                                                    <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-3">
+                                                        <div>
+                                                            <h5 class="mb-1">Font Size</h5>
+                                                            <p class="text-muted mb-0 small">Choose the base text size for your entire ERP application. Click any size to preview live, then click <strong>Apply Changes</strong> to save for your organisation.</p>
+                                                        </div>
+                                                        <button type="button" class="btn btn-primary flex-shrink-0" id="btnSaveFontSizeAppearance">
+                                                            <span class="spinner-border spinner-border-sm me-1 d-none" id="fontSizeAppearanceSpinner"></span>
+                                                            Apply Changes
+                                                        </button>
+                                                    </div>
+
+                                                    <div class="app-font-size-grid" role="radiogroup" aria-label="Application font size">
+                                                        <?php foreach ($gsFontSizeOptions as $sizePx): ?>
+                                                        <button type="button"
+                                                                class="app-font-size-choice<?php echo $gsAppFontSize === $sizePx ? ' is-selected' : ''; ?>"
+                                                                data-app-font-size-choice="<?php echo $sizePx; ?>"
+                                                                role="radio"
+                                                                aria-checked="<?php echo $gsAppFontSize === $sizePx ? 'true' : 'false'; ?>">
+                                                            <span class="app-font-size-sample" style="font-size:<?php echo $sizePx; ?>px;">Aa</span>
+                                                            <span class="app-font-size-value"><?php echo $sizePx; ?>px</span>
+                                                            <span class="app-font-size-label"><?php echo htmlspecialchars($gsFontSizeLabels[$sizePx], ENT_QUOTES, 'UTF-8'); ?></span>
+                                                        </button>
+                                                        <?php endforeach; ?>
+                                                    </div>
+
+                                                    <!-- Live Font Size Preview -->
+                                                    <div class="app-font-size-preview" id="appFontSizePreview" style="--afsp-base:<?php echo $gsAppFontSize; ?>px;" aria-live="polite">
+                                                        <div class="afsp-head">
+                                                            <span class="afsp-kicker"><i class="ph ph-eye me-1"></i>Live Preview</span>
+                                                            <span class="afsp-current" id="appFontSizePreviewValue"><?php echo $gsAppFontSize; ?>px base</span>
+                                                        </div>
+                                                        <div class="afsp-sheet">
+                                                            <div class="afsp-page-head">
+                                                                <div>
+                                                                    <div class="afsp-title">Sales Invoice &mdash; INV-2026-0042</div>
+                                                                    <div class="afsp-meta">Customer: Rishika Enterprises &middot; 28 Dec 2026</div>
+                                                                </div>
+                                                                <span class="afsp-status">Paid</span>
+                                                            </div>
+                                                            <div class="afsp-table">
+                                                                <div class="afsp-row afsp-row-head">
+                                                                    <span>Item</span><span>Qty</span><span>Rate</span><span>Amount</span>
+                                                                </div>
+                                                                <div class="afsp-row">
+                                                                    <span>Premium ERP Subscription</span><span>2</span><span>&#8377; 25,000.00</span><span>&#8377; 50,000.00</span>
+                                                                </div>
+                                                                <div class="afsp-row">
+                                                                    <span>Priority Support (Annual)</span><span>1</span><span>&#8377; 12,500.00</span><span>&#8377; 12,500.00</span>
+                                                                </div>
+                                                            </div>
+                                                            <div class="afsp-foot">
+                                                                <div class="afsp-field">
+                                                                    <span class="afsp-label">Customer Name</span>
+                                                                    <span class="afsp-input">Rishika Enterprises</span>
+                                                                </div>
+                                                                <div class="afsp-total">
+                                                                    <span class="afsp-total-label">Grand Total</span>
+                                                                    <span class="afsp-total-value">&#8377; 62,500.00</span>
+                                                                </div>
+                                                            </div>
+                                                            <div class="afsp-actions">
+                                                                <span class="afsp-btn">Save Invoice</span>
+                                                                <span class="afsp-btn afsp-btn-ghost">Print</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
 
                                                     <div class="appearance-section-divider"></div>
 
@@ -1967,6 +2051,74 @@ $(document).ready(function () {
             }
         });
     });
+
+    var fontSizeOptions = <?php echo json_encode($gsFontSizeOptions); ?>;
+    var savedAppFontSize = parseInt(<?php echo json_encode($gsAppFontSize); ?>, 10) || 13;
+    var selectedAppFontSize = savedAppFontSize;
+
+    /**
+     * Previews the selected base font size inside the Appearance preview card.
+     * @param {number|string} sizePx - Base font size in pixels (11-18).
+     * @returns {void}
+     */
+    function setAppFontSizePreview(sizePx) {
+        sizePx = parseInt(sizePx, 10);
+        if (fontSizeOptions.indexOf(sizePx) === -1) sizePx = 13;
+        selectedAppFontSize = sizePx;
+        $('.app-font-size-choice').each(function () {
+            var selected = parseInt($(this).data('app-font-size-choice'), 10) === sizePx;
+            $(this).toggleClass('is-selected', selected).attr('aria-checked', selected ? 'true' : 'false');
+        });
+        var previewEl = document.getElementById('appFontSizePreview');
+        if (previewEl) previewEl.style.setProperty('--afsp-base', sizePx + 'px');
+        $('#appFontSizePreviewValue').text(sizePx + 'px base');
+    }
+
+    $('.app-font-size-choice').on('click', function () {
+        setAppFontSizePreview($(this).data('app-font-size-choice'));
+    });
+
+    $('#btnSaveFontSizeAppearance').on('click', function () {
+        var $btn = $(this);
+        var $spinner = $('#fontSizeAppearanceSpinner');
+        $btn.prop('disabled', true);
+        $spinner.removeClass('d-none');
+        ajaxLoading(1);
+
+        $.ajax({
+            url: global_services_url + 'api/settings/updateFontSizeAppearance',
+            method: 'POST',
+            headers: { Authorization: 'Bearer ' + JwtToken },
+            data: {
+                appFontSize: selectedAppFontSize,
+                orgId: parseInt(JwtData.Org.OrgUID, 10),
+                userId: parseInt(JwtData.User.UserUID, 10)
+            },
+            success: function (resp) {
+                if (resp.Error) {
+                    setAppFontSizePreview(savedAppFontSize);
+                    showToastNotification(resp.Message || 'Unable to save font size.', 'error');
+                    return;
+                }
+                savedAppFontSize = parseInt(resp.appFontSize, 10) || selectedAppFontSize;
+                if (!JwtData.GenSettings) JwtData.GenSettings = {};
+                JwtData.GenSettings.appFontSize = savedAppFontSize;
+                setAppFontSizePreview(savedAppFontSize);
+                showToastNotification(resp.Message || 'Font size updated successfully.', 'success');
+            },
+            error: function () {
+                setAppFontSizePreview(savedAppFontSize);
+                showToastNotification('Request failed. Please try again.', 'error');
+            },
+            complete: function () {
+                $btn.prop('disabled', false);
+                $spinner.addClass('d-none');
+                ajaxLoading(0);
+            }
+        });
+    });
+
+    setAppFontSizePreview(savedAppFontSize);
 
     var savedMobileTheme = <?php echo json_encode($gsMobileTheme); ?>;
     var selectedMobileTheme = savedMobileTheme;

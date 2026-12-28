@@ -469,7 +469,7 @@ html.layout-menu-fixed-offcanvas .layout-horizontal.transactionPage .layout-page
 }
 
 .gpo-progress-pct {
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 600;
   color: #696cff;
   min-width: 30px;
@@ -478,7 +478,7 @@ html.layout-menu-fixed-offcanvas .layout-horizontal.transactionPage .layout-page
 
 .gpo-wait-text {
   display: none;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 500;
   color: #e0e0ff;
   letter-spacing: 0.03em;
@@ -726,7 +726,7 @@ html.layout-menu-fixed-offcanvas .layout-horizontal.transactionPage .layout-page
 /* 1. App-brand area width — vendor hardcodes 5.25rem, match our collapsed width.
       Also zero out base padding-inline (~2rem each side) and center the logo. */
 .layout-menu-collapsed:not(.layout-menu-hover) .layout-menu .app-brand {
-    inline-size: 4.25rem;
+    inline-size: var(--bs-menu-collapsed-width);
     padding-inline: 0;
     justify-content: center;
     overflow: hidden;
@@ -734,7 +734,7 @@ html.layout-menu-fixed-offcanvas .layout-horizontal.transactionPage .layout-page
 
 /* 2. Expand toggle chevron position — vendor hardcodes calc(5.25rem - 1.5rem) */
 .layout-menu-collapsed:not(.layout-menu-hover) .layout-menu .app-brand .layout-menu-toggle {
-    inset-inline-start: calc(4.25rem - 1.5rem);
+    inset-inline-start: calc(var(--bs-menu-collapsed-width) - 24px);
 }
 
 /* 3. Center icons in collapsed menu links */
@@ -796,7 +796,93 @@ html.layout-menu-fixed-offcanvas .layout-horizontal.transactionPage .layout-page
    These overrides bring item height, padding, icon and header spacing into
    proportion with the smaller type.                                        */
 
+/* Authenticated pages scale html root font-size from org appFontSize. Keep the
+   shared sidebar pinned to its default 16px-root geometry so navigation does
+   not resize or shift when application text is scaled. */
+html[data-app-font-size] #layout-menu {
+    --bs-body-font-size: 13px;
+    --bs-menu-vertical-link-padding-y: 8.32px;
+    --bs-menu-vertical-menu-link-padding-y: 8.32px;
+    --bs-menu-vertical-link-padding-x: 14px;
+    --bs-menu-item-spacer: 3.52px;
+    font-size: 13px;
+}
+html[data-app-font-size] #layout-menu.menu-vertical .menu-item .menu-link > div:not(.badge) {
+    line-height: 22px;
+}
+html[data-app-font-size] #layout-menu.menu-vertical .menu-item .menu-toggle::after {
+    inset-inline-end: 18.8px;
+}
+html[data-app-font-size] #layout-menu .menu-sub > .menu-item > .menu-link::before {
+    block-size: 6px;
+    inline-size: 6px;
+    inset-inline-start: 16px;
+}
+html[data-app-font-size] #layout-menu.menu-vertical .menu-item.active:not(.open) > .menu-link:not(.menu-toggle)::before {
+    block-size: 8px;
+    inline-size: 8px;
+    inset-inline-start: 24px;
+}
+html[data-app-font-size] #layout-menu .menu-header {
+    margin-block: 10px 3px;
+    padding-block: 6px;
+    padding-inline: 32px;
+}
+html[data-app-font-size] #layout-menu .menu-header::before {
+    block-size: 1px;
+    inline-size: 16px;
+}
+html[data-app-font-size] #layout-menu .app-brand .app-brand-text.ms-2 {
+    margin-inline-start: 8px !important;
+}
+
+@media (min-width: 1200px) {
+    html[data-app-font-size] #layout-menu .menu-item {
+        margin-block-start: 4px;
+    }
+    html[data-app-font-size] #layout-menu.menu-vertical .menu-item .menu-link {
+        min-block-size: 36px;
+        margin-inline: 8px;
+        border-radius: 6px;
+    }
+    html[data-app-font-size].layout-menu-collapsed:not(.layout-menu-hover) #layout-menu.menu-vertical .menu-inner > .menu-item > .menu-link {
+        padding-inline: 14px;
+    }
+    html[data-app-font-size] #layout-menu .menu-sub .menu-link {
+        padding-inline-start: 32px;
+    }
+    html[data-app-font-size] #layout-menu .menu-icon {
+        block-size: 16px;
+        inline-size: 16px;
+        margin-inline-end: 8px;
+        font-size: 15px;
+    }
+    html[data-app-font-size] #layout-menu .menu-inner.py-1 {
+        padding-block: 4px !important;
+    }
+    html[data-app-font-size] #layout-menu .app-brand {
+        padding-bottom: 8px;
+    }
+    html[data-app-font-size].layout-menu-collapsed:not(.layout-menu-hover) #layout-menu .app-brand {
+        inline-size: 84px;
+    }
+    html[data-app-font-size] #layout-menu .app-brand .app-brand-text {
+        font-size: 14px;
+    }
+    html[data-app-font-size] #layout-menu .app-brand .layout-menu-toggle {
+        inset-inline-start: 208px;
+    }
+    html[data-app-font-size].layout-menu-collapsed:not(.layout-menu-hover) #layout-menu .app-brand .layout-menu-toggle {
+        inset-inline-start: calc(var(--bs-menu-collapsed-width) - 24px);
+    }
+    html[data-app-font-size] #layout-menu .app-brand .layout-menu-toggle i {
+        block-size: 22px;
+        inline-size: 22px;
+    }
+}
+
 /* Token overrides — cascade into every vendor rule that reads them */
+
 :root {
     --bs-menu-item-spacer:              0.0625rem;  /* 1px gap (was 2px) */
     --bs-menu-vertical-link-padding-y:  0.25rem;    /* 4px (was 5px) */
@@ -1326,6 +1412,9 @@ td.vp-col-sprice          { font-weight: 600; font-variant-numeric: tabular-nums
 .var-row-locked { background-color: rgba(var(--bs-warning-rgb), 0.06); }
 .var-locked-badge { font-size: 0.65rem; vertical-align: middle; }
 
+/* Shared Actions column: keep every Actions header centered app-wide. */
+.th-act { text-align: center; }
+
 /* Shared customer form header label: used on Customers and transaction pages. */
 @media (max-width: 1024px) {
     #CustomerFormModal #CustomerFormModalTitle::before {
@@ -1333,7 +1422,7 @@ td.vp-col-sprice          { font-weight: 600; font-variant-numeric: tabular-nums
         display: block;
         margin-bottom: 2px;
         color: #6F8F7A;
-        font-size: 9px;
+        font-size: 0.5625rem;
         font-weight: 800;
         letter-spacing: .12em;
     }

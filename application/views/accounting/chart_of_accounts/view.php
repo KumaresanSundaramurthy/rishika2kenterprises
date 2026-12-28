@@ -91,14 +91,14 @@ $this->load->view('common/header'); ?>
                                         <th>Parent Account</th>
                                         <th class="text-end" style="width:140px;">Current Balance</th>
                                         <th class="text-center" style="width:90px;">Status</th>
-                                        <th class="th-act" style="width:80px;">Actions</th>
+                                        <th class="th-act text-center" style="width:80px;">Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody class="r2k-tbody table-border-bottom-0" id="coaTableBody">
                                 </tbody>
                             </table>
                         </div>
-                        <div class="apex-pag-sticky coaPagination" id="coaPagination"></div>
+                        <div class="apex-pag-sticky coaPagination r2k-pag-full-view" id="coaPagination"></div>
 
                     </div>
                 </div>
@@ -244,7 +244,7 @@ $this->load->view('common/header'); ?>
             html += '<td class="text-end fw-semibold ' + balCls + '" style="font-size:.84rem;">' + cur + ' ' + bal +
                 '<div class="text-muted" style="font-size:var(--r2k-text-xs);font-weight:400;">' + _esc(row.CurrentBalanceType || 'Debit') + '</div></td>';
             html += '<td class="text-center"><span class="badge ' + (active ? 'bg-label-success' : 'bg-label-danger') + '" style="font-size:var(--r2k-text-70);">' + (active ? 'Active' : 'Inactive') + '</span></td>';
-            html += '<td><div class="d-flex align-items-center justify-content-end gap-1">';
+            html += '<td class="text-center"><div class="d-flex align-items-center justify-content-center gap-1">';
             if (!isSys) {
                 html += '<button class="btn btn-icon btn-sm text-warning coa-edit-btn" title="Edit"><i class="ph ph-note-pencil"></i></button>';
                 html += '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown"><i class="ph ph-dots-three-vertical fs-5"></i></button>';
@@ -352,6 +352,8 @@ $this->load->view('common/header'); ?>
                 $('#coaTableBody').html(_buildRows(r.Data || [], offset));
                 $('.coaPagination').html(generatePagination(r.TotalCount || 0, _currentPage, RowLimit));
                 _updateStats(r.Stats || null, r.TotalCount || 0);
+                /* Feed the shared floating pagination immediately (same hook as Customers) */
+                if (window._r2kSyncFloatingPagination) window._r2kSyncFloatingPagination();
             },
             error:    function () { showToastNotification('Failed to load accounts.', 'error'); },
             complete: function () { ajaxLoading(0); },

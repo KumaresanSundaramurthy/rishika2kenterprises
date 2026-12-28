@@ -347,7 +347,7 @@ function addComboComponentRow(itemUID, itemName, qty) {
                     ' onpaste="handlePricePaste(event,' + _maxLen + ',' + _dec + ')"' +
                     ' ondrop="handlePriceDrop(event,' + _maxLen + ',' + _dec + ')"' +
                     ' style="width:90px;" /></td>' +
-                '<td><button type="button" class="btn btn-sm btn-danger RemoveComboComponent"><i class="ph ph-trash"></i></button></td>' +
+                '<td class="text-center"><button type="button" class="btn btn-sm btn-danger RemoveComboComponent"><i class="ph ph-trash"></i></button></td>' +
               '</tr>';
     $('#ComboComponentsBody').append(row);
 }

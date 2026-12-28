@@ -1624,7 +1624,7 @@ tr:hover .apex-party-actions {
     border-radius: 4px;
     background: linear-gradient(135deg, #696cff, #567bfb);
     color: #fff;
-    font-size: 10px;
+    font-size: 0.625rem;
     font-weight: 700;
     display: flex;
     align-items: center;
@@ -1770,7 +1770,7 @@ tr:hover .apex-party-actions {
     height: 15px;
     border-radius: 50%;
     border: 1.5px solid #a8aaae;
-    font-size: 9px;
+    font-size: 0.5625rem;
     font-weight: 700;
     color: #a8aaae;
     cursor: help;
@@ -1937,7 +1937,7 @@ tr:hover .apex-party-actions {
     display: flex;
     align-items: center;
     justify-content: center !important;
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 600;
     line-height: 1.2;
     letter-spacing: .01em;
@@ -3420,13 +3420,13 @@ tr:hover .apex-party-actions {
 /* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Serial Number Panel (cart row) ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
 .bm-serial-panel       { border-top: 1px dashed #dee2e6; margin-top: 6px; padding-top: 6px; }
 .bm-serial-header      { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
-.bm-serial-label       { font-size: 11px; font-weight: 600; color: #6c757d;
+.bm-serial-label       { font-size: 0.6875rem; font-weight: 600; color: #6c757d;
                           text-transform: uppercase; letter-spacing: .04em; }
-.bm-serial-count       { font-size: 11px; }
+.bm-serial-count       { font-size: 0.6875rem; }
 .bm-serial-row         { display: flex; align-items: center; gap: 4px; margin-bottom: 3px; }
-.bm-serial-text-input  { font-size: 12px !important; }
-.bm-serial-select-input{ flex: 1; font-size: 12px !important; }
-.bm-serial-add-btn     { font-size: 12px; }
+.bm-serial-text-input  { font-size: 0.75rem !important; }
+.bm-serial-select-input{ flex: 1; font-size: 0.75rem !important; }
+.bm-serial-add-btn     { font-size: 0.75rem; }
 :root[data-theme="dark"] .bm-serial-panel { border-top-color: #3b4253; }
 
 /* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Help Drawer ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
@@ -3479,7 +3479,7 @@ tr:hover .apex-party-actions {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 15px;
+    font-size: 0.9375rem;
     font-weight: 600;
     color: #1e293b;
 }
@@ -3522,7 +3522,7 @@ tr:hover .apex-party-actions {
     gap: 10px;
 }
 .apex-help-section-label {
-    font-size: 11px;
+    font-size: 0.6875rem;
     font-weight: 700;
     letter-spacing: .08em;
     text-transform: uppercase;
@@ -3530,7 +3530,7 @@ tr:hover .apex-party-actions {
     margin: 0;
 }
 .apex-help-overview {
-    font-size: 13.5px;
+    font-size: 0.84375rem;
     line-height: 1.65;
     color: #475569;
     margin: 0;
@@ -3544,7 +3544,7 @@ tr:hover .apex-party-actions {
     gap: 6px;
 }
 .apex-help-actions li {
-    font-size: 13.5px;
+    font-size: 0.84375rem;
     color: #334155;
     padding-left: 18px;
     position: relative;
@@ -3576,7 +3576,7 @@ tr:hover .apex-party-actions {
     margin-top: 1px;
 }
 .apex-help-tip span {
-    font-size: 13px;
+    font-size: 0.8125rem;
     color: #475569;
     line-height: 1.55;
 }
@@ -4231,10 +4231,10 @@ body.apex-help-open {
         display: inline-flex; align-items: center; gap: 7px;
         flex: 1; justify-content: center;
         padding: 9px 14px; border: 1px solid #E6E1D8; background: #FAFAF9;
-        border-radius: 9px; font-size: 13px; font-weight: 600; color: #3B4743;
+        border-radius: 9px; font-size: 0.8125rem; font-weight: 600; color: #3B4743;
         cursor: pointer; line-height: 1;
     }
-    .apex-vend-filter-chip i { font-size: 15px; color: #66736E; }
+    .apex-vend-filter-chip i { font-size: 0.9375rem; color: #66736E; }
     .apex-vend-filter-chip.has-active { border-color: #E8503A; color: #E8503A; background: #FFF3F1; }
     .apex-vend-filter-chip.has-active i { color: #E8503A; }
 
@@ -4264,21 +4264,21 @@ body.apex-help-open {
     .r2k-vcard-avatar {
         width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
         display: flex; align-items: center; justify-content: center;
-        font-weight: 700; font-size: 14px; color: #1F3D2B;
+        font-weight: 700; font-size: 0.875rem; color: #1F3D2B;
         background: linear-gradient(160deg, #EDF3EF 0%, #D6E8DC 100%);
         border: 1px solid #C8DDD0;
     }
     .r2k-vcard-avatar img { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; }
     .r2k-vcard-info { flex: 1; min-width: 0; }
     .r2k-vcard-name-row { display: flex; align-items: flex-start; gap: 6px; justify-content: space-between; margin-bottom: 2px; }
-    .r2k-vcard-name { font-size: 15px; font-weight: 700; color: #121A17; text-decoration: none; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+    .r2k-vcard-name { font-size: 0.9375rem; font-weight: 700; color: #121A17; text-decoration: none; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
     .r2k-vcard-name:hover { color: #E8503A; }
-    .r2k-vcard-menu { background: none; border: none; padding: 2px 4px; color: #8A948F; font-size: 18px; line-height: 1; cursor: pointer; flex-shrink: 0; }
-    .r2k-vcard-status { font-size: 11px; margin-top: 3px; }
-    .r2k-vcard-company { font-size: 12px; color: #66736E; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .r2k-vcard-menu { background: none; border: none; padding: 2px 4px; color: #8A948F; font-size: 1.125rem; line-height: 1; cursor: pointer; flex-shrink: 0; }
+    .r2k-vcard-status { font-size: 0.6875rem; margin-top: 3px; }
+    .r2k-vcard-company { font-size: 0.75rem; color: #66736E; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .r2k-vcard-details { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; }
-    .r2k-vcard-detail { font-size: 12px; color: #3B4743; display: inline-flex; align-items: center; gap: 5px; }
-    .r2k-vcard-detail i { color: #81908A; font-size: 13px; }
+    .r2k-vcard-detail { font-size: 0.75rem; color: #3B4743; display: inline-flex; align-items: center; gap: 5px; }
+    .r2k-vcard-detail i { color: #81908A; font-size: 0.8125rem; }
     .r2k-vcard-foot {
         display: flex; align-items: center; justify-content: space-between; gap: 10px;
         margin-top: 12px; padding: 10px 0;
@@ -4287,16 +4287,16 @@ body.apex-help-open {
     .r2k-vbal-pill {
         display: inline-flex; align-items: center; gap: 5px;
         padding: 5px 10px; border-radius: 999px;
-        font-size: 12px; font-weight: 700;
+        font-size: 0.75rem; font-weight: 700;
     }
     .r2k-vbal-collect { background: #ECFDF5; color: #157A5A; }
     .r2k-vbal-pay     { background: #FFF7ED; color: #C2520A; }
     .r2k-vbal-settled { background: #F3F1ED; color: #6F7A75; }
     .r2k-vbal-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; display: inline-block; flex-shrink: 0; }
-    .r2k-vcard-gstin { font-size: 11px; color: #66736E; font-variant-numeric: tabular-nums; letter-spacing: .01em; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .r2k-vcard-gstin { font-size: 0.6875rem; color: #66736E; font-variant-numeric: tabular-nums; letter-spacing: .01em; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .r2k-vcard-empty { text-align: center; padding: 48px 20px; color: #66736E; }
     .r2k-vcard-empty i { font-size: 2.5rem; color: #C8DDD0; display: block; margin-bottom: 10px; }
-    .r2k-vcard-empty p { margin: 0; font-size: 14px; }
+    .r2k-vcard-empty p { margin: 0; font-size: 0.875rem; }
 
     /* Mobile pagination */
     .apex-vend-page .vend-mobile-pagination { display: flex !important; }
@@ -4313,26 +4313,26 @@ body.apex-help-open {
         padding: 18px 20px; border-bottom: none !important; flex-shrink: 0;
     }
     .vend-filter-offcanvas .offcanvas-title {
-        font-size: 16px; font-weight: 700; color: #fff;
+        font-size: 1rem; font-weight: 700; color: #fff;
         display: flex; align-items: center; gap: 8px;
     }
-    .vend-filter-offcanvas .offcanvas-title i { font-size: 18px; }
+    .vend-filter-offcanvas .offcanvas-title i { font-size: 1.125rem; }
     .vend-filter-offcanvas .btn-close { filter: invert(1); opacity: 0.75; }
     .vend-filter-offcanvas .btn-close:hover { opacity: 1; }
     .vend-filter-offcanvas .offcanvas-body { padding: 20px 18px; overflow-y: auto; flex: 1; }
     .vend-filter-section-title {
-        font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+        font-size: 0.6875rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
         color: #81908A; margin-bottom: 12px; margin-top: 4px;
     }
     .vend-filter-btn-full {
         display: flex; align-items: center; gap: 12px; width: 100%;
         padding: 14px 16px; border: 1.5px solid #E6E1D8; background: #fff;
-        border-radius: 12px; font-size: 14px; font-weight: 600; color: #121A17;
+        border-radius: 12px; font-size: 0.875rem; font-weight: 600; color: #121A17;
         margin-bottom: 10px; cursor: pointer; text-align: left;
         box-shadow: 0 1px 4px rgba(18,26,23,.04);
         transition: background .15s, border-color .15s;
     }
-    .vend-filter-btn-full i { font-size: 17px; color: #66736E; flex-shrink: 0; }
+    .vend-filter-btn-full i { font-size: 1.0625rem; color: #66736E; flex-shrink: 0; }
     .vend-filter-btn-full:hover, .vend-filter-btn-full:active { background: #F2F5F3; border-color: #1F3D2B; }
     .vend-filter-btn-full.active { border-color: #E8503A; color: #E8503A; background: #FFF3F1; }
     .vend-filter-btn-full.active i { color: #E8503A; }
@@ -4371,19 +4371,19 @@ body.apex-help-open {
     }
     .mts-inner:active { border-color: #1F3D2B; background: #F2F5F3; }
     .mts-left { display: flex; flex-direction: column; justify-content: center; gap: 2px; overflow: hidden; min-width: 0; }
-    .mts-label { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #9BA8A3; line-height: 1; white-space: nowrap; }
-    .mts-name { font-size: 13px; font-weight: 700; color: #121A17; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mts-label { font-size: 0.625rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #9BA8A3; line-height: 1; white-space: nowrap; }
+    .mts-name { font-size: 0.8125rem; font-weight: 700; color: #121A17; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .mts-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; margin-left: 6px; }
-    .mts-count { background: #1F3D2B; color: #fff; border-radius: 20px; padding: 2px 7px; font-size: 11px; font-weight: 700; }
-    .mts-caret { font-size: 15px; color: #66736E; flex-shrink: 0; }
-    .mts-select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: none; background: transparent; font-size: 16px; }
+    .mts-count { background: #1F3D2B; color: #fff; border-radius: 20px; padding: 2px 7px; font-size: 0.6875rem; font-weight: 700; }
+    .mts-caret { font-size: 0.9375rem; color: #66736E; flex-shrink: 0; }
+    .mts-select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: none; background: transparent; font-size: 1rem; }
 
     /* Action icon buttons - compact, matches tab card height */
     .mts-action-btn {
         flex: 0 0 38px; width: 38px; min-height: 38px;
         display: flex; align-items: center; justify-content: center;
         background: #F7F7F5; border: 1px solid #E5E5E3; border-radius: 10px;
-        color: #3B4743; font-size: 16px; text-decoration: none;
+        color: #3B4743; font-size: 1rem; text-decoration: none;
         cursor: pointer; padding: 0;
         transition: background .15s, border-color .15s;
     }

@@ -188,6 +188,8 @@ $_addrLines = buildDispatchAddressLines($DispatchAddress ?? null);
                 </div>
             </div>
 
+            <?php $this->load->view('common/footer_desc'); ?>
+
             <?php $this->load->view('common/transactions/transprefix'); ?>
             <?php $this->load->view('common/modals/customer_form'); ?>
             <?php $this->load->view('transactions/partials/form_common_modals'); ?>

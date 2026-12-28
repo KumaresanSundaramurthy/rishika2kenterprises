@@ -65,10 +65,15 @@
             return list;
         }
 
-        function isInViewport(el) {
+        function isInViewport(el, requireFull) {
             var r = el.getBoundingClientRect();
             var vh = window.innerHeight || document.documentElement.clientHeight || 0;
             var vw = window.innerWidth || document.documentElement.clientWidth || 0;
+            if (requireFull) {
+                return r.width > 0 && r.height > 0 &&
+                    r.top >= 0 && r.left >= 0 &&
+                    r.bottom <= vh && r.right <= vw;
+            }
             return r.width > 0 && r.height > 0 &&
                 r.bottom > 0 && r.top < vh &&
                 r.right > 0 && r.left < vw;
@@ -79,7 +84,8 @@
             var show = false;
             if (activeEl && document.body.contains(activeEl) &&
                 isRendered(activeEl) && hasControls(activeEl)) {
-                show = !isInViewport(activeEl);
+                var requireFull = !!(activeEl.classList && activeEl.classList.contains('r2k-pag-full-view'));
+                show = !isInViewport(activeEl, requireFull);
             }
             floatEl.classList.toggle('is-visible', show);
             floatEl.setAttribute('aria-hidden', show ? 'false' : 'true');
@@ -221,6 +227,9 @@
         };
 
         window.addEventListener('scroll', queueVisibility, { passive: true });
+        /* Catch scrolling inside ANY container too (app shells that scroll an
+           inner wrapper never fire window scroll; capture sees all of them). */
+        document.addEventListener('scroll', queueVisibility, { passive: true, capture: true });
         window.addEventListener('resize', queueSync, { passive: true });
         window.addEventListener('orientationchange', queueSync, { passive: true });
         window.addEventListener('load', queueSync);

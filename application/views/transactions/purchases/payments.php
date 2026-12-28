@@ -67,7 +67,7 @@
                                         <i class="ph ph-calendar me-1"></i><span id="ppDateFilterLabel">This Month</span><strong id="ppDateFilterDates" class="r2k-df-dates" style="display:none;"></strong>
                                     </button>
                                     <ul class="dropdown-menu shadow" id="ppDateFilterMenu"
-                                        style="width:220px;max-height:360px;overflow-y:auto;font-size:var(--r2k-text-82);"></ul>
+                                        style="width:220px;max-height:360px;overflow-y:auto;"></ul>
                                 </div>
                             </div>
                         </div>
@@ -83,7 +83,7 @@
                                         <th style="width:130px;">Linked Bill</th>
                                         <th>Vendor</th>
                                         <th style="width:160px;">Recorded By</th>
-                                        <th style="width:120px;" class="text-end pe-3">Actions</th>
+                                        <th style="width:120px;" class="text-center pe-3">Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody id="ppTableBody">
@@ -188,7 +188,7 @@
 <script src="/js/core/pagination.js"></script>
 
 <style>
-.pp-tab { border-radius: 6px; font-size:var(--r2k-text-82); transition: background .15s; }
+.pp-tab { border-radius: 6px; transition: background .15s; }
 .pp-tab.active { background: #fff3e0; color: #f57c00 !important; }
 .pp-tab:not(.active):hover { background: #f5f5f5; }
 .pmt-mode-badge { font-size:var(--r2k-text-70); padding: 2px 8px; border-radius: 20px; }
@@ -273,16 +273,16 @@ function _buildPpRows(rows) {
         html += '<td>' + modeBadge + bankLine + '</td>';
 
         /* Linked Bill */
-        html += '<td><span class="text-muted" style="font-size:var(--r2k-text-82);">' + (r.TransNumber || '—') + '</span></td>';
+        html += '<td><span class="text-muted">' + (r.TransNumber || '—') + '</span></td>';
 
         /* Vendor */
         html += '<td><div class="fw-semibold">' + (r.PartyName || '—') + '</div></td>';
 
         /* Recorded By */
-        html += '<td><div class="text-muted" style="font-size:var(--r2k-text-82);">' + (r.CreatedByName || '—') + '</div></td>';
+        html += '<td><div class="text-muted">' + (r.CreatedByName || '—') + '</div></td>';
 
         /* Actions */
-        html += '<td class="text-end pe-3">';
+        html += '<td class="text-center pe-3">';
         if (!isCancelled) {
             html += '<button class="btn btn-sm btn-icon text-danger deletePayment" data-payment-uid="' + parseInt(r.PaymentUID, 10) + '"' +
                 ' data-bs-toggle="tooltip" title="Delete payment"><i class="ph ph-trash"></i></button>';

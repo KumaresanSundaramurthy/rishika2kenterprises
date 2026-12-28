@@ -23,6 +23,7 @@ $_allowedAppSidebars = ['dark', 'tinted', 'light'];
 $_allowedAppDensity  = ['compact', 'comfortable', 'spacious'];
 $_allowedAppRadii    = ['sharp', 'default', 'rounded'];
 $_allowedAppSurfaces = ['elevated', 'bordered', 'flat'];
+$_allowedAppFontSizes = [11, 12, 13, 14, 15, 16, 17, 18];
 
 $_appTheme   = $_gsObj->appTheme   ?? 'light-indigo';
 $_appAccent  = trim((string)($_gsObj->appAccent ?? ''));
@@ -30,12 +31,14 @@ $_appSidebar = $_gsObj->appSidebar ?? 'dark';
 $_appDensity = $_gsObj->appDensity ?? 'comfortable';
 $_appRadius  = $_gsObj->appRadius  ?? 'default';
 $_appSurface = $_gsObj->appSurface ?? 'elevated';
+$_appFontSize = (int)($_gsObj->appFontSize ?? 13);
 
 if (!in_array($_appTheme, $_allowedAppThemes, true))     { $_appTheme = 'light-indigo'; }
 if (!in_array($_appSidebar, $_allowedAppSidebars, true)) { $_appSidebar = 'dark'; }
 if (!in_array($_appDensity, $_allowedAppDensity, true))  { $_appDensity = 'comfortable'; }
 if (!in_array($_appRadius, $_allowedAppRadii, true))     { $_appRadius = 'default'; }
 if (!in_array($_appSurface, $_allowedAppSurfaces, true)) { $_appSurface = 'elevated'; }
+if (!in_array($_appFontSize, $_allowedAppFontSizes, true)) { $_appFontSize = 13; }
 
 $_isCustomAccentHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $_appAccent);
 if (!$_isCustomAccentHex && !in_array($_appAccent, $_allowedAppAccents, true)) { $_appAccent = ''; }
@@ -54,4 +57,10 @@ $_htmlAppearanceAttrs =
     . ' data-app-sidebar="' . htmlspecialchars($_appSidebar, ENT_QUOTES, 'UTF-8') . '"'
     . ' data-app-density="' . htmlspecialchars($_appDensity, ENT_QUOTES, 'UTF-8') . '"'
     . ' data-app-radius="' . htmlspecialchars($_appRadius, ENT_QUOTES, 'UTF-8') . '"'
-    . ' data-app-surface="' . htmlspecialchars($_appSurface, ENT_QUOTES, 'UTF-8') . '"';
+    . ' data-app-surface="' . htmlspecialchars($_appSurface, ENT_QUOTES, 'UTF-8') . '"'
+    . ' data-app-font-size="' . $_appFontSize . '"';
+
+/* Every authenticated ERP header includes this partial, so the saved org font
+   size applies app-wide. 13px maps to the existing 16px root (a no-op). */
+$_appRootFontSize = rtrim(rtrim(number_format(16 * ($_appFontSize / 13), 4, '.', ''), '0'), '.');
+$_htmlAppearanceAttrs .= ' style="--bs-root-font-size:' . $_appRootFontSize . 'px;--bs-menu-width:224px;--bs-menu-collapsed-width:68px"';

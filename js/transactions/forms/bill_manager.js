@@ -4157,7 +4157,7 @@ function formationTableBillItems(productRow) {
         ? `<div class="bill-desc-wrap d-flex align-items-start gap-1 mt-1${_descHidden}">
              <button type="button" class="btn p-0 editable-description" data-id="${productRow.id}"
                      title="Edit description"
-                     style="flex-shrink:0;color:#8592a3;font-size:12px;line-height:1;margin-top:2px;">
+                     style="flex-shrink:0;color:#8592a3;font-size:0.75rem;line-height:1;margin-top:2px;">
                <i class="ph ph-note-pencil"></i>
              </button>
              <span class="bill-desc-text transtext-small text-muted"
@@ -4167,7 +4167,7 @@ function formationTableBillItems(productRow) {
         : `<div class="bill-desc-wrap d-flex align-items-start gap-1 mt-1${_descHidden}">
              <button type="button" class="btn p-0 editable-description" data-id="${productRow.id}"
                      title="Add description"
-                     style="flex-shrink:0;color:#adb5bd;font-size:12px;line-height:1;margin-top:2px;">
+                     style="flex-shrink:0;color:#adb5bd;font-size:0.75rem;line-height:1;margin-top:2px;">
                <i class="ph ph-plus-circle"></i>
              </button>
              <span class="bill-desc-text transtext-small" style="color:#adb5bd;font-style:italic;">Add description</span>
@@ -4192,7 +4192,7 @@ function formationTableBillItems(productRow) {
     const comboBOMBtn = productRow.isComposite
         ? `<button type="button" class="btn p-0 ms-1 combo-bom-btn" data-id="${productRow.id}"
                title="View / edit combo breakdown"
-               style="color:#7c3aed;font-size:13px;line-height:1;vertical-align:middle;">
+               style="color:#7c3aed;font-size:0.8125rem;line-height:1;vertical-align:middle;">
                <i class="ph ph-stack"></i>
            </button>`
         : '';

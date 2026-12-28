@@ -113,7 +113,7 @@
                                     <th>#</th>
                                     <th>Item Name</th>
                                     <th>Quantity</th>
-                                    <th>Action</th>
+                                    <th class="text-center">Action</th>
                                 </tr>
                             </thead>
                             <tbody id="ComboComponentsBody">

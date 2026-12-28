@@ -84,11 +84,14 @@ $this->load->view('common/header'); ?>
                     </div>
                 </div>
 
-                <?php $this->load->view('common/footer'); ?>
-            </div>
-        </div>
-    </div>
-</div>
+                </div><!-- /content-wrapper -->
+
+            <?php $this->load->view('common/footer_desc'); ?>
+        </div><!-- /layout-page -->
+    </div><!-- /layout-container -->
+</div><!-- /layout-wrapper -->
+
+        <?php $this->load->view('common/footer'); ?>
 
 <!-- ── Recurring Journal Modal ─────────────────────────────────────────────── -->
 <div class="modal fade" id="recurJournalModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
@@ -212,11 +215,11 @@ $this->load->view('common/header'); ?>
      */
     function _rjBuildRows(rows, offset) {
         if (!rows || !rows.length) {
-            return '<tr class=”r2k-empty-row”><td colspan=”8”>' +
-                '<div class=”r2k-list-empty”><div class=”r2k-list-empty-inner”>' +
-                '<div class=”r2k-empty-icon icon-secondary”><i class=”ph ph-arrows-clockwise”></i></div>' +
-                '<div class=”r2k-empty-title”>No recurring journals</div>' +
-                '<div class=”r2k-empty-sub”>Schedule recurring journal entries to automate periodic financial transactions.</div>' +
+            return '<tr class="r2k-empty-row"><td colspan="8">' +
+                '<div class="r2k-list-empty"><div class="r2k-list-empty-inner">' +
+                '<div class="r2k-empty-icon icon-secondary"><i class="ph ph-arrows-clockwise"></i></div>' +
+                '<div class="r2k-empty-title">No recurring journals</div>' +
+                '<div class="r2k-empty-sub">Schedule recurring journal entries to automate periodic financial transactions.</div>' +
                 '</div></div></td></tr>';
         }
         var today = new Date().toISOString().slice(0, 10);
@@ -242,32 +245,32 @@ $this->load->view('common/header'); ?>
             var freq    = row.Frequency || '';
             var freqCls = _rjFreqBadge[freq] || 'bg-label-secondary';
 
-            html += '<tr class=”' + (isDue ? 'rj-row-due' : '') + '”>';
-            html += '<td class=”text-muted” style=”font-size:var(--r2k-text-78);”>' + (offset + i + 1) + '</td>';
-            html += '<td><div class=”fw-semibold” style=”font-size:var(--r2k-text-85);”>' + _esc(row.Title || '—') + '</div>';
-            if (row.Narration) html += '<div class=”text-muted” style=”font-size:var(--r2k-text-78);”>' + _esc(row.Narration) + '</div>';
+            html += '<tr class="' + (isDue ? 'rj-row-due' : '') + '">';
+            html += '<td class="text-muted" style="font-size:var(--r2k-text-78);">' + (offset + i + 1) + '</td>';
+            html += '<td><div class="fw-semibold" style="font-size:var(--r2k-text-85);">' + _esc(row.Title || '—') + '</div>';
+            if (row.Narration) html += '<div class="text-muted" style="font-size:var(--r2k-text-78);">' + _esc(row.Narration) + '</div>';
             html += '</td>';
-            html += '<td><span class=”badge ' + freqCls + '” style=”font-size:var(--r2k-text-70);”>' + _esc(freq) + '</span></td>';
-            html += '<td style=”font-size:var(--r2k-text-82);white-space:nowrap;”>' + _esc(row.StartDate || '—') + '<span class=”text-muted”> → </span>';
-            html += endDate ? _esc(endDate) : '<em class=”text-muted”>Ongoing</em>';
+            html += '<td><span class="badge ' + freqCls + '" style="font-size:var(--r2k-text-70);">' + _esc(freq) + '</span></td>';
+            html += '<td style="font-size:var(--r2k-text-82);white-space:nowrap;">' + _esc(row.StartDate || '—') + '<span class="text-muted"> → </span>';
+            html += endDate ? _esc(endDate) : '<em class="text-muted">Ongoing</em>';
             html += '</td>';
-            html += '<td style=”font-size:var(--r2k-text-82);white-space:nowrap;”>';
-            if (isDue && status === 'Overdue') html += '<span class=”text-danger fw-semibold”>' + _esc(nextRun || '—') + '</span>';
+            html += '<td style="font-size:var(--r2k-text-82);white-space:nowrap;">';
+            if (isDue && status === 'Overdue') html += '<span class="text-danger fw-semibold">' + _esc(nextRun || '—') + '</span>';
             else html += _esc(nextRun || '—');
             html += '</td>';
-            html += '<td style=”font-size:var(--r2k-text-82);color:#64748b;”>' + _esc(row.LastRunDate || '—') + '</td>';
-            html += '<td><span class=”badge ' + sCls + '” style=”font-size:var(--r2k-text-70);”>' + status + '</span></td>';
-            html += '<td class=”text-center”><div class=”d-flex align-items-center justify-content-center gap-1”>';
+            html += '<td style="font-size:var(--r2k-text-82);color:#64748b;">' + _esc(row.LastRunDate || '—') + '</td>';
+            html += '<td><span class="badge ' + sCls + '" style="font-size:var(--r2k-text-70);">' + status + '</span></td>';
+            html += '<td class="text-center"><div class="d-flex align-items-center justify-content-center gap-1">';
             if (isDue) {
-                html += '<button class=”btn btn-icon btn-sm text-warning rj-post-btn” data-uid=”' + uid + '” data-title=”' + _esc(row.Title || '') + '” title=”Post Now”><i class=”ph ph-play-circle”></i></button>';
+                html += '<button class="btn btn-icon btn-sm text-warning rj-post-btn" data-uid="' + uid + '" data-title="' + _esc(row.Title || '') + '" title="Post Now"><i class="ph ph-play-circle"></i></button>';
             }
-            html += '<button class=”btn btn-icon btn-sm text-primary rj-edit-btn” data-uid=”' + uid + '” title=”Edit”><i class=”ph ph-note-pencil”></i></button>';
+            html += '<button class="btn btn-icon btn-sm text-primary rj-edit-btn" data-uid="' + uid + '" title="Edit"><i class="ph ph-note-pencil"></i></button>';
             if (isActive) {
-                html += '<button class=”btn btn-icon btn-sm text-warning rj-toggle-btn” data-uid=”' + uid + '” data-active=”1” title=”Pause”><i class=”ph ph-pause-circle”></i></button>';
+                html += '<button class="btn btn-icon btn-sm text-warning rj-toggle-btn" data-uid="' + uid + '" data-active="1" title="Pause"><i class="ph ph-pause-circle"></i></button>';
             } else {
-                html += '<button class=”btn btn-icon btn-sm text-success rj-toggle-btn” data-uid=”' + uid + '” data-active=”0” title=”Resume”><i class=”ph ph-play-circle”></i></button>';
+                html += '<button class="btn btn-icon btn-sm text-success rj-toggle-btn" data-uid="' + uid + '" data-active="0" title="Resume"><i class="ph ph-play-circle"></i></button>';
             }
-            html += '<button class=”btn btn-icon btn-sm text-danger rj-delete-btn” data-uid=”' + uid + '” data-title=”' + _esc(row.Title || '') + '” title=”Delete”><i class=”ph ph-trash”></i></button>';
+            html += '<button class="btn btn-icon btn-sm text-danger rj-delete-btn" data-uid="' + uid + '" data-title="' + _esc(row.Title || '') + '" title="Delete"><i class="ph ph-trash"></i></button>';
             html += '</div></td></tr>';
         });
         return html;
@@ -283,15 +286,15 @@ $this->load->view('common/header'); ?>
         if (totalPages <= 1) return '';
         var from = (page - 1) * RowLimit + 1;
         var to   = Math.min(page * RowLimit, total);
-        var html = '<div class=”col-auto text-muted” style=”font-size:var(--r2k-text-82);”>Showing ' + from + '–' + to + ' of ' + total + '</div>';
-        html += '<nav class=”col-auto”><ul class=”pagination pagination-sm mb-0 gap-1”>';
-        html += '<li class=”page-item' + (page <= 1 ? ' disabled' : '') + '”><a class=”page-link” href=”#” data-page=”' + (page - 1) + '”>&laquo;</a></li>';
+        var html = '<div class="col-auto text-muted" style="font-size:var(--r2k-text-82);">Showing ' + from + '–' + to + ' of ' + total + '</div>';
+        html += '<nav class="col-auto"><ul class="pagination pagination-sm mb-0 gap-1">';
+        html += '<li class="page-item' + (page <= 1 ? ' disabled' : '') + '"><a class="page-link" href="#" data-page="' + (page - 1) + '">&laquo;</a></li>';
         var start = Math.max(1, page - 2), end = Math.min(totalPages, start + 4);
         start = Math.max(1, end - 4);
         for (var p = start; p <= end; p++) {
-            html += '<li class=”page-item' + (p === page ? ' active' : '') + '”><a class=”page-link” href=”#” data-page=”' + p + '”>' + p + '</a></li>';
+            html += '<li class="page-item' + (p === page ? ' active' : '') + '"><a class="page-link" href="#" data-page="' + p + '">' + p + '</a></li>';
         }
-        html += '<li class=”page-item' + (page >= totalPages ? ' disabled' : '') + '”><a class=”page-link” href=”#” data-page=”' + (page + 1) + '”>&raquo;</a></li>';
+        html += '<li class="page-item' + (page >= totalPages ? ' disabled' : '') + '"><a class="page-link" href="#" data-page="' + (page + 1) + '">&raquo;</a></li>';
         html += '</ul></nav>';
         return html;
     }
@@ -344,13 +347,13 @@ $this->load->view('common/header'); ?>
      * @returns {string}
      */
     function _rjRowHtml(idx) {
-        return '<tr id=”rj-row-' + idx + '”>' +
-            '<td class=”text-center text-muted” style=”vertical-align:middle;”>' + (idx + 1) + '</td>' +
-            '<td><select class=”rj-ledger-select form-select form-select-sm” data-idx=”' + idx + '” style=”min-width:200px;”><option value=””>Search account...</option></select></td>' +
-            '<td><input type=”number” class=”form-control form-control-sm rj-dr” min=”0” step=”0.01” placeholder=”0.00” data-idx=”' + idx + '”></td>' +
-            '<td><input type=”number” class=”form-control form-control-sm rj-cr” min=”0” step=”0.01” placeholder=”0.00” data-idx=”' + idx + '”></td>' +
-            '<td><input type=”text” class=”form-control form-control-sm rj-part” placeholder=”Particulars (optional)” data-idx=”' + idx + '”></td>' +
-            '<td class=”text-center”><button type=”button” class=”btn btn-icon btn-sm text-danger rj-remove-row” data-idx=”' + idx + '” title=”Remove”><i class=”ph ph-minus-circle”></i></button></td>' +
+        return '<tr id="rj-row-' + idx + '">' +
+            '<td class="text-center text-muted" style="vertical-align:middle;">' + (idx + 1) + '</td>' +
+            '<td><select class="rj-ledger-select form-select form-select-sm" data-idx="' + idx + '" style="min-width:200px;"><option value="">Search account...</option></select></td>' +
+            '<td><input type="number" class="form-control form-control-sm rj-dr" min="0" step="0.01" placeholder="0.00" data-idx="' + idx + '"></td>' +
+            '<td><input type="number" class="form-control form-control-sm rj-cr" min="0" step="0.01" placeholder="0.00" data-idx="' + idx + '"></td>' +
+            '<td><input type="text" class="form-control form-control-sm rj-part" placeholder="Particulars (optional)" data-idx="' + idx + '"></td>' +
+            '<td class="text-center"><button type="button" class="btn btn-icon btn-sm text-danger rj-remove-row" data-idx="' + idx + '" title="Remove"><i class="ph ph-minus-circle"></i></button></td>' +
         '</tr>';
     }
 
@@ -532,7 +535,7 @@ $this->load->view('common/header'); ?>
         });
         if (!valid || lines.length === 0) { Swal.fire({ icon: 'warning', title: 'All lines must have an account selected.' }); return; }
         if (Math.abs(dr - cr) > 0.01)    { Swal.fire({ icon: 'warning', title: 'Journal is not balanced', text: 'Debit must equal Credit.' }); return; }
-        var $btn = $(this).prop('disabled', true).html('<span class=”spinner-border spinner-border-sm me-1”></span>Saving...');
+        var $btn = $(this).prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span>Saving...');
         var payload = { RecurUID: recurUID, Title: title, Narration: narration, Frequency: frequency, StartDate: startDate, Lines: JSON.stringify(lines), orgId: parseInt(JwtData.Org.OrgUID, 10), userId: parseInt(JwtData.User.UserUID, 10) };
         if (endDate) payload.EndDate = endDate;
         $.ajax({
@@ -541,14 +544,14 @@ $this->load->view('common/header'); ?>
             data:     payload,
             dataType: 'json',
             success: function (d) {
-                $btn.prop('disabled', false).html('<i class=”ph ph-floppy-disk me-1”></i>Save');
+                $btn.prop('disabled', false).html('<i class="ph ph-floppy-disk me-1"></i>Save');
                 if (d.Error) { showAlertMessageSwal('error', '', d.Message); return; }
                 $('#recurJournalModal').modal('hide');
                 Swal.fire({ icon: 'success', title: d.Message, timer: 1800, showConfirmButton: false })
                     .then(function () { _rjLoad(1); });
             },
             error: function () {
-                $btn.prop('disabled', false).html('<i class=”ph ph-floppy-disk me-1”></i>Save');
+                $btn.prop('disabled', false).html('<i class="ph ph-floppy-disk me-1"></i>Save');
                 showToastNotification('Request failed.', 'error');
             }
         });

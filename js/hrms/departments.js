@@ -34,7 +34,7 @@
         + '<td class="fw-semibold">' + _esc(row.DepartmentName || '—') + '</td>'
         + '<td class="text-muted">' + _esc(row.Description || '—') + '</td>'
         + '<td><span class="badge bg-label-' + (isSystem ? 'info' : 'secondary') + '">' + (isSystem ? 'System' : 'Custom') + '</span></td>'
-        + '<td><div class="d-flex align-items-center gap-1">'
+        + '<td class="text-center"><div class="d-flex align-items-center justify-content-center gap-1">'
         + '<button class="btn btn-icon btn-sm text-primary dept-edit-btn"'
         + ' data-uid="' + uid + '"'
         + ' data-is-system="' + isSystem + '"'

@@ -116,6 +116,26 @@ const decimalPlaces   = 2;
     });
 }());
 
+/* ── Session slide on settings saves ────────────────────────────────────────
+   After any successful api/settings/update* call, extend the session and its
+   Upstash keys back to the full login window via /cache/extend (the API
+   re-signs the JWT; this endpoint resets the cookie). JwtToken is swapped so
+   in-page service calls keep using the freshly-signed token. */
+(function() {
+    var _extendedAt = 0;
+    $(document).ajaxSuccess(function(e, xhr, opts) {
+        if (!opts || !opts.url) return;
+        if (opts.url.indexOf(global_services_url) !== 0) return;
+        if (opts.url.indexOf('/api/settings/update') === -1) return;
+        var now = Date.now();
+        if (now - _extendedAt < 3000) return; /* one slide per save burst */
+        _extendedAt = now;
+        $.post(global_base_url + 'cache/extend', function(r) {
+            if (r && !r.Error && r.Token) JwtToken = r.Token;
+        }, 'json');
+    });
+}());
+
 $(function() {
 	'use strict';
 

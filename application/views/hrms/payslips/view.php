@@ -44,7 +44,7 @@
             </div>
             <div class="table-responsive">
               <table class="table trans-table MainviewTable mb-0">
-                <thead class="r2k-thead"><tr><th><?php echo '#'; ?></th><th><?php echo 'Employee'; ?></th><th><?php echo 'Period'; ?></th><th><?php echo 'Gross'; ?></th><th><?php echo 'Deductions'; ?></th><th><?php echo 'Net Payable'; ?></th><th><?php echo 'Status'; ?></th><th class="th-act"><?php echo 'Actions'; ?></th></tr></thead>
+                <thead class="r2k-thead"><tr><th><?php echo '#'; ?></th><th><?php echo 'Employee'; ?></th><th><?php echo 'Period'; ?></th><th><?php echo 'Gross'; ?></th><th><?php echo 'Deductions'; ?></th><th><?php echo 'Net Payable'; ?></th><th><?php echo 'Status'; ?></th><th class="th-act text-center"><?php echo 'Actions'; ?></th></tr></thead>
                 <tbody class="r2k-tbody table-border-bottom-0" id="PayslipTableBody"><?php echo $ModRowData ?? ''; ?></tbody>
               </table>
             </div>

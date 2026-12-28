@@ -71,7 +71,7 @@
                                             <th>Key</th>
                                             <th>Category</th>
                                             <th class="r2k-col-date">Last Updated</th>
-                                            <th class="th-act">Actions</th>
+                                            <th class="th-act text-center">Actions</th>
                                         </tr>
                                     </thead>
                                     <tbody class="r2k-tbody table-border-bottom-0"></tbody>
@@ -84,6 +84,8 @@
                     </div>
                 </div>
             </div>
+
+            <?php $this->load->view('common/footer_desc'); ?>
         </div>
     </div>
 </div>

@@ -70,7 +70,7 @@ class Cache extends CI_Controller {
     // POST /cache/refresh  — rebuilds user cache from DB (calls globalservice)
     public function refresh() {
         try {
-            services_post('api/auth/refreshUserCache', [
+            services_post('api/auth/refreshAppCache', [
                 'userUID' => (int)$this->pageData['JwtData']->User->UserUID,
                 'jwtKey'  => $this->pageData['JwtUserKey'],
                 'orgId'   => (int)$this->pageData['JwtData']->Org->OrgUID,
@@ -80,6 +80,32 @@ class Cache extends CI_Controller {
             notifyError('Cache::refresh', $e);
             $this->_json(['Error' => true, 'Message' => $e->getMessage()], 500);
         }
+    }
+
+    // POST /cache/extend — slides the login session after user-initiated saves (settings/appearance).
+    // The API re-signs the JWT and extends every sign-in Upstash key to the full window; this
+    // endpoint re-issues the CI cookie with the fresh token (same options as at login).
+    public function extend() {
+        $jwt = get_cookie(getenv('JWT_COOKIE_NAME'));
+        if (!$jwt) {
+            $this->_json(['Error' => true, 'Message' => 'No active session'], 401);
+            return;
+        }
+        $resp = services_post('api/auth/login/refresh', [], ['Authorization: Bearer ' . $jwt], 10);
+        if (empty($resp->token)) {
+            $this->_json(['Error' => true, 'Message' => 'Session extend failed']);
+            return;
+        }
+        $ttl     = max(60, (int)($resp->expiresIn ?? 0));
+        $isHttps = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+        setcookie(getenv('JWT_COOKIE_NAME'), $resp->token, [
+            'expires'  => time() + $ttl,
+            'path'     => '/',
+            'httponly' => true,
+            'samesite' => 'Lax',
+            'secure'   => $isHttps,
+        ]);
+        $this->_json(['Error' => false, 'Token' => $resp->token, 'TTL' => $ttl]);
     }
 
     // ─── helpers ─────────────────────────────────────────────────────────────

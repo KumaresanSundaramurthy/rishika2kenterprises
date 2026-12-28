@@ -114,7 +114,7 @@ function _buildRntRows(rows, offset) {
             + '<td class="text-end"><span style="font-size:var(--r2k-text-90);">' + fmt(grandTotal) + '</span></td>'
             + '<td class="text-end"><span style="font-size:var(--r2k-text-90);">' + fmt(totalPaid) + '</span></td>'
             + '<td class="text-end"><span style="font-size:var(--r2k-text-90);color:' + (balance > 0 ? '#d97706' : 'inherit') + ';">' + fmt(balance) + '</span></td>'
-            + '<td>' + actHtml + '</td>'
+            + '<td class="text-center">' + actHtml + '</td>'
             + '</tr>';
     });
     return html;

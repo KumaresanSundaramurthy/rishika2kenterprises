@@ -54,10 +54,10 @@ $partyLabel = ($partyType === 'vendor') ? 'Vendor' : 'Customer';
                 data-bs-toggle="dropdown" data-bs-auto-close="outside"
                 aria-expanded="false">
             <span class="tfb-label">Status</span>
-            <i class="ph ph-x tfb-clear-x d-none" style="font-size:var(--r2k-text-md);margin-left:2px;"></i>
-            <i class="ph ph-caret-down" style="font-size:var(--r2k-text-sm);"></i>
+            <i class="ph ph-x tfb-clear-x d-none r2k-text-md" style="margin-left:2px"></i>
+            <i class="ph ph-caret-down r2k-text-sm"></i>
         </button>
-        <ul class="dropdown-menu shadow" style="min-width:160px;font-size:var(--r2k-text-82);">
+        <ul class="dropdown-menu shadow r2k-text-82" style="min-width:160px">
             <li><a class="dropdown-item tfb-status-item" href="javascript:void(0);" data-val="Pending">
                 <span class="badge me-1" style="background:#fff3e0;color:#e65100;border:1px solid #ffcc80;font-weight:500;">●</span> Pending
             </a></li>
@@ -80,10 +80,10 @@ $partyLabel = ($partyType === 'vendor') ? 'Vendor' : 'Customer';
                 data-bs-toggle="dropdown" data-bs-auto-close="outside"
                 aria-expanded="false">
             <span class="tfb-label">Mode</span>
-            <i class="ph ph-x tfb-clear-x d-none" style="font-size:var(--r2k-text-md);margin-left:2px;"></i>
-            <i class="ph ph-caret-down" style="font-size:var(--r2k-text-sm);"></i>
+            <i class="ph ph-x tfb-clear-x d-none r2k-text-md" style="margin-left:2px"></i>
+            <i class="ph ph-caret-down r2k-text-sm"></i>
         </button>
-        <ul class="dropdown-menu shadow" style="min-width:160px;font-size:var(--r2k-text-82);">
+        <ul class="dropdown-menu shadow r2k-text-82" style="min-width:160px">
             <?php foreach ($paymentTypes as $pt): ?>
             <li><a class="dropdown-item tfb-mode-item" href="javascript:void(0);"
                    data-val="<?php echo htmlspecialchars($pt->Name, ENT_QUOTES); ?>">
@@ -103,12 +103,12 @@ $partyLabel = ($partyType === 'vendor') ? 'Vendor' : 'Customer';
                 data-default-label="<?php echo $partyLabel; ?>"
                 data-bs-toggle="dropdown" data-bs-auto-close="outside"
                 aria-expanded="false">
-            <i class="ph ph-user" style="font-size:var(--r2k-text-md);"></i>
+            <i class="ph ph-user r2k-text-md"></i>
             <span class="tfb-label"><?php echo $partyLabel; ?></span>
-            <i class="ph ph-x tfb-clear-x d-none" style="font-size:var(--r2k-text-md);margin-left:2px;"></i>
-            <i class="ph ph-caret-down" style="font-size:var(--r2k-text-sm);"></i>
+            <i class="ph ph-x tfb-clear-x d-none r2k-text-md" style="margin-left:2px"></i>
+            <i class="ph ph-caret-down r2k-text-sm"></i>
         </button>
-        <div class="dropdown-menu shadow tfb-party-dropdown p-0" style="min-width:230px;font-size:var(--r2k-text-82);">
+        <div class="dropdown-menu shadow tfb-party-dropdown p-0 r2k-text-82" style="min-width:230px">
             <div class="p-2 border-bottom">
                 <input type="text" id="tfbPartySearch" class="form-control form-control-sm"
                        placeholder="Search <?php echo strtolower($partyLabel); ?>…" autocomplete="off">
@@ -128,12 +128,12 @@ $partyLabel = ($partyType === 'vendor') ? 'Vendor' : 'Customer';
                 data-default-label="User"
                 data-bs-toggle="dropdown" data-bs-auto-close="outside"
                 aria-expanded="false">
-            <i class="ph ph-user-check" style="font-size:var(--r2k-text-md);"></i>
+            <i class="ph ph-user-check r2k-text-md"></i>
             <span class="tfb-label">User</span>
-            <i class="ph ph-x tfb-clear-x d-none" style="font-size:var(--r2k-text-md);margin-left:2px;"></i>
-            <i class="ph ph-caret-down" style="font-size:var(--r2k-text-sm);"></i>
+            <i class="ph ph-x tfb-clear-x d-none r2k-text-md" style="margin-left:2px"></i>
+            <i class="ph ph-caret-down r2k-text-sm"></i>
         </button>
-        <ul class="dropdown-menu shadow" style="min-width:180px;font-size:var(--r2k-text-82);max-height:220px;overflow-y:auto;">
+        <ul class="dropdown-menu shadow r2k-text-82" style="min-width:180px;max-height:220px;overflow-y:auto">
             <?php foreach ($orgUsers as $u): ?>
             <li><a class="dropdown-item tfb-user-item" href="javascript:void(0);"
                    data-uid="<?php echo (int)($u->UserUID ?? 0); ?>"
@@ -146,59 +146,12 @@ $partyLabel = ($partyType === 'vendor') ? 'Vendor' : 'Customer';
     <?php endif; ?>
 
     <?php /* ── Active filter count badge + Clear All ─────────────────── */ ?>
-    <span id="tfbActiveBadge" class="badge bg-primary d-none" style="font-size:var(--r2k-text-xs);padding:3px 7px;border-radius:10px;"></span>
+    <span id="tfbActiveBadge" class="badge bg-primary d-none r2k-text-xs" style="padding:3px 7px;border-radius:10px"></span>
     <a href="javascript:void(0);" id="tfbClearAll" class="tfb-clear-all d-none" title="Clear all filters">
         <i class="ph ph-funnel"></i> Clear
     </a>
 
 </div>
 
-<style>
-/* ── Filter bar pill (active state) ────────────────────────────────── */
-.tfb-pill.tfb-active {
-    background  : #e8f0fe;
-    color       : #1a73e8;
-    border-color: #a8c7fa;
-    font-weight : 500;
-}
-.tfb-pill.tfb-active .tfb-clear-x { color: #1a73e8; }
-.tfb-pill.tfb-active:hover         { background: #d2e3fc; }
 
-/* ── Clear All link ─────────────────────────────────────────────────── */
-.tfb-clear-all {
-    font-size:var(--r2k-text-78);
-    color      : #6c757d;
-    white-space: nowrap;
-    display    : flex;
-    align-items: center;
-    gap        : 3px;
-}
-.tfb-clear-all:hover { color: #dc3545; }
-
-/* ── Party dropdown list ────────────────────────────────────────────── */
-.tfb-party-list {
-    max-height  : 240px;
-    overflow-y  : auto;
-    padding     : 4px 0;
-}
-.tfb-party-item {
-    display    : flex;
-    align-items: center;
-    justify-content: space-between;
-    padding    : 5px 12px;
-    color      : #212529;
-    transition : background .12s;
-    text-decoration: none;
-}
-.tfb-party-item:hover         { background: #f0f4ff; color: #212529; }
-.tfb-party-item.tfb-party-selected { background: #e8f0fe; color: #1a73e8; }
-.tfb-party-name { font-size:var(--r2k-text-82); }
-.tfb-party-area { font-size:var(--r2k-text-sm); color: #888; }
-.tfb-party-empty {
-    padding   : 10px 12px;
-    color     : #888;
-    font-size:var(--r2k-text-md);
-    text-align: center;
-}
-</style>
 <?php endif; ?>

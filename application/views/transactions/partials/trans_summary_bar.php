@@ -59,8 +59,8 @@ $_bShowPrintBtn = ($_bShowPrint === 'create_only') ? !$_bIsEdit : (!$_bIsEdit ||
         </div>
         <?php else: ?>
         <div style="padding-right:20px;">
-            <div class="fw-bold" style="font-size:.95rem;">TOTAL &nbsp;<span style="color:#0d6efd;" id="<?php echo $_bPfx; ?>GrandTotal"><?php echo $_bCur; ?> 0.00</span></div>
-            <div class="text-muted" style="font-size:.74rem;">Includes Total Tax &nbsp;<span id="<?php echo $_bPfx; ?>TotalTax">0.00</span></div>
+            <div class="fw-bold r2k-text-90">TOTAL &nbsp;<span style="color:#0d6efd;" id="<?php echo $_bPfx; ?>GrandTotal"><?php echo $_bCur; ?> 0.00</span></div>
+            <div class="text-muted r2k-text-74">Includes Total Tax &nbsp;<span id="<?php echo $_bPfx; ?>TotalTax">0.00</span></div>
         </div>
         <?php endif; ?>
 
@@ -69,8 +69,8 @@ $_bShowPrintBtn = ($_bShowPrint === 'create_only') ? !$_bIsEdit : (!$_bIsEdit ||
         <div id="<?php echo $_bPfx; ?>PaidGroup" class="d-none d-flex align-items-stretch">
             <div style="width:1px;background:#c5dcff;margin:0 20px;flex-shrink:0;"></div>
             <div>
-                <div style="font-size:.74rem;color:#198754;font-weight:600;"><i class="ph ph-check-circle me-1"></i>Total Paid</div>
-                <div class="fw-bold" style="font-size:.92rem;color:#198754;"><span id="<?php echo $_bPfx; ?>TotalPaid"><?php echo $_bCur; ?> 0.00</span></div>
+                <div class="r2k-text-74" style="color:#198754;font-weight:600"><i class="ph ph-check-circle me-1"></i>Total Paid</div>
+                <div class="fw-bold r2k-text-90" style="color:#198754"><span id="<?php echo $_bPfx; ?>TotalPaid"><?php echo $_bCur; ?> 0.00</span></div>
             </div>
         </div>
 
@@ -78,8 +78,8 @@ $_bShowPrintBtn = ($_bShowPrint === 'create_only') ? !$_bIsEdit : (!$_bIsEdit ||
         <div id="<?php echo $_bPfx; ?>BalanceGroup" class="d-none d-flex align-items-stretch">
             <div style="width:1px;background:#c5dcff;margin:0 20px;flex-shrink:0;"></div>
             <div>
-                <div style="font-size:.74rem;color:#dc3545;font-weight:600;"><i class="ph ph-wallet me-1"></i>Balance</div>
-                <div class="fw-bold" style="font-size:.92rem;color:#dc3545;"><span id="<?php echo $_bPfx; ?>BalanceAmt"><?php echo $_bCur; ?> 0.00</span></div>
+                <div class="r2k-text-74" style="color:#dc3545;font-weight:600"><i class="ph ph-wallet me-1"></i>Balance</div>
+                <div class="fw-bold r2k-text-90" style="color:#dc3545"><span id="<?php echo $_bPfx; ?>BalanceAmt"><?php echo $_bCur; ?> 0.00</span></div>
             </div>
         </div>
         <?php endif; ?>
@@ -89,8 +89,8 @@ $_bShowPrintBtn = ($_bShowPrint === 'create_only') ? !$_bIsEdit : (!$_bIsEdit ||
         <div id="<?php echo $_bPfx; ?>ExcessGroup" class="d-none d-flex align-items-stretch">
             <div style="width:1px;background:#c5dcff;margin:0 20px;flex-shrink:0;"></div>
             <div>
-                <div style="font-size:.74rem;color:#f59e0b;font-weight:600;"><i class="ph ph-warning-circle me-1"></i>Excess</div>
-                <div class="fw-bold" style="font-size:.92rem;color:#f59e0b;"><span id="<?php echo $_bPfx; ?>ExcessAmt"><?php echo $_bCur; ?> 0.00</span></div>
+                <div class="r2k-text-74" style="color:#f59e0b;font-weight:600"><i class="ph ph-warning-circle me-1"></i>Excess</div>
+                <div class="fw-bold r2k-text-90" style="color:#f59e0b"><span id="<?php echo $_bPfx; ?>ExcessAmt"><?php echo $_bCur; ?> 0.00</span></div>
             </div>
         </div>
         <?php endif; ?>
@@ -115,7 +115,7 @@ $_bShowPrintBtn = ($_bShowPrint === 'create_only') ? !$_bIsEdit : (!$_bIsEdit ||
                     data-bs-toggle="dropdown" aria-expanded="false">
                 <i class="ph ph-printer me-1"></i><?php echo 'Save &amp; Print'; ?>
             </button>
-            <ul class="dropdown-menu dropdown-menu-end shadow dropup" style="min-width:175px;font-size:var(--r2k-text-82);">
+            <ul class="dropdown-menu dropdown-menu-end shadow dropup r2k-text-82" style="min-width:175px">
                 <li><button type="button" class="dropdown-item py-1" <?php echo $_bAction; ?>="save_a4"><i class="ph ph-file text-primary me-2"></i><?php echo 'Save & Print A4'; ?></button></li>
                 <li><button type="button" class="dropdown-item py-1" <?php echo $_bAction; ?>="save_a5"><i class="ph ph-file text-info me-2"></i><?php echo 'Save & Print A5'; ?></button></li>
                 <li><button type="button" class="dropdown-item py-1" <?php echo $_bAction; ?>="save_thermal"><i class="ph ph-receipt text-success me-2"></i><?php echo 'Save & Print Thermal'; ?></button></li>

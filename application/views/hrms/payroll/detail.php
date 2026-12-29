@@ -26,7 +26,7 @@ $badge = $statusColors[$p->PayrollStatus ?? 'Draft'] ?? 'secondary';
           <!-- Header info -->
           <div class="card mb-3">
             <div class="card-body">
-              <div class="row g-2" style="font-size:.875rem;">
+              <div class="row g-2 r2k-text-88">
                 <div class="col-md-3"><div class="text-muted"><?php echo 'Period'; ?></div><div class="fw-semibold"><?php echo $period; ?></div></div>
                 <div class="col-md-2"><div class="text-muted"><?php echo 'Status'; ?></div><span class="badge bg-label-<?php echo $badge; ?>"><?php echo $p->PayrollStatus ?? '—'; ?></span></div>
                 <div class="col-md-2"><div class="text-muted"><?php echo 'Employees'; ?></div><div class="fw-semibold"><?php echo count($lines); ?></div></div>
@@ -44,7 +44,7 @@ $badge = $statusColors[$p->PayrollStatus ?? 'Draft'] ?? 'secondary';
               <a href="<?= site_url('payslips') ?>?payroll=<?php echo (int)$p->PayrollUID; ?>" class="btn btn-sm btn-outline-primary"><i class="ph ph-file me-1"></i><?php echo 'View Payslips'; ?></a>
             </div>
             <div class="table-responsive">
-              <table class="table trans-table mb-0" style="font-size:.83rem;">
+              <table class="table trans-table mb-0 r2k-text-82">
                 <thead class="r2k-thead">
                   <tr><th><?php echo '#'; ?></th><th><?php echo 'Employee'; ?></th><th><?php echo 'Type'; ?></th><th><?php echo 'Present'; ?></th><th><?php echo 'Absent'; ?></th><th><?php echo 'Gross'; ?></th><th><?php echo 'Adv. Rec.'; ?></th><th><?php echo 'Deductions'; ?></th><th class="text-success"><?php echo 'Net'; ?></th><th><?php echo 'Payslip'; ?></th></tr>
                 </thead>
@@ -54,7 +54,7 @@ $badge = $statusColors[$p->PayrollStatus ?? 'Draft'] ?? 'secondary';
                     <td class="text-muted"><?php echo $sn; ?></td>
                     <td>
                       <div class="fw-semibold"><?php echo htmlspecialchars($ln->EmployeeName ?? ''); ?></div>
-                      <div class="text-muted" style="font-size:var(--r2k-text-75);"><?php echo htmlspecialchars($ln->EmployeeCode ?? ''); ?></div>
+                      <div class="text-muted r2k-text-75"><?php echo htmlspecialchars($ln->EmployeeCode ?? ''); ?></div>
                     </td>
                     <td><span class="badge bg-label-secondary"><?php echo $ln->SalaryType ?? '—'; ?></span></td>
                     <td><?php echo number_format((float)($ln->PresentDays ?? 0), 1); ?></td>

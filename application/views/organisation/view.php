@@ -275,28 +275,7 @@
 
 <?php $this->load->view('common/footer'); ?>
 
-<style>
-.org-country-frozen {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 0 12px;
-    height: 38px;
-    background: #f0f0f0;
-    border: 1px solid #d0d0d0;
-    border-radius: 6px;
-    white-space: nowrap;
-    cursor: not-allowed;
-    user-select: none;
-    flex-shrink: 0;
-}
-.org-country-code { font-size: 0.875rem; font-weight: 600; color: #555; letter-spacing: 0.02em; }
-.org-country-lock { font-size:var(--r2k-text-md); color: #999; }
 
-/* ── Address card backgrounds (point 5) ── */
-#appendBillingAddress .border { background-color: #eef6ff; }   /* billing: soft blue  */
-.org-ship-bg                  { background-color: #f0fdf4; }   /* shipping: soft green */
-</style>
 
 <script src="/js/organisation/organisation.js"></script>
 <script src="/js/common/address.js"></script>

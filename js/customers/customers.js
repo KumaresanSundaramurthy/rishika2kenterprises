@@ -191,14 +191,6 @@ function loadGroupStats(onLoaded) {
 
 /* ── HTML generation helpers ────────────────────────────────────────────── */
 
-/**
- * Escape text content for safe insertion as HTML text.
- * @param {*} str
- * @returns {string}
- */
-function _escHtml(str) {
-    return $('<div>').text(String(str == null ? '' : str)).html();
-}
 
 /**
  * Escape a value for use inside an HTML attribute (double-quoted).
@@ -260,8 +252,8 @@ function generateCustomersHtml(data, serialStart) {
     $.each(data, function (i, list) {
         var sno = serialStart + i + 1;
         var uid = parseInt(list.TablePrimaryUID, 10);
-        var sal = list.SalutationName ? _escHtml(list.SalutationName) + '. ' : '';
-        var name = sal + _escHtml(list.Name || '—');
+        var sal = list.SalutationName ? _esc(list.SalutationName) + '. ' : '';
+        var name = sal + _esc(list.Name || '—');
 
         /* Avatar */
         var imgSrc = list.PrimaryImageUrl || (list.Image ? CDN_URL + list.Image : null);
@@ -290,7 +282,7 @@ function generateCustomersHtml(data, serialStart) {
             + ' data-code="'   + _escHtmlAttr(list.CountryCode || '')  + '"'
             + (list.Area   ? ' data-area="' + _escHtmlAttr(list.Area)   + '"' : '')
             + (imgSrc      ? ' data-img="'  + _escHtmlAttr(imgSrc)      + '"' : '')
-            + '>' + _escHtml(list.Name || '') + '</span>';
+            + '>' + _esc(list.Name || '') + '</span>';
 
         /* Mobile */
         var mobileHtml;
@@ -298,9 +290,9 @@ function generateCustomersHtml(data, serialStart) {
             var fullMobile = (list.CountryCode ? list.CountryCode + ' ' : '') + list.MobileNumber;
             var waNum = (list.CountryCode + list.MobileNumber).replace(/[^0-9]/g, '');
             mobileHtml = '<div class="d-flex align-items-center gap-1">'
-                + '<span class="copy-mobile cursor-pointer" data-mobile="' + _escHtmlAttr(list.MobileNumber) + '" data-bs-toggle="tooltip" data-bs-placement="top" title="Click to copy mobile number" style="font-size:var(--r2k-text-82);">'
-                + _escHtml(fullMobile) + '</span></div>'
-                + '<a href="https://wa.me/' + _escHtmlAttr(waNum) + '?text=Hi" target="_blank" class="text-success" style="font-size:var(--r2k-text-75);"><i class="ph ph-whatsapp-logo me-1"></i>WhatsApp</a>';
+                + '<span class="copy-mobile cursor-pointer r2k-text-82" data-mobile="' + _escHtmlAttr(list.MobileNumber) + '" data-bs-toggle="tooltip" data-bs-placement="top" title="Click to copy mobile number">'
+                + _esc(fullMobile) + '</span></div>'
+                + '<a href="https://wa.me/' + _escHtmlAttr(waNum) + '?text=Hi" target="_blank" class="text-success r2k-text-75"><i class="ph ph-whatsapp-logo me-1"></i>WhatsApp</a>';
         } else {
             mobileHtml = '<span class="text-muted">—</span>';
         }
@@ -308,10 +300,10 @@ function generateCustomersHtml(data, serialStart) {
         /* GSTIN / Company */
         var gstinHtml = '';
         if (list.GSTIN) {
-            gstinHtml += '<div style="font-size:var(--r2k-text-82);font-family:monospace;">' + _escHtml(list.GSTIN) + '</div>';
+            gstinHtml += '<div class="r2k-text-82 font-monospace">' + _esc(list.GSTIN) + '</div>';
         }
         if (list.CompanyName) {
-            gstinHtml += '<div class="text-muted" style="font-size:var(--r2k-text-75);">' + _escHtml(list.CompanyName) + '</div>';
+            gstinHtml += '<div class="text-muted r2k-text-75">' + _esc(list.CompanyName) + '</div>';
         } else if (!list.GSTIN) {
             gstinHtml = '<span class="text-muted">—</span>';
         }
@@ -322,17 +314,17 @@ function generateCustomersHtml(data, serialStart) {
         var balClass = bal === 0 ? 'text-muted' : (balType === 'Debit' ? 'text-success' : 'text-danger');
         var balLabel = bal === 0 ? '' : (balType === 'Debit' ? 'To Collect' : 'To Pay');
         var balHtml  = '<div class="fw-semibold ' + balClass + '">' + sym + ' ' + (typeof smartDecimal === 'function' ? smartDecimal(bal) : bal) + '</div>'
-                     + '<div style="font-size:var(--r2k-text-sm);color:#aaa;">' + balLabel + '</div>';
+                     + '<div class="r2k-text-sm" style="color:#aaa">' + balLabel + '</div>';
 
         /* Updated On */
         var dtObj    = r2kFormatDateTime(list.UpdatedOn);
         var dateHtml = '<div class="r2k-col-date">' + dtObj.formatted + '</div>'
                      + (dtObj.ago ? '<div class="r2k-col-date-ago">' + dtObj.ago + '</div>' : '')
-                     + '<div class="text-muted r2k-col-date-by">by ' + _escHtml(list.UpdatedBy || '—') + '</div>';
+                     + '<div class="text-muted r2k-col-date-by">by ' + _esc(list.UpdatedBy || '—') + '</div>';
 
         /* Customer Type badge */
         var custTypeHtml = list.CustomerTypeName
-            ? '<span class="badge bg-label-primary">' + _escHtml(list.CustomerTypeName) + '</span>'
+            ? '<span class="badge bg-label-primary">' + _esc(list.CustomerTypeName) + '</span>'
             : '<span class="text-muted">—</span>';
 
         /* Action dropdown extra items */
@@ -353,27 +345,27 @@ function generateCustomersHtml(data, serialStart) {
 
         html += '<tr>'
             + '<td><div class="form-check mb-0"><input class="form-check-input table-chkbox customerCheck" type="checkbox" value="' + uid + '"></div></td>'
-            + '<td class="' + (showSerial ? '' : 'd-none') + ' table-serialno"><span class="text-muted" style="font-size:var(--r2k-text-78);">' + sno + '</span></td>'
+            + '<td class="' + (showSerial ? '' : 'd-none') + ' table-serialno"><span class="text-muted r2k-text-78">' + sno + '</span></td>'
             + '<td>'
             +   '<div class="d-flex align-items-center gap-2">'
             +     '<div class="avatar avatar-sm me-1">' + avatarHtml + '</div>'
             +     '<div>'
             +       '<a href="javascript:void(0);" class="cust-profile-link r2k-profile-link fw-semibold text-body text-decoration-none" data-uid="' + uid + '" title="View Profile">' + partyHtml + '</a>'
-            +       (list.CompanyName ? '<div class="cust-company-sub">' + _escHtml(list.CompanyName) + '</div>' : '')
+            +       (list.CompanyName ? '<div class="cust-company-sub">' + _esc(list.CompanyName) + '</div>' : '')
             +       ((list.MobileNumber || list.Area) ? (
                         '<div class="cust-mobile-contact-row">'
-            +           (list.MobileNumber ? '<span class="cust-mcr-phone"><i class="ph ph-phone cust-mcr-icon"></i>' + _escHtml((list.CountryCode ? list.CountryCode + ' ' : '') + list.MobileNumber) + '</span>' : '')
-            +           (list.Area ? '<span class="cust-mcr-area"><i class="ph ph-map-pin cust-mcr-icon"></i>' + _escHtml(list.Area) + '</span>' : '')
+            +           (list.MobileNumber ? '<span class="cust-mcr-phone"><i class="ph ph-phone cust-mcr-icon"></i>' + _esc((list.CountryCode ? list.CountryCode + ' ' : '') + list.MobileNumber) + '</span>' : '')
+            +           (list.Area ? '<span class="cust-mcr-area"><i class="ph ph-map-pin cust-mcr-icon"></i>' + _esc(list.Area) + '</span>' : '')
             +           '</div>'
                     ) : '')
             +       '<div class="mt-1"><div class="dropdown d-inline-block">'
-            +         '<span class="badge ' + badgeClass + ' cursor-pointer" style="font-size:var(--r2k-text-xs);" data-bs-toggle="dropdown">' + badgeText + ' <i class="ph ph-caret-down" style="font-size:var(--r2k-text-65);"></i></span>'
+            +         '<span class="badge ' + badgeClass + ' cursor-pointer r2k-text-xs" data-bs-toggle="dropdown">' + badgeText + ' <i class="ph ph-caret-down r2k-text-65"></i></span>'
             +         '<ul class="dropdown-menu r2k-action-menu"><li><button class="dropdown-item cust-status-toggle" data-uid="' + uid + '" data-newstatus="' + toggleSt + '">' + toggleIcon + '</button></li></ul>'
             +       '</div></div>'
             +     '</div>'
             +   '</div>'
             + '</td>'
-            + '<td>' + (list.Area ? '<span style="font-size:var(--r2k-text-82);">' + _escHtml(list.Area) + '</span>' : '<span class="text-muted">—</span>') + '</td>'
+            + '<td>' + (list.Area ? '<span class="r2k-text-82">' + _esc(list.Area) + '</span>' : '<span class="text-muted">—</span>') + '</td>'
             + '<td>' + mobileHtml + '</td>'
             + '<td>' + gstinHtml + '</td>'
             + '<td>' + balHtml + '</td>'
@@ -446,35 +438,35 @@ function generateGroupsHtml(data, serialStart) {
     $.each(data, function (i, row) {
         var uid        = parseInt(row.GroupUID, 10) || 0;
         var isActive   = parseInt(row.IsActive, 10) === 1;
-        var groupType  = _escHtml(row.GroupType || 'Business Group');
+        var groupType  = _esc(row.GroupType || 'Business Group');
         var receivable = parseFloat(row.TotalReceivable) || 0;
         var payable    = parseFloat(row.TotalPayable)    || 0;
         var members    = parseInt(row.MemberCount, 10)   || 0;
-        var name       = _escHtml(row.GroupName  || '—');
-        var code       = _escHtml(row.GroupCode  || '');
-        var primary    = _escHtml(row.PrimaryName || '');
+        var name       = _esc(row.GroupName  || '—');
+        var code       = _esc(row.GroupCode  || '');
+        var primary    = _esc(row.PrimaryName || '');
         var tc         = typeColors[row.GroupType] || { bg: '#f5f5f5', c: '#616161' };
 
         /* Outstanding cell */
         var outstandingHtml;
         if (receivable > 0) {
-            outstandingHtml = '<div class="grp-balance-value text-success" style="font-size:var(--r2k-text-82);font-weight:600;color:#28a745;">' +
+            outstandingHtml = '<div class="grp-balance-value text-success r2k-text-82" style="font-weight:600;color:#28a745">' +
                               currencySymbol + ' ' + smartDecimal(receivable) + '</div>' +
-                              '<div class="grp-balance-type" style="font-size:var(--r2k-text-70);">Receivable</div>';
+                              '<div class="grp-balance-type r2k-text-70">Receivable</div>';
         } else if (payable > 0) {
-            outstandingHtml = '<div class="grp-balance-value text-danger" style="font-size:var(--r2k-text-82);font-weight:600;color:#dc3545;">' +
+            outstandingHtml = '<div class="grp-balance-value text-danger r2k-text-82" style="font-weight:600;color:#dc3545">' +
                               currencySymbol + ' ' + smartDecimal(payable) + '</div>' +
-                              '<div class="grp-balance-type" style="font-size:var(--r2k-text-70);">Payable</div>';
+                              '<div class="grp-balance-type r2k-text-70">Payable</div>';
         } else {
-            outstandingHtml = '<span class="text-muted grp-balance-settled" style="font-size:var(--r2k-text-md);">Settled</span>';
+            outstandingHtml = '<span class="text-muted grp-balance-settled r2k-text-md">Settled</span>';
         }
 
         /* Contact cell */
         var contactHtml;
         if (row.ContactPerson || row.Mobile) {
             contactHtml = '';
-            if (row.ContactPerson) contactHtml += '<div style="font-size:var(--r2k-text-82);">' + _escHtml(row.ContactPerson) + '</div>';
-            if (row.Mobile)        contactHtml += '<div class="text-muted" style="font-size:.74rem;">' + _escHtml(row.Mobile) + '</div>';
+            if (row.ContactPerson) contactHtml += '<div class="r2k-text-82">' + _esc(row.ContactPerson) + '</div>';
+            if (row.Mobile)        contactHtml += '<div class="text-muted r2k-text-74">' + _esc(row.Mobile) + '</div>';
         } else {
             contactHtml = '<span class="text-muted">—</span>';
         }
@@ -486,17 +478,17 @@ function generateGroupsHtml(data, serialStart) {
                 '<div class="fw-semibold">' +
                     '<button type="button" class="btn btn-link p-0 text-body fw-semibold grp-view-btn" data-uid="' + uid + '" title="View group details" aria-label="View group details: ' + name + '" style="text-decoration:none;font-size:inherit;">' + name + '</button>' +
                 '</div>' +
-                (primary ? '<div class="text-muted" style="font-size:.74rem;"><i class="ph ph-star" style="color:#f59e0b;font-size:var(--r2k-text-sm);"></i> ' + primary + '</div>' : '') +
+                (primary ? '<div class="text-muted r2k-text-74"><i class="ph ph-star r2k-text-sm" style="color:#f59e0b"></i> ' + primary + '</div>' : '') +
             '</td>' +
-            '<td>' + (code ? '<span style="font-size:var(--r2k-text-md);font-family:monospace;">' + code + '</span>' : '<span class="text-muted">—</span>') + '</td>' +
-            '<td><span class="badge" style="background:' + tc.bg + ';color:' + tc.c + ';font-size:var(--r2k-text-sm);font-weight:600;">' + groupType + '</span></td>' +
-            '<td class="text-center"><span class="badge bg-label-primary" style="font-size:var(--r2k-text-78);">' + members + '</span></td>' +
+            '<td>' + (code ? '<span class="r2k-text-md font-monospace">' + code + '</span>' : '<span class="text-muted">—</span>') + '</td>' +
+            '<td><span class="badge r2k-text-sm" style="background:' + tc.bg + ';color:' + tc.c + ';font-weight:600">' + groupType + '</span></td>' +
+            '<td class="text-center"><span class="badge bg-label-primary r2k-text-78">' + members + '</span></td>' +
             '<td>' + contactHtml + '</td>' +
             '<td class="text-end">' + outstandingHtml + '</td>' +
             '<td>' +
                 '<div class="dropdown d-inline-block">' +
-                    '<span class="badge ' + (isActive ? 'bg-label-success' : 'bg-label-danger') + ' cursor-pointer" style="font-size:var(--r2k-text-xs);" data-bs-toggle="dropdown">' +
-                        (isActive ? 'Active' : 'Inactive') + ' <i class="ph ph-caret-down" style="font-size:var(--r2k-text-65);"></i>' +
+                    '<span class="badge ' + (isActive ? 'bg-label-success' : 'bg-label-danger') + ' cursor-pointer r2k-text-xs" data-bs-toggle="dropdown">' +
+                        (isActive ? 'Active' : 'Inactive') + ' <i class="ph ph-caret-down r2k-text-65"></i>' +
                     '</span>' +
                     '<ul class="dropdown-menu r2k-action-menu">' +
                         '<li><button class="dropdown-item grp-status-toggle" data-uid="' + uid + '" data-newstatus="' + (isActive ? 0 : 1) + '">' +

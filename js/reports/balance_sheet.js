@@ -18,19 +18,6 @@
     var _asOf   = _bsInitAsOf;
     var _fpAsOf = null;
 
-    var _cur = (typeof genSettings !== 'undefined' && genSettings.CurrenySymbol) ? genSettings.CurrenySymbol : '₹';
-    var _dec = 2;
-
-    /**
-     * @param {number} n
-     * @returns {string}
-     */
-    function _fmt(n) {
-        return _cur + ' ' + parseFloat(n || 0).toLocaleString('en-IN', {
-            minimumFractionDigits : _dec,
-            maximumFractionDigits : _dec,
-        });
-    }
 
     /**
      * Compute the closing balance from opening balance + period movements.
@@ -67,7 +54,7 @@
         groups.forEach(function (g) {
             if (g.rows.length === 0) return;
             if (g.label) {
-                html += '<div style="font-size:var(--r2k-text-sm);font-weight:700;color:#94a3b8;margin:10px 0 4px;text-transform:uppercase;letter-spacing:.05em;">'
+                html += '<div class="r2k-text-sm" style="font-weight:700;color:#94a3b8;margin:10px 0 4px;text-transform:uppercase;letter-spacing:.05em">'
                     + g.label + '</div>';
             }
             g.rows.forEach(function (r) {
@@ -80,7 +67,7 @@
             });
             if (g.showSubtotal) {
                 html += '<div class="fin-total-row" style="margin-top:2px;">'
-                    + '<span class="fin-total-label" style="font-weight:600;font-size:var(--r2k-text-78);">'
+                    + '<span class="fin-total-label r2k-text-78" style="font-weight:600">'
                     + (g.subtotalLabel || 'Subtotal') + '</span>'
                     + '<span class="fin-total-val ' + valCls + '">' + _fmt(g.subtotal) + '</span></div>';
             }
@@ -169,7 +156,7 @@
 
         liabGroups.forEach(function (g) {
             if (g.rows.length === 0) return;
-            if (g.label) rightCol += '<div style="font-size:var(--r2k-text-sm);font-weight:700;color:#94a3b8;margin:10px 0 4px;text-transform:uppercase;letter-spacing:.05em;">' + g.label + '</div>';
+            if (g.label) rightCol += '<div class="r2k-text-sm" style="font-weight:700;color:#94a3b8;margin:10px 0 4px;text-transform:uppercase;letter-spacing:.05em">' + g.label + '</div>';
             g.rows.forEach(function (r) {
                 rightCol += '<div class="fin-row">'
                     + '<span class="fin-row-label">' + (r.LedgerName || '—') + '</span>'
@@ -265,42 +252,7 @@
     function _handleExport(format) {
         var type    = format === 'pdf' ? 'Pdf' : (format === 'print' ? 'Print' : (format === 'excel' ? 'Excel' : 'CSV'));
         var payload = { orgId: parseInt(JwtData.Org.OrgUID, 10), asof: _asOf, Type: type };
-
-        if (type === 'Print') {
-            $.ajax({
-                url         : global_services_url + 'api/reports/exportBalanceSheet',
-                method      : 'POST',
-                contentType : 'application/json',
-                headers     : { Authorization: 'Bearer ' + JwtToken },
-                data        : JSON.stringify(payload),
-                dataType    : 'json',
-                success : function (resp) {
-                    if (!resp || resp.Error || !resp.HtmlData) { showToastNotification('Export failed. Please try again.', 'error'); return; }
-                    var win = window.open('', '_blank');
-                    win.document.open();
-                    win.document.write(resp.HtmlData);
-                    win.document.close();
-                },
-                error : function () { showToastNotification('Export failed. Please try again.', 'error'); }
-            });
-        } else {
-            var ext = type === 'Excel' ? 'xlsx' : (type === 'Pdf' ? 'pdf' : 'csv');
-            $.ajax({
-                url         : global_services_url + 'api/reports/exportBalanceSheet',
-                method      : 'POST',
-                contentType : 'application/json',
-                headers     : { Authorization: 'Bearer ' + JwtToken },
-                data        : JSON.stringify(payload),
-                xhrFields   : { responseType: 'blob' },
-                success : function (blob) {
-                    var url = URL.createObjectURL(blob);
-                    var $a  = $('<a>').attr({ href: url, download: 'balance_sheet.' + ext }).appendTo('body');
-                    $a[0].click();
-                    setTimeout(function () { URL.revokeObjectURL(url); $a.remove(); }, 3000);
-                },
-                error : function () { showToastNotification('Export failed. Please try again.', 'error'); }
-            });
-        }
+        _rptExport(global_services_url + 'api/reports/exportBalanceSheet', payload, 'balance_sheet');
     }
 
     /** Wire up Flatpickr date picker. */

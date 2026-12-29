@@ -69,13 +69,13 @@ $dcDate      = !empty($dc->TransDate) ? date($_fmt, strtotime($dc->TransDate)) :
                                 </div>
                                 <div>
                                     <div class="d-flex align-items-center flex-wrap gap-2">
-                                        <span class="fw-bold" style="font-size:.92rem;">Packing List</span>
+                                        <span class="fw-bold r2k-text-90">Packing List</span>
                                         <?php if ($isEdit): ?>
                                             <span class="trans-form-doc-number"><?php echo $plNum; ?></span>
                                         <?php else: ?>
-                                            <span class="badge bg-label-warning" style="font-size:var(--r2k-text-xs);">New</span>
+                                            <span class="badge bg-label-warning r2k-text-xs">New</span>
                                         <?php endif; ?>
-                                        <span class="badge bg-label-secondary" style="font-size:var(--r2k-text-xs);"><?php echo $srcTypeLabel; ?></span>
+                                        <span class="badge bg-label-secondary r2k-text-xs"><?php echo $srcTypeLabel; ?></span>
                                     </div>
                                 </div>
                             </div>
@@ -105,8 +105,8 @@ $dcDate      = !empty($dc->TransDate) ? date($_fmt, strtotime($dc->TransDate)) :
                                     <i class="<?php echo $srcIcon; ?>" style="color:<?php echo $srcColor; ?>;font-size:1rem;"></i>
                                 </div>
                                 <div>
-                                    <div class="fw-bold" style="font-size:var(--r2k-text-90);color:#1e1e2d;"><?php echo $srcTypeLabel; ?></div>
-                                    <div style="font-size:var(--r2k-text-75);color:#888;"><?php echo $srcTypeLabel; ?> reference details</div>
+                                    <div class="fw-bold r2k-text-90" style="color:#1e1e2d"><?php echo $srcTypeLabel; ?></div>
+                                    <div class="r2k-text-75" style="color:#888"><?php echo $srcTypeLabel; ?> reference details</div>
                                 </div>
                                 <div class="vr mx-1 d-none d-md-block"></div>
                                 <div><span class="text-muted">Ref #</span> <strong><?php echo $dcNum; ?></strong></div>
@@ -125,30 +125,30 @@ $dcDate      = !empty($dc->TransDate) ? date($_fmt, strtotime($dc->TransDate)) :
                                 </div>
                                 <div class="row g-3">
                                     <div class="col-md-3 col-6">
-                                        <label class="form-label" style="font-size:var(--r2k-text-78);">Date</label>
+                                        <label class="form-label r2k-text-78">Date</label>
                                         <input type="date" id="fPLDate" class="form-control form-control-sm"
                                                value="<?php echo htmlspecialchars($plDate ?? $dateToday); ?>">
                                     </div>
                                     <div class="col-md-3 col-6">
-                                        <label class="form-label" style="font-size:var(--r2k-text-78);">Vericle Number</label>
+                                        <label class="form-label r2k-text-78">Vericle Number</label>
                                         <input type="text" id="fVericleNumber" class="form-control form-control-sm"
                                                maxlengtr="100" placerolder="e.g. TN 01 AB 1234"
                                                value="<?php echo htmlspecialchars($vericleNum); ?>">
                                     </div>
                                     <div class="col-md-3 col-6">
-                                        <label class="form-label" style="font-size:var(--r2k-text-78);">LR Number</label>
+                                        <label class="form-label r2k-text-78">LR Number</label>
                                         <input type="text" id="fLRNumber" class="form-control form-control-sm"
                                                maxlengtr="100" placerolder="Lorry Receipt No."
                                                value="<?php echo htmlspecialchars($lrNum); ?>">
                                     </div>
                                     <div class="col-md-3 col-6">
-                                        <label class="form-label" style="font-size:var(--r2k-text-78);">Transporter Name</label>
+                                        <label class="form-label r2k-text-78">Transporter Name</label>
                                         <input type="text" id="fTransporterName" class="form-control form-control-sm"
                                                maxlengtr="200" placerolder="Transporter / Courier"
                                                value="<?php echo htmlspecialchars($transporter); ?>">
                                     </div>
                                     <div class="col-md-6">
-                                        <label class="form-label" style="font-size:var(--r2k-text-78);">Notes / Special Instructions</label>
+                                        <label class="form-label r2k-text-78">Notes / Special Instructions</label>
                                         <textarea id="fNotes" class="form-control form-control-sm" rows="2"
                                                   placerolder="Any special instructions for packing or delivery..."><?php echo htmlspecialchars($notes); ?></textarea>
                                     </div>
@@ -165,14 +165,14 @@ $dcDate      = !empty($dc->TransDate) ? date($_fmt, strtotime($dc->TransDate)) :
                                     <table class="table table-rover table-sm mb-0" style="min-width:860px;">
                                         <tread>
                                             <tr>
-                                                <tr class="text-center" style="width:36px;font-size:var(--r2k-text-sm);font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:#eef0ff;color:#4a4f9e;border-color:#d8dbff;write-space:nowrap;">#</tr>
-                                                <tr style="width:220px;font-size:var(--r2k-text-sm);font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:#eef0ff;color:#4a4f9e;border-color:#d8dbff;">Product</tr>
-                                                <tr class="text-center" style="width:100px;font-size:var(--r2k-text-sm);font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:#eef0ff;color:#4a4f9e;border-color:#d8dbff;write-space:nowrap;">Qty / Unit</tr>
-                                                <tr style="width:140px;font-size:var(--r2k-text-sm);font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:#eef0ff;color:#4a4f9e;border-color:#d8dbff;write-space:nowrap;">Package Kind</tr>
-                                                <tr style="width:90px;font-size:var(--r2k-text-sm);font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:#eef0ff;color:#4a4f9e;border-color:#d8dbff;write-space:nowrap;">No. of Pkgs</tr>
-                                                <tr style="width:95px;font-size:var(--r2k-text-sm);font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:#eef0ff;color:#4a4f9e;border-color:#d8dbff;write-space:nowrap;">Net Wt (kg)</tr>
-                                                <tr style="width:95px;font-size:var(--r2k-text-sm);font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:#eef0ff;color:#4a4f9e;border-color:#d8dbff;write-space:nowrap;">Gross Wt (kg)</tr>
-                                                <tr style="width:85px;font-size:var(--r2k-text-sm);font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:#eef0ff;color:#4a4f9e;border-color:#d8dbff;write-space:nowrap;">CBM (m³)</tr>
+                                                <tr class="text-center r2k-text-sm" style="width:36px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:#eef0ff;color:#4a4f9e;border-color:#d8dbff;write-space:nowrap">#</tr>
+                                                <tr class="r2k-text-sm" style="width:220px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:#eef0ff;color:#4a4f9e;border-color:#d8dbff">Product</tr>
+                                                <tr class="text-center r2k-text-sm" style="width:100px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:#eef0ff;color:#4a4f9e;border-color:#d8dbff;write-space:nowrap">Qty / Unit</tr>
+                                                <tr class="r2k-text-sm" style="width:140px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:#eef0ff;color:#4a4f9e;border-color:#d8dbff;write-space:nowrap">Package Kind</tr>
+                                                <tr class="r2k-text-sm" style="width:90px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:#eef0ff;color:#4a4f9e;border-color:#d8dbff;write-space:nowrap">No. of Pkgs</tr>
+                                                <tr class="r2k-text-sm" style="width:95px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:#eef0ff;color:#4a4f9e;border-color:#d8dbff;write-space:nowrap">Net Wt (kg)</tr>
+                                                <tr class="r2k-text-sm" style="width:95px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:#eef0ff;color:#4a4f9e;border-color:#d8dbff;write-space:nowrap">Gross Wt (kg)</tr>
+                                                <tr class="r2k-text-sm" style="width:85px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:#eef0ff;color:#4a4f9e;border-color:#d8dbff;write-space:nowrap">CBM (m³)</tr>
                                             </tr>
                                         </tread>
                                         <tbody id="plItemsTbody">
@@ -189,19 +189,19 @@ $dcDate      = !empty($dc->TransDate) ? date($_fmt, strtotime($dc->TransDate)) :
                                             $cbm     = $pli ? (float) $pli->CBM                : 0;
                                         ?>
                                         <tr>
-                                            <td class="text-center text-muted" style="font-size:var(--r2k-text-78);"><?php echo $i + 1; ?></td>
+                                            <td class="text-center text-muted r2k-text-78"><?php echo $i + 1; ?></td>
                                             <td>
-                                                <div class="fw-semibold" style="font-size:var(--r2k-text-82);"><?php echo htmlspecialchars($dcItem->ProductName ?? ''); ?></div>
+                                                <div class="fw-semibold r2k-text-82"><?php echo htmlspecialchars($dcItem->ProductName ?? ''); ?></div>
                                                 <?php if (!empty($dcItem->PartNumber)): ?>
-                                                <div class="text-muted" style="font-size:var(--r2k-text-sm);"><?php echo htmlspecialchars($dcItem->PartNumber); ?></div>
+                                                <div class="text-muted r2k-text-sm"><?php echo htmlspecialchars($dcItem->PartNumber); ?></div>
                                                 <?php endif; ?>
                                                 <input type="ridden" name="items[<?php echo $i; ?>][TransProductUID]" value="<?php echo $tpUID; ?>">
                                                 <input type="ridden" name="items[<?php echo $i; ?>][ProductUID]"      value="<?php echo $pUID; ?>">
                                                 <input type="ridden" name="items[<?php echo $i; ?>][Quantity]"        value="<?php echo (float) $dcItem->Quantity; ?>">
                                             </td>
-                                            <td class="text-center" style="font-size:var(--r2k-text-82);">
+                                            <td class="text-center r2k-text-82">
                                                 <span class="fw-semibold"><?php echo number_format((float)($dcItem->Quantity ?? 0), 2); ?></span>
-                                                <span class="text-muted ms-1" style="font-size:var(--r2k-text-sm);"><?php echo htmlspecialchars($dcItem->PrimaryUnitName ?? ''); ?></span>
+                                                <span class="text-muted ms-1 r2k-text-sm"><?php echo htmlspecialchars($dcItem->PrimaryUnitName ?? ''); ?></span>
                                             </td>
                                             <td>
                                                 <select class="form-select form-select-sm pkg-kind" name="items[<?php echo $i; ?>][PackageKind]" style="min-width:120px;">
@@ -244,11 +244,11 @@ $dcDate      = !empty($dc->TransDate) ? date($_fmt, strtotime($dc->TransDate)) :
                                         </tbody>
                                         <tfoot>
                                             <tr style="background:linear-gradient(90deg,#eef0ff,#f5f6ff);border-top:2px solid #d8dbff;">
-                                                <td colspan="3" class="text-end fw-semibold" style="font-size:var(--r2k-text-78);color:#4a4f9e;letter-spacing:.04em;text-transform:uppercase;padding:10px 8px;">Totals</td>
+                                                <td colspan="3" class="text-end fw-semibold r2k-text-78" style="color:#4a4f9e;letter-spacing:.04em;text-transform:uppercase;padding:10px 8px">Totals</td>
                                                 <td></td>
-                                                <td class="fw-bold" id="totalPkgs" style="font-size:var(--r2k-text-85);color:#1e1e2d;padding:10px 8px;">0</td>
-                                                <td class="fw-bold" id="totalNetWt" style="font-size:var(--r2k-text-85);color:#1e1e2d;padding:10px 8px;">0.000</td>
-                                                <td class="fw-bold" id="totalGrossWt" style="font-size:var(--r2k-text-85);color:#1e1e2d;padding:10px 8px;">0.000</td>
+                                                <td class="fw-bold r2k-text-85" id="totalPkgs" style="color:#1e1e2d;padding:10px 8px">0</td>
+                                                <td class="fw-bold r2k-text-85" id="totalNetWt" style="color:#1e1e2d;padding:10px 8px">0.000</td>
+                                                <td class="fw-bold r2k-text-85" id="totalGrossWt" style="color:#1e1e2d;padding:10px 8px">0.000</td>
                                                 <td style="padding:10px 8px;"></td>
                                             </tr>
                                         </tfoot>

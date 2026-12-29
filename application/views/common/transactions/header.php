@@ -92,8 +92,5 @@ if ($_hideNavOnTransForm) {
 }
 ?>
 <?php if ($_hideNavOnTransForm): ?>
-<style>
-#layout-menu { display: none !important; }
-.layout-page  { margin-left: 0 !important; padding-left: 0 !important; }
-</style>
+
 <?php endif; unset($_hideNavOnTransForm); ?>

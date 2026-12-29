@@ -86,7 +86,7 @@ $_backUrl   = htmlspecialchars($backUrl ?? '/subscribe', ENT_QUOTES, 'UTF-8');
                 </div>
 
                 <div class="spay-alert" id="spayAlert">
-                    <i class="ph ph-warning-circle" style="flex-shrink:0;margin-top:1px;font-size:1rem;"></i>
+                    <i class="ph ph-warning-circle r2k-text-md" style="flex-shrink:0;margin-top:1px"></i>
                     <span id="spayAlertText"></span>
                 </div>
 

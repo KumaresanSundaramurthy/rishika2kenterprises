@@ -49,16 +49,6 @@ const EnableCostCenter = !!_cfg.enableCostCenter;
 
 // ── Purchase-price update helpers ─────────────────────────────────────────────
 
-/**
- * Escape a string for safe insertion into HTML.
- * @param {string} str
- * @returns {string}
- */
-function _escHtml(str) {
-    var d = document.createElement('div');
-    d.textContent = String(str || '');
-    return d.innerHTML;
-}
 
 /**
  * Collect bill items whose billed price differs from the stored product purchase price.
@@ -411,9 +401,9 @@ $(function () {
                 var _dec  = _cfg.decimals  || 2;
                 var _rows = _changed.map(function (c) {
                     return '<tr>'
-                        + '<td>' + _escHtml(c.productName) + '</td>'
-                        + '<td>' + _escHtml(_cur) + ' ' + c.oldPrice.toFixed(_dec) + '</td>'
-                        + '<td class="swal-purchase-new-price">' + _escHtml(_cur) + ' ' + c.newPrice.toFixed(_dec) + '</td>'
+                        + '<td>' + _esc(c.productName) + '</td>'
+                        + '<td>' + _esc(_cur) + ' ' + c.oldPrice.toFixed(_dec) + '</td>'
+                        + '<td class="swal-purchase-new-price">' + _esc(_cur) + ' ' + c.newPrice.toFixed(_dec) + '</td>'
                         + '</tr>';
                 }).join('');
                 Swal.fire({

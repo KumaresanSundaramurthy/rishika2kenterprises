@@ -61,28 +61,28 @@ if (!empty($DataLists)):
     <td>
         <div class="fw-semibold"><?php echo htmlspecialchars($row->ItemName); ?></div>
         <?php if (!empty($row->SnapItemName) && $row->SnapItemName !== $row->ItemName): ?>
-        <div class="text-muted" style="font-size:var(--r2k-text-xs);">
+        <div class="text-muted r2k-text-xs">
             <i class="ph ph-clock-counter-clockwise me-1" style="color:#94a3b8;"></i>At movement: <?php echo htmlspecialchars($row->SnapItemName); ?>
         </div>
         <?php endif; ?>
         <?php if (!empty($row->PartNumber)): ?>
-        <div class="text-muted" style="font-size:var(--r2k-text-70);">Part# <?php echo htmlspecialchars($row->PartNumber); ?></div>
+        <div class="text-muted r2k-text-70">Part# <?php echo htmlspecialchars($row->PartNumber); ?></div>
         <?php endif; ?>
-        <div class="d-flex align-items-center flex-wrap gap-1 mt-1" style="font-size:var(--r2k-text-sm);">
+        <div class="d-flex align-items-center flex-wrap gap-1 mt-1 r2k-text-sm">
             <?php if (($row->ProductType ?? '') === 'Service'): ?>
-                <span class="badge bg-label-info" style="font-size:var(--r2k-text-65);">Service</span>
+                <span class="badge bg-label-info r2k-text-65">Service</span>
             <?php else: ?>
-                <span class="badge bg-label-primary" style="font-size:var(--r2k-text-65);">Product</span>
+                <span class="badge bg-label-primary r2k-text-65">Product</span>
             <?php endif; ?>
             <?php if (!empty($row->HSNSACCode)): ?>
-                <span class="text-muted" style="font-size:var(--r2k-text-xs);"><strong>HSN:</strong> <?php echo htmlspecialchars($row->HSNSACCode); ?></span>
+                <span class="text-muted r2k-text-xs"><strong>HSN:</strong> <?php echo htmlspecialchars($row->HSNSACCode); ?></span>
             <?php endif; ?>
             <?php if (!empty($row->PartNumber)): ?>
                 <span title="Barcode — <?php echo htmlspecialchars($row->PartNumber); ?>" style="cursor:default;line-height:1;">
-                    <i class="ph ph-barcode text-primary" style="font-size:1.1rem;vertical-align:middle;"></i>
+                    <i class="ph ph-barcode text-primary r2k-text-lg" style="vertical-align:middle"></i>
                 </span>
                 <span title="QR Code — <?php echo htmlspecialchars($row->PartNumber); ?>" style="cursor:default;line-height:1;">
-                    <i class="ph ph-qr-code text-info" style="font-size:.95rem;vertical-align:middle;"></i>
+                    <i class="ph ph-qr-code text-info r2k-text-90" style="vertical-align:middle"></i>
                 </span>
             <?php endif; ?>
             <?php if (!empty($row->Description)):
@@ -101,7 +101,7 @@ if (!empty($DataLists)):
     <td style="text-align:right;">
         <?php if ($isIN): ?>
         <span class="fw-bold" style="color:#16a34a;"><?php echo smartDecimal($qty); ?></span>
-        <span style="font-size:var(--r2k-text-78);color:#6c757d;margin-left:3px;"><?php echo htmlspecialchars($row->UnitName ?? 'PCS'); ?></span>
+        <span class="r2k-text-78" style="color:#6c757d;margin-left:3px"><?php echo htmlspecialchars($row->UnitName ?? 'PCS'); ?></span>
         <?php else: ?>
         <span class="text-muted">—</span>
         <?php endif; ?>
@@ -111,7 +111,7 @@ if (!empty($DataLists)):
     <td style="text-align:right;">
         <?php if (!$isIN): ?>
         <span class="fw-bold" style="color:#dc2626;"><?php echo smartDecimal($qty); ?></span>
-        <span style="font-size:var(--r2k-text-78);color:#6c757d;margin-left:3px;"><?php echo htmlspecialchars($row->UnitName ?? 'PCS'); ?></span>
+        <span class="r2k-text-78" style="color:#6c757d;margin-left:3px"><?php echo htmlspecialchars($row->UnitName ?? 'PCS'); ?></span>
         <?php else: ?>
         <span class="text-muted">—</span>
         <?php endif; ?>
@@ -144,13 +144,13 @@ if (!empty($DataLists)):
         <?php else: ?>
         <div style="font-weight:600;color:<?php echo $modMeta['color']; ?>;"><?php echo $modMeta['label']; ?></div>
         <?php endif; ?>
-        <div style="font-size:var(--r2k-text-sm);color:#6c757d;"><?php echo $modMeta['label']; ?></div>
+        <div class="r2k-text-sm" style="color:#6c757d"><?php echo $modMeta['label']; ?></div>
     </td>
 
     <!-- Category -->
     <td>
         <?php if (!empty($row->CategoryName)): ?>
-        <span class="badge text-bg-light border" style="font-size:var(--r2k-text-70);font-weight:500;"><?php echo htmlspecialchars($row->CategoryName); ?></span>
+        <span class="badge text-bg-light border r2k-text-70" style="font-weight:500"><?php echo htmlspecialchars($row->CategoryName); ?></span>
         <?php else: ?>
         <span class="text-muted">—</span>
         <?php endif; ?>
@@ -170,7 +170,7 @@ if (!empty($DataLists)):
     <td>
         <div><?php echo $effDate; ?></div>
         <?php if ($byName): ?>
-        <div style="font-size:var(--r2k-text-70);color:#6c757d;">by <?php echo htmlspecialchars($byName); ?></div>
+        <div class="r2k-text-70" style="color:#6c757d">by <?php echo htmlspecialchars($byName); ?></div>
         <?php endif; ?>
     </td>
 

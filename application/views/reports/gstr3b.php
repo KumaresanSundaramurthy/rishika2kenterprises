@@ -3,48 +3,7 @@ $_month = $this->pageData['_gstrMonth'] ?? (int)date('n');
 $_year  = $this->pageData['_gstrYear']  ?? (int)date('Y');
 $this->load->view('common/transactions/header'); ?>
 
-<style>
-.rpt-filter-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid #e2e8f0}
-.rpt-filter-bar .btn{display:inline-flex;align-items:center;padding:6px 14px;font-size:var(--r2k-text-85);border-radius:8px}
-.rpt-filter-group{display:flex;flex-direction:row;align-items:center;gap:8px}
-.rpt-filter-label{font-size:var(--r2k-text-sm);font-weight:600;color:#64748b;white-space:nowrap}
-.rpt-select{min-width:130px;height:36px;padding:4px 10px;font-size:var(--r2k-text-85);border-radius:8px}
-/* GSTR-3B form-style layout */
-.g3b-section{border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;margin-bottom:0}
-.g3b-section-head{display:flex;align-items:center;gap:12px;padding:12px 16px;font-weight:700;font-size:var(--r2k-text-88)}
-.g3b-head-indigo{background:#eef2ff;color:#4338ca;border-bottom:1px solid #c7d2fe}
-.g3b-head-green{background:#f0fdf4;color:#16a34a;border-bottom:1px solid #bbf7d0}
-.g3b-head-red{background:#fef2f2;color:#dc2626;border-bottom:1px solid #fecaca}
-.g3b-section-num{width:32px;height:32px;border-radius:8px;background:rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;font-size:var(--r2k-text-90);font-weight:800;flex-shrink:0}
-.g3b-table{width:100%;border-collapse:collapse;font-size:var(--r2k-text-82);margin-bottom:0}
-.g3b-table td{padding:9px 14px;border-bottom:1px solid #f1f5f9;vertical-align:middle}
-.g3b-table tr:last-child td{border-bottom:none}
-.g3b-count{width:60px;text-align:right;font-variant-numeric:tabular-nums;color:#64748b}
-.g3b-amt{text-align:right;font-variant-numeric:tabular-nums}
-.g3b-tax{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:#4338ca}
-.g3b-row-light td{background:#fafafa}
-.g3b-row-return td{background:#fff5f5;color:#dc2626}
-.g3b-row-net td{background:#f0f9ff;border-top:2px solid #bae6fd!important}
-.g3b-liability-box{border:1px solid #e2e8f0;border-radius:8px;padding:14px;text-align:center}
-.g3b-liability-label{font-size:var(--r2k-text-sm);font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px}
-.g3b-liability-value{font-size:1rem;font-weight:700;color:#dc2626}
-.g3b-liability-total{background:#fef2f2;border-color:#fecaca}
-.g3b-liability-total .g3b-liability-value{font-size:1.1rem}
-@media(prefers-color-scheme:dark){
-    .rpt-filter-bar{border-color:#334155}
-    .g3b-section{border-color:#334155}
-    .g3b-head-indigo{background:#1e1b4b;border-color:#4338ca}
-    .g3b-head-green{background:#052e16;border-color:#16a34a}
-    .g3b-head-red{background:#450a0a;border-color:#dc2626}
-    .g3b-table td{border-color:#1e293b}
-    .g3b-row-light td{background:#0f172a}
-    .g3b-liability-box{border-color:#334155}
-}
-:root[data-theme="dark"] .g3b-section{border-color:#334155}
-:root[data-theme="dark"] .g3b-head-indigo{background:#1e1b4b;border-color:#4338ca}
-:root[data-theme="dark"] .g3b-table td{border-color:#1e293b}
-:root[data-theme="light"] .g3b-section{border-color:#e2e8f0}
-</style>
+
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
     <div class="layout-container">
@@ -96,9 +55,9 @@ $this->load->view('common/transactions/header'); ?>
                                 <table class="g3b-table">
                                     <tbody>
                                         <tr><td>Sales Invoices</td><td class="g3b-count" id="g3SalesCount">—</td><td class="g3b-amt" id="g3SalesTaxable">—</td><td class="g3b-tax" id="g3SalesTax">—</td></tr>
-                                        <tr class="g3b-row-light"><td class="ps-4 text-muted" style="font-size:var(--r2k-text-78)">↳ CGST</td><td></td><td></td><td class="g3b-tax" id="g3SalesCgst">—</td></tr>
-                                        <tr class="g3b-row-light"><td class="ps-4 text-muted" style="font-size:var(--r2k-text-78)">↳ SGST</td><td></td><td></td><td class="g3b-tax" id="g3SalesSgst">—</td></tr>
-                                        <tr class="g3b-row-light"><td class="ps-4 text-muted" style="font-size:var(--r2k-text-78)">↳ IGST</td><td></td><td></td><td class="g3b-tax" id="g3SalesIgst">—</td></tr>
+                                        <tr class="g3b-row-light"><td class="ps-4 text-muted r2k-text-78">↳ CGST</td><td></td><td></td><td class="g3b-tax" id="g3SalesCgst">—</td></tr>
+                                        <tr class="g3b-row-light"><td class="ps-4 text-muted r2k-text-78">↳ SGST</td><td></td><td></td><td class="g3b-tax" id="g3SalesSgst">—</td></tr>
+                                        <tr class="g3b-row-light"><td class="ps-4 text-muted r2k-text-78">↳ IGST</td><td></td><td></td><td class="g3b-tax" id="g3SalesIgst">—</td></tr>
                                         <tr class="g3b-row-return"><td>Less: Sales Returns (Credit Notes)</td><td class="g3b-count" id="g3ReturnCount">—</td><td class="g3b-amt" id="g3ReturnTaxable">—</td><td class="g3b-tax" id="g3ReturnTax">—</td></tr>
                                         <tr class="g3b-row-net"><td><strong>Net Outward (3.1)</strong></td><td></td><td class="g3b-amt"><strong id="g3NetTaxable">—</strong></td><td class="g3b-tax"><strong id="g3NetTax">—</strong></td></tr>
                                     </tbody>
@@ -114,9 +73,9 @@ $this->load->view('common/transactions/header'); ?>
                                 <table class="g3b-table">
                                     <tbody>
                                         <tr><td>Purchase Bills (GSTIN Suppliers)</td><td class="g3b-count" id="g3PurchaseCount">—</td><td class="g3b-amt" id="g3PurchaseTaxable">—</td><td class="g3b-tax" id="g3PurchaseTax">—</td></tr>
-                                        <tr class="g3b-row-light"><td class="ps-4 text-muted" style="font-size:var(--r2k-text-78)">↳ CGST ITC</td><td></td><td></td><td class="g3b-tax" id="g3PurchaseCgst">—</td></tr>
-                                        <tr class="g3b-row-light"><td class="ps-4 text-muted" style="font-size:var(--r2k-text-78)">↳ SGST ITC</td><td></td><td></td><td class="g3b-tax" id="g3PurchaseSgst">—</td></tr>
-                                        <tr class="g3b-row-light"><td class="ps-4 text-muted" style="font-size:var(--r2k-text-78)">↳ IGST ITC</td><td></td><td></td><td class="g3b-tax" id="g3PurchaseIgst">—</td></tr>
+                                        <tr class="g3b-row-light"><td class="ps-4 text-muted r2k-text-78">↳ CGST ITC</td><td></td><td></td><td class="g3b-tax" id="g3PurchaseCgst">—</td></tr>
+                                        <tr class="g3b-row-light"><td class="ps-4 text-muted r2k-text-78">↳ SGST ITC</td><td></td><td></td><td class="g3b-tax" id="g3PurchaseSgst">—</td></tr>
+                                        <tr class="g3b-row-light"><td class="ps-4 text-muted r2k-text-78">↳ IGST ITC</td><td></td><td></td><td class="g3b-tax" id="g3PurchaseIgst">—</td></tr>
                                         <tr class="g3b-row-return"><td>Less: Purchase Returns (Debit Notes)</td><td></td><td></td><td class="g3b-tax" id="g3PurchaseReturnTax">—</td></tr>
                                         <tr class="g3b-row-net"><td><strong>Net ITC (4)</strong></td><td></td><td class="g3b-amt"><strong id="g3ItcTaxable">—</strong></td><td class="g3b-tax"><strong id="g3ItcNet">—</strong></td></tr>
                                     </tbody>

@@ -48,26 +48,26 @@ $this->load->view('common/header'); ?>
                         <div class="row g-3">
                             <div class="col-6 col-md-3">
                                 <div class="card text-center py-3">
-                                    <div class="text-muted" style="font-size:var(--r2k-text-sm);text-transform:uppercase;letter-spacing:.3px;">Opening Balance</div>
-                                    <div class="fw-bold mt-1" id="glStatOpening" style="font-size:1.1rem;">—</div>
+                                    <div class="text-muted r2k-text-sm" style="text-transform:uppercase;letter-spacing:.3px">Opening Balance</div>
+                                    <div class="fw-bold mt-1 r2k-text-lg" id="glStatOpening">—</div>
                                 </div>
                             </div>
                             <div class="col-6 col-md-3">
                                 <div class="card text-center py-3">
-                                    <div class="text-muted" style="font-size:var(--r2k-text-sm);text-transform:uppercase;letter-spacing:.3px;">Total Debits</div>
-                                    <div class="fw-bold mt-1 text-success" id="glStatDebit" style="font-size:1.1rem;">—</div>
+                                    <div class="text-muted r2k-text-sm" style="text-transform:uppercase;letter-spacing:.3px">Total Debits</div>
+                                    <div class="fw-bold mt-1 text-success r2k-text-lg" id="glStatDebit">—</div>
                                 </div>
                             </div>
                             <div class="col-6 col-md-3">
                                 <div class="card text-center py-3">
-                                    <div class="text-muted" style="font-size:var(--r2k-text-sm);text-transform:uppercase;letter-spacing:.3px;">Total Credits</div>
-                                    <div class="fw-bold mt-1 text-danger" id="glStatCredit" style="font-size:1.1rem;">—</div>
+                                    <div class="text-muted r2k-text-sm" style="text-transform:uppercase;letter-spacing:.3px">Total Credits</div>
+                                    <div class="fw-bold mt-1 text-danger r2k-text-lg" id="glStatCredit">—</div>
                                 </div>
                             </div>
                             <div class="col-6 col-md-3">
                                 <div class="card text-center py-3">
-                                    <div class="text-muted" style="font-size:var(--r2k-text-sm);text-transform:uppercase;letter-spacing:.3px;">Closing Balance</div>
-                                    <div class="fw-bold mt-1" id="glStatClosing" style="font-size:1.1rem;color:#7c3aed;">—</div>
+                                    <div class="text-muted r2k-text-sm" style="text-transform:uppercase;letter-spacing:.3px">Closing Balance</div>
+                                    <div class="fw-bold mt-1 r2k-text-lg" id="glStatClosing" style="color:#7c3aed">—</div>
                                 </div>
                             </div>
                         </div>
@@ -76,8 +76,8 @@ $this->load->view('common/header'); ?>
                     <!-- ── Statement Table ───────────────────────────────── -->
                     <div class="card" id="glResultCard" style="display:none;">
                         <div class="card-header d-flex align-items-center justify-content-between py-2">
-                            <span class="fw-semibold" id="glCardTitle" style="font-size:var(--r2k-text-88);">Ledger Statement</span>
-                            <span class="text-muted" id="glCardPeriod" style="font-size:.76rem;"></span>
+                            <span class="fw-semibold r2k-text-88" id="glCardTitle">Ledger Statement</span>
+                            <span class="text-muted r2k-text-75" id="glCardPeriod"></span>
                         </div>
                         <div class="table-responsive" id="glStatementWrap">
                         </div>
@@ -86,7 +86,7 @@ $this->load->view('common/header'); ?>
                     <!-- ── Empty state (before search) ──────────────────── -->
                     <div id="glEmptyState" class="text-center py-5">
                         <i class="ph ph-book-open d-block mx-auto mb-3" style="font-size:4rem;color:#d0d0e8;"></i>
-                        <p class="text-muted" style="font-size:var(--r2k-text-88);">Select a ledger account and date range, then click <strong>View Ledger</strong></p>
+                        <p class="text-muted r2k-text-88">Select a ledger account and date range, then click <strong>View Ledger</strong></p>
                     </div>
 
                 </div>
@@ -163,7 +163,7 @@ $this->load->view('common/header'); ?>
      */
     function _glBuildHtml(d) {
         var lines = d.Lines || [];
-        var html = '<table class="table table-sm table-bordered align-middle mb-0" style="font-size:var(--r2k-text-82);">'
+        var html = '<table class="table table-sm table-bordered align-middle mb-0 r2k-text-82">'
             + '<thead class="r2k-thead"><tr>'
             + '<th style="width:100px;">Date</th>'
             + '<th style="width:120px;">Journal #</th>'
@@ -177,12 +177,12 @@ $this->load->view('common/header'); ?>
         // Opening balance row
         html += '<tr style="background:#f8f5ff;">'
             + '<td colspan="4" class="fw-semibold" style="color:#7c3aed;">Opening Balance'
-            + (d.DateFrom ? ' <span class="text-muted fw-normal" style="font-size:var(--r2k-text-75);">as of ' + _esc(d.DateFrom) + '</span>' : '')
+            + (d.DateFrom ? ' <span class="text-muted fw-normal r2k-text-75">as of ' + _esc(d.DateFrom) + '</span>' : '')
             + '</td>'
             + '<td class="text-end">—</td>'
             + '<td class="text-end">—</td>'
             + '<td class="text-end fw-semibold" style="color:#7c3aed;">' + _fmt(d.OpeningBalance)
-            + '<div style="font-size:var(--r2k-text-xs);color:#8b8bcc;">' + _esc(d.OpeningType || '') + '</div></td>'
+            + '<div class="r2k-text-xs" style="color:#8b8bcc">' + _esc(d.OpeningType || '') + '</div></td>'
             + '</tr>';
 
         if (!lines.length) {
@@ -195,27 +195,27 @@ $this->load->view('common/header'); ?>
                 var showNarr    = ln.Narration && ln.Narration !== ln.Particulars;
                 html += '<tr>'
                     + '<td style="white-space:nowrap;">' + _esc(ln.JournalDate || '') + '</td>'
-                    + '<td><code style="font-size:var(--r2k-text-75);color:#7c3aed;">' + _esc(ln.JournalNo || '') + '</code></td>'
-                    + '<td class="text-muted" style="font-size:.76rem;">' + _esc(ln.ReferenceType || '')
+                    + '<td><code class="r2k-text-75" style="color:#7c3aed">' + _esc(ln.JournalNo || '') + '</code></td>'
+                    + '<td class="text-muted r2k-text-75">' + _esc(ln.ReferenceType || '')
                     + (ln.ReferenceNo ? '<span class="d-block">' + _esc(ln.ReferenceNo) + '</span>' : '') + '</td>'
                     + '<td><div>' + _esc(particulars) + '</div>'
-                    + (showNarr ? '<div class="text-muted" style="font-size:var(--r2k-text-sm);">' + _esc(ln.Narration) + '</div>' : '')
+                    + (showNarr ? '<div class="text-muted r2k-text-sm">' + _esc(ln.Narration) + '</div>' : '')
                     + '</td>'
                     + '<td class="text-end text-success fw-semibold">' + (isDr  ? _fmt(ln.Amount) : '—') + '</td>'
                     + '<td class="text-end text-danger fw-semibold">'  + (!isDr ? _fmt(ln.Amount) : '—') + '</td>'
                     + '<td class="text-end fw-semibold ' + balClass + '">' + _fmt(ln.RunningBalance)
-                    + '<div style="font-size:var(--r2k-text-xs);font-weight:400;opacity:.75;">' + _esc(ln.RunningBalanceType || '') + '</div></td>'
+                    + '<div class="r2k-text-xs" style="font-weight:400;opacity:.75">' + _esc(ln.RunningBalanceType || '') + '</div></td>'
                     + '</tr>';
             });
         }
 
         // Totals row
         html += '<tr style="background:#f8f5ff;font-weight:600;">'
-            + '<td colspan="4" class="text-end" style="color:#566a7f;font-size:var(--r2k-text-md);">Period Totals</td>'
+            + '<td colspan="4" class="text-end r2k-text-md" style="color:#566a7f">Period Totals</td>'
             + '<td class="text-end text-success">' + _fmt(d.TotalDebit)  + '</td>'
             + '<td class="text-end text-danger">'  + _fmt(d.TotalCredit) + '</td>'
             + '<td class="text-end" style="color:#7c3aed;">' + _fmt(d.ClosingBalance)
-            + '<div style="font-size:var(--r2k-text-xs);font-weight:400;color:#8b8bcc;">' + _esc(d.ClosingType || '') + '</div></td>'
+            + '<div class="r2k-text-xs" style="font-weight:400;color:#8b8bcc">' + _esc(d.ClosingType || '') + '</div></td>'
             + '</tr></tbody></table>';
 
         return html;
@@ -284,7 +284,7 @@ $this->load->view('common/header'); ?>
         win.document.write('<link rel="stylesheet" href="/assets/vendor/css/core.css">');
         win.document.write('</head><body style="padding:24px;">');
         win.document.write('<h4>' + $('#glCardTitle').text() + '</h4>');
-        win.document.write('<p style="font-size:var(--r2k-text-md);color:#666;">' + $('#glCardPeriod').text() + '</p>');
+        win.document.write('<p class="r2k-text-md" style="color:#666">' + $('#glCardPeriod').text() + '</p>');
         win.document.write($tbl.html());
         win.document.write('</body></html>');
         win.document.close();

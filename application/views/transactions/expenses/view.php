@@ -211,7 +211,7 @@ $this->load->view('common/transactions/header'); ?>
                                     </div>
                                 </div>
                                 <div id="emAmountEditWrap" class="mb-3" style="display:none;">
-                                    <label class="form-label fw-semibold" style="font-size:var(--r2k-text-82);color:#6b7280;">Expense Amount</label>
+                                    <label class="form-label fw-semibold r2k-text-82" style="color:#6b7280">Expense Amount</label>
                                     <div id="emAmountDisplay" class="fw-bold" style="font-size:1.6rem;color:#111827;letter-spacing:-.5px;"></div>
                                 </div>
 
@@ -288,13 +288,13 @@ $this->load->view('common/transactions/header'); ?>
 
                                     <!-- Payment Date -->
                                     <div class="mb-3">
-                                        <label class="form-label fw-semibold" style="font-size:var(--r2k-text-85);">Payment Date</label>
+                                        <label class="form-label fw-semibold r2k-text-85">Payment Date</label>
                                         <input type="date" class="form-control" id="emPmtDate">
                                     </div>
 
                                     <!-- Payment Type pills -->
                                     <div class="mb-3">
-                                        <label class="form-label fw-semibold" style="font-size:var(--r2k-text-85);">Payment Type</label>
+                                        <label class="form-label fw-semibold r2k-text-85">Payment Type</label>
                                         <div class="d-flex flex-wrap gap-2" id="emPmtTypePills">
                                             <?php if (!empty($paymentTypes)): ?>
                                                 <?php foreach ($paymentTypes as $pt): ?>
@@ -319,7 +319,7 @@ $this->load->view('common/transactions/header'); ?>
 
                                     <!-- Bank Account (hidden for Cash) -->
                                     <div class="mb-3" id="emBankSection">
-                                        <label class="form-label fw-semibold" style="font-size:var(--r2k-text-85);">Bank / Account</label>
+                                        <label class="form-label fw-semibold r2k-text-85">Bank / Account</label>
                                         <select class="form-select" id="emBankUID">
                                             <option value="">None / Not Applicable</option>
                                             <?php foreach ($bankAccounts as $ba): ?>
@@ -333,7 +333,7 @@ $this->load->view('common/transactions/header'); ?>
 
                                     <!-- Payment Notes -->
                                     <div class="mb-0">
-                                        <label class="form-label fw-semibold" style="font-size:var(--r2k-text-85);">Payment Notes</label>
+                                        <label class="form-label fw-semibold r2k-text-85">Payment Notes</label>
                                         <textarea class="form-control" id="emPmtNotes" rows="2"
                                                   placeholder="Reference, cheque no., UTR..."></textarea>
                                     </div>
@@ -362,11 +362,11 @@ $this->load->view('common/transactions/header'); ?>
                         <i class="ph ph-receipt modal-doc-icon-inner" style="color:#d97706;"></i>
                     </div>
                     <div class="d-flex flex-wrap align-items-center gap-2">
-                        <span class="fw-bold" id="edDocNumber" style="font-size:.95rem;"></span>
-                        <span class="text-muted" style="font-size:var(--r2k-text-82);" id="edDocDate"></span>
-                        <span class="fw-semibold" style="font-size:var(--r2k-text-90);" id="edDocAmount"></span>
+                        <span class="fw-bold r2k-text-90" id="edDocNumber"></span>
+                        <span class="text-muted r2k-text-82" id="edDocDate"></span>
+                        <span class="fw-semibold r2k-text-90" id="edDocAmount"></span>
                         <span id="edDocBadge"></span>
-                        <span class="text-muted" style="font-size:var(--r2k-text-md);" id="edDocPmt"></span>
+                        <span class="text-muted r2k-text-md" id="edDocPmt"></span>
                     </div>
                 </div>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -552,7 +552,7 @@ $(function () {
                 '<span>' + $('<span>').text(c.name).html() + '</span>' +
                 '</label>';
         });
-        if (!html) html = '<div class="text-muted text-center py-3" style="font-size:var(--r2k-text-md);">No categories</div>';
+        if (!html) html = '<div class="text-muted text-center py-3 r2k-text-md">No categories</div>';
         $('#expCatFilterBox .catg-list').html(html);
     }
     // ────────────────────────────────────────────────────────────────────────
@@ -809,19 +809,19 @@ $(function () {
                         }
                         html += '<div class="d-flex justify-content-between align-items-start gap-2">';
                         html += '  <div style="min-width:0;">';
-                        html += '    <div style="font-size:.83rem;font-weight:600;color:#d97706;">' + expCurSymbol + ' ' + amt + '</div>';
-                        html += '    <div style="font-size:var(--r2k-text-75);color:#566a7f;">' + (p.PaymentTypeName || '—') + '</div>';
-                        if (date) html += '  <div style="font-size:var(--r2k-text-sm);color:#aaa;margin-top:1px;">' + date + '</div>';
+                        html += '    <div class="r2k-text-82" style="font-weight:600;color:#d97706">' + expCurSymbol + ' ' + amt + '</div>';
+                        html += '    <div class="r2k-text-75" style="color:#566a7f">' + (p.PaymentTypeName || '—') + '</div>';
+                        if (date) html += '  <div class="r2k-text-sm" style="color:#aaa;margin-top:1px">' + date + '</div>';
                         html += '  </div>';
                         html += '</div>';
                     });
                     $expPayBody.html(html);
                 } else {
-                    $expPayBody.html('<p class="text-muted mb-0" style="font-size:var(--r2k-text-md);">No payments found.</p>');
+                    $expPayBody.html('<p class="text-muted mb-0 r2k-text-md">No payments found.</p>');
                 }
             },
             error: function () {
-                $expPayBody.html('<p class="text-danger mb-0" style="font-size:var(--r2k-text-md);">Failed to load payments.</p>');
+                $expPayBody.html('<p class="text-danger mb-0 r2k-text-md">Failed to load payments.</p>');
             }
         });
     }
@@ -909,7 +909,7 @@ $(function () {
         $('#edDocNumber').text(num);
         $('#edDocDate').text(date);
         $('#edDocAmount').text(amount);
-        $('#edDocBadge').html('<span class="trans-badge ' + badge + '"><i class="' + icon + '" style="font-size:var(--r2k-text-md);"></i> ' + status + '</span>');
+        $('#edDocBadge').html('<span class="trans-badge ' + badge + '"><i class="' + icon + ' r2k-text-md"></i> ' + status + '</span>');
         $('#edDocPmt').text(pmt ? '· ' + pmt : '');
 
         $('#edBody').html('<div class="text-center py-5"><span class="spinner-border text-warning"></span></div>');
@@ -936,19 +936,19 @@ $(function () {
 
                 var pmtHtml = '';
                 if (d.PaymentTypeName) {
-                    pmtHtml += '<div class="mb-2"><span class="badge bg-label-primary" style="font-size:var(--r2k-text-75);padding:3px 10px;"><i class="ph ph-credit-card me-1"></i>' + esc(d.PaymentTypeName) + '</span></div>';
+                    pmtHtml += '<div class="mb-2"><span class="badge bg-label-primary r2k-text-75" style="padding:3px 10px"><i class="ph ph-credit-card me-1"></i>' + esc(d.PaymentTypeName) + '</span></div>';
                 }
                 var pmtRows = [];
                 if (d.PaymentDate)      pmtRows.push('<i class="ph ph-calendar me-1" style="color:#94a3b8;"></i>' + esc(fmtDate(d.PaymentDate)));
-                if (d.BankName)         pmtRows.push('<i class="ph ph-bank me-1" style="color:#94a3b8;font-size:var(--r2k-text-70);"></i>' + esc(d.BankName));
+                if (d.BankName)         pmtRows.push('<i class="ph ph-bank me-1 r2k-text-70" style="color:#94a3b8"></i>' + esc(d.BankName));
                 if (d.BankAccountName)  pmtRows.push('<span style="padding-left:14px;">' + esc(d.BankAccountName) + '</span>');
-                if (d.AccountNumber)    pmtRows.push('<span style="padding-left:14px;font-family:monospace;letter-spacing:.05em;">' + esc(d.AccountNumber) + '</span>');
+                if (d.AccountNumber)    pmtRows.push('<span class="font-monospace" style="padding-left:14px;letter-spacing:.05em">' + esc(d.AccountNumber) + '</span>');
                 if (d.PaymentReference) pmtRows.push('<i class="ph ph-hash me-1" style="color:#94a3b8;"></i>Ref: <span style="font-weight:600;">' + esc(d.PaymentReference) + '</span>');
-                if (pmtRows.length) pmtHtml += '<div style="font-size:var(--r2k-text-78);color:#475569;line-height:2.1;">' + pmtRows.join('<br>') + '</div>';
+                if (pmtRows.length) pmtHtml += '<div class="r2k-text-78" style="color:#475569;line-height:2.1">' + pmtRows.join('<br>') + '</div>';
 
                 var taxHtml = '';
-                if (parseInt(d.TaxApplicable))  taxHtml += ' <span class="badge bg-label-info" style="font-size:var(--r2k-text-65);">Tax ' + esc(d.TaxPercentage) + '%</span>';
-                if (parseInt(d.TDSApplicable))  taxHtml += ' <span class="badge bg-label-warning" style="font-size:var(--r2k-text-65);">TDS ' + esc(d.TDSPercentage) + '%</span>';
+                if (parseInt(d.TaxApplicable))  taxHtml += ' <span class="badge bg-label-info r2k-text-65">Tax ' + esc(d.TaxPercentage) + '%</span>';
+                if (parseInt(d.TDSApplicable))  taxHtml += ' <span class="badge bg-label-warning r2k-text-65">TDS ' + esc(d.TDSPercentage) + '%</span>';
 
                 var boxS = 'background:#f8fafc;border:1px solid #e9ecef;border-radius:8px;padding:12px 14px;height:100%;';
                 var lb   = 'font-size:var(--r2k-text-65);font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:#94a3b8;margin-bottom:6px;';
@@ -963,7 +963,7 @@ $(function () {
                 function field12(label, content) {
                     return '<div class="col-12"><div style="' + boxS + '">' +
                                '<div style="' + lb + '">' + label + '</div>' +
-                               '<div style="font-size:var(--r2k-text-88);color:#374151;line-height:1.6;">' + content + '</div>' +
+                               '<div class="r2k-text-88" style="color:#374151;line-height:1.6">' + content + '</div>' +
                            '</div></div>';
                 }
 
@@ -971,19 +971,19 @@ $(function () {
                 html += field('Expense Date', esc(fmtDate(d.ExpenseDate)));
                 html += field('Amount', expCurSymbol + ' ' + parseFloat(d.Amount || 0).toFixed(expDecPoints) + taxHtml, 'font-size:1.05rem;');
                 html += field('Category', d.CategoryName
-                    ? '<span class="badge text-bg-light border" style="font-size:var(--r2k-text-78);font-weight:600;padding:5px 10px;">' + esc(d.CategoryName) + '</span>'
-                    : '<span class="text-muted" style="font-size:var(--r2k-text-85);font-weight:400;">Not set</span>');
+                    ? '<span class="badge text-bg-light border r2k-text-78" style="font-weight:600;padding:5px 10px">' + esc(d.CategoryName) + '</span>'
+                    : '<span class="text-muted r2k-text-85" style="font-weight:400">Not set</span>');
                 html += field('Created On', esc(fmtDate(d.CreatedOn)));
                 if (pmtHtml) {
                     html += '<div class="col-12"><div style="' + boxS + 'border-left:3px solid #6366f1;">' +
                                 '<div style="' + lb + '">Payment Details</div>' + pmtHtml +
                             '</div></div>';
                 } else {
-                    html += field('Payment', '<span class="text-muted" style="font-weight:400;font-size:var(--r2k-text-85);">No payment recorded</span>');
+                    html += field('Payment', '<span class="text-muted r2k-text-85" style="font-weight:400">No payment recorded</span>');
                 }
                 if (d.Notes)        html += field12('Notes', esc(d.Notes));
                 if (d.PaymentNotes) html += field12('Payment Notes', esc(d.PaymentNotes));
-                html += '<div class="col-12"><div style="font-size:var(--r2k-text-75);color:#94a3b8;padding:8px 2px 0;border-top:1px solid #f1f5f9;">' +
+                html += '<div class="col-12"><div class="r2k-text-75" style="color:#94a3b8;padding:8px 2px 0;border-top:1px solid #f1f5f9">' +
                             'Last updated' +
                             (d.UpdatedByName ? ' by <span style="color:#475569;font-weight:600;">' + esc(d.UpdatedByName) + '</span>' : '') +
                             (d.UpdatedOn ? ' &middot; ' + esc(fmtDate(d.UpdatedOn)) : '') +
@@ -1273,9 +1273,9 @@ $(function () {
             var isSystem = parseInt(c.IsSystem, 10) === 1;
             html += '<li class="list-group-item d-flex align-items-center justify-content-between px-3 py-2">';
             html +=   '<div class="d-flex align-items-center gap-2">';
-            html +=     '<span class="fw-medium" style="font-size:var(--r2k-text-90);">' + name + '</span>';
+            html +=     '<span class="fw-medium r2k-text-90">' + name + '</span>';
             if (isSystem) {
-                html += '<span class="badge bg-label-secondary" style="font-size:.65rem;">System</span>';
+                html += '<span class="badge bg-label-secondary r2k-text-65">System</span>';
             }
             html +=   '</div>';
             html +=   '<div class="d-flex align-items-center gap-1">';
@@ -1283,7 +1283,7 @@ $(function () {
                 html +=   '<button type="button" class="btn btn-sm btn-outline-primary catEditBtn px-2 py-1" ' + attr + ' title="Edit"><i class="ph ph-note-pencil"></i></button>';
                 html +=   '<button type="button" class="btn btn-sm btn-outline-danger catDeleteBtn px-2 py-1" ' + attr + ' title="Delete"><i class="ph ph-trash"></i></button>';
             } else {
-                html +=   '<span class="text-muted px-2" title="System category — cannot be modified"><i class="ph ph-lock" style="font-size:.85rem;"></i></span>';
+                html +=   '<span class="text-muted px-2" title="System category — cannot be modified"><i class="ph ph-lock r2k-text-85"></i></span>';
             }
             html +=   '</div>';
             html += '</li>';
@@ -1321,7 +1321,7 @@ $(function () {
             : visible === total
                 ? 'Showing 1–' + total + ' of ' + total + ' Results'
                 : 'Showing ' + visible + ' of ' + total + ' Results';
-        $('#catMgrPagination').html('<span style="font-size:var(--r2k-text-82);color:#6b7280;">' + text + '</span>');
+        $('#catMgrPagination').html('<span class="r2k-text-82" style="color:#6b7280">' + text + '</span>');
     }
 
     function _catMgrFilter() {

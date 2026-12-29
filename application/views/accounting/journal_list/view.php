@@ -178,7 +178,7 @@ $this->load->view('common/header'); ?>
                         <tbody id="mjLinesBody"></tbody>
                         <tfoot>
                             <tr class="fw-semibold" style="background:#f8f5ff;">
-                                <td colspan="2" class="text-end text-muted" style="font-size:var(--r2k-text-md);"><?php echo 'Totals'; ?></td>
+                                <td colspan="2" class="text-end text-muted r2k-text-md"><?php echo 'Totals'; ?></td>
                                 <td class="text-end text-success" id="mjTotalDr">0.00</td>
                                 <td class="text-end text-danger" id="mjTotalCr">0.00</td>
                                 <td colspan="2">
@@ -262,16 +262,16 @@ $this->load->view('common/header'); ?>
             var dr    = parseFloat(row.TotalDebit  || 0).toFixed(dec);
             var cr    = parseFloat(row.TotalCredit || 0).toFixed(dec);
             html += '<tr>';
-            html += '<td class="text-muted" style="font-size:var(--r2k-text-78);">' + (offset + i + 1) + '</td>';
-            html += '<td style="white-space:nowrap;font-size:var(--r2k-text-82);">' + _esc(row.JournalDate || '') + '</td>';
-            html += '<td><code style="font-size:var(--r2k-text-78);color:#7c3aed;">' + _esc(row.JournalNo || '') + '</code></td>';
-            html += '<td><span class="badge ' + badge[0] + '" style="font-size:var(--r2k-text-70);"><i class="' + badge[1] + ' me-1"></i>' + _esc(ref) + '</span>';
-            if (row.ReferenceNo) html += '<div class="text-muted" style="font-size:var(--r2k-text-sm);margin-top:2px;">' + _esc(row.ReferenceNo) + '</div>';
+            html += '<td class="text-muted r2k-text-78">' + (offset + i + 1) + '</td>';
+            html += '<td class="r2k-text-82" style="white-space:nowrap">' + _esc(row.JournalDate || '') + '</td>';
+            html += '<td><code class="r2k-text-78" style="color:#7c3aed">' + _esc(row.JournalNo || '') + '</code></td>';
+            html += '<td><span class="badge ' + badge[0] + ' r2k-text-70"><i class="' + badge[1] + ' me-1"></i>' + _esc(ref) + '</span>';
+            if (row.ReferenceNo) html += '<div class="text-muted r2k-text-sm" style="margin-top:2px">' + _esc(row.ReferenceNo) + '</div>';
             html += '</td>';
-            html += '<td class="text-muted" style="font-size:var(--r2k-text-md);">' + _esc(row.Narration || '—') + '</td>';
-            html += '<td class="text-end fw-semibold text-success" style="font-size:var(--r2k-text-82);">' + cur + ' ' + dr + '</td>';
-            html += '<td class="text-end fw-semibold text-danger"  style="font-size:var(--r2k-text-82);">' + cur + ' ' + cr + '</td>';
-            html += '<td class="text-center"><span class="badge bg-label-secondary" style="font-size:var(--r2k-text-70);">' + (row.LineCount || 0) + '</span></td>';
+            html += '<td class="text-muted r2k-text-md">' + _esc(row.Narration || '—') + '</td>';
+            html += '<td class="text-end fw-semibold text-success r2k-text-82">' + cur + ' ' + dr + '</td>';
+            html += '<td class="text-end fw-semibold text-danger r2k-text-82">' + cur + ' ' + cr + '</td>';
+            html += '<td class="text-center"><span class="badge bg-label-secondary r2k-text-70">' + (row.LineCount || 0) + '</span></td>';
             html += '<td class="text-center">';
             html += '<button class="btn btn-icon btn-sm text-warning jl-view-btn" data-uid="' + uid + '" title="' + 'View Details' + '"><i class="ph ph-eye"></i></button>';
             if (ref === 'Manual') {
@@ -292,7 +292,7 @@ $this->load->view('common/header'); ?>
         if (totalPages <= 1) return '';
         var from = (page - 1) * RowLimit + 1;
         var to   = Math.min(page * RowLimit, total);
-        var html = '<div class="col-auto text-muted" style="font-size:var(--r2k-text-82);">Showing ' + from + '–' + to + ' of ' + total + '</div>';
+        var html = '<div class="col-auto text-muted r2k-text-82">Showing ' + from + '–' + to + ' of ' + total + '</div>';
         html += '<nav class="col-auto"><ul class="pagination pagination-sm mb-0 gap-1">';
         html += '<li class="page-item' + (page <= 1 ? ' disabled' : '') + '"><a class="page-link" href="#" data-page="' + (page - 1) + '">&laquo;</a></li>';
         var start = Math.max(1, page - 2);
@@ -444,20 +444,20 @@ $this->load->view('common/header'); ?>
         }
 
         var html = '<div class="row g-3 mb-3">'
-            + '<div class="col-md-3"><div class="text-muted" style="font-size:var(--r2k-text-sm);text-transform:uppercase;letter-spacing:.3px;">Journal #</div>'
+            + '<div class="col-md-3"><div class="text-muted r2k-text-sm" style="text-transform:uppercase;letter-spacing:.3px">Journal #</div>'
             + '<div class="fw-semibold" style="color:#7c3aed;">' + _esc(journal.JournalNo || '') + '</div></div>'
-            + '<div class="col-md-3"><div class="text-muted" style="font-size:var(--r2k-text-sm);text-transform:uppercase;letter-spacing:.3px;">Date</div>'
+            + '<div class="col-md-3"><div class="text-muted r2k-text-sm" style="text-transform:uppercase;letter-spacing:.3px">Date</div>'
             + '<div class="fw-semibold">' + _esc(journal.JournalDate || '—') + '</div></div>'
-            + '<div class="col-md-3"><div class="text-muted" style="font-size:var(--r2k-text-sm);text-transform:uppercase;letter-spacing:.3px;">Reference Type</div>'
+            + '<div class="col-md-3"><div class="text-muted r2k-text-sm" style="text-transform:uppercase;letter-spacing:.3px">Reference Type</div>'
             + '<div class="fw-semibold">' + _esc(journal.ReferenceType || '—') + '</div></div>'
-            + '<div class="col-md-3"><div class="text-muted" style="font-size:var(--r2k-text-sm);text-transform:uppercase;letter-spacing:.3px;">Reference #</div>'
+            + '<div class="col-md-3"><div class="text-muted r2k-text-sm" style="text-transform:uppercase;letter-spacing:.3px">Reference #</div>'
             + '<div class="fw-semibold">' + _esc(journal.ReferenceNo || '—') + '</div></div>';
         if (journal.Narration) {
-            html += '<div class="col-12"><div class="text-muted" style="font-size:var(--r2k-text-sm);text-transform:uppercase;letter-spacing:.3px;">Narration</div>'
-                + '<div style="font-size:.84rem;">' + _esc(journal.Narration) + '</div></div>';
+            html += '<div class="col-12"><div class="text-muted r2k-text-sm" style="text-transform:uppercase;letter-spacing:.3px">Narration</div>'
+                + '<div class="r2k-text-82">' + _esc(journal.Narration) + '</div></div>';
         }
         html += '</div><hr class="my-3"><div class="table-responsive">'
-            + '<table class="table table-sm table-bordered align-middle mb-0" style="font-size:var(--r2k-text-82);">'
+            + '<table class="table table-sm table-bordered align-middle mb-0 r2k-text-82">'
             + '<thead class="r2k-thead"><tr>'
             + '<th>Account</th><th style="width:90px;">Type</th><th>Particulars</th>'
             + '<th class="text-end" style="width:120px;">Debit (Dr)</th>'
@@ -470,9 +470,9 @@ $this->load->view('common/header'); ?>
             if (isDr) totDr += amt; else totCr += amt;
             html += '<tr>'
                 + '<td><div class="fw-semibold">' + _esc(ln.LedgerName || '') + '</div>'
-                + '<code style="font-size:var(--r2k-text-sm);color:#7c3aed;">' + _esc(ln.LedgerCode || '') + '</code>'
-                + '<span class="text-muted" style="font-size:var(--r2k-text-70);"> · ' + _esc(ln.LedgerType || '') + '</span></td>'
-                + '<td><span class="badge ' + (isDr ? 'bg-label-success' : 'bg-label-danger') + '" style="font-size:var(--r2k-text-70);">'
+                + '<code class="r2k-text-sm" style="color:#7c3aed">' + _esc(ln.LedgerCode || '') + '</code>'
+                + '<span class="text-muted r2k-text-70"> · ' + _esc(ln.LedgerType || '') + '</span></td>'
+                + '<td><span class="badge ' + (isDr ? 'bg-label-success' : 'bg-label-danger') + ' r2k-text-70">'
                 + _esc(ln.TransactionType || '') + '</span></td>'
                 + '<td class="text-muted">' + _esc(ln.Particulars || '') + '</td>'
                 + '<td class="text-end fw-semibold text-success">' + (isDr ? _fmtAmt(amt) : '—') + '</td>'
@@ -481,14 +481,14 @@ $this->load->view('common/header'); ?>
         });
 
         html += '</tbody><tfoot><tr style="background:#f8f5ff;font-weight:600;">'
-            + '<td colspan="3" class="text-end text-muted" style="font-size:var(--r2k-text-md);">Totals</td>'
+            + '<td colspan="3" class="text-end text-muted r2k-text-md">Totals</td>'
             + '<td class="text-end text-success">' + _fmtAmt(totDr) + '</td>'
             + '<td class="text-end text-danger">'  + _fmtAmt(totCr) + '</td>'
             + '</tr></tfoot></table></div>';
 
         var diff = Math.abs(totDr - totCr);
         var balanced = diff < 0.01;
-        html += '<div class="alert ' + (balanced ? 'alert-success' : 'alert-danger') + ' d-flex align-items-center py-2 px-3 mt-3 mb-0" style="font-size:var(--r2k-text-md);">';
+        html += '<div class="alert ' + (balanced ? 'alert-success' : 'alert-danger') + ' d-flex align-items-center py-2 px-3 mt-3 mb-0 r2k-text-md">';
         html += balanced
             ? '<i class="ph ph-check-circle me-1"></i>Journal is balanced (Dr = Cr)'
             : '<i class="ph ph-warning me-1"></i>Journal is NOT balanced — Dr: ' + _fmtAmt(totDr) + ' / Cr: ' + _fmtAmt(totCr);
@@ -553,7 +553,7 @@ $this->load->view('common/header'); ?>
     /** @returns {string} */
     function _mjRowHtml(idx) {
         return '<tr id="mjRow' + idx + '">' +
-            '<td class="text-muted" style="font-size:var(--r2k-text-78);width:32px;">' + (idx + 1) + '</td>' +
+            '<td class="text-muted r2k-text-78" style="width:32px">' + (idx + 1) + '</td>' +
             '<td><select class="form-select form-select-sm mj-ledger-sel" style="min-width:220px;" data-row="' + idx + '"></select></td>' +
             '<td><input type="number" class="form-control form-control-sm text-end mj-dr" data-row="' + idx + '" min="0" step="0.01" placeholder="0.00"></td>' +
             '<td><input type="number" class="form-control form-control-sm text-end mj-cr" data-row="' + idx + '" min="0" step="0.01" placeholder="0.00"></td>' +

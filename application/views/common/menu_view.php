@@ -54,7 +54,12 @@
 ?>
 
 <!-- Menu -->
-<aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme d-flex flex-column" data-bs-theme="dark" style="height: 100vh;">
+<?php
+    $_CI_sidebar  = $CI->pageData['JwtData']->GenSettings->appSidebar ?? 'dark';
+    $_lightSidebars = ['light', 'light-warm', 'light-tint'];
+    $_sidebarBsTheme = in_array($_CI_sidebar, $_lightSidebars, true) ? 'light' : 'dark';
+?>
+<aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme d-flex flex-column" data-bs-theme="<?= $_sidebarBsTheme ?>" style="height: 100vh;">
     <div class="app-brand demo">
         <a href="<?= site_url('dashboard') ?>" class="app-brand-link">
             <span class="app-brand-logo demo">

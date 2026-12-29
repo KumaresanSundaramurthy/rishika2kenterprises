@@ -239,7 +239,7 @@ $gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
                                                 <!-- ══════════════════════════════════════════════════
                                                      SECTION 1 — Regional & Currency
                                                 ══════════════════════════════════════════════════ -->
-                                                <p class="text-muted fw-semibold mb-2" style="font-size:var(--r2k-text-75);text-transform:uppercase;letter-spacing:.5px;">Regional &amp; Currency</p>
+                                                <p class="text-muted fw-semibold mb-2 r2k-text-75" style="text-transform:uppercase;letter-spacing:.5px">Regional &amp; Currency</p>
                                                 <div class="row g-3 mb-3">
                                                     <div class="col-md-6">
                                                         <label class="form-label">Currency Symbol <span class="text-danger">*</span></label>
@@ -256,11 +256,11 @@ $gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
                                                 ══════════════════════════════════════════════════ -->
                                                 <div class="border border-warning rounded p-3 mb-3" style="background:rgba(255,193,7,.07);">
                                                     <div class="d-flex align-items-center gap-2 mb-2">
-                                                        <i class="ph ph-calendar" style="font-size:1.15rem;color:#b45309;"></i>
-                                                        <span class="fw-bold" style="font-size:.92rem;">Financial Year</span>
-                                                        <span class="badge bg-label-warning ms-1" style="font-size:var(--r2k-text-xs);letter-spacing:.3px;">Critical Setting</span>
+                                                        <i class="ph ph-calendar r2k-text-lg" style="color:#b45309"></i>
+                                                        <span class="fw-bold r2k-text-90">Financial Year</span>
+                                                        <span class="badge bg-label-warning ms-1 r2k-text-xs" style="letter-spacing:.3px">Critical Setting</span>
                                                     </div>
-                                                    <p class="text-muted mb-3" style="font-size:.79rem;">
+                                                    <p class="text-muted mb-3 r2k-text-78">
                                                         The month from which your financial year begins. Transaction sequence numbers (INV-001, PO-001 etc.)
                                                         reset to 1 when the new FY starts. <strong>Change this with caution</strong> — it affects
                                                         reporting, invoice numbering, and accounting period boundaries across the entire application.
@@ -276,8 +276,8 @@ $gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
                                                         </div>
                                                         <div class="col-md-7">
                                                             <div class="p-3 rounded border" style="background:rgba(255,255,255,.55);">
-                                                                <div class="text-muted mb-1" style="font-size:.71rem;font-weight:600;text-transform:uppercase;letter-spacing:.4px;">Current Financial Year</div>
-                                                                <div class="fw-bold" style="font-size:.95rem;color:#b45309;">
+                                                                <div class="text-muted mb-1 r2k-text-70" style="font-weight:600;text-transform:uppercase;letter-spacing:.4px">Current Financial Year</div>
+                                                                <div class="fw-bold r2k-text-90" style="color:#b45309">
                                                                     <?php echo $fyStartDate; ?> &nbsp;&rarr;&nbsp; <?php echo $fyEndDate; ?>
                                                                 </div>
                                                             </div>
@@ -290,7 +290,7 @@ $gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
                                                 <!-- ══════════════════════════════════════════════════
                                                      SECTION 3 — Display Preferences
                                                 ══════════════════════════════════════════════════ -->
-                                                <p class="text-muted fw-semibold mb-2" style="font-size:var(--r2k-text-75);text-transform:uppercase;letter-spacing:.5px;">Display Preferences</p>
+                                                <p class="text-muted fw-semibold mb-2 r2k-text-75" style="text-transform:uppercase;letter-spacing:.5px">Display Preferences</p>
                                                 <div class="row g-3 mb-3">
                                                     <div class="col-md-6">
                                                         <label class="form-label">Rows Per Page</label>
@@ -409,7 +409,7 @@ $gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
                                                 <!-- ══════════════════════════════════════════════════
                                                      SECTION 6 — Input Limits
                                                 ══════════════════════════════════════════════════ -->
-                                                <p class="text-muted fw-semibold mb-2" style="font-size:var(--r2k-text-75);text-transform:uppercase;letter-spacing:.5px;">Input Limits</p>
+                                                <p class="text-muted fw-semibold mb-2 r2k-text-75" style="text-transform:uppercase;letter-spacing:.5px">Input Limits</p>
                                                 <div class="row g-3 mb-3">
                                                     <div class="col-md-4">
                                                         <label class="form-label">Quantity Max Length</label>
@@ -431,11 +431,11 @@ $gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
                                                 <!-- ══════════════════════════════════════════════════
                                                      SECTION 7 — Features
                                                 ══════════════════════════════════════════════════ -->
-                                                <p class="text-muted fw-semibold mb-3" style="font-size:var(--r2k-text-75);text-transform:uppercase;letter-spacing:.5px;">Features</p>
+                                                <p class="text-muted fw-semibold mb-3 r2k-text-75" style="text-transform:uppercase;letter-spacing:.5px">Features</p>
 
                                                 <!-- Storage sub-group -->
                                                 <div class="border rounded p-3 mb-3">
-                                                    <div class="fw-semibold mb-3" style="font-size:var(--r2k-text-82);">Storage &amp; Warehouse</div>
+                                                    <div class="fw-semibold mb-3 r2k-text-82">Storage &amp; Warehouse</div>
                                                     <div class="row g-3">
                                                         <div class="col-md-6">
                                                             <div class="form-check form-switch">
@@ -460,7 +460,7 @@ $gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
 
                                                 <!-- Stats Panel sub-group -->
                                                 <div class="border rounded p-3 mb-3">
-                                                    <div class="fw-semibold mb-3" style="font-size:var(--r2k-text-82);">Stats Panel</div>
+                                                    <div class="fw-semibold mb-3 r2k-text-82">Stats Panel</div>
                                                     <div class="row g-3">
                                                         <div class="col-md-6">
                                                             <div class="form-check form-switch">
@@ -485,7 +485,7 @@ $gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
 
                                                 <!-- AI Assistant -->
                                                 <div class="border rounded p-3 mb-3">
-                                                    <div class="fw-semibold mb-3" style="font-size:var(--r2k-text-82);">AI Assistant</div>
+                                                    <div class="fw-semibold mb-3 r2k-text-82">AI Assistant</div>
                                                     <div class="row g-3">
                                                         <div class="col-md-6">
                                                             <div class="form-check form-switch">
@@ -503,8 +503,8 @@ $gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
                                                 <?php $gsTwoStep = !empty($gs->TwoStepLogin); ?>
                                                 <div class="border rounded p-3 mb-3">
                                                     <div class="d-flex align-items-center gap-2 mb-3">
-                                                        <i class="ph ph-shield-check text-primary" style="font-size:1rem;"></i>
-                                                        <span class="fw-semibold" style="font-size:var(--r2k-text-82);">Login Security</span>
+                                                        <i class="ph ph-shield-check text-primary r2k-text-md"></i>
+                                                        <span class="fw-semibold r2k-text-82">Login Security</span>
                                                     </div>
                                                     <div class="row g-3">
                                                         <div class="col-md-6">
@@ -524,14 +524,14 @@ $gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
                                                 <!-- ══════════════════════════════════════════════════
                                                      SECTION 8 — HRMS
                                                 ══════════════════════════════════════════════════ -->
-                                                <p class="text-muted fw-semibold mb-2" style="font-size:var(--r2k-text-75);text-transform:uppercase;letter-spacing:.5px;">HRMS</p>
+                                                <p class="text-muted fw-semibold mb-2 r2k-text-75" style="text-transform:uppercase;letter-spacing:.5px">HRMS</p>
 
                                                 <div class="border rounded p-3 mb-4">
                                                     <div class="d-flex align-items-center gap-2 mb-1">
-                                                        <i class="ph ph-identification-card text-primary" style="font-size:1rem;"></i>
-                                                        <span class="fw-semibold" style="font-size:var(--r2k-text-88);">Employee Code Format</span>
+                                                        <i class="ph ph-identification-card text-primary r2k-text-md"></i>
+                                                        <span class="fw-semibold r2k-text-88">Employee Code Format</span>
                                                     </div>
-                                                    <p class="text-muted mb-3" style="font-size:var(--r2k-text-78);">Define how auto-generated employee codes are structured. The code is built as <strong>Prefix + Separator + Number</strong>.</p>
+                                                    <p class="text-muted mb-3 r2k-text-78">Define how auto-generated employee codes are structured. The code is built as <strong>Prefix + Separator + Number</strong>.</p>
 
                                                     <div class="row g-3">
                                                         <div class="col-md-4">
@@ -563,8 +563,8 @@ $gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
                                                     </div>
 
                                                     <div class="mt-3 d-flex align-items-center gap-2">
-                                                        <span class="text-muted" style="font-size:var(--r2k-text-78);">Preview:</span>
-                                                        <span id="empCodePreview" class="badge bg-label-primary fw-semibold px-3 py-2" style="font-size:var(--r2k-text-82); letter-spacing:.5px; font-family:monospace;"><?php
+                                                        <span class="text-muted r2k-text-78">Preview:</span>
+                                                        <span id="empCodePreview" class="badge bg-label-primary fw-semibold px-3 py-2 r2k-text-82 font-monospace" style="letter-spacing:.5px"><?php
                                                             $sep = $gsEmpSeparator === 'none' ? '' : $gsEmpSeparator;
                                                             echo $gsEmpPrefix . $sep . str_pad('1', $gsEmpDigits, '0', STR_PAD_LEFT);
                                                         ?></span>
@@ -664,18 +664,20 @@ $gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
 
                                             <div class="tab-pane fade<?php echo $_initSubPaneId === 'tab-appearance' ? ' show active' : ''; ?>" id="tab-appearance" role="tabpanel" aria-labelledby="tab-appearance-tab">
                                                 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap">
-                                                <div class="mobile-appearance-panel">
+                                                <div class="mobile-appearance-panel d-flex flex-column gap-3">
                                                     <!-- Font Family Section (Desktop + Mobile) -->
-                                                    <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-3">
-                                                        <div>
-                                                            <h5 class="mb-1">Font Family</h5>
-                                                            <p class="text-muted mb-0 small">Choose a free font for your entire ERP application. Click any card to preview live, then click <strong>Apply Changes</strong> to save for your organisation.</p>
+                                                    <div class="card border shadow-none mb-0">
+                                                        <div class="card-header border-bottom px-3 py-2 d-flex align-items-center justify-content-between gap-3 flex-wrap">
+                                                            <div>
+                                                                <h6 class="mb-0 fw-bold"><i class="ph ph-text-t me-1 text-primary"></i>Font Family</h6>
+                                                                <p class="text-muted mb-0 small mt-1">Choose a free font for your entire ERP application. Click any card to preview live, then click <strong>Apply Changes</strong> to save for your organisation.</p>
+                                                            </div>
+                                                            <button type="button" class="btn btn-primary btn-sm flex-shrink-0" id="btnSaveFontAppearance">
+                                                                <span class="spinner-border spinner-border-sm me-1 d-none" id="fontAppearanceSpinner"></span>
+                                                                Apply Changes
+                                                            </button>
                                                         </div>
-                                                        <button type="button" class="btn btn-primary flex-shrink-0" id="btnSaveFontAppearance">
-                                                            <span class="spinner-border spinner-border-sm me-1 d-none" id="fontAppearanceSpinner"></span>
-                                                            Apply Changes
-                                                        </button>
-                                                    </div>
+                                                        <div class="card-body">
 
                                                     <div class="app-font-grid" role="radiogroup" aria-label="Application font family">
                                                         <?php foreach ($appFontOptions as $fontKey => $fontMeta): ?>
@@ -697,21 +699,23 @@ $gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
                                                         <?php endforeach; ?>
                                                     </div>
 
-                                                    <div class="mobile-appearance-note"><i class="ph ph-info me-1"></i> Applies across authenticated ERP pages for your organisation. Login, signup, launch, and print/PDF templates keep their own typography.</div>
-
-                                                    <div class="appearance-section-divider"></div>
+                                                    <div class="mobile-appearance-note mb-0"><i class="ph ph-info me-1"></i> Applies across authenticated ERP pages for your organisation. Login, signup, launch, and print/PDF templates keep their own typography.</div>
+                                                        </div>
+                                                    </div>
 
                                                     <!-- Font Size Section (Desktop + Mobile) -->
-                                                    <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-3">
-                                                        <div>
-                                                            <h5 class="mb-1">Font Size</h5>
-                                                            <p class="text-muted mb-0 small">Choose the base text size for your entire ERP application. Click any size to preview live, then click <strong>Apply Changes</strong> to save for your organisation.</p>
+                                                    <div class="card border shadow-none mb-0">
+                                                        <div class="card-header border-bottom px-3 py-2 d-flex align-items-center justify-content-between gap-3 flex-wrap">
+                                                            <div>
+                                                                <h6 class="mb-0 fw-bold"><i class="ph ph-text-aa me-1 text-primary"></i>Font Size</h6>
+                                                                <p class="text-muted mb-0 small mt-1">Choose the base text size for your entire ERP application. Click any size to preview live, then click <strong>Apply Changes</strong> to save for your organisation.</p>
+                                                            </div>
+                                                            <button type="button" class="btn btn-primary btn-sm flex-shrink-0" id="btnSaveFontSizeAppearance">
+                                                                <span class="spinner-border spinner-border-sm me-1 d-none" id="fontSizeAppearanceSpinner"></span>
+                                                                Apply Changes
+                                                            </button>
                                                         </div>
-                                                        <button type="button" class="btn btn-primary flex-shrink-0" id="btnSaveFontSizeAppearance">
-                                                            <span class="spinner-border spinner-border-sm me-1 d-none" id="fontSizeAppearanceSpinner"></span>
-                                                            Apply Changes
-                                                        </button>
-                                                    </div>
+                                                        <div class="card-body">
 
                                                     <div class="app-font-size-grid" role="radiogroup" aria-label="Application font size">
                                                         <?php foreach ($gsFontSizeOptions as $sizePx): ?>
@@ -769,10 +773,25 @@ $gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
                                                         </div>
                                                     </div>
 
-                                                    <div class="appearance-section-divider"></div>
+                                                        </div>
+                                                    </div>
 
                                                     <!-- Desktop App Themes Section (Desktop ONLY >= 992px — Frontend Preview) -->
-                                                    <div class="d-none d-lg-block" id="desktopAppThemeSection">
+                                                    <div class="card border shadow-none mb-0 d-none d-lg-block" id="desktopAppThemeSection">
+                                                        <div class="card-header border-bottom px-3 py-2 d-flex align-items-center justify-content-between gap-3 flex-wrap">
+                                                            <div>
+                                                                <h6 class="mb-0 fw-bold"><i class="ph ph-palette me-1 text-primary"></i>Theme Customizer</h6>
+                                                                <p class="text-muted mb-0 small mt-1">Combine a curated surface theme with any button accent and sidebar style. Click to preview live, then click <strong>Apply Changes</strong> to save for your organisation.</p>
+                                                            </div>
+                                                            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                                                                <button type="button" class="btn btn-outline-secondary btn-sm" id="btnResetAppThemePreview">Reset</button>
+                                                                <button type="button" class="btn btn-primary btn-sm" id="btnApplyAppThemePreview">
+                                                                    <span class="spinner-border spinner-border-sm me-1 d-none" id="appThemeSpinner"></span>
+                                                                    Apply Changes
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                        <div class="card-body">
                                                         <?php
                                                         $desktopThemeGroups = [
                                                             'light' => [
@@ -810,19 +829,6 @@ $gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
                                                             ],
                                                         ];
                                                         ?>
-                                                        <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-3">
-                                                            <div>
-                                                                <h5 class="mb-1">Theme Customizer</h5>
-                                                                <p class="text-muted mb-0 small">Combine a curated surface theme with any button accent and sidebar style. Click to preview live, then click <strong>Apply Changes</strong> to save for your organisation.</p>
-                                                            </div>
-                                                            <div class="d-flex align-items-center gap-2 flex-shrink-0">
-                                                                <button type="button" class="btn btn-outline-secondary btn-sm" id="btnResetAppThemePreview">Reset</button>
-                                                                <button type="button" class="btn btn-primary btn-sm" id="btnApplyAppThemePreview">
-                                                                    <span class="spinner-border spinner-border-sm me-1 d-none" id="appThemeSpinner"></span>
-                                                                    Apply Changes
-                                                                </button>
-                                                            </div>
-                                                        </div>
 
                                                         <!-- Live Mini-App Preview (Customers / Dashboard Mockup) -->
                                                         <div class="theme-live-mockup" id="appThemeLivePreview" aria-hidden="true">
@@ -989,28 +995,99 @@ $gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
                                                         <!-- Layer 3: Sidebar Style -->
                                                         <div class="customizer-step">
                                                             <div class="customizer-step-label"><i class="ph ph-sidebar-simple"></i> 3. Sidebar Style</div>
-                                                            <div class="sidebar-style-grid" role="radiogroup" aria-label="Sidebar style">
-                                                                <button type="button" class="sidebar-style-card is-selected" data-app-sidebar-choice="dark" role="radio" aria-checked="true">
-                                                                    <span class="sidebar-mini-icon is-dark"><span></span><span></span></span>
-                                                                    <span>
-                                                                        <span class="d-block sidebar-style-title">Dark Contrast</span>
-                                                                        <span class="d-block sidebar-style-sub">Deep executive rail</span>
-                                                                    </span>
+
+                                                            <!-- Mode tabs -->
+                                                            <div class="sidebar-mode-tabs" role="tablist" aria-label="Sidebar style mode">
+                                                                <button type="button" class="sidebar-mode-btn is-active" data-sidebar-mode-tab="light" role="tab" aria-selected="true">
+                                                                    <i class="ph ph-sun"></i> Light
                                                                 </button>
-                                                                <button type="button" class="sidebar-style-card" data-app-sidebar-choice="tinted" role="radio" aria-checked="false">
-                                                                    <span class="sidebar-mini-icon is-tinted"><span></span><span></span></span>
-                                                                    <span>
-                                                                        <span class="d-block sidebar-style-title">Tinted Match</span>
-                                                                        <span class="d-block sidebar-style-sub">Blended with theme</span>
-                                                                    </span>
+                                                                <button type="button" class="sidebar-mode-btn" data-sidebar-mode-tab="moderate" role="tab" aria-selected="false">
+                                                                    <i class="ph ph-cloud-sun"></i> Moderate
                                                                 </button>
-                                                                <button type="button" class="sidebar-style-card" data-app-sidebar-choice="light" role="radio" aria-checked="false">
-                                                                    <span class="sidebar-mini-icon is-light"><span></span><span></span></span>
-                                                                    <span>
-                                                                        <span class="d-block sidebar-style-title">Clean Surface</span>
-                                                                        <span class="d-block sidebar-style-sub">Minimal airy rail</span>
-                                                                    </span>
+                                                                <button type="button" class="sidebar-mode-btn" data-sidebar-mode-tab="dark" role="tab" aria-selected="false">
+                                                                    <i class="ph ph-moon-stars"></i> Dark
                                                                 </button>
+                                                            </div>
+
+                                                            <!-- Light panel -->
+                                                            <div class="sidebar-mode-panel is-active" data-sidebar-mode-panel="light">
+                                                                <div class="sidebar-style-grid" role="radiogroup" aria-label="Light sidebar styles">
+                                                                    <button type="button" class="sidebar-style-card" data-app-sidebar-choice="light" role="radio" aria-checked="false">
+                                                                        <span class="sidebar-mini-icon is-light"><span></span><span></span></span>
+                                                                        <span>
+                                                                            <span class="d-block sidebar-style-title">Clean Surface</span>
+                                                                            <span class="d-block sidebar-style-sub">Minimal airy rail</span>
+                                                                        </span>
+                                                                    </button>
+                                                                    <button type="button" class="sidebar-style-card" data-app-sidebar-choice="light-warm" role="radio" aria-checked="false">
+                                                                        <span class="sidebar-mini-icon is-light-warm"><span></span><span></span></span>
+                                                                        <span>
+                                                                            <span class="d-block sidebar-style-title">Warm Paper</span>
+                                                                            <span class="d-block sidebar-style-sub">Soft cream tone</span>
+                                                                        </span>
+                                                                    </button>
+                                                                    <button type="button" class="sidebar-style-card" data-app-sidebar-choice="light-tint" role="radio" aria-checked="false">
+                                                                        <span class="sidebar-mini-icon is-light-tint"><span></span><span></span></span>
+                                                                        <span>
+                                                                            <span class="d-block sidebar-style-title">Primary Blush</span>
+                                                                            <span class="d-block sidebar-style-sub">Pastel accent tint</span>
+                                                                        </span>
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+
+                                                            <!-- Moderate panel -->
+                                                            <div class="sidebar-mode-panel" data-sidebar-mode-panel="moderate">
+                                                                <div class="sidebar-style-grid" role="radiogroup" aria-label="Moderate sidebar styles">
+                                                                    <button type="button" class="sidebar-style-card" data-app-sidebar-choice="tinted" role="radio" aria-checked="false">
+                                                                        <span class="sidebar-mini-icon is-tinted"><span></span><span></span></span>
+                                                                        <span>
+                                                                            <span class="d-block sidebar-style-title">Tinted Match</span>
+                                                                            <span class="d-block sidebar-style-sub">Blended with theme</span>
+                                                                        </span>
+                                                                    </button>
+                                                                    <button type="button" class="sidebar-style-card" data-app-sidebar-choice="moderate-grey" role="radio" aria-checked="false">
+                                                                        <span class="sidebar-mini-icon is-moderate-grey"><span></span><span></span></span>
+                                                                        <span>
+                                                                            <span class="d-block sidebar-style-title">Steel Grey</span>
+                                                                            <span class="d-block sidebar-style-sub">Cool slate rail</span>
+                                                                        </span>
+                                                                    </button>
+                                                                    <button type="button" class="sidebar-style-card" data-app-sidebar-choice="moderate-soft" role="radio" aria-checked="false">
+                                                                        <span class="sidebar-mini-icon is-moderate-soft"><span></span><span></span></span>
+                                                                        <span>
+                                                                            <span class="d-block sidebar-style-title">Soft Wash</span>
+                                                                            <span class="d-block sidebar-style-sub">Muted accent tint</span>
+                                                                        </span>
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+
+                                                            <!-- Dark panel -->
+                                                            <div class="sidebar-mode-panel" data-sidebar-mode-panel="dark">
+                                                                <div class="sidebar-style-grid" role="radiogroup" aria-label="Dark sidebar styles">
+                                                                    <button type="button" class="sidebar-style-card is-selected" data-app-sidebar-choice="dark" role="radio" aria-checked="true">
+                                                                        <span class="sidebar-mini-icon is-dark"><span></span><span></span></span>
+                                                                        <span>
+                                                                            <span class="d-block sidebar-style-title">Dark Contrast</span>
+                                                                            <span class="d-block sidebar-style-sub">Deep executive rail</span>
+                                                                        </span>
+                                                                    </button>
+                                                                    <button type="button" class="sidebar-style-card" data-app-sidebar-choice="dark-deep" role="radio" aria-checked="false">
+                                                                        <span class="sidebar-mini-icon is-dark-deep"><span></span><span></span></span>
+                                                                        <span>
+                                                                            <span class="d-block sidebar-style-title">Carbon Black</span>
+                                                                            <span class="d-block sidebar-style-sub">Near-black ultra dark</span>
+                                                                        </span>
+                                                                    </button>
+                                                                    <button type="button" class="sidebar-style-card" data-app-sidebar-choice="dark-tinted" role="radio" aria-checked="false">
+                                                                        <span class="sidebar-mini-icon is-dark-tinted"><span></span><span></span></span>
+                                                                        <span>
+                                                                            <span class="d-block sidebar-style-title">Dark Tinted</span>
+                                                                            <span class="d-block sidebar-style-sub">Dark + accent glow</span>
+                                                                        </span>
+                                                                    </button>
+                                                                </div>
                                                             </div>
                                                         </div>
 
@@ -1045,21 +1122,23 @@ $gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
                                                             </div>
                                                         </div>
 
-                                                        <div class="mobile-appearance-note"><i class="ph ph-desktop me-1"></i> Applies across all desktop ERP pages for your organisation. Mobile and tablet devices use Mobile Appearance.</div>
+                                                        <div class="mobile-appearance-note mb-0"><i class="ph ph-desktop me-1"></i> Applies across all desktop ERP pages for your organisation. Mobile and tablet devices use Mobile Appearance.</div>
+                                                        </div>
                                                     </div>
 
                                                     <!-- Mobile Appearance Section (Mobile / Tablet ONLY < 992px) -->
-                                                    <div class="d-lg-none" id="mobileAppearanceSection">
-                                                        <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-3">
+                                                    <div class="card border shadow-none mb-0 d-lg-none" id="mobileAppearanceSection">
+                                                        <div class="card-header border-bottom px-3 py-2 d-flex align-items-center justify-content-between gap-3 flex-wrap">
                                                             <div>
-                                                                <h5 class="mb-1">Mobile Appearance</h5>
-                                                                <p class="text-muted mb-0 small">Choose the color style used across the app on phones and tablets. Your preview updates immediately; save to keep it for your organisation.</p>
+                                                                <h6 class="mb-0 fw-bold"><i class="ph ph-device-mobile me-1 text-primary"></i>Mobile Appearance</h6>
+                                                                <p class="text-muted mb-0 small mt-1">Choose the color style used across the app on phones and tablets. Your preview updates immediately; save to keep it for your organisation.</p>
                                                             </div>
-                                                            <button type="button" class="btn btn-primary flex-shrink-0" id="btnSaveMobileAppearance">
+                                                            <button type="button" class="btn btn-primary btn-sm flex-shrink-0" id="btnSaveMobileAppearance">
                                                                 <span class="spinner-border spinner-border-sm me-1 d-none" id="mobileAppearanceSpinner"></span>
                                                                 Save
                                                             </button>
                                                         </div>
+                                                        <div class="card-body">
 
                                                         <div class="mobile-theme-grid" role="radiogroup" aria-label="Mobile appearance theme">
                                                             <?php
@@ -1085,7 +1164,8 @@ $gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
                                                             </button>
                                                             <?php endforeach; ?>
                                                         </div>
-                                                        <div class="mobile-appearance-note"><i class="ph ph-device-mobile me-1"></i> This color theme applies on mobile and tablet widths only.</div>
+                                                        <div class="mobile-appearance-note mb-0"><i class="ph ph-device-mobile me-1"></i> This color theme applies on mobile and tablet widths only.</div>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -1333,7 +1413,7 @@ $gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
                                                                         <label class="fw-semibold mb-0" for="cpd_ratio" style="cursor:pointer;">Proportional (Ratio-based)</label>
                                                                     </div>
                                                                     <p class="text-muted small mb-1">Each component absorbs the price difference in proportion to its original value. A higher-priced component gets a larger share. Preserves the relative cost of each item and is more accurate for margin and tax reporting.</p>
-                                                                    <p class="text-muted mb-0" style="font-size:var(--r2k-text-75);"><em>E.g. Items ₹10 + ₹8 = ₹18 sum, combo ₹20 → stored as ₹11.11 + ₹8.89</em></p>
+                                                                    <p class="text-muted mb-0 r2k-text-75"><em>E.g. Items ₹10 + ₹8 = ₹18 sum, combo ₹20 → stored as ₹11.11 + ₹8.89</em></p>
                                                                 </div>
                                                             </div>
                                                             <div class="col-md-6">
@@ -1343,7 +1423,7 @@ $gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
                                                                         <label class="fw-semibold mb-0" for="cpd_average" style="cursor:pointer;">Equal Split (Average)</label>
                                                                     </div>
                                                                     <p class="text-muted small mb-1">The price difference is divided equally across all component items regardless of their individual prices. Simple and predictable — each component gets the same adjustment.</p>
-                                                                    <p class="text-muted mb-0" style="font-size:var(--r2k-text-75);"><em>E.g. Items ₹10 + ₹8 = ₹18 sum, combo ₹20 → stored as ₹11 + ₹9</em></p>
+                                                                    <p class="text-muted mb-0 r2k-text-75"><em>E.g. Items ₹10 + ₹8 = ₹18 sum, combo ₹20 → stored as ₹11 + ₹9</em></p>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -2241,6 +2321,8 @@ $(document).ready(function () {
             rootEl.style.removeProperty('--t-btn-ink');
             $('#wcagContrastBadge').addClass('d-none');
         } else {
+            var _lightSidebars = ['light', 'light-warm', 'light-tint'];
+            var _sidebarBsTheme = (_lightSidebars.indexOf(selectedAppSidebar) !== -1) ? 'light' : 'dark';
             $html.attr('data-app-theme', selectedAppTheme)
                  .attr('data-theme-mode', selectedAppMode)
                  .attr('data-app-sidebar', selectedAppSidebar)
@@ -2248,6 +2330,7 @@ $(document).ready(function () {
                  .attr('data-app-radius', selectedAppRadius)
                  .attr('data-app-surface', selectedAppSurface)
                  .attr('data-bs-theme', selectedAppMode === 'dark' ? 'dark' : 'light');
+            $('#layout-menu').attr('data-bs-theme', _sidebarBsTheme);
 
             if (selectedCustomHex) {
                 $html.removeAttr('data-app-accent');
@@ -2356,6 +2439,29 @@ $(document).ready(function () {
         ensureBaseThemeActive();
         syncAppThemePreview();
     });
+
+    /* Sidebar mode tab switching */
+    (function () {
+        var modeMap = {
+            'light': 'light', 'light-warm': 'light', 'light-tint': 'light',
+            'tinted': 'moderate', 'moderate-grey': 'moderate', 'moderate-soft': 'moderate',
+            'dark': 'dark', 'dark-deep': 'dark', 'dark-tinted': 'dark'
+        };
+        /* Activate the tab that owns the currently-saved sidebar choice */
+        var initMode = modeMap[selectedAppSidebar] || 'dark';
+        $('[data-sidebar-mode-tab]').toggleClass('is-active', false).attr('aria-selected', 'false');
+        $('[data-sidebar-mode-panel]').removeClass('is-active');
+        $('[data-sidebar-mode-tab="' + initMode + '"]').addClass('is-active').attr('aria-selected', 'true');
+        $('[data-sidebar-mode-panel="' + initMode + '"]').addClass('is-active');
+
+        $('[data-sidebar-mode-tab]').on('click', function () {
+            var mode = $(this).data('sidebar-mode-tab');
+            $('[data-sidebar-mode-tab]').removeClass('is-active').attr('aria-selected', 'false');
+            $('[data-sidebar-mode-panel]').removeClass('is-active');
+            $(this).addClass('is-active').attr('aria-selected', 'true');
+            $('[data-sidebar-mode-panel="' + mode + '"]').addClass('is-active');
+        });
+    }());
 
     $('.sidebar-style-card').on('click', function () {
         selectedAppSidebar = $(this).data('app-sidebar-choice');

@@ -425,15 +425,6 @@ function _plShowSelectModal(matches, custData) {
         }
     }
 
-    function _plEsc(v) { return $('<span>').text(String(v || '')).html(); }
-
-    function _plFmtDate(s) {
-        if (!s) return '—';
-        var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-        var p = String(s).split(/[-T ]/);
-        if (p.length < 3) return s;
-        return parseInt(p[2], 10) + ' ' + months[parseInt(p[1], 10) - 1] + ' ' + p[0];
-    }
 
     function _buildCard(pl, i) {
         var isTop      = (i === 0);
@@ -446,10 +437,10 @@ function _plShowSelectModal(matches, custData) {
 
         // badges
         var badges = '';
-        if (isTop)      badges += '<span class="badge bg-primary ms-2" style="font-size:var(--r2k-text-65);font-weight:600;vertical-align:middle;">Top Priority</span>';
-        if (isSelected) badges += '<span class="badge ms-2" style="font-size:var(--r2k-text-65);font-weight:600;vertical-align:middle;background:#16a34a;">Currently Applied</span>';
+        if (isTop)      badges += '<span class="badge bg-primary ms-2 r2k-text-65" style="font-weight:600;vertical-align:middle">Top Priority</span>';
+        if (isSelected) badges += '<span class="badge ms-2 r2k-text-65" style="font-weight:600;vertical-align:middle;background:#16a34a">Currently Applied</span>';
 
-        var priLabel = '<span style="font-size:var(--r2k-text-sm);font-weight:700;color:' + accentColor + ';background:#fff;border:1.5px solid ' + accentColor + ';border-radius:20px;padding:2px 10px;white-space:nowrap;">Priority ' + pl.Priority + '</span>';
+        var priLabel = '<span class="r2k-text-sm" style="font-weight:700;color:' + accentColor + ';background:#fff;border:1.5px solid ' + accentColor + ';border-radius:20px;padding:2px 10px;white-space:nowrap">Priority ' + pl.Priority + '</span>';
 
         // scope
         var scopeColor = pl.Scope === 'All' ? '#696cff' : '#0097a7';
@@ -458,7 +449,7 @@ function _plShowSelectModal(matches, custData) {
 
         // based on
         var basedOnMap  = { SellingPrice: 'Selling Price', UnitPrice: 'Unit Price', PurchasePrice: 'Purchase Price' };
-        var basedOnText = basedOnMap[pl.GlobalBasedOn] || _plEsc(pl.GlobalBasedOn);
+        var basedOnText = basedOnMap[pl.GlobalBasedOn] || _esc(pl.GlobalBasedOn);
 
         // assignment
         var assignIcon, assignText;
@@ -475,13 +466,13 @@ function _plShowSelectModal(matches, custData) {
         // validity
         var validityValue;
         if (!pl.ValidFrom && !pl.ValidTo) {
-            validityValue = '<span style="color:#6c757d;font-size:var(--r2k-text-md);">Always active</span>';
+            validityValue = '<span class="r2k-text-md" style="color:#6c757d">Always active</span>';
         } else {
-            var vFrom = _plFmtDate(pl.ValidFrom);
-            var vTo   = pl.ValidTo ? _plFmtDate(pl.ValidTo) : '<span style="color:#6c757d;">No expiry</span>';
-            validityValue = '<span style="font-size:var(--r2k-text-md);color:#212529;">' + vFrom + '</span>' +
+            var vFrom = _fmtDate(pl.ValidFrom);
+            var vTo   = pl.ValidTo ? _fmtDate(pl.ValidTo) : '<span style="color:#6c757d;">No expiry</span>';
+            validityValue = '<span class="r2k-text-md" style="color:#212529">' + vFrom + '</span>' +
                             '<i class="ph ph-arrow-right mx-1 text-muted" style="vertical-align:middle;"></i>' +
-                            '<span style="font-size:var(--r2k-text-md);color:#212529;">' + vTo + '</span>';
+                            '<span class="r2k-text-md" style="color:#212529">' + vTo + '</span>';
         }
 
         // highlight block — customer-specific discount or rule info
@@ -494,7 +485,7 @@ function _plShowSelectModal(matches, custData) {
                 hlBg = '#f0fdf4'; hlBorder = '#bbf7d0'; hlIconColor = '#16a34a';
                 hlIcon  = 'ph-seal-check';
                 hlTitle = 'Your Discount';
-                hlBody  = _plEsc(dv) + ' on ' + _plEsc(basedOnText);
+                hlBody  = _esc(dv) + ' on ' + _esc(basedOnText);
             } else if (disc) {
                 // Matched the customer's type but discount is explicitly 0 (No Discount).
                 hlBg = '#f8f9fa'; hlBorder = '#dee2e6'; hlIconColor = '#6c757d';
@@ -514,7 +505,7 @@ function _plShowSelectModal(matches, custData) {
                     hlBg = '#fff7ed'; hlBorder = '#fed7aa'; hlIconColor = '#c2410c';
                     hlIcon  = 'ph-info';
                     hlTitle = 'Discount';
-                    hlBody  = _plEsc(activeDvList.join(' · ')) + ' (varies by customer type — none set for your type)';
+                    hlBody  = _esc(activeDvList.join(' · ')) + ' (varies by customer type — none set for your type)';
                 } else {
                     hlBg = '#f8f9fa'; hlBorder = '#dee2e6'; hlIconColor = '#6c757d';
                     hlIcon  = 'ph-info';
@@ -563,7 +554,7 @@ function _plShowSelectModal(matches, custData) {
             // header row
             h += '<div style="padding:10px 16px;background:' + headerBg + ';display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e9ecef;border-radius:6px 6px 0 0;">';
                 h += '<div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;">';
-                    h += '<span style="font-size:var(--r2k-text-90);font-weight:700;color:' + headerColor + ';">' + _plEsc(pl.Name) + '</span>';
+                    h += '<span class="r2k-text-90" style="font-weight:700;color:' + headerColor + '">' + _esc(pl.Name) + '</span>';
                     h += badges;
                 h += '</div>';
                 h += priLabel;
@@ -576,19 +567,19 @@ function _plShowSelectModal(matches, custData) {
                     // scope
                     h += '<div>';
                         h += '<div class="vtm-card-label"><i class="ph ' + scopeIcon + ' me-1"></i>Scope</div>';
-                        h += '<div style="font-size:var(--r2k-text-82);font-weight:600;color:' + scopeColor + ';">' + _plEsc(scopeText) + '</div>';
+                        h += '<div class="r2k-text-82" style="font-weight:600;color:' + scopeColor + '">' + _esc(scopeText) + '</div>';
                     h += '</div>';
 
                     // based on
                     h += '<div>';
                         h += '<div class="vtm-card-label"><i class="ph ph-calculator me-1"></i>Based On</div>';
-                        h += '<div style="font-size:var(--r2k-text-82);color:#212529;">' + _plEsc(basedOnText) + '</div>';
+                        h += '<div class="r2k-text-82" style="color:#212529">' + _esc(basedOnText) + '</div>';
                     h += '</div>';
 
                     // assigned to
                     h += '<div>';
                         h += '<div class="vtm-card-label"><i class="ph ' + assignIcon + ' me-1"></i>Assigned To</div>';
-                        h += '<div style="font-size:var(--r2k-text-82);color:#212529;">' + _plEsc(assignText) + '</div>';
+                        h += '<div class="r2k-text-82" style="color:#212529">' + _esc(assignText) + '</div>';
                     h += '</div>';
 
                     // validity
@@ -601,10 +592,10 @@ function _plShowSelectModal(matches, custData) {
 
                 // highlight block
                 h += '<div style="margin-top:10px;padding:8px 12px;background:' + hlBg + ';border:1px solid ' + hlBorder + ';border-radius:6px;display:flex;align-items:center;gap:8px;">';
-                    h += '<i class="ph ' + hlIcon + '" style="color:' + hlIconColor + ';font-size:1.1rem;flex-shrink:0;"></i>';
+                    h += '<i class="ph ' + hlIcon + ' r2k-text-lg" style="color:' + hlIconColor + ';flex-shrink:0"></i>';
                     h += '<div>';
-                        h += '<div style="font-size:var(--r2k-text-xs);font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:' + hlIconColor + ';margin-bottom:1px;">' + hlTitle + '</div>';
-                        h += '<div style="font-size:var(--r2k-text-82);font-weight:600;color:#212529;">' + hlBody + '</div>';
+                        h += '<div class="r2k-text-xs" style="font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:' + hlIconColor + ';margin-bottom:1px">' + hlTitle + '</div>';
+                        h += '<div class="r2k-text-82" style="font-weight:600;color:#212529">' + hlBody + '</div>';
                     h += '</div>';
                 h += '</div>';
 
@@ -674,7 +665,7 @@ function _plShowChip(pl) {
         h += '<span class="pl-active-chip pl-chip-locked" title="Price list is locked during edit" onclick="_plLockedChipClick()">';
         h += '<i class="ph ph-tag"></i>';
         h += '<span>' + pl.Name + '</span>';
-        h += '<i class="ph ph-lock-simple" style="font-size:var(--r2k-text-75);opacity:.55;margin-left:2px;"></i>';
+        h += '<i class="ph ph-lock-simple r2k-text-75" style="opacity:.55;margin-left:2px"></i>';
         h += '</span>';
     } else {
         h += '<span class="pl-active-chip" title="Click to change price list" onclick="_plChangeChipClick()">';

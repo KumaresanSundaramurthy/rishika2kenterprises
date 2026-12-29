@@ -19,7 +19,7 @@
                         <div class="col-md-3">
                             <div class="card h-100">
                                 <div class="card-header d-flex align-items-center justify-content-between py-2 px-3">
-                                    <span class="fw-semibold" style="font-size:var(--r2k-text-85);">
+                                    <span class="fw-semibold r2k-text-85">
                                         <i class="ph ph-shield-check me-1 text-primary"></i>Roles
                                     </span>
                                     <div class="d-flex align-items-center gap-2">
@@ -28,7 +28,7 @@
                                             style="font-size:var(--r2k-text-75);">
                                             <i class="ph ph-arrows-clockwise"></i>
                                         </button>
-                                        <button class="btn btn-primary btn-sm px-2 py-1" id="btnAddRole" style="font-size:var(--r2k-text-75);">
+                                        <button class="btn btn-primary btn-sm px-2 py-1 r2k-text-75" id="btnAddRole">
                                             <i class="ph ph-plus me-1"></i>Add Role
                                         </button>
                                     </div>
@@ -47,12 +47,12 @@
                         <div class="col-md-9">
                             <div class="card">
                                 <div class="card-header d-flex align-items-center justify-content-between py-2 px-3">
-                                    <span class="fw-semibold" style="font-size:var(--r2k-text-85);" id="permMatrixTitle">
+                                    <span class="fw-semibold r2k-text-85" id="permMatrixTitle">
                                         <i class="ph ph-lock-open me-1 text-primary"></i>
                                         Select a role to configure permissions
                                     </span>
                                     <div class="d-flex align-items-center gap-2">
-                                        <button class="btn btn-success btn-sm px-3 py-1 d-none" id="btnSavePermissions" style="font-size:var(--r2k-text-75);">
+                                        <button class="btn btn-success btn-sm px-3 py-1 d-none r2k-text-75" id="btnSavePermissions">
                                             <span class="spinner-border spinner-border-sm me-1 d-none" id="savePrmSpinner"></span>
                                             <i class="ph ph-floppy-disk me-1"></i>Save Permissions
                                         </button>
@@ -62,7 +62,7 @@
                                     <!-- Empty state -->
                                     <div class="text-center text-muted py-5" id="permMatrixEmpty">
                                         <i class="ph ph-shield-slash" style="font-size:2.5rem;opacity:.3;"></i>
-                                        <p class="mt-2" style="font-size:var(--r2k-text-82);">Select a role from the left to view and edit its permissions.</p>
+                                        <p class="mt-2 r2k-text-82">Select a role from the left to view and edit its permissions.</p>
                                     </div>
                                     <div id="permMatrixBody" class="d-none"></div>
                                 </div>
@@ -111,11 +111,11 @@
             <div style="background:linear-gradient(135deg,#7b1fa2,#9c27b0);padding:16px 20px 14px;">
                 <div class="d-flex align-items-center gap-3">
                     <div style="width:40px;height:40px;background:rgba(255,255,255,.18);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                        <i class="ph ph-list-checks" style="font-size:1.3rem;color:#fff;"></i>
+                        <i class="ph ph-list-checks r2k-text-kpi-ico" style="color:#fff"></i>
                     </div>
                     <div class="flex-grow-1" style="min-width:0;">
-                        <div style="font-size:.7rem;color:rgba(255,255,255,.7);letter-spacing:.04em;text-transform:uppercase;font-weight:600;">Module Actions</div>
-                        <div id="actModalModuleName" style="font-size:1rem;font-weight:700;color:#fff;line-height:1.3;"></div>
+                        <div class="r2k-text-70" style="color:rgba(255,255,255,.7);letter-spacing:.04em;text-transform:uppercase;font-weight:600">Module Actions</div>
+                        <div class="r2k-text-md" id="actModalModuleName" style="font-weight:700;color:#fff;line-height:1.3"></div>
                     </div>
                     <button type="button" data-bs-dismiss="modal" aria-label="Close"
                         style="background:rgba(255,255,255,.18);border:none;border-radius:8px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;color:#fff;font-size:1.1rem;line-height:1;transition:background .15s;"
@@ -125,13 +125,13 @@
                 </div>
                 <!-- Enabled count pill -->
                 <div id="actModalCountWrap" style="margin-top:10px;display:none;">
-                    <span id="actModalCountPill" style="font-size:.72rem;background:rgba(255,255,255,.18);color:#fff;border-radius:20px;padding:3px 10px;font-weight:600;"></span>
+                    <span class="r2k-text-sm" id="actModalCountPill" style="background:rgba(255,255,255,.18);color:#fff;border-radius:20px;padding:3px 10px;font-weight:600"></span>
                 </div>
             </div>
             <!-- Enable-all row -->
             <div id="actModalAllRow" class="d-none d-flex align-items-center justify-content-between px-4 py-2"
                 style="background:#f9f4ff;border-bottom:1px solid #ede0ff;">
-                <span style="font-size:.8rem;font-weight:600;color:#6a1b9a;">Enable All</span>
+                <span class="r2k-text-md" style="font-weight:600;color:#6a1b9a">Enable All</span>
                 <div class="form-check form-switch m-0">
                     <input class="form-check-input" type="checkbox" role="switch" id="actModalAllToggle" style="width:2.4rem;height:1.2rem;cursor:pointer;accent-color:#7b1fa2;">
                 </div>
@@ -164,11 +164,11 @@
             <div style="background:linear-gradient(135deg,#0277bd,#0288d1);padding:16px 20px 14px;">
                 <div class="d-flex align-items-center gap-3">
                     <div style="width:40px;height:40px;background:rgba(255,255,255,.18);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                        <i class="ph ph-columns" style="font-size:1.3rem;color:#fff;"></i>
+                        <i class="ph ph-columns r2k-text-kpi-ico" style="color:#fff"></i>
                     </div>
                     <div class="flex-grow-1" style="min-width:0;">
-                        <div style="font-size:.7rem;color:rgba(255,255,255,.7);letter-spacing:.04em;text-transform:uppercase;font-weight:600;">Tab Visibility</div>
-                        <div id="tabModalModuleName" style="font-size:1rem;font-weight:700;color:#fff;line-height:1.3;"></div>
+                        <div class="r2k-text-70" style="color:rgba(255,255,255,.7);letter-spacing:.04em;text-transform:uppercase;font-weight:600">Tab Visibility</div>
+                        <div class="r2k-text-md" id="tabModalModuleName" style="font-weight:700;color:#fff;line-height:1.3"></div>
                     </div>
                     <button type="button" data-bs-dismiss="modal" aria-label="Close"
                         style="background:rgba(255,255,255,.18);border:none;border-radius:8px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;color:#fff;font-size:1.1rem;line-height:1;transition:background .15s;"
@@ -178,13 +178,13 @@
                 </div>
                 <!-- Enabled count pill -->
                 <div id="tabModalCountWrap" style="margin-top:10px;display:none;">
-                    <span id="tabModalCountPill" style="font-size:.72rem;background:rgba(255,255,255,.18);color:#fff;border-radius:20px;padding:3px 10px;font-weight:600;"></span>
+                    <span class="r2k-text-sm" id="tabModalCountPill" style="background:rgba(255,255,255,.18);color:#fff;border-radius:20px;padding:3px 10px;font-weight:600"></span>
                 </div>
             </div>
             <!-- Enable-all row -->
             <div id="tabModalAllRow" class="d-none d-flex align-items-center justify-content-between px-4 py-2"
                 style="background:#e1f5fe;border-bottom:1px solid #b3e5fc;">
-                <span style="font-size:.8rem;font-weight:600;color:#0277bd;">Enable All Tabs</span>
+                <span class="r2k-text-md" style="font-weight:600;color:#0277bd">Enable All Tabs</span>
                 <div class="form-check form-switch m-0">
                     <input class="form-check-input" type="checkbox" role="switch" id="tabModalAllToggle" style="width:2.4rem;height:1.2rem;cursor:pointer;accent-color:#0277bd;">
                 </div>
@@ -246,7 +246,7 @@ function _buildMatrix(mainPerms, subPerms) {
             rows += `
             <tr class="sm-row ${smEnabled} ${mmOn ? '' : 'sm-hidden'}" data-mmuid="${mmUID}" data-smuid="${sm.SubMenuUID}">
                 <td style="padding-left:${indent}rem; border-left:4px solid ${smOn ? '#26a69a' : 'transparent'}; ${rowBg}">
-                    <i class="${sm.Icon || 'ph ph-circle'} me-1" style="font-size:var(--r2k-text-85);color:#26a69a;"></i>
+                    <i class="${sm.Icon || 'ph ph-circle'} me-1 r2k-text-85" style="color:#26a69a"></i>
                     ${nameHtml}
                 </td>
                 <td class="text-center" style="background:#f4f0ff; ${rowBg}"></td>
@@ -258,12 +258,12 @@ function _buildMatrix(mainPerms, subPerms) {
                 </td>
                 <td class="text-center td-tabs" style="${rowBg}">
                     ${sm.HasTabs > 0
-                        ? `<button class="btn-module-tabs" data-moduleuid="${sm.ModuleUID}" data-modulename="${$('<span>').text(sm.ModuleName).html()}" title="Configure tabs"><i class="ph ph-columns" style="font-size:.95rem;"></i></button>`
+                        ? `<button class="btn-module-tabs" data-moduleuid="${sm.ModuleUID}" data-modulename="${$('<span>').text(sm.ModuleName).html()}" title="Configure tabs"><i class="ph ph-columns r2k-text-90"></i></button>`
                         : ''}
                 </td>
                 <td class="text-center td-actions" style="${rowBg}">
                     ${sm.ModuleUID > 0
-                        ? `<button class="btn-module-actions" data-moduleuid="${sm.ModuleUID}" data-modulename="${$('<span>').text(sm.ModuleName).html()}" title="Configure actions"><i class="ph ph-list-checks" style="font-size:.95rem;"></i></button>`
+                        ? `<button class="btn-module-actions" data-moduleuid="${sm.ModuleUID}" data-modulename="${$('<span>').text(sm.ModuleName).html()}" title="Configure actions"><i class="ph ph-list-checks r2k-text-90"></i></button>`
                         : ''}
                 </td>
             </tr>`;
@@ -277,51 +277,17 @@ function _buildMatrix(mainPerms, subPerms) {
     }
 
     let html = `
-    <style>
-    /* ── Table base ── */
-    .perm-table { font-size:var(--r2k-text-78); border-collapse:collapse; width:100%; }
-    .perm-table th, .perm-table td { border:1px solid #dee2e6; padding:5px 8px; vertical-align:middle; }
 
-    /* ── Header ── */
-    .perm-table thead th { background:#f0f4ff; font-weight:600; text-align:center; color:#3a3b6e; border-bottom:2px solid #c5cff7; }
-    .perm-table thead th:first-child { text-align:left; }
-    .perm-table thead th.th-enable-mm { background:#ede9ff; color:#5e35b1; }
-    .perm-table thead th.th-enable-sm { background:#e8f5e9; color:#2e7d32; }
-
-    /* ── Main-menu rows ── */
-    .perm-table .mm-row td { background:#eef1fb; font-weight:600; color:#2c3575; border-top:2px solid #c5cff7; }
-    .perm-table .mm-row td:first-child { border-left:4px solid #696cff; padding-left:1rem; }
-    .perm-table .mm-row .td-mm-enable { background:#ede9ff; }
-    .mm-enable-toggle { accent-color:#696cff; width:2.2rem !important; height:1.1rem !important; cursor:pointer; }
-    .mm-access-note { font-size:.71rem; color:#888; font-weight:400; font-style:italic; }
-
-    /* ── Sub-menu rows ── */
-    .perm-table .sm-row td { background:#fafafa; color:#444; }
-    .perm-table .sm-row.sm-enabled td:first-child { }
-    .perm-table .sm-row.sm-hidden { display:none; }
-    .perm-table .sm-row .td-sm-enable { background:#f1f8f5; }
-    .sm-enable-toggle { accent-color:#26a69a; width:1.8rem !important; height:.95rem !important; cursor:pointer; }
-
-    /* ── Actions icon column ── */
-    .perm-table .td-actions { background:#fdf6ff; }
-    .btn-module-actions { background:none; border:none; padding:2px 5px; color:#9c27b0; opacity:.75; border-radius:4px; cursor:pointer; }
-    .btn-module-actions:hover { opacity:1; background:#f3e5f5; }
-
-    /* ── Tabs icon column ── */
-    .perm-table .td-tabs { background:#f0f7ff; }
-    .btn-module-tabs { background:none; border:none; padding:2px 5px; color:#0277bd; opacity:.75; border-radius:4px; cursor:pointer; }
-    .btn-module-tabs:hover { opacity:1; background:#e3f2fd; }
-    </style>
     <div class="table-responsive">
     <table class="perm-table">
     <thead>
         <tr>
             <th style="min-width:220px; text-align:left;">Module / Page</th>
             <th class="th-enable-mm" style="width:78px;">
-                <i class="ph ph-toggle-right me-1" style="font-size:var(--r2k-text-85);"></i>Menu
+                <i class="ph ph-toggle-right me-1 r2k-text-85"></i>Menu
             </th>
             <th class="th-enable-sm" style="width:68px;">
-                <i class="ph ph-toggle-right me-1" style="font-size:var(--r2k-text-85);"></i>Page
+                <i class="ph ph-toggle-right me-1 r2k-text-85"></i>Page
             </th>
             <th style="width:60px; text-align:center; background:#e3f2fd; color:#0277bd;">Tabs</th>
             <th style="width:60px; text-align:center; background:#f5eeff; color:#7b1fa2;">Actions</th>
@@ -340,10 +306,10 @@ function _buildMatrix(mainPerms, subPerms) {
             html += `
             <tr class="mm-row mm-direct-row" data-mmuid="${mm.MainMenuUID}">
                 <td>
-                    <i class="${mm.Icon || 'ph ph-list'} me-1" style="color:#696cff;font-size:.95rem;"></i>
+                    <i class="${mm.Icon || 'ph ph-list'} me-1 r2k-text-90" style="color:#696cff"></i>
                     <strong>${mm.Name}</strong>
-                    <span class="badge ms-1" style="font-size:.6rem;background:#ede9ff;color:#696cff;">
-                        <i class="ph ph-arrow-square-out" style="font-size:var(--r2k-text-65);"></i> Direct
+                    <span class="badge ms-1 r2k-text-65" style="background:#ede9ff;color:#696cff">
+                        <i class="ph ph-arrow-square-out r2k-text-65"></i> Direct
                     </span>
                 </td>
                 <td class="text-center td-mm-enable">
@@ -353,18 +319,18 @@ function _buildMatrix(mainPerms, subPerms) {
                     </div>
                 </td>
                 <td class="text-center" style="background:#e8f5e9;">
-                    <span class="badge bg-label-success" style="font-size:.6rem;padding:2px 6px;">
+                    <span class="badge bg-label-success r2k-text-65" style="padding:2px 6px">
                         <i class="ph ph-link me-1"></i>Direct
                     </span>
                 </td>
                 <td class="text-center td-tabs">
                     ${mm.HasTabs > 0
-                        ? `<button class="btn-module-tabs" data-moduleuid="${mm.ModuleUID}" data-modulename="${$('<span>').text(mm.ModuleName).html()}" title="Configure tabs"><i class="ph ph-columns" style="font-size:.95rem;"></i></button>`
+                        ? `<button class="btn-module-tabs" data-moduleuid="${mm.ModuleUID}" data-modulename="${$('<span>').text(mm.ModuleName).html()}" title="Configure tabs"><i class="ph ph-columns r2k-text-90"></i></button>`
                         : ''}
                 </td>
                 <td class="text-center td-actions">
                     ${mm.ModuleUID > 0
-                        ? `<button class="btn-module-actions" data-moduleuid="${mm.ModuleUID}" data-modulename="${$('<span>').text(mm.ModuleName).html()}" title="Configure actions"><i class="ph ph-list-checks" style="font-size:.95rem;"></i></button>`
+                        ? `<button class="btn-module-actions" data-moduleuid="${mm.ModuleUID}" data-modulename="${$('<span>').text(mm.ModuleName).html()}" title="Configure actions"><i class="ph ph-list-checks r2k-text-90"></i></button>`
                         : ''}
                 </td>
             </tr>`;
@@ -373,9 +339,9 @@ function _buildMatrix(mainPerms, subPerms) {
             html += `
             <tr class="mm-row" data-mmuid="${mm.MainMenuUID}">
                 <td>
-                    <i class="${mm.Icon || 'ph ph-list'} me-1" style="color:#696cff;font-size:.95rem;"></i>
+                    <i class="${mm.Icon || 'ph ph-list'} me-1 r2k-text-90" style="color:#696cff"></i>
                     <strong>${mm.Name}</strong>
-                    <span class="badge ms-1" style="font-size:.6rem;background:#e0e3ff;color:#696cff;">${topSubs.length}</span>
+                    <span class="badge ms-1 r2k-text-65" style="background:#e0e3ff;color:#696cff">${topSubs.length}</span>
                 </td>
                 <td class="text-center td-mm-enable">
                     <div class="form-check form-switch d-flex justify-content-center m-0">
@@ -385,8 +351,8 @@ function _buildMatrix(mainPerms, subPerms) {
                 </td>
                 <td colspan="3" class="mm-access-note ps-2">
                     ${mmOn
-                        ? '<span class="badge bg-label-primary" style="font-size:var(--r2k-text-65);"><i class="ph ph-check me-1"></i>Menu enabled — configure page access below</span>'
-                        : '<span class="text-muted" style="font-size:var(--r2k-text-70);">Enable menu to configure pages</span>'
+                        ? '<span class="badge bg-label-primary r2k-text-65"><i class="ph ph-check me-1"></i>Menu enabled — configure page access below</span>'
+                        : '<span class="text-muted r2k-text-70">Enable menu to configure pages</span>'
                     }
                 </td>
             </tr>`;
@@ -441,7 +407,7 @@ function _openTabsModal(moduleUID, moduleName) {
                 $('#tabModalBody').html(
                     '<div class="text-center text-muted py-5">'
                     + '<i class="ph ph-info" style="font-size:2rem;opacity:.3;display:block;"></i>'
-                    + '<span style="font-size:var(--r2k-text-82);">No tabs configured for this module.</span>'
+                    + '<span class="r2k-text-82">No tabs configured for this module.</span>'
                     + '</div>'
                 );
                 return;
@@ -453,7 +419,7 @@ function _openTabsModal(moduleUID, moduleName) {
                 var name = $('<span>').text(t.TabName).html();
                 var border = i === tabs.length - 1 ? 'none' : '1px solid #e1f5fe';
                 html += '<div class="tab-modal-row d-flex align-items-center justify-content-between px-4 py-3" style="border-bottom:' + border + ';transition:background .15s;">'
-                      + '<div style="font-size:.84rem;font-weight:500;color:#2c2c3e;">' + name + '</div>'
+                      + '<div class="r2k-text-82" style="font-weight:500;color:#2c2c3e">' + name + '</div>'
                       + '<div class="form-check form-switch m-0">'
                       + '<input class="form-check-input tab-modal-toggle" type="checkbox" role="switch"'
                       + ' data-moduleuid="' + t.ModuleUID + '"'
@@ -516,7 +482,7 @@ function _openActionsModal(moduleUID, moduleName) {
                 $('#actModalBody').html(
                     '<div class="text-center text-muted py-5">'
                     + '<i class="ph ph-info" style="font-size:2rem;opacity:.3;display:block;"></i>'
-                    + '<span style="font-size:var(--r2k-text-82);">No actions configured for this module.</span>'
+                    + '<span class="r2k-text-82">No actions configured for this module.</span>'
                     + '</div>'
                 );
                 return;
@@ -530,8 +496,8 @@ function _openActionsModal(moduleUID, moduleName) {
                 var border = i === actions.length - 1 ? 'none' : '1px solid #f3eaff';
                 html += '<div class="act-modal-row d-flex align-items-center justify-content-between px-4 py-3" style="border-bottom:' + border + ';transition:background .15s;">'
                       + '<div>'
-                      + '<div style="font-size:.84rem;font-weight:500;color:#2c2c3e;">' + lbl + '</div>'
-                      + '<span style="font-size:.68rem;background:#f3eaff;color:#7b1fa2;border-radius:4px;padding:1px 7px;font-family:monospace;font-weight:600;">' + code + '</span>'
+                      + '<div class="r2k-text-82" style="font-weight:500;color:#2c2c3e">' + lbl + '</div>'
+                      + '<span class="r2k-text-xs font-monospace" style="background:#f3eaff;color:#7b1fa2;border-radius:4px;padding:1px 7px;font-weight:600">' + code + '</span>'
                       + '</div>'
                       + '<div class="form-check form-switch m-0">'
                       + '<input class="form-check-input act-modal-toggle" type="checkbox" role="switch"'
@@ -603,10 +569,10 @@ function _bindMatrixEvents() {
             const $subRows    = $(`.sm-row[data-mmuid="${mmUID}"]`);
             const $accessNote = $mmRow.find('.mm-access-note');
             if (enabled) {
-                $accessNote.html('<span class="badge bg-label-primary" style="font-size:var(--r2k-text-65);"><i class="ph ph-check me-1"></i>Menu enabled — configure page access below</span>');
+                $accessNote.html('<span class="badge bg-label-primary r2k-text-65"><i class="ph ph-check me-1"></i>Menu enabled — configure page access below</span>');
                 $subRows.removeClass('sm-hidden');
             } else {
-                $accessNote.html('<span class="text-muted" style="font-size:var(--r2k-text-70);">Enable menu to configure pages</span>');
+                $accessNote.html('<span class="text-muted r2k-text-70">Enable menu to configure pages</span>');
                 $subRows.addClass('sm-hidden');
                 $subRows.find('.sm-enable-toggle').prop('checked', false);
                 $subRows.removeClass('sm-enabled');
@@ -665,13 +631,13 @@ function _renderRoleItem(role) {
     var name      = $('<span>').text(role.Name).html();
     var uid       = role.RoleUID;
     var icon      = isDefault
-        ? '<i class="ph ph-lock text-warning" style="font-size:var(--r2k-text-85);flex-shrink:0;" title="Default role — cannot be edited or deleted"></i>'
-        : '<i class="ph ph-user-circle text-secondary" style="font-size:var(--r2k-text-85);flex-shrink:0;"></i>';
+        ? '<i class="ph ph-lock text-warning r2k-text-85" style="flex-shrink:0" title="Default role — cannot be edited or deleted"></i>'
+        : '<i class="ph ph-user-circle text-secondary r2k-text-85" style="flex-shrink:0"></i>';
     var actions   = isDefault
-        ? '<span class="ms-2 flex-shrink-0" title="System default" style="font-size:var(--r2k-text-65);color:#bbb;"><i class="ph ph-shield" style="font-size:var(--r2k-text-85);"></i></span>'
+        ? '<span class="ms-2 flex-shrink-0 r2k-text-65" title="System default" style="color:#bbb"><i class="ph ph-shield r2k-text-85"></i></span>'
         : '<span class="d-flex gap-1 ms-2 flex-shrink-0">' +
-              '<button class="btn btn-sm p-0 text-primary edit-role-btn" data-roleuid="' + uid + '" data-rolename="' + name + '" style="line-height:1;" title="Rename"><i class="ph ph-note-pencil" style="font-size:var(--r2k-text-90);"></i></button>' +
-              '<button class="btn btn-sm p-0 text-danger delete-role-btn" data-roleuid="' + uid + '" style="line-height:1;" title="Delete"><i class="ph ph-trash" style="font-size:var(--r2k-text-90);"></i></button>' +
+              '<button class="btn btn-sm p-0 text-primary edit-role-btn" data-roleuid="' + uid + '" data-rolename="' + name + '" style="line-height:1;" title="Rename"><i class="ph ph-note-pencil r2k-text-90"></i></button>' +
+              '<button class="btn btn-sm p-0 text-danger delete-role-btn" data-roleuid="' + uid + '" style="line-height:1;" title="Delete"><i class="ph ph-trash r2k-text-90"></i></button>' +
           '</span>';
     return '<li class="list-group-item list-group-item-action d-flex align-items-center justify-content-between px-3 py-2 role-item"' +
                ' data-roleuid="' + uid + '" data-rolename="' + name + '" data-isdefault="' + (isDefault ? 1 : 0) + '"' +
@@ -679,7 +645,7 @@ function _renderRoleItem(role) {
                '<span class="d-flex align-items-center gap-1 text-truncate" style="min-width:0;">' +
                    icon +
                    '<span class="text-truncate">' + name + '</span>' +
-                   '<span class="badge bg-label-secondary ms-1" style="font-size:.62rem;flex-shrink:0;">' + (role.UserCount || 0) + '</span>' +
+                   '<span class="badge bg-label-secondary ms-1 r2k-text-65" style="flex-shrink:0">' + (role.UserCount || 0) + '</span>' +
                '</span>' +
                actions +
            '</li>';
@@ -702,7 +668,7 @@ function loadPageData() {
             _allSubMenus  = res.AllSubMenus  || [];
             var html = '';
             $.each(res.RolesList || [], function(i, role) { html += _renderRoleItem(role); });
-            $('#roleListUL').html(html || '<li class="list-group-item text-muted text-center py-3" style="font-size:var(--r2k-text-82);">No roles found.</li>');
+            $('#roleListUL').html(html || '<li class="list-group-item text-muted text-center py-3 r2k-text-82">No roles found.</li>');
         },
         error: function() { showToastNotification('Failed to load page data.', 'error'); }
     });

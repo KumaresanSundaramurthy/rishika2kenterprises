@@ -70,13 +70,6 @@ function getDeliveryChallansDetails(pageNo, rowLimit, filter, afterLoad) {
 
 /* ── Row / pagination / stats builders ──────────────────────────────────── */
 
-/**
- * @param {string} str
- * @returns {string}
- */
-function _dcEsc(str) {
-    return $('<span>').text(str || '').html();
-}
 
 
 /**
@@ -86,12 +79,12 @@ function _dcEsc(str) {
  */
 function _dcPartyAvatar(name, imagePath) {
     if (imagePath) {
-        return '<img src="' + CDN_URL + imagePath + '" class="rounded-circle" width="32" height="32" alt="' + _dcEsc(name) + '" style="object-fit:cover;flex-shrink:0;">';
+        return '<img src="' + CDN_URL + imagePath + '" class="rounded-circle" width="32" height="32" alt="' + _esc(name) + '" style="object-fit:cover;flex-shrink:0;">';
     }
     var initials = (name || '?').split(/\s+/).map(function (w) { return w.charAt(0).toUpperCase(); }).slice(0, 2).join('');
     var clrs = ['#696cff','#71dd37','#ff3e1d','#03c3ec','#ffab00','#2b2c40'];
     var bg   = clrs[(name ? name.charCodeAt(0) : 0) % clrs.length];
-    return '<div style="background:' + bg + ';color:#fff;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:600;flex-shrink:0;">' + initials + '</div>';
+    return '<div class="r2k-text-75" style="background:' + bg + ';color:#fff;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0">' + initials + '</div>';
 }
 
 /**
@@ -154,7 +147,7 @@ function _buildDCRows(rows, offset) {
             var dueTs = new Date(r.ExpectedDeliveryDate.replace(/-/g, '/')).getTime();
             if (dueTs < now) {
                 dueClass = 'trans-due-overdue';
-                dueTag   = '<br><span style="font-size:var(--r2k-text-xs);">Overdue</span>';
+                dueTag   = '<br><span class="r2k-text-xs">Overdue</span>';
             } else if (dueTs <= now + 3 * 86400000) {
                 dueClass = 'trans-due-soon';
             }
@@ -170,25 +163,25 @@ function _buildDCRows(rows, offset) {
         // Challan number column
         var numHtml;
         if (isDraft || !r.UniqueNumber) {
-            numHtml = '<span class="trans-doc-draft"><i class="ph ph-note-pencil me-1" style="font-size:var(--r2k-text-md);"></i>Draft</span>';
-            if (r.TransDate) { numHtml += '<div class="text-muted" style="font-size:var(--r2k-text-sm);">' + _dcFmtDate(r.TransDate) + '</div>'; }
+            numHtml = '<span class="trans-doc-draft"><i class="ph ph-note-pencil me-1 r2k-text-md"></i>Draft</span>';
+            if (r.TransDate) { numHtml += '<div class="text-muted r2k-text-sm">' + _dcFmtDate(r.TransDate) + '</div>'; }
         } else {
             numHtml = '<a href="javascript:void(0)" class="trans-doc-number viewTransaction"' +
                 ' data-uid="' + (r.TransUID | 0) + '" data-module="' + (r.ModuleUID | 0) + '"' +
-                ' data-type="deliverychallan" data-number="' + _dcEsc(r.UniqueNumber) + '"' +
-                ' data-date="' + _dcEsc(r.TransDate || '') + '" data-status="' + _dcEsc(status) + '">' +
-                _dcEsc(r.UniqueNumber) + '</a>';
+                ' data-type="deliverychallan" data-number="' + _esc(r.UniqueNumber) + '"' +
+                ' data-date="' + _esc(r.TransDate || '') + '" data-status="' + _esc(status) + '">' +
+                _esc(r.UniqueNumber) + '</a>';
             numHtml += '<div class="d-flex align-items-center gap-2 mt-1">';
-            numHtml += '<div class="text-muted" style="font-size:var(--r2k-text-sm);">' + _dcFmtDate(r.TransDate) + '</div>';
+            numHtml += '<div class="text-muted r2k-text-sm">' + _dcFmtDate(r.TransDate) + '</div>';
             if (hasAttach) {
                 numHtml += '<button type="button" class="btn btn-link p-0 transAttachBtn"' +
-                    ' data-uid="' + (r.TransUID | 0) + '" data-num="' + _dcEsc(r.UniqueNumber || '') + '"' +
+                    ' data-uid="' + (r.TransUID | 0) + '" data-num="' + _esc(r.UniqueNumber || '') + '"' +
                     ' data-url="/transactions/getAttachments" data-module-uid="' + (r.ModuleUID | 0) + '"' +
                     ' title="' + parseInt(r.AttachmentCount) + ' attachment(s)"' +
                     ' style="font-size:var(--r2k-text-82);line-height:1;color:#0d6efd;"><i class="ph ph-paperclip"></i></button>';
             }
             numHtml += '</div>';
-            if (r.CreatedBy) { numHtml += '<div style="font-size:var(--r2k-text-xs);color:#bbb;">by ' + _dcEsc(r.CreatedBy) + '</div>'; }
+            if (r.CreatedBy) { numHtml += '<div class="r2k-text-xs" style="color:#bbb">by ' + _esc(r.CreatedBy) + '</div>'; }
         }
 
         // Amount
@@ -209,23 +202,23 @@ function _buildDCRows(rows, offset) {
             else if (daysOut > 3) { pColor = '#cc5500'; pBg = '#ffe8cc'; pBorder = '#ffbb80'; }
             else                  { pColor = '#495057'; pBg = '#dee2e6'; pBorder = '#ced4da'; }
             var daysLabel = daysOut === 0 ? 'Today' : daysOut + ' day' + (daysOut > 1 ? 's' : '') + ' out';
-            expHtml += '<div style="margin-top:3px;"><span style="font-size:var(--r2k-text-xs);font-weight:600;color:' + pColor + ';background:' + pBg + ';border:1px solid ' + pBorder + ';padding:1px 7px;border-radius:10px;display:inline-block;">' + daysLabel + '</span></div>';
+            expHtml += '<div style="margin-top:3px;"><span class="r2k-text-xs" style="font-weight:600;color:' + pColor + ';background:' + pBg + ';border:1px solid ' + pBorder + ';padding:1px 7px;border-radius:10px;display:inline-block">' + daysLabel + '</span></div>';
         }
 
         // Customer column
         var custHtml = '<div class="d-flex align-items-center gap-2">' + _dcPartyAvatar(partyName, r.PartyImage) + '<div>';
-        custHtml += '<div class="trans-party-name">' + _dcEsc(partyName) + '</div>';
-        if (r.PartyArea)  { custHtml += '<div style="font-size:var(--r2k-text-70);color:#888;margin-top:1px;"><i class="ph ph-map-pin" style="font-size:var(--r2k-text-sm);"></i> ' + _dcEsc(r.PartyArea) + '</div>'; }
-        if (hasMobile)    { custHtml += '<div class="trans-party-mobile" style="font-size:var(--r2k-text-sm);color:#666;margin-top:1px;">' + (countryCode ? _dcEsc(countryCode) + ' ' : '') + _dcEsc(mobileNum) + '</div>'; }
+        custHtml += '<div class="trans-party-name">' + _esc(partyName) + '</div>';
+        if (r.PartyArea)  { custHtml += '<div class="r2k-text-70" style="color:#888;margin-top:1px"><i class="ph ph-map-pin r2k-text-sm"></i> ' + _esc(r.PartyArea) + '</div>'; }
+        if (hasMobile)    { custHtml += '<div class="trans-party-mobile r2k-text-sm" style="color:#666;margin-top:1px">' + (countryCode ? _esc(countryCode) + ' ' : '') + _esc(mobileNum) + '</div>'; }
         custHtml += '</div></div>';
         if (hasMobile || hasEmail) {
             custHtml += '<div class="inv-contact-icons">';
             if (hasMobile) {
                 custHtml += '<a href="javascript:void(0)" class="wa inv-wa-link" data-wa-url="https://wa.me/' + waNum + '?text=' + waMsg + '" data-bs-toggle="tooltip" data-bs-trigger="hover" title="WhatsApp"><i class="ph ph-whatsapp-logo"></i></a>';
-                custHtml += '<button class="comm-send-single sms d-none" data-commtype="SMS" data-recipienttype="Customer" data-uid="' + (r.PartyUID | 0) + '" data-name="' + _dcEsc(partyName) + '" data-mobile="' + _dcEsc(mobileNum) + '" data-email="' + _dcEsc(partyEmail) + '" data-module-uid="' + (r.ModuleUID | 0) + '" data-bs-toggle="tooltip" data-bs-trigger="hover" title="Send SMS"><i class="ph ph-chat-dots"></i></button>';
+                custHtml += '<button class="comm-send-single sms d-none" data-commtype="SMS" data-recipienttype="Customer" data-uid="' + (r.PartyUID | 0) + '" data-name="' + _esc(partyName) + '" data-mobile="' + _esc(mobileNum) + '" data-email="' + _esc(partyEmail) + '" data-module-uid="' + (r.ModuleUID | 0) + '" data-bs-toggle="tooltip" data-bs-trigger="hover" title="Send SMS"><i class="ph ph-chat-dots"></i></button>';
             }
             if (hasEmail) {
-                custHtml += '<button class="comm-send-single em" data-commtype="Email" data-recipienttype="Customer" data-uid="' + (r.PartyUID | 0) + '" data-trans-uid="' + (r.TransUID | 0) + '" data-name="' + _dcEsc(partyName) + '" data-mobile="' + _dcEsc(mobileNum) + '" data-email="' + _dcEsc(partyEmail) + '" data-module-uid="' + (r.ModuleUID | 0) + '" data-bs-toggle="tooltip" data-bs-trigger="hover" title="Send Email"><i class="ph ph-envelope"></i></button>';
+                custHtml += '<button class="comm-send-single em" data-commtype="Email" data-recipienttype="Customer" data-uid="' + (r.PartyUID | 0) + '" data-trans-uid="' + (r.TransUID | 0) + '" data-name="' + _esc(partyName) + '" data-mobile="' + _esc(mobileNum) + '" data-email="' + _esc(partyEmail) + '" data-module-uid="' + (r.ModuleUID | 0) + '" data-bs-toggle="tooltip" data-bs-trigger="hover" title="Send Email"><i class="ph ph-envelope"></i></button>';
             }
             custHtml += '</div>';
         }
@@ -246,10 +239,10 @@ function _buildDCRows(rows, offset) {
             actHtml += '<li><hr class="dropdown-divider my-1"></li>';
             if (hasMobile) {
                 actHtml += '<li><a class="dropdown-item inv-wa-link" href="javascript:void(0)" data-wa-url="https://wa.me/' + waNum + '?text=' + waMsg + '" style="color:#25d366;"><i class="ph ph-whatsapp-logo me-2"></i>Share via WhatsApp</a></li>';
-                actHtml += '<li class="d-none"><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="Customer" data-uid="' + (r.PartyUID | 0) + '" data-name="' + _dcEsc(partyName) + '" data-mobile="' + _dcEsc(mobileNum) + '" data-email="' + _dcEsc(partyEmail) + '" data-module-uid="' + (r.ModuleUID | 0) + '" style="color:#0097a7;"><i class="ph ph-chat-dots me-2"></i>Send SMS</button></li>';
+                actHtml += '<li class="d-none"><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="Customer" data-uid="' + (r.PartyUID | 0) + '" data-name="' + _esc(partyName) + '" data-mobile="' + _esc(mobileNum) + '" data-email="' + _esc(partyEmail) + '" data-module-uid="' + (r.ModuleUID | 0) + '" style="color:#0097a7;"><i class="ph ph-chat-dots me-2"></i>Send SMS</button></li>';
             }
             if (hasEmail) {
-                actHtml += '<li><button class="dropdown-item comm-send-single" data-commtype="Email" data-recipienttype="Customer" data-uid="' + (r.PartyUID | 0) + '" data-trans-uid="' + (r.TransUID | 0) + '" data-name="' + _dcEsc(partyName) + '" data-mobile="' + _dcEsc(mobileNum) + '" data-email="' + _dcEsc(partyEmail) + '" data-module-uid="' + (r.ModuleUID | 0) + '" style="color:#1565c0;"><i class="ph ph-envelope me-2"></i>Send Email</button></li>';
+                actHtml += '<li><button class="dropdown-item comm-send-single" data-commtype="Email" data-recipienttype="Customer" data-uid="' + (r.PartyUID | 0) + '" data-trans-uid="' + (r.TransUID | 0) + '" data-name="' + _esc(partyName) + '" data-mobile="' + _esc(mobileNum) + '" data-email="' + _esc(partyEmail) + '" data-module-uid="' + (r.ModuleUID | 0) + '" style="color:#1565c0;"><i class="ph ph-envelope me-2"></i>Send Email</button></li>';
             }
         }
         if (!isDraft) {
@@ -258,42 +251,42 @@ function _buildDCRows(rows, offset) {
                 actHtml += '<li><a class="dropdown-item" href="' + global_base_url + 'packing-list/' + (r.TransUID | 0) + '"><i class="ph ph-list-bullets me-2 text-secondary"></i>Packing List</a></li>';
             }
             if ((status === 'Dispatched' || status === 'Partially Returned') && isReturnType) {
-                actHtml += '<li><button class="dropdown-item dc-partial-return-btn" data-uid="' + (r.TransUID | 0) + '" data-num="' + _dcEsc(r.UniqueNumber || '') + '"><i class="ph ph-circle-half me-2 text-info"></i>Partial / Full Return</button></li>';
+                actHtml += '<li><button class="dropdown-item dc-partial-return-btn" data-uid="' + (r.TransUID | 0) + '" data-num="' + _esc(r.UniqueNumber || '') + '"><i class="ph ph-circle-half me-2 text-info"></i>Partial / Full Return</button></li>';
             }
             if (status === 'Dispatched' && !isReturnType) {
-                actHtml += '<li><button class="dropdown-item dc-status-update" data-uid="' + (r.TransUID | 0) + '" data-num="' + _dcEsc(r.UniqueNumber || '') + '" data-status="Delivered"><i class="ph ph-check-circle me-2 text-success"></i>Mark as Delivered</button></li>';
+                actHtml += '<li><button class="dropdown-item dc-status-update" data-uid="' + (r.TransUID | 0) + '" data-num="' + _esc(r.UniqueNumber || '') + '" data-status="Delivered"><i class="ph ph-check-circle me-2 text-success"></i>Mark as Delivered</button></li>';
             }
             if (status === 'Delivered') {
-                actHtml += '<li><button class="dropdown-item convertChallanToInvoice" data-uid="' + (r.TransUID | 0) + '" data-num="' + _dcEsc(r.UniqueNumber || '') + '"><i class="ph ph-receipt me-2 text-success"></i>Convert to Invoice</button></li>';
+                actHtml += '<li><button class="dropdown-item convertChallanToInvoice" data-uid="' + (r.TransUID | 0) + '" data-num="' + _esc(r.UniqueNumber || '') + '"><i class="ph ph-receipt me-2 text-success"></i>Convert to Invoice</button></li>';
             }
         }
         if (!isDraft) {
             actHtml += '<li><hr class="dropdown-divider my-1"></li>';
-            actHtml += '<li><button class="dropdown-item duplicateDeliveryChallan" data-uid="' + (r.TransUID | 0) + '" data-num="' + _dcEsc(r.UniqueNumber || '') + '"><i class="ph ph-copy me-2 text-info"></i>Clone</button></li>';
+            actHtml += '<li><button class="dropdown-item duplicateDeliveryChallan" data-uid="' + (r.TransUID | 0) + '" data-num="' + _esc(r.UniqueNumber || '') + '"><i class="ph ph-copy me-2 text-info"></i>Clone</button></li>';
         }
         if (!isTerminal) {
             if (!isDraft) { actHtml += '<li><hr class="dropdown-divider my-1"></li>'; }
             if (!isDraft && status !== 'Partially Returned') {
-                actHtml += '<li><button class="dropdown-item text-warning dc-status-update" data-uid="' + (r.TransUID | 0) + '" data-num="' + _dcEsc(r.UniqueNumber || '') + '" data-status="Cancelled"><i class="ph ph-x-circle me-2"></i>Cancel</button></li>';
+                actHtml += '<li><button class="dropdown-item text-warning dc-status-update" data-uid="' + (r.TransUID | 0) + '" data-num="' + _esc(r.UniqueNumber || '') + '" data-status="Cancelled"><i class="ph ph-x-circle me-2"></i>Cancel</button></li>';
             }
-            actHtml += '<li><button class="dropdown-item text-danger deleteDeliveryChallan" data-uid="' + (r.TransUID | 0) + '" data-num="' + _dcEsc(r.UniqueNumber || 'Draft') + '"><i class="ph ph-trash me-2"></i>Delete</button></li>';
+            actHtml += '<li><button class="dropdown-item text-danger deleteDeliveryChallan" data-uid="' + (r.TransUID | 0) + '" data-num="' + _esc(r.UniqueNumber || 'Draft') + '"><i class="ph ph-trash me-2"></i>Delete</button></li>';
         }
         actHtml += '</ul></div></div>';
 
         html += '<tr class="' + rowClass + '">';
         html += '<td style="width:36px"><div class="form-check mb-0"><input class="form-check-input table-chkbox dcCheck" type="checkbox" value="' + (r.TransUID | 0) + '"></div></td>';
-        html += '<td class="' + (showSerial ? '' : 'd-none') + ' table-serialno" style="width:44px"><span class="text-muted" style="font-size:var(--r2k-text-78);">' + serialNo + '</span></td>';
+        html += '<td class="' + (showSerial ? '' : 'd-none') + ' table-serialno" style="width:44px"><span class="text-muted r2k-text-78">' + serialNo + '</span></td>';
         html += '<td>' + numHtml + '</td>';
         html += '<td>' + amtHtml + '</td>';
-        html += '<td><span class="trans-badge ' + badgeCls + '"><i class="' + ico + '" style="font-size:var(--r2k-text-md);"></i> ' + _dcEsc(status) + '</span></td>';
-        html += '<td><span class="' + typeBadgeCls + '" style="font-size:var(--r2k-text-xs);">' + _dcEsc(challanType) + '</span></td>';
+        html += '<td><span class="trans-badge ' + badgeCls + '"><i class="' + ico + ' r2k-text-md"></i> ' + _esc(status) + '</span></td>';
+        html += '<td><span class="' + typeBadgeCls + ' r2k-text-xs">' + _esc(challanType) + '</span></td>';
         html += '<td class="inv-party-td">' + custHtml + '</td>';
         html += '<td class="' + dueClass + '">' + expHtml + '</td>';
         var updDc = r2kFormatDateTime(r.UpdatedOn || '');
         html += '<td>'
-            + '<div class="r2k-col-date">' + _dcEsc(updDc.formatted) + '</div>'
+            + '<div class="r2k-col-date">' + _esc(updDc.formatted) + '</div>'
             + (updDc.ago ? '<div class="r2k-col-date-ago">' + updDc.ago + '</div>' : '')
-            + '<div class="text-muted r2k-col-date-by">by ' + _dcEsc(r.UpdatedBy || '—') + '</div>'
+            + '<div class="text-muted r2k-col-date-by">by ' + _esc(r.UpdatedBy || '—') + '</div>'
             + '</td>';
         html += '<td style="width:50px">' + actHtml + '</td>';
         html += '</tr>';

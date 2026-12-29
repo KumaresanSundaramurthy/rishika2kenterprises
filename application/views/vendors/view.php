@@ -126,9 +126,9 @@
                         <div class="apex-stat-body">
                             <div class="apex-stat-label">Combined Stats</div>
                             <div class="apex-stat-bottom" style="gap:8px">
-                                <span style="font-size:var(--r2k-text-sm)"><span class="vend-stat-month fw-bold">0</span> Month</span>
-                                <span style="font-size:var(--r2k-text-sm)"><span class="vend-stat-lastmonth fw-bold">0</span> Last</span>
-                                <span style="font-size:var(--r2k-text-sm)"><span class="vend-stat-fy fw-bold">0</span> FY</span>
+                                <span class="r2k-text-sm"><span class="vend-stat-month fw-bold">0</span> Month</span>
+                                <span class="r2k-text-sm"><span class="vend-stat-lastmonth fw-bold">0</span> Last</span>
+                                <span class="r2k-text-sm"><span class="vend-stat-fy fw-bold">0</span> FY</span>
                             </div>
                         </div>
                     </div>
@@ -389,7 +389,7 @@
                         <i class="ph ph-stack" style="font-size:1.5rem;"></i>
                     </div>
                     <div style="min-width:0;overflow:hidden;">
-                        <div class="fw-bold" id="vgrpDetailTitle" style="font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Vendor Group</div>
+                        <div class="fw-bold r2k-text-md" id="vgrpDetailTitle" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Vendor Group</div>
                         <div class="d-flex align-items-center gap-1 flex-wrap mt-1" id="vgrpDetailBadges"></div>
                     </div>
                 </div>
@@ -504,10 +504,10 @@ $(function () {
 
         var badges = '';
         if (g.GroupCode) {
-            badges += '<span class="badge bg-label-secondary" style="font-size:var(--r2k-text-70);font-family:monospace;">' + _vesc(g.GroupCode) + '</span>';
+            badges += '<span class="badge bg-label-secondary r2k-text-70 font-monospace">' + _vesc(g.GroupCode) + '</span>';
         }
-        badges += '<span class="badge" style="background:' + tc.bg + ';color:' + tc.c + ';font-size:var(--r2k-text-70);font-weight:600;">' + _vesc(g.GroupType || '') + '</span>';
-        badges += '<span class="badge ' + (g.IsActive ? 'bg-label-success' : 'bg-label-danger') + '" style="font-size:var(--r2k-text-xs);">' + (g.IsActive ? 'Active' : 'Inactive') + '</span>';
+        badges += '<span class="badge r2k-text-70" style="background:' + tc.bg + ';color:' + tc.c + ';font-weight:600">' + _vesc(g.GroupType || '') + '</span>';
+        badges += '<span class="badge ' + (g.IsActive ? 'bg-label-success' : 'bg-label-danger') + ' r2k-text-xs">' + (g.IsActive ? 'Active' : 'Inactive') + '</span>';
         $('#vgrpDetailBadges').html(badges);
 
         $('#vgrpDetailEditBtn').show().off('click').on('click', function () {
@@ -522,26 +522,26 @@ $(function () {
             '<div class="row g-3 p-4 pb-3">' +
                 '<div class="col-6 col-md-3">' +
                     '<div class="p-3 rounded-3 text-center" style="background:#f8f9fa;">' +
-                        '<div style="font-size:1.4rem;font-weight:700;color:#9333ea;">' + memberCnt + '</div>' +
-                        '<div class="text-muted" style="font-size:.74rem;">Members</div>' +
+                        '<div class="r2k-text-kpi-val" style="font-weight:700;color:#9333ea">' + memberCnt + '</div>' +
+                        '<div class="text-muted r2k-text-74">Members</div>' +
                     '</div>' +
                 '</div>' +
                 '<div class="col-6 col-md-3">' +
                     '<div class="p-3 rounded-3 text-center" style="background:#f0fdf4;">' +
-                        '<div style="font-size:1rem;font-weight:700;color:#16a34a;">' + _currency + ' ' + recvAmt.toFixed(_dec) + '</div>' +
-                        '<div class="text-muted" style="font-size:.74rem;">Total Receivable</div>' +
+                        '<div class="r2k-text-md" style="font-weight:700;color:#16a34a">' + _currency + ' ' + recvAmt.toFixed(_dec) + '</div>' +
+                        '<div class="text-muted r2k-text-74">Total Receivable</div>' +
                     '</div>' +
                 '</div>' +
                 '<div class="col-6 col-md-3">' +
                     '<div class="p-3 rounded-3 text-center" style="background:#fff5f5;">' +
-                        '<div style="font-size:1rem;font-weight:700;color:#dc2626;">' + _currency + ' ' + payAmt.toFixed(_dec) + '</div>' +
-                        '<div class="text-muted" style="font-size:.74rem;">Total Payable</div>' +
+                        '<div class="r2k-text-md" style="font-weight:700;color:#dc2626">' + _currency + ' ' + payAmt.toFixed(_dec) + '</div>' +
+                        '<div class="text-muted r2k-text-74">Total Payable</div>' +
                     '</div>' +
                 '</div>' +
                 '<div class="col-6 col-md-3">' +
                     '<div class="p-3 rounded-3 text-center" style="background:#f5f3ff;">' +
-                        '<div style="font-size:var(--r2k-text-85);font-weight:600;color:#7c3aed;">' + _vesc(g.ContactPerson || '-') + '</div>' +
-                        '<div class="text-muted" style="font-size:.74rem;">' + _vesc(g.Mobile || 'Contact Person') + '</div>' +
+                        '<div class="r2k-text-85" style="font-weight:600;color:#7c3aed">' + _vesc(g.ContactPerson || '-') + '</div>' +
+                        '<div class="text-muted r2k-text-74">' + _vesc(g.Mobile || 'Contact Person') + '</div>' +
                     '</div>' +
                 '</div>' +
             '</div>';
@@ -561,14 +561,14 @@ $(function () {
                     '<td class="text-muted text-center" style="width:36px;">' + (i + 1) + '</td>' +
                     '<td>' +
                         '<div class="fw-semibold">' + _vesc(m.Name) +
-                            (isPri ? ' <span class="badge bg-label-warning ms-1" style="font-size:.62rem;">Primary</span>' : '') +
+                            (isPri ? ' <span class="badge bg-label-warning ms-1 r2k-text-65">Primary</span>' : '') +
                         '</div>' +
-                        (m.Area ? '<div class="text-muted" style="font-size:.74rem;">' + _vesc(m.Area) + '</div>' : '') +
+                        (m.Area ? '<div class="text-muted r2k-text-74">' + _vesc(m.Area) + '</div>' : '') +
                     '</td>' +
-                    '<td class="text-muted" style="font-size:var(--r2k-text-82);">' + _vesc(m.MobileNumber || '-') + '</td>' +
+                    '<td class="text-muted r2k-text-82">' + _vesc(m.MobileNumber || '-') + '</td>' +
                     '<td class="text-end" style="font-weight:600;color:' + balColor + ';width:150px;">' +
                         _currency + ' ' + bal.toFixed(_dec) +
-                        '<div class="text-muted fw-normal" style="font-size:var(--r2k-text-70);">' + (balType === 'Credit' ? 'Payable' : 'Receivable') + '</div>' +
+                        '<div class="text-muted fw-normal r2k-text-70">' + (balType === 'Credit' ? 'Payable' : 'Receivable') + '</div>' +
                     '</td>' +
                 '</tr>';
             }).join('');
@@ -589,7 +589,7 @@ $(function () {
                 '<span class="vgrp-detail-members-count">' + memberCnt + ' total</span>' +
             '</div>' +
             '<div class="px-4 pb-4">' +
-            '<table class="table table-hover align-middle mb-0" style="font-size:var(--r2k-text-85);">' +
+            '<table class="table table-hover align-middle mb-0 r2k-text-85">' +
             '<thead class="r2k-thead"><tr>' +
                 '<th class="text-center" style="width:36px;">#</th>' +
                 '<th>Vendor Name</th>' +
@@ -1667,47 +1667,47 @@ $(function() {
         var html = '<div class="p-3 p-md-4"><div class="row g-4"><div class="col-md-7">';
 
         html += '<div class="d-flex align-items-center justify-content-end mb-3">'
-             + '<span class="text-muted" style="font-size:.74rem;"><i class="ph ph-clock me-1"></i>' + actTxt + '</span></div>';
+             + '<span class="text-muted r2k-text-74"><i class="ph ph-clock me-1"></i>' + actTxt + '</span></div>';
 
         /* contact card */
         var cRows = '';
         if (mobile) {
             var waNum = (ccode + mobile).replace(/[^0-9]/g, '');
-            cRows += '<div class="col-sm-6"><div class="text-muted mb-1" style="font-size:var(--r2k-text-sm);">Mobile</div>'
+            cRows += '<div class="col-sm-6"><div class="text-muted mb-1 r2k-text-sm">Mobile</div>'
                 + '<div class="fw-semibold">' + (ccode ? '<span class="text-muted">' + _vpEsc(ccode) + '</span> ' : '') + _vpEsc(mobile)
                 + ' <a href="https://wa.me/' + waNum + '?text=Hi" target="_blank" class="ms-1 text-success" title="WhatsApp"><i class="ph ph-whatsapp-logo"></i></a>'
                 + '</div></div>';
         }
-        if (email) { cRows += '<div class="col-sm-6"><div class="text-muted mb-1" style="font-size:var(--r2k-text-sm);">Email</div><div class="fw-semibold text-truncate">' + _vpEsc(email) + '</div></div>'; }
-        if (vend.CompanyName)   { cRows += '<div class="col-sm-6"><div class="text-muted mb-1" style="font-size:var(--r2k-text-sm);">Company</div><div>' + _vpEsc(vend.CompanyName) + '</div></div>'; }
-        if (vend.Area)          { cRows += '<div class="col-sm-6"><div class="text-muted mb-1" style="font-size:var(--r2k-text-sm);">Area</div><div>' + _vpEsc(vend.Area) + '</div></div>'; }
-        if (vend.ContactPerson) { cRows += '<div class="col-sm-6"><div class="text-muted mb-1" style="font-size:var(--r2k-text-sm);">Contact Person</div><div>' + _vpEsc(vend.ContactPerson) + '</div></div>'; }
+        if (email) { cRows += '<div class="col-sm-6"><div class="text-muted mb-1 r2k-text-sm">Email</div><div class="fw-semibold text-truncate">' + _vpEsc(email) + '</div></div>'; }
+        if (vend.CompanyName)   { cRows += '<div class="col-sm-6"><div class="text-muted mb-1 r2k-text-sm">Company</div><div>' + _vpEsc(vend.CompanyName) + '</div></div>'; }
+        if (vend.Area)          { cRows += '<div class="col-sm-6"><div class="text-muted mb-1 r2k-text-sm">Area</div><div>' + _vpEsc(vend.Area) + '</div></div>'; }
+        if (vend.ContactPerson) { cRows += '<div class="col-sm-6"><div class="text-muted mb-1 r2k-text-sm">Contact Person</div><div>' + _vpEsc(vend.ContactPerson) + '</div></div>'; }
         html += '<div class="card border shadow-none mb-3"><div class="card-header py-2 px-3 bg-light d-flex align-items-center gap-2">'
-             + '<i class="ph ph-storefront text-warning"></i><span class="fw-semibold" style="font-size:var(--r2k-text-82);">CONTACT INFORMATION</span></div>'
-             + '<div class="card-body p-3"><div class="row g-2" style="font-size:.83rem;">' + cRows + '</div></div></div>';
+             + '<i class="ph ph-storefront text-warning"></i><span class="fw-semibold r2k-text-82">CONTACT INFORMATION</span></div>'
+             + '<div class="card-body p-3"><div class="row g-2 r2k-text-82">' + cRows + '</div></div></div>';
 
         /* GST & Financial card */
         var gRows = '';
-        if (vend.GSTIN)     { gRows += '<div class="col-sm-6"><div class="text-muted mb-1" style="font-size:var(--r2k-text-sm);">GSTIN</div><div class="fw-semibold" style="font-family:monospace;">' + _vpEsc(vend.GSTIN) + '</div></div>'; }
-        if (vend.PANNumber) { gRows += '<div class="col-sm-6"><div class="text-muted mb-1" style="font-size:var(--r2k-text-sm);">PAN</div><div style="font-family:monospace;">' + _vpEsc(vend.PANNumber) + '</div></div>'; }
+        if (vend.GSTIN)     { gRows += '<div class="col-sm-6"><div class="text-muted mb-1 r2k-text-sm">GSTIN</div><div class="fw-semibold font-monospace">' + _vpEsc(vend.GSTIN) + '</div></div>'; }
+        if (vend.PANNumber) { gRows += '<div class="col-sm-6"><div class="text-muted mb-1 r2k-text-sm">PAN</div><div class="font-monospace">' + _vpEsc(vend.PANNumber) + '</div></div>'; }
         if (obVal > 0) {
-            gRows += '<div class="col-sm-6"><div class="text-muted mb-1" style="font-size:var(--r2k-text-sm);">Opening Balance</div>'
+            gRows += '<div class="col-sm-6"><div class="text-muted mb-1 r2k-text-sm">Opening Balance</div>'
                 + '<div class="' + (obType === 'Credit' ? 'text-danger' : 'text-success') + '">'
                 + cur + ' ' + _vpFmtNum(obVal)
-                + ' <span class="badge bg-label-secondary ms-1" style="font-size:var(--r2k-text-65);">' + (obType === 'Credit' ? 'To Pay' : 'Advance') + '</span></div></div>';
+                + ' <span class="badge bg-label-secondary ms-1 r2k-text-65">' + (obType === 'Credit' ? 'To Pay' : 'Advance') + '</span></div></div>';
         }
         html += '<div class="card border shadow-none mb-3"><div class="card-header py-2 px-3 bg-light d-flex align-items-center gap-2">'
-             + '<i class="ph ph-buildings text-warning"></i><span class="fw-semibold" style="font-size:var(--r2k-text-82);">GST & FINANCIAL</span></div>'
-             + '<div class="card-body p-3"><div class="row g-2" style="font-size:.83rem;">' + gRows + '</div></div></div>';
+             + '<i class="ph ph-buildings text-warning"></i><span class="fw-semibold r2k-text-82">GST & FINANCIAL</span></div>'
+             + '<div class="card-body p-3"><div class="row g-2 r2k-text-82">' + gRows + '</div></div></div>';
 
         /* Address card */
         if (billing || ship) {
             var aRows = '';
-            if (billing) { var bp = [billing.Line1,billing.Line2,billing.CityText,billing.StateText,billing.Pincode].filter(Boolean); aRows += '<div class="col-sm-6"><div class="text-muted mb-1" style="font-size:var(--r2k-text-sm);">Billing Address</div><div>' + _vpEsc(bp.join(', ')) + '</div></div>'; }
-            if (ship)    { var sp = [ship.Line1,ship.Line2,ship.CityText,ship.StateText,ship.Pincode].filter(Boolean); aRows += '<div class="col-sm-6"><div class="text-muted mb-1" style="font-size:var(--r2k-text-sm);">Shipping Address</div><div>' + _vpEsc(sp.join(', ')) + '</div></div>'; }
+            if (billing) { var bp = [billing.Line1,billing.Line2,billing.CityText,billing.StateText,billing.Pincode].filter(Boolean); aRows += '<div class="col-sm-6"><div class="text-muted mb-1 r2k-text-sm">Billing Address</div><div>' + _vpEsc(bp.join(', ')) + '</div></div>'; }
+            if (ship)    { var sp = [ship.Line1,ship.Line2,ship.CityText,ship.StateText,ship.Pincode].filter(Boolean); aRows += '<div class="col-sm-6"><div class="text-muted mb-1 r2k-text-sm">Shipping Address</div><div>' + _vpEsc(sp.join(', ')) + '</div></div>'; }
             html += '<div class="card border shadow-none mb-3"><div class="card-header py-2 px-3 bg-light d-flex align-items-center gap-2">'
-                 + '<i class="ph ph-map-pin text-danger"></i><span class="fw-semibold" style="font-size:var(--r2k-text-82);">ADDRESS</span></div>'
-                 + '<div class="card-body p-3"><div class="row g-3" style="font-size:var(--r2k-text-82);">' + aRows + '</div></div></div>';
+                 + '<i class="ph ph-map-pin text-danger"></i><span class="fw-semibold r2k-text-82">ADDRESS</span></div>'
+                 + '<div class="card-body p-3"><div class="row g-3 r2k-text-82">' + aRows + '</div></div></div>';
         }
 
         /* Tags, type, group badges */
@@ -1716,7 +1716,7 @@ $(function() {
         if (grp && grp.GroupName)      { bdgs += '<span class="badge bg-label-info"><i class="ph ph-users-three me-1"></i>' + _vpEsc(grp.GroupName) + '</span>'; }
         tags.forEach(function(t) { bdgs += '<span class="badge bg-label-secondary">' + _vpEsc(t) + '</span>'; });
         if (bdgs) { html += '<div class="d-flex flex-wrap gap-2 align-items-center">' + bdgs + '</div>'; }
-        if (vend.Notes) { html += '<div class="mt-3 p-3 rounded" style="background:#fffbe6;border:1px solid #ffe58f;font-size:var(--r2k-text-82);"><i class="ph ph-info text-warning me-1"></i>' + _vpEsc(vend.Notes).replace(/\n/g,'<br>') + '</div>'; }
+        if (vend.Notes) { html += '<div class="mt-3 p-3 rounded r2k-text-82" style="background:#fffbe6;border:1px solid #ffe58f"><i class="ph ph-info text-warning me-1"></i>' + _vpEsc(vend.Notes).replace(/\n/g,'<br>') + '</div>'; }
 
         html += '</div>'; /* col-md-7 */
 
@@ -1734,20 +1734,20 @@ $(function() {
         html += '<div class="col-md-5"><div class="row g-2 mb-3">';
         kpis.forEach(function(k) {
             html += '<div class="col-6"><div class="card border shadow-none h-100"><div class="card-body p-3">'
-                + '<div class="d-flex align-items-center gap-2 mb-1"><div class="avatar avatar-xs"><span class="avatar-initial rounded bg-label-' + k.color + '"><i class="' + k.icon + '" style="font-size:var(--r2k-text-90);"></i></span></div>'
-                + '<span class="text-muted" style="font-size:var(--r2k-text-sm);">' + k.label + '</span></div>'
-                + '<div class="fw-bold text-' + k.color + '" style="font-size:.92rem;">' + k.value + '</div>'
-                + '<div class="text-muted" style="font-size:var(--r2k-text-70);">' + k.sub + '</div></div></div></div>';
+                + '<div class="d-flex align-items-center gap-2 mb-1"><div class="avatar avatar-xs"><span class="avatar-initial rounded bg-label-' + k.color + '"><i class="' + k.icon + ' r2k-text-90"></i></span></div>'
+                + '<span class="text-muted r2k-text-sm">' + k.label + '</span></div>'
+                + '<div class="fw-bold text-' + k.color + ' r2k-text-90">' + k.value + '</div>'
+                + '<div class="text-muted r2k-text-70">' + k.sub + '</div></div></div></div>';
         });
         html += '</div>';
 
         /* 6-month chart */
         html += '<div class="card border shadow-none"><div class="card-header py-2 px-3 bg-light d-flex align-items-center gap-2">'
              + '<i class="ph ph-chart-bar text-warning"></i>'
-             + '<span class="fw-semibold" style="font-size:var(--r2k-text-82);">PURCHASES — LAST 6 MONTHS</span>'
+             + '<span class="fw-semibold r2k-text-82">PURCHASES — LAST 6 MONTHS</span>'
              + '</div><div class="card-body p-3">';
         if (!monthly.length) {
-            html += '<div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted" style="font-size:var(--r2k-text-82);"><i class="ph ph-chart-bar fs-3 mb-1"></i>No purchase data in this period</div>';
+            html += '<div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted r2k-text-82"><i class="ph ph-chart-bar fs-3 mb-1"></i>No purchase data in this period</div>';
         } else {
             var maxV = Math.max.apply(null, monthly.map(function(r){ return parseFloat(r.Total || 0); })) || 1;
             html += '<div class="d-flex align-items-flex-end gap-1 justify-content-between" style="height:100px;">';
@@ -1756,9 +1756,9 @@ $(function() {
                 var lbl  = (row.MonthLabel || '').substr(0, 3);
                 var valK = cur + (parseFloat(row.Total || 0) / 1000).toFixed(1) + 'k';
                 html += '<div class="d-flex flex-column align-items-center gap-1 flex-grow-1">'
-                    + '<div class="text-muted" style="font-size:var(--r2k-text-65);" title="' + cur + ' ' + _vpFmtNum(parseFloat(row.Total || 0)) + '">' + valK + '</div>'
+                    + '<div class="text-muted r2k-text-65" title="' + cur + ' ' + _vpFmtNum(parseFloat(row.Total || 0)) + '">' + valK + '</div>'
                     + '<div class="w-100 rounded-top" style="height:' + Math.max(4, pct) + 'px;background:#f59e0b;opacity:.8;min-width:20px;"></div>'
-                    + '<div class="text-muted" style="font-size:var(--r2k-text-xs);">' + _vpEsc(lbl) + '</div></div>';
+                    + '<div class="text-muted r2k-text-xs">' + _vpEsc(lbl) + '</div></div>';
             });
             html += '</div>';
         }
@@ -1790,18 +1790,18 @@ $(function() {
             var createUrl = modCreate[mUID] ? global_base_url + modCreate[mUID] : '';
 
             html += '<div class="accordion-item border mb-2 rounded overflow-hidden"><div class="cp-tx-acc-header"><h2 class="accordion-header flex-grow-1">';
-            html += '<button class="accordion-button ' + (isOpen ? '' : 'collapsed') + ' py-2 px-3" type="button" data-bs-toggle="collapse" data-bs-target="#' + cid + '" style="font-size:var(--r2k-text-85);font-weight:600;">'
+            html += '<button class="accordion-button ' + (isOpen ? '' : 'collapsed') + ' py-2 px-3 r2k-text-85" type="button" data-bs-toggle="collapse" data-bs-target="#' + cid + '" style="font-weight:600">'
                 + '<i class="' + _vpEsc(mod.icon || '') + ' me-2 text-warning"></i>' + _vpEsc(mod.label || '')
                 + (rows.length ? ' <span class="badge bg-label-warning ms-2">' + rows.length + '</span>' : '')
-                + '<span class="ms-auto me-2 text-muted fw-normal" style="font-size:var(--r2k-text-sm);">' + (rows.length ? 'Recent ' + rows.length : 'No records') + '</span>'
+                + '<span class="ms-auto me-2 text-muted fw-normal r2k-text-sm">' + (rows.length ? 'Recent ' + rows.length : 'No records') + '</span>'
                 + '</button></h2>';
             if (createUrl) { html += '<a href="javascript:void(0);" class="btn btn-sm btn-outline-warning vp-tx-new-btn cp-tx-new-btn" data-route="' + _vpEsc(createUrl) + '" title="Create ' + _vpEsc(mod.label || '') + '"><i class="ph ph-plus me-1"></i>New</a>'; }
             html += '</div>';
             html += '<div id="' + cid + '" class="accordion-collapse collapse ' + (isOpen ? 'show' : '') + '"><div class="accordion-body p-0">';
             if (!rows.length) {
-                html += '<div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted" style="font-size:var(--r2k-text-82);"><i class="ph ph-package fs-2 mb-1 opacity-50"></i>No ' + _vpEsc((mod.label || '').toLowerCase()) + ' found for this vendor.</div>';
+                html += '<div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted r2k-text-82"><i class="ph ph-package fs-2 mb-1 opacity-50"></i>No ' + _vpEsc((mod.label || '').toLowerCase()) + ' found for this vendor.</div>';
             } else {
-                html += '<div class="table-responsive"><table class="table table-sm table-hover mb-0" style="font-size:var(--r2k-text-82);">'
+                html += '<div class="table-responsive"><table class="table table-sm table-hover mb-0 r2k-text-82">'
                     + '<thead class="table-light"><tr><th class="px-3">Ref No</th><th>Date</th><th class="text-end">Amount</th><th class="text-end">Balance</th><th>Status</th></tr></thead><tbody>';
                 rows.forEach(function(r) {
                     var st  = r.DocStatus || '—';
@@ -1814,7 +1814,7 @@ $(function() {
                         + '<td><span class="badge bg-label-' + bc + '">' + _vpEsc(st) + '</span></td></tr>';
                 });
                 html += '</tbody></table></div>';
-                if (modRoutes[mUID]) { html += '<div class="px-3 py-2 border-top text-end"><a href="' + global_base_url + modRoutes[mUID] + '?party=' + vendUID + '" class="text-warning" style="font-size:var(--r2k-text-78);" target="_blank">View all ' + _vpEsc((mod.label || '').toLowerCase()) + ' <i class="ph ph-arrow-square-out ms-1"></i></a></div>'; }
+                if (modRoutes[mUID]) { html += '<div class="px-3 py-2 border-top text-end"><a href="' + global_base_url + modRoutes[mUID] + '?party=' + vendUID + '" class="text-warning r2k-text-78" target="_blank">View all ' + _vpEsc((mod.label || '').toLowerCase()) + ' <i class="ph ph-arrow-square-out ms-1"></i></a></div>'; }
             }
             html += '</div></div></div>';
         });

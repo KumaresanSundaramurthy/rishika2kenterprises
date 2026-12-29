@@ -7,6 +7,8 @@ $remainingSecs = isset($remainingSecs) ? (int)$remainingSecs : 0;
 
 <?php $this->load->view('login/header'); ?>
 
+
+
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -20,7 +22,7 @@ body { overflow: hidden; }
     overflow: hidden;
 }
 
-/* ── LEFT BRAND PANEL ──────────────────────────────────────── */
+/* â”€â”€ LEFT BRAND PANEL â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .lr-brand {
     position: relative; width: 55%;
     display: flex; align-items: center; justify-content: center;
@@ -119,7 +121,7 @@ body { overflow: hidden; }
 .lr-timer i { font-size:16px; }
 #timerDisplay { font-variant-numeric: tabular-nums; font-weight:700; }
 
-/* ── RIGHT FORM PANEL ──────────────────────────────────────── */
+/* â”€â”€ RIGHT FORM PANEL â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .lr-form-panel {
     width:45%; display:flex; align-items:center; justify-content:center;
     padding:40px 32px; background:#060e20;
@@ -263,8 +265,8 @@ body { overflow: hidden; }
     .lr-form-panel { padding:32px 20px; }
     .lr-form-head h3 { font-size:22px; }
 }
-</style>
 
+</style>
 <div class="lr-root">
 
     <!-- LEFT BRAND PANEL -->
@@ -370,7 +372,7 @@ body { overflow: hidden; }
 
             <button type="submit" class="lr-btn" id="resetBtn" disabled>
                 <span>
-                    <i class="ph ph-shield-check" style="font-size:18px"></i>
+                    <i class="ph ph-shield-check r2k-text-lg"></i>
                     Update Password
                 </span>
             </button>

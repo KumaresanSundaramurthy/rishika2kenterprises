@@ -5,55 +5,7 @@ $_myUID    = (int)($this->pageData['JwtData']->User->UserUID ?? 0);
 ?>
 <?php $this->load->view('common/header'); ?>
 
-<style>
-.todo-pri{display:inline-block;padding:2px 9px;border-radius:5px;font-size:var(--r2k-text-70);font-weight:700;letter-spacing:.02em;white-space:nowrap}
-.todo-pri-low    {background:#f1f5f9;color:#475569}
-.todo-pri-medium {background:#dbeafe;color:#1d4ed8}
-.todo-pri-high   {background:#ffedd5;color:#c2410c}
-.todo-pri-urgent {background:#fee2e2;color:#b91c1c}
-.todo-stat-badge{display:inline-block;padding:2px 9px;border-radius:5px;font-size:var(--r2k-text-70);font-weight:600;white-space:nowrap}
-.todo-stat-open      {background:#dcfce7;color:#15803d}
-.todo-stat-inprogress{background:#dbeafe;color:#1d4ed8}
-.todo-stat-onhold    {background:#fef9c3;color:#854d0e}
-.todo-stat-completed {background:#f1f5f9;color:#64748b}
-.todo-stat-cancelled {background:#fee2e2;color:#991b1b}
-.todo-due-overdue{color:#dc2626;font-weight:600}
-.todo-due-today  {color:#ea580c;font-weight:600}
-.todo-due-soon   {color:#ca8a04}
-.todo-ref-chip{display:inline-block;padding:1px 7px;border-radius:4px;font-size:var(--r2k-text-xs);font-weight:600;background:#e0e7ff;color:#4338ca;margin-top:2px}
-.todo-done-cb{width:16px;height:16px;cursor:pointer;accent-color:#22c55e;flex-shrink:0}
-.todo-title-wrap{display:flex;flex-direction:column;gap:2px}
-.todo-title{font-weight:500;font-size:.83rem;color:#1e293b}
-.todo-title-done{text-decoration:line-through;color:#94a3b8}
-.todo-desc{font-size:.73rem;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:320px}
-.todo-stat-card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:12px}
-.todo-stat-icon{width:38px;height:38px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
-.todo-stat-icon-indigo{background:#e0e7ff;color:#4f46e5}
-.todo-stat-icon-green {background:#dcfce7;color:#16a34a}
-.todo-stat-icon-orange{background:#ffedd5;color:#ea580c}
-.todo-stat-icon-blue  {background:#dbeafe;color:#2563eb}
-.todo-stat-body{flex:1}
-.todo-stat-label{font-size:var(--r2k-text-70);color:#64748b;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
-.todo-stat-val{font-size:1.05rem;font-weight:700;color:#1e293b;margin-top:1px}
-.todo-my-toggle{display:flex;align-items:center;gap:6px;font-size:.80rem;color:#475569;cursor:pointer;user-select:none}
-.todo-my-toggle input{accent-color:#4f46e5;width:14px;height:14px}
-.todo-pri-chip-wrap{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
-.todo-pri-chip{border:1px solid #e2e8f0;background:#f8fafc;color:#475569;font-size:var(--r2k-text-75);padding:3px 10px;border-radius:20px;cursor:pointer;transition:all .15s;white-space:nowrap}
-.todo-pri-chip.active{border-color:#4f46e5;background:#e0e7ff;color:#4f46e5;font-weight:600}
-.todo-status-select{font-size:var(--r2k-text-78);border:1px solid #e2e8f0;border-radius:5px;padding:2px 6px;color:#374151;background:#fff;cursor:pointer}
-@media(prefers-color-scheme:dark){
-    .todo-stat-card{background:#1e293b;border-color:#334155}
-    .todo-stat-val{color:#f1f5f9}
-    .todo-title{color:#e2e8f0}
-    .todo-pri-chip{background:#0f172a;border-color:#334155;color:#94a3b8}
-    .todo-pri-chip.active{background:#312e81;border-color:#4f46e5;color:#a5b4fc}
-    .todo-status-select{background:#1e293b;border-color:#334155;color:#e2e8f0}
-}
-:root[data-theme="dark"] .todo-stat-card{background:#1e293b;border-color:#334155}
-:root[data-theme="dark"] .todo-stat-val{color:#f1f5f9}
-:root[data-theme="dark"] .todo-title{color:#e2e8f0}
-:root[data-theme="dark"] .todo-status-select{background:#1e293b;border-color:#334155;color:#e2e8f0}
-</style>
+
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
     <div class="layout-container">

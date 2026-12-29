@@ -5,15 +5,6 @@ var _dashActive     = 'sales';
 var _dashChartSeq   = 0;
 
 /* ── Helpers ──────────────────────────────────────────────────────────── */
-
-/**
- * @param {*} s
- * @returns {string}
- */
-function _dEsc(s) {
-    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
 /**
  * @param {number} v
  * @returns {string}
@@ -304,7 +295,7 @@ function _dFillOverdue(rows) {
     $('#overdueCount').text(rows.length);
     if (!rows.length) {
         $('#overdueBody').html(
-            '<div class="text-center text-muted py-4" style="font-size:var(--r2k-text-82);">No overdue invoices</div>'
+            '<div class="text-center text-muted py-4 r2k-text-82">No overdue invoices</div>'
         );
         return;
     }
@@ -312,12 +303,12 @@ function _dFillOverdue(rows) {
     $.each(rows, function (i, inv) {
         html += '<div class="d-flex align-items-center justify-content-between px-3 py-2" style="border-bottom:1px solid #f0f0f0;">' +
             '<div>' +
-                '<div style="font-size:var(--r2k-text-82);font-weight:600;color:#0d6efd;">' + _dEsc(inv.UniqueNumber || '—') + '</div>' +
-                '<div style="font-size:var(--r2k-text-sm);color:#6c757d;">' + _dEsc(inv.PartyName || '—') + '</div>' +
-                '<div style="font-size:var(--r2k-text-xs);color:#dc3545;">Due: ' + (inv.ValidityDate ? formatDateDisplay(inv.ValidityDate) : '—') + '</div>' +
+                '<div class="r2k-text-82" style="font-weight:600;color:#0d6efd">' + _esc(inv.UniqueNumber || '—') + '</div>' +
+                '<div class="r2k-text-sm" style="color:#6c757d">' + _esc(inv.PartyName || '—') + '</div>' +
+                '<div class="r2k-text-xs" style="color:#dc3545">Due: ' + (inv.ValidityDate ? formatDateDisplay(inv.ValidityDate) : '—') + '</div>' +
             '</div>' +
             '<div class="text-end">' +
-                '<div style="font-size:var(--r2k-text-82);font-weight:700;color:#dc3545;">' + _dFmt(inv.BalanceAmount) + '</div>' +
+                '<div class="r2k-text-82" style="font-weight:700;color:#dc3545">' + _dFmt(inv.BalanceAmount) + '</div>' +
             '</div>' +
         '</div>';
     });
@@ -331,35 +322,35 @@ function _dFillOverdue(rows) {
  */
 function _dFillParties(customers, vendors) {
     if (!customers.length) {
-        $('#topCustBody').html('<div class="text-center text-muted py-4" style="font-size:var(--r2k-text-82);">No outstanding customers</div>');
+        $('#topCustBody').html('<div class="text-center text-muted py-4 r2k-text-82">No outstanding customers</div>');
     } else {
         var ch = '';
         $.each(customers, function (i, c) {
             var initial = (c.Name || 'X').trim().charAt(0).toUpperCase();
             ch += '<div class="d-flex align-items-center gap-2 px-3 py-2" style="border-bottom:1px solid #f0f0f0;">' +
                 '<div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" ' +
-                     'style="width:32px;height:32px;background:#e8f0fe;color:#0d6efd;font-size:var(--r2k-text-sm);font-weight:700;">' + _dEsc(initial) + '</div>' +
+                     'style="width:32px;height:32px;background:#e8f0fe;color:#0d6efd;font-size:var(--r2k-text-sm);font-weight:700;">' + _esc(initial) + '</div>' +
                 '<div class="flex-grow-1 min-width-0">' +
-                    '<div style="font-size:var(--r2k-text-82);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + _dEsc(c.Name || '—') + '</div>' +
-                    (c.MobileNumber ? '<div style="font-size:var(--r2k-text-70);color:#6c757d;">' + _dEsc(c.MobileNumber) + '</div>' : '') +
+                    '<div class="r2k-text-82" style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + _esc(c.Name || '—') + '</div>' +
+                    (c.MobileNumber ? '<div class="r2k-text-70" style="color:#6c757d">' + _esc(c.MobileNumber) + '</div>' : '') +
                 '</div>' +
-                '<div class="fw-bold text-end flex-shrink-0" style="font-size:var(--r2k-text-82);color:#198754;">' + _dFmt(c.PendingBalance) + '</div>' +
+                '<div class="fw-bold text-end flex-shrink-0 r2k-text-82" style="color:#198754">' + _dFmt(c.PendingBalance) + '</div>' +
             '</div>';
         });
         $('#topCustBody').html(ch);
     }
 
     if (!vendors.length) {
-        $('#topVendBody').html('<div class="text-center text-muted py-4" style="font-size:var(--r2k-text-82);">No outstanding vendors</div>');
+        $('#topVendBody').html('<div class="text-center text-muted py-4 r2k-text-82">No outstanding vendors</div>');
     } else {
         var vh = '';
         $.each(vendors, function (i, v) {
             var initial = (v.Name || 'X').trim().charAt(0).toUpperCase();
             vh += '<div class="d-flex align-items-center gap-2 px-3 py-2" style="border-bottom:1px solid #f0f0f0;">' +
-                '<div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0 vend-avatar">' + _dEsc(initial) + '</div>' +
+                '<div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0 vend-avatar">' + _esc(initial) + '</div>' +
                 '<div class="flex-grow-1 min-width-0">' +
-                    '<div style="font-size:var(--r2k-text-82);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + _dEsc(v.Name || '—') + '</div>' +
-                    (v.MobileNumber ? '<div style="font-size:var(--r2k-text-70);color:#6c757d;">' + _dEsc(v.MobileNumber) + '</div>' : '') +
+                    '<div class="r2k-text-82" style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + _esc(v.Name || '—') + '</div>' +
+                    (v.MobileNumber ? '<div class="r2k-text-70" style="color:#6c757d">' + _esc(v.MobileNumber) + '</div>' : '') +
                 '</div>' +
                 '<div class="fw-bold text-end flex-shrink-0 vend-balance">' + _dFmt(v.PendingBalance) + '</div>' +
             '</div>';
@@ -387,11 +378,11 @@ function _dFillRecentTxns(rows) {
         var color = statusColors[txn.DocStatus] || '#6c757d';
         html += '<tr>' +
             '<td class="ps-3" style="white-space:nowrap;">' + (txn.TransDate ? formatDateDisplay(txn.TransDate) : '—') + '</td>' +
-            '<td style="color:#0d6efd;font-weight:600;">' + _dEsc(txn.UniqueNumber || '—') + '</td>' +
-            '<td style="color:#6c757d;">' + _dEsc(txn.TransType || '—') + '</td>' +
-            '<td style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px;">' + _dEsc(txn.PartyName || '—') + '</td>' +
+            '<td style="color:#0d6efd;font-weight:600;">' + _esc(txn.UniqueNumber || '—') + '</td>' +
+            '<td style="color:#6c757d;">' + _esc(txn.TransType || '—') + '</td>' +
+            '<td style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px;">' + _esc(txn.PartyName || '—') + '</td>' +
             '<td class="text-end pe-3 fw-semibold">' + _dFmt(txn.NetAmount) + '</td>' +
-            '<td><span class="badge" style="background:' + color + '1a;color:' + color + ';font-size:var(--r2k-text-xs);">' + _dEsc(txn.DocStatus) + '</span></td>' +
+            '<td><span class="badge r2k-text-xs" style="background:' + color + '1a;color:' + color + '">' + _esc(txn.DocStatus) + '</span></td>' +
         '</tr>';
     });
     $('#recentTxnBody').html(html);
@@ -403,7 +394,7 @@ function _dFillRecentTxns(rows) {
  */
 function _dFillExpenses(rows) {
     if (!rows.length) {
-        $('#expSummaryBody').html('<div class="text-center text-muted py-2" style="font-size:var(--r2k-text-82);">No expenses this month</div>');
+        $('#expSummaryBody').html('<div class="text-center text-muted py-2 r2k-text-82">No expenses this month</div>');
         return;
     }
     var totals   = $.map(rows, function (r) { return parseFloat(r.total || r.Total || 0); });
@@ -415,7 +406,7 @@ function _dFillExpenses(rows) {
             '<div class="exp-total-lbl text-muted">Total Spent</div>' +
             '<div class="exp-total-val">' + _dFmt(expTotal) + '</div>' +
         '</div>' +
-        '<div class="text-muted" style="font-size:var(--r2k-text-75);">| ' + rows.length + ' categor' + (rows.length === 1 ? 'y' : 'ies') + '</div>' +
+        '<div class="text-muted r2k-text-75">| ' + rows.length + ' categor' + (rows.length === 1 ? 'y' : 'ies') + '</div>' +
     '</div>' +
     '<div class="d-flex flex-column gap-2">';
 
@@ -423,7 +414,7 @@ function _dFillExpenses(rows) {
         var val = parseFloat(exp.total || exp.Total || 0);
         var pct = Math.round((val / expMax) * 100);
         html += '<div class="d-flex align-items-center gap-2">' +
-            '<span class="exp-cat-name">' + _dEsc(exp.category || exp.Category || exp.CategoryName || '—') + '</span>' +
+            '<span class="exp-cat-name">' + _esc(exp.category || exp.Category || exp.CategoryName || '—') + '</span>' +
             '<div class="exp-cat-bar"><div class="exp-cat-fill" style="width:' + pct + '%;"></div></div>' +
             '<span class="exp-cat-amt">' + _dFmt(val) + '</span>' +
         '</div>';
@@ -438,7 +429,7 @@ function _dFillExpenses(rows) {
  */
 function _dFillTopProducts(rows) {
     if (!rows.length) {
-        $('#topProductsBody').html('<div class="text-center text-muted py-2" style="font-size:var(--r2k-text-82);">No sales this month</div>');
+        $('#topProductsBody').html('<div class="text-center text-muted py-2 r2k-text-82">No sales this month</div>');
         return;
     }
     var revenues = $.map(rows, function (r) { return parseFloat(r.revenue || r.Revenue || 0); });
@@ -452,7 +443,7 @@ function _dFillTopProducts(rows) {
         html += '<div class="d-flex align-items-center gap-2">' +
             '<span class="prod-rank">' + (i + 1) + '</span>' +
             '<div class="flex-grow-1 min-width-0">' +
-                '<div class="prod-name">' + _dEsc(prod.ProductName || prod.Name || '—') + '</div>' +
+                '<div class="prod-name">' + _esc(prod.ProductName || prod.Name || '—') + '</div>' +
                 '<div class="prod-bar mt-1"><div class="prod-bar-fill" style="width:' + pct + '%;"></div></div>' +
             '</div>' +
             '<span class="prod-qty">' + Number(qty).toLocaleString('en-IN', { maximumFractionDigits: 0 }) + ' qty</span>' +
@@ -463,6 +454,29 @@ function _dFillTopProducts(rows) {
     $('#topProductsBody').html(html);
 }
 
+/* ── Chart font sync ──────────────────────────────────────────────────── */
+
+/** Map GenSettings.fontFamily keys to CSS font-family names for Chart.js.
+ * @type {Object.<string,string>}
+ */
+var _r2kFontMap = {
+    'plus-jakarta-sans': '"Plus Jakarta Sans", sans-serif',
+    'inter':             '"Inter", sans-serif',
+    'dm-sans':           '"DM Sans", sans-serif',
+    'manrope':           '"Manrope", sans-serif'
+};
+
+/**
+ * Returns the font-family string to use inside Chart.js.
+ * Falls back to the computed body font-family so the default "Public Sans"
+ * theme also reflects whatever CSS the browser resolved.
+ * @returns {string}
+ */
+function _dChartFont() {
+    var key = (JwtData.GenSettings && JwtData.GenSettings.fontFamily) || '';
+    return _r2kFontMap[key] || getComputedStyle(document.body).fontFamily || 'sans-serif';
+}
+
 /* ── Page load ────────────────────────────────────────────────────────── */
 
 $(function () {
@@ -471,6 +485,11 @@ $(function () {
     var base     = global_services_url + 'api/dashboard/';
     var auth     = { Authorization: 'Bearer ' + JwtToken };
     var params   = { orgId: orgId, branchId: branchId };
+
+    /* Apply the app font family to all Chart.js elements before chart init. */
+    if (typeof Chart !== 'undefined') {
+        Chart.defaults.font.family = _dChartFont();
+    }
 
     try { _dInitChart(); } catch (e) { $('#dashChartOverlay').hide(); }
 

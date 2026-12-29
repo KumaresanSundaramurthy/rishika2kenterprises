@@ -22,15 +22,15 @@ defined('BASEPATH') or exit('No direct script access allowed');
                                 <i class="ph ph-receipt" style="font-size:1.6rem;color:#0d6efd;display:block;"></i>
                             </div>
                             <div>
-                                <div style="font-size:1.05rem;font-weight:800;color:#0d6efd;">All Additional Charges</div>
-                                <div style="font-size:var(--r2k-text-75);color:#6c757d;margin-top:3px;">
+                                <div class="r2k-text-md" style="font-weight:800;color:#0d6efd">All Additional Charges</div>
+                                <div class="r2k-text-75" style="color:#6c757d;margin-top:3px">
                                     Highlighted rows are already in this transaction
                                 </div>
                             </div>
                         </div>
                         <button type="button" data-bs-dismiss="modal" aria-label="Close"
                             style="background:rgba(255,255,255,.85);border:none;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15);padding:0;flex-shrink:0;">
-                            <i class="ph ph-x" style="font-size:1.2rem;color:#555;line-height:1;"></i>
+                            <i class="ph ph-x r2k-text-lg" style="color:#555;line-height:1"></i>
                         </button>
                     </div>
                 </div>

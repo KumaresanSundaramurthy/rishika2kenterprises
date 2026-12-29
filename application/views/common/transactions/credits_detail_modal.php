@@ -25,24 +25,24 @@
 
                 <div id="credDetailLoading" class="text-center py-4">
                     <div class="spinner-border spinner-border-sm text-warning me-2"></div>
-                    <span class="text-muted" style="font-size:var(--r2k-text-85);">Loading credit details...</span>
+                    <span class="text-muted r2k-text-85">Loading credit details...</span>
                 </div>
 
                 <div id="credDetailContent" class="d-none">
 
                     <div class="px-3 pt-3 pb-2">
                         <div class="d-flex align-items-center gap-2 mb-2">
-                            <i class="ph ph-wallet" style="color:#856404;font-size:.95rem;"></i>
-                            <span class="fw-semibold" style="font-size:.83rem;color:#856404;">On Account Credits</span>
+                            <i class="ph ph-wallet r2k-text-90" style="color:#856404"></i>
+                            <span class="fw-semibold r2k-text-82" style="color:#856404">On Account Credits</span>
                             <span class="badge ms-1" style="background:#fff3cd;color:#856404;border:1px solid #ffc107;font-weight:700;" id="credOaTotal">— 0.00</span>
                         </div>
                         <div class="table-responsive">
-                            <table class="table table-sm table-hover mb-0" style="font-size:var(--r2k-text-82);">
+                            <table class="table table-sm table-hover mb-0 r2k-text-82">
                                 <thead style="background:#fff3cd;">
                                     <tr>
-                                        <th style="color:#856404;font-weight:700;text-transform:uppercase;font-size:var(--r2k-text-sm);letter-spacing:.04em;white-space:nowrap;">Invoice No</th>
-                                        <th style="color:#856404;font-weight:700;text-transform:uppercase;font-size:var(--r2k-text-sm);letter-spacing:.04em;white-space:nowrap;">Date</th>
-                                        <th style="color:#856404;font-weight:700;text-transform:uppercase;font-size:var(--r2k-text-sm);letter-spacing:.04em;white-space:nowrap;" class="text-end">Amount</th>
+                                        <th class="r2k-text-sm" style="color:#856404;font-weight:700;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap">Invoice No</th>
+                                        <th class="r2k-text-sm" style="color:#856404;font-weight:700;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap">Date</th>
+                                        <th style="color:#856404;font-weight:700;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap" class="text-end r2k-text-sm">Amount</th>
                                     </tr>
                                 </thead>
                                 <tbody id="credDetailOaBody">
@@ -55,17 +55,17 @@
 
                     <div class="px-3 pt-2 pb-3">
                         <div class="d-flex align-items-center gap-2 mb-2">
-                            <i class="ph ph-coins" style="color:#856404;font-size:.95rem;"></i>
-                            <span class="fw-semibold" style="font-size:.83rem;color:#856404;">Advance Payments</span>
+                            <i class="ph ph-coins r2k-text-90" style="color:#856404"></i>
+                            <span class="fw-semibold r2k-text-82" style="color:#856404">Advance Payments</span>
                             <span class="badge ms-1" style="background:#fff3cd;color:#856404;border:1px solid #ffc107;font-weight:700;" id="credAdvTotal">— 0.00</span>
                         </div>
                         <div class="table-responsive">
-                            <table class="table table-sm table-hover mb-0" style="font-size:var(--r2k-text-82);">
+                            <table class="table table-sm table-hover mb-0 r2k-text-82">
                                 <thead style="background:#fff3cd;">
                                     <tr>
-                                        <th style="color:#856404;font-weight:700;text-transform:uppercase;font-size:var(--r2k-text-sm);letter-spacing:.04em;white-space:nowrap;">Invoice No</th>
-                                        <th style="color:#856404;font-weight:700;text-transform:uppercase;font-size:var(--r2k-text-sm);letter-spacing:.04em;white-space:nowrap;">Date</th>
-                                        <th style="color:#856404;font-weight:700;text-transform:uppercase;font-size:var(--r2k-text-sm);letter-spacing:.04em;white-space:nowrap;" class="text-end">Amount</th>
+                                        <th class="r2k-text-sm" style="color:#856404;font-weight:700;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap">Invoice No</th>
+                                        <th class="r2k-text-sm" style="color:#856404;font-weight:700;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap">Date</th>
+                                        <th style="color:#856404;font-weight:700;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap" class="text-end r2k-text-sm">Amount</th>
                                     </tr>
                                 </thead>
                                 <tbody id="credDetailAdvBody">
@@ -78,7 +78,7 @@
             </div>
 
             <div class="modal-footer py-2 justify-content-between border-top" style="border-color:#ffc107 !important;background:#fffdf0;">
-                <div style="font-size:var(--r2k-text-82);color:#856404;" id="credDetailSummary"></div>
+                <div class="r2k-text-82" style="color:#856404" id="credDetailSummary"></div>
                 <button type="button" class="btn btn-sm btn-outline-warning fw-semibold" data-bs-dismiss="modal">Close</button>
             </div>
 

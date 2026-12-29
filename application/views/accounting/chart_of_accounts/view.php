@@ -232,23 +232,23 @@ $this->load->view('common/header'); ?>
                 ' data-parent="' + (row.ParentLedgerUID || 0) + '"' +
                 ' data-opening="' + (parseFloat(row.OpeningBalance) || 0) + '"' +
                 ' data-openingtype="' + _esc(row.OpeningBalanceType || 'Debit') + '">';
-            html += '<td class="text-muted" style="font-size:var(--r2k-text-78);">' + sn + '</td>';
-            html += '<td><code style="font-size:var(--r2k-text-78);color:#7c3aed;">' + _esc(row.LedgerCode || '') + '</code>';
-            if (isSys) html += '<span class="badge bg-label-secondary ms-1" style="font-size:.62rem;">System</span>';
+            html += '<td class="text-muted r2k-text-78">' + sn + '</td>';
+            html += '<td><code class="r2k-text-78" style="color:#7c3aed">' + _esc(row.LedgerCode || '') + '</code>';
+            if (isSys) html += '<span class="badge bg-label-secondary ms-1 r2k-text-65">System</span>';
             html += '</td>';
-            html += '<td><div class="fw-semibold" style="font-size:.84rem;">' + _esc(row.LedgerName || '') + '</div>';
-            if (row.ParentLedgerName) html += '<div class="text-muted" style="font-size:var(--r2k-text-sm);"><i class="ph ph-arrow-bend-down-right me-1"></i>' + _esc(row.ParentLedgerName) + '</div>';
+            html += '<td><div class="fw-semibold r2k-text-82">' + _esc(row.LedgerName || '') + '</div>';
+            if (row.ParentLedgerName) html += '<div class="text-muted r2k-text-sm"><i class="ph ph-arrow-bend-down-right me-1"></i>' + _esc(row.ParentLedgerName) + '</div>';
             html += '</td>';
-            html += '<td><span class="badge ' + badge + '" style="font-size:var(--r2k-text-sm);">' + _esc(row.LedgerType || '') + '</span></td>';
-            html += '<td class="text-muted" style="font-size:var(--r2k-text-md);">' + _esc(row.ParentLedgerName || '—') + '</td>';
-            html += '<td class="text-end fw-semibold ' + balCls + '" style="font-size:.84rem;">' + cur + ' ' + bal +
-                '<div class="text-muted" style="font-size:var(--r2k-text-xs);font-weight:400;">' + _esc(row.CurrentBalanceType || 'Debit') + '</div></td>';
-            html += '<td class="text-center"><span class="badge ' + (active ? 'bg-label-success' : 'bg-label-danger') + '" style="font-size:var(--r2k-text-70);">' + (active ? 'Active' : 'Inactive') + '</span></td>';
+            html += '<td><span class="badge ' + badge + ' r2k-text-sm">' + _esc(row.LedgerType || '') + '</span></td>';
+            html += '<td class="text-muted r2k-text-md">' + _esc(row.ParentLedgerName || '—') + '</td>';
+            html += '<td class="text-end fw-semibold ' + balCls + ' r2k-text-82">' + cur + ' ' + bal +
+                '<div class="text-muted r2k-text-xs" style="font-weight:400">' + _esc(row.CurrentBalanceType || 'Debit') + '</div></td>';
+            html += '<td class="text-center"><span class="badge ' + (active ? 'bg-label-success' : 'bg-label-danger') + ' r2k-text-70">' + (active ? 'Active' : 'Inactive') + '</span></td>';
             html += '<td class="text-center"><div class="d-flex align-items-center justify-content-center gap-1">';
             if (!isSys) {
                 html += '<button class="btn btn-icon btn-sm text-warning coa-edit-btn" title="Edit"><i class="ph ph-note-pencil"></i></button>';
                 html += '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown"><i class="ph ph-dots-three-vertical fs-5"></i></button>';
-                html += '<ul class="dropdown-menu dropdown-menu-end shadow-sm r2k-action-menu" style="font-size:var(--r2k-text-82);min-width:160px;">';
+                html += '<ul class="dropdown-menu dropdown-menu-end shadow-sm r2k-action-menu r2k-text-82" style="min-width:160px">';
                 html += '<li><button class="dropdown-item coa-toggle-btn" data-uid="' + uid + '" data-newstatus="' + (active ? 0 : 1) + '">';
                 if (active) html += '<i class="ph ph-x-circle me-2 text-warning"></i>Deactivate';
                 else html += '<i class="ph ph-check-circle me-2 text-success"></i>Activate';
@@ -256,7 +256,7 @@ $this->load->view('common/header'); ?>
                 html += '<li><button class="dropdown-item text-danger coa-delete-btn" data-uid="' + uid + '"><i class="ph ph-trash me-2"></i>Delete</button></li>';
                 html += '</ul></div>';
             } else {
-                html += '<span class="text-muted" style="font-size:var(--r2k-text-75);">—</span>';
+                html += '<span class="text-muted r2k-text-75">—</span>';
             }
             html += '</div></td></tr>';
         });

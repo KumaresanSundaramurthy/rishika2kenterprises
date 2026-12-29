@@ -345,7 +345,7 @@ function updateProductStats(stats) {
     // Stock Value
     $('.stat-paid .trans-stat-count').text(currencySymbol + ' ' + parseFloat(s.TotalStockValue || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
     // Added
-    $('.stat-active .trans-stat-count').html(Number(s.AddedThisMonth || 0).toLocaleString() + ' <span style="font-size:var(--r2k-text-70);font-weight:400;">this month</span>');
+    $('.stat-active .trans-stat-count').html(Number(s.AddedThisMonth || 0).toLocaleString() + ' <span class="r2k-text-70 fw-normal">this month</span>');
     $('.stat-active .trans-stat-amount').html(Number(s.AddedThisFY || 0).toLocaleString() + ' this FY &nbsp;|&nbsp; ' + Number(s.RecentlyUpdated || 0).toLocaleString() + ' updated (7d)');
     // Low Stock
     $('.stat-draft .trans-stat-count').text(Number(s.LowStockItems || 0).toLocaleString());
@@ -638,7 +638,7 @@ function executeCatgPagnFunc(response, tableinfo = false) {
     if (tableinfo) {
         var total = response.TotalCount || 0;
         var showingHtml = total > 0
-            ? '<div class="col-auto text-muted" style="font-size:var(--r2k-text-82);">Showing <strong>1</strong> – <strong>' + Math.min(RowLimit, total) + '</strong> of <strong>' + total + '</strong> Results</div>'
+            ? '<div class="col-auto text-muted r2k-text-82">Showing <strong>1</strong> – <strong>' + Math.min(RowLimit, total) + '</strong> of <strong>' + total + '</strong> Results</div>'
             : '';
         $(CatgPag).html(showingHtml + '<div class="col-auto">' + response.Pagination + '</div>');
         $(CatgPag).toggleClass('r2k-pag-hidden', total === 0);
@@ -871,7 +871,7 @@ function executeBrandPagnFunc(response, tableinfo = false) {
     if (tableinfo) {
         var total = response.TotalCount || 0;
         var showingHtml = total > 0
-            ? '<div class="col-auto text-muted" style="font-size:var(--r2k-text-82);">Showing <strong>1</strong> – <strong>' + Math.min(RowLimit, total) + '</strong> of <strong>' + total + '</strong> Results</div>'
+            ? '<div class="col-auto text-muted r2k-text-82">Showing <strong>1</strong> – <strong>' + Math.min(RowLimit, total) + '</strong> of <strong>' + total + '</strong> Results</div>'
             : '';
         $(BrandPag).html(showingHtml + '<div class="col-auto">' + response.Pagination + '</div>');
         $(BrandPag).toggleClass('r2k-pag-hidden', total === 0);
@@ -1077,7 +1077,7 @@ function executeSizePagnFunc(response, tableinfo) {
     if (tableinfo) {
         var total = response.TotalCount || 0;
         var showingHtml = total > 0
-            ? '<div class="col-auto text-muted" style="font-size:var(--r2k-text-82);">Showing <strong>1</strong> – <strong>' + Math.min(RowLimit, total) + '</strong> of <strong>' + total + '</strong> Results</div>'
+            ? '<div class="col-auto text-muted r2k-text-82">Showing <strong>1</strong> – <strong>' + Math.min(RowLimit, total) + '</strong> of <strong>' + total + '</strong> Results</div>'
             : '';
         $(SizePag).html(showingHtml + '<div class="col-auto">' + response.Pagination + '</div>');
         $(SizePag).toggleClass('r2k-pag-hidden', total === 0);
@@ -1377,9 +1377,9 @@ function loadTaxDetailOptions() {
             if (left == null || left === '') return data.text;
             // Two-column: percentage fixed left, breakdown truncates right,
             // padding-right leaves room for the clear (×) button
-            return $('<span style="display:flex;align-items:center;width:100%;min-width:0;padding-right:20px;">' +
-                    '<span style="flex-shrink:0;font-weight:600;margin-right:8px;white-space:nowrap;">' + left + '</span>' +
-                    '<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#6c757d;font-size:.82em;">' + right + '</span>' +
+            return $('<span class="r2k-s2-opt-row">' +
+                    '<span class="r2k-s2-opt-left">' + left + '</span>' +
+                    '<span class="r2k-s2-opt-right">' + right + '</span>' +
                     '</span>');
         },
         dropdownParent: $('#ProductFormModal'),
@@ -1563,26 +1563,8 @@ function _attachUndoDelete(entityType, attachUID) {
 }
 function _attachRemoveNew(entityType, idx) { _attachState[entityType].newFiles.splice(idx,1); _attachRender(entityType); }
 function _attachFmtSize(b){ if(!b) return ''; if(b<1024) return b+' B'; if(b<1048576) return (b/1024).toFixed(1)+' KB'; return (b/1048576).toFixed(1)+' MB'; }
-function _escHtml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
 /* ── List render helpers ─────────────────────────────────────────────────── */
-
-/**
- * Format a date string with ListDateFormat (date only).
- * @param {string|null} str
- * @returns {string}
- */
-function _prodFormatDate(str) {
-    if (!str) return '';
-    var d = new Date(str.replace(' ', 'T') + 'Z');
-    if (isNaN(d.getTime())) return str;
-    var months     = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    var monthsFull = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-    var dy = d.getUTCDate(), mo = d.getUTCMonth(), yr = d.getUTCFullYear();
-    var fmt = (typeof _transListDateFormat !== 'undefined' && _transListDateFormat) ? _transListDateFormat : 'd M Y';
-    var tok = { d: String(dy).padStart(2,'0'), j: String(dy), m: String(mo+1).padStart(2,'0'), n: String(mo+1), Y: String(yr), y: String(yr).slice(-2), F: monthsFull[mo], M: months[mo] };
-    return fmt.replace(/[djmnYyFM]/g, function(t) { return tok[t] !== undefined ? tok[t] : t; });
-}
 
 /**
  * Format a number to decimalPlaces, trimming trailing zeros (mirrors PHP smartDecimal).
@@ -1602,9 +1584,9 @@ function _prodFmtNum(n) {
  */
 function _prodDateCell(updatedOn, updatedBy) {
     var ts = r2kFormatDateTime(updatedOn);
-    return '<div class="r2k-col-date">' + _escHtml(ts.formatted) + '</div>'
-        + (ts.ago ? '<div class="r2k-col-date-ago">' + _escHtml(ts.ago) + '</div>' : '')
-        + '<div class="text-muted r2k-col-date-by">by ' + _escHtml(updatedBy || '—') + '</div>';
+    return '<div class="r2k-col-date">' + _esc(ts.formatted) + '</div>'
+        + (ts.ago ? '<div class="r2k-col-date-ago">' + _esc(ts.ago) + '</div>' : '')
+        + '<div class="text-muted r2k-col-date-by">by ' + _esc(updatedBy || '—') + '</div>';
 }
 
 /**
@@ -1639,7 +1621,7 @@ function generateProductsHtml(data, serialStart, isGroup) {
     $.each(data, function(i, r) {
         var uid       = parseInt(r.ProductUID, 10);
         var sno       = serialStart + i + 1;
-        var name      = _escHtml(r.ItemName || '—');
+        var name      = _esc(r.ItemName || '—');
         var isActive  = parseInt(r.IsActive, 10) === 1;
         var isCombo   = parseInt(r.IsComposite, 10) === 1;
         var hasVar    = parseInt(r.IsBrandApplicable, 10) === 1 || parseInt(r.IsSizeApplicable, 10) === 1;
@@ -1648,14 +1630,14 @@ function generateProductsHtml(data, serialStart, isGroup) {
         var words = (r.ItemName || '').trim().split(/\s+/);
         var initials = (words[0] ? words[0][0] : '').toUpperCase() + (words[1] ? words[1][0].toUpperCase() : '');
         var avatarHtml = imgSrc
-            ? '<img src="' + _escHtml(imgSrc) + '" alt="' + name + '" class="rounded cursor-pointer prod-list-img" data-images="' + _escHtml(r.AttachmentsJson || '[]') + '" style="width:40px;height:40px;object-fit:cover;" />'
+            ? '<img src="' + _esc(imgSrc) + '" alt="' + name + '" class="rounded cursor-pointer prod-list-img" data-images="' + _esc(r.AttachmentsJson || '[]') + '" style="width:40px;height:40px;object-fit:cover;" />'
             : '<span class="avatar-initial rounded ' + (isCombo ? 'bg-label-warning' : 'bg-label-secondary') + '">' + initials + '</span>';
         var typeBadge  = (r.ProductType === 'Service') ? '<span class="badge bg-label-info">Service</span>' : '<span class="badge bg-label-primary">Product</span>';
         var comboBadge = isCombo ? ' <span class="badge bg-label-warning ms-1">Combo</span>' : '';
-        var selTaxStr = r.TaxPercentage ? '<div class="text-muted tinysmall mt-1">' + _escHtml(r.TaxPercentage) + '% ' + (r.SellingTaxType === 'With Tax' ? 'incl.' : 'excl.') + ' tax</div>' : '';
-        var purTaxStr = r.PurchaseTaxType ? '<div class="text-muted tinysmall mt-1">' + _escHtml(r.TaxPercentage) + '% ' + (r.PurchaseTaxType === 'With Tax' ? 'incl.' : 'excl.') + ' tax</div>' : '';
-        var pn = _escHtml(r.PartNumber || ''), iname = _escHtml(r.ItemName || ''), hsn = _escHtml(r.HSNSACCode || '');
-        var bcAttrs = 'data-uid="' + uid + '" data-partnumber="' + pn + '" data-itemname="' + iname + '" data-price="' + _escHtml(_prodFmtNum(r.SellingPrice)) + '" data-mrp="' + _escHtml(_prodFmtNum(r.MRP)) + '" data-purchaseprice="' + _escHtml(_prodFmtNum(r.PurchasePrice)) + '" data-category="' + _escHtml(r.CategoryName || '') + '" data-hsncode="' + hsn + '"';
+        var selTaxStr = r.TaxPercentage ? '<div class="text-muted tinysmall mt-1">' + _esc(r.TaxPercentage) + '% ' + (r.SellingTaxType === 'With Tax' ? 'incl.' : 'excl.') + ' tax</div>' : '';
+        var purTaxStr = r.PurchaseTaxType ? '<div class="text-muted tinysmall mt-1">' + _esc(r.TaxPercentage) + '% ' + (r.PurchaseTaxType === 'With Tax' ? 'incl.' : 'excl.') + ' tax</div>' : '';
+        var pn = _esc(r.PartNumber || ''), iname = _esc(r.ItemName || ''), hsn = _esc(r.HSNSACCode || '');
+        var bcAttrs = 'data-uid="' + uid + '" data-partnumber="' + pn + '" data-itemname="' + iname + '" data-price="' + _esc(_prodFmtNum(r.SellingPrice)) + '" data-mrp="' + _esc(_prodFmtNum(r.MRP)) + '" data-purchaseprice="' + _esc(_prodFmtNum(r.PurchasePrice)) + '" data-category="' + _esc(r.CategoryName || '') + '" data-hsncode="' + hsn + '"';
 
         /* Qty cell (items tab only) */
         var qtyHtml = '';
@@ -1665,7 +1647,7 @@ function generateProductsHtml(data, serialStart, isGroup) {
             } else {
                 var qty      = parseFloat(r.AvailableQuantity) || 0;
                 var lowStock = r.LowStockAlertAt && qty <= parseFloat(r.LowStockAlertAt) && qty > 0;
-                var unit     = _escHtml(r.PUShortName || '');
+                var unit     = _esc(r.PUShortName || '');
                 qtyHtml = qty > 0
                     ? '<span class="' + (lowStock ? 'text-warning' : 'text-dark') + ' fw-semibold">' + _prodFmtNum(qty) + ' <span class="text-primary">' + unit + '</span></span>'
                     : '<span class="text-danger fw-semibold">' + _prodFmtNum(qty) + ' <span class="text-primary">' + unit + '</span></span>';
@@ -1674,30 +1656,30 @@ function generateProductsHtml(data, serialStart, isGroup) {
 
         html += '<tr id="product-row-' + uid + '"' + (isCombo ? ' class="combo-parent-row"' : '') + '>'
             + '<td><div class="form-check form-check-inline"><input class="form-check-input table-chkbox productsCheck" type="checkbox" value="' + uid + '"></div></td>'
-            + '<td class="' + (showSno ? '' : 'd-none') + '"><span class="text-muted" style="font-size:var(--r2k-text-78);">' + sno + '</span></td>'
+            + '<td class="' + (showSno ? '' : 'd-none') + '"><span class="text-muted r2k-text-78">' + sno + '</span></td>'
             + '<td><div class="d-flex align-items-center gap-2">'
             + (isCombo ? '<button type="button" class="btn btn-icon btn-sm text-warning ComboExpandBtn p-0 me-1" data-uid="' + uid + '" data-loaded="0" title="View Components"><i class="ph ph-caret-right fs-5"></i></button>' : '<span style="display:inline-block;"></span>')
             + '<div class="avatar avatar-sm me-2">' + avatarHtml + '</div>'
             + '<div><a href="javascript:void(0);" class="prod-profile-link r2k-profile-link text-dark fw-semibold text-decoration-none" data-uid="' + uid + '" title="View Profile">' + name + '</a>' + comboBadge
-            + (hasVar ? '<i class="ph ph-grid-four BrandStockModalBtn bsm-name-tag" data-uid="' + uid + '" data-name="' + iname + '" data-unit="' + _escHtml(r.PUShortName || '') + '" title="Variant stock breakdown"></i>' : '')
+            + (hasVar ? '<i class="ph ph-grid-four BrandStockModalBtn bsm-name-tag" data-uid="' + uid + '" data-name="' + iname + '" data-unit="' + _esc(r.PUShortName || '') + '" title="Variant stock breakdown"></i>' : '')
             + '<div class="d-flex align-items-center gap-2 mt-1 prod-item-meta">'
             + (!isGroup ? typeBadge : '') + (r.HSNSACCode ? '<span class="prod-hsn-code">' + hsn + '</span>' : '')
-            + (!isCombo && r.PartNumber ? '<button type="button" class="btn p-0 border-0 bg-transparent BarcodeOnlyBtn" ' + bcAttrs + ' title="Print Barcode — ' + pn + '"><i class="ph ph-barcode text-primary" style="font-size:1.35rem;vertical-align:middle;"></i></button><button type="button" class="btn p-0 border-0 bg-transparent QROnlyBtn" ' + bcAttrs + ' title="Print QR Code — ' + pn + '"><i class="ph ph-qr-code text-info" style="font-size:1.1rem;vertical-align:middle;"></i></button>' : '')
+            + (!isCombo && r.PartNumber ? '<button type="button" class="btn p-0 border-0 bg-transparent BarcodeOnlyBtn" ' + bcAttrs + ' title="Print Barcode — ' + pn + '"><i class="ph ph-barcode text-primary prod-barcode-ico"></i></button><button type="button" class="btn p-0 border-0 bg-transparent QROnlyBtn" ' + bcAttrs + ' title="Print QR Code — ' + pn + '"><i class="ph ph-qr-code text-info prod-qr-ico"></i></button>' : '')
             + '</div></div></div></td>'
-            + '<td><div class="dropdown d-inline-block"><span class="badge ' + (isActive ? 'bg-label-success' : 'bg-label-danger') + ' cursor-pointer" style="font-size:var(--r2k-text-xs);" data-bs-toggle="dropdown">' + (isActive ? 'Active' : 'In-Active') + '<i class="ph ph-caret-down" style="font-size:var(--r2k-text-65);"></i></span><ul class="dropdown-menu r2k-action-menu"><li><button class="dropdown-item prod-status-toggle" data-uid="' + uid + '" data-newstatus="' + (isActive ? 0 : 1) + '">' + (isActive ? '<i class="ph ph-x-circle me-2 text-danger"></i>Mark In-Active' : '<i class="ph ph-check-circle me-2 text-success"></i>Mark Active') + '</button></li></ul></div></td>'
-            + '<td>' + (isGroup ? _escHtml(r.PUShortName || '—') : _escHtml(r.CategoryName || '—')) + '</td>'
+            + '<td><div class="dropdown d-inline-block"><span class="badge ' + (isActive ? 'bg-label-success' : 'bg-label-danger') + ' cursor-pointer r2k-text-xs" data-bs-toggle="dropdown">' + (isActive ? 'Active' : 'In-Active') + '<i class="ph ph-caret-down r2k-text-65"></i></span><ul class="dropdown-menu r2k-action-menu"><li><button class="dropdown-item prod-status-toggle" data-uid="' + uid + '" data-newstatus="' + (isActive ? 0 : 1) + '">' + (isActive ? '<i class="ph ph-x-circle me-2 text-danger"></i>Mark In-Active' : '<i class="ph ph-check-circle me-2 text-success"></i>Mark Active') + '</button></li></ul></div></td>'
+            + '<td>' + (isGroup ? _esc(r.PUShortName || '—') : _esc(r.CategoryName || '—')) + '</td>'
             + (!isGroup ? '<td>' + qtyHtml + '</td>' : '')
-            + '<td>' + (r.MRP && parseFloat(r.MRP) > 0 ? '<div class="text-muted" style="font-size:var(--r2k-text-md);">' + sym + ' ' + _prodFmtNum(r.MRP) + '</div>' : '<span class="text-muted">—</span>') + '</td>'
+            + '<td>' + (r.MRP && parseFloat(r.MRP) > 0 ? '<div class="text-muted r2k-text-md">' + sym + ' ' + _prodFmtNum(r.MRP) + '</div>' : '<span class="text-muted">—</span>') + '</td>'
             + '<td><div class="text-dark fw-semibold">' + sym + ' ' + _prodFmtNum(r.SellingPrice) + '</div>' + selTaxStr + '</td>'
             + (!isGroup ? '<td>' + (isCombo ? '<span class="text-muted">—</span>' : '<div class="text-dark fw-semibold">' + sym + ' ' + _prodFmtNum(r.PurchasePrice) + '</div>' + purTaxStr) + '</td>' : '')
             + '<td>' + _prodDateCell(r.UpdatedOn, r.UpdatedBy) + '</td>'
             + '<td><div class="d-flex align-items-center justify-content-center gap-1"><a href="javascript:void(0);" class="btn btn-icon btn-sm text-warning EditProduct" data-uid="' + uid + '" data-iscomposite="' + (isCombo ? 1 : 0) + '" title="Edit"><i class="ph ph-note-pencil"></i></a><div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-dots-three-vertical fs-5"></i></button><ul class="dropdown-menu dropdown-menu-end r2k-action-menu">'
-            + (!isCombo && r.PartNumber ? '<li><span class="dropdown-header text-uppercase" style="font-size:var(--r2k-text-xs);letter-spacing:.4px;color:#adb5bd;padding:4px 12px 2px;">Print Label</span></li><li><button class="dropdown-item BarcodeOnlyBtn" ' + bcAttrs + '><i class="ph ph-barcode me-2 text-primary"></i>Print Barcode</button></li><li><button class="dropdown-item QROnlyBtn" ' + bcAttrs + '><i class="ph ph-qr-code me-2 text-info"></i>Print QR Code</button></li><li><hr class="dropdown-divider my-1"></li>' : '')
+            + (!isCombo && r.PartNumber ? '<li><span class="dropdown-header text-uppercase r2k-text-xs" style="letter-spacing:.4px;color:#adb5bd;padding:4px 12px 2px">Print Label</span></li><li><button class="dropdown-item BarcodeOnlyBtn" ' + bcAttrs + '><i class="ph ph-barcode me-2 text-primary"></i>Print Barcode</button></li><li><button class="dropdown-item QROnlyBtn" ' + bcAttrs + '><i class="ph ph-qr-code me-2 text-info"></i>Print QR Code</button></li><li><hr class="dropdown-divider my-1"></li>' : '')
             + '<li><button class="dropdown-item CloneProduct" data-uid="' + uid + '"><i class="ph ph-copy me-2 text-secondary"></i>Clone</button></li><li><hr class="dropdown-divider my-1"></li><li><button class="dropdown-item text-danger DeleteProduct" data-productuid="' + uid + '"><i class="ph ph-trash me-2"></i>Delete</button></li></ul></div></div></td>'
             + '</tr>';
 
         if (isCombo) {
-            html += '<tr id="combo-bom-row-' + uid + '" class="d-none combo-bom-row"><td colspan="' + colspan + '" class="p-0"><div class="combo-bom-content px-3 py-0" style="border-left:4px solid #fd7e14;background:linear-gradient(to right,rgba(253,126,20,.06),transparent 60%);"><div class="combo-bom-loading text-muted small py-2 ps-1"><i class="ph ph-spinner-gap ph-spin me-1"></i> Loading components...</div></div></td></tr>';
+            html += '<tr id="combo-bom-row-' + uid + '" class="d-none combo-bom-row"><td colspan="' + colspan + '" class="p-0"><div class="combo-bom-content px-3 py-0"><div class="combo-bom-loading text-muted small py-2 ps-1"><i class="ph ph-spinner-gap ph-spin me-1"></i> Loading components...</div></div></td></tr>';
         }
     });
     return html;
@@ -1722,26 +1704,26 @@ function generateCategoriesHtml(data, serialStart) {
     var html = '';
     $.each(data, function(i, r) {
         var sno       = serialStart + i + 1;
-        var uid       = _escHtml(r.CategoryUID);
+        var uid       = _esc(r.CategoryUID);
         var atts = []; try { atts = JSON.parse(r.AttachmentsJson || '[]'); } catch(e) {}
         var imgSrc    = (atts[0] && atts[0].url) ? atts[0].url : null;
         var words     = (r.Name || '').trim().split(/\s+/);
         var initials  = (words[0] ? words[0][0] : '').toUpperCase() + (words[1] ? words[1][0].toUpperCase() : '');
         var prodCount = parseInt(r.ProductCount, 10) || 0;
         var avatarHtml = imgSrc
-            ? '<img src="' + _escHtml(imgSrc) + '" alt="' + _escHtml(r.Name) + '" class="rounded cursor-pointer catg-list-img" data-images="' + _escHtml(r.AttachmentsJson || '[]') + '" style="width:40px;height:40px;object-fit:cover;" />'
+            ? '<img src="' + _esc(imgSrc) + '" alt="' + _esc(r.Name) + '" class="rounded cursor-pointer catg-list-img" data-images="' + _esc(r.AttachmentsJson || '[]') + '" style="width:40px;height:40px;object-fit:cover;" />'
             : '<span class="avatar-initial rounded bg-label-secondary">' + initials + '</span>';
         var nameB64 = btoa(unescape(encodeURIComponent(r.Name || '')));
         var descB64 = btoa(unescape(encodeURIComponent(r.Description || '')));
         html += '<tr>'
             + '<td><div class="form-check form-check-inline"><input class="form-check-input categoryCheck" type="checkbox" value="' + uid + '"></div></td>'
             + '<td class="' + (showSno ? '' : 'd-none') + '">' + sno + '</td>'
-            + '<td><div class="d-flex align-items-center gap-2"><div class="avatar avatar-sm me-2">' + avatarHtml + '</div><span class="fw-medium">' + _escHtml(r.Name) + '</span></div></td>'
-            + '<td>' + (prodCount > 0 ? '<a href="javascript:void(0);" class="badge bg-label-primary catg-prod-count-btn" data-catguid="' + uid + '" data-catgname="' + _escHtml(r.Name) + '" title="View products in this category">' + prodCount + ' item' + (prodCount > 1 ? 's' : '') + '</a>' : '<span class="text-muted small">—</span>') + '</td>'
+            + '<td><div class="d-flex align-items-center gap-2"><div class="avatar avatar-sm me-2">' + avatarHtml + '</div><span class="fw-medium">' + _esc(r.Name) + '</span></div></td>'
+            + '<td>' + (prodCount > 0 ? '<a href="javascript:void(0);" class="badge bg-label-primary catg-prod-count-btn" data-catguid="' + uid + '" data-catgname="' + _esc(r.Name) + '" title="View products in this category">' + prodCount + ' item' + (prodCount > 1 ? 's' : '') + '</a>' : '<span class="text-muted small">—</span>') + '</td>'
             + '<td>' + _prodDateCell(r.UpdatedOn, r.UpdatedBy) + '</td>'
             + '<td class="text-center align-middle"><div class="d-flex align-items-center justify-content-center gap-1">'
-            + '<a href="javascript:void(0);" class="btn btn-icon btn-sm text-warning editCategory" data-uid="' + uid + '" data-name="' + nameB64 + '" data-description="' + descB64 + '" data-attachments="' + _escHtml(r.AttachmentsJson || '[]') + '" title="Edit"><i class="ph ph-note-pencil"></i></a>'
-            + '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-dots-three-vertical fs-5"></i></button><ul class="dropdown-menu dropdown-menu-end shadow-sm r2k-action-menu" style="font-size:var(--r2k-text-82);min-width:160px;"><li><button class="dropdown-item text-danger DeleteCategory" data-categoryuid="' + uid + '" data-productcount="' + prodCount + '" data-categoryname="' + _escHtml(r.Name) + '"><i class="ph ph-trash me-2"></i>Delete</button></li></ul></div></div></td>'
+            + '<a href="javascript:void(0);" class="btn btn-icon btn-sm text-warning editCategory" data-uid="' + uid + '" data-name="' + nameB64 + '" data-description="' + descB64 + '" data-attachments="' + _esc(r.AttachmentsJson || '[]') + '" title="Edit"><i class="ph ph-note-pencil"></i></a>'
+            + '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-dots-three-vertical fs-5"></i></button><ul class="dropdown-menu dropdown-menu-end shadow-sm r2k-action-menu r2k-text-82" style="min-width:160px"><li><button class="dropdown-item text-danger DeleteCategory" data-categoryuid="' + uid + '" data-productcount="' + prodCount + '" data-categoryname="' + _esc(r.Name) + '"><i class="ph ph-trash me-2"></i>Delete</button></li></ul></div></div></td>'
             + '</tr>';
     });
     return html;
@@ -1766,14 +1748,14 @@ function generateBrandsHtml(data, serialStart) {
     var html = '';
     $.each(data, function(i, r) {
         var sno       = serialStart + i + 1;
-        var uid       = _escHtml(r.BrandUID);
+        var uid       = _esc(r.BrandUID);
         var atts = []; try { atts = JSON.parse(r.AttachmentsJson || '[]'); } catch(e) {}
         var imgSrc    = (atts[0] && atts[0].url) ? atts[0].url : null;
         var words     = (r.BrandName || '').trim().split(/\s+/);
         var initials  = (words[0] ? words[0][0] : '').toUpperCase() + (words[1] ? words[1][0].toUpperCase() : '');
         var prodCount = parseInt(r.ProductCount, 10) || 0;
         var avatarHtml = imgSrc
-            ? '<img src="' + _escHtml(imgSrc) + '" alt="' + _escHtml(r.BrandName) + '" class="rounded cursor-pointer catg-list-img" data-images="' + _escHtml(r.AttachmentsJson || '[]') + '" style="width:40px;height:40px;object-fit:cover;" />'
+            ? '<img src="' + _esc(imgSrc) + '" alt="' + _esc(r.BrandName) + '" class="rounded cursor-pointer catg-list-img" data-images="' + _esc(r.AttachmentsJson || '[]') + '" style="width:40px;height:40px;object-fit:cover;" />'
             : '<span class="avatar-initial rounded bg-label-info">' + initials + '</span>';
         var nameB64 = btoa(unescape(encodeURIComponent(r.BrandName || '')));
         var codeB64 = btoa(unescape(encodeURIComponent(r.BrandCode || '')));
@@ -1781,12 +1763,12 @@ function generateBrandsHtml(data, serialStart) {
         html += '<tr>'
             + '<td><div class="form-check form-check-inline"><input class="form-check-input brandCheck" type="checkbox" value="' + uid + '"></div></td>'
             + '<td class="' + (showSno ? '' : 'd-none') + '">' + sno + '</td>'
-            + '<td><div class="d-flex align-items-center gap-2"><div class="avatar avatar-sm me-2">' + avatarHtml + '</div><div><span class="fw-medium">' + _escHtml(r.BrandName) + '</span>' + (r.BrandCode ? '<div class="text-muted r2k-item-subtext">' + _escHtml(r.BrandCode) + '</div>' : '') + '</div></div></td>'
+            + '<td><div class="d-flex align-items-center gap-2"><div class="avatar avatar-sm me-2">' + avatarHtml + '</div><div><span class="fw-medium">' + _esc(r.BrandName) + '</span>' + (r.BrandCode ? '<div class="text-muted r2k-item-subtext">' + _esc(r.BrandCode) + '</div>' : '') + '</div></div></td>'
             + '<td>' + (prodCount > 0 ? '<span class="badge bg-label-primary">' + prodCount + ' item' + (prodCount > 1 ? 's' : '') + '</span>' : '<span class="text-muted small">—</span>') + '</td>'
             + '<td>' + _prodDateCell(r.UpdatedOn, r.UpdatedBy) + '</td>'
             + '<td class="text-center align-middle"><div class="d-flex align-items-center justify-content-center gap-1">'
-            + '<a href="javascript:void(0);" class="btn btn-icon btn-sm text-warning editBrand" data-uid="' + uid + '" data-name="' + nameB64 + '" data-code="' + codeB64 + '" data-description="' + descB64 + '" data-attachments="' + _escHtml(r.AttachmentsJson || '[]') + '" title="Edit"><i class="ph ph-note-pencil"></i></a>'
-            + '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-dots-three-vertical fs-5"></i></button><ul class="dropdown-menu dropdown-menu-end shadow-sm r2k-action-menu"><li><button class="dropdown-item text-danger DeleteBrand" data-branduid="' + uid + '" data-productcount="' + prodCount + '" data-brandname="' + _escHtml(r.BrandName) + '"><i class="ph ph-trash me-2"></i>Delete</button></li></ul></div></div></td>'
+            + '<a href="javascript:void(0);" class="btn btn-icon btn-sm text-warning editBrand" data-uid="' + uid + '" data-name="' + nameB64 + '" data-code="' + codeB64 + '" data-description="' + descB64 + '" data-attachments="' + _esc(r.AttachmentsJson || '[]') + '" title="Edit"><i class="ph ph-note-pencil"></i></a>'
+            + '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-dots-three-vertical fs-5"></i></button><ul class="dropdown-menu dropdown-menu-end shadow-sm r2k-action-menu"><li><button class="dropdown-item text-danger DeleteBrand" data-branduid="' + uid + '" data-productcount="' + prodCount + '" data-brandname="' + _esc(r.BrandName) + '"><i class="ph ph-trash me-2"></i>Delete</button></li></ul></div></div></td>'
             + '</tr>';
     });
     return html;
@@ -1829,7 +1811,7 @@ function generateSizesHtml(data, serialStart) {
     var html = '';
     $.each(data, function(i, r) {
         var sno       = serialStart + i + 1;
-        var uid       = _escHtml(r.SizeUID);
+        var uid       = _esc(r.SizeUID);
         var words     = (r.SizeName || '').trim().split(/\s+/);
         var initial   = (words[0] ? words[0][0] : '').toUpperCase() + (words[1] ? words[1][0].toUpperCase() : '');
         var dimSummary = _prodSizeDimSummary(r);
@@ -1840,13 +1822,13 @@ function generateSizesHtml(data, serialStart) {
         html += '<tr>'
             + '<td><div class="form-check form-check-inline"><input class="form-check-input sizeCheck" type="checkbox" value="' + uid + '"></div></td>'
             + '<td class="' + (showSno ? '' : 'd-none') + '">' + sno + '</td>'
-            + '<td><div class="d-flex align-items-center gap-2"><div class="avatar avatar-sm me-2"><span class="avatar-initial rounded bg-label-warning">' + initial + '</span></div><div><span class="fw-medium">' + _escHtml(r.SizeName) + '</span>' + (r.SizeCode ? '<div class="text-muted r2k-item-subtext">' + _escHtml(r.SizeCode) + '</div>' : '') + '</div></div></td>'
-            + '<td>' + (dimSummary ? '<span class="text-muted r2k-dim-text">' + _escHtml(dimSummary) + '</span>' : '<span class="text-muted small">—</span>') + '</td>'
+            + '<td><div class="d-flex align-items-center gap-2"><div class="avatar avatar-sm me-2"><span class="avatar-initial rounded bg-label-warning">' + initial + '</span></div><div><span class="fw-medium">' + _esc(r.SizeName) + '</span>' + (r.SizeCode ? '<div class="text-muted r2k-item-subtext">' + _esc(r.SizeCode) + '</div>' : '') + '</div></div></td>'
+            + '<td>' + (dimSummary ? '<span class="text-muted r2k-dim-text">' + _esc(dimSummary) + '</span>' : '<span class="text-muted small">—</span>') + '</td>'
             + '<td>' + (prodCount > 0 ? '<span class="badge bg-label-primary">' + prodCount + ' item' + (prodCount > 1 ? 's' : '') + '</span>' : '<span class="text-muted small">—</span>') + '</td>'
             + '<td>' + _prodDateCell(r.UpdatedOn, r.UpdatedBy) + '</td>'
             + '<td class="text-center align-middle"><div class="d-flex align-items-center justify-content-center gap-1">'
-            + '<a href="javascript:void(0);" class="btn btn-icon btn-sm text-warning editSize" data-uid="' + uid + '" data-name="' + nameB64 + '" data-code="' + codeB64 + '" data-description="' + descB64 + '" data-length="' + (parseFloat(r.Length)||0) + '" data-width="' + (parseFloat(r.Width)||0) + '" data-height="' + (parseFloat(r.Height)||0) + '" data-depth="' + (parseFloat(r.Depth)||0) + '" data-diameter="' + (parseFloat(r.Diameter)||0) + '" data-thickness="' + (parseFloat(r.Thickness)||0) + '" data-weight="' + (parseFloat(r.Weight)||0) + '" data-dimensionuom="' + _escHtml(r.DimensionUOM||'') + '" data-weightuom="' + _escHtml(r.WeightUOM||'') + '" title="Edit"><i class="ph ph-note-pencil"></i></a>'
-            + '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-dots-three-vertical fs-5"></i></button><ul class="dropdown-menu dropdown-menu-end shadow-sm r2k-action-menu"><li><button class="dropdown-item text-danger DeleteSize" data-sizeuid="' + uid + '" data-productcount="' + prodCount + '" data-sizename="' + _escHtml(r.SizeName) + '"><i class="ph ph-trash me-2"></i>Delete</button></li></ul></div></div></td>'
+            + '<a href="javascript:void(0);" class="btn btn-icon btn-sm text-warning editSize" data-uid="' + uid + '" data-name="' + nameB64 + '" data-code="' + codeB64 + '" data-description="' + descB64 + '" data-length="' + (parseFloat(r.Length)||0) + '" data-width="' + (parseFloat(r.Width)||0) + '" data-height="' + (parseFloat(r.Height)||0) + '" data-depth="' + (parseFloat(r.Depth)||0) + '" data-diameter="' + (parseFloat(r.Diameter)||0) + '" data-thickness="' + (parseFloat(r.Thickness)||0) + '" data-weight="' + (parseFloat(r.Weight)||0) + '" data-dimensionuom="' + _esc(r.DimensionUOM||'') + '" data-weightuom="' + _esc(r.WeightUOM||'') + '" title="Edit"><i class="ph ph-note-pencil"></i></a>'
+            + '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-dots-three-vertical fs-5"></i></button><ul class="dropdown-menu dropdown-menu-end shadow-sm r2k-action-menu"><li><button class="dropdown-item text-danger DeleteSize" data-sizeuid="' + uid + '" data-productcount="' + prodCount + '" data-sizename="' + _esc(r.SizeName) + '"><i class="ph ph-trash me-2"></i>Delete</button></li></ul></div></div></td>'
             + '</tr>';
     });
     return html;
@@ -1883,14 +1865,14 @@ function generatePriceListHtml(data, serialStart) {
         html += '<tr class="pl-list-row">'
             + '<td class="table-checkbox text-center align-middle"><div class="form-check d-flex justify-content-center align-items-center mb-0"><input class="form-check-input table-chkbox priceListCheck" type="checkbox" value="' + uid + '"></div></td>'
             + '<td class="' + (showSno ? '' : 'd-none') + '">' + sno + '</td>'
-            + '<td><div class="fw-medium">' + _escHtml(r.Name) + '</div><div class="text-muted" style="font-size:.74rem;">Priority: ' + (parseInt(r.Priority,10)||1) + '</div></td>'
-            + '<td><span class="badge ' + (_aColors[at]||'bg-label-secondary') + '" style="font-size:.74rem;">' + (_aLabels[at]||at) + '</span></td>'
-            + '<td><span class="badge ' + (_sColors[sc]||'bg-label-secondary') + '" style="font-size:.74rem;">' + (_sLabels[sc]||sc) + '</span>' + (sc === 'All' ? '<div class="text-muted" style="font-size:var(--r2k-text-sm);">' + (_bLabels[r.GlobalBasedOn||'SellingPrice']||'') + '</div>' : '') + '</td>'
-            + '<td class="text-nowrap" style="font-size:var(--r2k-text-82);">' + (r.ValidFrom ? _prodFormatDate(r.ValidFrom) : '<span class="text-muted">Permanent</span>') + '</td>'
-            + '<td class="text-nowrap" style="font-size:var(--r2k-text-82);">' + (r.ValidTo   ? _prodFormatDate(r.ValidTo)   : '<span class="text-muted">No expiry</span>')   + '</td>'
-            + '<td>' + (parseInt(r.Status,10) === 1 ? '<span class="badge bg-label-success" style="font-size:.74rem;">Active</span>' : '<span class="badge bg-label-danger" style="font-size:.74rem;">In-Active</span>') + '</td>'
-            + '<td><div class="r2k-col-date">' + _escHtml(ts.formatted) + '</div>' + (ts.ago ? '<div class="r2k-col-date-ago">' + _escHtml(ts.ago) + '</div>' : '') + '<div class="text-muted r2k-col-date-by">by ' + _escHtml(r.UpdatedByName || r.UpdatedBy || '—') + '</div></td>'
-            + '<td class="text-center align-middle"><div class="d-flex align-items-center justify-content-center gap-1"><a href="javascript:void(0);" class="btn btn-icon btn-sm text-warning editPriceList" data-uid="' + uid + '" title="Edit"><i class="ph ph-note-pencil"></i></a><div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-dots-three-vertical fs-5"></i></button><ul class="dropdown-menu dropdown-menu-end shadow-sm r2k-action-menu" style="font-size:var(--r2k-text-82);min-width:160px;"><li><button class="dropdown-item text-danger deletePriceList" data-uid="' + uid + '" data-name="' + _escHtml(r.Name) + '"><i class="ph ph-trash me-2"></i>Delete</button></li></ul></div></div></td>'
+            + '<td><div class="fw-medium">' + _esc(r.Name) + '</div><div class="text-muted r2k-text-74">Priority: ' + (parseInt(r.Priority,10)||1) + '</div></td>'
+            + '<td><span class="badge r2k-text-74 ' + (_aColors[at]||'bg-label-secondary') + '">' + (_aLabels[at]||at) + '</span></td>'
+            + '<td><span class="badge r2k-text-74 ' + (_sColors[sc]||'bg-label-secondary') + '">' + (_sLabels[sc]||sc) + '</span>' + (sc === 'All' ? '<div class="text-muted apex-stat-sub-label">' + (_bLabels[r.GlobalBasedOn||'SellingPrice']||'') + '</div>' : '') + '</td>'
+            + '<td class="text-nowrap r2k-text-82">' + (r.ValidFrom ? _fmtDate(r.ValidFrom) : '<span class="text-muted">Permanent</span>') + '</td>'
+            + '<td class="text-nowrap r2k-text-82">' + (r.ValidTo   ? _fmtDate(r.ValidTo)   : '<span class="text-muted">No expiry</span>')   + '</td>'
+            + '<td>' + (parseInt(r.Status,10) === 1 ? '<span class="badge bg-label-success r2k-text-74">Active</span>' : '<span class="badge bg-label-danger r2k-text-74">In-Active</span>') + '</td>'
+            + '<td><div class="r2k-col-date">' + _esc(ts.formatted) + '</div>' + (ts.ago ? '<div class="r2k-col-date-ago">' + _esc(ts.ago) + '</div>' : '') + '<div class="text-muted r2k-col-date-by">by ' + _esc(r.UpdatedByName || r.UpdatedBy || '—') + '</div></td>'
+            + '<td class="text-center align-middle"><div class="d-flex align-items-center justify-content-center gap-1"><a href="javascript:void(0);" class="btn btn-icon btn-sm text-warning editPriceList" data-uid="' + uid + '" title="Edit"><i class="ph ph-note-pencil"></i></a><div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-dots-three-vertical fs-5"></i></button><ul class="dropdown-menu dropdown-menu-end shadow-sm r2k-action-menu pl-actions-menu"><li><button class="dropdown-item text-danger deletePriceList" data-uid="' + uid + '" data-name="' + _esc(r.Name) + '"><i class="ph ph-trash me-2"></i>Delete</button></li></ul></div></div></td>'
             + '</tr>';
     });
     return html;
@@ -1980,11 +1962,11 @@ function _bsmRender(res, unit) {
 
         // Build label line: "Large · SBJ" or just "SBJ" or just "Large"
         var labelParts = [];
-        if (sizeName)  { labelParts.push(_escHtml(sizeName)); }
-        if (brandName) { labelParts.push(_escHtml(brandName)); }
+        if (sizeName)  { labelParts.push(_esc(sizeName)); }
+        if (brandName) { labelParts.push(_esc(brandName)); }
         var label    = labelParts.join(' <span class="text-muted">·</span> ');
         var codeHtml = brandCode
-            ? '<span class="badge bg-label-secondary bsm-code ms-1">' + _escHtml(brandCode) + '</span>'
+            ? '<span class="badge bg-label-secondary bsm-code ms-1">' + _esc(brandCode) + '</span>'
             : '';
 
         return '<div class="bsm-row">' +

@@ -34,7 +34,7 @@
                                 <i class="ph ph-plus me-1"></i>Transaction
                             </button>
                             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="cpTxDropdown">
-                                <li><h6 class="dropdown-header" style="font-size:var(--r2k-text-xs);letter-spacing:.04em;">SALES</h6></li>
+                                <li><h6 class="dropdown-header r2k-text-xs" style="letter-spacing:.04em">SALES</h6></li>
                                 <li><a class="dropdown-item cp-tx-dd-item" href="javascript:void(0);" data-route="/invoices/create">
                                     <i class="ph ph-file me-2 text-primary"></i>Invoice</a></li>
                                 <li><a class="dropdown-item cp-tx-dd-item" href="javascript:void(0);" data-route="/quotations/create">

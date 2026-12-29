@@ -113,7 +113,7 @@ $hasRows = !empty($initialRows);
 
         <div id="acEmptyState" class="<?php echo $hasRows ? 'd-none' : ''; ?> text-center py-3">
             <i class="ph ph-receipt" style="font-size:2rem;color:#d0d5dd;display:block;margin-bottom:6px;"></i>
-            <span style="font-size:var(--r2k-text-md);color:#adb5bd;">No charges added — click <strong>+ Add Charge</strong> to include one</span>
+            <span class="r2k-text-md" style="color:#adb5bd">No charges added — click <strong>+ Add Charge</strong> to include one</span>
         </div>
 
         <hr id="acSeparator" class="<?php echo $hasRows ? '' : 'd-none'; ?>" style="margin:8px 0;border-color:#e9ecef;">

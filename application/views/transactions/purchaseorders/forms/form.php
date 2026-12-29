@@ -46,11 +46,11 @@ $editPrefixSeg    = $_prefix['seg'];
                             <div class="d-flex align-items-center gap-3" id="transHeaderInfo">
                                 <?php $this->load->view('transactions/partials/form_back_button'); ?>
                                 <div class="trans-doc-icon" style="background-color:#e0f5f2;">
-                                    <i class="ph ph-tag" style="font-size:1.1rem;color:#0f766e;"></i>
+                                    <i class="ph ph-tag r2k-text-lg" style="color:#0f766e"></i>
                                 </div>
                                 <div>
                                     <div class="d-flex align-items-center flex-wrap gap-2">
-                                        <span class="fw-bold" style="font-size:.92rem;">
+                                        <span class="fw-bold r2k-text-90">
                                             <?php echo $isEdit ? (($isDraftEdit ? '' : 'Edit ') . 'Purchase Order') : 'Create Purchase Order'; ?>
                                         </span>
                                         <?php if ($isEdit && !$isDraftEdit && !empty($POData->UniqueNumber)): ?>
@@ -71,8 +71,8 @@ $editPrefixSeg    = $_prefix['seg'];
                                     </div>
                                     <?php if ($isEdit && !$isDraftEdit && !empty($POData->TransDate)): ?>
                                     <div class="d-flex align-items-center gap-2 mt-1">
-                                        <span style="font-size:var(--r2k-text-70);color:#8592a3;">PO Date</span>
-                                        <span style="font-size:var(--r2k-text-78);color:#566a7f;"><?php echo htmlspecialchars(format_datedisplay($POData->TransDate)); ?></span>
+                                        <span class="r2k-text-70" style="color:#8592a3">PO Date</span>
+                                        <span class="r2k-text-78" style="color:#566a7f"><?php echo htmlspecialchars(format_datedisplay($POData->TransDate)); ?></span>
                                     </div>
                                     <?php endif; ?>
                                 </div>
@@ -100,7 +100,7 @@ $editPrefixSeg    = $_prefix['seg'];
                                     <?php else: ?>
                                         <div class="d-flex align-items-center justify-content-between mb-2">
                                             <label for="vendorSearch" class="trans-field-label mb-0">Vendor <span class="text-danger">*</span></label>
-                                            <button type="button" id="addTransVendor" class="trans-add-btn btn btn-outline-primary btn-sm" style="font-size:var(--r2k-text-sm);white-space:nowrap;" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Create Vendor'; ?>"><i class="ph ph-plus-circle me-1"></i><?php echo 'Add Vendor'; ?></button>
+                                            <button type="button" id="addTransVendor" class="trans-add-btn btn btn-outline-primary btn-sm r2k-text-sm" style="white-space:nowrap" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Create Vendor'; ?>"><i class="ph ph-plus-circle me-1"></i><?php echo 'Add Vendor'; ?></button>
                                         </div>
                                         <select id="vendorSearch" name="vendorSearch" class="form-select form-select-sm"></select>
                                     <?php endif; ?>

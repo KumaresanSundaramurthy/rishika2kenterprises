@@ -29,7 +29,7 @@
                 <a class="dropdown-item" href="javascript: void(0);">
                     <i class="ph ph-export me-1"></i> Export
                 </a>
-                <ul class="dropdown-menu shadow" style="min-width:260px;font-size:.83rem;">
+                <ul class="dropdown-menu shadow r2k-text-82" style="min-width:260px">
                     <li>
                         <a class="dropdown-item" href="javascript: void(0);" id="btnExportPrint">
                             <i class="ph ph-printer me-2 text-secondary"></i>Print<small class="text-muted ms-1">(Preview before printing)</small>

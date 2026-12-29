@@ -19,7 +19,7 @@ $_allowedAppThemes = [
     'dark-midnight', 'dark-carbon', 'dark-ocean', 'dark-graphite', 'dark-velvet',
 ];
 $_allowedAppAccents  = ['', 'indigo', 'emerald', 'sapphire', 'violet', 'teal', 'amber', 'rose', 'obsidian'];
-$_allowedAppSidebars = ['dark', 'tinted', 'light'];
+$_allowedAppSidebars = ['dark', 'tinted', 'light', 'light-warm', 'light-tint', 'moderate-grey', 'moderate-soft', 'dark-deep', 'dark-tinted'];
 $_allowedAppDensity  = ['compact', 'comfortable', 'spacious'];
 $_allowedAppRadii    = ['sharp', 'default', 'rounded'];
 $_allowedAppSurfaces = ['elevated', 'bordered', 'flat'];

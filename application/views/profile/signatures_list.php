@@ -38,7 +38,7 @@
                                 <?php echo $isDraw ? 'Drawn' : 'Uploaded'; ?>
                             </span>
                             <?php if ($isDefault): ?>
-                            <span class="badge bg-label-primary" style="font-size:var(--r2k-text-xs);">
+                            <span class="badge bg-label-primary r2k-text-xs">
                                 <i class="ph ph-star me-1"></i>Default
                             </span>
                             <?php endif; ?>
@@ -85,10 +85,10 @@
                 <div class="card-footer bg-transparent py-2 px-3">
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
-                            <div class="fw-semibold" style="font-size:0.875rem;">
+                            <div class="fw-semibold r2k-text-88">
                                 <?php echo htmlspecialchars($sig->Label ?? 'My Signature'); ?>
                             </div>
-                            <div class="text-muted" style="font-size:var(--r2k-text-sm);">
+                            <div class="text-muted r2k-text-sm">
                                 <?php echo format_datedisplay($sig->CreatedOn ?? ''); ?>
                                 <?php if (!empty($sig->FileSize)): ?>
                                 &nbsp;&bull;&nbsp;<?php echo round($sig->FileSize / 1024, 1); ?> KB
@@ -105,7 +105,7 @@
                                 data-uid="<?php echo (int)$sig->SignatureUID; ?>"
                                 title="Set as default">
                             <i class="ph ph-star me-1"></i>
-                            <span style="font-size:var(--r2k-text-78);">Set Default</span>
+                            <span class="r2k-text-78">Set Default</span>
                         </button>
                         <?php endif; ?>
                     </div>

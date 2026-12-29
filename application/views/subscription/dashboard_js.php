@@ -279,7 +279,7 @@ $(function() {
                 '<div class="sdb-empty-state">' +
                 '<div class="sdb-empty-icon"><i class="ph ph-receipt"></i></div>' +
                 '<div style="font-weight:600;margin-bottom:.3rem;">No billing history</div>' +
-                '<div style="font-size:.82rem;color:var(--bs-secondary-color,#888);">Your invoices will appear here once you have a subscription.</div>' +
+                '<div class="r2k-text-82" style="color:var(--bs-secondary-color,#888)">Your invoices will appear here once you have a subscription.</div>' +
                 '</div>'
             );
             return;
@@ -298,8 +298,8 @@ $(function() {
         $.each(orders, function(i, o) {
             var typeClass = typePillClass[o.RenewalType] || 'sdb-type-manual';
             var paidBadge = o.Status === 'Paid'
-                ? '<span style="font-size:.7rem;font-weight:700;color:#15803d;">&#10003; Paid</span>'
-                : '<span style="font-size:.7rem;font-weight:700;color:#c2410c;">Pending</span>';
+                ? '<span class="r2k-text-70" style="font-weight:700;color:#15803d">&#10003; Paid</span>'
+                : '<span class="r2k-text-70" style="font-weight:700;color:#c2410c">Pending</span>';
 
             var dlBtn    = '';
             var regenBtn = '';

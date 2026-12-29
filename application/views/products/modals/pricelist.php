@@ -47,14 +47,14 @@
                         <div class="mb-3 col-md-3">
                             <label class="form-label" for="PLPriority">
                                 Priority
-                                <span class="text-muted fw-normal" style="font-size:var(--r2k-text-sm);">higher = applied first</span>
+                                <span class="text-muted fw-normal r2k-text-sm">higher = applied first</span>
                             </label>
                             <input type="number" class="form-control" id="PLPriority" value="1" min="1" step="1">
                         </div>
                         <div class="mb-3 col-md-6">
                             <label class="form-label" for="PLValidFrom">
                                 Valid From
-                                <span class="text-muted fw-normal" style="font-size:var(--r2k-text-sm);">blank = permanent</span>
+                                <span class="text-muted fw-normal r2k-text-sm">blank = permanent</span>
                             </label>
                             <input type="text" class="form-control" id="PLValidFrom" placeholder="Select start date" readonly>
                             <input type="hidden" id="PLValidFromRaw">
@@ -62,14 +62,14 @@
                         <div class="mb-3 col-md-6">
                             <label class="form-label" for="PLValidTo">
                                 Valid To
-                                <span class="text-muted fw-normal" style="font-size:var(--r2k-text-sm);">blank = no expiry</span>
+                                <span class="text-muted fw-normal r2k-text-sm">blank = no expiry</span>
                             </label>
                             <input type="text" class="form-control" id="PLValidTo" placeholder="Select end date" readonly>
                             <input type="hidden" id="PLValidToRaw">
                         </div>
                         <div class="mb-3 col-12">
                             <label class="form-label" for="PLDescription">Description
-                                <span class="text-muted fw-normal" style="font-size:var(--r2k-text-sm);">optional</span>
+                                <span class="text-muted fw-normal r2k-text-sm">optional</span>
                             </label>
                             <textarea class="form-control" id="PLDescription" rows="2"
                                 placeholder="e.g. Standard permanent prices per customer type — replaces manual customer type pricing"></textarea>
@@ -80,7 +80,7 @@
                     <div class="card-header modal-header-border-bottom p-1 mb-3 mt-2">
                         <h5 class="modal-title mb-0">
                             Assigned To
-                            <span class="text-muted fw-normal" style="font-size:.74rem;">— who does this price list apply to?</span>
+                            <span class="text-muted fw-normal r2k-text-74">— who does this price list apply to?</span>
                         </h5>
                     </div>
                     <div class="row">
@@ -91,7 +91,7 @@
                                         id="PLAssignAll" value="All" checked>
                                     <label class="form-check-label fw-semibold" for="PLAssignAll">
                                         All Customers
-                                        <span class="d-block text-muted fw-normal" style="font-size:.74rem;">Resolves by customer type automatically</span>
+                                        <span class="d-block text-muted fw-normal r2k-text-74">Resolves by customer type automatically</span>
                                     </label>
                                 </div>
                                 <div class="form-check">
@@ -99,7 +99,7 @@
                                         id="PLAssignGroups" value="Groups">
                                     <label class="form-check-label fw-semibold" for="PLAssignGroups">
                                         Customer Groups
-                                        <span class="d-block text-muted fw-normal" style="font-size:.74rem;">Applies to all customers in selected groups</span>
+                                        <span class="d-block text-muted fw-normal r2k-text-74">Applies to all customers in selected groups</span>
                                     </label>
                                 </div>
                                 <div class="form-check">
@@ -107,7 +107,7 @@
                                         id="PLAssignSpecific" value="Customers">
                                     <label class="form-check-label fw-semibold" for="PLAssignSpecific">
                                         Specific Customers
-                                        <span class="d-block text-muted fw-normal" style="font-size:.74rem;">Negotiated deal for selected customers</span>
+                                        <span class="d-block text-muted fw-normal r2k-text-74">Negotiated deal for selected customers</span>
                                     </label>
                                 </div>
                             </div>
@@ -128,7 +128,7 @@
                     <div class="card-header modal-header-border-bottom p-1 mb-3 mt-2">
                         <h5 class="modal-title mb-0">
                             Scope
-                            <span class="text-muted fw-normal" style="font-size:.74rem;">— blanket discount on all products, or custom prices per product?</span>
+                            <span class="text-muted fw-normal r2k-text-74">— blanket discount on all products, or custom prices per product?</span>
                         </h5>
                     </div>
                     <div class="row">
@@ -139,7 +139,7 @@
                                         id="PLScopeAll" value="All" checked>
                                     <label class="form-check-label fw-semibold" for="PLScopeAll">
                                         All Products
-                                        <span class="d-block text-muted fw-normal" style="font-size:.74rem;">One discount that applies to the entire catalog</span>
+                                        <span class="d-block text-muted fw-normal r2k-text-74">One discount that applies to the entire catalog</span>
                                     </label>
                                 </div>
                                 <div class="form-check">
@@ -147,7 +147,7 @@
                                         id="PLScopeSpecific" value="Specific">
                                     <label class="form-check-label fw-semibold" for="PLScopeSpecific">
                                         Specific Products
-                                        <span class="d-block text-muted fw-normal" style="font-size:.74rem;">Exact price per product, supports qty breaks</span>
+                                        <span class="d-block text-muted fw-normal r2k-text-74">Exact price per product, supports qty breaks</span>
                                     </label>
                                 </div>
                             </div>
@@ -172,13 +172,13 @@
                             </div>
                         </div>
                         <!-- Loading state -->
-                        <div id="PLGlobalLoading" class="text-center text-muted py-3" style="font-size:.84rem;">
+                        <div id="PLGlobalLoading" class="text-center text-muted py-3 r2k-text-82">
                             <i class="ph ph-spinner-gap ph-spin me-1"></i>Loading customer types…
                         </div>
                         <!-- Discount table — built by JS -->
                         <div class="table-responsive d-none" id="PLGlobalTableWrap">
                             <table class="table table-sm table-bordered align-middle mb-2">
-                                <thead class="r2k-thead" style="font-size:.76rem;">
+                                <thead class="r2k-thead r2k-text-75">
                                     <tr>
                                         <th>Customer Type</th>
                                         <th style="width:180px;">Discount Type</th>
@@ -199,7 +199,7 @@
                         <div class="card-header modal-header-border-bottom p-1 mb-2 mt-2 d-flex align-items-center justify-content-between">
                             <h5 class="modal-title mb-0">
                                 Price Rules
-                                <span class="text-muted fw-normal" style="font-size:.74rem;">— exact price per product per customer type</span>
+                                <span class="text-muted fw-normal r2k-text-74">— exact price per product per customer type</span>
                             </h5>
                             <button type="button" class="btn btn-sm btn-outline-primary" onclick="_openPLProductSearch(null)">
                                 <i class="ph ph-plus me-1"></i>Add Product
@@ -212,7 +212,7 @@
                             All price fields are required.
                         </div>
                         <!-- Loading state -->
-                        <div id="PLRulesLoading" class="text-center text-muted py-3 d-none" style="font-size:.84rem;">
+                        <div id="PLRulesLoading" class="text-center text-muted py-3 d-none r2k-text-82">
                             <i class="ph ph-spinner-gap ph-spin me-1"></i>Loading customer types…
                         </div>
                         <!-- Tax-inclusive notice -->
@@ -253,7 +253,7 @@
 
                         <!-- Product block cards — one card per product, each has qty tier sub-table -->
                         <div id="PLProductBlocksWrap" class="mb-2"></div>
-                        <div id="PLRulesEmpty" class="text-center text-muted py-4 mb-2 d-none" style="font-size:var(--r2k-text-82);">
+                        <div id="PLRulesEmpty" class="text-center text-muted py-4 mb-2 d-none r2k-text-82">
                             <i class="ph ph-info me-1"></i>
                             No product rules yet. Click <strong>+ Add Product</strong> to define prices.
                         </div>

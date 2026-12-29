@@ -62,18 +62,18 @@ if ($isEdit && !empty($QuotData->AdditionalChargesJson)) {
                             <div class="d-flex align-items-center gap-3" id="transHeaderInfo">
                                 <?php $this->load->view('transactions/partials/form_back_button'); ?>
                                 <div class="trans-doc-icon bg-primary bg-opacity-10">
-                                    <i class="ph ph-file text-primary" style="font-size:1.1rem;"></i>
+                                    <i class="ph ph-file text-primary r2k-text-lg"></i>
                                 </div>
                                 <div>
                                     <div class="d-flex align-items-center flex-wrap gap-2">
                                         <?php if (!$isEdit): ?>
-                                            <span class="fw-bold" style="font-size:.92rem;">Create Quotation</span>
+                                            <span class="fw-bold r2k-text-90">Create Quotation</span>
                                             <?php if (!empty($CloneData)): ?>
-                                                <span class="badge text-bg-warning" style="font-size:var(--r2k-text-65);"><i class="ph ph-copy me-1"></i>Cloned from: <?php echo htmlspecialchars($CloneData->UniqueNumber ?? 'Draft'); ?></span>
+                                                <span class="badge text-bg-warning r2k-text-65"><i class="ph ph-copy me-1"></i>Cloned from: <?php echo htmlspecialchars($CloneData->UniqueNumber ?? 'Draft'); ?></span>
                                             <?php endif; ?>
                                             <?php $this->load->view('transactions/partials/form_prefix_add'); ?>
                                         <?php else: ?>
-                                            <span class="fw-bold" style="font-size:.92rem;"><?php echo $isDraftEdit ? '' : 'Edit'; ?> Quotation</span>
+                                            <span class="fw-bold r2k-text-90"><?php echo $isDraftEdit ? '' : 'Edit'; ?> Quotation</span>
                                             <?php if (!$isDraftEdit && !empty($QuotData->UniqueNumber)): ?>
                                                 <span class="trans-form-doc-number"><?php echo htmlspecialchars($QuotData->UniqueNumber); ?></span>
                                             <?php endif; ?>
@@ -87,8 +87,8 @@ if ($isEdit && !empty($QuotData->AdditionalChargesJson)) {
                                     </div>
                                     <?php if ($isEdit && !$isDraftEdit && !empty($QuotData->TransDate)): ?>
                                     <div class="d-flex align-items-center gap-2 mt-1">
-                                        <span style="font-size:var(--r2k-text-70);color:#8592a3;">Quotation Date</span>
-                                        <span style="font-size:var(--r2k-text-78);color:#566a7f;"><?php echo htmlspecialchars(format_datedisplay($QuotData->TransDate)); ?></span>
+                                        <span class="r2k-text-70" style="color:#8592a3">Quotation Date</span>
+                                        <span class="r2k-text-78" style="color:#566a7f"><?php echo htmlspecialchars(format_datedisplay($QuotData->TransDate)); ?></span>
                                     </div>
                                     <?php endif; ?>
                                 </div>
@@ -118,7 +118,7 @@ if ($isEdit && !empty($QuotData->AdditionalChargesJson)) {
                                     <?php else: ?>
                                     <div class="d-flex align-items-center justify-content-between mb-2">
                                         <label for="customerSearch" class="trans-field-label mb-0">Select Customer <span class="text-danger">*</span></label>
-                                        <button type="button" id="addTransCustomer" class="trans-add-btn btn btn-outline-primary btn-sm" aria-label="Add new customer" style="font-size:var(--r2k-text-sm);white-space:nowrap;" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Create Customer'; ?>"><i class="ph ph-plus-circle me-1"></i><?php echo 'Add Customer'; ?></button>
+                                        <button type="button" id="addTransCustomer" class="trans-add-btn btn btn-outline-primary btn-sm r2k-text-sm" aria-label="Add new customer" style="white-space:nowrap" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Create Customer'; ?>"><i class="ph ph-plus-circle me-1"></i><?php echo 'Add Customer'; ?></button>
                                     </div>
                                     <div class="input-group input-group-sm input-group-merge customer-search-group" id="customerGroup_customerSearch">
                                         <span class="input-group-text p-2 cursor-pointer party-search-icon" id="openCustomerSearchModal" style="background:#f0efff;border-color:#d9d8ff;color:#696cff;"><i class="icon-base ph ph-magnifying-glass"></i></span>

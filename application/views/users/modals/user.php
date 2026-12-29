@@ -69,7 +69,7 @@ if (!isset($BranchesList))    { $BranchesList    = []; }
                     </li>
                     <li class="nav-item d-none" id="attachTabNavItem">
                         <a class="nav-link px-3 py-2" data-bs-toggle="tab" data-bs-target="#tabAttachments" href="#">
-                            <i class="ph ph-paperclip me-1"></i>Attachments <span class="badge bg-label-secondary ms-1 d-none" id="attachTabCount" style="font-size:var(--r2k-text-70);"></span>
+                            <i class="ph ph-paperclip me-1"></i>Attachments <span class="badge bg-label-secondary ms-1 d-none r2k-text-70" id="attachTabCount"></span>
                         </a>
                     </li>
                 </ul>
@@ -230,7 +230,7 @@ if (!isset($BranchesList))    { $BranchesList    = []; }
 
                             <!-- Gross summary hint -->
                             <div class="col-12">
-                                <div class="alert alert-light py-2 px-3 mb-0 border" style="font-size:var(--r2k-text-md);">
+                                <div class="alert alert-light py-2 px-3 mb-0 border r2k-text-md">
                                     <i class="ph ph-info me-1 text-primary"></i>
                                     Gross = Basic + Allowances + Incentives &nbsp;|&nbsp; Net = Gross − Fixed Deductions − Absent Deductions − Advance Recovery
                                 </div>
@@ -247,7 +247,7 @@ if (!isset($BranchesList))    { $BranchesList    = []; }
                             <div class="col-md-6">
                                 <div class="d-flex justify-content-between align-items-center mb-2">
                                     <div class="d-flex align-items-center gap-2">
-                                        <span class="fw-semibold text-muted text-uppercase" style="font-size:.76rem;letter-spacing:.04em;">Current Address</span>
+                                        <span class="fw-semibold text-muted text-uppercase r2k-text-75" style="letter-spacing:.04em">Current Address</span>
                                         <a href="javascript:void(0)" class="btn btn-sm btn-outline-warning py-0 px-1" id="addBillingAddress" title="Add Current Address">
                                             <i class="ph ph-plus-circle fs-5"></i>
                                         </a>
@@ -263,7 +263,7 @@ if (!isset($BranchesList))    { $BranchesList    = []; }
                             <div class="col-md-6">
                                 <div class="d-flex justify-content-between align-items-center mb-2">
                                     <div class="d-flex align-items-center gap-2">
-                                        <span class="fw-semibold text-muted text-uppercase" style="font-size:.76rem;letter-spacing:.04em;">Permanent Address</span>
+                                        <span class="fw-semibold text-muted text-uppercase r2k-text-75" style="letter-spacing:.04em">Permanent Address</span>
                                         <a href="javascript:void(0)" class="btn btn-sm btn-outline-warning py-0 px-1" id="addShippingAddress" title="Add Permanent Address">
                                             <i class="ph ph-plus-circle fs-5"></i>
                                         </a>
@@ -284,11 +284,11 @@ if (!isset($BranchesList))    { $BranchesList    = []; }
                         <div class="d-flex align-items-center gap-3 mb-4 p-3 rounded" style="background:#f8f7ff; border:1px solid rgba(124,58,237,.15);">
                             <div class="form-check form-switch mb-0">
                                 <input class="form-check-input" type="checkbox" id="UserHasLoginAccess" checked style="width:2.5em; height:1.25em;">
-                                <label class="form-check-label fw-semibold ms-1" for="UserHasLoginAccess" style="font-size:.87rem;">
+                                <label class="form-check-label fw-semibold ms-1 r2k-text-88" for="UserHasLoginAccess">
                                     Allow ERP Login
                                 </label>
                             </div>
-                            <span class="text-muted" style="font-size:var(--r2k-text-78);">Turn off for staff who don't need system access (field workers, delivery, etc.)</span>
+                            <span class="text-muted r2k-text-78">Turn off for staff who don't need system access (field workers, delivery, etc.)</span>
                         </div>
 
                         <!-- Login fields — shown only when toggle is ON -->
@@ -332,7 +332,7 @@ if (!isset($BranchesList))    { $BranchesList    = []; }
                                         <input class="form-check-input" type="checkbox" id="UserIsActive" checked>
                                         <label class="form-check-label" for="UserIsActive">Active Account</label>
                                     </div>
-                                    <div class="text-muted" style="font-size:var(--r2k-text-75);">Inactive users cannot log in.</div>
+                                    <div class="text-muted r2k-text-75">Inactive users cannot log in.</div>
                                 </div>
 
                                 <!-- Locked (edit-only) -->
@@ -343,7 +343,7 @@ if (!isset($BranchesList))    { $BranchesList    = []; }
                                             <span class="text-danger">Lock Account</span>
                                         </label>
                                     </div>
-                                    <div class="text-muted" style="font-size:var(--r2k-text-75);">Locked users are blocked from signing in.</div>
+                                    <div class="text-muted r2k-text-75">Locked users are blocked from signing in.</div>
                                 </div>
 
                                 <!-- Portal access expiry -->
@@ -355,13 +355,13 @@ if (!isset($BranchesList))    { $BranchesList    = []; }
                                             <i class="ph ph-x"></i>
                                         </button>
                                     </div>
-                                    <div class="text-muted" style="font-size:var(--r2k-text-75);">After this date the user cannot sign in. Leave blank for permanent access.</div>
+                                    <div class="text-muted r2k-text-75">After this date the user cannot sign in. Leave blank for permanent access.</div>
                                 </div>
 
                                 <!-- Password notice (create-only) -->
                                 <div class="col-md-6 d-none d-md-block"></div>
                                 <div class="col-12" id="pwdSetupInfo">
-                                    <div class="alert alert-info py-2 px-3 mb-0" style="font-size:var(--r2k-text-md);line-height:1.5;">
+                                    <div class="alert alert-info py-2 px-3 mb-0 r2k-text-md" style="line-height:1.5">
                                         <i class="ph ph-envelope-simple me-1"></i>
                                         A password setup link will be emailed to the user after the account is created.
                                     </div>
@@ -369,8 +369,8 @@ if (!isset($BranchesList))    { $BranchesList    = []; }
 
                                 <!-- Last Login (edit-only) -->
                                 <div class="col-12 d-none border-top pt-3" id="lastLoginCard">
-                                    <div class="text-muted" style="font-size:var(--r2k-text-75);">Last Login</div>
-                                    <div id="lastLoginDisplay" class="fw-semibold" style="font-size:var(--r2k-text-82);">—</div>
+                                    <div class="text-muted r2k-text-75">Last Login</div>
+                                    <div id="lastLoginDisplay" class="fw-semibold r2k-text-82">—</div>
                                 </div>
 
                             </div>
@@ -382,11 +382,11 @@ if (!isset($BranchesList))    { $BranchesList    = []; }
                     <!-- ══ TAB 6: Branch Access ══════════════════════════════ -->
                     <div class="tab-pane fade" id="tabBranchAccess">
                         <?php if (empty($BranchesList)): ?>
-                        <div class="text-muted text-center py-4" style="font-size:.83rem;">
+                        <div class="text-muted text-center py-4 r2k-text-82">
                             <i class="ph ph-buildings me-1"></i>No active branches found. Add branches in <strong>Settings &gt; Branches</strong> first.
                         </div>
                         <?php else: ?>
-                        <div class="text-muted mb-3" style="font-size:var(--r2k-text-78);">
+                        <div class="text-muted mb-3 r2k-text-78">
                             <i class="ph ph-info me-1"></i>Select which branches this staff member can access. Mark one branch as the default login branch.
                         </div>
                         <div id="branchAccessList">
@@ -402,10 +402,10 @@ if (!isset($BranchesList))    { $BranchesList    = []; }
                                     <label class="form-check-label mb-0" for="branchChk_<?php echo (int)$b->BranchUID; ?>" style="font-size:var(--r2k-text-85); font-weight:500; cursor:pointer;">
                                         <?php echo htmlspecialchars($b->Name); ?>
                                     </label>
-                                    <div class="text-muted" style="font-size:.74rem;"><?php echo htmlspecialchars($b->BranchCode); ?></div>
+                                    <div class="text-muted r2k-text-74"><?php echo htmlspecialchars($b->BranchCode); ?></div>
                                 </div>
                                 <?php if ($b->IsHeadOffice): ?>
-                                <span class="badge bg-label-primary" style="font-size:var(--r2k-text-70);">Head Office</span>
+                                <span class="badge bg-label-primary r2k-text-70">Head Office</span>
                                 <?php endif; ?>
                             </div>
                             <?php endforeach; ?>
@@ -428,7 +428,7 @@ if (!isset($BranchesList))    { $BranchesList    = []; }
                                 <i class="ph ph-upload-simple me-1"></i>Choose File
                             </label>
                             <input type="file" id="userAttachFile" class="d-none" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx">
-                            <span id="userAttachFileName" class="text-muted" style="font-size:var(--r2k-text-md);">No file chosen</span>
+                            <span id="userAttachFileName" class="text-muted r2k-text-md">No file chosen</span>
                             <button type="button" class="btn btn-sm btn-success d-none" id="btnUploadAttach">
                                 <span class="spinner-border spinner-border-sm me-1 d-none" id="uploadAttachSpinner"></span>
                                 <i class="ph ph-check me-1" id="uploadAttachIcon"></i>Upload
@@ -437,13 +437,13 @@ if (!isset($BranchesList))    { $BranchesList    = []; }
 
                         <!-- Existing attachment list -->
                         <div id="userAttachList">
-                            <div class="text-muted py-3 text-center" id="userAttachEmpty" style="font-size:var(--r2k-text-82);">
+                            <div class="text-muted py-3 text-center r2k-text-82" id="userAttachEmpty">
                                 <i class="ph ph-paperclip me-1"></i>No attachments yet.
                             </div>
                             <div id="userAttachItems"></div>
                         </div>
 
-                        <div class="text-muted mt-2" style="font-size:.74rem;">Allowed: JPG, PNG, PDF, DOC, DOCX &nbsp;·&nbsp; Max 5 MB per file</div>
+                        <div class="text-muted mt-2 r2k-text-74">Allowed: JPG, PNG, PDF, DOC, DOCX &nbsp;·&nbsp; Max 5 MB per file</div>
 
                     </div>
 

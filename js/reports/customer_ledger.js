@@ -1,8 +1,6 @@
 (function () {
     'use strict';
 
-    var _sym = (genSettings && genSettings.CurrenySymbol) ? genSettings.CurrenySymbol : '₹';
-    var _dec = 2;
     var _customerUID   = 0;
     var _clCustName    = '';
     var _clCustomers   = null;  // null = not loaded, Array = ready
@@ -10,38 +8,6 @@
     var _clCustAttempts= 0;
     var _clDropTimer;
 
-    /**
-     * @param {number} n
-     * @returns {string}
-     */
-    function _fmt(n) {
-        return _sym + ' ' + parseFloat(n || 0).toFixed(_dec);
-    }
-
-    /**
-     * @param {string} str
-     * @returns {string}
-     */
-    function _esc(str) {
-        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
-
-    /**
-     * @param {string} isoDate
-     * @returns {string}
-     */
-    function _fmtDate(isoDate) {
-        if (!isoDate) { return '—'; }
-        var d = new Date(isoDate + 'T00:00:00');
-        if (isNaN(d.getTime())) { return isoDate; }
-        var fmt = _clListFmt || 'd M Y';
-        var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-        return fmt
-            .replace('d', ('0' + d.getDate()).slice(-2))
-            .replace('M', months[d.getMonth()])
-            .replace('m', ('0' + (d.getMonth() + 1)).slice(-2))
-            .replace('Y', d.getFullYear());
-    }
 
     /**
      * @param {string} txType
@@ -58,7 +24,7 @@
         var chipCls = info[0] ? 'cl-type-chip ' + info[0] : '';
         return chipCls
             ? '<span class="' + chipCls + '"><i class="ph ' + info[1] + '"></i>' + _esc(info[2]) + '</span>'
-            : '<span style="font-size:var(--r2k-text-78);color:#64748b">' + _esc(info[2]) + '</span>';
+            : '<span class="r2k-text-78" style="color:#64748b">' + _esc(info[2]) + '</span>';
     }
 
     /**
@@ -94,7 +60,7 @@
 
         if (!rows || rows.length === 0) {
             if (rowNum === 0) {
-                $tbody.html('<tr><td colspan="7"><div class="rpt-empty"><i class="ph ph-info"></i><div class="rpt-empty-title">No transactions found</div><div style="font-size:var(--r2k-text-82)">Try a different date range</div></div></td></tr>');
+                $tbody.html('<tr><td colspan="7"><div class="rpt-empty"><i class="ph ph-info"></i><div class="rpt-empty-title">No transactions found</div><div class="r2k-text-82">Try a different date range</div></div></td></tr>');
                 $tfoot.addClass('d-none');
                 $footer.addClass('d-none');
                 $statsRow[0].style.setProperty('display', 'none', 'important');
@@ -259,7 +225,7 @@
         }
 
         var $tbody = $('#clTableBody');
-        $tbody.html('<tr><td colspan="7" class="rpt-loading-cell"><div class="rpt-loading"><span class="spinner-border spinner-border-sm me-2"></span>Loading…</div></td></tr>');
+        $tbody.html(_rptLoadingRow(7));
         $('#clTableFoot').addClass('d-none');
         $('#clTblFooter').addClass('d-none');
 
@@ -272,14 +238,14 @@
             data    : { orgId: parseInt(JwtData.Org.OrgUID, 10), customerUID: _customerUID, from: from, to: to },
             success : function (res) {
                 if (!res || res.Error) {
-                    $tbody.html('<tr><td colspan="7" class="text-center p-4 text-danger">' + _esc((res && res.Message) ? res.Message : 'Failed to load data') + '</td></tr>');
+                    $tbody.html(_rptErrorRow(7, (res && res.Message) ? res.Message : null));
                     return;
                 }
                 var opening = res.opening || { debit: 0, credit: 0 };
                 _render(res.rows || [], opening);
             },
             error   : function () {
-                $tbody.html('<tr><td colspan="7" class="text-center p-4 text-danger">Network error. Please try again.</td></tr>');
+                $tbody.html(_rptErrorRow(7, 'Network error. Please try again.'));
             }
         }).always(function () { ajaxLoading(1); });
     }
@@ -405,8 +371,9 @@
             return;
         }
 
-        var type    = _exportType(format);
-        var payload = {
+        var type     = _exportType(format);
+        var safeName = (_lastName || 'customer').replace(/[^a-z0-9]/gi, '_').toLowerCase();
+        var payload  = {
             orgId      : parseInt(JwtData.Org.OrgUID, 10),
             customerUID: _customerUID,
             from       : from,
@@ -414,47 +381,7 @@
             Type       : type,
             langCode   : (JwtData.User && JwtData.User.LangCode) ? JwtData.User.LangCode : 'en'
         };
-
-        if (type === 'Print') {
-            /* Print: server returns { HtmlData } — open in new window */
-            $.ajax({
-                url        : global_services_url + 'api/reports/exportCustomerLedger',
-                method     : 'POST',
-                contentType: 'application/json',
-                headers    : { Authorization: 'Bearer ' + JwtToken },
-                data       : JSON.stringify(payload),
-                dataType   : 'json',
-                success    : function (resp) {
-                    if (!resp || resp.Error || !resp.HtmlData) {
-                        showToastNotification((resp && resp.Message) ? resp.Message : 'Export failed.', 'error');
-                        return;
-                    }
-                    var win = window.open('', '_blank');
-                    win.document.open(); win.document.write(resp.HtmlData); win.document.close();
-                },
-                error      : function () { showToastNotification('Export failed. Please try again.', 'error'); }
-            });
-
-        } else {
-            /* PDF / CSV / Excel: server returns a file blob — download it directly */
-            var ext = type === 'Excel' ? 'xlsx' : (type === 'Pdf' ? 'pdf' : 'csv');
-            $.ajax({
-                url        : global_services_url + 'api/reports/exportCustomerLedger',
-                method     : 'POST',
-                contentType: 'application/json',
-                headers    : { Authorization: 'Bearer ' + JwtToken },
-                data       : JSON.stringify(payload),
-                xhrFields  : { responseType: 'blob' },
-                success    : function (blob) {
-                    var safeName = (_lastName || 'customer').replace(/[^a-z0-9]/gi, '_').toLowerCase();
-                    var url  = URL.createObjectURL(blob);
-                    var $a   = $('<a>').attr({ href: url, download: 'Customer_Ledger_' + safeName + '.' + ext }).appendTo('body');
-                    $a[0].click();
-                    setTimeout(function () { URL.revokeObjectURL(url); $a.remove(); }, 3000);
-                },
-                error      : function () { showToastNotification('Export failed. Please try again.', 'error'); }
-            });
-        }
+        _rptExport(global_services_url + 'api/reports/exportCustomerLedger', payload, 'Customer_Ledger_' + safeName);
     }
 
     /**

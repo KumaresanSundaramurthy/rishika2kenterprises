@@ -1,23 +1,6 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
-<style>
-/* ── Change Password modal — strength bar + criteria ── */
-.cp-strength { display:flex; gap:3px; margin-top:6px; }
-.cp-strength-seg { flex:1; height:3px; border-radius:2px; background:rgba(0,0,0,.08); transition:background .3s; }
-.cp-strength-seg.cp-weak   { background:#dc3545; }
-.cp-strength-seg.cp-fair   { background:#fd7e14; }
-.cp-strength-seg.cp-good   { background:#ffc107; }
-.cp-strength-seg.cp-strong { background:#198754; }
-.cp-strength-lbl { font-size:0.6875rem; color:#6c757d; margin-top:2px; }
-.cp-criteria { padding:6px 0 0; margin:0; list-style:none; }
-.cp-crit { font-size:0.71875rem; color:#6c757d; display:flex; align-items:center; gap:5px; margin-bottom:2px; transition:color .2s; }
-.cp-crit i { font-size:0.875rem; flex-shrink:0; }
-.cp-crit.cp-pass { color:#198754; }
-.cp-crit.cp-fail { color:#dc3545; }
-.cp-match { font-size:0.71875rem; margin-top:4px; }
-.cp-match.cp-ok  { color:#198754; }
-.cp-match.cp-err { color:#dc3545; }
-</style>
+
 
 <div class="modal fade" id="ChangePasswordModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="ChangePasswordLabel">
     <div class="modal-dialog">

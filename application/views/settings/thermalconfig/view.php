@@ -13,7 +13,7 @@
 
                 <!-- Filter row -->
                 <div class="apex-filter-row">
-                    <span class="badge bg-label-secondary d-inline-flex align-items-center gap-1" style="font-size:var(--r2k-text-78);font-weight:500;">
+                    <span class="badge bg-label-secondary d-inline-flex align-items-center gap-1 r2k-text-78" style="font-weight:500">
                         <i class="ph ph-info"></i>
                         One configuration per transaction type &nbsp;&bull;&nbsp; Max <span id="thermalMaxCount">...</span> records
                     </span>
@@ -170,7 +170,7 @@
                                 <div class="row g-0 border-top border-bottom">
                                     <div class="col-12 p-3">
                                         <label class="form-label small fw-semibold mb-1">Footer Message</label>
-                                        <p class="text-muted" style="font-size:0.73rem;margin-bottom:6px;">Printed at the bottom of the receipt.</p>
+                                        <p class="text-muted r2k-text-sm" style="margin-bottom:6px">Printed at the bottom of the receipt.</p>
                                         <textarea class="form-control form-control-sm" id="ThermalFooterMessage" rows="3" maxlength="500" placeholder="e.g. Thank you for your business!&#10;Visit again!"></textarea>
                                     </div>
                                 </div>
@@ -228,7 +228,7 @@
                                 <div class="p-2 d-flex justify-content-center overflow-auto" style="flex:1;">
                                     <div id="thermalPreviewBox"
                                         style="font-family:'Courier New',Courier,monospace;font-size:11px;background:#fff;padding:10px;width:100%;max-width:280px;border:1px dashed #ccc;min-height:300px;line-height:1.5;">
-                                        <div style="text-align:center;color:#aaa;margin-top:80px;font-size:11px;">Preview will appear here</div>
+                                        <div class="r2k-text-xs" style="text-align:center;color:#aaa;margin-top:80px">Preview will appear here</div>
                                     </div>
                                 </div>
                             </div>
@@ -546,7 +546,7 @@ $(window).on('load', function() {
                 '<td class="align-middle">' +
                   '<a href="javascript:void(0);" class="PreviewThermalConfig fw-semibold link-body-emphasis text-decoration-none"' +
                   ' data-config="' + cfgAttr + '" title="Preview receipt template">' +
-                  escHtml(typeLabel) + ' <i class="ph ph-receipt ms-1 text-secondary" style="font-size:var(--r2k-text-md);vertical-align:middle;"></i>' +
+                  escHtml(typeLabel) + ' <i class="ph ph-receipt ms-1 text-secondary r2k-text-md" style="vertical-align:middle"></i>' +
                   '</a></td>' +
                 '<td class="align-middle"><span class="badge bg-label-' + widthCls + '">' + escHtml(paperWidth) + '</span></td>' +
                 '<td class="align-middle" style="white-space:normal;max-width:220px;">' + badges + '</td>' +

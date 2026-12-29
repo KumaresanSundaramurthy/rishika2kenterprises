@@ -55,13 +55,6 @@ function _prPartyInitials(name) {
         : name.slice(0, 2).toUpperCase();
 }
 
-/**
- * @param {string} s
- * @returns {string}
- */
-function _prEsc(s) {
-    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
 
 
 /**
@@ -102,11 +95,11 @@ function _buildPrHtml(rows, offset) {
         var refundBadge = '';
         if (!isDraft) {
             if (paidAmt <= 0) {
-                refundBadge = '<span class="badge bg-label-warning" style="font-size:var(--r2k-text-xs);">Pending</span>';
+                refundBadge = '<span class="badge bg-label-warning r2k-text-xs">Pending</span>';
             } else if (pendingAmt <= 0.01) {
-                refundBadge = '<span class="badge bg-label-success" style="font-size:var(--r2k-text-xs);">Settled</span>';
+                refundBadge = '<span class="badge bg-label-success r2k-text-xs">Settled</span>';
             } else {
-                refundBadge = '<span class="badge bg-label-info" style="font-size:var(--r2k-text-xs);">Partial</span>';
+                refundBadge = '<span class="badge bg-label-info r2k-text-xs">Partial</span>';
             }
         }
 
@@ -119,22 +112,22 @@ function _buildPrHtml(rows, offset) {
         if (transitions.length) {
             statusBadgeHtml = '<div class="dropdown d-inline-block">' +
                 '<button class="trans-badge ' + badgeClass + ' dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">' +
-                '<i class="' + badgeIcon + ' me-1" style="font-size:var(--r2k-text-md);"></i>' + _prEsc(status) +
+                '<i class="' + badgeIcon + ' me-1 r2k-text-md"></i>' + _esc(status) +
                 '<i class="ph ph-caret-down ms-1"></i></button>' +
                 '<ul class="dropdown-menu r2k-action-menu">';
             $.each(transitions, function (_, t) {
                 var menuIcon = _prTransitionMenuIcons[t.db] || 'ph ph-arrow-right me-2';
                 statusBadgeHtml += '<li><button class="dropdown-item pr-status-update"' +
                     ' data-uid="'    + parseInt(r.TransUID, 10) + '"' +
-                    ' data-num="'    + _prEsc(r.UniqueNumber || 'Draft') + '"' +
+                    ' data-num="'    + _esc(r.UniqueNumber || 'Draft') + '"' +
                     ' data-refund="' + paidAmt + '"' +
-                    ' data-status="' + _prEsc(t.db) + '">' +
-                    '<i class="' + menuIcon + '"></i>' + _prEsc(t.label) + '</button></li>';
+                    ' data-status="' + _esc(t.db) + '">' +
+                    '<i class="' + menuIcon + '"></i>' + _esc(t.label) + '</button></li>';
             });
             statusBadgeHtml += '</ul></div>';
         } else {
             statusBadgeHtml = '<span class="trans-badge ' + badgeClass + '">' +
-                '<i class="' + badgeIcon + ' me-1" style="font-size:var(--r2k-text-md);"></i>' + _prEsc(status) + '</span>';
+                '<i class="' + badgeIcon + ' me-1 r2k-text-md"></i>' + _esc(status) + '</span>';
         }
 
         var transDateFmt   = r.TransDate  ? formatDateDisplay(r.TransDate)  : '';
@@ -159,28 +152,28 @@ function _buildPrHtml(rows, offset) {
 
         /* Serial */
         html += '<td class="' + (showSerial ? '' : 'd-none') + ' table-serialno" style="width:44px">' +
-            '<span class="text-muted" style="font-size:var(--r2k-text-78);">' + serial + '</span></td>';
+            '<span class="text-muted r2k-text-78">' + serial + '</span></td>';
 
         /* Return Number */
         html += '<td>';
         if (isDraft || !r.UniqueNumber) {
-            html += '<span class="trans-doc-draft"><i class="ph ph-note-pencil me-1" style="font-size:var(--r2k-text-md);"></i>Draft</span>';
-            if (transDateFmt) { html += '<div class="text-muted" style="font-size:var(--r2k-text-sm);">' + _prEsc(transDateFmt) + '</div>'; }
+            html += '<span class="trans-doc-draft"><i class="ph ph-note-pencil me-1 r2k-text-md"></i>Draft</span>';
+            if (transDateFmt) { html += '<div class="text-muted r2k-text-sm">' + _esc(transDateFmt) + '</div>'; }
         } else {
             html += '<a href="javascript:void(0)" class="trans-doc-number viewTransaction"' +
                 ' data-uid="'    + parseInt(r.TransUID, 10) + '"' +
                 ' data-module="' + prModUID + '"' +
                 ' data-type="purchasereturn"' +
-                ' data-number="' + _prEsc(r.UniqueNumber) + '"' +
-                ' data-date="'   + _prEsc(r.TransDate || '') + '"' +
-                ' data-status="' + _prEsc(status) + '">' +
-                _prEsc(r.UniqueNumber) + '</a>';
+                ' data-number="' + _esc(r.UniqueNumber) + '"' +
+                ' data-date="'   + _esc(r.TransDate || '') + '"' +
+                ' data-status="' + _esc(status) + '">' +
+                _esc(r.UniqueNumber) + '</a>';
             html += '<div class="d-flex align-items-center gap-2 mt-1">';
-            html += '<div class="text-muted" style="font-size:var(--r2k-text-sm);">' + _prEsc(transDateFmt) + '</div>';
+            html += '<div class="text-muted r2k-text-sm">' + _esc(transDateFmt) + '</div>';
             if (hasAttach) {
                 html += '<button type="button" class="btn btn-link p-0 transAttachBtn"' +
                     ' data-uid="'        + parseInt(r.TransUID, 10) + '"' +
-                    ' data-num="'        + _prEsc(r.UniqueNumber || '') + '"' +
+                    ' data-num="'        + _esc(r.UniqueNumber || '') + '"' +
                     ' data-url="/transactions/getAttachments"' +
                     ' data-module-uid="' + prModUID + '"' +
                     ' title="'           + parseInt(r.AttachmentCount, 10) + ' attachment(s)"' +
@@ -189,7 +182,7 @@ function _buildPrHtml(rows, offset) {
             }
             html += '</div>';
             if (createdBy) {
-                html += '<div style="font-size:var(--r2k-text-xs);color:#bbb;">by ' + _prEsc(createdBy) + '</div>';
+                html += '<div class="r2k-text-xs" style="color:#bbb">by ' + _esc(createdBy) + '</div>';
             }
         }
         html += '</td>';
@@ -199,9 +192,9 @@ function _buildPrHtml(rows, offset) {
         if (isDraft && netAmt === 0) {
             html += '<span class="text-muted">—</span>';
         } else {
-            html += '<div class="trans-amount-main">' + _prEsc(cur + ' ' + netAmt.toFixed(dec)) + '</div>';
+            html += '<div class="trans-amount-main">' + _esc(cur + ' ' + netAmt.toFixed(dec)) + '</div>';
             if (showPending) {
-                html += '<div style="font-size:var(--r2k-text-xs);color:#d33;font-weight:500;">Bal ' + _prEsc(cur + ' ' + pendingAmt.toFixed(dec)) + '</div>';
+                html += '<div class="r2k-text-xs" style="color:#d33;font-weight:500">Bal ' + _esc(cur + ' ' + pendingAmt.toFixed(dec)) + '</div>';
             }
         }
         html += '</td>';
@@ -214,19 +207,19 @@ function _buildPrHtml(rows, offset) {
 
         /* Vendor */
         html += '<td><div class="d-flex align-items-center gap-2">';
-        html += '<div class="trans-party-avatar" style="background:var(--r2k-avatar-bg);color:var(--r2k-avatar-fg);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:600;flex-shrink:0;">' + _prEsc(initials) + '</div>';
-        html += '<div><div class="trans-party-name">' + _prEsc(partyName) + '</div>';
-        if (area) { html += '<div style="font-size:var(--r2k-text-70);color:#888;margin-top:1px;"><i class="ph ph-map-pin" style="font-size:var(--r2k-text-sm);"></i> ' + _prEsc(area) + '</div>'; }
-        if (mobile) { html += '<div class="trans-party-mobile" style="font-size:var(--r2k-text-sm);color:#666;margin-top:1px;">' + (cc ? _prEsc(cc) + ' ' : '') + _prEsc(mobile) + '</div>'; }
+        html += '<div class="trans-party-avatar r2k-text-75" style="background:var(--r2k-avatar-bg);color:var(--r2k-avatar-fg);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0">' + _esc(initials) + '</div>';
+        html += '<div><div class="trans-party-name">' + _esc(partyName) + '</div>';
+        if (area) { html += '<div class="r2k-text-70" style="color:#888;margin-top:1px"><i class="ph ph-map-pin r2k-text-sm"></i> ' + _esc(area) + '</div>'; }
+        if (mobile) { html += '<div class="trans-party-mobile r2k-text-sm" style="color:#666;margin-top:1px">' + (cc ? _esc(cc) + ' ' : '') + _esc(mobile) + '</div>'; }
         html += '</div></div></td>';
 
         /* Date */
-        html += '<td><div class="r2k-col-date">' + _prEsc(transDateFmt) + '</div></td>';
+        html += '<td><div class="r2k-col-date">' + _esc(transDateFmt) + '</div></td>';
 
         /* Last Updated */
-        html += '<td><div class="r2k-col-date">' + _prEsc(upd.formatted) + '</div>';
-        if (upd.ago) { html += '<div class="r2k-col-date-ago">' + _prEsc(upd.ago) + '</div>'; }
-        html += '<div class="text-muted r2k-col-date-by">by ' + _prEsc(updatedBy) + '</div></td>';
+        html += '<td><div class="r2k-col-date">' + _esc(upd.formatted) + '</div>';
+        if (upd.ago) { html += '<div class="r2k-col-date-ago">' + _esc(upd.ago) + '</div>'; }
+        html += '<div class="text-muted r2k-col-date-by">by ' + _esc(updatedBy) + '</div></td>';
 
         /* Actions */
         html += '<td style="width:110px"><div class="d-flex align-items-center justify-content-center gap-1">';
@@ -234,15 +227,15 @@ function _buildPrHtml(rows, offset) {
         if (showPending && status === 'Approved') {
             html += '<button type="button" class="btn inv-pay-quick-btn prReceivePayment"' +
                 ' data-uid="'     + parseInt(r.TransUID, 10) + '"' +
-                ' data-num="'     + _prEsc(r.UniqueNumber || '') + '"' +
-                ' data-date="'    + _prEsc(transDateFmt) + '"' +
-                ' data-party="'   + _prEsc(partyName) + '"' +
+                ' data-num="'     + _esc(r.UniqueNumber || '') + '"' +
+                ' data-date="'    + _esc(transDateFmt) + '"' +
+                ' data-party="'   + _esc(partyName) + '"' +
                 ' data-total="'   + netAmt + '"' +
                 ' data-paid="'    + paidAmt + '"' +
                 ' data-pending="' + pendingAmt + '"' +
                 ' data-bs-toggle="tooltip" data-bs-trigger="hover"' +
-                ' title="Receive Refund — ' + _prEsc(cur + ' ' + pendingAmt.toFixed(dec)) + ' pending">' +
-                _prEsc(cur) + '</button>';
+                ' title="Receive Refund — ' + _esc(cur + ' ' + pendingAmt.toFixed(dec)) + ' pending">' +
+                _esc(cur) + '</button>';
         }
 
         if (!isCancelled) {
@@ -257,9 +250,9 @@ function _buildPrHtml(rows, offset) {
         if (showPending && status === 'Approved') {
             html += '<li><button class="dropdown-item prReceivePayment"' +
                 ' data-uid="'     + parseInt(r.TransUID, 10) + '"' +
-                ' data-num="'     + _prEsc(r.UniqueNumber || '') + '"' +
-                ' data-date="'    + _prEsc(transDateFmt) + '"' +
-                ' data-party="'   + _prEsc(partyName) + '"' +
+                ' data-num="'     + _esc(r.UniqueNumber || '') + '"' +
+                ' data-date="'    + _esc(transDateFmt) + '"' +
+                ' data-party="'   + _esc(partyName) + '"' +
                 ' data-total="'   + netAmt + '"' +
                 ' data-paid="'    + paidAmt + '"' +
                 ' data-pending="' + pendingAmt + '">' +
@@ -267,8 +260,8 @@ function _buildPrHtml(rows, offset) {
 
             html += '<li><button class="dropdown-item prApplyDebit"' +
                 ' data-uid="'       + parseInt(r.TransUID, 10) + '"' +
-                ' data-num="'       + _prEsc(r.UniqueNumber || '') + '"' +
-                ' data-party="'     + _prEsc(partyName) + '"' +
+                ' data-num="'       + _esc(r.UniqueNumber || '') + '"' +
+                ' data-party="'     + _esc(partyName) + '"' +
                 ' data-partyuid="'  + parseInt(r.PartyUID, 10) + '"' +
                 ' data-balance="'   + pendingAmt + '">' +
                 '<i class="ph ph-arrows-left-right me-2 text-info"></i>Apply Debit Note</button></li>';
@@ -287,13 +280,13 @@ function _buildPrHtml(rows, offset) {
             if (!isDraft) {
                 html += '<li><button class="dropdown-item text-warning pr-status-update"' +
                     ' data-uid="'    + parseInt(r.TransUID, 10) + '"' +
-                    ' data-num="'    + _prEsc(r.UniqueNumber || 'Draft') + '"' +
+                    ' data-num="'    + _esc(r.UniqueNumber || 'Draft') + '"' +
                     ' data-refund="' + paidAmt + '"' +
                     ' data-status="Cancelled"><i class="ph ph-x-circle me-2"></i>Cancel Return</button></li>';
             }
             html += '<li><button class="dropdown-item text-danger deletePurchaseReturn"' +
                 ' data-uid="'    + parseInt(r.TransUID, 10) + '"' +
-                ' data-num="'    + _prEsc(r.UniqueNumber || 'Draft') + '"' +
+                ' data-num="'    + _esc(r.UniqueNumber || 'Draft') + '"' +
                 ' data-refund="' + paidAmt + '">' +
                 '<i class="ph ph-trash me-2"></i>Delete</button></li>';
         }
@@ -326,7 +319,6 @@ function getPurchaseReturnsDetails(pageNo, rowLimit, filter, afterLoad) {
     );
     $('#prPagination').addClass('d-none').empty();
     $('.pr-status-tab .trans-tab-count').text('').addClass('d-none');
-    ajaxLoading(0);
     $.ajax({
         url    : global_services_url + 'api/transactions/getPageDetails/108/' + pageNo,
         method : 'GET',
@@ -336,11 +328,10 @@ function getPurchaseReturnsDetails(pageNo, rowLimit, filter, afterLoad) {
             branchId : parseInt(JwtData.Org.BranchUID, 10) || 1,
             RowLimit : rowLimit,
             PageNo   : pageNo,
-            Filter   : filter,
+            Filter   : JSON.stringify(filter),
         },
         success: function (resp) {
             if (reqSeq !== _prReqSeq) return;
-            ajaxLoading(1);
             if (resp.Error) {
                 $('#prTbody').html('');
                 $('#prPagination').html('<div class="alert alert-danger m-2"><strong>' + (resp.Message || 'Failed to load purchase returns.') + '</strong></div>').removeClass('r2k-pag-hidden');
@@ -374,7 +365,6 @@ function getPurchaseReturnsDetails(pageNo, rowLimit, filter, afterLoad) {
         },
         error: function () {
             if (reqSeq !== _prReqSeq) return;
-            ajaxLoading(1);
             $('#prPagination').html('<div class="alert alert-danger m-2">Failed to load purchase returns.</div>').removeClass('d-none');
         },
     });

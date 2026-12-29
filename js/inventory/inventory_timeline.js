@@ -64,17 +64,17 @@ function _generateTimelineHtml(rows) {
         // Item cell
         var itemHtml = '<div class="fw-semibold">' + escHtml(row.ItemName) + '</div>';
         if (row.SnapItemName && row.SnapItemName !== row.ItemName) {
-            itemHtml += '<div class="text-muted" style="font-size:var(--r2k-text-xs);"><i class="ph ph-clock-counter-clockwise me-1" style="color:#94a3b8;"></i>At movement: ' + escHtml(row.SnapItemName) + '</div>';
+            itemHtml += '<div class="text-muted r2k-text-xs"><i class="ph ph-clock-counter-clockwise me-1" style="color:#94a3b8;"></i>At movement: ' + escHtml(row.SnapItemName) + '</div>';
         }
-        if (row.PartNumber) itemHtml += '<div class="text-muted" style="font-size:var(--r2k-text-70);">Part# ' + escHtml(row.PartNumber) + '</div>';
-        itemHtml += '<div class="d-flex align-items-center flex-wrap gap-1 mt-1" style="font-size:var(--r2k-text-sm);">';
+        if (row.PartNumber) itemHtml += '<div class="text-muted r2k-text-70">Part# ' + escHtml(row.PartNumber) + '</div>';
+        itemHtml += '<div class="d-flex align-items-center flex-wrap gap-1 mt-1 r2k-text-sm">';
         itemHtml += row.ProductType === 'Service'
-            ? '<span class="badge bg-label-info" style="font-size:var(--r2k-text-65);">Service</span>'
-            : '<span class="badge bg-label-primary" style="font-size:var(--r2k-text-65);">Product</span>';
-        if (row.HSNSACCode) itemHtml += '<span class="text-muted" style="font-size:var(--r2k-text-xs);"><strong>HSN:</strong> ' + escHtml(row.HSNSACCode) + '</span>';
+            ? '<span class="badge bg-label-info r2k-text-65">Service</span>'
+            : '<span class="badge bg-label-primary r2k-text-65">Product</span>';
+        if (row.HSNSACCode) itemHtml += '<span class="text-muted r2k-text-xs"><strong>HSN:</strong> ' + escHtml(row.HSNSACCode) + '</span>';
         if (row.PartNumber) {
-            itemHtml += '<span title="Barcode — ' + escHtml(row.PartNumber) + '" style="cursor:default;line-height:1;"><i class="ph ph-barcode text-primary" style="font-size:1.1rem;vertical-align:middle;"></i></span>'
-                + '<span title="QR Code — ' + escHtml(row.PartNumber) + '" style="cursor:default;line-height:1;"><i class="ph ph-qr-code text-info" style="font-size:.95rem;vertical-align:middle;"></i></span>';
+            itemHtml += '<span title="Barcode — ' + escHtml(row.PartNumber) + '" style="cursor:default;line-height:1;"><i class="ph ph-barcode text-primary r2k-text-lg" style="vertical-align:middle"></i></span>'
+                + '<span title="QR Code — ' + escHtml(row.PartNumber) + '" style="cursor:default;line-height:1;"><i class="ph ph-qr-code text-info r2k-text-90" style="vertical-align:middle"></i></span>';
         }
         if (row.Description) {
             var descPlain = row.Description.replace(/<[^>]+>/g, '');
@@ -86,10 +86,10 @@ function _generateTimelineHtml(rows) {
 
         // In / Out / Price
         var inHtml = isIN
-            ? '<span class="fw-bold" style="color:#16a34a;">' + invSmartQty(qty) + '</span> <span style="font-size:var(--r2k-text-78);color:#6c757d;">' + escHtml(row.UnitName || 'PCS') + '</span>'
+            ? '<span class="fw-bold" style="color:#16a34a;">' + invSmartQty(qty) + '</span> <span class="r2k-text-78" style="color:#6c757d">' + escHtml(row.UnitName || 'PCS') + '</span>'
             : '<span class="text-muted">—</span>';
         var outHtml = !isIN
-            ? '<span class="fw-bold" style="color:#dc2626;">' + invSmartQty(qty) + '</span> <span style="font-size:var(--r2k-text-78);color:#6c757d;">' + escHtml(row.UnitName || 'PCS') + '</span>'
+            ? '<span class="fw-bold" style="color:#dc2626;">' + invSmartQty(qty) + '</span> <span class="r2k-text-78" style="color:#6c757d">' + escHtml(row.UnitName || 'PCS') + '</span>'
             : '<span class="text-muted">—</span>';
         var priceHtml = cost > 0
             ? '<span style="font-weight:600;">' + TlCurrency + ' ' + parseFloat(cost).toFixed(TlDecimals) + '</span>'
@@ -110,11 +110,11 @@ function _generateTimelineHtml(rows) {
         } else {
             sourceHtml = '<div style="font-weight:600;color:' + modMeta.color + ';">' + escHtml(modMeta.label) + '</div>';
         }
-        sourceHtml += '<div style="font-size:var(--r2k-text-sm);color:#6c757d;">' + escHtml(modMeta.label) + '</div>';
+        sourceHtml += '<div class="r2k-text-sm" style="color:#6c757d">' + escHtml(modMeta.label) + '</div>';
 
         // Category / Remarks / Date
         var catHtml = row.CategoryName
-            ? '<span class="badge text-bg-light border" style="font-size:var(--r2k-text-70);font-weight:500;">' + escHtml(row.CategoryName) + '</span>'
+            ? '<span class="badge text-bg-light border r2k-text-70" style="font-weight:500">' + escHtml(row.CategoryName) + '</span>'
             : '<span class="text-muted">—</span>';
         var remarks = row.Remarks || '';
         var remarksHtml = remarks
@@ -122,7 +122,7 @@ function _generateTimelineHtml(rows) {
             : '<span class="text-muted">—</span>';
         var byName  = (row.CreatedByName || '').trim();
         var dateHtml = '<div>' + effDate + '</div>'
-            + (byName ? '<div style="font-size:var(--r2k-text-70);color:#6c757d;">by ' + escHtml(byName) + '</div>' : '');
+            + (byName ? '<div class="r2k-text-70" style="color:#6c757d">by ' + escHtml(byName) + '</div>' : '');
 
         // Actions
         var actHtml = '<button class="btn btn-icon btn-sm tlEditAdjBtn"'
@@ -152,7 +152,7 @@ function tlLoadPage(pageNo) {
     var $wrap = $('#tlTableBody');
     $wrap.html('<tr><td colspan="9"><div class="d-flex flex-column align-items-center justify-content-center py-5 gap-2">'
         + '<div class="spinner-border text-primary" style="width:2rem;height:2rem;" role="status"></div>'
-        + '<span class="text-muted" style="font-size:var(--r2k-text-82);">Loading movements…</span>'
+        + '<span class="text-muted r2k-text-82">Loading movements…</span>'
         + '</div></td></tr>');
     $('#tlPagination').addClass('r2k-pag-hidden');
     ajaxLoading(0);
@@ -226,7 +226,7 @@ function _tlLoadItemsIntoBox() {
         function (products) {
             _tlItemsLoaded = true;
             if (!products || !products.length) {
-                $list.html('<div class="text-center py-3 text-muted" style="font-size:var(--r2k-text-md);">No items found</div>');
+                $list.html('<div class="text-center py-3 text-muted r2k-text-md">No items found</div>');
                 return;
             }
             $list.empty();
@@ -259,11 +259,11 @@ function _tlLoadItemsIntoBox() {
                             );
                         });
                     } else {
-                        $list.html('<div class="text-center py-3 text-muted" style="font-size:var(--r2k-text-md);">No items found</div>');
+                        $list.html('<div class="text-center py-3 text-muted r2k-text-md">No items found</div>');
                     }
                 },
                 error: function () {
-                    $list.html('<div class="text-center py-3 text-danger" style="font-size:var(--r2k-text-md);">Failed to load items</div>');
+                    $list.html('<div class="text-center py-3 text-danger r2k-text-md">Failed to load items</div>');
                 }
             });
         }

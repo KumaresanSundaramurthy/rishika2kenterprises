@@ -1,32 +1,6 @@
 (function () {
     'use strict';
 
-    var _sym = (genSettings && genSettings.CurrenySymbol) ? genSettings.CurrenySymbol : '₹';
-    var _dec = 2;
-
-    /**
-     * @param {number} n
-     * @returns {string}
-     */
-    function _fmt(n) {
-        return _sym + ' ' + parseFloat(n || 0).toFixed(_dec);
-    }
-
-    /**
-     * @param {number} n
-     * @returns {string}
-     */
-    function _fmtQty(n) {
-        return parseFloat(n || 0).toFixed(_dec);
-    }
-
-    /**
-     * @param {string} str
-     * @returns {string}
-     */
-    function _esc(str) {
-        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
 
     /**
      * @param {Array} rows
@@ -38,7 +12,7 @@
         var $footer = $('#bwsTblFooter');
 
         if (!rows || rows.length === 0) {
-            $tbody.html('<tr><td colspan="7"><div class="rpt-empty"><i class="ph ph-tag"></i><div class="rpt-empty-title">No brand sales found</div><div style="font-size:var(--r2k-text-82)">Try a different date range</div></div></td></tr>');
+            $tbody.html('<tr><td colspan="7"><div class="rpt-empty"><i class="ph ph-tag"></i><div class="rpt-empty-title">No brand sales found</div><div class="r2k-text-82">Try a different date range</div></div></td></tr>');
             $tfoot.addClass('d-none');
             $footer.addClass('d-none');
             _updateStats(0, 0, 0, 0);
@@ -102,7 +76,7 @@
         var to     = $('#bwsTo').val();
         var $tbody = $('#bwsTableBody');
 
-        $tbody.html('<tr><td colspan="7" class="rpt-loading-cell"><div class="rpt-loading"><span class="spinner-border spinner-border-sm me-2"></span>Loading…</div></td></tr>');
+        $tbody.html(_rptLoadingRow(7));
         $('#bwsTableFoot').addClass('d-none');
         $('#bwsTblFooter').addClass('d-none');
 
@@ -115,13 +89,13 @@
             data    : { orgId: parseInt(JwtData.Org.OrgUID, 10), from: from, to: to },
             success : function (res) {
                 if (!res || res.Error) {
-                    $tbody.html('<tr><td colspan="7" class="text-center p-4 text-danger">' + _esc((res && res.Message) ? res.Message : 'Failed to load data') + '</td></tr>');
+                    $tbody.html(_rptErrorRow(7, (res && res.Message) ? res.Message : null));
                     return;
                 }
                 _render(res.rows || []);
             },
             error   : function () {
-                $tbody.html('<tr><td colspan="7" class="text-center p-4 text-danger">Network error. Please try again.</td></tr>');
+                $tbody.html(_rptErrorRow(7, 'Network error. Please try again.'));
             }
         }).always(function () { ajaxLoading(1); });
     }
@@ -135,42 +109,7 @@
         var to      = $('#bwsTo').val()   || '';
         var type    = format === 'pdf' ? 'Pdf' : (format === 'print' ? 'Print' : (format === 'excel' ? 'Excel' : 'CSV'));
         var payload = { orgId: parseInt(JwtData.Org.OrgUID, 10), from: from, to: to, Type: type };
-
-        if (type === 'Print') {
-            $.ajax({
-                url         : global_services_url + 'api/reports/exportBrandWiseSales',
-                method      : 'POST',
-                contentType : 'application/json',
-                headers     : { Authorization: 'Bearer ' + JwtToken },
-                data        : JSON.stringify(payload),
-                dataType    : 'json',
-                success : function (resp) {
-                    if (!resp || resp.Error || !resp.HtmlData) { showToastNotification('Export failed. Please try again.', 'error'); return; }
-                    var win = window.open('', '_blank');
-                    win.document.open();
-                    win.document.write(resp.HtmlData);
-                    win.document.close();
-                },
-                error : function () { showToastNotification('Export failed. Please try again.', 'error'); }
-            });
-        } else {
-            var ext = type === 'Excel' ? 'xlsx' : (type === 'Pdf' ? 'pdf' : 'csv');
-            $.ajax({
-                url         : global_services_url + 'api/reports/exportBrandWiseSales',
-                method      : 'POST',
-                contentType : 'application/json',
-                headers     : { Authorization: 'Bearer ' + JwtToken },
-                data        : JSON.stringify(payload),
-                xhrFields   : { responseType: 'blob' },
-                success : function (blob) {
-                    var url = URL.createObjectURL(blob);
-                    var $a  = $('<a>').attr({ href: url, download: 'brand_wise_sales.' + ext }).appendTo('body');
-                    $a[0].click();
-                    setTimeout(function () { URL.revokeObjectURL(url); $a.remove(); }, 3000);
-                },
-                error : function () { showToastNotification('Export failed. Please try again.', 'error'); }
-            });
-        }
+        _rptExport(global_services_url + 'api/reports/exportBrandWiseSales', payload, 'brand_wise_sales');
     }
 
     /**
@@ -187,7 +126,7 @@
             defaultDate: $fromHidden.val() || _bwsInitFrom,
             onChange: function (sel, str) {
                 $fromHidden.val(str);
-                $fromDisplay.val(str ? new Date(str + 'T00:00:00').toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '');
+                $fromDisplay.val(_fmtDate(str));
             }
         });
 
@@ -196,16 +135,12 @@
             defaultDate: $toHidden.val() || _bwsInitTo,
             onChange: function (sel, str) {
                 $toHidden.val(str);
-                $toDisplay.val(str ? new Date(str + 'T00:00:00').toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '');
+                $toDisplay.val(_fmtDate(str));
             }
         });
 
-        if ($fromHidden.val()) {
-            $fromDisplay.val(new Date($fromHidden.val() + 'T00:00:00').toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }));
-        }
-        if ($toHidden.val()) {
-            $toDisplay.val(new Date($toHidden.val() + 'T00:00:00').toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }));
-        }
+        if ($fromHidden.val()) { $fromDisplay.val(_fmtDate($fromHidden.val())); }
+        if ($toHidden.val())   { $toDisplay.val(_fmtDate($toHidden.val())); }
     }
 
     /**

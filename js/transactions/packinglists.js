@@ -3,13 +3,6 @@
 
 var _plReqSeq = 0;
 
-/**
- * @param {*} s
- * @returns {string}
- */
-function _plEsc(s) {
-    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
 
 
 /**
@@ -35,40 +28,40 @@ function _buildPlHtml(rows, offset) {
         var moduleUID   = parseInt(r.ModuleUID || 0, 10);
         var srcLabel    = moduleUID === 103 ? 'Invoice' : (moduleUID === 112 ? 'DC' : 'Txn');
         var srcBadge    = moduleUID === 103 ? 'text-bg-primary' : 'text-bg-secondary';
-        var uniqueNum   = _plEsc(r.UniqueNumber    || '—');
-        var transNum    = _plEsc(r.TransNumber     || r.UniqueNumber || '—');
-        var partyName   = _plEsc(r.PartyName       || '—');
+        var uniqueNum   = _esc(r.UniqueNumber    || '—');
+        var transNum    = _esc(r.TransNumber     || r.UniqueNumber || '—');
+        var partyName   = _esc(r.PartyName       || '—');
         var plDate      = r.TransDate ? formatDateDisplay(r.TransDate) : '—';
-        var transporter = _plEsc(r.TransporterName || '—');
-        var vehicle     = _plEsc(r.VehicleNumber   || '—');
+        var transporter = _esc(r.TransporterName || '—');
+        var vehicle     = _esc(r.VehicleNumber   || '—');
 
-        var updatedBy   = _plEsc(r.UpdatedBy || '');
+        var updatedBy   = _esc(r.UpdatedBy || '');
 
         html += '<tr>';
 
         /* Serial */
-        html += '<td class="text-center text-muted" style="font-size:var(--r2k-text-78);">' + serial + '</td>';
+        html += '<td class="text-center text-muted r2k-text-78">' + serial + '</td>';
 
         /* PL Number */
         html += '<td><a href="/packing-list/' + transUID + '" class="trans-doc-number fw-semibold">' + uniqueNum + '</a>' +
-            (r.TransDate ? '<div class="text-muted" style="font-size:var(--r2k-text-sm);">' + plDate + '</div>' : '') +
+            (r.TransDate ? '<div class="text-muted r2k-text-sm">' + plDate + '</div>' : '') +
             '</td>';
 
         /* Source Document */
-        html += '<td><span class="badge ' + srcBadge + '" style="font-size:var(--r2k-text-xs);">' + srcLabel + '</span>' +
-            ' <span style="font-size:var(--r2k-text-82);">' + transNum + '</span></td>';
+        html += '<td><span class="badge ' + srcBadge + ' r2k-text-xs">' + srcLabel + '</span>' +
+            ' <span class="r2k-text-82">' + transNum + '</span></td>';
 
         /* Party */
-        html += '<td style="font-size:var(--r2k-text-85);">' + partyName + '</td>';
+        html += '<td class="r2k-text-85">' + partyName + '</td>';
 
         /* PL Date */
-        html += '<td style="font-size:var(--r2k-text-82);white-space:nowrap;">' + plDate + '</td>';
+        html += '<td class="r2k-text-82" style="white-space:nowrap">' + plDate + '</td>';
 
         /* Transporter */
-        html += '<td style="font-size:var(--r2k-text-82);">' + transporter + '</td>';
+        html += '<td class="r2k-text-82">' + transporter + '</td>';
 
         /* Vehicle */
-        html += '<td style="font-size:var(--r2k-text-82);">' + vehicle + '</td>';
+        html += '<td class="r2k-text-82">' + vehicle + '</td>';
 
         /* Actions */
         html += '<td class="text-center"><div class="d-flex gap-1 justify-content-center">' +

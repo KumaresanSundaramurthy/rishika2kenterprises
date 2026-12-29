@@ -123,10 +123,7 @@ $this->load->view('common/transactions/header'); ?>
                         </div>
 
                         <!-- Table -->
-                        <style>
-                            #quotTable.quot-draft-mode .quot-col-status,
-                            #quotTable.quot-draft-mode .quot-col-valid-until { display: none; }
-                        </style>
+
                         <div class="table-responsive">
                             <table class="table trans-table MainviewTable mb-0<?= $initTab === 'Draft' ? ' quot-draft-mode' : ''; ?>" id="quotTable">
                                 <thead class="r2k-thead">

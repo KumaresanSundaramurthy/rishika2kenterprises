@@ -34,34 +34,6 @@
         return s.replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '') || '0';
     }
 
-    /**
-     * @param {string} raw
-     * @returns {string}
-     */
-    function _fmtDate(raw) {
-        if (!raw) return '—';
-        var d = new Date(raw);
-        if (isNaN(d)) return raw;
-        var fmt    = (typeof _transListDateFormat !== 'undefined') ? _transListDateFormat : 'd M Y';
-        var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-        var day    = d.getDate(), mon = months[d.getMonth()], yr = d.getFullYear();
-        var mm     = String(d.getMonth() + 1).padStart(2, '0'), dd = String(day).padStart(2, '0');
-        if (fmt === 'd M Y' || fmt === 'j M Y') return day + ' ' + mon + ' ' + yr;
-        if (fmt === 'd/m/Y') return dd + '/' + mm + '/' + yr;
-        if (fmt === 'm/d/Y') return mm + '/' + dd + '/' + yr;
-        if (fmt === 'Y-m-d') return yr + '-' + mm + '-' + dd;
-        return day + ' ' + mon + ' ' + yr;
-    }
-
-    /**
-     * jQuery-safe HTML escape.
-     * @param {string} val
-     * @returns {string}
-     */
-    function _esc(val) {
-        return $('<span>').text(val == null ? '' : String(val)).html();
-    }
-
     // ── Row generator ─────────────────────────────────────────────────────────
 
     /**
@@ -172,7 +144,7 @@
         $('#pplTableBody').html(
             '<tr><td colspan="10" class="text-center py-4">'
             + '<span class="spinner-border spinner-border-sm text-primary me-2"></span>'
-            + '<span class="text-muted" style="font-size:var(--r2k-text-85);">Loading...</span>'
+            + '<span class="text-muted r2k-text-85">Loading...</span>'
             + '</td></tr>'
         );
         $('#pplPagination').empty().addClass('r2k-pag-hidden');

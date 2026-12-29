@@ -7,6 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+    <link rel="stylesheet" href="/assets/css/global-scrollbar.css?v=<?php echo file_exists(FCPATH . 'assets/css/global-scrollbar.css') ? filemtime(FCPATH . 'assets/css/global-scrollbar.css') : time(); ?>" />
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 body{font-family:'Public Sans',sans-serif;background:#f0f4f8;display:flex;align-items:center;justify-content:center;min-height:100vh;}
@@ -16,9 +20,8 @@ body{font-family:'Public Sans',sans-serif;background:#f0f4f8;display:flex;align-
 .msg{font-size:14px;color:#64748b;line-height:1.6;}
 .brand{margin-top:28px;padding-top:18px;border-top:1px solid #f1f5f9;font-size:11px;color:#94a3b8;letter-spacing:.5px;}
 .brand span{font-weight:700;color:#f59e0b;}
-</style>
 
-    <link rel="stylesheet" href="/assets/css/global-scrollbar.css?v=<?php echo file_exists(FCPATH . 'assets/css/global-scrollbar.css') ? filemtime(FCPATH . 'assets/css/global-scrollbar.css') : time(); ?>" />
+</style>
 </head>
 <body>
 <div class="box">

@@ -132,7 +132,7 @@
                             <a href="<?= site_url('subscription/dashboard') ?>" class="spl-hero-back">
                                 <i class="ph ph-caret-left"></i> My Subscription
                             </a>
-                            <span class="spl-hero-sep"><i class="ph ph-caret-right" style="font-size:var(--r2k-text-70);"></i></span>
+                            <span class="spl-hero-sep"><i class="ph ph-caret-right r2k-text-70"></i></span>
                             <span class="spl-hero-crumb">Plans</span>
                         </div>
                         <!-- Main content row -->
@@ -140,7 +140,7 @@
                             <div class="spl-hero-left">
                                 <!-- Tier-colored plan icon -->
                                 <div class="spl-hero-icon" style="background:linear-gradient(135deg,<?php echo $_heroTc['g1']; ?>,<?php echo $_heroTc['g2']; ?>);box-shadow:0 4px 14px <?php echo $_heroTc['shadow']; ?>;">
-                                    <i class="ph ph-crown" style="font-size:1.4rem;"></i>
+                                    <i class="ph ph-crown r2k-text-kpi-val"></i>
                                 </div>
                                 <div>
                                     <div class="spl-hero-plan">
@@ -401,9 +401,9 @@
                                             <?php echo htmlspecialchars($_col->PlanName ?? $base); ?>
                                         </span>
                                         <?php if ($_isCurrentCol): ?>
-                                        <br><small style="font-weight:700;font-size:var(--r2k-text-65);color:#696cff;margin-top:.25rem;display:block;">&#10003; Current</small>
+                                        <br><small class="r2k-text-65" style="font-weight:700;color:#696cff;margin-top:.25rem;display:block">&#10003; Current</small>
                                         <?php elseif ($_isTierCol): ?>
-                                        <br><small style="font-weight:700;font-size:var(--r2k-text-65);color:#7c3aed;margin-top:.25rem;display:block;">Your Tier</small>
+                                        <br><small class="r2k-text-65" style="font-weight:700;color:#7c3aed;margin-top:.25rem;display:block">Your Tier</small>
                                         <?php endif; ?>
                                     </th>
                                     <?php endforeach; ?>
@@ -593,7 +593,7 @@
             <!-- Header -->
             <div class="modal-header border-0 pb-0" id="pcm-header" style="background:var(--bs-card-bg);padding:1.25rem 1.5rem .75rem;transition:box-shadow .2s;">
                 <div class="d-flex align-items-center gap-2 flex-grow-1">
-                    <div id="pcm-change-badge" class="badge rounded-pill" style="font-size:var(--r2k-text-70);padding:.3rem .7rem;">Upgrade</div>
+                    <div id="pcm-change-badge" class="badge rounded-pill r2k-text-70" style="padding:.3rem .7rem">Upgrade</div>
                     <h5 class="modal-title mb-0 fw-bold" id="pcmTitle">Change Plan</h5>
                 </div>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -601,9 +601,9 @@
 
             <!-- Plan flow strip -->
             <div class="px-4 pb-0 pt-2" style="background:var(--bs-card-bg);">
-                <div class="d-flex align-items-center gap-2 mb-3" style="font-size:var(--r2k-text-85);">
+                <div class="d-flex align-items-center gap-2 mb-3 r2k-text-85">
                     <span class="fw-semibold" id="pcm-from-name" style="color:var(--bs-secondary-color);">—</span>
-                    <i class="ph ph-arrow-right" style="color:#696cff;font-size:1.1rem;"></i>
+                    <i class="ph ph-arrow-right r2k-text-lg" style="color:#696cff"></i>
                     <span class="fw-bold" id="pcm-to-name" style="color:var(--bs-heading-color);">—</span>
                 </div>
                 <hr class="mt-0 mb-0">
@@ -691,7 +691,7 @@
                     </div>
                     <hr class="my-2">
                     <!-- GST breakdown -->
-                    <div class="d-flex flex-column gap-1" style="font-size:.83rem;">
+                    <div class="d-flex flex-column gap-1 r2k-text-82">
                         <div class="d-flex justify-content-between">
                             <span class="text-muted">Base Amount</span>
                             <span id="pcm-d-base">—</span>
@@ -702,7 +702,7 @@
                         </div>
                         <div class="d-flex justify-content-between fw-bold border-top pt-1 mt-1">
                             <span>Total Payable</span>
-                            <span id="pcm-d-total" style="color:#696cff;font-size:1rem;">—</span>
+                            <span class="r2k-text-md" id="pcm-d-total" style="color:#696cff">—</span>
                         </div>
                     </div>
                 </div>
@@ -916,7 +916,7 @@ function pcmBuildOptions(d) {
                                 '<div class="d-flex align-items-start gap-2">' +
                                     '<input type="radio" name="pcm-sub-opt" id="pcm-sub-radio-DA" value="DA" class="mt-1 flex-shrink-0">' +
                                     '<label for="pcm-sub-radio-DA" style="cursor:pointer;">' +
-                                        '<div class="fw-semibold small">Pay ₹' + d.OptionDA.TotalAmount.toFixed(2) + ' · Get ' + d.OptionDA.TotalDays + ' days <span class="badge" style="background:#dcfce7;color:#15803d;font-size:var(--r2k-text-65);">+' + d.OptionDA.BonusDays + ' bonus days</span></div>' +
+                                        '<div class="fw-semibold small">Pay ₹' + d.OptionDA.TotalAmount.toFixed(2) + ' · Get ' + d.OptionDA.TotalDays + ' days <span class="badge r2k-text-65" style="background:#dcfce7;color:#15803d">+' + d.OptionDA.BonusDays + ' bonus days</span></div>' +
                                         '<div class="small text-muted">Pay full plan price. Credit converted to ' + d.OptionDA.BonusDays + ' extra days. Ends ' + pcmFmtDate(d.OptionDA.EndDate) + '.</div>' +
                                     '</label>' +
                                 '</div>' +
@@ -925,7 +925,7 @@ function pcmBuildOptions(d) {
                                 '<div class="d-flex align-items-start gap-2">' +
                                     '<input type="radio" name="pcm-sub-opt" id="pcm-sub-radio-DB" value="DB" class="mt-1 flex-shrink-0">' +
                                     '<label for="pcm-sub-radio-DB" style="cursor:pointer;">' +
-                                        '<div class="fw-semibold small">Pay ₹' + d.OptionDB.TotalAmount.toFixed(2) + ' · Standard 30 days <span class="badge" style="background:#dbeafe;color:#1d4ed8;font-size:var(--r2k-text-65);">Recommended</span></div>' +
+                                        '<div class="fw-semibold small">Pay ₹' + d.OptionDB.TotalAmount.toFixed(2) + ' · Standard 30 days <span class="badge r2k-text-65" style="background:#dbeafe;color:#1d4ed8">Recommended</span></div>' +
                                         '<div class="small text-muted">Credit deducted from plan price. Pay less, get standard period. Ends ' + pcmFmtDate(d.OptionDB.EndDate) + '.</div>' +
                                     '</label>' +
                                 '</div>' +

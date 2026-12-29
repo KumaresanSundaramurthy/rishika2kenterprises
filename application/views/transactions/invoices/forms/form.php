@@ -62,15 +62,15 @@ if ($isEdit) {
                             <div class="d-flex align-items-center gap-3" id="transHeaderInfo">
                                 <?php $this->load->view('transactions/partials/form_back_button'); ?>
                                 <div class="trans-doc-icon bg-primary bg-opacity-10">
-                                    <i class="ph ph-receipt text-primary" style="font-size:1.1rem;"></i>
+                                    <i class="ph ph-receipt text-primary r2k-text-lg"></i>
                                 </div>
                                 <div>
                                     <div class="d-flex align-items-center flex-wrap gap-2">
                                         <?php if (!$isEdit): ?>
-                                            <span class="fw-bold" style="font-size:.92rem;">Create Invoice</span>
+                                            <span class="fw-bold r2k-text-90">Create Invoice</span>
                                             <?php $this->load->view('transactions/partials/form_prefix_add'); ?>
                                         <?php else: ?>
-                                            <span class="fw-bold" style="font-size:.92rem;"><?php echo $isDraftEdit ? '' : 'Edit'; ?> Invoice</span>
+                                            <span class="fw-bold r2k-text-90"><?php echo $isDraftEdit ? '' : 'Edit'; ?> Invoice</span>
                                             <?php if (!$isDraftEdit && !empty($InvData->UniqueNumber)): ?>
                                                 <span class="trans-form-doc-number"><?php echo htmlspecialchars($InvData->UniqueNumber); ?></span>
                                                 <span class="badge bg-label-<?php echo $hStatusClr; ?>" style="font-size:var(--r2k-text-70);"><?php echo $hStatus; ?></span>
@@ -86,25 +86,25 @@ if ($isEdit) {
                                     <?php if ($isEdit && !$isDraftEdit): ?>
                                     <div class="d-flex align-items-center gap-3 mt-1">
                                         <div class="d-flex align-items-center gap-1">
-                                            <span style="font-size:var(--r2k-text-70);color:#8592a3;">Invoice Amount</span>
-                                            <span style="font-size:var(--r2k-text-82);font-weight:600;"><?php echo $hCurrency . ' ' . smartDecimal($hNetAmt, $hDecimals, true); ?></span>
+                                            <span class="r2k-text-70" style="color:#8592a3">Invoice Amount</span>
+                                            <span class="r2k-text-82" style="font-weight:600"><?php echo $hCurrency . ' ' . smartDecimal($hNetAmt, $hDecimals, true); ?></span>
                                         </div>
                                         <?php if ($hPaidAmt > 0): ?>
                                         <div class="d-flex align-items-center gap-1">
-                                            <span style="font-size:var(--r2k-text-70);color:#8592a3;">Paid</span>
-                                            <span style="font-size:var(--r2k-text-82);font-weight:600;color:#28a745;"><?php echo $hCurrency . ' ' . smartDecimal($hPaidAmt, $hDecimals, true); ?></span>
+                                            <span class="r2k-text-70" style="color:#8592a3">Paid</span>
+                                            <span class="r2k-text-82" style="font-weight:600;color:#28a745"><?php echo $hCurrency . ' ' . smartDecimal($hPaidAmt, $hDecimals, true); ?></span>
                                         </div>
                                         <?php endif; ?>
                                         <?php if ($hBalAmt > 0.009): ?>
                                         <div class="d-flex align-items-center gap-1">
-                                            <span style="font-size:var(--r2k-text-70);color:#8592a3;">Balance</span>
-                                            <span style="font-size:var(--r2k-text-82);font-weight:600;color:#dc3545;"><?php echo $hCurrency . ' ' . smartDecimal($hBalAmt, $hDecimals, true); ?></span>
+                                            <span class="r2k-text-70" style="color:#8592a3">Balance</span>
+                                            <span class="r2k-text-82" style="font-weight:600;color:#dc3545"><?php echo $hCurrency . ' ' . smartDecimal($hBalAmt, $hDecimals, true); ?></span>
                                         </div>
                                         <?php endif; ?>
                                         <?php if (!empty($InvData->TransDate)): ?>
                                         <div class="d-flex align-items-center gap-1">
-                                            <span style="font-size:var(--r2k-text-70);color:#8592a3;">Date</span>
-                                            <span style="font-size:var(--r2k-text-78);color:#566a7f;"><?php echo htmlspecialchars(format_datedisplay($InvData->TransDate)); ?></span>
+                                            <span class="r2k-text-70" style="color:#8592a3">Date</span>
+                                            <span class="r2k-text-78" style="color:#566a7f"><?php echo htmlspecialchars(format_datedisplay($InvData->TransDate)); ?></span>
                                         </div>
                                         <?php endif; ?>
                                     </div>
@@ -155,7 +155,7 @@ if ($isEdit) {
                                     <?php else: ?>
                                         <div class="d-flex align-items-center justify-content-between mb-2">
                                             <label for="customerSearch" class="trans-field-label mb-0">Customer <span class="text-danger">*</span></label>
-                                            <button type="button" id="addTransCustomer" class="trans-add-btn btn btn-outline-primary btn-sm" style="font-size:var(--r2k-text-sm);white-space:nowrap;" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Create Customer'; ?>">
+                                            <button type="button" id="addTransCustomer" class="trans-add-btn btn btn-outline-primary btn-sm r2k-text-sm" style="white-space:nowrap" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Create Customer'; ?>">
                                                 <i class="ph ph-plus-circle me-1"></i><?php echo 'Add Customer'; ?>
                                             </button>
                                         </div>

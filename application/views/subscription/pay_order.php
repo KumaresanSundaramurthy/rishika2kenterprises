@@ -44,15 +44,15 @@
                                             <i class="ph ph-receipt fs-4" style="color:#696cff;"></i>
                                         </div>
                                         <div>
-                                            <div class="fw-bold" style="font-size:1rem;"><?= htmlspecialchars($order->PlanName ?? 'Plan') ?></div>
-                                            <div class="text-muted" style="font-size:var(--r2k-text-md);">
+                                            <div class="fw-bold r2k-text-md"><?= htmlspecialchars($order->PlanName ?? 'Plan') ?></div>
+                                            <div class="text-muted r2k-text-md">
                                                 <?= htmlspecialchars($order->BillingCycle ?? '') ?>
                                                 &nbsp;<span class="sdb-type-pill <?= $tClass ?>"><?= htmlspecialchars($order->RenewalType ?? '') ?></span>
                                             </div>
                                         </div>
                                     </div>
 
-                                    <div class="d-flex flex-column gap-2 mb-4" style="font-size:.87rem;">
+                                    <div class="d-flex flex-column gap-2 mb-4 r2k-text-88">
                                         <div class="d-flex justify-content-between">
                                             <span class="text-muted">Taxable Amount</span>
                                             <span class="font-monospace"><?= $_cur ?><?= number_format($_taxable, 2) ?></span>
@@ -62,22 +62,22 @@
                                             <span class="font-monospace"><?= $_cur ?><?= number_format($_tax, 2) ?></span>
                                         </div>
                                         <hr class="my-1">
-                                        <div class="d-flex justify-content-between fw-bold" style="font-size:1rem;">
+                                        <div class="d-flex justify-content-between fw-bold r2k-text-md">
                                             <span>Total</span>
                                             <span class="font-monospace"><?= $_cur ?><?= number_format($_net, 2) ?></span>
                                         </div>
-                                        <div class="d-flex justify-content-between" style="font-size:var(--r2k-text-md);">
+                                        <div class="d-flex justify-content-between r2k-text-md">
                                             <span class="text-muted">Due Date</span>
                                             <span><?= $_due->formatted ?? '—' ?></span>
                                         </div>
                                     </div>
 
-                                    <button class="btn btn-primary w-100" id="btnPayNow" style="font-size:var(--r2k-text-90);padding:.65rem;">
+                                    <button class="btn btn-primary w-100 r2k-text-90" id="btnPayNow" style="padding:.65rem">
                                         <span id="payBtnText"><i class="ph ph-credit-card me-1"></i>Pay <?= $_cur ?><?= number_format($_net, 2) ?> with Razorpay</span>
                                         <span class="spinner-border spinner-border-sm d-none ms-1" id="paySpinner"></span>
                                     </button>
 
-                                    <p class="text-center text-muted mt-3" style="font-size:var(--r2k-text-75);">
+                                    <p class="text-center text-muted mt-3 r2k-text-75">
                                         <i class="ph ph-lock me-1"></i>Secured by Razorpay &mdash; your payment details are never stored here.
                                     </p>
 

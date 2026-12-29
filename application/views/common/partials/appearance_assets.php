@@ -22,13 +22,5 @@
     $_hg = max(0, $_g - 22);
     $_hb = max(0, $_b - 22);
 ?>
-    <style id="r2k-custom-accent-style">
-    html[data-app-theme] {
-        --t-primary: <?php echo htmlspecialchars(strtolower($_appAccent), ENT_QUOTES, 'UTF-8'); ?>;
-        --t-primary-hover: rgb(<?php echo $_hr; ?>, <?php echo $_hg; ?>, <?php echo $_hb; ?>);
-        --t-primary-soft: rgba(<?php echo $_r; ?>, <?php echo $_g; ?>, <?php echo $_b; ?>, 0.14);
-        --t-primary-rgb: <?php echo $_r; ?>, <?php echo $_g; ?>, <?php echo $_b; ?>;
-        --t-btn-ink: <?php echo $_btnInk; ?>;
-    }
-    </style>
+
 <?php endif; ?>

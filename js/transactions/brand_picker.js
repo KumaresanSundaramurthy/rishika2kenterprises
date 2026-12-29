@@ -123,14 +123,6 @@ var BrandPicker = (function ($) {
         });
     }
 
-    /**
-     * @param {string} str
-     * @returns {string}
-     */
-    function _esc(str) {
-        return $('<div>').text(str || '').html();
-    }
-
     // ── Event wiring ─────────────────────────────────────────────────────────
 
     $(document).ready(function () {

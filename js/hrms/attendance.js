@@ -47,13 +47,13 @@
         opts += '<option value="' + so + '"' + (so === status ? ' selected' : '') + '>' + (statusLabels[so] || so) + '</option>';
       });
       html += '<tr data-emp-uid="' + empUID + '" data-att-uid="' + uid + '">';
-      html += '<td class="text-muted" style="font-size:var(--r2k-text-md);">' + sno + '</td>';
+      html += '<td class="text-muted r2k-text-md">' + sno + '</td>';
       html += '<td><div class="d-flex align-items-center gap-2">';
-      html += '<div class="avatar avatar-sm flex-shrink-0"><span class="avatar-initial rounded-circle" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-size:var(--r2k-text-75);">' + initial + '</span></div>';
-      html += '<div><div class="fw-semibold" style="font-size:.875rem;">' + _esc(row.EmployeeName || '') + '</div>';
-      html += '<div class="text-muted" style="font-size:var(--r2k-text-75);">' + _esc(row.EmployeeCode || '') + '</div></div>';
+      html += '<div class="avatar avatar-sm flex-shrink-0"><span class="avatar-initial rounded-circle r2k-text-75" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff">' + initial + '</span></div>';
+      html += '<div><div class="fw-semibold r2k-text-88">' + _esc(row.EmployeeName || '') + '</div>';
+      html += '<div class="text-muted r2k-text-75">' + _esc(row.EmployeeCode || '') + '</div></div>';
       html += '</div></td>';
-      html += '<td class="text-muted" style="font-size:.83rem;">' + _esc(row.DepartmentName || '—') + '</td>';
+      html += '<td class="text-muted r2k-text-82">' + _esc(row.DepartmentName || '—') + '</td>';
       html += '<td><select class="form-select form-select-sm att-status-select" data-emp-uid="' + empUID + '" style="width:110px;">' + opts + '</select></td>';
       html += '<td><input type="time" class="form-control form-control-sm att-checkin" data-emp-uid="' + empUID + '" value="' + checkIn + '" style="width:100px;"></td>';
       html += '<td><input type="time" class="form-control form-control-sm att-checkout" data-emp-uid="' + empUID + '" value="' + checkOut + '" style="width:100px;"></td>';
@@ -61,29 +61,6 @@
       html += '<td><input type="text" class="form-control form-control-sm att-remarks" data-emp-uid="' + empUID + '" value="' + _esc(row.Remarks || '') + '" placeholder="Remarks" style="width:140px;"></td>';
       html += '</tr>';
     });
-    return html;
-  }
-
-  /**
-   * @param {number} total
-   * @param {number} page
-   * @param {number} limit
-   * @returns {string}
-   */
-  function _buildPagination(total, page, limit) {
-    var totalPages = Math.ceil(total / limit);
-    if (totalPages <= 1) return '';
-    var html = '<div class="col-auto text-muted small">Showing ' + ((page - 1) * limit + 1) + '–' + Math.min(page * limit, total) + ' of ' + total + '</div>';
-    html += '<nav class="col-auto"><ul class="pagination pagination-sm mb-0 gap-1">';
-    html += '<li class="page-item' + (page <= 1 ? ' disabled' : '') + '"><a class="page-link" href="#" data-page="' + (page - 1) + '">&laquo;</a></li>';
-    var start = Math.max(1, page - 2);
-    var end   = Math.min(totalPages, start + 4);
-    start     = Math.max(1, end - 4);
-    for (var i = start; i <= end; i++) {
-      html += '<li class="page-item' + (i === page ? ' active' : '') + '"><a class="page-link" href="#" data-page="' + i + '">' + i + '</a></li>';
-    }
-    html += '<li class="page-item' + (page >= totalPages ? ' disabled' : '') + '"><a class="page-link" href="#" data-page="' + (page + 1) + '">&raquo;</a></li>';
-    html += '</ul></nav>';
     return html;
   }
 

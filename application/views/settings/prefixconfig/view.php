@@ -14,11 +14,11 @@
                 <!-- Filter row -->
                 <div class="apex-filter-row">
                     <div class="d-flex align-items-center gap-2 flex-wrap">
-                        <span class="badge bg-label-secondary d-inline-flex align-items-center gap-1" style="font-size:var(--r2k-text-78);font-weight:500;">
+                        <span class="badge bg-label-secondary d-inline-flex align-items-center gap-1 r2k-text-78" style="font-weight:500">
                             <i class="ph ph-info"></i>
                             Prefixes define how your transaction numbers are formatted
                         </span>
-                        <span class="badge bg-label-primary d-inline-flex align-items-center gap-1" style="font-size:var(--r2k-text-78);font-weight:500;" id="pcModuleCountBadge">
+                        <span class="badge bg-label-primary d-inline-flex align-items-center gap-1 r2k-text-78" style="font-weight:500" id="pcModuleCountBadge">
                             — modules support prefix numbering
                         </span>
                     </div>
@@ -291,7 +291,7 @@ window.addEventListener('load', function () {
                   + '</div>';
 
             if (def.alwaysOn) {
-                html += '<span class="badge bg-label-secondary ms-auto" style="font-size:var(--r2k-text-xs);">required</span>';
+                html += '<span class="badge bg-label-secondary ms-auto r2k-text-xs">required</span>';
             } else {
                 html += '<div class="form-check form-switch mb-0 ms-auto">'
                       + '<input class="form-check-input pc-comp-toggle" type="checkbox" data-key="' + key + '"'
@@ -396,7 +396,7 @@ window.addEventListener('load', function () {
                 if (sep === '') {
                     html += '<span class="pc-sep-join">+</span>';
                 } else {
-                    html += '<span class="fw-bold text-muted mx-1" style="font-size:1.1rem">' + escHtml(sep) + '</span>';
+                    html += '<span class="fw-bold text-muted mx-1 r2k-text-lg">' + escHtml(sep) + '</span>';
                 }
             }
         });
@@ -538,10 +538,10 @@ window.addEventListener('load', function () {
             html += '<tr>'
                   + '<td class="text-center align-middle" style="width:50px">' + (i + 1) + '</td>'
                   + '<td class="align-middle">'
-                  + (row.ModuleName ? '<span class="badge bg-label-primary" style="font-size:var(--r2k-text-75);">' + modName + '</span>' : '<span class="text-muted small">—</span>')
+                  + (row.ModuleName ? '<span class="badge bg-label-primary r2k-text-75">' + modName + '</span>' : '<span class="text-muted small">—</span>')
                   + '</td>'
-                  + '<td class="align-middle"><code class="fw-bold text-primary" style="font-size:var(--r2k-text-90);">' + preview + '</code>'
-                  + (isDefault ? '<span class="badge bg-success ms-1" style="font-size:var(--r2k-text-65);">Default</span>' : '')
+                  + '<td class="align-middle"><code class="fw-bold text-primary r2k-text-90">' + preview + '</code>'
+                  + (isDefault ? '<span class="badge bg-success ms-1 r2k-text-65">Default</span>' : '')
                   + '</td>'
                   + '<td class="align-middle fw-semibold">' + escHtml(row.Name || '') + '</td>'
                   + '<td class="align-middle" style="white-space:normal;max-width:240px;">' + cfgBadges + '</td>'

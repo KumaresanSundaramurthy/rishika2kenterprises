@@ -1064,15 +1064,15 @@ function _buildCnRows(rows, offset) {
         var esc = function (v) { return $('<span>').text(v).html(); };
 
         var cnCell = '<span class="fw-semibold trans-doc-number">' + esc(r.CreditNoteNumber || '—') + '</span>';
-        if (createdFmt !== '—') cnCell += '<div class="text-muted mt-1" style="font-size:var(--r2k-text-sm);">' + createdFmt + '</div>';
-        if (r.CreatorName)      cnCell += '<div style="font-size:var(--r2k-text-xs);color:#b0b7c3;">by ' + esc(r.CreatorName) + '</div>';
+        if (createdFmt !== '—') cnCell += '<div class="text-muted mt-1 r2k-text-sm">' + createdFmt + '</div>';
+        if (r.CreatorName)      cnCell += '<div class="r2k-text-xs" style="color:#b0b7c3">by ' + esc(r.CreatorName) + '</div>';
 
         var custCell = custName
             ? '<div class="d-flex align-items-center gap-2">'
-                + '<div class="trans-party-avatar" style="background:#696cff22;color:#696cff;font-size:var(--r2k-text-75);">' + initials + '</div>'
+                + '<div class="trans-party-avatar r2k-text-75" style="background:#696cff22;color:#696cff">' + initials + '</div>'
                 + '<div><div class="trans-party-name fw-semibold">' + esc(custName) + '</div>'
-                + (r.CustomerArea ? '<div style="font-size:var(--r2k-text-70);color:#888;margin-top:1px;"><i class="ph ph-map-trifold" style="font-size:var(--r2k-text-sm);"></i> ' + esc(r.CustomerArea) + '</div>' : '')
-                + (r.MobileNo    ? '<div style="font-size:var(--r2k-text-sm);color:#888;">' + esc(r.MobileNo) + '</div>' : '')
+                + (r.CustomerArea ? '<div class="r2k-text-70" style="color:#888;margin-top:1px"><i class="ph ph-map-trifold r2k-text-sm"></i> ' + esc(r.CustomerArea) + '</div>' : '')
+                + (r.MobileNo    ? '<div class="r2k-text-sm" style="color:#888">' + esc(r.MobileNo) + '</div>' : '')
                 + '</div></div>'
             : '<span class="text-muted">—</span>';
 
@@ -1083,19 +1083,19 @@ function _buildCnRows(rows, offset) {
                 + (r.SourceTransToken ? ' data-token="' + esc(r.SourceTransToken) + '"' : '')
                 + '>' + esc(r.SourceTransNumber) + '</a>'
             : '<span class="text-muted">' + esc(r.SourceTransNumber || '—') + '</span>';
-        if (srcDate !== '—') srcCell += '<div class="text-muted mt-1" style="font-size:var(--r2k-text-sm);">' + srcDate + '</div>';
+        if (srcDate !== '—') srcCell += '<div class="text-muted mt-1 r2k-text-sm">' + srcDate + '</div>';
 
         var createdCell = createdFmt !== '—'
-            ? '<div style="font-size:var(--r2k-text-md);">' + createdFmt + '</div>'
-                + (within24h && agoText ? '<div style="font-size:var(--r2k-text-xs);color:#0d6efd;font-weight:500;">' + agoText + '</div>' : '')
-                + (r.CreatorName ? '<div class="text-muted" style="font-size:var(--r2k-text-70);">by ' + esc(r.CreatorName) + '</div>' : '')
+            ? '<div class="r2k-text-md">' + createdFmt + '</div>'
+                + (within24h && agoText ? '<div class="r2k-text-xs" style="color:#0d6efd;font-weight:500">' + agoText + '</div>' : '')
+                + (r.CreatorName ? '<div class="text-muted r2k-text-70">by ' + esc(r.CreatorName) + '</div>' : '')
             : '<span class="text-muted">—</span>';
 
         var actCell = '';
         if (isPending) {
             actCell = '<div class="dropdown">'
                 + '<button class="trans-actions-btn" type="button" data-bs-toggle="dropdown"><i class="ph ph-dots-three-vertical fs-5"></i></button>'
-                + '<ul class="dropdown-menu dropdown-menu-end shadow-sm r2k-action-menu" style="font-size:var(--r2k-text-82);min-width:160px;">'
+                + '<ul class="dropdown-menu dropdown-menu-end shadow-sm r2k-action-menu r2k-text-82" style="min-width:160px">'
                 + '<li><a class="dropdown-item cn-cancel-btn" href="javascript:void(0)" data-uid="' + parseInt(r.CreditNoteUID) + '" data-number="' + esc(r.CreditNoteNumber || '—') + '" data-amount="' + esc(amt) + '"><i class="ph ph-x-circle me-2 text-warning"></i>Cancel</a></li>'
                 + '<li><a class="dropdown-item cn-delete-btn" href="javascript:void(0)" data-uid="' + parseInt(r.CreditNoteUID) + '" data-number="' + esc(r.CreditNoteNumber || '—') + '" data-amount="' + esc(amt) + '"><i class="ph ph-trash me-2 text-danger"></i>Delete</a></li>'
                 + '</ul></div>';

@@ -23,7 +23,7 @@ $pageHead = $isEdit ? 'Edit Customer Group' : 'Create Customer Group';
                         <div class="card mb-3">
                             <div class="card-header bg-body-tertiary trans-header-static trans-theme modal-header-center-sticky d-flex justify-content-between align-items-center pb-3">
                                 <div class="d-flex align-items-center gap-2">
-                                    <i class="ph ph-stack" style="font-size:1.3rem;color:#9333ea;"></i>
+                                    <i class="ph ph-stack r2k-text-kpi-ico" style="color:#9333ea"></i>
                                     <h5 class="modal-title mb-0"><?php echo $pageHead; ?></h5>
                                 </div>
                                 <div class="d-flex align-items-center gap-2">
@@ -145,13 +145,13 @@ $pageHead = $isEdit ? 'Edit Customer Group' : 'Create Customer Group';
                                     <?php if (empty($members)): ?>
                                     <div class="text-center py-4 text-muted" id="cgNoMembersMsg">
                                         <i class="ph ph-user-plus fs-2 d-block mb-2"></i>
-                                        <div style="font-size:var(--r2k-text-85);">No members yet. Search and add customers above.</div>
+                                        <div class="r2k-text-85">No members yet. Search and add customers above.</div>
                                     </div>
                                     <?php else: ?>
                                     <div class="table-responsive">
                                         <table class="table table-sm align-middle mb-0" id="cgMembersTable">
                                             <thead style="background:#f8f9fa;">
-                                                <tr style="font-size:.76rem;text-transform:uppercase;color:#566a7f;">
+                                                <tr class="r2k-text-75" style="text-transform:uppercase;color:#566a7f">
                                                     <th style="width:36px;"></th>
                                                     <th>Customer</th>
                                                     <th style="width:120px;">Area</th>
@@ -166,9 +166,9 @@ $pageHead = $isEdit ? 'Edit Customer Group' : 'Create Customer Group';
                                                 <?php $mUid = (int)$m->CustomerUID; ?>
                                                 <tr data-uid="<?php echo $mUid; ?>">
                                                     <td><i class="ph ph-dots-six-vertical text-muted" style="cursor:grab;"></i></td>
-                                                    <td class="fw-semibold" style="font-size:var(--r2k-text-85);"><?php echo htmlspecialchars($m->Name); ?></td>
-                                                    <td style="font-size:var(--r2k-text-md);"><?php echo htmlspecialchars($m->Area ?? '—'); ?></td>
-                                                    <td style="font-size:var(--r2k-text-md);"><?php echo htmlspecialchars($m->MobileNumber ?? '—'); ?></td>
+                                                    <td class="fw-semibold r2k-text-85"><?php echo htmlspecialchars($m->Name); ?></td>
+                                                    <td class="r2k-text-md"><?php echo htmlspecialchars($m->Area ?? '—'); ?></td>
+                                                    <td class="r2k-text-md"><?php echo htmlspecialchars($m->MobileNumber ?? '—'); ?></td>
                                                     <td class="text-end" style="font-size:var(--r2k-text-md);color:<?php echo ($m->BalanceType ?? '') === 'Credit' ? '#dc3545' : '#28a745'; ?>">
                                                         <?php echo smartDecimal($m->Balance ?? 0); ?>
                                                     </td>
@@ -252,7 +252,7 @@ $pageHead = $isEdit ? 'Edit Customer Group' : 'Create Customer Group';
         escapeMarkup: function (m) { return m; },
         templateResult: function (d) {
             if (!d.id) return d.text;
-            return '<div style="font-size:var(--r2k-text-85);font-weight:600;">' + _esc(d.text) + '</div>';
+            return '<div class="r2k-text-85" style="font-weight:600">' + _esc(d.text) + '</div>';
         },
     });
 
@@ -271,7 +271,7 @@ $pageHead = $isEdit ? 'Edit Customer Group' : 'Create Customer Group';
     function _renderMembers() {
         $('#memberInputsContainer').empty();
         if (!_members.length) {
-            $('#cgMembersBox').html('<div class="text-center py-4 text-muted"><i class="ph ph-user-plus fs-2 d-block mb-2"></i><div style="font-size:var(--r2k-text-85);">No members yet.</div></div>');
+            $('#cgMembersBox').html('<div class="text-center py-4 text-muted"><i class="ph ph-user-plus fs-2 d-block mb-2"></i><div class="r2k-text-85">No members yet.</div></div>');
             return;
         }
         var rows = _members.map(function (m) {
@@ -279,15 +279,15 @@ $pageHead = $isEdit ? 'Edit Customer Group' : 'Create Customer Group';
             var isPri  = (m.uid === _primaryUID);
             return '<tr data-uid="' + m.uid + '">' +
                 '<td><i class="ph ph-dots-six-vertical text-muted" style="cursor:grab;"></i></td>' +
-                '<td class="fw-semibold" style="font-size:var(--r2k-text-85);">' + _esc(m.name) + '</td>' +
-                '<td style="font-size:var(--r2k-text-md);">' + _esc(m.area || '—') + '</td>' +
-                '<td style="font-size:var(--r2k-text-md);">' + _esc(m.mobile || '—') + '</td>' +
-                '<td class="text-end" style="font-size:var(--r2k-text-md);color:' + balCol + ';">' + parseFloat(m.balance).toFixed(typeof decimalPlaces !== 'undefined' ? decimalPlaces : 2) + '</td>' +
+                '<td class="fw-semibold r2k-text-85">' + _esc(m.name) + '</td>' +
+                '<td class="r2k-text-md">' + _esc(m.area || '—') + '</td>' +
+                '<td class="r2k-text-md">' + _esc(m.mobile || '—') + '</td>' +
+                '<td class="text-end r2k-text-md" style="color:' + balCol + '">' + parseFloat(m.balance).toFixed(typeof decimalPlaces !== 'undefined' ? decimalPlaces : 2) + '</td>' +
                 '<td class="text-center"><button type="button" class="btn btn-sm btn-icon ' + (isPri ? 'btn-warning' : 'btn-outline-secondary') + ' cg-set-primary" data-uid="' + m.uid + '" title="Set as primary"><i class="ph ph-star"></i></button></td>' +
                 '<td><button type="button" class="btn btn-sm btn-icon btn-outline-danger cg-remove-member" data-uid="' + m.uid + '" title="Remove"><i class="ph ph-x"></i></button></td>' +
             '</tr>';
         }).join('');
-        $('#cgMembersBox').html('<div class="table-responsive"><table class="table table-sm align-middle mb-0"><thead style="background:#f8f9fa;"><tr style="font-size:.76rem;text-transform:uppercase;color:#566a7f;"><th style="width:36px;"></th><th>Customer</th><th style="width:120px;">Area</th><th style="width:130px;">Mobile</th><th style="width:130px;text-align:right;">Balance</th><th style="width:90px;text-align:center;">Primary</th><th style="width:50px;"></th></tr></thead><tbody>' + rows + '</tbody></table></div>');
+        $('#cgMembersBox').html('<div class="table-responsive"><table class="table table-sm align-middle mb-0"><thead style="background:#f8f9fa;"><tr class="r2k-text-75" style="text-transform:uppercase;color:#566a7f"><th style="width:36px;"></th><th>Customer</th><th style="width:120px;">Area</th><th style="width:130px;">Mobile</th><th style="width:130px;text-align:right;">Balance</th><th style="width:90px;text-align:center;">Primary</th><th style="width:50px;"></th></tr></thead><tbody>' + rows + '</tbody></table></div>');
         var inputs = _members.map(function (m) { return '<input type="hidden" name="MemberUIDs[]" value="' + m.uid + '">'; }).join('');
         inputs += '<input type="hidden" name="PrimaryUID" id="primaryUIDInput" value="' + (_primaryUID || '') + '">';
         $('#memberInputsContainer').html(inputs);

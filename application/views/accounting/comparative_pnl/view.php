@@ -70,9 +70,9 @@ $this->load->view('common/header'); ?>
                                 <div class="card-body p-3 d-flex align-items-center gap-3">
                                     <div class="comp-sum-icon comp-icon-inc"><i class="ph ph-trend-up fs-4"></i></div>
                                     <div>
-                                        <div class="text-muted" style="font-size:var(--r2k-text-75);">Income Variance</div>
-                                        <div class="fw-bold" style="font-size:1rem;" id="cmpSumIncVar">—</div>
-                                        <div class="text-muted" style="font-size:var(--r2k-text-sm);" id="cmpSumIncPct">—</div>
+                                        <div class="text-muted r2k-text-75">Income Variance</div>
+                                        <div class="fw-bold r2k-text-md" id="cmpSumIncVar">—</div>
+                                        <div class="text-muted r2k-text-sm" id="cmpSumIncPct">—</div>
                                     </div>
                                 </div>
                             </div>
@@ -82,9 +82,9 @@ $this->load->view('common/header'); ?>
                                 <div class="card-body p-3 d-flex align-items-center gap-3">
                                     <div class="comp-sum-icon comp-icon-exp"><i class="ph ph-trend-down fs-4"></i></div>
                                     <div>
-                                        <div class="text-muted" style="font-size:var(--r2k-text-75);">Expense Variance</div>
-                                        <div class="fw-bold" style="font-size:1rem;" id="cmpSumExpVar">—</div>
-                                        <div class="text-muted" style="font-size:var(--r2k-text-sm);" id="cmpSumExpPct">—</div>
+                                        <div class="text-muted r2k-text-75">Expense Variance</div>
+                                        <div class="fw-bold r2k-text-md" id="cmpSumExpVar">—</div>
+                                        <div class="text-muted r2k-text-sm" id="cmpSumExpPct">—</div>
                                     </div>
                                 </div>
                             </div>
@@ -94,9 +94,9 @@ $this->load->view('common/header'); ?>
                                 <div class="card-body p-3 d-flex align-items-center gap-3">
                                     <div class="comp-sum-icon comp-icon-net" id="cmpSumNetIcon"><i class="ph ph-money fs-4"></i></div>
                                     <div>
-                                        <div class="text-muted" style="font-size:var(--r2k-text-75);">Period 1 Net</div>
-                                        <div class="fw-bold" style="font-size:1rem;" id="cmpSumNet1">—</div>
-                                        <div class="text-muted" style="font-size:var(--r2k-text-sm);">P2: <span id="cmpSumNet2">—</span></div>
+                                        <div class="text-muted r2k-text-75">Period 1 Net</div>
+                                        <div class="fw-bold r2k-text-md" id="cmpSumNet1">—</div>
+                                        <div class="text-muted r2k-text-sm">P2: <span id="cmpSumNet2">—</span></div>
                                     </div>
                                 </div>
                             </div>
@@ -106,9 +106,9 @@ $this->load->view('common/header'); ?>
                                 <div class="card-body p-3 d-flex align-items-center gap-3">
                                     <div class="comp-sum-icon comp-icon-var" id="cmpSumVarIcon"><i class="ph ph-arrows-left-right fs-4"></i></div>
                                     <div>
-                                        <div class="text-muted" style="font-size:var(--r2k-text-75);">Net Variance</div>
-                                        <div class="fw-bold" style="font-size:1rem;" id="cmpSumNetVar">—</div>
-                                        <div class="text-muted" style="font-size:var(--r2k-text-sm);" id="cmpSumNetPct">—</div>
+                                        <div class="text-muted r2k-text-75">Net Variance</div>
+                                        <div class="fw-bold r2k-text-md" id="cmpSumNetVar">—</div>
+                                        <div class="text-muted r2k-text-sm" id="cmpSumNetPct">—</div>
                                     </div>
                                 </div>
                             </div>
@@ -120,7 +120,7 @@ $this->load->view('common/header'); ?>
                         <div class="card-body p-0" id="cmpReportArea">
                             <div class="d-flex flex-column align-items-center py-5 text-muted" id="cmpEmptyState">
                                 <i class="ph ph-columns fs-1 mb-2" style="color:#ccc;"></i>
-                                <span style="font-size:var(--r2k-text-90);">Enter period dates and click Load Report</span>
+                                <span class="r2k-text-90">Enter period dates and click Load Report</span>
                             </div>
                         </div>
                     </div>
@@ -228,18 +228,18 @@ $this->load->view('common/header'); ?>
      */
     function _cmpRows(rows, p1Label, p2Label, higherIsBetter) {
         if (!rows || !rows.length) {
-            return '<tr><td colspan="5" class="text-center text-muted py-3" style="font-size:var(--r2k-text-82);">No accounts</td></tr>';
+            return '<tr><td colspan="5" class="text-center text-muted py-3 r2k-text-82">No accounts</td></tr>';
         }
         var html = '';
         $.each(rows, function (i, r) {
             html += '<tr class="comp-row">'
-                + '<td style="font-size:var(--r2k-text-82);">' + _esc(r.LedgerName)
-                + (r.LedgerCode ? '<code style="font-size:var(--r2k-text-70);color:#7c3aed;display:block;">' + _esc(r.LedgerCode) + '</code>' : '')
+                + '<td class="r2k-text-82">' + _esc(r.LedgerName)
+                + (r.LedgerCode ? '<code class="r2k-text-70" style="color:#7c3aed;display:block">' + _esc(r.LedgerCode) + '</code>' : '')
                 + '</td>'
-                + '<td class="text-end fw-semibold comp-p1-val" style="font-size:var(--r2k-text-82);">' + _cmpFmt(r.Net1) + '</td>'
-                + '<td class="text-end comp-p2-val" style="font-size:var(--r2k-text-82);">' + _cmpFmt(r.Net2) + '</td>'
-                + '<td class="text-end" style="font-size:var(--r2k-text-82);">' + _cmpVar(r.Variance, higherIsBetter) + '</td>'
-                + '<td class="text-center" style="font-size:var(--r2k-text-82);">' + _cmpPct(r.PctChange, higherIsBetter) + '</td>'
+                + '<td class="text-end fw-semibold comp-p1-val r2k-text-82">' + _cmpFmt(r.Net1) + '</td>'
+                + '<td class="text-end comp-p2-val r2k-text-82">' + _cmpFmt(r.Net2) + '</td>'
+                + '<td class="text-end r2k-text-82">' + _cmpVar(r.Variance, higherIsBetter) + '</td>'
+                + '<td class="text-center r2k-text-82">' + _cmpPct(r.PctChange, higherIsBetter) + '</td>'
                 + '</tr>';
         });
         return html;
@@ -259,9 +259,9 @@ $this->load->view('common/header'); ?>
 
         var html = '<div id="cmpStatement">'
             + '<div class="text-center mb-3 pl-print-header">'
-            + '<div class="fw-bold" style="font-size:1rem;">' + orgName + '</div>'
-            + '<div class="fw-semibold" style="font-size:.92rem;">Comparative Profit &amp; Loss Statement</div>'
-            + '<div class="text-muted" style="font-size:var(--r2k-text-78);">' + p1Label + ': ' + _esc(d.P1From || '') + ' – ' + _esc(d.P1To || '') + ' &nbsp;|&nbsp; ' + p2Label + ': ' + _esc(d.P2From || '') + ' – ' + _esc(d.P2To || '') + '</div>'
+            + '<div class="fw-bold r2k-text-md">' + orgName + '</div>'
+            + '<div class="fw-semibold r2k-text-90">Comparative Profit &amp; Loss Statement</div>'
+            + '<div class="text-muted r2k-text-78">' + p1Label + ': ' + _esc(d.P1From || '') + ' – ' + _esc(d.P1To || '') + ' &nbsp;|&nbsp; ' + p2Label + ': ' + _esc(d.P2From || '') + ' – ' + _esc(d.P2To || '') + '</div>'
             + '</div>';
 
         /* ── INCOME table ── */
@@ -293,10 +293,10 @@ $this->load->view('common/header'); ?>
         /* ── NET row ── */
         html += '<table class="table table-sm table-bordered align-middle comp-tbl mb-0"><tbody>'
             + '<tr class="comp-net-row ' + (net1Loss ? 'comp-net-loss' : 'comp-net-profit') + '">'
-            + '<td class="fw-bold" style="font-size:var(--r2k-text-90);">NET ' + (net1Loss ? 'DEFICIT' : 'SURPLUS') + ' (Profit)</td>'
-            + '<td class="text-end fw-bold" style="font-size:var(--r2k-text-88);width:130px;color:' + (net1Loss ? '#dc2626' : '#16a34a') + ';">' + _cmpFmt(t.net1 || 0) + '</td>'
-            + '<td class="text-end fw-bold" style="font-size:var(--r2k-text-88);width:130px;color:' + (net2Loss ? '#dc2626' : '#16a34a') + ';">' + _cmpFmt(t.net2 || 0) + '</td>'
-            + '<td class="text-end fw-bold" style="font-size:var(--r2k-text-88);width:120px;">' + _cmpVar(t.netVar || 0, true) + '</td>'
+            + '<td class="fw-bold r2k-text-90">NET ' + (net1Loss ? 'DEFICIT' : 'SURPLUS') + ' (Profit)</td>'
+            + '<td class="text-end fw-bold r2k-text-88" style="width:130px;color:' + (net1Loss ? '#dc2626' : '#16a34a') + '">' + _cmpFmt(t.net1 || 0) + '</td>'
+            + '<td class="text-end fw-bold r2k-text-88" style="width:130px;color:' + (net2Loss ? '#dc2626' : '#16a34a') + '">' + _cmpFmt(t.net2 || 0) + '</td>'
+            + '<td class="text-end fw-bold r2k-text-88" style="width:120px">' + _cmpVar(t.netVar || 0, true) + '</td>'
             + '<td class="text-center" style="width:80px;">' + _cmpPct(t.netPct, true) + '</td>'
             + '</tr></tbody></table>'
             + '<div class="comp-footnote mt-2 text-muted"><i class="ph ph-info me-1"></i>Variance = ' + p2Label + ' minus ' + p1Label + '. Positive variance on income is favourable; positive variance on expenses is unfavourable.</div>'

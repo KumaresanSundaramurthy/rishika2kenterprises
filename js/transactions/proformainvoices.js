@@ -33,13 +33,6 @@ function _pfPartyInitials(name) {
     return String(name || '?').substring(0, 2).toUpperCase();
 }
 
-/**
- * @param {*} s
- * @returns {string}
- */
-function _pfEsc(s) {
-    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
 
 
 /* Badge class + icon per status */
@@ -70,7 +63,7 @@ function _buildPfHtml(rows, offset) {
     }
 
     var showSerial = (typeof JwtData !== 'undefined' && JwtData.GenSettings && JwtData.GenSettings.SerialNoDisplay == 1);
-    var cur = (typeof JwtData !== 'undefined' && JwtData.GenSettings && JwtData.GenSettings.CurrenySymbol) ? _pfEsc(JwtData.GenSettings.CurrenySymbol) : '₹';
+    var cur = (typeof JwtData !== 'undefined' && JwtData.GenSettings && JwtData.GenSettings.CurrenySymbol) ? _esc(JwtData.GenSettings.CurrenySymbol) : '₹';
     var dec = (typeof JwtData !== 'undefined' && JwtData.GenSettings && JwtData.GenSettings.DecimalPoints) ? parseInt(JwtData.GenSettings.DecimalPoints, 10) : 2;
     var soonMs = 3 * 24 * 60 * 60 * 1000;
     var nowMs  = Date.now();
@@ -90,21 +83,21 @@ function _buildPfHtml(rows, offset) {
             var dueMs = new Date(r.ValidityDate).getTime();
             if (dueMs < nowMs) {
                 dueClass = 'trans-due-overdue';
-                dueTag   = '<br><span style="font-size:var(--r2k-text-xs);">Expired</span>';
+                dueTag   = '<br><span class="r2k-text-xs">Expired</span>';
             } else if (dueMs <= nowMs + soonMs) {
                 dueClass = 'trans-due-soon';
             }
         }
         var isOverdue = (dueClass === 'trans-due-overdue');
 
-        var mobile  = _pfEsc(r.MobileNumber || '');
-        var cc      = _pfEsc(r.CountryCode  || '');
-        var email   = _pfEsc(r.EmailAddress || '');
+        var mobile  = _esc(r.MobileNumber || '');
+        var cc      = _esc(r.CountryCode  || '');
+        var email   = _esc(r.EmailAddress || '');
         var waNum   = mobile ? (cc || '91') + mobile.replace(/[^0-9]/g, '') : '';
         var hasMob  = mobile !== '';
         var hasEmail = email !== '';
-        var pName   = _pfEsc(r.PartyName || 'Customer');
-        var docNum  = _pfEsc(r.UniqueNumber || '');
+        var pName   = _esc(r.PartyName || 'Customer');
+        var docNum  = _esc(r.UniqueNumber || '');
         var waMsg   = encodeURIComponent('Hello *' + (r.PartyName || '') + '*,\n\nHere is your Pro Forma Invoice *' + (r.UniqueNumber || '') + '*.\n\nThanks');
 
         var hasAttach = r.AttachmentCount && parseInt(r.AttachmentCount, 10) > 0;
@@ -119,14 +112,14 @@ function _buildPfHtml(rows, offset) {
 
         /* Serial */
         html += '<td class="' + (showSerial ? '' : 'd-none') + ' table-serialno" style="width:44px">' +
-                '<span class="text-muted" style="font-size:var(--r2k-text-78);">' + (offset + i + 1) + '</span></td>';
+                '<span class="text-muted r2k-text-78">' + (offset + i + 1) + '</span></td>';
 
         /* PF # */
         html += '<td>';
         if (isDraft || !r.UniqueNumber) {
-            html += '<span class="trans-doc-draft"><i class="ph ph-note-pencil me-1" style="font-size:var(--r2k-text-md);"></i>Draft</span>';
+            html += '<span class="trans-doc-draft"><i class="ph ph-note-pencil me-1 r2k-text-md"></i>Draft</span>';
             if (r.TransDate) {
-                html += '<div class="text-muted" style="font-size:var(--r2k-text-sm);">' + _pfEsc(r.TransDate) + '</div>';
+                html += '<div class="text-muted r2k-text-sm">' + _esc(r.TransDate) + '</div>';
             }
         } else {
             html += '<a href="javascript:void(0)" class="trans-doc-number viewTransaction"' +
@@ -134,10 +127,10 @@ function _buildPfHtml(rows, offset) {
                     ' data-module="' + parseInt(r.ModuleUID, 10) + '"' +
                     ' data-type="proformainvoice"' +
                     ' data-number="' + docNum + '"' +
-                    ' data-date="' + _pfEsc(r.TransDate || '') + '"' +
-                    ' data-status="' + _pfEsc(status) + '">' + docNum + '</a>';
+                    ' data-date="' + _esc(r.TransDate || '') + '"' +
+                    ' data-status="' + _esc(status) + '">' + docNum + '</a>';
             html += '<div class="d-flex align-items-center gap-2 mt-1">';
-            html += '<div class="text-muted" style="font-size:var(--r2k-text-sm);">' + _pfEsc(r.TransDate || '') + '</div>';
+            html += '<div class="text-muted r2k-text-sm">' + _esc(r.TransDate || '') + '</div>';
             if (hasAttach) {
                 html += '<button type="button" class="btn btn-link p-0 transAttachBtn"' +
                         ' data-uid="' + parseInt(r.TransUID, 10) + '"' +
@@ -162,18 +155,18 @@ function _buildPfHtml(rows, offset) {
 
         /* Status badge */
         html += '<td><span class="trans-badge ' + badgeClass + '">' +
-                '<i class="' + icon + '" style="font-size:var(--r2k-text-md);"></i> ' + _pfEsc(status) + '</span></td>';
+                '<i class="' + icon + ' r2k-text-md"></i> ' + _esc(status) + '</span></td>';
 
         /* Customer */
         var initials = _pfPartyInitials(r.PartyName || '');
         html += '<td class="inv-party-td"><div class="d-flex align-items-center gap-2">';
-        html += '<div class="trans-party-avatar" style="background:var(--r2k-avatar-bg);color:var(--r2k-avatar-fg);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:var(--r2k-text-sm);font-weight:600;flex-shrink:0;">' + initials + '</div>';
+        html += '<div class="trans-party-avatar r2k-text-sm" style="background:var(--r2k-avatar-bg);color:var(--r2k-avatar-fg);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0">' + initials + '</div>';
         html += '<div><div class="trans-party-name">' + pName + '</div>';
         if (r.PartyArea) {
-            html += '<div style="font-size:var(--r2k-text-70);color:#888;margin-top:1px;"><i class="ph ph-map-pin" style="font-size:var(--r2k-text-sm);"></i> ' + _pfEsc(r.PartyArea) + '</div>';
+            html += '<div class="r2k-text-70" style="color:#888;margin-top:1px"><i class="ph ph-map-pin r2k-text-sm"></i> ' + _esc(r.PartyArea) + '</div>';
         }
         if (hasMob) {
-            html += '<div class="trans-party-mobile" style="font-size:var(--r2k-text-sm);color:#666;margin-top:1px;">' + (cc ? cc + ' ' : '') + mobile + '</div>';
+            html += '<div class="trans-party-mobile r2k-text-sm" style="color:#666;margin-top:1px">' + (cc ? cc + ' ' : '') + mobile + '</div>';
         }
         html += '</div></div>';
         if (hasMob || hasEmail) {
@@ -201,7 +194,7 @@ function _buildPfHtml(rows, offset) {
         /* Valid Until */
         html += '<td class="' + dueClass + '">';
         if (!isDraft && r.ValidityDate) {
-            html += _pfEsc(r.ValidityDate) + dueTag;
+            html += _esc(r.ValidityDate) + dueTag;
         } else {
             html += '<span class="text-muted">—</span>';
         }
@@ -209,9 +202,9 @@ function _buildPfHtml(rows, offset) {
 
         /* Last Updated */
         var upd = r2kFormatDateTime(r.UpdatedOn || '');
-        html += '<td><div class="r2k-col-date">' + _pfEsc(upd.formatted) + '</div>';
-        if (upd.ago) html += '<div class="r2k-col-date-ago">' + _pfEsc(upd.ago) + '</div>';
-        html += '<div class="text-muted r2k-col-date-by">by ' + _pfEsc(r.UpdatedBy || '—') + '</div></td>';
+        html += '<td><div class="r2k-col-date">' + _esc(upd.formatted) + '</div>';
+        if (upd.ago) html += '<div class="r2k-col-date-ago">' + _esc(upd.ago) + '</div>';
+        html += '<div class="text-muted r2k-col-date-by">by ' + _esc(r.UpdatedBy || '—') + '</div></td>';
 
         /* Actions */
         html += '<td style="width:50px"><div class="d-flex align-items-center justify-content-center gap-1">';

@@ -1,6 +1,6 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php if (!(isset($JwtData->GenSettings->StatsDefaultOpen) ? (bool)$JwtData->GenSettings->StatsDefaultOpen : true)): ?>
-<style>.apex-stats-strip{display:none}</style>
+
 <?php endif; ?>
 <?php
 $_icon = !empty($pageIcon) ? $pageIcon : (!empty($PageIcon) ? $PageIcon : 'ph ph-file');

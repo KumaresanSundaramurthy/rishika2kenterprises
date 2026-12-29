@@ -8,13 +8,6 @@
 
   // ── List page helpers ──────────────────────────────────────────────────────
 
-  /**
-   * @param {string} val
-   * @returns {string}
-   */
-  function _esc(val) {
-    return $('<div>').text(val).html();
-  }
 
   /**
    * @param {Array}  rows
@@ -54,7 +47,7 @@
       html += '<tr>'
         + '<td class="text-muted">' + (offset + i + 1) + '</td>'
         + '<td><div class="fw-semibold">' + period + '</div>'
-        + '<div class="text-muted" style="font-size:var(--r2k-text-75);">' + processedOn + '</div></td>'
+        + '<div class="text-muted r2k-text-75">' + processedOn + '</div></td>'
         + '<td class="text-center fw-semibold">' + parseInt(row.EmployeeCount || 0, 10) + '</td>'
         + '<td>' + fmt(row.TotalGross) + '</td>'
         + '<td class="text-danger">' + fmt(row.TotalDeductions) + '</td>'
@@ -64,31 +57,6 @@
         + '<td class="text-center"><div class="d-flex align-items-center justify-content-center gap-1">' + actions + '</div></td>'
         + '</tr>';
     });
-    return html;
-  }
-
-  /**
-   * @param {number} total
-   * @param {number} page
-   * @param {number} limit
-   * @returns {string}
-   */
-  function _buildPagination(total, page, limit) {
-    var totalPages = Math.ceil(total / limit);
-    if (totalPages <= 1) return '';
-    var from = (page - 1) * limit + 1;
-    var to   = Math.min(page * limit, total);
-    var html = '<div class="col-auto text-muted small">Showing ' + from + '–' + to + ' of ' + total + '</div>';
-    html += '<nav class="col-auto"><ul class="pagination pagination-sm mb-0 gap-1">';
-    html += '<li class="page-item' + (page <= 1 ? ' disabled' : '') + '"><a class="page-link" href="#" data-page="' + (page - 1) + '">&laquo;</a></li>';
-    var start = Math.max(1, page - 2);
-    var end   = Math.min(totalPages, start + 4);
-    start     = Math.max(1, end - 4);
-    for (var p = start; p <= end; p++) {
-      html += '<li class="page-item' + (p === page ? ' active' : '') + '"><a class="page-link" href="#" data-page="' + p + '">' + p + '</a></li>';
-    }
-    html += '<li class="page-item' + (page >= totalPages ? ' disabled' : '') + '"><a class="page-link" href="#" data-page="' + (page + 1) + '">&raquo;</a></li>';
-    html += '</ul></nav>';
     return html;
   }
 
@@ -224,7 +192,7 @@
       totalNet   += parseFloat(ln.NetPayable || 0);
       html += '<tr data-idx="' + i + '">'
         + '<td><div class="fw-semibold">' + (ln.EmployeeName || '') + '</div>'
-        + '<div class="text-muted" style="font-size:var(--r2k-text-75);">' + (ln.EmployeeCode || '') + '</div></td>'
+        + '<div class="text-muted r2k-text-75">' + (ln.EmployeeCode || '') + '</div></td>'
         + '<td><span class="badge bg-label-secondary">' + (ln.SalaryType || '') + '</span></td>'
         + '<td>' + parseFloat(ln.WorkingDays || 0).toFixed(0) + '</td>'
         + '<td>' + parseFloat(ln.PresentDays || 0).toFixed(1) + '</td>'

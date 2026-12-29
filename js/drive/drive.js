@@ -178,7 +178,7 @@
                 '<p>This folder is empty</p>' +
                 '<p class="sub">Drop files here or click Upload</p>' +
                 '</div>' +
-                '<div class="drive-drop-overlay" id="driveDropOverlay"><div class="drive-drop-label"><i class="ph ph-cloud-arrow-up" style="font-size:1.3rem;"></i> Drop files here to upload</div></div>'
+                '<div class="drive-drop-overlay" id="driveDropOverlay"><div class="drive-drop-label"><i class="ph ph-cloud-arrow-up r2k-text-kpi-ico"></i> Drop files here to upload</div></div>'
             );
             return;
         }
@@ -196,7 +196,7 @@
     function _renderGrid(items) {
         var html = '<div class="drive-grid">';
         items.forEach(function (item) { html += _gridItem(item); });
-        html += '</div><div class="drive-drop-overlay" id="driveDropOverlay"><div class="drive-drop-label"><i class="ph ph-cloud-arrow-up" style="font-size:1.3rem;"></i> Drop files here to upload</div></div>';
+        html += '</div><div class="drive-drop-overlay" id="driveDropOverlay"><div class="drive-drop-label"><i class="ph ph-cloud-arrow-up r2k-text-kpi-ico"></i> Drop files here to upload</div></div>';
         $('#driveContent').html(html);
     }
 
@@ -234,7 +234,7 @@
             var fi       = fileIcon(item.mime, item.type);
             var isFolder = item.type === 'Folder';
             html += '<tr data-uid="' + item.uid + '" data-type="' + item.type + '"' + (isFolder ? ' style="cursor:pointer;"' : '') + '>' +
-                '<td><i class="' + fi.icon + '" style="color:' + fi.color + ';font-size:1.1rem;"></i></td>' +
+                '<td><i class="' + fi.icon + ' r2k-text-lg" style="color:' + fi.color + '"></i></td>' +
                 '<td><span style="font-weight:600;">' + esc(item.name) + '</span></td>' +
                 '<td style="color:#94a3b8;">' + (item.size ? fmtSize(item.size) : '-') + '</td>' +
                 '<td style="color:#94a3b8;">' + fmtDate(item.createdOn) + '</td>' +
@@ -247,7 +247,7 @@
                 '</td></tr>';
         });
         html += '</tbody></table></div>' +
-            '<div class="drive-drop-overlay" id="driveDropOverlay"><div class="drive-drop-label"><i class="ph ph-cloud-arrow-up" style="font-size:1.3rem;"></i> Drop files here to upload</div></div>';
+            '<div class="drive-drop-overlay" id="driveDropOverlay"><div class="drive-drop-label"><i class="ph ph-cloud-arrow-up r2k-text-kpi-ico"></i> Drop files here to upload</div></div>';
         $('#driveContent').html(html);
     }
 
@@ -514,7 +514,7 @@
                 var folders = (resp.Items || []).filter(function (i) { return i.type === 'Folder' && i.uid !== _moveItemUID; });
                 var html = '';
                 if (!folders.length) {
-                    html = '<p class="text-muted text-center py-3 mb-0" style="font-size:var(--r2k-text-md);">No subfolders here</p>';
+                    html = '<p class="text-muted text-center py-3 mb-0 r2k-text-md">No subfolders here</p>';
                 } else {
                     folders.forEach(function (f) {
                         html += '<div class="move-folder-item" data-mfuid="' + f.uid + '" data-mfname="' + esc(f.name) + '">' +

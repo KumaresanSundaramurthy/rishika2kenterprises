@@ -195,10 +195,12 @@ class Middleware {
 
 					// ── Module access check — block URLs not in user's active plan ──
 					$_currentCtrl = strtolower($CI->uri->segment(1) ?: $Controller);
+					/* Internal authenticated APIs available in every plan. `cache` owns the
+					   session-slide endpoint used after settings saves; it is not a customer module. */
 					$_sysControllers = [
 						'dashboard', 'settings', 'subscription', 'subscriptionrenew',
 						'globally', 'auth', 'setpassword', 'onboarding',
-						'signuppayment', 'billingcheckout',
+						'signuppayment', 'billingcheckout', 'cache',
 						'notifications',
 					];
 					if (!in_array($_currentCtrl, $_sysControllers, true)) {

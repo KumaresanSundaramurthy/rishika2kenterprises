@@ -66,11 +66,11 @@ if ($isEdit) {
                             <div class="d-flex align-items-center gap-3" id="transHeaderInfo">
                                 <?php $this->load->view('transactions/partials/form_back_button'); ?>
                                 <div class="trans-doc-icon" style="background-color:#f0ebff;">
-                                    <i class="ph ph-shopping-cart" style="font-size:1.1rem;color:#6f42c1;"></i>
+                                    <i class="ph ph-shopping-cart r2k-text-lg" style="color:#6f42c1"></i>
                                 </div>
                                 <div>
                                     <div class="d-flex align-items-center flex-wrap gap-2">
-                                        <span class="fw-bold" style="font-size:.92rem;">
+                                        <span class="fw-bold r2k-text-90">
                                             <?php echo $isEdit ? (($isDraftEdit ? '' : 'Edit ') . 'Purchase Bill') : 'Record Purchase Bill'; ?>
                                         </span>
                                         <?php if ($isEdit && !$isDraftEdit && !empty($PurchData->UniqueNumber)): ?>
@@ -92,25 +92,25 @@ if ($isEdit) {
                                     <?php if ($isEdit && !$isDraftEdit): ?>
                                     <div class="d-flex align-items-center gap-3 mt-1">
                                         <div class="d-flex align-items-center gap-1">
-                                            <span style="font-size:var(--r2k-text-70);color:#8592a3;">Bill Amount</span>
-                                            <span style="font-size:var(--r2k-text-82);font-weight:600;"><?php echo $hCurrency . ' ' . smartDecimal($hNetAmt, $hDecimals, true); ?></span>
+                                            <span class="r2k-text-70" style="color:#8592a3">Bill Amount</span>
+                                            <span class="r2k-text-82" style="font-weight:600"><?php echo $hCurrency . ' ' . smartDecimal($hNetAmt, $hDecimals, true); ?></span>
                                         </div>
                                         <?php if ($hPaidAmt > 0): ?>
                                         <div class="d-flex align-items-center gap-1">
-                                            <span style="font-size:var(--r2k-text-70);color:#8592a3;">Paid</span>
-                                            <span style="font-size:var(--r2k-text-82);font-weight:600;color:#28a745;"><?php echo $hCurrency . ' ' . smartDecimal($hPaidAmt, $hDecimals, true); ?></span>
+                                            <span class="r2k-text-70" style="color:#8592a3">Paid</span>
+                                            <span class="r2k-text-82" style="font-weight:600;color:#28a745"><?php echo $hCurrency . ' ' . smartDecimal($hPaidAmt, $hDecimals, true); ?></span>
                                         </div>
                                         <?php endif; ?>
                                         <?php if ($hBalAmt > 0.009): ?>
                                         <div class="d-flex align-items-center gap-1">
-                                            <span style="font-size:var(--r2k-text-70);color:#8592a3;">Balance</span>
-                                            <span style="font-size:var(--r2k-text-82);font-weight:600;color:#dc3545;"><?php echo $hCurrency . ' ' . smartDecimal($hBalAmt, $hDecimals, true); ?></span>
+                                            <span class="r2k-text-70" style="color:#8592a3">Balance</span>
+                                            <span class="r2k-text-82" style="font-weight:600;color:#dc3545"><?php echo $hCurrency . ' ' . smartDecimal($hBalAmt, $hDecimals, true); ?></span>
                                         </div>
                                         <?php endif; ?>
                                         <?php if (!empty($PurchData->TransDate)): ?>
                                         <div class="d-flex align-items-center gap-1">
-                                            <span style="font-size:var(--r2k-text-70);color:#8592a3;">Date</span>
-                                            <span style="font-size:var(--r2k-text-78);color:#566a7f;"><?php echo htmlspecialchars(format_datedisplay($PurchData->TransDate)); ?></span>
+                                            <span class="r2k-text-70" style="color:#8592a3">Date</span>
+                                            <span class="r2k-text-78" style="color:#566a7f"><?php echo htmlspecialchars(format_datedisplay($PurchData->TransDate)); ?></span>
                                         </div>
                                         <?php endif; ?>
                                     </div>
@@ -155,7 +155,7 @@ if ($isEdit) {
                                     <?php else: ?>
                                         <div class="d-flex align-items-center justify-content-between mb-2">
                                             <label for="vendorSearch" class="trans-field-label mb-0">Vendor <span class="text-danger">*</span></label>
-                                            <button type="button" id="addTransVendor" class="trans-add-btn btn btn-outline-primary btn-sm" style="font-size:var(--r2k-text-sm);white-space:nowrap;" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Create Vendor'; ?>"><i class="ph ph-plus-circle me-1"></i><?php echo 'Add Vendor'; ?></button>
+                                            <button type="button" id="addTransVendor" class="trans-add-btn btn btn-outline-primary btn-sm r2k-text-sm" style="white-space:nowrap" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Create Vendor'; ?>"><i class="ph ph-plus-circle me-1"></i><?php echo 'Add Vendor'; ?></button>
                                         </div>
                                         <select id="vendorSearch" name="vendorSearch" class="form-select form-select-sm"></select>
                                     <?php endif; ?>

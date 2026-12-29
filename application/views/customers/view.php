@@ -147,9 +147,9 @@
                                 <div class="apex-stat-body">
                                     <div class="apex-stat-label">Combined Stats</div>
                                     <div class="apex-stat-bottom" style="gap:8px">
-                                        <span style="font-size:var(--r2k-text-sm)"><span class="cust-stat-month fw-bold">0</span> Month</span>
-                                        <span style="font-size:var(--r2k-text-sm)"><span class="cust-stat-lastmonth fw-bold">0</span> Last</span>
-                                        <span style="font-size:var(--r2k-text-sm)"><span class="cust-stat-fy fw-bold">0</span> FY</span>
+                                        <span class="r2k-text-sm"><span class="cust-stat-month fw-bold">0</span> Month</span>
+                                        <span class="r2k-text-sm"><span class="cust-stat-lastmonth fw-bold">0</span> Last</span>
+                                        <span class="r2k-text-sm"><span class="cust-stat-fy fw-bold">0</span> FY</span>
                                     </div>
                                 </div>
                             </div>
@@ -405,7 +405,7 @@
                         <i class="ph ph-stack" style="font-size:1.5rem;"></i>
                     </div>
                     <div style="min-width:0;overflow:hidden;">
-                        <div class="fw-bold" id="grpDetailTitle" style="font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Customer Group</div>
+                        <div class="fw-bold r2k-text-md" id="grpDetailTitle" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Customer Group</div>
                         <div class="d-flex align-items-center gap-1 flex-wrap mt-1" id="grpDetailBadges"></div>
                     </div>
                 </div>
@@ -686,10 +686,10 @@ $(function () {
 
         var badges = '';
         if (g.GroupCode) {
-            badges += '<span class="badge bg-label-secondary" style="font-size:var(--r2k-text-70);font-family:monospace;">' + _esc(g.GroupCode) + '</span>';
+            badges += '<span class="badge bg-label-secondary r2k-text-70 font-monospace">' + _esc(g.GroupCode) + '</span>';
         }
-        badges += '<span class="badge" style="background:' + tc.bg + ';color:' + tc.c + ';font-size:var(--r2k-text-70);font-weight:600;">' + _esc(g.GroupType || '') + '</span>';
-        badges += '<span class="badge ' + (g.IsActive ? 'bg-label-success' : 'bg-label-danger') + '" style="font-size:var(--r2k-text-xs);">' + (g.IsActive ? 'Active' : 'Inactive') + '</span>';
+        badges += '<span class="badge r2k-text-70" style="background:' + tc.bg + ';color:' + tc.c + ';font-weight:600">' + _esc(g.GroupType || '') + '</span>';
+        badges += '<span class="badge ' + (g.IsActive ? 'bg-label-success' : 'bg-label-danger') + ' r2k-text-xs">' + (g.IsActive ? 'Active' : 'Inactive') + '</span>';
         $('#grpDetailBadges').html(badges);
 
         $('#grpDetailEditBtn').show().off('click').on('click', function () {
@@ -704,26 +704,26 @@ $(function () {
             '<div class="row g-3 p-4 pb-3">' +
                 '<div class="col-6 col-md-3">' +
                     '<div class="p-3 rounded-3 text-center" style="background:#f8f9fa;">' +
-                        '<div style="font-size:1.4rem;font-weight:700;color:#9333ea;">' + memberCnt + '</div>' +
-                        '<div class="text-muted" style="font-size:.74rem;">Members</div>' +
+                        '<div class="r2k-text-kpi-val" style="font-weight:700;color:#9333ea">' + memberCnt + '</div>' +
+                        '<div class="text-muted r2k-text-74">Members</div>' +
                     '</div>' +
                 '</div>' +
                 '<div class="col-6 col-md-3">' +
                     '<div class="p-3 rounded-3 text-center" style="background:#f0fdf4;">' +
-                        '<div style="font-size:1rem;font-weight:700;color:#16a34a;">' + _currency + ' ' + recvAmt.toFixed(_dec) + '</div>' +
-                        '<div class="text-muted" style="font-size:.74rem;">Total Receivable</div>' +
+                        '<div class="r2k-text-md" style="font-weight:700;color:#16a34a">' + _currency + ' ' + recvAmt.toFixed(_dec) + '</div>' +
+                        '<div class="text-muted r2k-text-74">Total Receivable</div>' +
                     '</div>' +
                 '</div>' +
                 '<div class="col-6 col-md-3">' +
                     '<div class="p-3 rounded-3 text-center" style="background:#fff5f5;">' +
-                        '<div style="font-size:1rem;font-weight:700;color:#dc2626;">' + _currency + ' ' + payAmt.toFixed(_dec) + '</div>' +
-                        '<div class="text-muted" style="font-size:.74rem;">Total Payable</div>' +
+                        '<div class="r2k-text-md" style="font-weight:700;color:#dc2626">' + _currency + ' ' + payAmt.toFixed(_dec) + '</div>' +
+                        '<div class="text-muted r2k-text-74">Total Payable</div>' +
                     '</div>' +
                 '</div>' +
                 '<div class="col-6 col-md-3">' +
                     '<div class="p-3 rounded-3 text-center" style="background:#f5f3ff;">' +
-                        '<div style="font-size:var(--r2k-text-85);font-weight:600;color:#7c3aed;">' + _esc(g.ContactPerson || '—') + '</div>' +
-                        '<div class="text-muted" style="font-size:.74rem;">' + _esc(g.Mobile || 'Contact Person') + '</div>' +
+                        '<div class="r2k-text-85" style="font-weight:600;color:#7c3aed">' + _esc(g.ContactPerson || '—') + '</div>' +
+                        '<div class="text-muted r2k-text-74">' + _esc(g.Mobile || 'Contact Person') + '</div>' +
                     '</div>' +
                 '</div>' +
             '</div>';
@@ -743,14 +743,14 @@ $(function () {
                     '<td class="text-muted text-center" style="width:36px;">' + (i + 1) + '</td>' +
                     '<td>' +
                         '<div class="fw-semibold">' + _esc(m.Name) +
-                            (isPri ? ' <span class="badge bg-label-warning ms-1" style="font-size:.62rem;">Primary</span>' : '') +
+                            (isPri ? ' <span class="badge bg-label-warning ms-1 r2k-text-65">Primary</span>' : '') +
                         '</div>' +
-                        (m.Area ? '<div class="text-muted" style="font-size:.74rem;">' + _esc(m.Area) + '</div>' : '') +
+                        (m.Area ? '<div class="text-muted r2k-text-74">' + _esc(m.Area) + '</div>' : '') +
                     '</td>' +
-                    '<td class="text-muted" style="font-size:var(--r2k-text-82);">' + _esc(m.MobileNumber || '—') + '</td>' +
+                    '<td class="text-muted r2k-text-82">' + _esc(m.MobileNumber || '—') + '</td>' +
                     '<td class="text-end" style="font-weight:600;color:' + balColor + ';">' +
                         _currency + ' ' + bal.toFixed(_dec) +
-                        '<div class="text-muted fw-normal" style="font-size:var(--r2k-text-70);">' + (balType === 'Credit' ? 'Payable' : 'Receivable') + '</div>' +
+                        '<div class="text-muted fw-normal r2k-text-70">' + (balType === 'Credit' ? 'Payable' : 'Receivable') + '</div>' +
                     '</td>' +
                 '</tr>';
             }).join('');
@@ -771,7 +771,7 @@ $(function () {
                 '<span class="grp-detail-members-count">' + memberCnt + ' total</span>' +
             '</div>' +
             '<div class="px-4 pb-4">' +
-            '<table class="table table-hover align-middle mb-0" style="font-size:var(--r2k-text-85);">' +
+            '<table class="table table-hover align-middle mb-0 r2k-text-85">' +
             '<thead class="r2k-thead"><tr>' +
                 '<th class="text-center" style="width:36px;">#</th>' +
                 '<th>Customer Name</th>' +
@@ -1491,7 +1491,7 @@ $(function () {
         _grpPageNo = page || 1;
         var serialStart = (_grpPageNo - 1) * parseInt(RowLimit, 10);
         ajaxLoading(0);
-        $('#GroupsTableBody').html('<tr class="r2k-loading-row"><td colspan="9" class="text-center py-4 r2k-loading-cell"><div class="r2k-loading-inline"><span class="spinner-border spinner-border-sm text-primary" role="status"></span><span class="text-muted ms-2" style="font-size:var(--r2k-text-85);">Loading...</span></div></td></tr>');
+        $('#GroupsTableBody').html('<tr class="r2k-loading-row"><td colspan="9" class="text-center py-4 r2k-loading-cell"><div class="r2k-loading-inline"><span class="spinner-border spinner-border-sm text-primary" role="status"></span><span class="text-muted ms-2 r2k-text-85">Loading...</span></div></td></tr>');
         $.ajax({
             url     : global_services_url + 'api/customers/getGroupsData/' + _grpPageNo,
             method  : 'GET',
@@ -1578,7 +1578,7 @@ $(function () {
             confirmButtonText: 'Yes, change it',
         }).then(function (r) {
             if (!r.isConfirmed) return;
-            $('#GroupsTableBody').html('<tr class="r2k-loading-row"><td colspan="9" class="text-center py-4 r2k-loading-cell"><div class="r2k-loading-inline"><span class="spinner-border spinner-border-sm text-primary" role="status"></span><span class="text-muted ms-2" style="font-size:var(--r2k-text-85);">Loading...</span></div></td></tr>');
+            $('#GroupsTableBody').html('<tr class="r2k-loading-row"><td colspan="9" class="text-center py-4 r2k-loading-cell"><div class="r2k-loading-inline"><span class="spinner-border spinner-border-sm text-primary" role="status"></span><span class="text-muted ms-2 r2k-text-85">Loading...</span></div></td></tr>');
             ajaxLoading(0);
             $.ajax({
                 url      : global_services_url + 'api/customers/toggleGroupStatus',
@@ -1613,7 +1613,7 @@ $(function () {
             confirmButtonText : 'Yes, delete',
         }).then(function (r) {
             if (!r.isConfirmed) return;
-            $('#GroupsTableBody').html('<tr class="r2k-loading-row"><td colspan="9" class="text-center py-4 r2k-loading-cell"><div class="r2k-loading-inline"><span class="spinner-border spinner-border-sm text-danger" role="status"></span><span class="text-muted ms-2" style="font-size:var(--r2k-text-85);">Loading...</span></div></td></tr>');
+            $('#GroupsTableBody').html('<tr class="r2k-loading-row"><td colspan="9" class="text-center py-4 r2k-loading-cell"><div class="r2k-loading-inline"><span class="spinner-border spinner-border-sm text-danger" role="status"></span><span class="text-muted ms-2 r2k-text-85">Loading...</span></div></td></tr>');
             ajaxLoading(0);
             $.ajax({
                 url     : global_services_url + 'api/customers/deleteGroup',
@@ -1998,17 +1998,17 @@ $(function () {
         /* health + last activity */
         html += '<div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">';
         html += '<div class="d-flex align-items-center gap-2">';
-        html += '<span class="badge bg-' + _cpEsc(healthColor) + ' px-3 py-2" style="font-size:var(--r2k-text-md);">'
+        html += '<span class="badge bg-' + _cpEsc(healthColor) + ' px-3 py-2 r2k-text-md">'
              +  '<i class="ph ph-heart me-1"></i>' + _cpEsc(String(healthScore)) + '</span>';
         if (overdueCount > 0) {
-            html += '<span class="badge bg-label-danger" style="font-size:var(--r2k-text-sm);">'
+            html += '<span class="badge bg-label-danger r2k-text-sm">'
                  +  '<i class="ph ph-warning-circle me-1"></i>' + overdueCount + ' overdue</span>';
         }
         if (collectionRate > 0 && collectionRate < 100) {
-            html += '<span class="text-muted" style="font-size:.74rem;">' + collectionRate + '% collected</span>';
+            html += '<span class="text-muted r2k-text-74">' + collectionRate + '% collected</span>';
         }
         html += '</div>';
-        html += '<span class="text-muted" style="font-size:.74rem;"><i class="ph ph-clock me-1"></i>' + lastActiv + '</span>';
+        html += '<span class="text-muted r2k-text-74"><i class="ph ph-clock me-1"></i>' + lastActiv + '</span>';
         html += '</div>';
 
         /* contact info card */
@@ -2020,12 +2020,12 @@ $(function () {
         if (c.Area         || c.area)         contactRows += _cpField('Area',            _cpEsc(c.Area         || c.area), false);
         if (c.ContactPerson|| c.contactPerson)contactRows += _cpField('Contact Person',  _cpEsc(c.ContactPerson|| c.contactPerson), false);
         if (c.DateOfBirth  || c.dateOfBirth)  contactRows += _cpField('Date of Birth',   _cpFmtDate(c.DateOfBirth || c.dateOfBirth), false);
-        html += _cpCard('ph ph-user', 'text-primary', 'CONTACT INFORMATION', '<div class="row g-2" style="font-size:.83rem;">' + contactRows + '</div>');
+        html += _cpCard('ph ph-user', 'text-primary', 'CONTACT INFORMATION', '<div class="row g-2 r2k-text-82">' + contactRows + '</div>');
 
         /* GST & financial card */
         var finRows = '';
-        if (c.GSTIN       || c.gstin)        finRows += _cpField('GSTIN',    '<div class="fw-semibold" style="font-family:monospace;">' + _cpEsc(c.GSTIN || c.gstin) + '</div>', true);
-        if (c.PANNumber   || c.panNumber)     finRows += _cpField('PAN',      '<div style="font-family:monospace;">' + _cpEsc(c.PANNumber || c.panNumber) + '</div>', true);
+        if (c.GSTIN       || c.gstin)        finRows += _cpField('GSTIN',    '<div class="fw-semibold font-monospace">' + _cpEsc(c.GSTIN || c.gstin) + '</div>', true);
+        if (c.PANNumber   || c.panNumber)     finRows += _cpField('PAN',      '<div class="font-monospace">' + _cpEsc(c.PANNumber || c.panNumber) + '</div>', true);
         var creditLimit   = parseFloat(c.CreditLimit   || c.creditLimit   || 0);
         var creditPeriod  = parseInt  (c.CreditPeriod  || c.creditPeriod  || 0);
         var discountPct   = parseFloat(c.DiscountPercent|| c.discountPercent|| 0);
@@ -2038,9 +2038,9 @@ $(function () {
             var obCls = obType === 'Debit' ? 'text-success' : 'text-danger';
             var obLbl = obType === 'Debit' ? 'To Collect' : 'To Pay';
             finRows += _cpField('Opening Balance',
-                '<div class="' + obCls + '">' + _cpFmt(obVal) + ' <span class="badge bg-label-secondary ms-1" style="font-size:var(--r2k-text-65);">' + obLbl + '</span></div>', true);
+                '<div class="' + obCls + '">' + _cpFmt(obVal) + ' <span class="badge bg-label-secondary ms-1 r2k-text-65">' + obLbl + '</span></div>', true);
         }
-        html += _cpCard('ph ph-buildings', 'text-warning', 'GST & FINANCIAL', '<div class="row g-2" style="font-size:.83rem;">' + finRows + '</div>');
+        html += _cpCard('ph ph-buildings', 'text-warning', 'GST & FINANCIAL', '<div class="row g-2 r2k-text-82">' + finRows + '</div>');
 
         /* address card */
         if (billing || shipping) {
@@ -2057,7 +2057,7 @@ $(function () {
                           shipping.Pincode || shipping.pincode].filter(Boolean).join(', ');
                 addrRows += _cpField('Shipping Address', _cpEsc(sp), false);
             }
-            html += _cpCard('ph ph-map-pin', 'text-danger', 'ADDRESS', '<div class="row g-3" style="font-size:var(--r2k-text-82);">' + addrRows + '</div>');
+            html += _cpCard('ph ph-map-pin', 'text-danger', 'ADDRESS', '<div class="row g-3 r2k-text-82">' + addrRows + '</div>');
         }
 
         /* tags / type / group */
@@ -2069,7 +2069,7 @@ $(function () {
 
         /* notes blurb */
         if (c.Notes || c.notes) {
-            html += '<div class="mt-3 p-3 rounded" style="background:#fffbe6;border:1px solid #ffe58f;font-size:var(--r2k-text-82);">'
+            html += '<div class="mt-3 p-3 rounded r2k-text-82" style="background:#fffbe6;border:1px solid #ffe58f">'
                  +  '<i class="ph ph-info text-warning me-1"></i>' + _cpEsc(c.Notes || c.notes) + '</div>';
         }
         html += '</div>'; /* end left col */
@@ -2090,10 +2090,10 @@ $(function () {
         kpiCards.forEach(function(k){
             html += '<div class="col-6"><div class="card border shadow-none h-100"><div class="card-body p-3">'
                  +  '<div class="d-flex align-items-center gap-2 mb-1">'
-                 +  '<div class="avatar avatar-xs"><span class="avatar-initial rounded bg-label-' + k.color + '"><i class="' + k.icon + '" style="font-size:var(--r2k-text-90);"></i></span></div>'
-                 +  '<span class="text-muted" style="font-size:var(--r2k-text-sm);">' + k.label + '</span></div>'
-                 +  '<div class="fw-bold text-' + k.color + '" style="font-size:.92rem;">' + k.value + '</div>'
-                 +  '<div class="text-muted" style="font-size:var(--r2k-text-70);">' + k.sub + '</div>'
+                 +  '<div class="avatar avatar-xs"><span class="avatar-initial rounded bg-label-' + k.color + '"><i class="' + k.icon + ' r2k-text-90"></i></span></div>'
+                 +  '<span class="text-muted r2k-text-sm">' + k.label + '</span></div>'
+                 +  '<div class="fw-bold text-' + k.color + ' r2k-text-90">' + k.value + '</div>'
+                 +  '<div class="text-muted r2k-text-70">' + k.sub + '</div>'
                  +  '</div></div></div>';
         });
         html += '</div>';
@@ -2108,22 +2108,22 @@ $(function () {
             html += '<div class="card border shadow-none mb-3">'
                  +  '<div class="card-header py-2 px-3 bg-light d-flex align-items-center gap-2">'
                  +  '<i class="ph ph-trend-up text-success"></i>'
-                 +  '<span class="fw-semibold" style="font-size:var(--r2k-text-82);">PROFITABILITY</span>'
-                 +  '<span class="badge bg-label-' + mrgColor + ' ms-auto" style="font-size:var(--r2k-text-70);">' + pMargin + '% margin</span>'
-                 +  '</div><div class="card-body p-3"><div class="row g-2 text-center" style="font-size:var(--r2k-text-md);">'
-                 +  '<div class="col-4"><div class="text-muted mb-1" style="font-size:var(--r2k-text-xs);">Revenue</div><div class="fw-bold text-primary" style="font-size:var(--r2k-text-82);">' + _cpFmt(pRev) + '</div></div>'
-                 +  '<div class="col-4"><div class="text-muted mb-1" style="font-size:var(--r2k-text-xs);">Est. COGS</div><div class="fw-bold text-danger" style="font-size:var(--r2k-text-82);">' + _cpFmt(pCogs) + '</div></div>'
-                 +  '<div class="col-4"><div class="text-muted mb-1" style="font-size:var(--r2k-text-xs);">Gross Profit</div><div class="fw-bold text-' + (pProfit >= 0 ? 'success' : 'danger') + '" style="font-size:var(--r2k-text-82);">' + _cpFmt(Math.abs(pProfit)) + '</div></div>'
+                 +  '<span class="fw-semibold r2k-text-82">PROFITABILITY</span>'
+                 +  '<span class="badge bg-label-' + mrgColor + ' ms-auto r2k-text-70">' + pMargin + '% margin</span>'
+                 +  '</div><div class="card-body p-3"><div class="row g-2 text-center r2k-text-md">'
+                 +  '<div class="col-4"><div class="text-muted mb-1 r2k-text-xs">Revenue</div><div class="fw-bold text-primary r2k-text-82">' + _cpFmt(pRev) + '</div></div>'
+                 +  '<div class="col-4"><div class="text-muted mb-1 r2k-text-xs">Est. COGS</div><div class="fw-bold text-danger r2k-text-82">' + _cpFmt(pCogs) + '</div></div>'
+                 +  '<div class="col-4"><div class="text-muted mb-1 r2k-text-xs">Gross Profit</div><div class="fw-bold text-' + (pProfit >= 0 ? 'success' : 'danger') + '" style="font-size:var(--r2k-text-82);">' + _cpFmt(Math.abs(pProfit)) + '</div></div>'
                  +  '</div></div></div>';
         }
 
         /* monthly sales bar chart */
         html += '<div class="card border shadow-none"><div class="card-header py-2 px-3 bg-light d-flex align-items-center gap-2">'
              +  '<i class="ph ph-chart-bar text-primary"></i>'
-             +  '<span class="fw-semibold" style="font-size:var(--r2k-text-82);">SALES — LAST 6 MONTHS</span>'
+             +  '<span class="fw-semibold r2k-text-82">SALES — LAST 6 MONTHS</span>'
              +  '</div><div class="card-body p-3">';
         if (!monthly.length) {
-            html += '<div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted" style="font-size:var(--r2k-text-82);">'
+            html += '<div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted r2k-text-82">'
                  +  '<i class="ph ph-chart-bar fs-3 mb-1"></i>No invoice data in this period</div>';
         } else {
             var maxVal = Math.max.apply(null, monthly.map(function(r){ return parseFloat(r.Total || r.total || 0); })) || 1;
@@ -2133,10 +2133,10 @@ $(function () {
                 var pct = Math.min(100, Math.round((tot / maxVal) * 100));
                 var lbl = (row.MonthLabel || row.monthLabel || '').substring(0, 3);
                 html += '<div class="d-flex flex-column align-items-center gap-1 flex-grow-1">'
-                     +  '<div class="text-muted" style="font-size:var(--r2k-text-65);" title="' + cur + ' ' + smartDecimal(tot) + '">'
+                     +  '<div class="text-muted r2k-text-65" title="' + cur + ' ' + smartDecimal(tot) + '">'
                      +  cur + (tot / 1000).toFixed(1) + 'k</div>'
                      +  '<div class="w-100 rounded-top" style="height:' + Math.max(4, pct) + 'px;background:#696cff;opacity:.8;min-width:20px;"></div>'
-                     +  '<div class="text-muted" style="font-size:var(--r2k-text-xs);">' + _cpEsc(lbl) + '</div>'
+                     +  '<div class="text-muted r2k-text-xs">' + _cpEsc(lbl) + '</div>'
                      +  '</div>';
             });
             html += '</div>';
@@ -2159,13 +2159,13 @@ $(function () {
             html += '<div class="card border shadow-none mt-3">'
                  +  '<div class="card-header py-2 px-3 bg-light d-flex align-items-center gap-2">'
                  +  '<i class="ph ph-clock-countdown text-danger"></i>'
-                 +  '<span class="fw-semibold" style="font-size:var(--r2k-text-82);">OUTSTANDING AGEING</span>'
-                 +  '<span class="text-muted ms-auto" style="font-size:var(--r2k-text-70);">Total: ' + _cpFmt(ageingTotal) + '</span>'
-                 +  '</div><div class="card-body p-2"><div class="row g-1 text-center" style="font-size:.74rem;">';
+                 +  '<span class="fw-semibold r2k-text-82">OUTSTANDING AGEING</span>'
+                 +  '<span class="text-muted ms-auto r2k-text-70">Total: ' + _cpFmt(ageingTotal) + '</span>'
+                 +  '</div><div class="card-body p-2"><div class="row g-1 text-center r2k-text-74">';
             buckets.forEach(function(b){
                 html += '<div class="col-3"><div class="p-2 rounded bg-label-' + b.color + '">'
-                     +  '<div class="text-muted mb-1" style="font-size:var(--r2k-text-65);">' + b.label + '</div>'
-                     +  '<div class="fw-bold" style="font-size:var(--r2k-text-75);">' + (b.val > 0 ? _cpFmt(b.val) : '—') + '</div>'
+                     +  '<div class="text-muted mb-1 r2k-text-65">' + b.label + '</div>'
+                     +  '<div class="fw-bold r2k-text-75">' + (b.val > 0 ? _cpFmt(b.val) : '—') + '</div>'
                      +  '</div></div>';
             });
             html += '</div></div></div>';
@@ -2207,7 +2207,7 @@ $(function () {
                  +  _cpEsc(mod.label || mod.Label || '')
                  +  (rows.length ? '<span class="badge bg-label-primary ms-2">' + rows.length + '</span>' : '')
                  +  '</span>'
-                 +  '<span class="cp-tx-status-text me-2 text-muted fw-normal" style="font-size:var(--r2k-text-sm);white-space:nowrap;">'
+                 +  '<span class="cp-tx-status-text me-2 text-muted fw-normal r2k-text-sm" style="white-space:nowrap">'
                  +  (rows.length ? 'Recent ' + rows.length : 'No records') + '</span>'
                  +  '</button></h2>';
             if (createUrl) {
@@ -2218,10 +2218,10 @@ $(function () {
             html += '<div id="' + cId + '" class="accordion-collapse collapse ' + (isOpen ? 'show' : '') + '">';
             html += '<div class="accordion-body p-0">';
             if (!rows.length) {
-                html += '<div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted" style="font-size:var(--r2k-text-82);">'
+                html += '<div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted r2k-text-82">'
                      +  '<i class="ph ph-file fs-2 mb-1 opacity-50"></i>No ' + _cpEsc((mod.label || mod.Label || '').toLowerCase()) + ' found for this customer.</div>';
             } else {
-                html += '<div class="table-responsive"><table class="table table-sm table-hover mb-0" style="font-size:var(--r2k-text-82);">'
+                html += '<div class="table-responsive"><table class="table table-sm table-hover mb-0 r2k-text-82">'
                      +  '<thead class="table-light"><tr><th class="px-3">Ref No</th><th>Date</th><th class="text-end">Amount</th><th class="text-end">Balance</th><th>Status</th></tr></thead><tbody>';
                 rows.forEach(function(r) {
                     var status   = r.DocStatus || r.docStatus || '—';
@@ -2238,7 +2238,7 @@ $(function () {
                 html += '</tbody></table></div>';
                 if (moduleRoutes[mUID]) {
                     html += '<div class="px-3 py-2 border-top text-end">'
-                         +  '<a href="' + moduleRoutes[mUID] + '?party=' + custUID + '" class="text-primary" style="font-size:var(--r2k-text-78);" target="_blank">'
+                         +  '<a href="' + moduleRoutes[mUID] + '?party=' + custUID + '" class="text-primary r2k-text-78" target="_blank">'
                          +  'View all ' + _cpEsc((mod.label || mod.Label || '').toLowerCase()) + ' <i class="ph ph-arrow-square-out ms-1"></i></a></div>';
                 }
             }
@@ -2263,7 +2263,7 @@ $(function () {
                  + '<button type="button" class="btn btn-sm btn-primary cp-stmt-btn" id="cpStmtApplyBtn"><i class="ph ph-funnel me-1"></i>Apply</button>'
                  + '<div class="dropdown ms-auto">'
                  + '<button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle cp-stmt-btn" data-bs-toggle="dropdown" data-bs-auto-close="true" aria-expanded="false" title="Export"><i class="ph ph-export me-1"></i>Export</button>'
-                 + '<ul class="dropdown-menu dropdown-menu-end r2k-export-menu" style="min-width:260px;font-size:.83rem;">'
+                 + '<ul class="dropdown-menu dropdown-menu-end r2k-export-menu r2k-text-82" style="min-width:260px">'
                  + '<li><a class="dropdown-item" id="cpStmtPrintBtn" href="javascript:void(0);"><i class="ph ph-printer me-2 text-secondary"></i>Print Preview<small class="text-muted ms-1">(Preview before printing)</small></a></li>'
                  + '<li><hr class="dropdown-divider my-1"></li>'
                  + '<li><a class="dropdown-item" id="cpStmtCsvBtn" href="javascript:void(0);"><i class="ph ph-file-csv me-2 text-success"></i>CSV<small class="text-muted ms-1">(Comma Separated, opens in any spreadsheet)</small></a></li>'
@@ -2432,7 +2432,7 @@ $(function () {
      * @returns {string}
      */
     function _cpField(label, valueHtml, isSemibold) {
-        return '<div class="col-sm-6"><div class="text-muted mb-1" style="font-size:var(--r2k-text-sm);">' + label + '</div>'
+        return '<div class="col-sm-6"><div class="text-muted mb-1 r2k-text-sm">' + label + '</div>'
              + '<div' + (isSemibold ? '' : '') + '>' + valueHtml + '</div></div>';
     }
     /**
@@ -2447,7 +2447,7 @@ $(function () {
         return '<div class="card border shadow-none mb-3">'
              + '<div class="card-header py-2 px-3 bg-light d-flex align-items-center gap-2">'
              + '<i class="' + icon + ' ' + iconCls + '"></i>'
-             + '<span class="fw-semibold" style="font-size:var(--r2k-text-82);">' + heading + '</span>'
+             + '<span class="fw-semibold r2k-text-82">' + heading + '</span>'
              + '</div><div class="card-body p-3">' + bodyHtml + '</div></div>';
     }
 

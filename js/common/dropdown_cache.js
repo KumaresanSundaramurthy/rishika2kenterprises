@@ -404,9 +404,6 @@ window.DropdownCache = (function ($) {
         if (!_promise) ready();
     }
 
-    function _esc(str) {
-        return $('<span>').text(str || '').html();
-    }
 
     // ── patchCategories — keep _data.categories in sync after CRUD ────────────
     // Called by updateCategoryOptions so the in-memory cache stays consistent

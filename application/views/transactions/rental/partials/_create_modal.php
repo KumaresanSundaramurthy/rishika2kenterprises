@@ -65,7 +65,7 @@
                             </div>
                             <div class="card-body p-0">
                                 <div class="table-responsive">
-                                    <table class="table table-sm mb-0" style="font-size:var(--r2k-text-82);">
+                                    <table class="table table-sm mb-0 r2k-text-82">
                                         <thead style="background:#f8fafc;">
                                             <tr>
                                                 <th style="padding:.5rem .75rem;">Machine</th>
@@ -78,7 +78,7 @@
                                         </thead>
                                         <tbody id="rntMachineRows">
                                             <tr id="rntNoMachinesRow">
-                                                <td colspan="6" class="text-center text-muted py-4" style="font-size:var(--r2k-text-85);">
+                                                <td colspan="6" class="text-center text-muted py-4 r2k-text-85">
                                                     <i class="ph ph-bicycle fs-4 d-block mb-2"></i>Click "Add Machine" to add rentable equipment
                                                 </td>
                                             </tr>
@@ -107,12 +107,12 @@
                             <div class="card-body">
 
                                 <div class="d-flex justify-content-between py-1 border-bottom">
-                                    <span class="text-muted" style="font-size:var(--r2k-text-82);">Rental Charge</span>
-                                    <span id="rntSummaryRentalCharge" style="font-size:var(--r2k-text-82);font-weight:600;"><?php echo htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹'); ?> 0.00</span>
+                                    <span class="text-muted r2k-text-82">Rental Charge</span>
+                                    <span class="r2k-text-82" id="rntSummaryRentalCharge" style="font-weight:600"><?php echo htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹'); ?> 0.00</span>
                                 </div>
                                 <div class="d-flex justify-content-between py-2">
                                     <span class="fw-semibold">Grand Total</span>
-                                    <span id="rntSummaryGrandTotal" style="font-weight:700;font-size:1rem;color:#7c3aed;"><?php echo htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹'); ?> 0.00</span>
+                                    <span class="r2k-text-md" id="rntSummaryGrandTotal" style="font-weight:700;color:#7c3aed"><?php echo htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹'); ?> 0.00</span>
                                 </div>
 
                                 <hr class="my-2">
@@ -124,7 +124,7 @@
                                         <span class="input-group-text"><?php echo htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹'); ?></span>
                                         <input type="number" id="rntDepositCollected" class="form-control" value="0" min="0" step="any">
                                     </div>
-                                    <div id="rntDepositSuggestion" class="text-muted mt-1" style="font-size:var(--r2k-text-sm);"></div>
+                                    <div id="rntDepositSuggestion" class="text-muted mt-1 r2k-text-sm"></div>
                                 </div>
 
                                 <!-- Deposit Payment Type -->
@@ -146,8 +146,8 @@
                                 <hr class="my-2">
 
                                 <div class="d-flex justify-content-between">
-                                    <span class="text-muted" style="font-size:var(--r2k-text-82);">Balance After Deposit</span>
-                                    <span id="rntSummaryBalance" style="font-size:var(--r2k-text-82);font-weight:600;color:#dc2626;"><?php echo htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹'); ?> 0.00</span>
+                                    <span class="text-muted r2k-text-82">Balance After Deposit</span>
+                                    <span class="r2k-text-82" id="rntSummaryBalance" style="font-weight:600;color:#dc2626"><?php echo htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹'); ?> 0.00</span>
                                 </div>
 
                             </div>

@@ -74,7 +74,7 @@
                                     <div class="d-none mt-3" id="pendingUpgradeAlert">
                                         <div class="d-flex align-items-center gap-2 px-3 py-2 rounded-3" style="background:rgba(255,193,7,.12);border:1px solid rgba(255,193,7,.35);">
                                             <i class="ph ph-warning text-warning fs-5"></i>
-                                            <span class="text-warning fw-semibold" style="font-size:var(--r2k-text-md);" id="pendingUpgradeMsg">You have a pending upgrade payment. Complete it to activate your new plan.</span>
+                                            <span class="text-warning fw-semibold r2k-text-md" id="pendingUpgradeMsg">You have a pending upgrade payment. Complete it to activate your new plan.</span>
                                         </div>
                                     </div>
 
@@ -136,7 +136,7 @@
                     </button>
                 </div>
                 <div class="modal-body">
-                    <p class="text-muted mb-3" style="font-size:var(--r2k-text-md);">Choose a plan to renew. You can keep your current plan or select a different one.</p>
+                    <p class="text-muted mb-3 r2k-text-md">Choose a plan to renew. You can keep your current plan or select a different one.</p>
                     <div id="renewPlanCards" class="row g-3">
                         <div class="col-12 text-center py-3">
                             <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
@@ -198,8 +198,8 @@
                         <div class="d-flex align-items-start gap-2 px-3 py-2 rounded-3" style="background:rgba(105,108,255,.08);border:1px solid rgba(105,108,255,.3);">
                             <i class="ph ph-trend-up fs-5 mt-1" style="color:#696cff;flex-shrink:0;"></i>
                             <div>
-                                <div class="fw-semibold" style="font-size:var(--r2k-text-md);color:#696cff;">Plan Upgrade</div>
-                                <div style="font-size:var(--r2k-text-md);color:var(--bs-secondary-color,#6c757d);">You are upgrading to a higher plan. Additional modules and features will be unlocked once the payment is confirmed.</div>
+                                <div class="fw-semibold r2k-text-md" style="color:#696cff">Plan Upgrade</div>
+                                <div class="r2k-text-md" style="color:var(--bs-secondary-color,#6c757d)">You are upgrading to a higher plan. Additional modules and features will be unlocked once the payment is confirmed.</div>
                             </div>
                         </div>
                     </div>
@@ -207,8 +207,8 @@
                         <div class="d-flex align-items-start gap-2 px-3 py-2 rounded-3" style="background:rgba(234,88,12,.08);border:1px solid rgba(234,88,12,.3);">
                             <i class="ph ph-warning fs-5 mt-1" style="color:#ea580c;flex-shrink:0;"></i>
                             <div>
-                                <div class="fw-semibold" style="font-size:var(--r2k-text-md);color:#ea580c;">Downgrade Warning</div>
-                                <div style="font-size:var(--r2k-text-md);color:var(--bs-secondary-color,#6c757d);">Some modules or features available in your current plan may be disabled after switching to this plan. Please review your module access before confirming.</div>
+                                <div class="fw-semibold r2k-text-md" style="color:#ea580c">Downgrade Warning</div>
+                                <div class="r2k-text-md" style="color:var(--bs-secondary-color,#6c757d)">Some modules or features available in your current plan may be disabled after switching to this plan. Please review your module access before confirming.</div>
                             </div>
                         </div>
                     </div>

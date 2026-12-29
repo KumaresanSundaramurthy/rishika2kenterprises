@@ -61,15 +61,15 @@ $initials = strtoupper(substr($words[0] ?? '', 0, 1)) . strtoupper(substr($words
                         <i class="ph ph-heart me-1"></i><?php echo htmlspecialchars($HealthData['HealthScore']); ?>
                     </span>
                     <?php if ($HealthData['OverdueCount'] > 0): ?>
-                    <span class="badge bg-label-danger" style="font-size:var(--r2k-text-sm);">
+                    <span class="badge bg-label-danger r2k-text-sm">
                         <i class="ph ph-warning-circle me-1"></i><?php echo $HealthData['OverdueCount']; ?> overdue
                     </span>
                     <?php endif; ?>
                     <?php if ($HealthData['CollectionRate'] < 100 && $HealthData['CollectionRate'] > 0): ?>
-                    <span class="text-muted" style="font-size:.74rem;"><?php echo $HealthData['CollectionRate']; ?>% collected</span>
+                    <span class="text-muted r2k-text-74"><?php echo $HealthData['CollectionRate']; ?>% collected</span>
                     <?php endif; ?>
                 </div>
-                <span class="text-muted" style="font-size:.74rem;">
+                <span class="text-muted r2k-text-74">
                     <i class="ph ph-clock me-1"></i>
                     <?php if ($HealthData['DaysSinceLastTx'] === null): ?>
                         No transactions yet
@@ -87,14 +87,14 @@ $initials = strtoupper(substr($words[0] ?? '', 0, 1)) . strtoupper(substr($words
             <div class="card border shadow-none mb-3">
                 <div class="card-header py-2 px-3 bg-light d-flex align-items-center gap-2">
                     <i class="ph ph-user text-primary"></i>
-                    <span class="fw-semibold" style="font-size:var(--r2k-text-82);">CONTACT INFORMATION</span>
+                    <span class="fw-semibold r2k-text-82">CONTACT INFORMATION</span>
                 </div>
                 <div class="card-body p-3">
-                    <div class="row g-2" style="font-size:.83rem;">
+                    <div class="row g-2 r2k-text-82">
 
                         <?php if (!empty($Cust->MobileNumber)): ?>
                         <div class="col-sm-6">
-                            <div class="text-muted mb-1" style="font-size:var(--r2k-text-sm);">Mobile</div>
+                            <div class="text-muted mb-1 r2k-text-sm">Mobile</div>
                             <div class="fw-semibold">
                                 <?php if (!empty($Cust->CountryCode)): ?>
                                     <span class="text-muted"><?php echo htmlspecialchars($Cust->CountryCode); ?></span>
@@ -110,35 +110,35 @@ $initials = strtoupper(substr($words[0] ?? '', 0, 1)) . strtoupper(substr($words
 
                         <?php if (!empty($Cust->EmailAddress)): ?>
                         <div class="col-sm-6">
-                            <div class="text-muted mb-1" style="font-size:var(--r2k-text-sm);">Email</div>
+                            <div class="text-muted mb-1 r2k-text-sm">Email</div>
                             <div class="fw-semibold text-truncate"><?php echo htmlspecialchars($Cust->EmailAddress); ?></div>
                         </div>
                         <?php endif; ?>
 
                         <?php if (!empty($Cust->CompanyName)): ?>
                         <div class="col-sm-6">
-                            <div class="text-muted mb-1" style="font-size:var(--r2k-text-sm);">Company</div>
+                            <div class="text-muted mb-1 r2k-text-sm">Company</div>
                             <div><?php echo htmlspecialchars($Cust->CompanyName); ?></div>
                         </div>
                         <?php endif; ?>
 
                         <?php if (!empty($Cust->Area)): ?>
                         <div class="col-sm-6">
-                            <div class="text-muted mb-1" style="font-size:var(--r2k-text-sm);">Area</div>
+                            <div class="text-muted mb-1 r2k-text-sm">Area</div>
                             <div><?php echo htmlspecialchars($Cust->Area); ?></div>
                         </div>
                         <?php endif; ?>
 
                         <?php if (!empty($Cust->ContactPerson)): ?>
                         <div class="col-sm-6">
-                            <div class="text-muted mb-1" style="font-size:var(--r2k-text-sm);">Contact Person</div>
+                            <div class="text-muted mb-1 r2k-text-sm">Contact Person</div>
                             <div><?php echo htmlspecialchars($Cust->ContactPerson); ?></div>
                         </div>
                         <?php endif; ?>
 
                         <?php if (!empty($Cust->DateOfBirth)): ?>
                         <div class="col-sm-6">
-                            <div class="text-muted mb-1" style="font-size:var(--r2k-text-sm);">Date of Birth</div>
+                            <div class="text-muted mb-1 r2k-text-sm">Date of Birth</div>
                             <div><?php echo date($DateFormat, strtotime($Cust->DateOfBirth)); ?></div>
                         </div>
                         <?php endif; ?>
@@ -151,42 +151,42 @@ $initials = strtoupper(substr($words[0] ?? '', 0, 1)) . strtoupper(substr($words
             <div class="card border shadow-none mb-3">
                 <div class="card-header py-2 px-3 bg-light d-flex align-items-center gap-2">
                     <i class="ph ph-buildings text-warning"></i>
-                    <span class="fw-semibold" style="font-size:var(--r2k-text-82);">GST & FINANCIAL</span>
+                    <span class="fw-semibold r2k-text-82">GST & FINANCIAL</span>
                 </div>
                 <div class="card-body p-3">
-                    <div class="row g-2" style="font-size:.83rem;">
+                    <div class="row g-2 r2k-text-82">
 
                         <?php if (!empty($Cust->GSTIN)): ?>
                         <div class="col-sm-6">
-                            <div class="text-muted mb-1" style="font-size:var(--r2k-text-sm);">GSTIN</div>
-                            <div class="fw-semibold" style="font-family:monospace;"><?php echo htmlspecialchars($Cust->GSTIN); ?></div>
+                            <div class="text-muted mb-1 r2k-text-sm">GSTIN</div>
+                            <div class="fw-semibold font-monospace"><?php echo htmlspecialchars($Cust->GSTIN); ?></div>
                         </div>
                         <?php endif; ?>
 
                         <?php if (!empty($Cust->PANNumber)): ?>
                         <div class="col-sm-6">
-                            <div class="text-muted mb-1" style="font-size:var(--r2k-text-sm);">PAN</div>
-                            <div style="font-family:monospace;"><?php echo htmlspecialchars($Cust->PANNumber); ?></div>
+                            <div class="text-muted mb-1 r2k-text-sm">PAN</div>
+                            <div class="font-monospace"><?php echo htmlspecialchars($Cust->PANNumber); ?></div>
                         </div>
                         <?php endif; ?>
 
                         <?php if (!empty($Cust->CreditLimit) && $Cust->CreditLimit > 0): ?>
                         <div class="col-sm-6">
-                            <div class="text-muted mb-1" style="font-size:var(--r2k-text-sm);">Credit Limit</div>
+                            <div class="text-muted mb-1 r2k-text-sm">Credit Limit</div>
                             <div><?php echo $fmt((float)$Cust->CreditLimit); ?></div>
                         </div>
                         <?php endif; ?>
 
                         <?php if (!empty($Cust->CreditPeriod) && $Cust->CreditPeriod > 0): ?>
                         <div class="col-sm-6">
-                            <div class="text-muted mb-1" style="font-size:var(--r2k-text-sm);">Credit Period</div>
+                            <div class="text-muted mb-1 r2k-text-sm">Credit Period</div>
                             <div><?php echo (int)$Cust->CreditPeriod; ?> days</div>
                         </div>
                         <?php endif; ?>
 
                         <?php if (!empty($Cust->DiscountPercent) && $Cust->DiscountPercent > 0): ?>
                         <div class="col-sm-6">
-                            <div class="text-muted mb-1" style="font-size:var(--r2k-text-sm);">Default Discount</div>
+                            <div class="text-muted mb-1 r2k-text-sm">Default Discount</div>
                             <div><?php echo smartDecimal($Cust->DiscountPercent ?? 0); ?>%</div>
                         </div>
                         <?php endif; ?>
@@ -197,10 +197,10 @@ $initials = strtoupper(substr($words[0] ?? '', 0, 1)) . strtoupper(substr($words
                         if ($obVal > 0):
                         ?>
                         <div class="col-sm-6">
-                            <div class="text-muted mb-1" style="font-size:var(--r2k-text-sm);">Opening Balance</div>
+                            <div class="text-muted mb-1 r2k-text-sm">Opening Balance</div>
                             <div class="<?php echo $obType === 'Debit' ? 'text-success' : 'text-danger'; ?>">
                                 <?php echo $fmt($obVal); ?>
-                                <span class="badge bg-label-secondary ms-1" style="font-size:var(--r2k-text-65);"><?php echo $obType === 'Debit' ? 'To Collect' : 'To Pay'; ?></span>
+                                <span class="badge bg-label-secondary ms-1 r2k-text-65"><?php echo $obType === 'Debit' ? 'To Collect' : 'To Pay'; ?></span>
                             </div>
                         </div>
                         <?php endif; ?>
@@ -214,13 +214,13 @@ $initials = strtoupper(substr($words[0] ?? '', 0, 1)) . strtoupper(substr($words
             <div class="card border shadow-none mb-3">
                 <div class="card-header py-2 px-3 bg-light d-flex align-items-center gap-2">
                     <i class="ph ph-map-pin text-danger"></i>
-                    <span class="fw-semibold" style="font-size:var(--r2k-text-82);">ADDRESS</span>
+                    <span class="fw-semibold r2k-text-82">ADDRESS</span>
                 </div>
                 <div class="card-body p-3">
-                    <div class="row g-3" style="font-size:var(--r2k-text-82);">
+                    <div class="row g-3 r2k-text-82">
                         <?php if ($BillingAddr): ?>
                         <div class="col-sm-6">
-                            <div class="text-muted mb-1" style="font-size:var(--r2k-text-sm);">Billing Address</div>
+                            <div class="text-muted mb-1 r2k-text-sm">Billing Address</div>
                             <div>
                                 <?php
                                 $bParts = array_filter([
@@ -237,7 +237,7 @@ $initials = strtoupper(substr($words[0] ?? '', 0, 1)) . strtoupper(substr($words
                         <?php endif; ?>
                         <?php if ($ShippingAddr): ?>
                         <div class="col-sm-6">
-                            <div class="text-muted mb-1" style="font-size:var(--r2k-text-sm);">Shipping Address</div>
+                            <div class="text-muted mb-1 r2k-text-sm">Shipping Address</div>
                             <div>
                                 <?php
                                 $sParts = array_filter([
@@ -273,7 +273,7 @@ $initials = strtoupper(substr($words[0] ?? '', 0, 1)) . strtoupper(substr($words
             <?php endif; ?>
 
             <?php if (!empty($Cust->Notes)): ?>
-            <div class="mt-3 p-3 rounded" style="background:#fffbe6;border:1px solid #ffe58f;font-size:var(--r2k-text-82);">
+            <div class="mt-3 p-3 rounded r2k-text-82" style="background:#fffbe6;border:1px solid #ffe58f">
                 <i class="ph ph-info text-warning me-1"></i>
                 <?php echo nl2br(htmlspecialchars($Cust->Notes)); ?>
             </div>
@@ -306,10 +306,10 @@ $initials = strtoupper(substr($words[0] ?? '', 0, 1)) . strtoupper(substr($words
                                         <i class="<?php echo $card['icon']; ?>" style="font-size:var(--r2k-text-90);"></i>
                                     </span>
                                 </div>
-                                <span class="text-muted" style="font-size:var(--r2k-text-sm);"><?php echo $card['label']; ?></span>
+                                <span class="text-muted r2k-text-sm"><?php echo $card['label']; ?></span>
                             </div>
                             <div class="fw-bold text-<?php echo $card['color']; ?>" style="font-size:.92rem;"><?php echo $card['value']; ?></div>
-                            <div class="text-muted" style="font-size:var(--r2k-text-70);"><?php echo $card['sub']; ?></div>
+                            <div class="text-muted r2k-text-70"><?php echo $card['sub']; ?></div>
                         </div>
                     </div>
                 </div>
@@ -321,7 +321,7 @@ $initials = strtoupper(substr($words[0] ?? '', 0, 1)) . strtoupper(substr($words
             <div class="card border shadow-none mb-3">
                 <div class="card-header py-2 px-3 bg-light d-flex align-items-center gap-2">
                     <i class="ph ph-trend-up text-success"></i>
-                    <span class="fw-semibold" style="font-size:var(--r2k-text-82);">PROFITABILITY</span>
+                    <span class="fw-semibold r2k-text-82">PROFITABILITY</span>
                     <?php
                     $mrgColor = $Profitability['Margin'] >= 20 ? 'success' : ($Profitability['Margin'] >= 10 ? 'warning' : 'danger');
                     ?>
@@ -330,17 +330,17 @@ $initials = strtoupper(substr($words[0] ?? '', 0, 1)) . strtoupper(substr($words
                     </span>
                 </div>
                 <div class="card-body p-3">
-                    <div class="row g-2 text-center" style="font-size:var(--r2k-text-md);">
+                    <div class="row g-2 text-center r2k-text-md">
                         <div class="col-4">
-                            <div class="text-muted mb-1" style="font-size:var(--r2k-text-xs);">Revenue</div>
-                            <div class="fw-bold text-primary" style="font-size:var(--r2k-text-82);"><?php echo $fmt($Profitability['Revenue']); ?></div>
+                            <div class="text-muted mb-1 r2k-text-xs">Revenue</div>
+                            <div class="fw-bold text-primary r2k-text-82"><?php echo $fmt($Profitability['Revenue']); ?></div>
                         </div>
                         <div class="col-4">
-                            <div class="text-muted mb-1" style="font-size:var(--r2k-text-xs);">Est. COGS</div>
-                            <div class="fw-bold text-danger" style="font-size:var(--r2k-text-82);"><?php echo $fmt($Profitability['COGS']); ?></div>
+                            <div class="text-muted mb-1 r2k-text-xs">Est. COGS</div>
+                            <div class="fw-bold text-danger r2k-text-82"><?php echo $fmt($Profitability['COGS']); ?></div>
                         </div>
                         <div class="col-4">
-                            <div class="text-muted mb-1" style="font-size:var(--r2k-text-xs);">Gross Profit</div>
+                            <div class="text-muted mb-1 r2k-text-xs">Gross Profit</div>
                             <div class="fw-bold text-<?php echo $Profitability['Profit'] >= 0 ? 'success' : 'danger'; ?>" style="font-size:var(--r2k-text-82);">
                                 <?php echo $fmt(abs($Profitability['Profit'])); ?>
                             </div>
@@ -354,13 +354,13 @@ $initials = strtoupper(substr($words[0] ?? '', 0, 1)) . strtoupper(substr($words
             <div class="card border shadow-none">
                 <div class="card-header py-2 px-3 bg-light d-flex align-items-center gap-2">
                     <i class="ph ph-chart-bar text-primary"></i>
-                    <span class="fw-semibold" style="font-size:var(--r2k-text-82);">SALES — LAST 6 MONTHS</span>
+                    <span class="fw-semibold r2k-text-82">SALES — LAST 6 MONTHS</span>
                 </div>
                 <div class="card-body p-3">
                     <?php
                     if (empty($MonthlySales)):
                     ?>
-                    <div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted" style="font-size:var(--r2k-text-82);">
+                    <div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted r2k-text-82">
                         <i class="ph ph-chart-bar fs-3 mb-1"></i>
                         No invoice data in this period
                     </div>
@@ -375,11 +375,11 @@ $initials = strtoupper(substr($words[0] ?? '', 0, 1)) . strtoupper(substr($words
                             $monthLbl = substr($row['MonthLabel'], 0, 3);
                         ?>
                         <div class="d-flex flex-column align-items-center gap-1 flex-grow-1">
-                            <div class="text-muted" style="font-size:var(--r2k-text-65);" title="<?php echo $Cur . ' ' . smartDecimal($row['Total']); ?>">
+                            <div class="text-muted r2k-text-65" title="<?php echo $Cur . ' ' . smartDecimal($row['Total']); ?>">
                                 <?php echo $Cur . number_format($row['Total'] / 1000, 1); ?>k
                             </div>
                             <div class="w-100 rounded-top" style="height:<?php echo max(4, $pct); ?>px;background:#696cff;opacity:.8;min-width:20px;"></div>
-                            <div class="text-muted" style="font-size:var(--r2k-text-xs);"><?php echo htmlspecialchars($monthLbl); ?></div>
+                            <div class="text-muted r2k-text-xs"><?php echo htmlspecialchars($monthLbl); ?></div>
                         </div>
                         <?php endforeach; ?>
                     </div>
@@ -395,11 +395,11 @@ $initials = strtoupper(substr($words[0] ?? '', 0, 1)) . strtoupper(substr($words
             <div class="card border shadow-none mt-3">
                 <div class="card-header py-2 px-3 bg-light d-flex align-items-center gap-2">
                     <i class="ph ph-clock-countdown text-danger"></i>
-                    <span class="fw-semibold" style="font-size:var(--r2k-text-82);">OUTSTANDING AGEING</span>
-                    <span class="text-muted ms-auto" style="font-size:var(--r2k-text-70);">Total: <?php echo $fmt($ageingTotal); ?></span>
+                    <span class="fw-semibold r2k-text-82">OUTSTANDING AGEING</span>
+                    <span class="text-muted ms-auto r2k-text-70">Total: <?php echo $fmt($ageingTotal); ?></span>
                 </div>
                 <div class="card-body p-2">
-                    <div class="row g-1 text-center" style="font-size:.74rem;">
+                    <div class="row g-1 text-center r2k-text-74">
                         <?php
                         $buckets = [
                             ['label' => '0–30 days',  'val' => $Ageing['Bucket_0_30'],   'color' => 'success'],
@@ -411,8 +411,8 @@ $initials = strtoupper(substr($words[0] ?? '', 0, 1)) . strtoupper(substr($words
                         ?>
                         <div class="col-3">
                             <div class="p-2 rounded bg-label-<?php echo $b['color']; ?>">
-                                <div class="text-muted mb-1" style="font-size:var(--r2k-text-65);"><?php echo $b['label']; ?></div>
-                                <div class="fw-bold" style="font-size:var(--r2k-text-75);"><?php echo $b['val'] > 0 ? $fmt($b['val']) : '—'; ?></div>
+                                <div class="text-muted mb-1 r2k-text-65"><?php echo $b['label']; ?></div>
+                                <div class="fw-bold r2k-text-75"><?php echo $b['val'] > 0 ? $fmt($b['val']) : '—'; ?></div>
                             </div>
                         </div>
                         <?php endforeach; ?>

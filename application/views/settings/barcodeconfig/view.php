@@ -1,30 +1,7 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php $this->load->view('common/header'); ?>
 
-<style>
-.bc-page-subtitle       { font-size:var(--r2k-text-md); }
-.bc-card-header-text    { font-size:var(--r2k-text-88); }
-.bc-type-icon           { width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0; }
-.bc-type-icon-barcode   { background: #e8f0fe; }
-.bc-type-icon-qr        { background: #e0f5fb; }
-.bc-type-icon i         { font-size: 1.2rem; }
-.bc-type-name           { font-size:var(--r2k-text-85); }
-.bc-type-desc           { font-size:var(--r2k-text-sm); }
-.bc-field-label         { font-size:var(--r2k-text-70); font-weight: 700; text-transform: uppercase; letter-spacing: .3px; }
-.bc-check-label         { font-size:var(--r2k-text-78); }
-.bc-section-title       { font-size:var(--r2k-text-70); font-weight: 700; text-transform: uppercase; letter-spacing: .3px; }
-.bc-select-format       { width: 110px; }
-.bc-input-barwidth      { width: 70px; }
-.bc-input-height        { width: 80px; }
-.bc-input-fontsize      { width: 70px; }
-.bc-input-color         { width: 46px; height: 32px; padding: 2px; }
-.bc-input-qrsize        { width: 80px; }
-.bc-select-errlevel     { width: 90px; }
-.bc-col-type            { width: 180px; }
-.bc-col-enabled         { width: 80px; }
-.bc-col-preview         { width: 140px; }
-.bc-preview-svg         { max-width: 130px; }
-</style>
+
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
     <div class="layout-container">

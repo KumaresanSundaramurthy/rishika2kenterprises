@@ -18,8 +18,12 @@ $svcUrl   = rtrim(getenv('SERVICES_PUBLIC_URL') ?: getenv('SERVICES_BASE_URL') ?
     <link rel="stylesheet" href="/assets/vendor/css/theme-default.css">
     <link rel="stylesheet" href="/assets/css/demo.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <style>
-        body { background: #f4f5fb; }
+
+
+    <link rel="stylesheet" href="/assets/css/global-scrollbar.css?v=<?php echo file_exists(FCPATH . 'assets/css/global-scrollbar.css') ? filemtime(FCPATH . 'assets/css/global-scrollbar.css') : time(); ?>" />
+
+<style>
+body { background: #f4f5fb; }
         .sp-wrapper {
             min-height: 100vh;
             display: flex;
@@ -48,9 +52,8 @@ $svcUrl   = rtrim(getenv('SERVICES_PUBLIC_URL') ?: getenv('SERVICES_BASE_URL') ?
         .btn-primary:hover { background: #6d28d9; border-color: #6d28d9; }
         .signin-link { text-align: center; margin-top: 20px; font-size: .875rem; color: #64748b; }
         .signin-link a { color: #7c3aed; font-weight: 500; text-decoration: none; }
-    </style>
 
-    <link rel="stylesheet" href="/assets/css/global-scrollbar.css?v=<?php echo file_exists(FCPATH . 'assets/css/global-scrollbar.css') ? filemtime(FCPATH . 'assets/css/global-scrollbar.css') : time(); ?>" />
+</style>
 </head>
 <body>
 <div class="sp-wrapper">
@@ -65,7 +68,7 @@ $svcUrl   = rtrim(getenv('SERVICES_PUBLIC_URL') ?: getenv('SERVICES_BASE_URL') ?
                 Hi <?php echo htmlspecialchars($user->firstName ?? ''); ?>, create a password to activate your account.
             </div>
 
-            <div id="spError" class="alert alert-danger py-2 px-3 mb-3" style="font-size:var(--r2k-text-85);display:none;">
+            <div id="spError" class="alert alert-danger py-2 px-3 mb-3 r2k-text-85" style="display:none">
                 <i class="ph ph-warning-circle me-1"></i><span id="spErrorText"></span>
             </div>
 

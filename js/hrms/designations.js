@@ -7,13 +7,6 @@
   var _desigIsDirty      = false;
   var _desigIsCreateMode = false;
 
-  /**
-   * @param {string} val
-   * @returns {string}
-   */
-  function _esc(val) {
-    return $('<div>').text(val).html();
-  }
 
   /**
    * @param {Array}  rows
@@ -44,31 +37,6 @@
         + '</div></td>'
         + '</tr>';
     });
-    return html;
-  }
-
-  /**
-   * @param {number} total
-   * @param {number} page
-   * @param {number} limit
-   * @returns {string}
-   */
-  function _buildPagination(total, page, limit) {
-    var totalPages = Math.ceil(total / limit);
-    if (totalPages <= 1) return '';
-    var from = (page - 1) * limit + 1;
-    var to   = Math.min(page * limit, total);
-    var html = '<div class="col-auto text-muted small">Showing ' + from + '–' + to + ' of ' + total + '</div>';
-    html += '<nav class="col-auto"><ul class="pagination pagination-sm mb-0 gap-1">';
-    html += '<li class="page-item' + (page <= 1 ? ' disabled' : '') + '"><a class="page-link" href="#" data-page="' + (page - 1) + '">&laquo;</a></li>';
-    var start = Math.max(1, page - 2);
-    var end   = Math.min(totalPages, start + 4);
-    start     = Math.max(1, end - 4);
-    for (var p = start; p <= end; p++) {
-      html += '<li class="page-item' + (p === page ? ' active' : '') + '"><a class="page-link" href="#" data-page="' + p + '">' + p + '</a></li>';
-    }
-    html += '<li class="page-item' + (page >= totalPages ? ' disabled' : '') + '"><a class="page-link" href="#" data-page="' + (page + 1) + '">&raquo;</a></li>';
-    html += '</ul></nav>';
     return html;
   }
 

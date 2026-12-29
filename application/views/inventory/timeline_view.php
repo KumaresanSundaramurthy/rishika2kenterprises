@@ -41,7 +41,7 @@ $this->load->view('common/transactions/header'); ?>
                                 title="Export">
                             <i class="ph ph-export me-1"></i>Export
                         </button>
-                        <ul class="dropdown-menu dropdown-menu-end r2k-export-menu" style="min-width:260px;font-size:var(--r2k-text-82);">
+                        <ul class="dropdown-menu dropdown-menu-end r2k-export-menu r2k-text-82" style="min-width:260px">
                             <li>
                                 <a class="dropdown-item" href="javascript:void(0);" onclick="invExportTimeline('Print')">
                                     <i class="ph ph-printer me-2 text-secondary"></i>Print Preview
@@ -85,16 +85,16 @@ $this->load->view('common/transactions/header'); ?>
                                 <thead class="r2k-thead">
                                     <tr>
                                         <th style="white-space:nowrap;">
-                                            <span class="tl-sortable" data-sort="ItemName" style="cursor:pointer;">Item <i class="ph ph-arrows-down-up tl-sort-icon" style="font-size:var(--r2k-text-md);opacity:.5;"></i></span>
+                                            <span class="tl-sortable" data-sort="ItemName" style="cursor:pointer;">Item <i class="ph ph-arrows-down-up tl-sort-icon r2k-text-md" style="opacity:.5"></i></span>
                                         </th>
                                         <th style="text-align:right;white-space:nowrap;">Stock In</th>
                                         <th style="text-align:right;white-space:nowrap;">Stock Out</th>
                                         <th style="text-align:right;white-space:nowrap;">
-                                            <span class="tl-sortable" data-sort="Price" style="cursor:pointer;">Price <i class="ph ph-arrows-down-up tl-sort-icon" style="font-size:var(--r2k-text-md);opacity:.5;"></i></span>
+                                            <span class="tl-sortable" data-sort="Price" style="cursor:pointer;">Price <i class="ph ph-arrows-down-up tl-sort-icon r2k-text-md" style="opacity:.5"></i></span>
                                         </th>
                                         <th style="white-space:nowrap;">Source</th>
                                         <th style="white-space:nowrap;">
-                                            <span class="tl-sortable" data-sort="Category" style="cursor:pointer;">Category <i class="ph ph-arrows-down-up tl-sort-icon" style="font-size:var(--r2k-text-md);opacity:.5;"></i></span>
+                                            <span class="tl-sortable" data-sort="Category" style="cursor:pointer;">Category <i class="ph ph-arrows-down-up tl-sort-icon r2k-text-md" style="opacity:.5"></i></span>
                                         </th>
                                         <th style="min-width:140px;">Remarks</th>
                                         <th style="white-space:nowrap;">Date / Updated By</th>
@@ -147,7 +147,7 @@ $this->load->view('common/transactions/header'); ?>
         <label class="small fw-semibold mb-0" for="tlItemFilterBoxSelectAll">Select All</label>
     </div>
     <div class="catg-list" style="max-height:220px;overflow-y:auto;" id="tlItemList">
-        <div class="text-center py-3 text-muted" style="font-size:var(--r2k-text-md);">Loading items…</div>
+        <div class="text-center py-3 text-muted r2k-text-md">Loading items…</div>
     </div>
     <div class="catg-filter-footer">
         <button type="button" class="btn btn-primary btn-sm tcf-apply-btn">
@@ -222,16 +222,16 @@ $this->load->view('common/transactions/header'); ?>
             <div class="modal-body px-4 pt-3 pb-4">
                 <input type="hidden" id="tlEditLedgerUID">
                 <div class="mb-3">
-                    <label class="form-label fw-medium" style="font-size:var(--r2k-text-85);">Quantity</label>
+                    <label class="form-label fw-medium r2k-text-85">Quantity</label>
                     <input type="text" class="form-control" id="tlEditAdjQtyDisplay" disabled>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label fw-medium" style="font-size:var(--r2k-text-85);">Remarks</label>
+                    <label class="form-label fw-medium r2k-text-85">Remarks</label>
                     <textarea class="form-control" id="tlEditAdjNotes" rows="2"
                               placeholder="Optional remarks" style="resize:none;"></textarea>
                 </div>
                 <div class="mb-1">
-                    <label class="form-label fw-medium" style="font-size:var(--r2k-text-85);">Record Time</label>
+                    <label class="form-label fw-medium r2k-text-85">Record Time</label>
                     <div class="input-group">
                         <input type="text" class="form-control" id="tlEditAdjDateDisplay" disabled>
                         <span class="input-group-text"><i class="ph ph-calendar-blank"></i></span>

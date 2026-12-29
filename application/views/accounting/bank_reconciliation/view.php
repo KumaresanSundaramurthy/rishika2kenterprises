@@ -53,31 +53,31 @@ $this->load->view('common/header'); ?>
                         <div class="row g-3">
                             <div class="col-6 col-md-3">
                                 <div class="card text-center py-3 h-100">
-                                    <div class="text-muted" style="font-size:var(--r2k-text-70);text-transform:uppercase;letter-spacing:.3px;"><?php echo 'Opening Balance'; ?></div>
-                                    <div class="fw-bold mt-1" id="brStatOpening" style="font-size:1rem;">—</div>
+                                    <div class="text-muted r2k-text-70" style="text-transform:uppercase;letter-spacing:.3px"><?php echo 'Opening Balance'; ?></div>
+                                    <div class="fw-bold mt-1 r2k-text-md" id="brStatOpening">—</div>
                                 </div>
                             </div>
                             <div class="col-6 col-md-3">
                                 <div class="card text-center py-3 h-100">
-                                    <div class="text-muted" style="font-size:var(--r2k-text-70);text-transform:uppercase;letter-spacing:.3px;"><?php echo 'Book Closing Balance'; ?></div>
-                                    <div class="fw-bold mt-1" id="brStatBook" style="font-size:1rem;color:#7c3aed;">—</div>
+                                    <div class="text-muted r2k-text-70" style="text-transform:uppercase;letter-spacing:.3px"><?php echo 'Book Closing Balance'; ?></div>
+                                    <div class="fw-bold mt-1 r2k-text-md" id="brStatBook" style="color:#7c3aed">—</div>
                                 </div>
                             </div>
                             <div class="col-6 col-md-3">
                                 <div class="card text-center py-3 h-100">
-                                    <div class="text-muted" style="font-size:var(--r2k-text-70);text-transform:uppercase;letter-spacing:.3px;"><?php echo 'Cleared Balance'; ?></div>
-                                    <div class="fw-bold mt-1 text-success" id="brStatCleared" style="font-size:1rem;">—</div>
+                                    <div class="text-muted r2k-text-70" style="text-transform:uppercase;letter-spacing:.3px"><?php echo 'Cleared Balance'; ?></div>
+                                    <div class="fw-bold mt-1 text-success r2k-text-md" id="brStatCleared">—</div>
                                 </div>
                             </div>
                             <div class="col-6 col-md-3">
                                 <div class="card py-3 h-100">
-                                    <div class="text-muted text-center" style="font-size:var(--r2k-text-70);text-transform:uppercase;letter-spacing:.3px;"><?php echo 'Bank Statement Balance'; ?></div>
+                                    <div class="text-muted text-center r2k-text-70" style="text-transform:uppercase;letter-spacing:.3px"><?php echo 'Bank Statement Balance'; ?></div>
                                     <div class="d-flex align-items-center justify-content-center gap-2 mt-1 px-3">
-                                        <span class="text-muted fw-semibold" style="font-size:var(--r2k-text-85);" id="brCurSpan">₹</span>
+                                        <span class="text-muted fw-semibold r2k-text-85" id="brCurSpan">₹</span>
                                         <input type="number" id="brStmtBalance" class="form-control form-control-sm text-end" step="0.01" placeholder="0.00" style="max-width:130px;">
                                     </div>
                                     <div class="text-center mt-1" id="brDiffWrap" style="display:none;">
-                                        <span id="brDiffBadge" class="badge" style="font-size:var(--r2k-text-75);"></span>
+                                        <span id="brDiffBadge" class="badge r2k-text-75"></span>
                                     </div>
                                 </div>
                             </div>
@@ -88,10 +88,10 @@ $this->load->view('common/header'); ?>
                     <div class="card d-none" id="brResultCard">
                         <div class="card-header d-flex align-items-center justify-content-between py-2">
                             <div class="d-flex align-items-center gap-3">
-                                <span class="fw-semibold" id="brCardTitle" style="font-size:var(--r2k-text-88);">Transactions</span>
+                                <span class="fw-semibold r2k-text-88" id="brCardTitle">Transactions</span>
                                 <span class="badge bg-label-secondary" id="brEntryCount"></span>
                             </div>
-                            <div class="d-flex align-items-center gap-3" style="font-size:var(--r2k-text-78);">
+                            <div class="d-flex align-items-center gap-3 r2k-text-78">
                                 <label class="d-flex align-items-center gap-1 mb-0">
                                     <input type="checkbox" id="brSelectAll" class="form-check-input">
                                     <span><?php echo 'Select All'; ?></span>
@@ -116,7 +116,7 @@ $this->load->view('common/header'); ?>
                             </table>
                         </div>
                         <!-- Cleared totals footer -->
-                        <div class="px-3 py-2 border-top d-flex gap-4 flex-wrap" id="brTotalsBar" style="font-size:var(--r2k-text-md);">
+                        <div class="px-3 py-2 border-top d-flex gap-4 flex-wrap r2k-text-md" id="brTotalsBar">
                             <span class="text-muted"><?php echo 'Cleared'; ?>:
                                 <strong class="text-success" id="brClDr">—</strong> Dr /
                                 <strong class="text-danger" id="brClCr">—</strong> Cr
@@ -131,7 +131,7 @@ $this->load->view('common/header'); ?>
                     <!-- ── Empty state ───────────────────────────────────── -->
                     <div id="brEmptyState" class="text-center py-5">
                         <i class="ph ph-arrows-left-right d-block mx-auto mb-3" style="font-size:4rem;color:#bde0fe;"></i>
-                        <p class="text-muted" style="font-size:var(--r2k-text-88);">
+                        <p class="text-muted r2k-text-88">
                             <?php echo 'Select a bank account and date range, then click <strong>Load</strong>'; ?>
                         </p>
                     </div>
@@ -318,16 +318,16 @@ $this->load->view('common/header'); ?>
                 + '<td class="text-center" style="width:44px;">'
                 + '<input type="checkbox" class="recon-chk form-check-input" value="' + uid + '"' + (cleared ? ' checked' : '') + '>'
                 + '</td>'
-                + '<td style="white-space:nowrap;font-size:var(--r2k-text-82);">' + _esc(en.JournalDate || '') + '</td>'
-                + '<td><code style="font-size:var(--r2k-text-78);color:#7c3aed;">' + _esc(en.JournalNo || '') + '</code></td>'
-                + '<td><span class="badge ' + bCls + '" style="font-size:var(--r2k-text-xs);">' + _esc(ref) + '</span>'
-                + (en.ReferenceNo ? '<div class="text-muted" style="font-size:var(--r2k-text-70);">' + _esc(en.ReferenceNo) + '</div>' : '')
+                + '<td class="r2k-text-82" style="white-space:nowrap">' + _esc(en.JournalDate || '') + '</td>'
+                + '<td><code class="r2k-text-78" style="color:#7c3aed">' + _esc(en.JournalNo || '') + '</code></td>'
+                + '<td><span class="badge ' + bCls + ' r2k-text-xs">' + _esc(ref) + '</span>'
+                + (en.ReferenceNo ? '<div class="text-muted r2k-text-70">' + _esc(en.ReferenceNo) + '</div>' : '')
                 + '</td>'
-                + '<td class="text-muted" style="font-size:var(--r2k-text-md);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="' + _esc(en.Narration || '') + '">'
+                + '<td class="text-muted r2k-text-md" style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="' + _esc(en.Narration || '') + '">'
                 + desc + '</td>'
-                + '<td class="text-end fw-semibold text-success" style="font-size:var(--r2k-text-82);white-space:nowrap;">'
+                + '<td class="text-end fw-semibold text-success r2k-text-82" style="white-space:nowrap">'
                 + (isDr ? (_cur + ' ' + amt.toLocaleString('en-IN', { minimumFractionDigits: _dec, maximumFractionDigits: _dec })) : '—') + '</td>'
-                + '<td class="text-end fw-semibold text-danger" style="font-size:var(--r2k-text-82);white-space:nowrap;">'
+                + '<td class="text-end fw-semibold text-danger r2k-text-82" style="white-space:nowrap">'
                 + (!isDr ? (_cur + ' ' + amt.toLocaleString('en-IN', { minimumFractionDigits: _dec, maximumFractionDigits: _dec })) : '—') + '</td>'
                 + '</tr>';
         });

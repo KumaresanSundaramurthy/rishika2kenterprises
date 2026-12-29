@@ -22,14 +22,6 @@
     }
 
     /**
-     * @param {string} val
-     * @returns {string}
-     */
-    function _esc(val) {
-        return $('<div>').text(val).html();
-    }
-
-    /**
      * @param {object} res
      * @returns {void}
      */
@@ -149,7 +141,7 @@
                          || (parseInt(row.AssignedToUID || 0, 10) === parseInt(_todoMyUID, 10));
 
             var checkCell = isDone
-                ? '<i class="ph ph-check-circle text-success" style="font-size:1rem"></i>'
+                ? '<i class="ph ph-check-circle text-success r2k-text-md"></i>'
                 : '<input type="checkbox" class="todo-done-cb" data-uid="' + uid + '" title="Mark as completed">';
 
             var titleHtml = '<span class="todo-title' + (isDone ? ' todo-title-done' : '') + '">'
@@ -199,31 +191,6 @@
                 + '<td class="th-act text-center"><div class="d-flex gap-1 align-items-center justify-content-center">' + actions + '</div></td>'
                 + '</tr>';
         });
-        return html;
-    }
-
-    /**
-     * @param {number} total
-     * @param {number} page
-     * @param {number} limit
-     * @returns {string}
-     */
-    function _buildPagination(total, page, limit) {
-        var totalPages = Math.ceil(total / limit);
-        if (totalPages <= 1) return '';
-        var from = (page - 1) * limit + 1;
-        var to   = Math.min(page * limit, total);
-        var html = '<div class="col-auto text-muted small">Showing ' + from + '–' + to + ' of ' + total + '</div>';
-        html += '<nav class="col-auto"><ul class="pagination pagination-sm mb-0 gap-1">';
-        html += '<li class="page-item' + (page <= 1 ? ' disabled' : '') + '"><a class="page-link" href="javascript:void(0);" data-page="' + (page - 1) + '">&laquo;</a></li>';
-        var start = Math.max(1, page - 2);
-        var end   = Math.min(totalPages, start + 4);
-        start     = Math.max(1, end - 4);
-        for (var p = start; p <= end; p++) {
-            html += '<li class="page-item' + (p === page ? ' active' : '') + '"><a class="page-link" href="javascript:void(0);" data-page="' + p + '">' + p + '</a></li>';
-        }
-        html += '<li class="page-item' + (page >= totalPages ? ' disabled' : '') + '"><a class="page-link" href="javascript:void(0);" data-page="' + (page + 1) + '">&raquo;</a></li>';
-        html += '</ul></nav>';
         return html;
     }
 

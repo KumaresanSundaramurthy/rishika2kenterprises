@@ -37,29 +37,7 @@
      * @param {number} limit
      * @returns {string}
      */
-    // ── Date formatter (local — inventory.js not loaded on this page) ────────
 
-    /**
-     * @param {string} raw
-     * @returns {string}
-     */
-    function _snFmtDate(raw) {
-        if (!raw) return '—';
-        var d = new Date(raw);
-        if (isNaN(d)) return raw;
-        var fmt     = (typeof _transListDateFormat !== 'undefined') ? _transListDateFormat : 'd M Y';
-        var months  = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-        var day     = d.getDate();
-        var mon     = months[d.getMonth()];
-        var yr      = d.getFullYear();
-        var mm      = String(d.getMonth() + 1).padStart(2, '0');
-        var dd      = String(day).padStart(2, '0');
-        if (fmt === 'd M Y' || fmt === 'j M Y') return day + ' ' + mon + ' ' + yr;
-        if (fmt === 'd/m/Y')                    return dd + '/' + mm + '/' + yr;
-        if (fmt === 'm/d/Y')                    return mm + '/' + dd + '/' + yr;
-        if (fmt === 'Y-m-d')                    return yr + '-' + mm + '-' + dd;
-        return day + ' ' + mon + ' ' + yr;
-    }
 
     // ── Row generator ─────────────────────────────────────────────────────────
 
@@ -79,8 +57,8 @@
         if (!rows || !rows.length) {
             return '<tr><td colspan="8"><div class="d-flex flex-column align-items-center justify-content-center py-5 text-muted">'
                 + '<i class="ph ph-barcode" style="font-size:2.5rem;opacity:.3;margin-bottom:8px;"></i>'
-                + '<div style="font-size:var(--r2k-text-85);font-weight:600;color:#64748b;">No serial numbers found</div>'
-                + '<div style="font-size:var(--r2k-text-75);margin-top:4px;">Add a serial number using the + Add Serial button above.</div>'
+                + '<div class="r2k-text-85" style="font-weight:600;color:#64748b">No serial numbers found</div>'
+                + '<div class="r2k-text-75" style="margin-top:4px">Add a serial number using the + Add Serial button above.</div>'
                 + '</div></td></tr>';
         }
 
@@ -102,7 +80,7 @@
             if (row.CreatedAt) {
                 var cd = new Date(row.CreatedAt);
                 if (!isNaN(cd)) {
-                    createdDate = _snFmtDate(row.CreatedAt);
+                    createdDate = _fmtDate(row.CreatedAt);
                     var h = cd.getHours(), m = cd.getMinutes();
                     var ampm = h >= 12 ? 'PM' : 'AM';
                     h = h % 12 || 12;
@@ -110,33 +88,33 @@
                 }
             }
 
-            var snCell = '<div class="fw-semibold" style="font-size:var(--r2k-text-88);font-family:monospace;letter-spacing:.03em;">' + _esc(row.SerialNumber) + '</div>';
-            if (row.Notes) snCell += '<div class="text-muted" style="font-size:var(--r2k-text-sm);margin-top:2px;"><i class="ph ph-note me-1"></i>' + _esc(row.Notes) + '</div>';
+            var snCell = '<div class="fw-semibold r2k-text-88 font-monospace" style="letter-spacing:.03em">' + _esc(row.SerialNumber) + '</div>';
+            if (row.Notes) snCell += '<div class="text-muted r2k-text-sm" style="margin-top:2px"><i class="ph ph-note me-1"></i>' + _esc(row.Notes) + '</div>';
 
-            var prodCell = '<div class="fw-medium" style="font-size:.83rem;">' + _esc(row.ItemName) + '</div>';
-            if (row.PartNumber) prodCell += '<div class="text-muted" style="font-size:var(--r2k-text-70);">Part# ' + _esc(row.PartNumber) + '</div>';
+            var prodCell = '<div class="fw-medium r2k-text-82">' + _esc(row.ItemName) + '</div>';
+            if (row.PartNumber) prodCell += '<div class="text-muted r2k-text-70">Part# ' + _esc(row.PartNumber) + '</div>';
 
-            var statusCell = '<span class="badge ' + cfg.cls + '" style="font-size:var(--r2k-text-70);"><i class="ph ' + cfg.icon + ' me-1"></i>' + cfg.label + '</span>';
+            var statusCell = '<span class="badge ' + cfg.cls + ' r2k-text-70"><i class="ph ' + cfg.icon + ' me-1"></i>' + cfg.label + '</span>';
 
             var sourceCell;
             if (isManual) {
-                sourceCell = '<span class="badge bg-label-secondary" style="font-size:var(--r2k-text-70);"><i class="ph ph-pencil me-1"></i>Manual</span>';
+                sourceCell = '<span class="badge bg-label-secondary r2k-text-70"><i class="ph ph-pencil me-1"></i>Manual</span>';
             } else {
-                sourceCell = '<span class="badge bg-label-success" style="font-size:var(--r2k-text-70);"><i class="ph ph-shopping-bag me-1"></i>Purchase</span>';
-                if (row.PurchaseTransNo) sourceCell += '<div class="text-muted" style="font-size:var(--r2k-text-70);margin-top:2px;">' + _esc(row.PurchaseTransNo) + '</div>';
+                sourceCell = '<span class="badge bg-label-success r2k-text-70"><i class="ph ph-shopping-bag me-1"></i>Purchase</span>';
+                if (row.PurchaseTransNo) sourceCell += '<div class="text-muted r2k-text-70" style="margin-top:2px">' + _esc(row.PurchaseTransNo) + '</div>';
             }
 
             var txCell;
             if (row.SaleTransNo) {
-                txCell = '<span class="text-danger" style="font-size:var(--r2k-text-78);font-weight:600;"><i class="ph ph-receipt me-1"></i>' + _esc(row.SaleTransNo) + '</span>';
+                txCell = '<span class="text-danger r2k-text-78" style="font-weight:600"><i class="ph ph-receipt me-1"></i>' + _esc(row.SaleTransNo) + '</span>';
             } else if (row.ReturnTransNo) {
-                txCell = '<span class="text-info" style="font-size:var(--r2k-text-78);font-weight:600;"><i class="ph ph-arrow-counter-clockwise me-1"></i>' + _esc(row.ReturnTransNo) + '</span>';
+                txCell = '<span class="text-info r2k-text-78" style="font-weight:600"><i class="ph ph-arrow-counter-clockwise me-1"></i>' + _esc(row.ReturnTransNo) + '</span>';
             } else {
                 txCell = '<span class="text-muted">—</span>';
             }
 
-            var dateCell = '<div style="font-size:var(--r2k-text-78);">' + createdDate + '</div>';
-            if (createdTime) dateCell += '<div class="text-muted" style="font-size:var(--r2k-text-sm);margin-top:1px;"><i class="ph ph-clock me-1" style="font-size:var(--r2k-text-70);"></i>' + createdTime + '</div>';
+            var dateCell = '<div class="r2k-text-78">' + createdDate + '</div>';
+            if (createdTime) dateCell += '<div class="text-muted r2k-text-sm" style="margin-top:1px"><i class="ph ph-clock me-1 r2k-text-70"></i>' + createdTime + '</div>';
 
             var actCell;
             if (canEdit) {
@@ -146,11 +124,11 @@
                 if (status === 'Damaged')   actCell += '<li><button class="dropdown-item sn-mark-available" data-uid="' + uid + '" data-status="Available"><i class="ph ph-check-circle me-2 text-success"></i>Mark Available</button></li>';
                 actCell += '</ul></div>';
             } else {
-                actCell = '<span class="text-muted" style="font-size:var(--r2k-text-75);">—</span>';
+                actCell = '<span class="text-muted r2k-text-75">—</span>';
             }
 
             html += '<tr id="sn-row-' + uid + '">'
-                + '<td class="' + snoClass + '" style="width:44px;"><span class="text-muted" style="font-size:var(--r2k-text-78);">' + sno + '</span></td>'
+                + '<td class="' + snoClass + '" style="width:44px;"><span class="text-muted r2k-text-78">' + sno + '</span></td>'
                 + '<td>' + snCell + '</td>'
                 + '<td>' + prodCell + '</td>'
                 + '<td>' + statusCell + '</td>'
@@ -236,7 +214,7 @@
         $('#snTableBody').html(
             '<tr><td colspan="8" class="text-center py-4">'
             + '<span class="spinner-border spinner-border-sm text-primary me-2"></span>'
-            + '<span class="text-muted" style="font-size:var(--r2k-text-85);">Loading...</span>'
+            + '<span class="text-muted r2k-text-85">Loading...</span>'
             + '</td></tr>'
         );
         $('#snPagination').empty().addClass('r2k-pag-hidden');

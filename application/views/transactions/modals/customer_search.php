@@ -13,8 +13,8 @@
                             <i class="ph ph-identification-card"></i>
                         </div>
                         <div>
-                            <div style="font-size:.95rem;font-weight:700;color:var(--vtm-color);">Search Customers</div>
-                            <div style="font-size:var(--r2k-text-75);color:#6c757d;margin-top:2px;">Select a customer to apply</div>
+                            <div class="r2k-text-90" style="font-weight:700;color:var(--vtm-color)">Search Customers</div>
+                            <div class="r2k-text-75" style="color:#6c757d;margin-top:2px">Select a customer to apply</div>
                         </div>
                     </div>
                     <div class="vtm-banner-right">
@@ -65,7 +65,7 @@
                 <div id="custSearchSentinel" style="height:1px;"></div>
                 <div id="custSearchLoadingMore" class="text-center py-2 d-none">
                     <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
-                    <span class="ms-2 text-muted" style="font-size:var(--r2k-text-md);">Loading more...</span>
+                    <span class="ms-2 text-muted r2k-text-md">Loading more...</span>
                 </div>
             </div>
 
@@ -80,48 +80,4 @@
     </div>
 </div>
 
-<style>
-.cust-search-thead th {
-    position: sticky;
-    top: 0;
-    background: #fff;
-    z-index: 2;
-    font-size: .76rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: .3px;
-    color: #566a7f;
-    padding: 10px 12px;
-    border-bottom: 2px solid #e7e9ed;
-    white-space: nowrap;
-}
-.cust-search-row { cursor: pointer; }
-.cust-search-row:hover td { background-color: #f0efff; }
-.cust-search-row td { padding: 9px 12px; vertical-align: middle; border-color: #f1f5f9; }
-.cust-serial {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 26px;
-    height: 26px;
-    background: #f0efff;
-    color: #696cff;
-    border-radius: 50%;
-    font-size:var(--r2k-text-sm);
-    font-weight: 700;
-}
-.cust-avatar-ini {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
-    background: #ede9ff; color: #7367f0;
-    font-size:var(--r2k-text-70); font-weight: 700;
-}
-.cust-avatar-img {
-    width: 30px; height: 30px; border-radius: 50%;
-    object-fit: cover; flex-shrink: 0;
-}
-.cust-name     { font-size:var(--r2k-text-88); font-weight: 600; color: #566a7f; }
-.cust-meta     { font-size:var(--r2k-text-75); color: #8592a3; }
-.cust-bal-debit  { font-size:var(--r2k-text-82); font-weight: 600; color: #28a745; }
-.cust-bal-credit { font-size:var(--r2k-text-82); font-weight: 600; color: #dc3545; }
-</style>
+

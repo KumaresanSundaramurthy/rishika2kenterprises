@@ -55,7 +55,7 @@ $this->load->view('common/header'); ?>
                     <div id="ratioDashArea">
                         <div class="d-flex flex-column align-items-center py-5 text-muted" id="ratioEmptyState">
                             <i class="ph ph-chart-line fs-1 mb-2" style="color:#ccc;"></i>
-                            <span style="font-size:var(--r2k-text-90);">Select dates and click Compute Ratios</span>
+                            <span class="r2k-text-90">Select dates and click Compute Ratios</span>
                         </div>
                     </div>
 
@@ -149,9 +149,9 @@ $this->load->view('common/header'); ?>
 
         var html = '<div id="ratioDashboard">'
             + '<div class="text-center mb-4 pl-print-header">'
-            + '<div class="fw-bold" style="font-size:1rem;">' + orgName + '</div>'
-            + '<div class="fw-semibold" style="font-size:.92rem;">Financial Ratios Dashboard</div>'
-            + '<div class="text-muted" style="font-size:var(--r2k-text-78);">Balance Sheet: ' + asOf + ' &nbsp;·&nbsp; P&amp;L: ' + pnlFrom + ' – ' + pnlTo + '</div>'
+            + '<div class="fw-bold r2k-text-md">' + orgName + '</div>'
+            + '<div class="fw-semibold r2k-text-90">Financial Ratios Dashboard</div>'
+            + '<div class="text-muted r2k-text-78">Balance Sheet: ' + asOf + ' &nbsp;·&nbsp; P&amp;L: ' + pnlFrom + ' – ' + pnlTo + '</div>'
             + '</div>'
             + '<div class="row g-3 mb-4"><div class="col-12"><div class="row g-2">';
 
@@ -165,8 +165,8 @@ $this->load->view('common/header'); ?>
         $.each(kpis, function (i, k) {
             html += '<div class="col-md-3"><div class="card ratio-summary-card"><div class="card-body p-3 d-flex align-items-center gap-2">'
                 + '<i class="' + k.icon + ' fs-3" style="color:' + k.col + ';"></i>'
-                + '<div><div class="text-muted" style="font-size:var(--r2k-text-sm);">' + k.label + '</div>'
-                + '<div class="fw-bold" style="font-size:var(--r2k-text-90);color:' + k.col + ';">' + k.val + '</div>'
+                + '<div><div class="text-muted r2k-text-sm">' + k.label + '</div>'
+                + '<div class="fw-bold r2k-text-90" style="color:' + k.col + '">' + k.val + '</div>'
                 + '</div></div></div></div>';
         });
         html += '</div></div>';

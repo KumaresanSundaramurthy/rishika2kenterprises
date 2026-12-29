@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pay <?php echo htmlspecialchars($stub->UniqueNumber ?? '', ENT_QUOTES, 'UTF-8'); ?></title>
+
+
+    <link rel="stylesheet" href="/assets/css/global-scrollbar.css?v=<?php echo file_exists(FCPATH . 'assets/css/global-scrollbar.css') ? filemtime(FCPATH . 'assets/css/global-scrollbar.css') : time(); ?>" />
+
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
@@ -19,7 +23,7 @@ body {
     padding: 1.5rem 1rem 3rem;
 }
 
-/* ── Card shell ─────────────────────────────────────────────── */
+/* â”€â”€ Card shell â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .pay-card {
     width: 100%;
     max-width: 440px;
@@ -34,7 +38,7 @@ body {
     to   { opacity: 1; transform: translateY(0); }
 }
 
-/* ── Org header banner ──────────────────────────────────────── */
+/* â”€â”€ Org header banner â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .pay-org-banner {
     background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 60%, #6d28d9 100%);
     padding: 1.75rem 1.75rem 1.5rem;
@@ -107,13 +111,13 @@ body {
     margin-top: 0.1rem;
 }
 
-/* ── Card body ──────────────────────────────────────────────── */
+/* â”€â”€ Card body â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .pay-card-body {
     background: #0f1a3a;
     padding: 1.5rem 1.75rem 1.75rem;
 }
 
-/* ── Trust strip ────────────────────────────────────────────── */
+/* â”€â”€ Trust strip â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .pay-trust {
     display: flex;
     align-items: center;
@@ -140,7 +144,7 @@ body {
     background: rgba(99, 102, 241, 0.2);
 }
 
-/* ── Customer row ───────────────────────────────────────────── */
+/* â”€â”€ Customer row â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .pay-customer-row {
     display: flex;
     align-items: center;
@@ -152,7 +156,7 @@ body {
 .pay-customer-label { color: rgba(148, 163, 184, 0.55); font-weight: 500; }
 .pay-customer-val   { font-weight: 700; color: #e2e8f0; text-align: right; }
 
-/* ── Amount breakdown ───────────────────────────────────────── */
+/* â”€â”€ Amount breakdown â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .pay-amounts {
     background: rgba(255,255,255,0.04);
     border: 1px solid rgba(255,255,255,0.07);
@@ -191,7 +195,7 @@ body {
     font-weight: 800;
 }
 
-/* ── Amount to pay box ──────────────────────────────────────── */
+/* â”€â”€ Amount to pay box â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .pay-to-pay {
     background: linear-gradient(135deg, rgba(99,102,241,0.18) 0%, rgba(139,92,246,0.14) 100%);
     border: 1px solid rgba(165, 180, 252, 0.3);
@@ -219,7 +223,7 @@ body {
     font-variant-numeric: tabular-nums;
 }
 
-/* ── Alert ──────────────────────────────────────────────────── */
+/* â”€â”€ Alert â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .pay-alert {
     display: none;
     align-items: flex-start;
@@ -236,7 +240,7 @@ body {
 
 .pay-alert.show { display: flex; }
 
-/* ── Pay button ─────────────────────────────────────────────── */
+/* â”€â”€ Pay button â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .pay-btn {
     width: 100%;
     padding: 0.9rem 1.5rem;
@@ -267,7 +271,7 @@ body {
 
 .pay-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
 
-/* ── Spinner ────────────────────────────────────────────────── */
+/* â”€â”€ Spinner â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .pay-spinner {
     display: inline-block;
     width: 16px; height: 16px;
@@ -278,7 +282,7 @@ body {
 }
 @keyframes paySpin { to { transform: rotate(360deg); } }
 
-/* ── Razorpay badge ─────────────────────────────────────────── */
+/* â”€â”€ Razorpay badge â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .pay-rzp-badge {
     display: flex;
     align-items: center;
@@ -288,7 +292,7 @@ body {
     color: rgba(148, 163, 184, 0.4);
 }
 
-/* ── Success state ──────────────────────────────────────────── */
+/* â”€â”€ Success state â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .pay-success {
     display: flex;
     flex-direction: column;
@@ -350,7 +354,7 @@ body {
     box-shadow: 0 6px 24px rgba(34, 197, 94, 0.55);
 }
 
-/* ── No Razorpay warning ────────────────────────────────────── */
+/* â”€â”€ No Razorpay warning â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .pay-no-rzp {
     background: rgba(245, 158, 11, 0.1);
     border: 1px solid rgba(245, 158, 11, 0.28);
@@ -362,7 +366,7 @@ body {
     line-height: 1.5;
 }
 
-/* ── Responsive ─────────────────────────────────────────────── */
+/* â”€â”€ Responsive â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @media (max-width: 480px) {
     body { padding: 0 0 2rem; }
     .pay-card { border-radius: 0 0 20px 20px; max-width: 100%; }
@@ -370,9 +374,8 @@ body {
     .pay-card-body { padding: 1.25rem 1.4rem 1.5rem; }
     .pay-to-pay-amount { font-size: 1.45rem; }
 }
-</style>
 
-    <link rel="stylesheet" href="/assets/css/global-scrollbar.css?v=<?php echo file_exists(FCPATH . 'assets/css/global-scrollbar.css') ? filemtime(FCPATH . 'assets/css/global-scrollbar.css') : time(); ?>" />
+</style>
 </head>
 <body>
 

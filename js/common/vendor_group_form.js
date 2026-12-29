@@ -360,7 +360,7 @@
 
             if (!filtered.length) {
                 $('#VG_MemberDropdown')
-                    .html('<div class="px-3 py-2 text-muted" style="font-size:var(--r2k-text-md);">No vendors found</div>')
+                    .html('<div class="px-3 py-2 text-muted r2k-text-md">No vendors found</div>')
                     .show();
                 return;
             }
@@ -377,7 +377,7 @@
                     'display:flex;align-items:center;justify-content:center;font-size:var(--r2k-text-sm);font-weight:700;flex-shrink:0;">' +
                     _esc(init) + '</div>' +
                     '<div><div class="fw-semibold">' + _esc(v.Name) + '</div>' +
-                    (v.MobileNumber ? '<div class="text-muted" style="font-size:var(--r2k-text-78);">' + _esc(v.MobileNumber) + '</div>' : '') +
+                    (v.MobileNumber ? '<div class="text-muted r2k-text-78">' + _esc(v.MobileNumber) + '</div>' : '') +
                     '</div></div>';
             }).join('');
 
@@ -444,7 +444,7 @@
             $('#VG_MembersBox').html(
                 '<div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted">' +
                 '<i class="ph ph-user-plus fs-2 mb-2"></i>' +
-                '<div style="font-size:var(--r2k-text-85);">No members yet. Search and add vendors above.</div></div>'
+                '<div class="r2k-text-85">No members yet. Search and add vendors above.</div></div>'
             );
             return;
         }
@@ -453,10 +453,10 @@
             var balCol = m.balType === 'Debit' ? '#28a745' : '#dc3545';
             var isPri  = (m.uid === _primaryUID);
             return '<tr data-uid="' + m.uid + '">' +
-                '<td class="fw-semibold" style="font-size:var(--r2k-text-85);">' + _esc(m.name) + '</td>' +
-                '<td style="font-size:var(--r2k-text-md);">' + _esc(m.area || '—') + '</td>' +
-                '<td style="font-size:var(--r2k-text-md);">' + _esc(m.mobile || '—') + '</td>' +
-                '<td class="text-end" style="font-size:var(--r2k-text-md);color:' + balCol + ';">' + parseFloat(m.balance).toFixed(2) + '</td>' +
+                '<td class="fw-semibold r2k-text-85">' + _esc(m.name) + '</td>' +
+                '<td class="r2k-text-md">' + _esc(m.area || '—') + '</td>' +
+                '<td class="r2k-text-md">' + _esc(m.mobile || '—') + '</td>' +
+                '<td class="text-end r2k-text-md" style="color:' + balCol + '">' + parseFloat(m.balance).toFixed(2) + '</td>' +
                 '<td class="text-center"><button type="button" class="btn btn-sm btn-icon ' +
                 (isPri ? 'text-warning' : 'text-secondary') +
                 ' vg-set-primary" data-uid="' + m.uid + '" title="' + (isPri ? 'Primary contact' : 'Set as primary') + '">' +
@@ -469,7 +469,7 @@
         $('#VG_MembersBox').html(
             '<div class="table-responsive">' +
             '<table class="table table-sm align-middle mb-0">' +
-            '<thead style="background:#f8f9fa;"><tr style="font-size:.76rem;text-transform:uppercase;color:#566a7f;">' +
+            '<thead style="background:#f8f9fa;"><tr class="r2k-text-75" style="text-transform:uppercase;color:#566a7f">' +
             '<th>Vendor</th>' +
             '<th style="width:120px;">Area</th><th style="width:130px;">Mobile</th>' +
             '<th style="width:130px;text-align:right;">Balance</th>' +
@@ -607,9 +607,5 @@
         });
     });
 
-    // ── HTML escape ───────────────────────────────────────────────────────────
-    function _esc(s) {
-        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
 
 }(window, jQuery));

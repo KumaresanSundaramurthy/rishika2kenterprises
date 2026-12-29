@@ -7,6 +7,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <title>Payment Receipt<?php echo !empty($payment->UniqueNumber) ? ' — ' . htmlspecialchars($payment->UniqueNumber) : ''; ?></title>
+
+
+    <link rel="stylesheet" href="/assets/css/global-scrollbar.css?v=<?php echo file_exists(FCPATH . 'assets/css/global-scrollbar.css') ? filemtime(FCPATH . 'assets/css/global-scrollbar.css') : time(); ?>" />
+
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
 body { font-family: 'Public Sans', sans-serif; background:#f0f2f5; color:#222; font-size:14px; }
@@ -68,9 +72,8 @@ body { font-family: 'Public Sans', sans-serif; background:#f0f2f5; color:#222; f
     .page { box-shadow:none; border-radius:0; margin:0; max-width:100%; }
     .no-print { display:none; }
 }
-</style>
 
-    <link rel="stylesheet" href="/assets/css/global-scrollbar.css?v=<?php echo file_exists(FCPATH . 'assets/css/global-scrollbar.css') ? filemtime(FCPATH . 'assets/css/global-scrollbar.css') : time(); ?>" />
+</style>
 </head>
 <body>
 

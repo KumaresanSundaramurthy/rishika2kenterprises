@@ -218,12 +218,12 @@ $rpBtnLabel    = $rpBtnLabel    ?? 'Record Payment';
                             <label class="rp-field-label">Attachments</label>
                             <div id="payAttachZone" class="prod-attach-zone" onclick="_attachZoneTrigger('Payment', event)">
                                 <div id="payAttachEmpty" class="prod-attach-empty">
-                                    <i class="ph ph-upload-simple" id="payAttachIcon" style="font-size:1.4rem;color:#9ca3af;display:block;margin-bottom:3px;"></i>
-                                    <div id="payAttachLabel" style="font-size:var(--r2k-text-78);font-weight:600;color:#6b7280;">Drag &amp; drop files here</div>
+                                    <i class="ph ph-upload-simple r2k-text-kpi-val" id="payAttachIcon" style="color:#9ca3af;display:block;margin-bottom:3px"></i>
+                                    <div class="r2k-text-78" id="payAttachLabel" style="font-weight:600;color:#6b7280">Drag &amp; drop files here</div>
                                 </div>
                             </div>
                             <div id="payAttachList" class="prod-attach-list mt-2" style="display:none;"></div>
-                            <div id="payAttachHint" style="font-size:var(--r2k-text-70);color:#9ca3af;margin-top:4px;"></div>
+                            <div class="r2k-text-70" id="payAttachHint" style="color:#9ca3af;margin-top:4px"></div>
                             <input type="file" id="payAttachInput" multiple style="display:none;">
                         </div>
 
@@ -402,7 +402,7 @@ $pdtLinkedLabel = $pdtLinkedLabel ?? 'Linked Document';
     function _renderPaymentTypes() {
         var $wrap = $('#rpPaymentTypes').empty();
         if (!_payTypes.length) {
-            $wrap.html('<div class="text-muted" style="font-size:var(--r2k-text-md);"><i class="ph ph-spinner-gap ph-spin"></i> Loading…</div>');
+            $wrap.html('<div class="text-muted r2k-text-md"><i class="ph ph-spinner-gap ph-spin"></i> Loading…</div>');
             return;
         }
         $.each(_payTypes, function (i, t) {

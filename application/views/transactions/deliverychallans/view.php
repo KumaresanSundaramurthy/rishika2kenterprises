@@ -151,11 +151,11 @@ $this->load->view('common/transactions/header'); ?>
                                 <div class="modal-header" style="background:linear-gradient(135deg,#0f766e,#0d9488);padding:14px 20px;">
                                     <div class="d-flex align-items-center gap-3 flex-grow-1 min-w-0">
                                         <div style="background:rgba(255,255,255,.18);border-radius:8px;padding:8px 10px;flex-shrink:0;">
-                                            <i class="ph ph-arrow-counter-clockwise" style="font-size:1.4rem;color:#fff;display:block;"></i>
+                                            <i class="ph ph-arrow-counter-clockwise r2k-text-kpi-val" style="color:#fff;display:block"></i>
                                         </div>
                                         <div class="min-w-0">
-                                            <div style="font-size:.95rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="dcPRModalTitle">Partial / Full Return</div>
-                                            <div style="font-size:var(--r2k-text-sm);color:rgba(255,255,255,.75);">Enter qty to return for each item</div>
+                                            <div class="r2k-text-90" style="font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="dcPRModalTitle">Partial / Full Return</div>
+                                            <div class="r2k-text-sm" style="color:rgba(255,255,255,.75)">Enter qty to return for each item</div>
                                         </div>
                                     </div>
                                     <button type="button" class="btn-close btn-close-white ms-3" data-bs-dismiss="modal"></button>
@@ -569,15 +569,15 @@ $(function () {
                     var unit       = $('<span>').text(item.UnitName || '').html();
                     var allowDec   = _isDecimalUnit(item.UnitName);
                     var step       = allowDec ? '0.001' : '1';
-                    var unitSpan   = unit ? '<span class="text-muted ms-1" style="font-size:var(--r2k-text-sm);font-weight:400;">' + unit + '</span>' : '';
+                    var unitSpan   = unit ? '<span class="text-muted ms-1 r2k-text-sm" style="font-weight:400">' + unit + '</span>' : '';
                     var stillColor = stillOut > 0 ? '#0f766e' : '#6c757d';
                     rows += '<tr class="' + rowClass + '">' +
-                        '<td class="px-3" style="font-size:.83rem;">' +
+                        '<td class="px-3 r2k-text-82">' +
                             '<div class="fw-semibold">' + $('<span>').text(item.ProductName).html() + '</div>' +
                         '</td>' +
-                        '<td class="text-center" style="font-size:.83rem;">' + item.DispatchedQty + unitSpan + '</td>' +
-                        '<td class="text-center" style="font-size:.83rem;">' + item.ReturnedQty + unitSpan + '</td>' +
-                        '<td class="text-center fw-semibold" style="font-size:.83rem;color:' + stillColor + ';">' + stillOut + unitSpan + '</td>' +
+                        '<td class="text-center r2k-text-82">' + item.DispatchedQty + unitSpan + '</td>' +
+                        '<td class="text-center r2k-text-82">' + item.ReturnedQty + unitSpan + '</td>' +
+                        '<td class="text-center fw-semibold r2k-text-82" style="color:' + stillColor + '">' + stillOut + unitSpan + '</td>' +
                         '<td class="text-center">' +
                             '<div class="d-flex align-items-center justify-content-center gap-1">' +
                                 '<input type="number" class="form-control form-control-sm text-center dc-pr-qty" ' +
@@ -588,7 +588,7 @@ $(function () {
                                     'min="0" max="' + stillOut + '" step="' + step + '" ' +
                                     'value="0" ' + disabled + ' ' +
                                     'style="width:75px;">' +
-                                (unit ? '<span class="text-muted" style="font-size:var(--r2k-text-sm);white-space:nowrap;">' + unit + '</span>' : '') +
+                                (unit ? '<span class="text-muted r2k-text-sm" style="white-space:nowrap">' + unit + '</span>' : '') +
                             '</div>' +
                         '</td>' +
                     '</tr>';

@@ -80,18 +80,18 @@ function _generateInventoryHtml(rows, serialStart) {
         qtyColor = qty <= 0 ? 'color:#dc2626;' : (qty <= threshold ? 'color:#d97706;' : 'color:#16a34a;');
 
         var snoTd = '<td class="' + (InvShowSerial ? '' : 'd-none') + ' table-serialno" style="width:44px;">'
-            + '<span class="text-muted" style="font-size:var(--r2k-text-78);">' + sno + '</span></td>';
+            + '<span class="text-muted r2k-text-78">' + sno + '</span></td>';
 
         var itemHtml = '<div class="fw-semibold">' + escHtml(row.ItemName) + '</div>';
-        if (row.PartNumber) itemHtml += '<div class="text-muted" style="font-size:var(--r2k-text-70);">Part# ' + escHtml(row.PartNumber) + '</div>';
-        itemHtml += '<div class="d-flex align-items-center flex-wrap gap-1 mt-1" style="font-size:var(--r2k-text-sm);">';
+        if (row.PartNumber) itemHtml += '<div class="text-muted r2k-text-70">Part# ' + escHtml(row.PartNumber) + '</div>';
+        itemHtml += '<div class="d-flex align-items-center flex-wrap gap-1 mt-1 r2k-text-sm">';
         itemHtml += row.ProductType === 'Service'
-            ? '<span class="badge bg-label-info" style="font-size:var(--r2k-text-65);">Service</span>'
-            : '<span class="badge bg-label-primary" style="font-size:var(--r2k-text-65);">Product</span>';
-        if (row.HSNSACCode) itemHtml += '<span class="text-muted" style="font-size:var(--r2k-text-xs);">HSN: ' + escHtml(row.HSNSACCode) + '</span>';
+            ? '<span class="badge bg-label-info r2k-text-65">Service</span>'
+            : '<span class="badge bg-label-primary r2k-text-65">Product</span>';
+        if (row.HSNSACCode) itemHtml += '<span class="text-muted r2k-text-xs">HSN: ' + escHtml(row.HSNSACCode) + '</span>';
         if (row.PartNumber) {
-            itemHtml += '<span title="Barcode — ' + escHtml(row.PartNumber) + '" style="cursor:default;line-height:1;"><i class="ph ph-barcode text-primary" style="font-size:1.1rem;vertical-align:middle;"></i></span>'
-                + '<span title="QR Code — ' + escHtml(row.PartNumber) + '" style="cursor:default;line-height:1;"><i class="ph ph-qr-code text-info" style="font-size:.95rem;vertical-align:middle;"></i></span>';
+            itemHtml += '<span title="Barcode — ' + escHtml(row.PartNumber) + '" style="cursor:default;line-height:1;"><i class="ph ph-barcode text-primary r2k-text-lg" style="vertical-align:middle"></i></span>'
+                + '<span title="QR Code — ' + escHtml(row.PartNumber) + '" style="cursor:default;line-height:1;"><i class="ph ph-qr-code text-info r2k-text-90" style="vertical-align:middle"></i></span>';
         }
         if (row.Description) {
             var descPlain = row.Description.replace(/<[^>]+>/g, '');
@@ -104,22 +104,22 @@ function _generateInventoryHtml(rows, serialStart) {
         itemHtml += '</div>';
 
         var catHtml = row.CategoryName
-            ? '<span class="badge text-bg-light border" style="font-size:var(--r2k-text-70);font-weight:500;">' + escHtml(row.CategoryName) + '</span>'
+            ? '<span class="badge text-bg-light border r2k-text-70" style="font-weight:500">' + escHtml(row.CategoryName) + '</span>'
             : '<span class="text-muted">—</span>';
 
         var qtyHtml = '<div class="fw-semibold" style="' + qtyColor + '">'
             + invSmartQty(qty)
-            + (row.UnitName ? ' <span style="font-size:var(--r2k-text-sm);font-weight:400;color:#6c757d;">' + escHtml(row.UnitName) + '</span>' : '')
+            + (row.UnitName ? ' <span class="r2k-text-sm" style="font-weight:400;color:#6c757d">' + escHtml(row.UnitName) + '</span>' : '')
             + '</div>';
-        if (threshold > 0) qtyHtml += '<div class="text-muted" style="font-size:var(--r2k-text-xs);">Alert at ' + invSmartQty(threshold) + '</div>';
+        if (threshold > 0) qtyHtml += '<div class="text-muted r2k-text-xs">Alert at ' + invSmartQty(threshold) + '</div>';
 
-        var statusHtml = '<span class="trans-badge ' + statusClass + '"><i class="ph ' + statusIcon + '" style="font-size:var(--r2k-text-md);"></i> ' + statusLabel + '</span>';
+        var statusHtml = '<span class="trans-badge ' + statusClass + '"><i class="ph ' + statusIcon + ' r2k-text-md"></i> ' + statusLabel + '</span>';
 
         var purchHtml = '<div>' + InvCurrency + ' ' + parseFloat(row.PurchasePrice || 0).toFixed(InvDecimals) + '</div>';
-        if (parseFloat(row.TaxPercentage || 0) > 0) purchHtml += '<div class="text-muted" style="font-size:var(--r2k-text-70);">' + row.TaxPercentage + '% tax</div>';
+        if (parseFloat(row.TaxPercentage || 0) > 0) purchHtml += '<div class="text-muted r2k-text-70">' + row.TaxPercentage + '% tax</div>';
 
         var saleHtml = '<div class="trans-amount-main">' + InvCurrency + ' ' + parseFloat(row.SellingPrice || 0).toFixed(InvDecimals) + '</div>';
-        if (parseFloat(row.TaxPercentage || 0) > 0) saleHtml += '<div class="text-muted" style="font-size:var(--r2k-text-70);">' + row.TaxPercentage + '% tax</div>';
+        if (parseFloat(row.TaxPercentage || 0) > 0) saleHtml += '<div class="text-muted r2k-text-70">' + row.TaxPercentage + '% tax</div>';
 
         var dt = r2kFormatDateTime(row.UpdatedOn);
         var updHtml = '<div class="r2k-col-date">' + dt.formatted + '</div>';
@@ -256,7 +256,7 @@ function invLoadPage(pageNo) {
     var $wrap = $('#invTableBody');
     $wrap.html('<tr><td colspan="10"><div class="d-flex flex-column align-items-center justify-content-center py-5 gap-2">'
         + '<div class="spinner-border text-primary" style="width:2rem;height:2rem;" role="status"></div>'
-        + '<span class="text-muted" style="font-size:var(--r2k-text-82);">Loading inventory…</span>'
+        + '<span class="text-muted r2k-text-82">Loading inventory…</span>'
         + '</div></td></tr>');
     $('#invPagination').addClass('r2k-pag-hidden');
     ajaxLoading(0);
@@ -516,8 +516,8 @@ function invRenderTimeline(rows) {
     rows.forEach(function (row) {
         var isIN = row.MovementType === 'IN';
         var dirBadge = isIN
-            ? '<span class="badge" style="background:#dcfce7;color:#16a34a;font-size:var(--r2k-text-70);">▲ IN</span>'
-            : '<span class="badge" style="background:#fee2e2;color:#dc2626;font-size:var(--r2k-text-70);">▼ OUT</span>';
+            ? '<span class="badge r2k-text-70" style="background:#dcfce7;color:#16a34a">▲ IN</span>'
+            : '<span class="badge r2k-text-70" style="background:#fee2e2;color:#dc2626">▼ OUT</span>';
 
         var moduleUID = parseInt(row.ModuleUID);
         var moduleMeta = INV_MODULE_LABELS[moduleUID] || { label: 'Unknown', color: '#64748b' };
@@ -527,7 +527,7 @@ function invRenderTimeline(rows) {
         var ref = '—';
         if (moduleUID === 118) {
             var adjLabel = row.AdjUID ? 'ADJ-' + row.AdjUID : (row.AdjCategory || 'Manual');
-            ref = '<span class="badge text-bg-light border" style="font-size:var(--r2k-text-70);">' + escHtml(adjLabel) + '</span>';
+            ref = '<span class="badge text-bg-light border r2k-text-70">' + escHtml(adjLabel) + '</span>';
         } else if (row.UniqueNumber) {
             ref = escHtml(row.UniqueNumber);
         } else if (row.TransNumber) {
@@ -583,8 +583,8 @@ function invRenderTimeline(rows) {
  * @returns {string}
  */
 function invRenderVariantStock(variants) {
-    var html = '<div style="font-size:var(--r2k-text-78);padding:.25rem 0;">'
-        + '<table class="table table-sm mb-0" style="font-size:var(--r2k-text-78);">'
+    var html = '<div class="r2k-text-78" style="padding:.25rem 0">'
+        + '<table class="table table-sm mb-0 r2k-text-78">'
         + '<thead class="table-light"><tr>'
         + '<th style="font-weight:600;">Brand</th>'
         + '<th style="font-weight:600;">Size</th>'
@@ -788,13 +788,13 @@ $(document).ready(function () {
             data   : _invSvcParams({ ProductUID: uid }),
             success: function (r) {
                 if (r.Error || !r.Variants || !r.Variants.length) {
-                    $panel.html('<div class="text-muted py-2" style="font-size:var(--r2k-text-md);">No variant stock data found.</div>');
+                    $panel.html('<div class="text-muted py-2 r2k-text-md">No variant stock data found.</div>');
                     return;
                 }
                 $panel.html(invRenderVariantStock(r.Variants));
             },
             error: function () {
-                $panel.html('<div class="text-danger py-2" style="font-size:var(--r2k-text-md);">Failed to load variant stock.</div>');
+                $panel.html('<div class="text-danger py-2 r2k-text-md">Failed to load variant stock.</div>');
             }
         });
     });

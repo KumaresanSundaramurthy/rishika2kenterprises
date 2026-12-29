@@ -13,8 +13,8 @@
                             <i class="ph ph-package" style="font-size:1.7rem;color:var(--vtm-color);display:block;"></i>
                         </div>
                         <div>
-                            <div style="font-size:.95rem;font-weight:700;color:var(--vtm-color);">Search Products</div>
-                            <div style="font-size:var(--r2k-text-75);color:#6c757d;margin-top:2px;">Click a row to add to bill (qty 1)</div>
+                            <div class="r2k-text-90" style="font-weight:700;color:var(--vtm-color)">Search Products</div>
+                            <div class="r2k-text-75" style="color:#6c757d;margin-top:2px">Click a row to add to bill (qty 1)</div>
                         </div>
                     </div>
                     <div class="vtm-banner-right">
@@ -60,7 +60,7 @@
                 <div id="prodSearchSentinel" style="height:1px;"></div>
                 <div id="prodSearchLoadingMore" class="text-center py-2 d-none">
                     <div class="spinner-border spinner-border-sm text-success" role="status"></div>
-                    <span class="ms-2 text-muted" style="font-size:var(--r2k-text-md);">Loading more…</span>
+                    <span class="ms-2 text-muted r2k-text-md">Loading more…</span>
                 </div>
             </div>
 
@@ -75,51 +75,4 @@
     </div>
 </div>
 
-<style>
-.prod-search-thead th {
-    position: sticky;
-    top: 0;
-    background: #fff;
-    z-index: 2;
-    font-size: .76rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: .3px;
-    color: #566a7f;
-    padding: 10px 12px;
-    border-bottom: 2px solid #e7e9ed;
-    white-space: nowrap;
-}
-.prod-search-row { cursor: pointer; }
-.prod-search-row:hover td { background-color: #eafff4; }
-.prod-search-row td { padding: 9px 12px; vertical-align: middle; border-color: #f1f5f9; }
-.prod-serial {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 26px;
-    height: 26px;
-    background: #eafff4;
-    color: #28c76f;
-    border-radius: 50%;
-    font-size:var(--r2k-text-sm);
-    font-weight: 700;
-}
-.prod-name         { font-size:var(--r2k-text-88); font-weight: 600; color: #566a7f; }
-.prod-meta         { font-size:var(--r2k-text-75); color: #8592a3; }
-.prod-price        { font-size:var(--r2k-text-82); font-weight: 600; color: #566a7f; }
-.prod-stock-ok     { font-size:var(--r2k-text-82); font-weight: 600; color: #28c76f; }
-.prod-stock-zero   { font-size:var(--r2k-text-82); font-weight: 600; color: #ea5455; }
-.prod-badge-composite {
-    display: inline-block;
-    font-size: .64rem;
-    font-weight: 700;
-    padding: 1px 6px;
-    border-radius: 4px;
-    background: rgba(105,108,255,.12);
-    color: #696cff;
-    margin-left: 5px;
-    vertical-align: middle;
-    letter-spacing: .2px;
-}
-</style>
+

@@ -73,7 +73,7 @@ $existingStatus = $ExistingPayroll->PayrollStatus ?? '';
               </div>
             </div>
             <div class="table-responsive">
-              <table class="table trans-table mb-0" style="font-size:var(--r2k-text-82);">
+              <table class="table trans-table mb-0 r2k-text-82">
                 <thead class="r2k-thead">
                   <tr>
                     <th><?php echo 'Employee'; ?></th><th><?php echo 'Type'; ?></th><th><?php echo 'Working Days'; ?></th><th><?php echo 'Present'; ?></th><th><?php echo 'Absent'; ?></th><th><?php echo 'Gross'; ?></th><th><?php echo 'Advance Rec.'; ?></th><th><?php echo 'Other Ded.'; ?></th><th class="text-success"><?php echo 'Net Payable'; ?></th><th><?php echo 'Adjust'; ?></th>

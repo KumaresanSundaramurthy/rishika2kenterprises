@@ -25,19 +25,6 @@
         Employee  : 'tb-type-customer',
     };
 
-    var _cur = (typeof genSettings !== 'undefined' && genSettings.CurrenySymbol) ? genSettings.CurrenySymbol : '₹';
-    var _dec = 2;
-
-    /**
-     * @param {number} n
-     * @returns {string}
-     */
-    function _fmt(n) {
-        return _cur + ' ' + parseFloat(n || 0).toLocaleString('en-IN', {
-            minimumFractionDigits : _dec,
-            maximumFractionDigits : _dec,
-        });
-    }
 
     /**
      * Compute closing balance from opening + period movements.
@@ -119,7 +106,7 @@
             var chipCls = TYPE_CHIPS[r.LedgerType] || 'tb-type-asset';
 
             html += '<tr>'
-                + '<td style="font-size:var(--r2k-text-75);color:#64748b;">' + (r.LedgerCode || '—') + '</td>'
+                + '<td class="r2k-text-75" style="color:#64748b">' + (r.LedgerCode || '—') + '</td>'
                 + '<td>' + (r.LedgerName || '—') + '</td>'
                 + '<td><span class="tb-type-chip ' + chipCls + '">' + r.LedgerType + '</span></td>'
                 + _amtCell(ob, obT, 'Debit')
@@ -174,8 +161,7 @@
     /** Fetch data from server and render. */
     function _fetch() {
         var $tbody = $('#tbTableBody');
-        $tbody.html('<tr><td colspan="9" class="rpt-loading-cell">'
-            + '<div class="rpt-loading"><span class="spinner-border spinner-border-sm me-2"></span>Loading…</div></td></tr>');
+        $tbody.html(_rptLoadingRow(9));
         $('#tbTableFoot').addClass('d-none');
         $('#tbTblFooter').addClass('d-none');
 
@@ -189,15 +175,14 @@
             success  : function (res) {
                 ajaxLoading(1);
                 if (!res || res.Error) {
-                    $tbody.html('<tr><td colspan="9" class="rpt-loading-cell text-danger">'
-                        + (res && res.Message ? res.Message : 'Server error') + '</td></tr>');
+                    $tbody.html(_rptErrorRow(9, res && res.Message ? res.Message : null));
                     return;
                 }
                 _render(res.rows || []);
             },
             error: function () {
                 ajaxLoading(1);
-                $tbody.html('<tr><td colspan="9" class="rpt-loading-cell text-danger">Request failed. Please try again.</td></tr>');
+                $tbody.html(_rptErrorRow(9));
             },
         });
     }
@@ -209,60 +194,19 @@
     function _handleExport(format) {
         var type    = format === 'pdf' ? 'Pdf' : (format === 'print' ? 'Print' : (format === 'excel' ? 'Excel' : 'CSV'));
         var payload = { orgId: parseInt(JwtData.Org.OrgUID, 10), from: _from, to: _to, Type: type };
-
-        if (type === 'Print') {
-            $.ajax({
-                url         : global_services_url + 'api/reports/exportTrialBalance',
-                method      : 'POST',
-                contentType : 'application/json',
-                headers     : { Authorization: 'Bearer ' + JwtToken },
-                data        : JSON.stringify(payload),
-                dataType    : 'json',
-                success : function (resp) {
-                    if (!resp || resp.Error || !resp.HtmlData) { showToastNotification('Export failed. Please try again.', 'error'); return; }
-                    var win = window.open('', '_blank');
-                    win.document.open();
-                    win.document.write(resp.HtmlData);
-                    win.document.close();
-                },
-                error : function () { showToastNotification('Export failed. Please try again.', 'error'); }
-            });
-        } else {
-            var ext = type === 'Excel' ? 'xlsx' : (type === 'Pdf' ? 'pdf' : 'csv');
-            $.ajax({
-                url         : global_services_url + 'api/reports/exportTrialBalance',
-                method      : 'POST',
-                contentType : 'application/json',
-                headers     : { Authorization: 'Bearer ' + JwtToken },
-                data        : JSON.stringify(payload),
-                xhrFields   : { responseType: 'blob' },
-                success : function (blob) {
-                    var url = URL.createObjectURL(blob);
-                    var $a  = $('<a>').attr({ href: url, download: 'trial_balance.' + ext }).appendTo('body');
-                    $a[0].click();
-                    setTimeout(function () { URL.revokeObjectURL(url); $a.remove(); }, 3000);
-                },
-                error : function () { showToastNotification('Export failed. Please try again.', 'error'); }
-            });
-        }
+        _rptExport(global_services_url + 'api/reports/exportTrialBalance', payload, 'trial_balance');
     }
 
     /** Wire up Flatpickr date pickers. */
+    /** @returns {void} */
     function _initDatePickers() {
-        _fpFrom = flatpickr('#tbFromDisplay', {
-            dateFormat  : 'Y-m-d',
-            altInput    : true,
-            altFormat   : _tbListFmt,
-            defaultDate : _tbInitFrom,
-            onChange    : function (dates, str) { _from = str; },
-        });
-        _fpTo = flatpickr('#tbToDisplay', {
-            dateFormat  : 'Y-m-d',
-            altInput    : true,
-            altFormat   : _tbListFmt,
-            defaultDate : _tbInitTo,
-            onChange    : function (dates, str) { _to = str; },
-        });
+        var fp = _initRptDatePickers(
+            '#tbFromDisplay', '#tbToDisplay', _tbInitFrom, _tbInitTo,
+            function (d, str) { _from = str; },
+            function (d, str) { _to   = str; }
+        );
+        _fpFrom = fp.fpFrom;
+        _fpTo   = fp.fpTo;
     }
 
     /** Initialise the page. */

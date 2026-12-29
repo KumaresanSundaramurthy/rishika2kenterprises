@@ -56,7 +56,7 @@
                 <div id="subPlansList">
                     <div id="subPlansLoader" style="text-align:center;padding:2.5rem 0;color:#94a3b8;">
                         <i class="ph ph-spinner-gap ph-spin" style="font-size:1.6rem;"></i>
-                        <div style="margin-top:.5rem;font-size:.83rem;">Loading plans…</div>
+                        <div class="r2k-text-82" style="margin-top:.5rem">Loading plans…</div>
                     </div>
                 </div>
             </div>
@@ -89,7 +89,7 @@
 
                     <!-- Alert -->
                     <div class="sub-alert" id="subAlert">
-                        <i class="ph ph-warning-circle" style="flex-shrink:0;margin-top:1px;font-size:1rem;"></i>
+                        <i class="ph ph-warning-circle r2k-text-md" style="flex-shrink:0;margin-top:1px"></i>
                         <span id="subAlertText"></span>
                     </div>
 
@@ -370,7 +370,7 @@
                 + '<div class="sub-plan-price-col">' + priceCol + '</div>'
                 + '</div>';
         }
-        $('#subPlansList').html(html || '<div style="color:#94a3b8;font-size:.85rem;padding:1rem 0;">No plans available. Please contact support.</div>');
+        $('#subPlansList').html(html || '<div class="r2k-text-85" style="color:#94a3b8;padding:1rem 0">No plans available. Please contact support.</div>');
 
         /* If we returned from billing checkout via "Change Plan", scroll to the previously selected card. */
         var scrollTo = _planFromUrl();
@@ -398,13 +398,13 @@
             dataType: 'json',
             success: function (data) {
                 if (data.Error || !data.Data || !data.Data.length) {
-                    $('#subPlansList').html('<div style="color:#ef4444;font-size:.85rem;padding:1rem 0;">Could not load plans. Please refresh the page.</div>');
+                    $('#subPlansList').html('<div class="r2k-text-85" style="color:#ef4444;padding:1rem 0">Could not load plans. Please refresh the page.</div>');
                     return;
                 }
                 _renderPlans(data.Data);
             },
             error: function () {
-                $('#subPlansList').html('<div style="color:#ef4444;font-size:.85rem;padding:1rem 0;">Could not load plans. Please refresh the page.</div>');
+                $('#subPlansList').html('<div class="r2k-text-85" style="color:#ef4444;padding:1rem 0">Could not load plans. Please refresh the page.</div>');
             }
         });
     }

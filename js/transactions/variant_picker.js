@@ -45,14 +45,6 @@ var VariantPicker = (function ($) {
     }
 
     /**
-     * @param {string} str
-     * @returns {string}
-     */
-    function _esc(str) {
-        return $('<div>').text(str || '').html();
-    }
-
-    /**
      * Per-variant price breakdown. SellingPrice is treated as tax-inclusive.
      * @param {Object} v - variant from cache
      * @returns {{sellP:number, unitP:number, taxAmt:number, taxPct:number}}

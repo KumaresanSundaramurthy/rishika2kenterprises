@@ -757,17 +757,17 @@
      */
     function buildBody(mod) {
         var actionsHtml = mod.actions.map(function (a) {
-            return '<li>' + _escHtml(a) + '</li>';
+            return '<li>' + _esc(a) + '</li>';
         }).join('');
 
         var tipsHtml = mod.tips.map(function (t) {
-            return '<div class="apex-help-tip"><i class="ph ph-lightbulb"></i><span>' + _escHtml(t) + '</span></div>';
+            return '<div class="apex-help-tip"><i class="ph ph-lightbulb"></i><span>' + _esc(t) + '</span></div>';
         }).join('');
 
         return (
             '<div class="apex-help-section">' +
                 '<h6 class="apex-help-section-label">What is this module?</h6>' +
-                '<p class="apex-help-overview">' + _escHtml(mod.overview) + '</p>' +
+                '<p class="apex-help-overview">' + _esc(mod.overview) + '</p>' +
             '</div>' +
             '<div class="apex-help-section">' +
                 '<h6 class="apex-help-section-label">What you can do here</h6>' +
@@ -792,18 +792,6 @@
         );
     }
 
-    /**
-     * Minimal HTML escape.
-     * @param {string} str
-     * @returns {string}
-     */
-    function _escHtml(str) {
-        return String(str)
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;');
-    }
 
     /* ------------------------------------------------------------------ */
     /* Drawer open / close                                                  */

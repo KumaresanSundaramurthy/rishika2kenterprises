@@ -67,7 +67,7 @@ $statusColors = [
                     <?php if (!empty($rows)): ?>
                         <span class="badge bg-label-primary ms-2"><?php echo count($rows); ?></span>
                     <?php endif; ?>
-                    <span class="ms-auto me-2 text-muted fw-normal" style="font-size:var(--r2k-text-sm);">
+                    <span class="ms-auto me-2 text-muted fw-normal r2k-text-sm">
                         <?php echo empty($rows) ? 'No records' : 'Recent ' . count($rows); ?>
                     </span>
                 </button>
@@ -86,13 +86,13 @@ $statusColors = [
         <div id="<?php echo $collapseId; ?>" class="accordion-collapse collapse <?php echo $isOpen ? 'show' : ''; ?>">
             <div class="accordion-body p-0">
                 <?php if (empty($rows)): ?>
-                <div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted" style="font-size:var(--r2k-text-82);">
+                <div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted r2k-text-82">
                     <i class="ph ph-file fs-2 mb-1 opacity-50"></i>
                     No <?php echo strtolower(htmlspecialchars($module['label'])); ?> found for this customer.
                 </div>
                 <?php else: ?>
                 <div class="table-responsive">
-                    <table class="table table-sm table-hover mb-0" style="font-size:var(--r2k-text-82);">
+                    <table class="table table-sm table-hover mb-0 r2k-text-82">
                         <thead class="table-light">
                             <tr>
                                 <th class="px-3">Ref No</th>

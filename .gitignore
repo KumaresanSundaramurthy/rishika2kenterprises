@@ -68,3 +68,9 @@ Thumbs.db
 *.sublime-project
 /tests/tests/
 /tests/results/
+
+# Windows reserved device names
+NUL
+CON
+PRN
+AUX

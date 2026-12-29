@@ -43,8 +43,8 @@ $this->load->view('common/header'); ?>
                                         <i class="ph ph-currency-dollar fs-4"></i>
                                     </div>
                                     <div>
-                                        <div class="text-muted" style="font-size:var(--r2k-text-75);">Total Outstanding</div>
-                                        <div class="fw-bold aged-val-total" style="font-size:1rem;" id="arSumTotal">—</div>
+                                        <div class="text-muted r2k-text-75">Total Outstanding</div>
+                                        <div class="fw-bold aged-val-total r2k-text-md" id="arSumTotal">—</div>
                                     </div>
                                 </div>
                             </div>
@@ -56,8 +56,8 @@ $this->load->view('common/header'); ?>
                                         <i class="ph ph-clock fs-4"></i>
                                     </div>
                                     <div>
-                                        <div class="text-muted" style="font-size:var(--r2k-text-75);">Current (0â€“30 days)</div>
-                                        <div class="fw-bold aged-val-current" style="font-size:1rem;" id="arSum0to30">—</div>
+                                        <div class="text-muted r2k-text-75">Current (0â€“30 days)</div>
+                                        <div class="fw-bold aged-val-current r2k-text-md" id="arSum0to30">—</div>
                                     </div>
                                 </div>
                             </div>
@@ -69,8 +69,8 @@ $this->load->view('common/header'); ?>
                                         <i class="ph ph-warning fs-4"></i>
                                     </div>
                                     <div>
-                                        <div class="text-muted" style="font-size:var(--r2k-text-75);">31â€“90 days</div>
-                                        <div class="fw-bold aged-val-warn" style="font-size:1rem;" id="arSumMid">—</div>
+                                        <div class="text-muted r2k-text-75">31â€“90 days</div>
+                                        <div class="fw-bold aged-val-warn r2k-text-md" id="arSumMid">—</div>
                                     </div>
                                 </div>
                             </div>
@@ -82,8 +82,8 @@ $this->load->view('common/header'); ?>
                                         <i class="ph ph-warning-circle fs-4"></i>
                                     </div>
                                     <div>
-                                        <div class="text-muted" style="font-size:var(--r2k-text-75);">90+ days overdue</div>
-                                        <div class="fw-bold aged-val-overdue" style="font-size:1rem;" id="arSum90plus">—</div>
+                                        <div class="text-muted r2k-text-75">90+ days overdue</div>
+                                        <div class="fw-bold aged-val-overdue r2k-text-md" id="arSum90plus">—</div>
                                     </div>
                                 </div>
                             </div>
@@ -95,7 +95,7 @@ $this->load->view('common/header'); ?>
                         <div class="card-body p-0" id="arStatementArea">
                             <div class="d-flex flex-column align-items-center py-5 text-muted" id="arEmptyState">
                                 <i class="ph ph-receipt fs-1 mb-2" style="color:#ccc;"></i>
-                                <span style="font-size:var(--r2k-text-90);">Select a date and click Load Report</span>
+                                <span class="r2k-text-90">Select a date and click Load Report</span>
                             </div>
                         </div>
                     </div>

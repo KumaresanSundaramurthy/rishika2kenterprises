@@ -2014,15 +2014,15 @@ $(document).ready(function () {
                 searching: function () {
                     return '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 0;color:#9ca3af;">' +
                         '<i class="ph ph-spinner-gap ph-spin" style="font-size:1.5rem;"></i>' +
-                        '<div style="font-size:var(--r2k-text-md);margin-top:8px;">Searching...</div>' +
+                        '<div class="r2k-text-md" style="margin-top:8px">Searching...</div>' +
                         '</div>';
                 },
                 noResults: function () {
                     if (typeof window._custSearchHideCreate !== 'undefined' && window._custSearchHideCreate) {
-                        return '<div style="text-align:center;padding:20px 0;color:#6c757d;font-size:var(--r2k-text-85);">No categories found</div>';
+                        return '<div class="r2k-text-85" style="text-align:center;padding:20px 0;color:#6c757d">No categories found</div>';
                     }
                     return '<div style="text-align:center;padding:20px 0;">' +
-                        '<div style="color:#6c757d;font-size:var(--r2k-text-85);margin-bottom:12px;">No results — create Category</div>' +
+                        '<div class="r2k-text-85" style="color:#6c757d;margin-bottom:12px">No results — create Category</div>' +
                         '<span class="btn btn-primary btn-sm px-3 select2-create-category-btn" style="cursor:pointer;">' +
                             '<i class="ph ph-plus me-1"></i>Create Category' +
                         '</span>' +
@@ -2074,7 +2074,7 @@ $(document).ready(function () {
                         '<li class="select2-results__option select2-results__message" style="pointer-events:none;">' +
                         '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 0;color:#9ca3af;">' +
                         '<i class="ph ph-spinner-gap ph-spin" style="font-size:1.5rem;"></i>' +
-                        '<div style="font-size:var(--r2k-text-md);margin-top:8px;">Searching...</div>' +
+                        '<div class="r2k-text-md" style="margin-top:8px">Searching...</div>' +
                         '</div></li>'
                     );
                 }
@@ -2981,14 +2981,14 @@ function searchCustomers(key) {
         escapeMarkup: function (markup) { return markup; },
         templateResult: function (d) {
             if (d.loading || !d.name) return d.text;
-            var nameHtml   = d.name + (d.mobile ? ' <span style="color:#6c757d;font-weight:400;font-size:var(--r2k-text-85);">(' + d.mobile + ')</span>' : '');
+            var nameHtml   = d.name + (d.mobile ? ' <span class="r2k-text-85" style="color:#6c757d;font-weight:400">(' + d.mobile + ')</span>' : '');
             var balHtml    = _custBalanceHtml(d.balance, d.balanceType);
             var line2Parts = [];
-            if (d.area)    line2Parts.push('<span style="color:#8a8d93;font-style:italic;font-size:var(--r2k-text-78);">'         + d.area                  + '</span>');
-            if (d.company) line2Parts.push('<span style="color:#696cff;font-style:italic;font-size:var(--r2k-text-78);">(' + d.company + ')</span>');
+            if (d.area)    line2Parts.push('<span class="r2k-text-78" style="color:#8a8d93;font-style:italic">'         + d.area                  + '</span>');
+            if (d.company) line2Parts.push('<span class="r2k-text-78" style="color:#696cff;font-style:italic">(' + d.company + ')</span>');
             var line2Html  = line2Parts.length
                 ? line2Parts.join(' ')
-                : '<span style="font-size:var(--r2k-text-78);">&nbsp;</span>';
+                : '<span class="r2k-text-78">&nbsp;</span>';
             return $(
                 '<div style="display:flex;align-items:flex-start;gap:6px;">' +
                     '<div style="flex:1;min-width:0;">' +
@@ -3013,15 +3013,15 @@ function searchCustomers(key) {
             searching: function () {
                 return '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 0;color:#9ca3af;">' +
                     '<i class="ph ph-spinner-gap ph-spin" style="font-size:1.5rem;"></i>' +
-                    '<div style="font-size:var(--r2k-text-md);margin-top:8px;">Searching...</div>' +
+                    '<div class="r2k-text-md" style="margin-top:8px">Searching...</div>' +
                     '</div>';
             },
             noResults: function () {
                 if (typeof window._custSearchHideCreate !== 'undefined' && window._custSearchHideCreate) {
-                    return '<div style="text-align:center;padding:20px 0;color:#6c757d;font-size:var(--r2k-text-85);">No customers found</div>';
+                    return '<div class="r2k-text-85" style="text-align:center;padding:20px 0;color:#6c757d">No customers found</div>';
                 }
                 return '<div style="text-align:center;padding:20px 0;">' +
-                    '<div style="color:#6c757d;font-size:var(--r2k-text-85);margin-bottom:12px;">No results — create Customer</div>' +
+                    '<div class="r2k-text-85" style="color:#6c757d;margin-bottom:12px">No results — create Customer</div>' +
                     '<span class="btn btn-primary btn-sm px-3 select2-create-customer-btn" style="cursor:pointer;">' +
                         '<i class="ph ph-plus me-1"></i>Create Customer' +
                     '</span>' +
@@ -3174,7 +3174,7 @@ function searchCustomers(key) {
                     '<li class="select2-results__option select2-results__message" style="pointer-events:none;">' +
                     '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 0;color:#9ca3af;">' +
                     '<i class="ph ph-spinner-gap ph-spin" style="font-size:1.5rem;"></i>' +
-                    '<div style="font-size:var(--r2k-text-md);margin-top:8px;">Searching...</div>' +
+                    '<div class="r2k-text-md" style="margin-top:8px">Searching...</div>' +
                     '</div></li>'
                 );
             }
@@ -3557,15 +3557,15 @@ function searchProductInfo() {
             searching: function () {
                 return '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 0;color:#9ca3af;">' +
                     '<i class="ph ph-spinner-gap ph-spin" style="font-size:1.5rem;"></i>' +
-                    '<div style="font-size:var(--r2k-text-md);margin-top:8px;">Searching...</div>' +
+                    '<div class="r2k-text-md" style="margin-top:8px">Searching...</div>' +
                     '</div>';
             },
             noResults: function () {
                 if (typeof window._custSearchHideCreate !== 'undefined' && window._custSearchHideCreate) {
-                    return '<div style="text-align:center;padding:20px 0;color:#6c757d;font-size:var(--r2k-text-85);">No products found</div>';
+                    return '<div class="r2k-text-85" style="text-align:center;padding:20px 0;color:#6c757d">No products found</div>';
                 }
                 return '<div style="text-align:center;padding:20px 0;">' +
-                    '<div style="color:#6c757d;font-size:var(--r2k-text-85);margin-bottom:12px;">No results — create Product</div>' +
+                    '<div class="r2k-text-85" style="color:#6c757d;margin-bottom:12px">No results — create Product</div>' +
                     '<span class="btn btn-primary btn-sm px-3 select2-create-product-btn" style="cursor:pointer;">' +
                         '<i class="ph ph-plus me-1"></i>Create Product' +
                     '</span>' +
@@ -3650,7 +3650,7 @@ function searchProductInfo() {
                         <div class="text-start">
                             <div class="d-flex align-items-center gap-2">
                                 <span class="fw-semibold" style="color:#696cff;">${data.text}</span>
-                                <span style="font-size:var(--r2k-text-65);font-weight:700;letter-spacing:.4px;padding:1px 6px;border-radius:4px;background:#f0edff;color:#7c3aed;border:1px solid #d9d0ff;">COMBO</span>
+                                <span class="r2k-text-65" style="font-weight:700;letter-spacing:.4px;padding:1px 6px;border-radius:4px;background:#f0edff;color:#7c3aed;border:1px solid #d9d0ff">COMBO</span>
                             </div>
                             <div class="transtext-small mt-1" style="color:#7c3aed;">
                                 <i class="ph ph-package me-1"></i>${count} item${count !== 1 ? 's' : ''} bundled in this combo
@@ -3703,7 +3703,7 @@ function searchProductInfo() {
                     '<li class="select2-results__option select2-results__message" style="pointer-events:none;">' +
                     '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 0;color:#9ca3af;">' +
                     '<i class="ph ph-spinner-gap ph-spin" style="font-size:1.5rem;"></i>' +
-                    '<div style="font-size:var(--r2k-text-md);margin-top:8px;">Searching...</div>' +
+                    '<div class="r2k-text-md" style="margin-top:8px">Searching...</div>' +
                     '</div></li>'
                 );
             }
@@ -4224,12 +4224,12 @@ function formationTableBillItems(productRow) {
     let tableData = `
         <tr data-id="${productRow.id}" data-sr-locked="${_srLocked}">
             <td class="drag-handle" style="width:20px;padding:4px 2px;vertical-align:middle;text-align:center;cursor:grab;" title="Drag to reorder">
-                <i class="ph ph-dots-six-vertical" style="font-size:1.1rem;color:#c0c7cf;"></i>
+                <i class="ph ph-dots-six-vertical r2k-text-lg" style="color:#c0c7cf"></i>
             </td>
             <td>
                 <div class="d-flex align-items-center justify-content-between">
                     <span class="text-primary fw-semibold">${productRow.text}${comboBOMBtn}</span>
-                    ${window._transShowCompliment ? `<label class="compliment-inline-lbl d-inline-flex align-items-center gap-1 mb-0 ms-2" style="cursor:pointer;flex-shrink:0;"><input type="checkbox" class="form-check-input compliment-chk" data-id="${productRow.id}" ${productRow.isCompliment ? 'checked' : ''} style="cursor:pointer;margin-top:0;width:0.85rem;height:0.85rem;"/><i class="ph ph-question compliment-tip" data-bs-toggle="tooltip" data-bs-placement="top" title="${t('tooltip_compliment', 'Compliment')}" style="font-size:1rem;color:#adb5bd;cursor:default;"></i></label>` : ''}
+                    ${window._transShowCompliment ? `<label class="compliment-inline-lbl d-inline-flex align-items-center gap-1 mb-0 ms-2" style="cursor:pointer;flex-shrink:0;"><input type="checkbox" class="form-check-input compliment-chk" data-id="${productRow.id}" ${productRow.isCompliment ? 'checked' : ''} style="cursor:pointer;margin-top:0;width:0.85rem;height:0.85rem;"/><i class="ph ph-question compliment-tip r2k-text-md" data-bs-toggle="tooltip" data-bs-placement="top" title="${t('tooltip_compliment', 'Compliment')}" style="color:#adb5bd;cursor:default"></i></label>` : ''}
                 </div>
                 <div class="transtext-small text-muted">#<span id="sequenceId_${productRow.id}">${rowCount+1}</span>
                     ${productRow.productType === 'Service'
@@ -4945,7 +4945,7 @@ function updateDescriptionInTable(itemId, newDescription) {
 function showBelowPurchaseToast(purchasePrice, enteredPrice, currency) {
     var dec = (genSettings && genSettings.DecimalPoints) ? genSettings.DecimalPoints : 2;
     var msg = '<strong>Price below purchase cost</strong>'
-        + '<br><span style="font-size:var(--r2k-text-78);font-weight:400;opacity:.9;">'
+        + '<br><span class="r2k-text-78" style="font-weight:400;opacity:.9">'
         + 'Purchase: <strong>' + currency + '&nbsp;' + smartDecimal(purchasePrice, dec) + '</strong>'
         + '&nbsp;&nbsp;·&nbsp;&nbsp;'
         + 'You entered: <strong>' + currency + '&nbsp;' + smartDecimal(enteredPrice, dec) + '</strong>'
@@ -4962,16 +4962,13 @@ $(window).on('blur', function() {
 
 // ── Combo BOM Breakdown Modal ──────────────────────────────────────────────────
 
-function _bomEscapeHtml(str) {
-    return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
 
 function _renderBOMModal(item) {
     var dp    = (typeof genSettings !== 'undefined' && genSettings.DecimalPoints) ? genSettings.DecimalPoints : 2;
     var comps = item.bomComponents || [];
 
     if (!comps.length) {
-        $('#comboBOMRows').html('<tr><td colspan="4" class="text-center py-3 text-muted" style="font-size:var(--r2k-text-md);"><i class="ph ph-spinner-gap ph-spin me-1"></i>Loading components…</td></tr>');
+        $('#comboBOMRows').html('<tr><td colspan="4" class="text-center py-3 text-muted r2k-text-md"><i class="ph ph-spinner-gap ph-spin me-1"></i>Loading components…</td></tr>');
         $('#comboBOMTotal').text('—');
         if (item.isComposite) {
             _fetchAndAttachBOM(item, function() {
@@ -4993,17 +4990,17 @@ function _renderBOMModal(item) {
         total += amt;
         var rowBg   = i % 2 === 0 ? '' : 'background:#fdfcff;';
         var taxBadge = taxPct > 0
-            ? '<div style="font-size:.63rem;color:#7c3aed;margin-top:3px;padding-left:2px;">' + taxPct + '% GST incl.</div>'
-            : '<div style="font-size:.63rem;color:#94a3b8;margin-top:3px;padding-left:2px;">Tax exempt</div>';
+            ? '<div class="r2k-text-65" style="color:#7c3aed;margin-top:3px;padding-left:2px">' + taxPct + '% GST incl.</div>'
+            : '<div class="r2k-text-65" style="color:#94a3b8;margin-top:3px;padding-left:2px">Tax exempt</div>';
         return '<tr style="' + rowBg + 'border-bottom:1px solid #f1eeff;">' +
-            '<td class="ps-4 align-middle py-3" style="font-size:var(--r2k-text-85);color:#374151;font-weight:500;">' + _bomEscapeHtml(c.itemName) + '</td>' +
-            '<td class="text-center align-middle py-3" style="font-size:var(--r2k-text-85);color:#64748b;font-weight:600;">' + smartDecimal(qty) + '</td>' +
-            '<td class="text-end align-middle py-3 pe-3" style="font-size:var(--r2k-text-85);color:#64748b;font-weight:500;">' +
+            '<td class="ps-4 align-middle py-3 r2k-text-85" style="color:#374151;font-weight:500">' + _esc(c.itemName) + '</td>' +
+            '<td class="text-center align-middle py-3 r2k-text-85" style="color:#64748b;font-weight:600">' + smartDecimal(qty) + '</td>' +
+            '<td class="text-end align-middle py-3 pe-3 r2k-text-85" style="color:#64748b;font-weight:500">' +
                 cur + ' ' + smartDecimal(up, dp) +
             '</td>' +
             '<td class="align-middle py-3 pe-2">' +
                 '<div class="input-group input-group-sm" style="max-width:160px;">' +
-                    '<span class="input-group-text" style="background:#f0edff;border-color:#d9d0ff;color:#7c3aed;font-weight:600;font-size:var(--r2k-text-md);">' + _bomEscapeHtml(cur) + '</span>' +
+                    '<span class="input-group-text r2k-text-md" style="background:#f0edff;border-color:#d9d0ff;color:#7c3aed;font-weight:600">' + _esc(cur) + '</span>' +
                     '<input type="number" class="form-control text-end bom-comp-price" ' +
                         'data-idx="' + i + '" data-qty="' + qty + '" ' +
                         'value="' + smartDecimal(price, dp) + '" min="0" step="any" ' +
@@ -5011,7 +5008,7 @@ function _renderBOMModal(item) {
                 '</div>' +
                 taxBadge +
             '</td>' +
-            '<td class="text-end pe-4 align-middle py-3 bom-comp-amt" style="font-size:var(--r2k-text-88);font-weight:600;color:#374151;">' +
+            '<td class="text-end pe-4 align-middle py-3 bom-comp-amt r2k-text-88" style="font-weight:600;color:#374151">' +
                 cur + ' ' + smartDecimal(amt, dp) +
             '</td>' +
             '</tr>';

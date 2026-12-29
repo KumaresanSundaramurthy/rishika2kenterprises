@@ -12,11 +12,11 @@
                         <div class="card-body p-0">
                             <!-- Toolbar -->
                             <div class="d-flex align-items-center px-3 py-2 border-bottom gap-2">
-                                <span class="fw-semibold me-1" style="font-size:var(--r2k-text-md); white-space:nowrap;">All Notifications</span>
+                                <span class="fw-semibold me-1 r2k-text-md" style="white-space:nowrap">All Notifications</span>
                                 <span class="badge bg-label-primary" id="notifPageTotal" style="display:none;"></span>
                                 <div class="ms-auto d-flex align-items-center gap-2">
                                     <?php if (!empty($IsSuperAdmin) && !empty($OrgUsers)): ?>
-                                    <select id="notifUserFilter" class="form-select form-select-sm" style="min-width:170px; font-size:var(--r2k-text-78);">
+                                    <select id="notifUserFilter" class="form-select form-select-sm r2k-text-78" style="min-width:170px">
                                         <option value="">All users</option>
                                         <?php foreach ($OrgUsers as $u): ?>
                                         <option value="<?php echo (int)$u->UserUID; ?>"><?php echo htmlspecialchars($u->FullName ?? ''); ?></option>
@@ -53,53 +53,4 @@
 </div>
 
 
-<style>
-.notif-page-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 14px 20px;
-    border-bottom: 1px solid #f1f5f9;
-    transition: background .12s;
-    border-left: 3px solid transparent;
-}
-.notif-page-item:last-child { border-bottom: none; }
-.notif-page-item.unread {
-    border-left-color: #696cff;
-    background: rgba(99, 102, 241, 0.03);
-}
-.notif-page-item:hover { background: rgba(99, 102, 241, 0.04); }
-.notif-page-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    background: rgba(99, 102, 241, 0.1);
-    color: #696cff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    font-size: 1.1rem;
-}
-.notif-page-body { flex: 1 1 0; min-width: 0; }
-.notif-page-title { font-size: var(--r2k-text-md); font-weight: 600; color: #1e293b; }
-.notif-page-item.unread .notif-page-title { color: #4f46e5; }
-.notif-page-text { font-size: var(--r2k-text-78); color: #64748b; margin-top: 3px; }
-.notif-page-time { font-size: var(--r2k-text-70); color: #94a3b8; margin-top: 4px; }
-.notif-page-action { flex-shrink: 0; display: flex; align-items: center; }
-.notif-page-read-btn {
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: #696cff;
-    font-size: 1.1rem;
-    border-radius: 50%;
-    padding: 4px;
-    transition: color .15s, background .15s;
-    display: flex;
-    align-items: center;
-}
-.notif-page-read-btn:hover { color: #4f46e5; background: rgba(99, 102, 241, 0.1); }
-.notif-page-read-done { color: #cbd5e1; font-size: 1.1rem; display: flex; align-items: center; padding: 4px; }
-.notif-page-user-badge { display: inline-flex; align-items: center; gap: 3px; margin-left: 8px; font-size: var(--r2k-text-70); color: #696cff; background: rgba(99,102,241,.08); border-radius: 20px; padding: 1px 7px; }
-</style>
+

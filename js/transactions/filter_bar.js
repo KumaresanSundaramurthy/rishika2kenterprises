@@ -292,7 +292,7 @@
             html += '</a>';
         }
         if (filtered.length > max) {
-            html += '<div class="tfb-party-empty text-muted" style="font-size:var(--r2k-text-75);">+ ' + (filtered.length - max) + ' more — type to narrow</div>';
+            html += '<div class="tfb-party-empty text-muted r2k-text-75">+ ' + (filtered.length - max) + ' more — type to narrow</div>';
         }
         $('#tfbPartyList').html(html);
     };

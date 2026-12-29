@@ -15,13 +15,6 @@ function _storageCtx() {
     };
 }
 
-/**
- * @param {*} str
- * @returns {string}
- */
-function _storageEsc(str) {
-    return $('<div>').text(str == null ? '' : String(str)).html();
-}
 
 /**
  * PHP base64_encode of the UTF-8 text (the edit handler reads it back with atob)
@@ -30,26 +23,6 @@ function _storageEsc(str) {
  */
 function _storageB64(str) {
     try { return btoa(unescape(encodeURIComponent(str == null ? '' : String(str)))); } catch (e) { return ''; }
-}
-
-/**
- * 'YYYY-MM-DD[ HH:MM:SS]' in the org's list date format (GenSettings.ListDateFormat)
- * @param {string} value
- * @returns {string}
- */
-function _storageListDate(value) {
-    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(value || '');
-    if (!m) return '—';
-    var months     = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    var monthsFull = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-    var yr = parseInt(m[1], 10), mo = parseInt(m[2], 10) - 1, dy = parseInt(m[3], 10);
-    if (mo < 0 || mo > 11) return value;
-    var fmt = (JwtData.GenSettings && JwtData.GenSettings.ListDateFormat) || 'd M Y';
-    var tokens = {
-        d: String(dy).padStart(2, '0'), j: String(dy), m: String(mo + 1).padStart(2, '0'), n: String(mo + 1),
-        Y: String(yr), y: String(yr).slice(-2), F: monthsFull[mo], M: months[mo],
-    };
-    return fmt.replace(/[djmnYyFM]/g, function (tok) { return tokens[tok] !== undefined ? tokens[tok] : tok; });
 }
 
 /**
@@ -65,20 +38,20 @@ function _buildStorageRows(rows, startFrom) {
     var cdn        = (typeof CDN_URL !== 'undefined' && CDN_URL) ? CDN_URL : '';
     return rows.map(function (r, i) {
         var uid   = parseInt(r.StorageUID, 10);
-        var name  = _storageEsc(r.Name);
+        var name  = _esc(r.Name);
         var img   = r.Image || '';
         var thumb = img
-            ? '<img src="' + _storageEsc(cdn + img) + '" alt="' + name + '" class="rounded" width="40" height="40" style="object-fit:cover;">'
-            : '<span class="avatar avatar-sm bg-label-secondary rounded">' + _storageEsc(String(r.Name || '').charAt(0).toUpperCase()) + '</span>';
+            ? '<img src="' + _esc(cdn + img) + '" alt="' + name + '" class="rounded" width="40" height="40" style="object-fit:cover;">'
+            : '<span class="avatar avatar-sm bg-label-secondary rounded">' + _esc(String(r.Name || '').charAt(0).toUpperCase()) + '</span>';
         return '<tr>'
             + '<td class="table-checkbox"><div class="form-check form-check-inline">'
             +   '<input class="form-check-input storageCheck" type="checkbox" value="' + uid + '"></div></td>'
             + '<td class="table-serialno ' + (showSerial ? '' : 'd-none') + '">' + (startFrom + i + 1) + '</td>'
             + '<td>' + thumb + '</td>'
             + '<td>' + name + '</td>'
-            + '<td>' + (r.ShortName ? _storageEsc(r.ShortName) : '—') + '</td>'
-            + '<td>' + _storageEsc(r.StorageTypeName || '—') + '</td>'
-            + '<td class="r2k-col-date">' + _storageListDate(r.UpdatedOn) + '</td>'
+            + '<td>' + (r.ShortName ? _esc(r.ShortName) : '—') + '</td>'
+            + '<td>' + _esc(r.StorageTypeName || '—') + '</td>'
+            + '<td class="r2k-col-date">' + _fmtDate(r.UpdatedOn) + '</td>'
             + '<td class="text-center"><div class="dropdown">'
             +   '<button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown"><i class="ph ph-dots-three-vertical"></i></button>'
             +   '<div class="dropdown-menu r2k-action-menu">'
@@ -129,7 +102,7 @@ function getStorageDetails(PageNo, RowLimit, Filter) {
         success: function(response) {
             if (response.Error) {
                 $(ModuleTable + ' tbody').html('');
-                $(ModulePag).html('<div class="alert alert-danger" role="alert"><strong>' + _storageEsc(response.Message) + '</strong></div>');
+                $(ModulePag).html('<div class="alert alert-danger" role="alert"><strong>' + _esc(response.Message) + '</strong></div>');
             } else {
                 _storageListResponse(response);
                 $(ModulePag).html(response.Pagination);

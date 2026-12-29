@@ -20,13 +20,13 @@ function _arFmt(float $n, string $cur): string {
 <div class="aged-statement pl-print-header" id="arStatement">
 
     <div class="text-center mb-3">
-        <div class="fw-bold" style="font-size:1rem;"><?php echo $orgName; ?></div>
-        <div class="fw-semibold" style="font-size:.92rem;">Aged Receivables</div>
-        <div class="text-muted" style="font-size:var(--r2k-text-md);">As of <?php echo $asOfDisp; ?></div>
+        <div class="fw-bold r2k-text-md"><?php echo $orgName; ?></div>
+        <div class="fw-semibold r2k-text-90">Aged Receivables</div>
+        <div class="text-muted r2k-text-md">As of <?php echo $asOfDisp; ?></div>
     </div>
 
     <?php if (empty($Rows)): ?>
-    <div class="text-center text-muted py-4" style="font-size:var(--r2k-text-88);">
+    <div class="text-center text-muted py-4 r2k-text-88">
         <i class="ph ph-check-circle fs-3 d-block mb-2 text-success"></i>
         No outstanding receivables as of <?php echo $asOfDisp; ?>
     </div>
@@ -74,24 +74,24 @@ function _arFmt(float $n, string $cur): string {
         <?php foreach ($Rows as $r): ?>
         <tr>
             <td>
-                <span style="font-size:var(--r2k-text-82);"><?php echo htmlspecialchars($r->LedgerName); ?></span>
+                <span class="r2k-text-82"><?php echo htmlspecialchars($r->LedgerName); ?></span>
                 <?php if (!empty($r->LedgerCode)): ?>
-                <code style="font-size:var(--r2k-text-70);color:#7c3aed;display:block;"><?php echo htmlspecialchars($r->LedgerCode); ?></code>
+                <code class="r2k-text-70" style="color:#7c3aed;display:block"><?php echo htmlspecialchars($r->LedgerCode); ?></code>
                 <?php endif; ?>
             </td>
-            <td class="text-end fw-semibold" style="font-size:var(--r2k-text-82);color:#1d4ed8;">
+            <td class="text-end fw-semibold r2k-text-82" style="color:#1d4ed8">
                 <?php echo _arFmt((float)$r->NetOutstanding, $cur); ?>
             </td>
-            <td class="text-end aged-col-current" style="font-size:var(--r2k-text-82);">
+            <td class="text-end aged-col-current r2k-text-82">
                 <?php echo _arFmt((float)$r->Band0to30, $cur); ?>
             </td>
-            <td class="text-end aged-col-warn1" style="font-size:var(--r2k-text-82);">
+            <td class="text-end aged-col-warn1 r2k-text-82">
                 <?php echo _arFmt((float)$r->Band31to60, $cur); ?>
             </td>
-            <td class="text-end aged-col-warn2" style="font-size:var(--r2k-text-82);">
+            <td class="text-end aged-col-warn2 r2k-text-82">
                 <?php echo _arFmt((float)$r->Band61to90, $cur); ?>
             </td>
-            <td class="text-end aged-col-overdue fw-semibold" style="font-size:var(--r2k-text-82);">
+            <td class="text-end aged-col-overdue fw-semibold r2k-text-82">
                 <?php echo _arFmt((float)$r->Band90plus, $cur); ?>
             </td>
         </tr>
@@ -122,7 +122,7 @@ function _arFmt(float $n, string $cur): string {
 
     <?php endif; ?>
 
-    <div class="text-muted mt-2" style="font-size:var(--r2k-text-sm);">
+    <div class="text-muted mt-2 r2k-text-sm">
         Aging is based on FIFO matching of payments against oldest invoices.
         Opening balances are treated as pre-period (90+ band).
     </div>

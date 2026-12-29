@@ -128,7 +128,7 @@
                 if (left == null || left === '') return data.text;
                 return $('<span style="display:flex;align-items:center;width:100%;min-width:0;padding-right:20px;">' +
                         '<span style="flex-shrink:0;font-weight:600;margin-right:8px;white-space:nowrap;">' + left + '</span>' +
-                        '<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#6c757d;font-size:.82em;">' + right + '</span>' +
+                        '<span class="r2k-text-82" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#6c757d">' + right + '</span>' +
                         '</span>');
             }
         });

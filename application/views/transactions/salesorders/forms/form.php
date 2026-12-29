@@ -62,18 +62,18 @@ $_addrLines = buildDispatchAddressLines($DispatchAddress ?? null);
                             <div class="d-flex align-items-center gap-3" id="transHeaderInfo">
                                 <?php $this->load->view('transactions/partials/form_back_button'); ?>
                                 <div class="trans-doc-icon bg-warning bg-opacity-10">
-                                    <i class="ph ph-storefront text-warning" style="font-size:1.1rem;"></i>
+                                    <i class="ph ph-storefront text-warning r2k-text-lg"></i>
                                 </div>
                                 <div>
                                     <div class="d-flex align-items-center flex-wrap gap-2">
                                         <?php if (!$isEdit): ?>
-                                            <span class="fw-bold" style="font-size:.92rem;">Create Sales Order</span>
+                                            <span class="fw-bold r2k-text-90">Create Sales Order</span>
                                             <?php if (!empty($QuotationData)): ?>
-                                                <span class="badge text-bg-primary" style="font-size:var(--r2k-text-65);"><i class="ph ph-arrows-left-right me-1"></i>From Quotation: <?php echo htmlspecialchars($QuotationData->UniqueNumber ?? ''); ?></span>
+                                                <span class="badge text-bg-primary r2k-text-65"><i class="ph ph-arrows-left-right me-1"></i>From Quotation: <?php echo htmlspecialchars($QuotationData->UniqueNumber ?? ''); ?></span>
                                             <?php endif; ?>
                                             <?php $this->load->view('transactions/partials/form_prefix_add'); ?>
                                         <?php else: ?>
-                                            <span class="fw-bold" style="font-size:.92rem;"><?php echo $isDraftEdit ? '' : 'Edit'; ?> Sales Order</span>
+                                            <span class="fw-bold r2k-text-90"><?php echo $isDraftEdit ? '' : 'Edit'; ?> Sales Order</span>
                                             <?php if (!$isDraftEdit && !empty($SOData->UniqueNumber)): ?>
                                                 <span class="trans-form-doc-number"><?php echo htmlspecialchars($SOData->UniqueNumber); ?></span>
                                             <?php endif; ?>
@@ -87,8 +87,8 @@ $_addrLines = buildDispatchAddressLines($DispatchAddress ?? null);
                                     </div>
                                     <?php if ($isEdit && !$isDraftEdit && !empty($SOData->TransDate)): ?>
                                     <div class="d-flex align-items-center gap-2 mt-1">
-                                        <span style="font-size:var(--r2k-text-70);color:#8592a3;">Order Date</span>
-                                        <span style="font-size:var(--r2k-text-78);color:#566a7f;"><?php echo htmlspecialchars(format_datedisplay($SOData->TransDate)); ?></span>
+                                        <span class="r2k-text-70" style="color:#8592a3">Order Date</span>
+                                        <span class="r2k-text-78" style="color:#566a7f"><?php echo htmlspecialchars(format_datedisplay($SOData->TransDate)); ?></span>
                                     </div>
                                     <?php endif; ?>
                                 </div>
@@ -112,7 +112,7 @@ $_addrLines = buildDispatchAddressLines($DispatchAddress ?? null);
                                     <div class="d-flex align-items-center justify-content-between mb-2">
                                         <label for="customerSearch" class="trans-field-label mb-0">Select Customer <span class="text-danger">*</span></label>
                                         <?php if (!$isEdit): ?>
-                                        <button type="button" id="addTransCustomer" class="trans-add-btn btn btn-outline-primary btn-sm" style="font-size:var(--r2k-text-sm);white-space:nowrap;" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Create Customer'; ?>"><i class="ph ph-plus-circle me-1"></i><?php echo 'Add Customer'; ?></button>
+                                        <button type="button" id="addTransCustomer" class="trans-add-btn btn btn-outline-primary btn-sm r2k-text-sm" style="white-space:nowrap" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Create Customer'; ?>"><i class="ph ph-plus-circle me-1"></i><?php echo 'Add Customer'; ?></button>
                                         <?php endif; ?>
                                     </div>
                                     <?php if ($isEdit && !$isDraftEdit): ?>

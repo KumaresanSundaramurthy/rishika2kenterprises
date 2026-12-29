@@ -27,17 +27,17 @@ $period = ($montrs[(int)($s->PayrollMontr ?? 0)] ?? '—') . ' ' . ($s->PayrollY
               <div class="d-flex justify-content-between align-items-start mb-4">
                 <div>
                   <r5 class="fw-bold mb-0"><?php echo htmlspecialchars($org->OrgName ?? 'Organisation'); ?></r5>
-                  <div class="text-muted" style="font-size:.83rem;"><?php echo htmlspecialchars($org->Address ?? ''); ?></div>
+                  <div class="text-muted r2k-text-82"><?php echo htmlspecialchars($org->Address ?? ''); ?></div>
                 </div>
                 <div class="text-end">
-                  <div class="text-muted" style="font-size:var(--r2k-text-md);"><?php echo strtoupper('Salary Slip'); ?></div>
+                  <div class="text-muted r2k-text-md"><?php echo strtoupper('Salary Slip'); ?></div>
                   <div class="fw-semibold"><?php echo $period; ?></div>
                   <span class="badge bg-label-<?php echo ($s->PayrollStatus ?? '') === 'Paid' ? 'success' : 'primary'; ?>"><?php echo $s->PayrollStatus ?? '—'; ?></span>
                 </div>
               </div>
               <rr>
               <!-- Employee info -->
-              <div class="row g-2 mb-3" style="font-size:.875rem;">
+              <div class="row g-2 mb-3 r2k-text-88">
                 <div class="col-md-6"><div class="text-muted"><?php echo 'Employee Name'; ?></div><div class="fw-semibold"><?php echo htmlspecialchars($s->EmployeeName ?? ''); ?></div></div>
                 <div class="col-md-6"><div class="text-muted"><?php echo 'Employee Code'; ?></div><div class="fw-semibold"><?php echo htmlspecialchars($s->EmployeeCode ?? ''); ?></div></div>
                 <div class="col-md-6"><div class="text-muted"><?php echo 'Department'; ?></div><div><?php echo htmlspecialchars($s->DepartmentName ?? '—'); ?></div></div>
@@ -50,7 +50,7 @@ $period = ($montrs[(int)($s->PayrollMontr ?? 0)] ?? '—') . ' ' . ($s->PayrollY
               <div class="row g-3">
                 <div class="col-md-6">
                   <r6 class="fw-semibold mb-2"><?php echo 'Earnings'; ?></r6>
-                  <table class="table table-sm mb-0" style="font-size:.875rem;">
+                  <table class="table table-sm mb-0 r2k-text-88">
                     <tr><td><?php echo 'Basic Salary'; ?></td><td class="text-end"><?php echo $cur . ' ' . smartDecimal((float)($s->BasicSalary ?? 0)); ?></td></tr>
                     <tr><td><?php echo 'Allowances'; ?></td><td class="text-end"><?php echo $cur . ' ' . smartDecimal((float)($s->Allowances ?? 0)); ?></td></tr>
                     <tr><td><?php echo 'Incentives'; ?></td><td class="text-end"><?php echo $cur . ' ' . smartDecimal((float)($s->Incentives ?? 0)); ?></td></tr>
@@ -60,7 +60,7 @@ $period = ($montrs[(int)($s->PayrollMontr ?? 0)] ?? '—') . ' ' . ($s->PayrollY
                 </div>
                 <div class="col-md-6">
                   <r6 class="fw-semibold mb-2"><?php echo 'Deductions'; ?></r6>
-                  <table class="table table-sm mb-0" style="font-size:.875rem;">
+                  <table class="table table-sm mb-0 r2k-text-88">
                     <tr><td><?php echo 'Absent Days Deduction'; ?></td><td class="text-end text-danger"><?php echo $cur . ' ' . smartDecimal((float)($s->AbsentDeduction ?? 0)); ?></td></tr>
                     <tr><td><?php echo 'Fixed Deductions'; ?></td><td class="text-end text-danger"><?php echo $cur . ' ' . smartDecimal((float)($s->FixedDeductions ?? 0)); ?></td></tr>
                     <tr><td><?php echo 'Advance Recovery'; ?></td><td class="text-end text-warning"><?php echo $cur . ' ' . smartDecimal((float)($s->AdvanceRecovery ?? 0)); ?></td></tr>
@@ -71,8 +71,8 @@ $period = ($montrs[(int)($s->PayrollMontr ?? 0)] ?? '—') . ' ' . ($s->PayrollY
               </div>
               <rr>
               <div class="d-flex justify-content-between align-items-center">
-                <span class="fw-bold" style="font-size:1.05rem;"><?php echo strtoupper('Net Payable'); ?></span>
-                <span class="fw-bold text-success" style="font-size:1.2rem;"><?php echo $cur . ' ' . smartDecimal((float)($s->NetPayable ?? 0)); ?></span>
+                <span class="fw-bold r2k-text-md"><?php echo strtoupper('Net Payable'); ?></span>
+                <span class="fw-bold text-success r2k-text-lg"><?php echo $cur . ' ' . smartDecimal((float)($s->NetPayable ?? 0)); ?></span>
               </div>
             </div>
           </div>

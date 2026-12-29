@@ -102,9 +102,9 @@ function _posShowCustDropdown(term) {
             var balCls  = bal === 0 ? 'bal-zero' : (isDebit ? 'bal-due' : 'bal-adv');
             var balLbl  = bal === 0 ? ''          : (isDebit ? 'Bal '   : 'Adv ');
             var balHtml = '<span class="pos-cust-bal ' + balCls + '">' + balLbl + _posCurrency + ' ' + bal.toFixed(_posDecimal) + '</span>';
-            html += '<div class="pos-sdr-item pos-cust-item" data-uid="' + c.id + '" data-name="' + _posEsc(c.name) + '">';
+            html += '<div class="pos-sdr-item pos-cust-item" data-uid="' + c.id + '" data-name="' + _esc(c.name) + '">';
             html += '<span class="pos-cust-av">' + ini + '</span>';
-            html += '<div class="pos-cust-info"><span class="pos-cust-name">' + _posEsc(c.name) + '</span>';
+            html += '<div class="pos-cust-info"><span class="pos-cust-name">' + _esc(c.name) + '</span>';
             if (c.area || c.mobile) {
                 html += '<span class="pos-cust-meta">' + [c.area, c.mobile].filter(Boolean).map(_posEsc).join(' · ') + '</span>';
             }
@@ -554,7 +554,7 @@ function _posShowSearchDropdown(term) {
     var $dd = $('#posSearchDropdown');
 
     if (!list.length) {
-        var msg = tl ? 'No products match "' + _posEsc(term) + '"' : 'No products available';
+        var msg = tl ? 'No products match "' + _esc(term) + '"' : 'No products available';
         $dd.html('<div class="pos-sdr-empty">' + msg + '</div>').show();
         return;
     }
@@ -566,22 +566,22 @@ function _posShowSearchDropdown(term) {
         var unit  = p.primaryUnit || '';
 
         var stockCls = stock > 0 ? 'pos-sdr-stock-ok' : (stock < 0 ? 'pos-sdr-stock-neg' : 'pos-sdr-stock-zero');
-        var stockLabel = stock + (unit ? ' ' + _posEsc(unit) : '');
+        var stockLabel = stock + (unit ? ' ' + _esc(unit) : '');
 
         var meta = '';
-        if (p.partNumber) { meta += '<span class="pos-sdr-chip pos-sdr-chip-code">' + _posEsc(p.partNumber) + '</span>'; }
-        if (p.hsnCode)    { meta += '<span class="pos-sdr-chip pos-sdr-chip-hsn">HSN: '  + _posEsc(p.hsnCode)   + '</span>'; }
+        if (p.partNumber) { meta += '<span class="pos-sdr-chip pos-sdr-chip-code">' + _esc(p.partNumber) + '</span>'; }
+        if (p.hsnCode)    { meta += '<span class="pos-sdr-chip pos-sdr-chip-hsn">HSN: '  + _esc(p.hsnCode)   + '</span>'; }
         if (p.taxPercent) { meta += '<span class="pos-sdr-chip pos-sdr-chip-tax">Tax: '  + p.taxPercent + '%</span>'; }
         meta += '<span class="pos-sdr-chip ' + stockCls + '">Stock: ' + stockLabel + '</span>';
 
         html += '<div class="pos-sdr-item" data-id="' + p.id + '">' +
             '<div class="pos-sdr-left">' +
-                '<div class="pos-sdr-name">' + _posEsc(p.itemName) + '</div>' +
+                '<div class="pos-sdr-name">' + _esc(p.itemName) + '</div>' +
                 '<div class="pos-sdr-meta">' + meta + '</div>' +
             '</div>' +
             '<div class="pos-sdr-right">' +
                 '<div class="pos-sdr-price">' + _posCurrency + ' ' + _posFmt(sp) + '</div>' +
-                (unit ? '<div class="pos-sdr-unit">/ ' + _posEsc(unit) + '</div>' : '') +
+                (unit ? '<div class="pos-sdr-unit">/ ' + _esc(unit) + '</div>' : '') +
             '</div>' +
         '</div>';
     });
@@ -746,13 +746,13 @@ function _posRenderCart() {
         var isSel = idx === _posSelectedRow;
         html += '<tr class="pos-cart-row' + (isSel ? ' selected' : '') + '" data-idx="' + idx + '">' +
             '<td class="pct-no">' + (idx + 1) + '</td>' +
-            '<td class="pct-name"><span class="pct-name-text" title="' + _posEsc(item.name) + '">' + _posEsc(item.name) + '</span></td>' +
-            '<td class="pct-code">' + _posEsc(item.partNumber || '—') + '</td>' +
+            '<td class="pct-name"><span class="pct-name-text" title="' + _esc(item.name) + '">' + _esc(item.name) + '</span></td>' +
+            '<td class="pct-code">' + _esc(item.partNumber || '—') + '</td>' +
             '<td class="pct-mrp">' + cur + ' ' + _posFmt(item.sellingPrice) + '</td>' +
             '<td><input type="number" class="pct-inp" data-field="sp" value="' + item.sellingPrice + '" min="0" step="0.01"></td>' +
             '<td><input type="number" class="pct-inp" data-field="disc" value="' + (item.discPercent || 0) + '" min="0" max="100" step="0.01"></td>' +
             '<td><div class="pct-qty-wrap"><input type="number" class="pct-inp" data-field="qty" value="' + item.qty + '" min="0.01" step="1">' +
-                (item.primaryUnit ? '<span class="pct-unit">' + _posEsc(item.primaryUnit) + '</span>' : '') + '</div></td>' +
+                (item.primaryUnit ? '<span class="pct-unit">' + _esc(item.primaryUnit) + '</span>' : '') + '</div></td>' +
             '<td class="pct-amt">' + cur + ' ' + _posFmt(item.lineTotal) + '</td>' +
             '<td><div class="pct-del-btn" data-idx="' + idx + '" title="Remove"><i class="ph ph-trash"></i></div></td>' +
         '</tr>';
@@ -764,14 +764,6 @@ function _posRenderCart() {
 
 /* ── Additional Charges helpers ─────────────────────────────────────────── */
 
-/**
- * Escape a string for HTML attribute values.
- * @param {string} s
- * @returns {string}
- */
-function _pocEsc(s) {
-    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
 
 /**
  * Format a money value — strips trailing zeros, '0' for zero.
@@ -820,11 +812,11 @@ function _posAcBuildRow(charge) {
     var disp = charge.DisplayName || name;
     var dTax = parseInt(charge.DefaultTaxUID, 10) || 0;
     var sort = parseInt(charge.SortOrder, 10)     || 0;
-    return '<tr class="poc-row" data-uid="' + uid + '" data-name="' + _pocEsc(name) + '"' +
-        ' data-display-name="' + _pocEsc(disp) + '" data-sort="' + sort + '" data-driver="pct">' +
+    return '<tr class="poc-row" data-uid="' + uid + '" data-name="' + _esc(name) + '"' +
+        ' data-display-name="' + _esc(disp) + '" data-sort="' + sort + '" data-driver="pct">' +
         '<td class="poc-td-name">' +
             '<div class="poc-name-wrap">' +
-                '<span class="poc-charge-label">' + _pocEsc(disp) + '</span>' +
+                '<span class="poc-charge-label">' + _esc(disp) + '</span>' +
                 '<span class="poc-plus-tag">+</span>' +
             '</div>' +
         '</td>' +
@@ -1129,7 +1121,7 @@ function _posRenderTotals() {
         var c = _posAcCharges[uid];
         if (!c || (c.grossAmount || 0) <= 0) return;
         anyCharge = true;
-        var label = _posEsc(c.displayName || c.name || 'Additional Charge');
+        var label = _esc(c.displayName || c.name || 'Additional Charge');
         $chargeList.append(
             '<div class="prs-row">' +
             '<div class="prs-disc-left">' +
@@ -1361,13 +1353,6 @@ function _posFmt(val) {
     return parseFloat(val || 0).toFixed(_posDecimal).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 }
 
-/**
- * @param {string} str
- * @returns {string}
- */
-function _posEsc(str) {
-    return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
 
 /**
  * @param {boolean} on
@@ -1493,7 +1478,7 @@ function _posBuildBankOptions(selectedUID) {
     $.each(nonCash, function (_, ba) {
         var sel = effectiveUID === parseInt(ba.BankAccountUID) ? ' selected' : '';
         opts += '<option value="' + ba.BankAccountUID + '"' + sel + '>'
-              + _posEsc(ba.AccountName + ' — ' + ba.BankName) + '</option>';
+              + _esc(ba.AccountName + ' — ' + ba.BankName) + '</option>';
     });
     return opts;
 }
@@ -1531,14 +1516,14 @@ function _posRenderPayRows() {
         $('#posPayTypeTemplate option').each(function () {
             var v   = $(this).val();
             var sel = parseInt(v, 10) === row.payTypeUID ? ' selected' : '';
-            opts   += '<option value="' + v + '" data-is-cash="' + ($(this).data('is-cash') || 0) + '"' + sel + '>' + _posEsc($(this).text()) + '</option>';
+            opts   += '<option value="' + v + '" data-is-cash="' + ($(this).data('is-cash') || 0) + '"' + sel + '>' + _esc($(this).text()) + '</option>';
         });
         var ro         = (isFullyPaid && i === 0 && payments.length === 1) ? ' readonly' : '';
         var isCash     = _posTypeIsCash(row.payTypeUID);
         var bankRefHtml = '';
         if (!isCash) {
             bankRefHtml = '<select class="pos-pay-bank-sel">' + _posBuildBankOptions(row.bankAccountUID || null) + '</select>'
-                        + '<input type="text" class="pos-pay-ref-inp" value="' + _posEsc(row.referenceNo || '') + '" placeholder="Ref No.">';
+                        + '<input type="text" class="pos-pay-ref-inp" value="' + _esc(row.referenceNo || '') + '" placeholder="Ref No.">';
         }
         html += '<div class="pos-pay-row" data-idx="' + i + '">'
              + '<select class="pos-pay-type-sel">' + opts + '</select>'

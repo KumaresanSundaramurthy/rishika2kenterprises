@@ -3,57 +3,7 @@ $_from = $this->pageData['_from'] ?? date('Y-m-01');
 $_to   = $this->pageData['_to']   ?? date('Y-m-d');
 $this->load->view('common/transactions/header'); ?>
 
-<style>
-.rpt-filter-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid #e2e8f0}
-.rpt-filter-bar .btn{display:inline-flex;align-items:center;padding:6px 14px;font-size:var(--r2k-text-85);border-radius:8px}
-.rpt-filter-group{display:flex;flex-direction:row;align-items:center;gap:8px}
-.rpt-filter-label{font-size:var(--r2k-text-sm);font-weight:600;color:#64748b;white-space:nowrap}
-.rpt-filter-date{width:150px}
-.rpt-stat-card{background:#fff;border:1px solid #e2e8f0;border-radius:9px;padding:9px 12px;display:flex;align-items:center;gap:10px}
-.rpt-stat-icon{width:30px;height:30px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
-.rpt-stat-icon i{font-size:.95rem}
-.rpt-icon-red{background:#fee2e2}.rpt-icon-red i{color:#dc2626}
-.rpt-icon-orange{background:#ffedd5}.rpt-icon-orange i{color:#ea580c}
-.rpt-icon-yellow{background:#fef9c3}.rpt-icon-yellow i{color:#ca8a04}
-.rpt-icon-dark{background:#f1f5f9}.rpt-icon-dark i{color:#334155}
-.rpt-stat-body{flex:1;min-width:0}
-.rpt-stat-label{font-size:var(--r2k-text-sm);color:#64748b;font-weight:500;text-transform:uppercase;letter-spacing:.03em}
-.rpt-stat-val{font-size:1rem;font-weight:700;color:#1e293b;margin-top:1px}
-.rpt-table-wrap{overflow-x:auto}
-.rpt-table{width:100%;border-collapse:collapse;font-size:var(--r2k-text-82)}
-.rpt-table thead th{background:#f8fafc;padding:10px 14px;font-size:var(--r2k-text-70);font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid #e2e8f0;white-space:nowrap;position:sticky;top:0;z-index:1}
-.rpt-table tbody tr{border-bottom:1px solid #f1f5f9;transition:background .1s}
-.rpt-table tbody tr:hover{background:#f8fafc}
-.rpt-table td{padding:9px 14px;vertical-align:middle}
-.rpt-table tfoot td{padding:9px 14px;font-weight:700;font-size:var(--r2k-text-82);background:#f8fafc;border-top:2px solid #e2e8f0}
-.rpt-col-num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.rpt-col-num-hd{text-align:right}
-.rpt-num-red{color:#dc2626;font-weight:700}
-.rpt-num-blue{color:#2563eb;font-weight:700}
-.rpt-loading-cell{padding:48px 0!important;text-align:center}
-.rpt-loading{display:flex;align-items:center;justify-content:center;color:#64748b;font-size:var(--r2k-text-85);gap:8px}
-.rpt-empty{display:flex;flex-direction:column;align-items:center;padding:50px 20px;color:#94a3b8}
-.rpt-empty i{font-size:2.5rem;margin-bottom:8px;opacity:.5}
-.rpt-empty-title{font-size:var(--r2k-text-90);font-weight:600;color:#64748b;margin-bottom:4px}
-.reg-status{display:inline-block;padding:1px 8px;border-radius:5px;font-size:var(--r2k-text-sm);font-weight:600}
-.reg-status-issued{background:#dcfce7;color:#15803d}
-.reg-status-other{background:#f1f5f9;color:#475569}
-.exr-paid-chip{display:inline-block;padding:1px 8px;border-radius:5px;font-size:var(--r2k-text-sm);font-weight:600;background:#dcfce7;color:#15803d}
-.exr-unpaid-chip{display:inline-block;padding:1px 8px;border-radius:5px;font-size:var(--r2k-text-sm);font-weight:600;background:#fef9c3;color:#854d0e}
-.g7-section-badge{display:inline-block;padding:2px 8px;border-radius:5px;font-size:var(--r2k-text-sm);font-weight:700;font-family:monospace;background:#fee2e2;color:#b91c1c}
-@media(prefers-color-scheme:dark){
-    .rpt-filter-bar{border-color:#334155}
-    .rpt-stat-card{background:#1e293b;border-color:#334155}
-    .rpt-stat-val{color:#f1f5f9}
-    .rpt-table thead th{background:#0f172a;color:#94a3b8;border-color:#334155}
-    .rpt-table tbody tr{border-color:#1e293b}
-    .rpt-table tbody tr:hover,.rpt-table tfoot td{background:#0f172a}
-}
-:root[data-theme="dark"] .rpt-stat-card{background:#1e293b;border-color:#334155}
-:root[data-theme="dark"] .rpt-stat-val{color:#f1f5f9}
-:root[data-theme="dark"] .rpt-table thead th{background:#0f172a;border-color:#334155}
-:root[data-theme="light"] .rpt-stat-card{background:#fff;border-color:#e2e8f0}
-</style>
+
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
     <div class="layout-container">

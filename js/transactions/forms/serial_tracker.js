@@ -11,15 +11,6 @@ var SerialTracker = (function ($) {
     // ── Internal helpers ───────────────────────────────────────────────────────
 
     /**
-     * Escape a string for safe insertion into an HTML attribute value.
-     * @param {string} str
-     * @returns {string}
-     */
-    function _esc(str) {
-        return $('<div>').text(String(str || '')).html();
-    }
-
-    /**
      * Read all entered/selected serial values from a product's panel and update
      * the corresponding billManager item's serials array.
      * @param {number} productId

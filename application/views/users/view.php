@@ -209,48 +209,48 @@ function _generateUsersHtml(data, serialStart) {
         /* Checkbox */
         html += '<td style="width:36px"><div class="form-check mb-0"><input class="form-check-input table-chkbox staffCheck" type="checkbox" value="' + uid + '"></div></td>';
         /* Serial */
-        html += '<td class="table-serialno' + (showSerial ? '' : ' d-none') + '" style="width:44px"><span class="text-muted" style="font-size:var(--r2k-text-78);">' + sno + '</span></td>';
+        html += '<td class="table-serialno' + (showSerial ? '' : ' d-none') + '" style="width:44px"><span class="text-muted r2k-text-78">' + sno + '</span></td>';
         /* Staff member */
         html += '<td><div class="d-flex align-items-center gap-2">' +
-                '<div class="avatar avatar-sm flex-shrink-0"><span class="avatar-initial rounded-circle bg-label-primary" style="font-size:var(--r2k-text-sm);">' + initials + '</span></div>' +
-                '<div><div class="fw-semibold" style="font-size:.87rem;">' + fullName + '</div>' +
-                (r.EmployeeCode ? '<div class="text-muted" style="font-size:var(--r2k-text-sm);"><span class="me-1">' + _esc(r.EmployeeCode) + '</span></div>' : '') +
+                '<div class="avatar avatar-sm flex-shrink-0"><span class="avatar-initial rounded-circle bg-label-primary r2k-text-sm">' + initials + '</span></div>' +
+                '<div><div class="fw-semibold r2k-text-88">' + fullName + '</div>' +
+                (r.EmployeeCode ? '<div class="text-muted r2k-text-sm"><span class="me-1">' + _esc(r.EmployeeCode) + '</span></div>' : '') +
                 '</div></div></td>';
         /* Department / Designation */
         html += '<td>';
-        if (r.DepartmentName)  html += '<div style="font-size:var(--r2k-text-82);">' + _esc(r.DepartmentName) + '</div>';
-        if (r.DesignationName) html += '<div class="text-muted" style="font-size:var(--r2k-text-sm);">' + _esc(r.DesignationName) + '</div>';
+        if (r.DepartmentName)  html += '<div class="r2k-text-82">' + _esc(r.DepartmentName) + '</div>';
+        if (r.DesignationName) html += '<div class="text-muted r2k-text-sm">' + _esc(r.DesignationName) + '</div>';
         else if (!r.DepartmentName) html += '<span class="text-muted">—</span>';
         html += '</td>';
         /* Contact */
         html += '<td>';
-        if (r.EmailAddress)  html += '<div style="font-size:var(--r2k-text-md);">' + _esc(r.EmailAddress) + '</div>';
-        if (r.MobileNumber)  html += '<div class="text-muted" style="font-size:var(--r2k-text-sm);">' + _esc(r.MobileNumber) + '</div>';
+        if (r.EmailAddress)  html += '<div class="r2k-text-md">' + _esc(r.EmailAddress) + '</div>';
+        if (r.MobileNumber)  html += '<div class="text-muted r2k-text-sm">' + _esc(r.MobileNumber) + '</div>';
         else if (!r.EmailAddress) html += '<span class="text-muted">—</span>';
         html += '</td>';
         /* Employment Status */
         html += '<td>';
         if (isSuperAdmin) {
-            html += '<span class="badge ' + badgeCls + '" style="font-size:var(--r2k-text-sm);" title="Super Admin is always active">' + empLabel + '</span>';
+            html += '<span class="badge ' + badgeCls + ' r2k-text-sm" title="Super Admin is always active">' + empLabel + '</span>';
         } else {
             html += '<div class="dropdown d-inline-block">' +
-                    '<span class="badge ' + badgeCls + ' cursor-pointer" style="font-size:var(--r2k-text-sm);" data-bs-toggle="dropdown">' +
-                    empLabel + ' <i class="ph ph-caret-down" style="font-size:var(--r2k-text-65);"></i></span>' +
-                    '<ul class="dropdown-menu shadow-sm" style="min-width:150px;font-size:var(--r2k-text-82);">' +
+                    '<span class="badge ' + badgeCls + ' cursor-pointer r2k-text-sm" data-bs-toggle="dropdown">' +
+                    empLabel + ' <i class="ph ph-caret-down r2k-text-65"></i></span>' +
+                    '<ul class="dropdown-menu shadow-sm r2k-text-82" style="min-width:150px">' +
                     '<li><button class="dropdown-item staff-status-toggle" data-uid="' + uid + '" data-newstatus="' + (isActive ? 0 : 1) + '">' +
                     (isActive ? '<i class="ph ph-x-circle me-2 text-danger"></i>Mark Inactive' : '<i class="ph ph-check-circle me-2 text-success"></i>Mark Active') +
                     '</button></li></ul></div>';
         }
         html += '</td>';
         /* Joining Date */
-        html += '<td>' + (r.DateOfJoining ? '<div style="font-size:var(--r2k-text-82);">' + _fmtDate(r.DateOfJoining) + '</div>' : '<span class="text-muted">—</span>') + '</td>';
+        html += '<td>' + (r.DateOfJoining ? '<div class="r2k-text-82">' + _fmtDate(r.DateOfJoining) + '</div>' : '<span class="text-muted">—</span>') + '</td>';
         /* Login Access */
         html += '<td>';
         if (hasLogin) {
-            html += '<span class="badge bg-label-primary" style="font-size:var(--r2k-text-70);" title="@' + _escA(r.UserName || '') + '"><i class="ph ph-sign-in me-1"></i>Login</span>';
-            if (r.RoleName) html += '<div class="text-muted" style="font-size:var(--r2k-text-70);">' + _esc(r.RoleName) + '</div>';
+            html += '<span class="badge bg-label-primary r2k-text-70" title="@' + _escA(r.UserName || '') + '"><i class="ph ph-sign-in me-1"></i>Login</span>';
+            if (r.RoleName) html += '<div class="text-muted r2k-text-70">' + _esc(r.RoleName) + '</div>';
         } else {
-            html += '<span class="badge bg-label-secondary" style="font-size:var(--r2k-text-70);">Staff Only</span>';
+            html += '<span class="badge bg-label-secondary r2k-text-70">Staff Only</span>';
         }
         html += '</td>';
         /* Actions */
@@ -367,7 +367,7 @@ $(function () {
         $('#staffTable tbody').html(
             '<tr><td colspan="' + cols + '" class="text-center py-4">' +
             '<span class="spinner-border spinner-border-sm text-primary me-2"></span>' +
-            '<span class="text-muted" style="font-size:var(--r2k-text-85);">Loading...</span>' +
+            '<span class="text-muted r2k-text-85">Loading...</span>' +
             '</td></tr>'
         );
         $('.staffPagination').empty();
@@ -795,7 +795,7 @@ $(function () {
             var iconCls  = isImg ? 'ph ph-image text-success' : (isPdf ? 'ph ph-file-pdf text-danger' : 'ph ph-file text-secondary');
             var ftype    = isImg ? 'img' : (isPdf ? 'pdf' : 'file');
             var encUrl   = encodeURIComponent(fullUrl);
-            var docLabel = a.DocType ? ('<span class="badge bg-label-info me-1" style="font-size:var(--r2k-text-xs);">' + $('<span>').text(a.DocType).html() + '</span>') : '';
+            var docLabel = a.DocType ? ('<span class="badge bg-label-info me-1 r2k-text-xs">' + $('<span>').text(a.DocType).html() + '</span>') : '';
 
             var $item = $('<div>', {
                 'class'    : 'd-flex align-items-center gap-2 border rounded px-3 py-2 mb-2 bg-light user-attach-item',
@@ -814,7 +814,7 @@ $(function () {
                     'class'      : 'btn btn-icon btn-sm text-danger user-attach-delete-btn',
                     'title'      : 'Delete',
                     'data-uid'   : uid
-                }).html('<i class="ph ph-trash" style="font-size:.95rem;"></i>')
+                }).html('<i class="ph ph-trash r2k-text-90"></i>')
             );
             $items.append($item);
         });

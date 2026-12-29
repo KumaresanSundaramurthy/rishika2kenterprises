@@ -48,13 +48,13 @@ $this->load->view('common/header'); ?>
                     <!-- ── Summary bar ────────────────────────────────────── -->
                     <div class="d-none mb-3" id="dbSummaryBar">
                         <div class="d-flex gap-3 flex-wrap align-items-center">
-                            <span class="badge bg-label-success" style="font-size:var(--r2k-text-md);">
+                            <span class="badge bg-label-success r2k-text-md">
                                 <i class="ph ph-trend-up me-1"></i>Total Dr: <strong id="dbSumDr">—</strong>
                             </span>
-                            <span class="badge bg-label-danger" style="font-size:var(--r2k-text-md);">
+                            <span class="badge bg-label-danger r2k-text-md">
                                 <i class="ph ph-trend-down me-1"></i>Total Cr: <strong id="dbSumCr">—</strong>
                             </span>
-                            <span class="text-muted" style="font-size:var(--r2k-text-78);" id="dbDayCount"></span>
+                            <span class="text-muted r2k-text-78" id="dbDayCount"></span>
                         </div>
                     </div>
 
@@ -63,7 +63,7 @@ $this->load->view('common/header'); ?>
                         <div class="card-body p-0" id="dbEntriesArea">
                             <div class="d-flex flex-column align-items-center py-5 text-muted" id="dbEmptyState">
                                 <i class="ph ph-book fs-1 mb-2" style="color:#ccc;"></i>
-                                <span style="font-size:var(--r2k-text-90);">Select dates and click Load Day Book</span>
+                                <span class="r2k-text-90">Select dates and click Load Day Book</span>
                             </div>
                         </div>
                     </div>
@@ -137,13 +137,13 @@ $this->load->view('common/header'); ?>
 
         var html = '<div id="dbEntriesWrap">'
             + '<div class="text-center mb-3 pt-3 pl-print-header px-3">'
-            + '<div class="fw-bold" style="font-size:1rem;">' + orgName + '</div>'
-            + '<div class="fw-semibold" style="font-size:.92rem;">Day Book</div>'
-            + '<div class="text-muted" style="font-size:var(--r2k-text-md);">Period: ' + _esc(d.DateFrom || '') + ' to ' + _esc(d.DateTo || '') + '</div>'
+            + '<div class="fw-bold r2k-text-md">' + orgName + '</div>'
+            + '<div class="fw-semibold r2k-text-90">Day Book</div>'
+            + '<div class="text-muted r2k-text-md">Period: ' + _esc(d.DateFrom || '') + ' to ' + _esc(d.DateTo || '') + '</div>'
             + '</div>';
 
         if (!days.length) {
-            html += '<div class="text-center text-muted py-4" style="font-size:var(--r2k-text-88);">'
+            html += '<div class="text-center text-muted py-4 r2k-text-88">'
                 + '<i class="ph ph-calendar-x fs-3 d-block mb-2"></i>No journal entries found for this period.</div>';
         } else {
             $.each(days, function (i, day) {
@@ -181,36 +181,36 @@ $this->load->view('common/header'); ?>
 
                         if (k === 0) {
                             html += '<td rowspan="' + rowspan + '" class="db-journal-cell">'
-                                + '<span class="fw-semibold" style="font-size:var(--r2k-text-78);">' + _esc(journal.JournalNo || '') + '</span>'
+                                + '<span class="fw-semibold r2k-text-78">' + _esc(journal.JournalNo || '') + '</span>'
                                 + '<div class="mt-1"><span class="badge ' + badge[0] + ' db-ref-badge"><i class="' + badge[1] + ' me-1"></i>' + _esc(refType) + '</span></div>'
-                                + (journal.ReferenceNo ? '<div class="text-muted mt-1" style="font-size:var(--r2k-text-70);">' + _esc(journal.ReferenceNo) + '</div>' : '')
+                                + (journal.ReferenceNo ? '<div class="text-muted mt-1 r2k-text-70">' + _esc(journal.ReferenceNo) + '</div>' : '')
                                 + '</td>';
                         }
 
-                        html += '<td style="font-size:var(--r2k-text-78);"></td>'
-                            + '<td><span style="font-size:var(--r2k-text-82);">' + _esc(entry.LedgerName || '') + '</span>'
-                            + '<span class="badge bg-label-secondary ms-1" style="font-size:.62rem;">' + _esc(entry.LedgerType || '') + '</span></td>'
-                            + '<td style="font-size:var(--r2k-text-78);color:#6c757d;">' + _esc(narr) + '</td>'
-                            + '<td class="text-end fw-semibold text-success db-amt" style="font-size:var(--r2k-text-82);">' + (isDr ? _dbFmt(parseFloat(entry.Amount || 0)) : '') + '</td>'
-                            + '<td class="text-end fw-semibold text-danger db-amt" style="font-size:var(--r2k-text-82);">' + (!isDr ? _dbFmt(parseFloat(entry.Amount || 0)) : '') + '</td>'
+                        html += '<td class="r2k-text-78"></td>'
+                            + '<td><span class="r2k-text-82">' + _esc(entry.LedgerName || '') + '</span>'
+                            + '<span class="badge bg-label-secondary ms-1 r2k-text-65">' + _esc(entry.LedgerType || '') + '</span></td>'
+                            + '<td class="r2k-text-78" style="color:#6c757d">' + _esc(narr) + '</td>'
+                            + '<td class="text-end fw-semibold text-success db-amt r2k-text-82">' + (isDr ? _dbFmt(parseFloat(entry.Amount || 0)) : '') + '</td>'
+                            + '<td class="text-end fw-semibold text-danger db-amt r2k-text-82">' + (!isDr ? _dbFmt(parseFloat(entry.Amount || 0)) : '') + '</td>'
                             + '</tr>';
                     });
                 });
 
                 html += '</tbody><tfoot><tr class="db-daily-total">'
-                    + '<td colspan="4" class="text-end fw-bold" style="font-size:var(--r2k-text-78);">Day Total</td>'
-                    + '<td class="text-end fw-bold text-success" style="font-size:var(--r2k-text-82);">' + _dbFmt(dailyDr) + '</td>'
-                    + '<td class="text-end fw-bold text-danger" style="font-size:var(--r2k-text-82);">' + _dbFmt(dailyCr) + '</td>'
+                    + '<td colspan="4" class="text-end fw-bold r2k-text-78">Day Total</td>'
+                    + '<td class="text-end fw-bold text-success r2k-text-82">' + _dbFmt(dailyDr) + '</td>'
+                    + '<td class="text-end fw-bold text-danger r2k-text-82">' + _dbFmt(dailyCr) + '</td>'
                     + '</tr></tfoot></table></div></div>';
             });
 
             /* Grand total bar */
             html += '<div class="db-grand-total d-flex justify-content-end align-items-center gap-4 px-3 py-2">'
-                + '<div class="fw-bold" style="font-size:var(--r2k-text-85);">Grand Total</div>'
+                + '<div class="fw-bold r2k-text-85">Grand Total</div>'
                 + '<div>'
-                + '<span class="text-success fw-bold" style="font-size:var(--r2k-text-85);">Dr ' + _fmt(grandDr) + '</span>'
+                + '<span class="text-success fw-bold r2k-text-85">Dr ' + _fmt(grandDr) + '</span>'
                 + '<span class="mx-2 text-muted">|</span>'
-                + '<span class="text-danger fw-bold" style="font-size:var(--r2k-text-85);">Cr ' + _fmt(grandCr) + '</span>'
+                + '<span class="text-danger fw-bold r2k-text-85">Cr ' + _fmt(grandCr) + '</span>'
                 + '</div></div>';
         }
 

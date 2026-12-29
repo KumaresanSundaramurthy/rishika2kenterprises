@@ -82,13 +82,13 @@
                         <?php if (($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)): ?>
                         <!-- ── Stats Strip ───────────────────────────────────────────── -->
                         <div class="apex-stats-strip<?php echo ($ActiveTabData == 'group' || $ActiveTabData == 'pricelist' || $ActiveTabData == 'size') ? ' d-none' : ''; ?>" id="ProductStatsRow">
-                            <div class="apex-stat-item" style="--stat-color:#059669;cursor:default;pointer-events:none">
-                                <div class="apex-stat-icon" style="background:#ecfdf5"><i class="ph ph-package" style="color:#059669"></i></div>
+                            <div class="apex-stat-item apex-stat-static" style="--stat-color:#059669;--stat-bg:#ecfdf5">
+                                <div class="apex-stat-icon"><i class="ph ph-package"></i></div>
                                 <div class="apex-stat-body">
                                     <div class="apex-stat-label">Total Products</div>
                                     <div class="apex-stat-bottom">
                                         <span class="apex-stat-count" id="statTotalProducts">0</span>
-                                        <span class="apex-stat-amount" style="font-size:var(--r2k-text-sm)">
+                                        <span class="apex-stat-amount">
                                             <span class="text-success" id="statActiveCount">0 Active</span>
                                             &nbsp;|&nbsp;
                                             <span class="text-danger" id="statInActiveCount">0 In-Active</span>
@@ -96,8 +96,8 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="apex-stat-item" style="--stat-color:#0ea5e9;cursor:default;pointer-events:none">
-                                <div class="apex-stat-icon" style="background:#e0f2fe"><i class="ph ph-currency-inr" style="color:#0ea5e9"></i></div>
+                            <div class="apex-stat-item apex-stat-static" style="--stat-color:#0ea5e9;--stat-bg:#e0f2fe">
+                                <div class="apex-stat-icon"><i class="ph ph-currency-inr"></i></div>
                                 <div class="apex-stat-body">
                                     <div class="apex-stat-label">Stock Value</div>
                                     <div class="apex-stat-bottom">
@@ -106,19 +106,19 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="apex-stat-item" style="--stat-color:#8b5cf6;cursor:default;pointer-events:none">
-                                <div class="apex-stat-icon" style="background:#ede9fe"><i class="ph ph-calendar-plus" style="color:#8b5cf6"></i></div>
+                            <div class="apex-stat-item apex-stat-static" style="--stat-color:#8b5cf6;--stat-bg:#ede9fe">
+                                <div class="apex-stat-icon"><i class="ph ph-calendar-plus"></i></div>
                                 <div class="apex-stat-body">
                                     <div class="apex-stat-label">Added</div>
-                                    <div class="apex-stat-bottom" style="gap:8px">
-                                        <span style="font-size:var(--r2k-text-sm)"><span class="fw-bold" id="statAddedMonth">0</span> Month</span>
-                                        <span style="font-size:var(--r2k-text-sm)"><span class="fw-bold" id="statAddedFY">0</span> FY</span>
-                                        <span style="font-size:var(--r2k-text-sm)"><span class="fw-bold" id="statUpdated7d">0</span> 7d</span>
+                                    <div class="apex-stat-bottom gap-2">
+                                        <span class="apex-stat-sub-label"><span class="fw-bold" id="statAddedMonth">0</span> Month</span>
+                                        <span class="apex-stat-sub-label"><span class="fw-bold" id="statAddedFY">0</span> FY</span>
+                                        <span class="apex-stat-sub-label"><span class="fw-bold" id="statUpdated7d">0</span> 7d</span>
                                     </div>
                                 </div>
                             </div>
-                            <div class="apex-stat-item" style="--stat-color:#ef4444;cursor:default;pointer-events:none">
-                                <div class="apex-stat-icon" style="background:#fee2e2"><i class="ph ph-warning-circle" style="color:#ef4444"></i></div>
+                            <div class="apex-stat-item apex-stat-static" style="--stat-color:#ef4444;--stat-bg:#fee2e2">
+                                <div class="apex-stat-icon"><i class="ph ph-warning-circle"></i></div>
                                 <div class="apex-stat-body">
                                     <div class="apex-stat-label">Low Stock</div>
                                     <div class="apex-stat-bottom">
@@ -127,8 +127,8 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="apex-stat-item" style="--stat-color:#64748b;cursor:default;pointer-events:none">
-                                <div class="apex-stat-icon" style="background:#f1f5f9"><i class="ph ph-prohibit" style="color:#64748b"></i></div>
+                            <div class="apex-stat-item apex-stat-static" style="--stat-color:#64748b;--stat-bg:#f1f5f9">
+                                <div class="apex-stat-icon"><i class="ph ph-prohibit"></i></div>
                                 <div class="apex-stat-body">
                                     <div class="apex-stat-label">Not For Sale</div>
                                     <div class="apex-stat-bottom">
@@ -447,15 +447,10 @@
             <?php $this->load->view('products/modals/brand_stock'); ?>
 
             <!-- Category Products Modal -->
-            <style>
-            @keyframes catgPulse { 0%,100%{opacity:1} 50%{opacity:.4} }
-            .catg-skeleton { animation: catgPulse 1.4s ease-in-out infinite; }
-            </style>
             <div class="modal fade" id="catgProductsModal" tabindex="-1" aria-hidden="true">
                 <div class="modal-dialog modal-lg modal-dialog-scrollable">
-                    <div class="modal-content" style="overflow:hidden;">
-                        <button type="button" class="btn-close position-absolute" data-bs-dismiss="modal"
-                            style="top:14px;right:16px;z-index:10;background-color:rgba(255,255,255,.85);border-radius:50%;padding:6px;box-shadow:0 1px 4px rgba(0,0,0,.15);"
+                    <div class="modal-content overflow-hidden">
+                        <button type="button" class="btn-close position-absolute catg-modal-close" data-bs-dismiss="modal"
                             aria-label="Close"></button>
                         <div class="modal-body p-0">
                             <div id="catgProductsModalBody">
@@ -557,11 +552,10 @@
 ]); ?>
 
 <!-- Category filter box — content built dynamically by CategoryAppend.filterBox() -->
-<div id="categoryFilterBox" class="card mp-filterbox trans-col-filterbox"
+<div id="categoryFilterBox" class="card mp-filterbox trans-col-filterbox d-none"
      data-trigger-id="categoryFilter"
      data-filter-key="Category"
-     data-chk-class="category-checkbox"
-     style="display:none;position:fixed;z-index:9999;width:280px;"></div>
+     data-chk-class="category-checkbox"></div>
 
 <?php $this->load->view('common/filter_panels/col_filter_box', [
     'ColFilterConfig' => [
@@ -2399,7 +2393,7 @@ function _buildGlobalTable(types, isSpecific) {
 
     if (isSpecific || !types || !types.length) {
         html = '<tr data-ctuid="0">'
-            + '<td class="text-muted" style="font-size:var(--r2k-text-82);">All Selected Customers</td>'
+            + '<td class="text-muted r2k-text-82">All Selected Customers</td>'
             + '<td><select class="form-select form-select-sm pl-global-type">' + typeOpts + '</select></td>'
             + '<td><div class="input-group input-group-sm">'
             +   '<span class="input-group-text pl-global-sym">%</span>'
@@ -2449,7 +2443,7 @@ function _buildTierHead(types, isSpecific) {
         $.each(types, function (_, t) {
             th += '<th style="min-width:100px;">'
                 + $('<span>').text(t.TypeName).html()
-                + '<br><small style="font-weight:400;font-size:var(--r2k-text-70);">price (' + curSym + ')</small>'
+                + '<br><small class="r2k-text-70" style="font-weight:400">price (' + curSym + ')</small>'
                 + '</th>';
         });
     }
@@ -2658,7 +2652,7 @@ function _activateVariantMode($block, variants) {
             + '</div>'
             + '<div class="table-responsive">'
             +   '<table class="table table-sm table-bordered align-middle mb-0">'
-            +     '<thead class="r2k-thead pl-tiers-thead" style="font-size:.74rem;">' + headHtml + '</thead>'
+            +     '<thead class="r2k-thead pl-tiers-thead">' + headHtml + '</thead>'
             +     '<tbody class="pl-tiers-body"></tbody>'
             +   '</table>'
             + '</div>'
@@ -2720,7 +2714,7 @@ function plAddProductBlock(data) {
         + '</div>'
         + '<div class="pl-tier-table-wrap table-responsive">'
         +   '<table class="table table-sm table-bordered align-middle mb-0">'
-        +     '<thead class="r2k-thead pl-tiers-thead" style="font-size:.74rem;">' + _plTierHeadHtml + '</thead>'
+        +     '<thead class="r2k-thead pl-tiers-thead">' + _plTierHeadHtml + '</thead>'
         +     '<tbody class="pl-tiers-body"></tbody>'
         +   '</table>'
         + '</div>'
@@ -2884,18 +2878,18 @@ function _renderPLSearchResults(term) {
         var p        = filtered[_ri];
         var varCount = (p.variants && p.variants.length) ? p.variants.length : 0;
         var varBadge = varCount > 0
-            ? ' <span class="badge bg-label-info" style="font-size:.62rem;">' + varCount + ' variant' + (varCount > 1 ? 's' : '') + '</span>'
+            ? ' <span class="badge bg-label-info r2k-text-65">' + varCount + ' variant' + (varCount > 1 ? 's' : '') + '</span>'
             : '';
         rows += '<tr class="pl-prod-search-row" data-uid="' + p.id + '">'
             + '<td>'
-            +   '<div class="fw-semibold" style="font-size:.84rem;">' + $('<span>').text(p.text).html() + varBadge + '</div>'
-            +   (p.categoryName ? '<div class="text-muted" style="font-size:var(--r2k-text-sm);">' + $('<span>').text(p.categoryName).html() + '</div>' : '')
+            +   '<div class="fw-semibold r2k-text-82">' + $('<span>').text(p.text).html() + varBadge + '</div>'
+            +   (p.categoryName ? '<div class="text-muted r2k-text-sm">' + $('<span>').text(p.categoryName).html() + '</div>' : '')
             + '</td>'
-            + '<td class="text-muted" style="font-size:var(--r2k-text-78);">' + $('<span>').text(p.primaryUnit || '').html() + '</td>'
+            + '<td class="text-muted r2k-text-78">' + $('<span>').text(p.primaryUnit || '').html() + '</td>'
             + '</tr>';
     }
     if (filtered.length > limit) {
-        rows += '<tr><td colspan="2" class="text-center py-2 text-muted" style="font-size:.74rem;">'
+        rows += '<tr><td colspan="2" class="text-center py-2 text-muted r2k-text-74">'
               + 'Showing first ' + limit + ' — refine your search to see more.'
               + '</td></tr>';
     }
@@ -3627,8 +3621,8 @@ $(document).on('click', '.catg-prod-count-btn', function () {
         + '<div style="background:#0d6efd22;border-radius:10px;padding:9px 11px;">'
         + '<i class="ph ph-stack" style="font-size:1.7rem;color:#0d6efd;display:block;"></i></div>'
         + '<div>'
-        + '<div style="font-size:1.05rem;font-weight:800;color:#0d6efd;">' + $('<span>').text(catgName).html() + '</div>'
-        + '<div style="font-size:.77rem;color:#6c757d;margin-top:3px;">'
+        + '<div class="r2k-text-md" style="font-weight:800;color:#0d6efd">' + $('<span>').text(catgName).html() + '</div>'
+        + '<div class="r2k-text-78" style="color:#6c757d;margin-top:3px">'
         + '<i class="ph ph-package me-1"></i>' + prodCount + ' active product' + (prodCount !== 1 ? 's' : '')
         + '</div></div></div></div>'
         // skeleton summary cards
@@ -3664,8 +3658,8 @@ $(document).on('click', '.catg-prod-count-btn', function () {
             }
             function _secHdr(icon, label, color) {
                 return '<div class="d-flex align-items-center gap-2" style="padding:4px 0 10px;">'
-                    + '<i class="' + icon + '" style="font-size:1.05rem;color:' + color + ';"></i>'
-                    + '<span style="font-size:var(--r2k-text-70);font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:' + color + ';">' + label + '</span></div>';
+                    + '<i class="' + icon + ' r2k-text-md" style="color:' + color + '"></i>'
+                    + '<span class="r2k-text-70" style="font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:' + color + '">' + label + '</span></div>';
             }
 
             // Banner always stays — update product count with real value
@@ -3675,15 +3669,15 @@ $(document).on('click', '.catg-prod-count-btn', function () {
                 + '<div style="background:#0d6efd22;border-radius:10px;padding:9px 11px;">'
                 + '<i class="ph ph-stack" style="font-size:1.7rem;color:#0d6efd;display:block;"></i></div>'
                 + '<div>'
-                + '<div style="font-size:1.05rem;font-weight:800;color:#0d6efd;">' + _esc(catgName) + '</div>'
-                + '<div style="font-size:.77rem;color:#6c757d;margin-top:3px;">'
+                + '<div class="r2k-text-md" style="font-weight:800;color:#0d6efd">' + _esc(catgName) + '</div>'
+                + '<div class="r2k-text-78" style="color:#6c757d;margin-top:3px">'
                 + '<i class="ph ph-package me-1"></i>' + realCount + ' active product' + (realCount !== 1 ? 's' : '')
                 + '</div></div></div></div>';
 
             if (res.Error || !res.Products || res.Products.length === 0) {
                 html += '<div class="d-flex flex-column align-items-center py-5 text-muted">'
                     + '<i class="ph ph-package" style="font-size:2.5rem;color:#dee2e6;"></i>'
-                    + '<p class="mt-2 mb-0" style="font-size:var(--r2k-text-88);">No active products in this category.</p>'
+                    + '<p class="mt-2 mb-0 r2k-text-88">No active products in this category.</p>'
                     + '</div>';
                 $('#catgProductsModalBody').html(html);
                 return;
@@ -3694,10 +3688,10 @@ $(document).on('click', '.catg-prod-count-btn', function () {
             res.Products.forEach(function(p) {
                 totalStockVal += parseFloat(p.AvailableQuantity || 0) * parseFloat(p.PurchasePrice || 0);
             });
-            var card1 = '<div style="font-size:var(--r2k-text-xs);font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#6c757d;margin-bottom:5px;"><i class="ph ph-package me-1"></i>Total Items</div>'
-                + '<div style="font-size:1.3rem;font-weight:800;color:#0d6efd;">' + res.Products.length + '</div>';
-            var card2 = '<div style="font-size:var(--r2k-text-xs);font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#6c757d;margin-bottom:5px;"><i class="ph ph-currency-inr me-1"></i>Stock Value</div>'
-                + '<div style="font-size:1.1rem;font-weight:800;color:#198754;">' + sym + ' ' + totalStockVal.toFixed(dec) + '</div>';
+            var card1 = '<div class="r2k-text-xs" style="font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#6c757d;margin-bottom:5px"><i class="ph ph-package me-1"></i>Total Items</div>'
+                + '<div class="r2k-text-kpi-ico" style="font-weight:800;color:#0d6efd">' + res.Products.length + '</div>';
+            var card2 = '<div class="r2k-text-xs" style="font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#6c757d;margin-bottom:5px"><i class="ph ph-currency-inr me-1"></i>Stock Value</div>'
+                + '<div class="r2k-text-lg" style="font-weight:800;color:#198754">' + sym + ' ' + totalStockVal.toFixed(dec) + '</div>';
             html += '<div style="padding:14px 20px;border-bottom:1px solid #e9ecef;">'
                 + _secHdr('ph ph-chart-bar', 'Summary', '#6c757d')
                 + '<div class="row g-2">'
@@ -3713,7 +3707,7 @@ $(document).on('click', '.catg-prod-count-btn', function () {
                     ? '<span style="color:#198754;font-weight:600;">' + qty + '</span>'
                     : (qty === 0
                         ? '<span style="color:#dc3545;font-weight:600;">0</span>'
-                        : '<span style="color:#dc3545;font-weight:600;">' + qty + '</span><span class="badge bg-label-danger ms-1" style="font-size:.62rem;">Out</span>');
+                        : '<span style="color:#dc3545;font-weight:600;">' + qty + '</span><span class="badge bg-label-danger ms-1 r2k-text-65">Out</span>');
                 var mrp = parseFloat(p.MRP || 0);
                 rows += '<tr>'
                     + '<td class="text-muted text-center" style="width:32px;">' + (i + 1) + '</td>'
@@ -3727,7 +3721,7 @@ $(document).on('click', '.catg-prod-count-btn', function () {
             html += '<div style="padding:14px 20px;">'
                 + _secHdr('ph ph-package', 'Product List', '#fd7e14')
                 + '<div class="table-responsive">'
-                + '<table class="table table-sm table-hover mb-0" style="font-size:var(--r2k-text-82);">'
+                + '<table class="table table-sm table-hover mb-0 r2k-text-82">'
                 + '<thead><tr style="background:#fff3e0;">'
                 + '<th class="text-center">#</th><th>Item Name</th>'
                 + '<th class="text-end">Selling Price</th><th class="text-end">MRP</th>'

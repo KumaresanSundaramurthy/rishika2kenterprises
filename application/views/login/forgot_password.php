@@ -2,6 +2,8 @@
 
 <?php $this->load->view('login/header'); ?>
 
+
+
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -15,7 +17,7 @@ body { overflow: hidden; }
     overflow: hidden;
 }
 
-/* ── LEFT BRAND PANEL (same as login) ─────────────────────── */
+/* â”€â”€ LEFT BRAND PANEL (same as login) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .lr-brand {
     position: relative;
     width: 55%;
@@ -149,7 +151,7 @@ body { overflow: hidden; }
     font-size: 14px; color: #64748b; line-height: 1.65; max-width: 320px;
 }
 
-/* ── RIGHT FORM PANEL ──────────────────────────────────────── */
+/* â”€â”€ RIGHT FORM PANEL â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .lr-form-panel {
     width: 45%;
     display: flex; align-items: center; justify-content: center;
@@ -328,8 +330,8 @@ body { overflow: hidden; }
     .lr-form-panel { padding: 32px 20px; }
     .lr-form-head h3 { font-size: 22px; }
 }
-</style>
 
+</style>
 <div class="lr-root">
 
     <!-- LEFT BRAND PANEL -->
@@ -424,7 +426,7 @@ body { overflow: hidden; }
 
             <button type="submit" class="lr-btn" id="fpBtn">
                 <span>
-                    <i class="ph ph-paper-plane-tilt" style="font-size:18px"></i>
+                    <i class="ph ph-paper-plane-tilt r2k-text-lg"></i>
                     Send Reset Link
                 </span>
             </button>
@@ -506,7 +508,7 @@ body { overflow: hidden; }
          */
         function unlockForm() {
             $btn.prop('disabled', false)
-                .html('<span><i class="ph ph-paper-plane-tilt" style="font-size:18px"></i> Send Reset Link</span>')
+                .html('<span><i class="ph ph-paper-plane-tilt r2k-text-lg"></i> Send Reset Link</span>')
                 .css({ opacity: '', cursor: '' });
             $email.prop('readonly', false).css('opacity', '');
             $link.css({ 'pointer-events': '', opacity: '' });

@@ -590,7 +590,7 @@ function wfrStepTo(n) {
 
         /* checkmark icon for completed steps */
         var $bubble = $(this).find('.wfr-step-bubble');
-        if (s < n) { $bubble.html('<i class="ph ph-check" style="font-size:.8rem;"></i>'); }
+        if (s < n) { $bubble.html('<i class="ph ph-check r2k-text-md"></i>'); }
         else       { $bubble.text(s); }
     });
 
@@ -911,7 +911,7 @@ function wfrTokenDropdownHtml(inputSel, module) {
     $.each(tokens, function (i, t) {
         items += '<li><a class="dropdown-item wfr-token-item" href="javascript:void(0);"' +
             ' data-target="' + wfrEsc(inputSel) + '" data-token="' + wfrEsc(t.key) + '">' +
-            wfrEsc(t.key) + ' <span class="text-muted" style="font-family:sans-serif;font-size:.75rem;">— ' + wfrEsc(t.label) + '</span></a></li>';
+            wfrEsc(t.key) + ' <span class="text-muted r2k-text-75">— ' + wfrEsc(t.label) + '</span></a></li>';
     });
     return '<div class="dropdown">' +
         '<button class="btn btn-outline-secondary btn-sm wfr-token-btn dropdown-toggle" type="button" data-bs-toggle="dropdown">{ } Token</button>' +
@@ -932,7 +932,7 @@ function wfrQuillTokenDropdownHtml(rowId, module) {
     $.each(tokens, function (i, t) {
         items += '<li><a class="dropdown-item wfr-token-item" href="javascript:void(0);"' +
             ' data-quillrow="' + wfrEsc(rowId) + '" data-token="' + wfrEsc(t.key) + '">' +
-            wfrEsc(t.key) + ' <span class="text-muted" style="font-family:sans-serif;font-size:.75rem;">— ' + wfrEsc(t.label) + '</span></a></li>';
+            wfrEsc(t.key) + ' <span class="text-muted r2k-text-75">— ' + wfrEsc(t.label) + '</span></a></li>';
     });
     return '<div class="dropdown">' +
         '<button class="btn btn-outline-secondary btn-sm wfr-token-btn dropdown-toggle" type="button" data-bs-toggle="dropdown">{ } Token</button>' +
@@ -1034,7 +1034,7 @@ function wfrBuildRecipientPickerHtml(recipients) {
         '<div class="dropdown">' +
             '<button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown"><i class="ph ph-plus me-1"></i>Add Recipient</button>' +
             '<div class="dropdown-menu wfr-recipient-panel p-3">' +
-                '<div class="mb-2 fw-semibold" style="font-size:.78rem;color:var(--bs-secondary-color);">RECIPIENT TYPE</div>' +
+                '<div class="mb-2 fw-semibold r2k-text-78" style="color:var(--bs-secondary-color)">RECIPIENT TYPE</div>' +
                 '<button type="button" class="btn btn-sm btn-outline-primary w-100 mb-2 wfr-add-txn-cust"><i class="ph ph-user-circle me-1"></i>Transaction Customer</button>' +
                 '<div class="mb-2">' +
                     '<select class="form-select form-select-sm wfr-add-user-select"><option value="">— Select Staff Member —</option></select>' +

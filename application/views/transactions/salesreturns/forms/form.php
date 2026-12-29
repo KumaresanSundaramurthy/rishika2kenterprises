@@ -55,15 +55,15 @@ if ($isEdit) {
                             <div class="d-flex align-items-center gap-3" id="transHeaderInfo">
                                 <?php $this->load->view('transactions/partials/form_back_button'); ?>
                                 <div class="trans-doc-icon bg-danger bg-opacity-10">
-                                    <i class="ph ph-arrow-counter-clockwise text-danger" style="font-size:1.1rem;"></i>
+                                    <i class="ph ph-arrow-counter-clockwise text-danger r2k-text-lg"></i>
                                 </div>
                                 <div>
                                     <div class="d-flex align-items-center flex-wrap gap-2">
                                         <?php if (!$isEdit): ?>
-                                            <span class="fw-bold" style="font-size:.92rem;">Create Sales Return</span>
+                                            <span class="fw-bold r2k-text-90">Create Sales Return</span>
                                             <?php $this->load->view('transactions/partials/form_prefix_add'); ?>
                                         <?php else: ?>
-                                            <span class="fw-bold" style="font-size:.92rem;"><?php echo $isDraftEdit ? '' : 'Edit'; ?> Sales Return</span>
+                                            <span class="fw-bold r2k-text-90"><?php echo $isDraftEdit ? '' : 'Edit'; ?> Sales Return</span>
                                             <?php if (!$isDraftEdit && !empty($SRData->UniqueNumber)): ?>
                                                 <span class="trans-form-doc-number"><?php echo htmlspecialchars($SRData->UniqueNumber); ?></span>
                                                 <span class="badge bg-label-<?php echo $hStatusClr; ?>" style="font-size:var(--r2k-text-70);"><?php echo $hStatus; ?></span>
@@ -79,13 +79,13 @@ if ($isEdit) {
                                     <?php if ($isEdit && !$isDraftEdit): ?>
                                     <div class="d-flex align-items-center gap-3 mt-1">
                                         <div class="d-flex align-items-center gap-1">
-                                            <span style="font-size:var(--r2k-text-70);color:#8592a3;">Return Amount</span>
-                                            <span style="font-size:var(--r2k-text-82);font-weight:600;"><?php echo $hCurrency . ' ' . smartDecimal($hNetAmt, $hDecimals, true); ?></span>
+                                            <span class="r2k-text-70" style="color:#8592a3">Return Amount</span>
+                                            <span class="r2k-text-82" style="font-weight:600"><?php echo $hCurrency . ' ' . smartDecimal($hNetAmt, $hDecimals, true); ?></span>
                                         </div>
                                         <?php if (!empty($SRData->TransDate)): ?>
                                         <div class="d-flex align-items-center gap-1">
-                                            <span style="font-size:var(--r2k-text-70);color:#8592a3;">Date</span>
-                                            <span style="font-size:var(--r2k-text-78);color:#566a7f;"><?php echo htmlspecialchars(format_datedisplay($SRData->TransDate)); ?></span>
+                                            <span class="r2k-text-70" style="color:#8592a3">Date</span>
+                                            <span class="r2k-text-78" style="color:#566a7f"><?php echo htmlspecialchars(format_datedisplay($SRData->TransDate)); ?></span>
                                         </div>
                                         <?php endif; ?>
                                     </div>

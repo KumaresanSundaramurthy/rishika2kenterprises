@@ -20,11 +20,11 @@ $this->load->view('common/header'); ?>
                                             <i class="ph ph-spinner-gap ph-spin fs-3"></i>
                                         </div>
                                         <div>
-                                            <div class="fw-semibold" style="font-size:1rem;" id="plStatusTitle">Loading...</div>
-                                            <div class="text-muted" style="font-size:.83rem;" id="plStatusDesc"></div>
+                                            <div class="fw-semibold r2k-text-md" id="plStatusTitle">Loading...</div>
+                                            <div class="text-muted r2k-text-82" id="plStatusDesc"></div>
                                         </div>
                                     </div>
-                                    <div class="mt-3 pt-3 border-top d-flex align-items-center justify-content-between d-none" id="plLockMeta" style="font-size:var(--r2k-text-md);">
+                                    <div class="mt-3 pt-3 border-top d-flex align-items-center justify-content-between d-none r2k-text-md" id="plLockMeta">
                                         <span class="text-muted" id="plLockedOnText"></span>
                                         <button type="button" class="btn btn-sm btn-outline-danger" id="plRemoveBtn">
                                             <i class="ph ph-lock-open me-1"></i>Remove Lock
@@ -42,14 +42,14 @@ $this->load->view('common/header'); ?>
                                     </h6>
                                 </div>
                                 <div class="card-body p-4">
-                                    <p class="text-muted mb-3" style="font-size:.83rem;">
+                                    <p class="text-muted mb-3 r2k-text-82">
                                         Select the last date of the period you want to lock.
                                         All journal entries dated on or before this date will be blocked from new postings.
                                     </p>
 
                                     <div class="d-flex gap-2 align-items-end">
                                         <div class="flex-grow-1">
-                                            <label class="form-label fw-semibold" style="font-size:.83rem;">Lock All Periods Up To</label>
+                                            <label class="form-label fw-semibold r2k-text-82">Lock All Periods Up To</label>
                                             <input type="text" id="plLockDate" class="form-control" readonly placeholder="Select date">
                                         </div>
                                         <button type="button" class="btn btn-warning" id="plSaveBtn">
@@ -57,7 +57,7 @@ $this->load->view('common/header'); ?>
                                         </button>
                                     </div>
 
-                                    <div class="mt-3 p-3 rounded" style="background:#fef9ee;border:1px solid #fde68a;font-size:var(--r2k-text-78);" id="plWarningBox">
+                                    <div class="mt-3 p-3 rounded r2k-text-78" style="background:#fef9ee;border:1px solid #fde68a" id="plWarningBox">
                                         <i class="ph ph-info me-1 text-warning"></i>
                                         <strong>Important:</strong> Once a period is locked, no journal can be posted or reversed
                                         within that period — including invoices, payments, expenses, and manual entries.
@@ -67,7 +67,7 @@ $this->load->view('common/header'); ?>
                             </div>
 
                             <!-- ── Lock History Note ───────────────────────── -->
-                            <div class="d-none mt-3 text-center text-muted" id="plLockHistoryNote" style="font-size:var(--r2k-text-75);"></div>
+                            <div class="d-none mt-3 text-center text-muted r2k-text-75" id="plLockHistoryNote"></div>
 
                         </div>
                     </div>

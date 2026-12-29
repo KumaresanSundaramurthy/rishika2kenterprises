@@ -58,7 +58,7 @@ $defaultCycle = (($subscription->BillingCycle ?? 'Monthly') === 'Yearly') ? 'Yea
 
     <!-- Back to Login — fixed top-right -->
     <button type="button" class="sr-back" id="srBackBtn">
-        <i class="ph ph-arrow-left" style="font-size:14px;"></i> Back to Login
+        <i class="ph ph-arrow-left r2k-text-88"></i> Back to Login
     </button>
 
     <!-- Header -->

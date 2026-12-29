@@ -13,8 +13,8 @@
                             <i class="ph ph-magnifying-glass" style="font-size:1.7rem;color:var(--vtm-color);display:block;"></i>
                         </div>
                         <div>
-                            <div style="font-size:.95rem;font-weight:700;color:var(--vtm-color);">Search Vendors</div>
-                            <div style="font-size:var(--r2k-text-75);color:#6c757d;margin-top:2px;">Select a vendor to apply</div>
+                            <div class="r2k-text-90" style="font-weight:700;color:var(--vtm-color)">Search Vendors</div>
+                            <div class="r2k-text-75" style="color:#6c757d;margin-top:2px">Select a vendor to apply</div>
                         </div>
                     </div>
                     <div class="vtm-banner-right">
@@ -55,55 +55,4 @@
     </div>
 </div>
 
-<style>
-/* ── Vendor search table ─────────────────────────────────────────────────── */
-.vend-search-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size:var(--r2k-text-85);
-}
-.vend-search-table thead tr {
-    background: #f5f2ff;
-    border-bottom: 2px solid #e0d8ff;
-    position: sticky;
-    top: 0;
-    z-index: 1;
-}
-.vend-search-table thead th {
-    padding: 9px 12px;
-    font-size:var(--r2k-text-sm);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: .04em;
-    color: #6f42c1;
-    white-space: nowrap;
-}
-.vend-search-table thead th.col-balance { text-align: right; }
 
-.vend-search-item {
-    border-bottom: 1px solid #eeebf7;
-    cursor: pointer;
-    transition: background .15s;
-}
-.vend-search-item:last-child { border-bottom: none; }
-.vend-search-item:hover { background: #f9f7ff; }
-.vend-search-item td { padding: 10px 12px; vertical-align: middle; }
-
-.col-serial  { width: 42px; }
-.col-mobile  { width: 130px; }
-.col-balance { width: 120px; text-align: right; }
-
-.vend-serial {
-    width: 26px; height: 26px;
-    background: #f0ebff; color: #6f42c1;
-    border-radius: 50%;
-    font-size:var(--r2k-text-70); font-weight: 700;
-    display: flex; align-items: center; justify-content: center;
-}
-.vend-name    { font-size:var(--r2k-text-88); font-weight: 600; color: #566a7f; }
-.vend-meta    { font-size:var(--r2k-text-75); color: #8592a3; margin-top: 2px; }
-.vend-sep     { color: #c9c0e8; margin: 0 4px; }
-.vend-balance { font-size:var(--r2k-text-85); font-weight: 600; }
-.vend-balance.credit { color: #dc3545; }
-.vend-balance.debit  { color: #28a745; }
-</style>

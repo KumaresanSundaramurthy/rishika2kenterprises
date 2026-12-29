@@ -77,14 +77,14 @@ function showTabSpinner(tableSelector, paginationSelector) {
         $(tableSelector + ' tbody').html(
             '<tr class="r2k-loading-row"><td colspan="' + cols + '" class="text-center py-4 r2k-loading-cell">' +
             '<div class="r2k-loading-inline"><span class="spinner-border spinner-border-sm text-primary me-2"></span>' +
-            '<span class="text-muted" style="font-size:var(--r2k-text-85);">Loading...</span></div>' +
+            '<span class="text-muted r2k-text-85">Loading...</span></div>' +
             '</td></tr>'
         );
     } else {
         $(tableSelector + ' tbody').html(
             '<tr><td colspan="' + cols + '" class="text-center py-4">' +
             '<span class="spinner-border spinner-border-sm text-primary me-2"></span>' +
-            '<span class="text-muted" style="font-size:var(--r2k-text-85);">Loading...</span>' +
+            '<span class="text-muted r2k-text-85">Loading...</span>' +
             '</td></tr>'
         );
     }
@@ -127,9 +127,184 @@ function gumHoJa() {
     $("#alert").remove();
 }
 
+/**
+ * @param {*} v
+ * @returns {string}
+ */
 function _esc(v) {
-    if (v === null || v === undefined) return '—';
-    return $('<span>').text(String(v)).html();
+    return $('<span>').text(String(v === null || v === undefined ? '' : v)).html();
+}
+
+/**
+ * Formats an ISO date string (YYYY-MM-DD or YYYY-MM-DD HH:mm:ss) using the
+ * user's configured list date format (_transListDateFormat).
+ * Supported tokens: d j m n Y y F M
+ * @param {*} val
+ * @returns {string}
+ */
+function _fmtDate(val) {
+    if (!val) return '—';
+    var str = String(val);
+    var p = str.split(/[-T ]/);
+    if (p.length < 3 || p[0].length !== 4) return str;
+    var yr = parseInt(p[0], 10), mo = parseInt(p[1], 10) - 1, dy = parseInt(p[2], 10);
+    if (isNaN(yr) || mo < 0 || mo > 11 || isNaN(dy)) return str;
+    var months     = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var monthsFull = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var fmt = (typeof _transListDateFormat !== 'undefined' && _transListDateFormat) ? _transListDateFormat : 'd M Y';
+    var tok = {
+        d: String(dy).padStart(2, '0'), j: String(dy),
+        m: String(mo + 1).padStart(2, '0'), n: String(mo + 1),
+        Y: String(yr), y: String(yr).slice(-2),
+        F: monthsFull[mo], M: months[mo]
+    };
+    return fmt.replace(/[djmnYyFM]/g, function(t) { return tok[t] !== undefined ? tok[t] : t; });
+}
+
+/**
+ * Initialises a standard from/to flatpickr date range pair for report pages.
+ * Uses altInput with the user's configured list date format (_transListDateFormat).
+ * @param {string} fromSel  CSS selector for the from display input
+ * @param {string} toSel    CSS selector for the to display input
+ * @param {string} initFrom Default from date (YYYY-MM-DD) or ''
+ * @param {string} initTo   Default to date (YYYY-MM-DD) or ''
+ * @param {Function} onFrom onChange callback(dates, dateStr) for from picker
+ * @param {Function} onTo   onChange callback(dates, dateStr) for to picker
+ * @returns {{ fpFrom: Object, fpTo: Object }}
+ */
+function _initRptDatePickers(fromSel, toSel, initFrom, initTo, onFrom, onTo) {
+    var fmt = (typeof _transListDateFormat !== 'undefined' && _transListDateFormat) ? _transListDateFormat : 'd M Y';
+    return {
+        fpFrom: flatpickr(fromSel, {
+            dateFormat: 'Y-m-d', altInput: true, altFormat: fmt,
+            defaultDate: initFrom || undefined,
+            onChange: onFrom
+        }),
+        fpTo: flatpickr(toSel, {
+            dateFormat: 'Y-m-d', altInput: true, altFormat: fmt,
+            defaultDate: initTo || undefined,
+            onChange: onTo
+        })
+    };
+}
+
+/**
+ * Builds Bootstrap pagination HTML for a list page.
+ * Returns '' when total fits on one page.
+ * @param {number} total  Total record count
+ * @param {number} page   Current page (1-based)
+ * @param {number} limit  Records per page
+ * @returns {string}
+ */
+function _buildPagination(total, page, limit) {
+    var totalPages = Math.ceil(total / limit);
+    if (totalPages <= 1) return '';
+    var from  = (page - 1) * limit + 1;
+    var to    = Math.min(page * limit, total);
+    var html  = '<div class="col-auto text-muted small">Showing ' + from + '–' + to + ' of ' + total + '</div>';
+    html += '<nav class="col-auto"><ul class="pagination pagination-sm mb-0 gap-1">';
+    html += '<li class="page-item' + (page <= 1 ? ' disabled' : '') + '"><a class="page-link" href="#" data-page="' + (page - 1) + '">&laquo;</a></li>';
+    var start = Math.max(1, page - 2);
+    var end   = Math.min(totalPages, start + 4);
+    start     = Math.max(1, end - 4);
+    for (var p = start; p <= end; p++) {
+        html += '<li class="page-item' + (p === page ? ' active' : '') + '"><a class="page-link" href="#" data-page="' + p + '">' + p + '</a></li>';
+    }
+    html += '<li class="page-item' + (page >= totalPages ? ' disabled' : '') + '"><a class="page-link" href="#" data-page="' + (page + 1) + '">&raquo;</a></li>';
+    html += '</ul></nav>';
+    return html;
+}
+
+/**
+ * Fires a report export request to a NestJS endpoint.
+ * Handles Print (opens new window with HtmlData) and file download (Pdf/Excel/CSV blob).
+ * payload must already contain a Type field: 'Print' | 'Pdf' | 'Excel' | 'CSV'.
+ * @param {string} endpoint  Full export endpoint URL
+ * @param {Object} payload   Request body including Type
+ * @param {string} filename  Download filename without extension
+ * @returns {void}
+ */
+function _rptExport(endpoint, payload, filename) {
+    if (payload.Type === 'Print') {
+        $.ajax({
+            url: endpoint, method: 'POST', contentType: 'application/json',
+            headers: { Authorization: 'Bearer ' + JwtToken },
+            data: JSON.stringify(payload), dataType: 'json',
+            success: function (resp) {
+                if (!resp || resp.Error || !resp.HtmlData) {
+                    showToastNotification((resp && resp.Message) ? resp.Message : 'Export failed.', 'error');
+                    return;
+                }
+                var win = window.open('', '_blank');
+                win.document.open(); win.document.write(resp.HtmlData); win.document.close();
+            },
+            error: function () { showToastNotification('Export failed. Please try again.', 'error'); }
+        });
+    } else {
+        var ext = payload.Type === 'Excel' ? 'xlsx' : (payload.Type === 'Pdf' ? 'pdf' : 'csv');
+        $.ajax({
+            url: endpoint, method: 'POST', contentType: 'application/json',
+            headers: { Authorization: 'Bearer ' + JwtToken },
+            data: JSON.stringify(payload), xhrFields: { responseType: 'blob' },
+            success: function (blob) {
+                var url = URL.createObjectURL(blob);
+                var $a  = $('<a>').attr({ href: url, download: filename + '.' + ext }).appendTo('body');
+                $a[0].click();
+                setTimeout(function () { URL.revokeObjectURL(url); $a.remove(); }, 3000);
+            },
+            error: function () { showToastNotification('Export failed. Please try again.', 'error'); }
+        });
+    }
+}
+
+/**
+ * Returns a full-width table loading row with a spinner for report tables.
+ * @param {number} colspan  Number of columns the cell should span
+ * @returns {string}
+ */
+function _rptLoadingRow(colspan) {
+    return '<tr><td colspan="' + colspan + '" class="rpt-loading-cell">'
+         + '<div class="rpt-loading"><span class="spinner-border spinner-border-sm me-2"></span>Loading\u2026</div>'
+         + '</td></tr>';
+}
+
+/**
+ * Returns a full-width table error row for report tables.
+ * @param {number} colspan  Number of columns the cell should span
+ * @param {string} msg      Error message to display
+ * @returns {string}
+ */
+function _rptErrorRow(colspan, msg) {
+    return '<tr><td colspan="' + colspan + '" class="rpt-loading-cell text-danger">'
+         + _esc(msg || 'Request failed. Please try again.')
+         + '</td></tr>';
+}
+
+/**
+ * Formats a number as a currency string using the org's currency symbol
+ * and decimal places from genSettings.
+ * @param {number|string} n
+ * @returns {string}
+ */
+function _fmt(n) {
+    var sym = (typeof genSettings !== 'undefined' && genSettings.CurrencySymbol) ? genSettings.CurrencySymbol : '\u20b9';
+    var dec = (typeof genSettings !== 'undefined' && genSettings.DecimalPlaces != null) ? parseInt(genSettings.DecimalPlaces, 10) : 2;
+    var v = parseFloat(n) || 0;
+    return sym + ' ' + v.toLocaleString('en-IN', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+}
+
+/**
+ * Formats a quantity number, trimming trailing zeros.
+ * Uses genSettings.DecimalPlaces as default when dec is not supplied.
+ * @param {number|string} n
+ * @param {number} [dec]  Optional decimal places override
+ * @returns {string}
+ */
+function _fmtQty(n, dec) {
+    var v = parseFloat(n);
+    if (isNaN(v)) return '0';
+    var d = dec != null ? dec : ((typeof genSettings !== 'undefined' && genSettings.DecimalPlaces != null) ? parseInt(genSettings.DecimalPlaces, 10) : 2);
+    return v.toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: d });
 }
 
 /**
@@ -1552,14 +1727,14 @@ function reinitDropzoneOne(selector) {
                 <div class="dz-image" style="width:120px;height:90px;border-radius:6px;overflow:hidden;margin-bottom:6px;border:1px solid #f0f0f0;flex-shrink:0;">
                     <img data-dz-thumbnail style="width:100%;height:100%;object-fit:cover;display:block;" />
                 </div>
-                <div class="dz-filename" style="font-size:var(--r2k-text-sm);font-weight:600;color:#374151;width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:2px;text-align:center;">
+                <div class="dz-filename r2k-text-sm" style="font-weight:600;color:#374151;width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:2px;text-align:center">
                     <span data-dz-name></span>
                 </div>
-                <div class="dz-size" style="font-size:var(--r2k-text-70);color:#9ca3af;margin-bottom:6px;text-align:center;">
+                <div class="dz-size r2k-text-70" style="color:#9ca3af;margin-bottom:6px;text-align:center">
                     <span data-dz-size></span>
                 </div>
-                <div class="dz-error-message" style="font-size:var(--r2k-text-xs);color:#ef4444;text-align:center;margin-bottom:4px;"><span data-dz-errormessage></span></div>
-                <a class="dz-remove" href="javascript:void(0);" data-dz-remove style="font-size:var(--r2k-text-sm);color:#6b7280;text-decoration:underline;cursor:pointer;">Remove file</a>
+                <div class="dz-error-message r2k-text-xs" style="color:#ef4444;text-align:center;margin-bottom:4px"><span data-dz-errormessage></span></div>
+                <a class="dz-remove r2k-text-sm" href="javascript:void(0);" data-dz-remove style="color:#6b7280;text-decoration:underline;cursor:pointer">Remove file</a>
             </div>`,
         parallelUploads: 1,
         maxFilesize: 1,
@@ -2009,14 +2184,6 @@ var ApexHeader = (function ($) {
         { c: '#ec4899', bg: 'rgba(236,72,153,.10)'  },
         { c: '#0ea5e9', bg: 'rgba(14,165,233,.10)'  },
     ];
-
-    function _esc(s) {
-        return String(s || '')
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;');
-    }
 
     function _setUserDropdown(open) {
         $('#apexUserDropdown').toggleClass('open', open);

@@ -101,7 +101,7 @@ $this->load->view('common/transactions/header'); ?>
                                 title="Export">
                             <i class="ph ph-export me-1"></i>Export
                         </button>
-                        <ul class="dropdown-menu dropdown-menu-end r2k-export-menu" style="min-width:260px;font-size:var(--r2k-text-82);">
+                        <ul class="dropdown-menu dropdown-menu-end r2k-export-menu r2k-text-82" style="min-width:260px">
                             <li>
                                 <a class="dropdown-item" href="javascript:void(0);" onclick="invExport('Print')">
                                     <i class="ph ph-printer me-2 text-secondary"></i>Print Preview
@@ -263,11 +263,11 @@ $this->load->view('inventory/partials/_timeline_modal');
                     <div class="modal-doc-icon" style="background:#fef9c3;">
                         <i class="ph ph-info modal-doc-icon-inner" style="color:#ca8a04;"></i>
                     </div>
-                    <h6 class="modal-title mb-0" id="invDescModalTitle" style="font-size:var(--r2k-text-88);font-weight:600;"></h6>
+                    <h6 class="modal-title mb-0 r2k-text-88" id="invDescModalTitle" style="font-weight:600"></h6>
                 </div>
                 <button type="button" class="btn-close btn-sm" data-bs-dismiss="modal"></button>
             </div>
-            <div class="modal-body py-3 px-3" id="invDescModalBody" style="font-size:.84rem;line-height:1.65;color:#374151;max-height:340px;overflow-y:auto;"></div>
+            <div class="modal-body py-3 px-3 r2k-text-82" id="invDescModalBody" style="line-height:1.65;color:#374151;max-height:340px;overflow-y:auto"></div>
         </div>
     </div>
 </div>

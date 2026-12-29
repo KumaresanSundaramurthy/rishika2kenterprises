@@ -40,26 +40,26 @@ $this->load->view('common/header'); ?>
                         <div class="row g-3">
                             <div class="col-6 col-md-3">
                                 <div class="card text-center py-3">
-                                    <div class="text-muted" style="font-size:var(--r2k-text-sm);text-transform:uppercase;letter-spacing:.3px;">Total Accounts</div>
-                                    <div class="fw-bold mt-1" id="tbStatCount" style="font-size:1.2rem;color:#7c3aed;">—</div>
+                                    <div class="text-muted r2k-text-sm" style="text-transform:uppercase;letter-spacing:.3px">Total Accounts</div>
+                                    <div class="fw-bold mt-1 r2k-text-lg" id="tbStatCount" style="color:#7c3aed">—</div>
                                 </div>
                             </div>
                             <div class="col-6 col-md-3">
                                 <div class="card text-center py-3">
-                                    <div class="text-muted" style="font-size:var(--r2k-text-sm);text-transform:uppercase;letter-spacing:.3px;">Total Debits</div>
-                                    <div class="fw-bold mt-1 text-success" id="tbStatDr" style="font-size:1.1rem;">—</div>
+                                    <div class="text-muted r2k-text-sm" style="text-transform:uppercase;letter-spacing:.3px">Total Debits</div>
+                                    <div class="fw-bold mt-1 text-success r2k-text-lg" id="tbStatDr">—</div>
                                 </div>
                             </div>
                             <div class="col-6 col-md-3">
                                 <div class="card text-center py-3">
-                                    <div class="text-muted" style="font-size:var(--r2k-text-sm);text-transform:uppercase;letter-spacing:.3px;">Total Credits</div>
-                                    <div class="fw-bold mt-1 text-danger" id="tbStatCr" style="font-size:1.1rem;">—</div>
+                                    <div class="text-muted r2k-text-sm" style="text-transform:uppercase;letter-spacing:.3px">Total Credits</div>
+                                    <div class="fw-bold mt-1 text-danger r2k-text-lg" id="tbStatCr">—</div>
                                 </div>
                             </div>
                             <div class="col-6 col-md-3">
                                 <div class="card text-center py-3">
-                                    <div class="text-muted" style="font-size:var(--r2k-text-sm);text-transform:uppercase;letter-spacing:.3px;">Status</div>
-                                    <div class="fw-bold mt-1" id="tbStatStatus" style="font-size:1rem;">—</div>
+                                    <div class="text-muted r2k-text-sm" style="text-transform:uppercase;letter-spacing:.3px">Status</div>
+                                    <div class="fw-bold mt-1 r2k-text-md" id="tbStatStatus">—</div>
                                 </div>
                             </div>
                         </div>
@@ -68,8 +68,8 @@ $this->load->view('common/header'); ?>
                     <!-- ── Trial Balance Table ──────────────────────────── -->
                     <div class="card d-none" id="tbResultCard">
                         <div class="card-header d-flex align-items-center justify-content-between py-2">
-                            <span class="fw-semibold" id="tbCardTitle" style="font-size:var(--r2k-text-88);">Trial Balance</span>
-                            <span class="text-muted" id="tbCardPeriod" style="font-size:.76rem;"></span>
+                            <span class="fw-semibold r2k-text-88" id="tbCardTitle">Trial Balance</span>
+                            <span class="text-muted r2k-text-75" id="tbCardPeriod"></span>
                         </div>
                         <div class="table-responsive" id="tbTableWrap"></div>
                     </div>
@@ -77,7 +77,7 @@ $this->load->view('common/header'); ?>
                     <!-- ── Empty state ──────────────────────────────────── -->
                     <div id="tbEmptyState" class="text-center py-5">
                         <i class="ph ph-chart-bar d-block mx-auto mb-3" style="font-size:4rem;color:#d0d0e8;"></i>
-                        <p class="text-muted" style="font-size:var(--r2k-text-88);">Select a financial year and click <strong>Generate</strong></p>
+                        <p class="text-muted r2k-text-88">Select a financial year and click <strong>Generate</strong></p>
                     </div>
 
                 </div>
@@ -144,7 +144,7 @@ $this->load->view('common/header'); ?>
         $.each(_typeOrder, function (i, t) { if (grouped[t]) ordered.push(t); });
         $.each(Object.keys(grouped), function (i, t) { if (ordered.indexOf(t) < 0) ordered.push(t); });
 
-        var html = '<table class="table table-sm table-bordered align-middle mb-0" style="font-size:var(--r2k-text-82);" id="tbPrintTable">'
+        var html = '<table class="table table-sm table-bordered align-middle mb-0 r2k-text-82" id="tbPrintTable">'
             + '<thead class="r2k-thead"><tr>'
             + '<th style="width:44px;">#</th>'
             + '<th style="width:120px;">Code</th>'
@@ -165,8 +165,8 @@ $this->load->view('common/header'); ?>
             var badge = _typeBadge[type] || 'bg-label-secondary';
             html += '<tr style="background:#f8f5ff;">'
                 + '<td colspan="10" style="padding:6px 12px;">'
-                + '<span class="badge ' + badge + '" style="font-size:var(--r2k-text-sm);">' + _esc(type) + '</span>'
-                + '<span class="text-muted ms-2" style="font-size:var(--r2k-text-sm);">'
+                + '<span class="badge ' + badge + ' r2k-text-sm">' + _esc(type) + '</span>'
+                + '<span class="text-muted ms-2 r2k-text-sm">'
                 + items.length + ' account' + (items.length > 1 ? 's' : '') + '</span></td></tr>';
 
             $.each(items, function (j, r) {
@@ -182,12 +182,12 @@ $this->load->view('common/header'); ?>
                 var isSys = (r.LedgerCode || '').indexOf('SYS-') === 0;
                 var noAct = (dr + cr + ob) < 0.005;
                 html += '<tr' + (noAct ? ' class="text-muted"' : '') + '>'
-                    + '<td style="font-size:var(--r2k-text-75);color:#a4afc5;">' + serial + '</td>'
-                    + '<td><code style="font-size:var(--r2k-text-75);color:#7c3aed;">' + _esc(r.LedgerCode || '') + '</code></td>'
+                    + '<td class="r2k-text-75" style="color:#a4afc5">' + serial + '</td>'
+                    + '<td><code class="r2k-text-75" style="color:#7c3aed">' + _esc(r.LedgerCode || '') + '</code></td>'
                     + '<td><span class="fw-semibold">' + _esc(r.LedgerName || '') + '</span>'
-                    + (isSys ? '<span class="badge bg-label-secondary ms-1" style="font-size:.6rem;">System</span>' : '')
+                    + (isSys ? '<span class="badge bg-label-secondary ms-1 r2k-text-65">System</span>' : '')
                     + '</td>'
-                    + '<td><span class="badge ' + badge + '" style="font-size:var(--r2k-text-xs);">' + _esc(type) + '</span></td>'
+                    + '<td><span class="badge ' + badge + ' r2k-text-xs">' + _esc(type) + '</span></td>'
                     + '<td class="text-end text-success">' + _tbFmt(obDr) + '</td>'
                     + '<td class="text-end text-danger">'  + _tbFmt(obCr) + '</td>'
                     + '<td class="text-end text-success fw-semibold">' + _tbFmt(dr) + '</td>'
@@ -199,7 +199,7 @@ $this->load->view('common/header'); ?>
         });
 
         html += '</tbody><tfoot>'
-            + '<tr style="background:#ede9ff;font-weight:700;font-size:.84rem;">'
+            + '<tr class="r2k-text-82" style="background:#ede9ff;font-weight:700">'
             + '<td colspan="4" class="text-end" style="color:#7c3aed;">Grand Totals</td>'
             + '<td class="text-end text-success">' + _tbFmtAlways(d.TotalObDr)   + '</td>'
             + '<td class="text-end text-danger">'  + _tbFmtAlways(d.TotalObCr)   + '</td>'
@@ -210,7 +210,7 @@ $this->load->view('common/header'); ?>
         var diff = Math.abs((parseFloat(d.GrandDebit) || 0) - (parseFloat(d.GrandCredit) || 0));
         var isBalanced = diff < 0.01;
         html += '<tr class="' + (isBalanced ? 'table-success' : 'table-danger') + '">'
-            + '<td colspan="10" class="text-center py-2" style="font-size:var(--r2k-text-82);font-weight:600;">';
+            + '<td colspan="10" class="text-center py-2 r2k-text-82" style="font-weight:600">';
         html += isBalanced
             ? '<i class="ph ph-check-circle me-1 text-success"></i>Trial Balance is <strong>BALANCED</strong> — Total Debit equals Total Credit'
             : '<i class="ph ph-warning me-1 text-danger"></i>Trial Balance is <strong>UNBALANCED</strong> — Difference: ' + _tbFmtAlways(diff);

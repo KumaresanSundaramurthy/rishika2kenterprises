@@ -1,9 +1,6 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
-<style>
-#commAttachList .prod-attach-item { cursor: pointer; }
-#commAttachList .prod-attach-item.comm-preview-active { border-color: #6366f1; background: #f5f3ff; }
-</style>
+
 
 <!-- ── Send Communication Modal ─────────────────────────────────────────── -->
 <div class="modal fade" id="SendCommModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true">
@@ -18,8 +15,8 @@
                             <i class="ph ph-envelope comm-header-icon-i" id="CommHeaderIconI" style="font-size:1.7rem;color:var(--vtm-color);display:block;"></i>
                         </div>
                         <div>
-                            <div style="font-size:.95rem;font-weight:700;color:var(--vtm-color);" id="SendCommModalTitle">Send Email</div>
-                            <div style="font-size:var(--r2k-text-75);color:#6c757d;margin-top:2px;">Compose and send your message</div>
+                            <div class="r2k-text-90" style="font-weight:700;color:var(--vtm-color)" id="SendCommModalTitle">Send Email</div>
+                            <div class="r2k-text-75" style="color:#6c757d;margin-top:2px">Compose and send your message</div>
                         </div>
                     </div>
                     <div class="vtm-banner-right">
@@ -42,7 +39,7 @@
                                 <i class="ph ph-envelope-open text-primary fs-5 flex-shrink-0"></i>
                                 <div class="min-w-0">
                                     <div class="comm-field-label">From</div>
-                                    <div class="fw-semibold text-truncate" style="font-size:var(--r2k-text-85);"><?php echo htmlspecialchars(getenv('MAIL_FROM_NAME') ?: 'R2K Enterprises'); ?></div>
+                                    <div class="fw-semibold text-truncate r2k-text-85"><?php echo htmlspecialchars(getenv('MAIL_FROM_NAME') ?: 'R2K Enterprises'); ?></div>
                                     <div class="text-muted small text-truncate"><?php echo htmlspecialchars(getenv('MAIL_FROM_EMAIL') ?: ''); ?></div>
                                 </div>
                             </div>
@@ -99,7 +96,7 @@
                     <div class="mb-3">
                         <div class="d-flex align-items-center justify-content-between mb-1">
                             <label class="form-label fw-semibold small mb-0">Subject <span class="text-danger">*</span></label>
-                            <button type="button" id="CommTokenToggleBtn" class="btn btn-xs btn-outline-secondary d-none" style="font-size:var(--r2k-text-sm);padding:2px 8px;line-height:1.4;">
+                            <button type="button" id="CommTokenToggleBtn" class="btn btn-xs btn-outline-secondary d-none r2k-text-sm" style="padding:2px 8px;line-height:1.4">
                                 <i class="ph ph-code me-1"></i><span id="CommTokenToggleLabel">Show Tokens</span>
                             </button>
                         </div>
@@ -118,22 +115,22 @@
                         <div id="CommPdfAttachAlert" class="d-none mb-2 rounded-2 d-flex align-items-center gap-2 px-3 py-2"
                              style="background:#eff6ff;border:1px solid #bfdbfe;cursor:pointer;user-select:none;"
                              onclick="_commClickPdfAlert()">
-                            <i class="ph ph-file-pdf" style="color:#ef4444;font-size:1.1rem;flex-shrink:0;"></i>
-                            <span id="CommPdfAttachAlertText" style="font-size:var(--r2k-text-md);color:#1d4ed8;flex:1;line-height:1.35;"></span>
+                            <i class="ph ph-file-pdf r2k-text-lg" style="color:#ef4444;flex-shrink:0"></i>
+                            <span class="r2k-text-md" id="CommPdfAttachAlertText" style="color:#1d4ed8;flex:1;line-height:1.35"></span>
                             <span id="CommPdfAttachAlertSpinner" class="d-none">
                                 <span class="spinner-border spinner-border-sm" style="color:#3b82f6;width:14px;height:14px;"></span>
                             </span>
-                            <i id="CommPdfAttachAlertIcon" class="ph ph-arrow-square-out" style="color:#3b82f6;font-size:var(--r2k-text-90);flex-shrink:0;"></i>
+                            <i id="CommPdfAttachAlertIcon" class="ph ph-arrow-square-out r2k-text-90" style="color:#3b82f6;flex-shrink:0"></i>
                         </div>
                         <!-- Attachment drop zone (same design as transaction form pages) -->
                         <div id="commAttachZone" class="prod-attach-zone" onclick="_attachZoneTrigger('CommAttach', event)">
                             <div id="commAttachEmpty" class="prod-attach-empty">
-                                <i class="ph ph-upload-simple" id="commAttachIcon" style="font-size:1.4rem;color:#9ca3af;display:block;margin-bottom:3px;"></i>
-                                <div id="commAttachLabel" style="font-size:var(--r2k-text-78);font-weight:600;color:#6b7280;">Drag &amp; drop files here</div>
+                                <i class="ph ph-upload-simple r2k-text-kpi-val" id="commAttachIcon" style="color:#9ca3af;display:block;margin-bottom:3px"></i>
+                                <div class="r2k-text-78" id="commAttachLabel" style="font-weight:600;color:#6b7280">Drag &amp; drop files here</div>
                             </div>
                         </div>
                         <div id="commAttachList" class="prod-attach-list mt-2" style="display:none;"></div>
-                        <div id="commAttachHint" style="font-size:var(--r2k-text-70);color:#9ca3af;margin-top:4px;"></div>
+                        <div class="r2k-text-70" id="commAttachHint" style="color:#9ca3af;margin-top:4px"></div>
                         <input type="file" id="commAttachInput" multiple style="display:none;">
                     </div>
                 </div>
@@ -170,11 +167,11 @@
 
             <!-- Header bar — matches #imagePreviewModal style -->
             <div class="d-flex align-items-center gap-2 px-3 flex-shrink-0" style="background:rgba(0,0,0,.55);height:46px;">
-                <i id="filePreviewIcon" class="ph ph-file-pdf" style="font-size:1rem;color:#ef4444;flex-shrink:0;"></i>
-                <span id="filePreviewTitle" style="font-size:var(--r2k-text-88);font-weight:600;color:#e2e8f0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;">File Preview</span>
+                <i id="filePreviewIcon" class="ph ph-file-pdf r2k-text-md" style="color:#ef4444;flex-shrink:0"></i>
+                <span class="r2k-text-88" id="filePreviewTitle" style="font-weight:600;color:#e2e8f0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0">File Preview</span>
                 <button type="button" data-bs-dismiss="modal" aria-label="Close"
                     style="flex-shrink:0;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:6px;color:#fff;width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;">
-                    <i class="ph ph-x" style="font-size:1.3rem;line-height:1;"></i>
+                    <i class="ph ph-x r2k-text-kpi-ico" style="line-height:1"></i>
                 </button>
             </div>
 

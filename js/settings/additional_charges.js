@@ -65,7 +65,7 @@
             html += '<td class="text-center">' + (i + 1) + '</td>';
             html += '<td>'
                   + '<span class="fw-semibold">' + escHtml(row.DisplayName) + '</span>'
-                  + (isSystem ? ' <span class="badge bg-label-warning ms-1" style="font-size:var(--r2k-text-70);">System</span>' : '')
+                  + (isSystem ? ' <span class="badge bg-label-warning ms-1 r2k-text-70">System</span>' : '')
                   + '</td>';
             html += '<td>' + taxLabel + '</td>';
             html += '<td style="white-space:normal;max-width:260px;">' + desc + '</td>';

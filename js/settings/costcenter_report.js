@@ -12,19 +12,6 @@
     var _fpFrom = null;
     var _fpTo   = null;
 
-    var _cur = (typeof genSettings !== 'undefined' && genSettings.CurrenySymbol) ? genSettings.CurrenySymbol : '₹';
-    var _dec = (typeof genSettings !== 'undefined' && genSettings.DecimalPlaces)  ? parseInt(genSettings.DecimalPlaces, 10) : 2;
-
-    /**
-     * @param {number} n
-     * @returns {string}
-     */
-    function _fmt(n) {
-        return _cur + ' ' + parseFloat(n || 0).toLocaleString('en-IN', {
-            minimumFractionDigits : _dec,
-            maximumFractionDigits : _dec,
-        });
-    }
 
     /**
      * Render the table body from the row array.
@@ -39,8 +26,8 @@
 
         if (!rows.length) {
             $tbody.html('<tr><td colspan="6"><div class="cc-empty"><i class="ph ph-buildings"></i>'
-                + '<div style="font-size:var(--r2k-text-90);font-weight:600;color:#64748b;margin-bottom:4px;">No transactions found</div>'
-                + '<div style="font-size:var(--r2k-text-82);">No cost centers have activity in this period.</div></div></td></tr>');
+                + '<div class="r2k-text-90" style="font-weight:600;color:#64748b;margin-bottom:4px">No transactions found</div>'
+                + '<div class="r2k-text-82">No cost centers have activity in this period.</div></div></td></tr>');
             $tfoot.addClass('d-none');
             $footer.addClass('d-none');
             _updateStats(0, 0, 0, 0);
@@ -64,7 +51,7 @@
             var nameCls = r.CostCenterUID === null ? ' cc-unassigned' : '';
 
             html += '<tr>'
-                + '<td style="color:#94a3b8;font-size:var(--r2k-text-80)">' + (i + 1) + '</td>'
+                + '<td class="r2k-text-80" style="color:#94a3b8">' + (i + 1) + '</td>'
                 + '<td class="fw-semibold' + nameCls + '">' + (r.Name || '—') + '</td>'
                 + '<td class="num">' + _fmt(inc) + '</td>'
                 + '<td class="num">' + _fmt(exp) + '</td>'
@@ -168,21 +155,15 @@
     }
 
     /** Wire up Flatpickr date pickers. */
+    /** @returns {void} */
     function _initDatePickers() {
-        _fpFrom = flatpickr('#ccrFromDisplay', {
-            dateFormat  : 'Y-m-d',
-            altInput    : true,
-            altFormat   : _ccrListFmt,
-            defaultDate : _ccrInitFrom,
-            onChange    : function (dates, str) { _from = str; },
-        });
-        _fpTo = flatpickr('#ccrToDisplay', {
-            dateFormat  : 'Y-m-d',
-            altInput    : true,
-            altFormat   : _ccrListFmt,
-            defaultDate : _ccrInitTo,
-            onChange    : function (dates, str) { _to = str; },
-        });
+        var fp = _initRptDatePickers(
+            '#ccrFromDisplay', '#ccrToDisplay', _ccrInitFrom, _ccrInitTo,
+            function (d, str) { _from = str; },
+            function (d, str) { _to   = str; }
+        );
+        _fpFrom = fp.fpFrom;
+        _fpTo   = fp.fpTo;
     }
 
     /** Initialise the page. */

@@ -1,8 +1,23 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+
+
+<?php
+$_flowLabel = ['signup' => 'Account Activation', 'renewal' => 'Subscription Renewal', 'upgrade' => 'Plan Upgrade'];
+$_f         = $flow ?? 'signup';
+$_total     = (float)($totalPrice ?? 0);
+$_taxable   = (float)($taxableAmount ?? 0);
+$_tax       = (float)($taxAmount ?? 0);
+$_planName  = htmlspecialchars($plan->PlanName ?? '');
+$_cycle     = htmlspecialchars($plan->BillingCycle ?? '');
+$_days      = (int)($plan->DurationDays ?? 0);
+$_planUID   = (int)($plan->SectorPlanUID ?? 0);
+$_token     = htmlspecialchars($token ?? '');
+?>
+
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-/* ── Root ─────────────────────────────────────────────────────────── */
+/* â”€â”€ Root â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .spay-root {
     min-height: 100vh;
     background: #040b18;
@@ -12,7 +27,7 @@
     flex-direction: column;
 }
 
-/* ── Top bar ──────────────────────────────────────────────────────── */
+/* â”€â”€ Top bar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .spay-topbar {
     display: flex;
     align-items: center;
@@ -48,7 +63,7 @@
 }
 .spay-logout-link:hover { color: rgba(240, 120, 120, 1); border-color: rgba(220, 100, 100, 0.55); background: rgba(220, 100, 100, 0.08); }
 
-/* ── Body ──────────────────────────────────────────────────────────── */
+/* â”€â”€ Body â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .spay-body {
     flex: 1;
     display: flex;
@@ -57,7 +72,7 @@
     padding: 3rem 1.5rem 5rem;
 }
 
-/* ── Back link ─────────────────────────────────────────────────────── */
+/* â”€â”€ Back link â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .spay-back {
     align-self: flex-start;
     max-width: 480px;
@@ -72,7 +87,7 @@
 }
 .spay-back a:hover { color: rgba(160, 190, 215, 0.9); }
 
-/* ── Card ──────────────────────────────────────────────────────────── */
+/* â”€â”€ Card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .spay-card {
     width: 100%;
     max-width: 480px;
@@ -101,7 +116,7 @@
     margin-bottom: 2rem;
 }
 
-/* ── Summary breakdown ─────────────────────────────────────────────── */
+/* â”€â”€ Summary breakdown â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .spay-summary {
     background: rgba(105, 108, 255, 0.05);
     border: 1px solid rgba(105, 108, 255, 0.14);
@@ -133,7 +148,7 @@
     vertical-align: super; letter-spacing: 0;
 }
 
-/* ── Trust row ─────────────────────────────────────────────────────── */
+/* â”€â”€ Trust row â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .spay-trust {
     display: flex; align-items: center; gap: 0.45rem;
     font-size:var(--r2k-text-75); color: rgba(160, 190, 215, 0.38);
@@ -141,7 +156,7 @@
 }
 .spay-trust i { font-size:var(--r2k-text-88); color: rgba(105, 108, 255, 0.5); }
 
-/* ── Pay button ────────────────────────────────────────────────────── */
+/* â”€â”€ Pay button â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .spay-btn {
     width: 100%;
     padding: 0.95rem 1.5rem;
@@ -162,7 +177,7 @@
 }
 .spay-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: none; }
 
-/* ── Alert ─────────────────────────────────────────────────────────── */
+/* â”€â”€ Alert â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .spay-alert {
     background: rgba(239, 68, 68, 0.1);
     border: 1px solid rgba(239, 68, 68, 0.3);
@@ -173,7 +188,7 @@
 }
 .spay-alert.show { display: flex; }
 
-/* ── Success screen ────────────────────────────────────────────────── */
+/* â”€â”€ Success screen â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .spay-success {
     display: none;
     flex-direction: column; align-items: center;
@@ -205,7 +220,7 @@
 .spay-spinner { display: inline-block; width: 18px; height: 18px; border: 2px solid rgba(255,255,255,0.25); border-top-color: #fff; border-radius: 50%; animation: spay-spin 0.6s linear infinite; flex-shrink: 0; }
 @keyframes spay-spin { to { transform: rotate(360deg); } }
 
-/* ── Responsive ────────────────────────────────────────────────────── */
+/* â”€â”€ Responsive â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @media (max-width: 560px) {
     .spay-topbar { padding: 1rem 1.25rem; }
     .spay-body { padding: 2rem 1rem 4rem; }
@@ -213,21 +228,8 @@
     .spay-card-title { font-size: 1.25rem; }
     .spay-total-amount { font-size: 1.65rem; }
 }
+
 </style>
-
-<?php
-$_flowLabel = ['signup' => 'Account Activation', 'renewal' => 'Subscription Renewal', 'upgrade' => 'Plan Upgrade'];
-$_f         = $flow ?? 'signup';
-$_total     = (float)($totalPrice ?? 0);
-$_taxable   = (float)($taxableAmount ?? 0);
-$_tax       = (float)($taxAmount ?? 0);
-$_planName  = htmlspecialchars($plan->PlanName ?? '');
-$_cycle     = htmlspecialchars($plan->BillingCycle ?? '');
-$_days      = (int)($plan->DurationDays ?? 0);
-$_planUID   = (int)($plan->SectorPlanUID ?? 0);
-$_token     = htmlspecialchars($token ?? '');
-?>
-
 <div class="spay-root">
 
     <!-- Top bar -->
@@ -288,7 +290,7 @@ $_token     = htmlspecialchars($token ?? '');
                 </div>
 
                 <div class="spay-alert" id="spayAlert">
-                    <i class="ph ph-warning-circle" style="flex-shrink:0;margin-top:1px;font-size:1rem;"></i>
+                    <i class="ph ph-warning-circle r2k-text-md" style="flex-shrink:0;margin-top:1px"></i>
                     <span id="spayAlertText"></span>
                 </div>
 

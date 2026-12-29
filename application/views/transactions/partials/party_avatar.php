@@ -23,7 +23,7 @@ if (!function_exists('partyAvatar')) {
                . '</div>';
         } else {
             echo '<div class="avatar avatar-sm flex-shrink-0">'
-               . '<span class="avatar-initial rounded-circle bg-label-primary" style="font-size:var(--r2k-text-sm);">'
+               . '<span class="avatar-initial rounded-circle bg-label-primary r2k-text-sm">'
                . htmlspecialchars($initials ?: '?')
                . '</span>'
                . '</div>';

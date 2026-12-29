@@ -1,16 +1,6 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
-<style>
-.r2k-swatch {
-    width: 28px; height: 28px; border-radius: 50%;
-    border: 2px solid rgba(0,0,0,.15);
-    cursor: pointer; padding: 0; flex-shrink: 0;
-    transition: transform .12s, box-shadow .12s;
-    outline: none;
-}
-.r2k-swatch:hover { transform: scale(1.18); }
-.r2k-swatch-active { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #444; transform: scale(1.1); }
-</style>
+
 
 <!-- ── Theme Create / Edit Modal ─────────────────────────────────────────── -->
 <div class="modal fade" id="themeModal" tabindex="-1" aria-hidden="true">
@@ -76,7 +66,7 @@
                                                width:26px;height:26px;border-radius:50%;border:1px solid #ccc;
                                                background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15);
                                                display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;">
-                                    <i class="ph ph-caret-left" style="font-size:1rem;color:#555;"></i>
+                                    <i class="ph ph-caret-left r2k-text-md" style="color:#555"></i>
                                 </button>
 
                                 <div id="tplCarouselTrack"
@@ -89,7 +79,7 @@
                                                width:26px;height:26px;border-radius:50%;border:1px solid #ccc;
                                                background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15);
                                                display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;">
-                                    <i class="ph ph-caret-right" style="font-size:1rem;color:#555;"></i>
+                                    <i class="ph ph-caret-right r2k-text-md" style="color:#555"></i>
                                 </button>
                             </div>
 
@@ -143,7 +133,7 @@
                                 </span>
                                 <input type="text" class="form-control form-control-sm font-monospace" id="BrandColor"
                                        value="#1a3c6e" maxlength="7" placeholder="#rrggbb" style="max-width:110px;">
-                                <span class="text-muted" style="font-size:var(--r2k-text-70);">Custom</span>
+                                <span class="text-muted r2k-text-70">Custom</span>
                             </div>
                         </div>
 
@@ -171,7 +161,7 @@
                                                id="<?php echo $id; ?>" checked>
                                         <label class="form-check-label mb-0" for="<?php echo $id; ?>">
                                             <span class="fw-semibold small d-block"><?php echo $label; ?></span>
-                                            <span class="text-muted d-block" style="font-size:var(--r2k-text-70);"><?php echo $desc; ?></span>
+                                            <span class="text-muted d-block r2k-text-70"><?php echo $desc; ?></span>
                                         </label>
                                     </div>
                                     <?php endforeach; ?>

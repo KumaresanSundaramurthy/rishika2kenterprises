@@ -75,10 +75,6 @@ function _getOrgLogoUrl() {
     return '';
 }
 
-function _bcEsc(s) {
-    if (!s) return '';
-    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
 
 /* ── Open modal ─────────────────────────────────────────────────────── */
 $(document).on('click', '.BarcodeOnlyBtn, .QROnlyBtn', function () {
@@ -263,8 +259,8 @@ function _buildFieldRowsHtml(fields, compact) {
         html += '<div style="font-size:' + (isName ? nameSz : valSz) + ';'
               + (isName ? 'font-weight:700;color:#111;' : 'color:#444;')
               + 'line-height:1.35;margin-bottom:1px;width:100%;text-align:center;">';
-        if (!isName) html += '<span style="color:#999;">' + _bcEsc(_BC_FIELD_LABELS[k] || k) + ' </span>';
-        html += _bcEsc(val) + '</div>';
+        if (!isName) html += '<span style="color:#999;">' + _esc(_BC_FIELD_LABELS[k] || k) + ' </span>';
+        html += _esc(val) + '</div>';
     }
     return html;
 }
@@ -294,8 +290,8 @@ function _buildPrintLabels(fields, count, svgHtml, imgHtml) {
         if (!val) continue;
         var isName = k === 'ItemName';
         fHtml += '<div class="lbl-f' + (isName ? ' lbl-n' : '') + '">';
-        if (!isName) fHtml += '<span class="lbl-k">' + _bcEsc(_BC_FIELD_LABELS[k] || k) + ' </span>';
-        fHtml += _bcEsc(val) + '</div>';
+        if (!isName) fHtml += '<span class="lbl-k">' + _esc(_BC_FIELD_LABELS[k] || k) + ' </span>';
+        fHtml += _esc(val) + '</div>';
     }
     var codeHtml = '<div class="lbl-c">' + (svgHtml || imgHtml || '') + '</div>';
 

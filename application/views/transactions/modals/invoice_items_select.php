@@ -13,8 +13,8 @@
                             <i class="ph ph-arrow-counter-clockwise" style="font-size:1.7rem;color:var(--vtm-color);display:block;"></i>
                         </div>
                         <div>
-                            <div style="font-size:.95rem;font-weight:700;color:var(--vtm-color);" id="invItemsModalTitle">Select Return Items</div>
-                            <div style="font-size:var(--r2k-text-75);color:#6c757d;margin-top:2px;" id="invItemsModalSubtitle">Choose items to return from this invoice</div>
+                            <div class="r2k-text-90" style="font-weight:700;color:var(--vtm-color)" id="invItemsModalTitle">Select Return Items</div>
+                            <div class="r2k-text-75" style="color:#6c757d;margin-top:2px" id="invItemsModalSubtitle">Choose items to return from this invoice</div>
                         </div>
                     </div>
                     <div class="vtm-banner-right">

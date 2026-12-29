@@ -14,13 +14,6 @@ function _pmtSvcParams(extra) {
     }, extra || {});
 }
 
-/**
- * @param {*} val
- * @returns {string}
- */
-function _pmtEsc(val) {
-    return $('<span>').text(val == null ? '' : String(val)).html();
-}
 
 /**
  * @param {string|number} val
@@ -45,7 +38,7 @@ function _pmtPartyAvatar(name) {
     var color    = palette[(name || '').charCodeAt(0) % palette.length] || '#4f46e5';
     return '<div style="width:34px;height:34px;border-radius:50%;background:' + color
         + ';color:#fff;display:flex;align-items:center;justify-content:center;'
-        + 'font-size:.7rem;font-weight:700;flex-shrink:0;">' + _pmtEsc(initials) + '</div>';
+        + 'font-size:.7rem;font-weight:700;flex-shrink:0;">' + _esc(initials) + '</div>';
 }
 
 var _PMT_MODE_COLORS = {
@@ -67,7 +60,7 @@ function _pmtModeBadge(name) {
     var key = (name || '').toLowerCase().trim();
     var mc  = _PMT_MODE_COLORS[key] || { bg: '#f0f0f0', color: '#555' };
     return '<span class="pmt-mode-badge" style="background:' + mc.bg + ';color:' + mc.color + ';">'
-        + _pmtEsc(name || '—') + '</span>';
+        + _esc(name || '—') + '</span>';
 }
 
 /**
@@ -146,17 +139,17 @@ function _generatePaymentsHtml(rows) {
 
         var amtBadge = '';
         if (oaSrc && oaAppliedUID > 0) {
-            var appliedNum = _pmtEsc(row.OnAccountAppliedTransNum || '');
-            amtBadge = '<span title="Applied to ' + appliedNum + '" style="font-size:var(--r2k-text-65);font-weight:600;padding:1px 6px;border-radius:8px;background:#d1e7dd;color:#0a3622;border:1px solid #a3cfbb;cursor:default;">Applied' + (appliedNum ? ' &#8594; ' + appliedNum : '') + '</span>';
+            var appliedNum = _esc(row.OnAccountAppliedTransNum || '');
+            amtBadge = '<span class="r2k-text-65" title="Applied to ' + appliedNum + '" style="font-weight:600;padding:1px 6px;border-radius:8px;background:#d1e7dd;color:#0a3622;border:1px solid #a3cfbb;cursor:default">Applied' + (appliedNum ? ' &#8594; ' + appliedNum : '') + '</span>';
         } else if (oaSrc) {
-            amtBadge = '<span style="font-size:var(--r2k-text-65);font-weight:600;padding:1px 6px;border-radius:8px;background:#fff3cd;color:#856404;border:1px solid #ffc107;">On Account</span>';
+            amtBadge = '<span class="r2k-text-65" style="font-weight:600;padding:1px 6px;border-radius:8px;background:#fff3cd;color:#856404;border:1px solid #ffc107">On Account</span>';
         } else if (isFromOA) {
-            var srcNum = _pmtEsc(row.OnAccountSourcePaymentNum || '');
-            amtBadge = '<span title="Credit from ' + srcNum + '" style="font-size:var(--r2k-text-65);font-weight:600;padding:1px 6px;border-radius:8px;background:#cfe2ff;color:#084298;border:1px solid #9ec5fe;cursor:default;">On-Account' + (srcNum ? ' &#8592; ' + srcNum : '') + '</span>';
+            var srcNum = _esc(row.OnAccountSourcePaymentNum || '');
+            amtBadge = '<span class="r2k-text-65" title="Credit from ' + srcNum + '" style="font-weight:600;padding:1px 6px;border-radius:8px;background:#cfe2ff;color:#084298;border:1px solid #9ec5fe;cursor:default">On-Account' + (srcNum ? ' &#8592; ' + srcNum : '') + '</span>';
         } else if ((row.SourceType || '') === 'CreditNote') {
-            amtBadge = '<span style="font-size:var(--r2k-text-65);font-weight:600;padding:1px 6px;border-radius:8px;background:#f3e8ff;color:#6b21a8;border:1px solid #d8b4fe;">Credit Note</span>';
+            amtBadge = '<span class="r2k-text-65" style="font-weight:600;padding:1px 6px;border-radius:8px;background:#f3e8ff;color:#6b21a8;border:1px solid #d8b4fe">Credit Note</span>';
         } else if (parseFloat(row.ExcessAmount || 0) > 0) {
-            amtBadge = '<div style="font-size:var(--r2k-text-70);color:#f59e0b;">Excess: ' + _pmtEsc(cur) + ' ' + _pmtSmartDec(row.ExcessAmount) + '</div>';
+            amtBadge = '<div class="r2k-text-70" style="color:#f59e0b">Excess: ' + _esc(cur) + ' ' + _pmtSmartDec(row.ExcessAmount) + '</div>';
         }
 
         // Linked doc
@@ -166,10 +159,10 @@ function _generatePaymentsHtml(rows) {
                 + ' data-uid="' + parseInt(row.TransUID || 0, 10) + '"'
                 + ' data-module="' + transModule + '"'
                 + ' data-type="' + transType + '"'
-                + ' data-number="' + _pmtEsc(row.TransNumber) + '"'
+                + ' data-number="' + _esc(row.TransNumber) + '"'
                 + ' data-date="" data-status="">'
-                + _pmtEsc(row.TransNumber) + '</a>'
-                + '<div class="text-muted" style="font-size:var(--r2k-text-70);">' + (partyIsCust ? 'Invoice' : 'Purchase') + '</div>';
+                + _esc(row.TransNumber) + '</a>'
+                + '<div class="text-muted r2k-text-70">' + (partyIsCust ? 'Invoice' : 'Purchase') + '</div>';
         } else {
             linkedDoc = '<span class="text-muted">—</span>';
         }
@@ -190,20 +183,20 @@ function _generatePaymentsHtml(rows) {
         if (fullMobile || partyEmail) {
             contactIcons = '<div class="inv-contact-icons">';
             if (fullMobile && waUrl) {
-                contactIcons += '<a href="javascript:void(0)" class="wa inv-wa-link" title="WhatsApp" data-wa-url="' + _pmtEsc(waUrl) + '"><i class="ph ph-whatsapp-logo"></i></a>';
+                contactIcons += '<a href="javascript:void(0)" class="wa inv-wa-link" title="WhatsApp" data-wa-url="' + _esc(waUrl) + '"><i class="ph ph-whatsapp-logo"></i></a>';
             }
             if (fullMobile) {
                 contactIcons += '<button class="comm-send-single sms d-none" title="Send SMS" data-commtype="SMS"'
                     + ' data-recipienttype="' + partyRecipType + '" data-uid="' + parseInt(row.PartyUID || 0, 10) + '"'
-                    + ' data-name="' + _pmtEsc(row.PartyName || '') + '" data-mobile="' + _pmtEsc(mobileNum) + '"'
-                    + ' data-email="' + _pmtEsc(partyEmail) + '" data-module-uid="110"><i class="ph ph-chat-dots"></i></button>';
+                    + ' data-name="' + _esc(row.PartyName || '') + '" data-mobile="' + _esc(mobileNum) + '"'
+                    + ' data-email="' + _esc(partyEmail) + '" data-module-uid="110"><i class="ph ph-chat-dots"></i></button>';
             }
             if (partyEmail) {
                 contactIcons += '<button class="comm-send-single em" title="Send Email" data-commtype="Email"'
                     + ' data-recipienttype="' + partyRecipType + '" data-uid="' + parseInt(row.PartyUID || 0, 10) + '"'
-                    + ' data-name="' + _pmtEsc(row.PartyName || '') + '" data-mobile="' + _pmtEsc(mobileNum) + '"'
-                    + ' data-email="' + _pmtEsc(partyEmail) + '" data-module-uid="110"'
-                    + ' data-context=\'' + _pmtEsc(emailCtx) + '\'><i class="ph ph-envelope"></i></button>';
+                    + ' data-name="' + _esc(row.PartyName || '') + '" data-mobile="' + _esc(mobileNum) + '"'
+                    + ' data-email="' + _esc(partyEmail) + '" data-module-uid="110"'
+                    + ' data-context=\'' + _esc(emailCtx) + '\'><i class="ph ph-envelope"></i></button>';
             }
             contactIcons += '</div>';
         }
@@ -213,17 +206,17 @@ function _generatePaymentsHtml(rows) {
         var actMenu = '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-dots-three-vertical fs-5"></i></button>'
             + '<ul class="dropdown-menu dropdown-menu-end r2k-action-menu">'
             + '<li><button class="dropdown-item pmtA4Print" data-payment-uid="' + uid + '"><i class="ph ph-printer me-2 text-dark"></i>Print / Download</button></li>'
-            + '<li><button class="dropdown-item pmtDownloadPdf" data-payment-uid="' + uid + '" data-num="' + _pmtEsc(row.PaymentUniqueNumber || '') + '"><i class="ph ph-download me-2 text-primary"></i>Download PDF</button></li>'
+            + '<li><button class="dropdown-item pmtDownloadPdf" data-payment-uid="' + uid + '" data-num="' + _esc(row.PaymentUniqueNumber || '') + '"><i class="ph ph-download me-2 text-primary"></i>Download PDF</button></li>'
             + '<li><button class="dropdown-item pmtThermalPrint" data-payment-uid="' + uid + '"><i class="ph ph-receipt me-2 text-dark"></i>Thermal Print</button></li>';
 
         if (fullMobile || partyEmail) {
             actMenu += '<li><hr class="dropdown-divider my-1"></li>';
             if (fullMobile && waUrl) {
-                actMenu += '<li><a class="dropdown-item pmt-wa-link" href="javascript:void(0)" data-wa-url="' + _pmtEsc(waUrl) + '" style="color:#25d366;"><i class="ph ph-whatsapp-logo me-2"></i>Share via WhatsApp</a></li>'
-                    + '<li class="d-none"><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="' + partyRecipType + '" data-uid="' + parseInt(row.PartyUID || 0, 10) + '" data-name="' + _pmtEsc(row.PartyName || '') + '" data-mobile="' + _pmtEsc(mobileNum) + '" data-email="' + _pmtEsc(partyEmail) + '" data-module-uid="110" style="color:#0097a7;"><i class="ph ph-chat-dots me-2"></i>Send SMS</button></li>';
+                actMenu += '<li><a class="dropdown-item pmt-wa-link" href="javascript:void(0)" data-wa-url="' + _esc(waUrl) + '" style="color:#25d366;"><i class="ph ph-whatsapp-logo me-2"></i>Share via WhatsApp</a></li>'
+                    + '<li class="d-none"><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="' + partyRecipType + '" data-uid="' + parseInt(row.PartyUID || 0, 10) + '" data-name="' + _esc(row.PartyName || '') + '" data-mobile="' + _esc(mobileNum) + '" data-email="' + _esc(partyEmail) + '" data-module-uid="110" style="color:#0097a7;"><i class="ph ph-chat-dots me-2"></i>Send SMS</button></li>';
             }
             if (partyEmail) {
-                actMenu += '<li><button class="dropdown-item comm-send-single" data-commtype="Email" data-recipienttype="' + partyRecipType + '" data-uid="' + parseInt(row.PartyUID || 0, 10) + '" data-name="' + _pmtEsc(row.PartyName || '') + '" data-mobile="' + _pmtEsc(mobileNum) + '" data-email="' + _pmtEsc(partyEmail) + '" data-module-uid="110" data-context=\'' + _pmtEsc(emailCtx) + '\' style="color:#1565c0;"><i class="ph ph-envelope me-2"></i>Send Email</button></li>';
+                actMenu += '<li><button class="dropdown-item comm-send-single" data-commtype="Email" data-recipienttype="' + partyRecipType + '" data-uid="' + parseInt(row.PartyUID || 0, 10) + '" data-name="' + _esc(row.PartyName || '') + '" data-mobile="' + _esc(mobileNum) + '" data-email="' + _esc(partyEmail) + '" data-module-uid="110" data-context=\'' + _esc(emailCtx) + '\' style="color:#1565c0;"><i class="ph ph-envelope me-2"></i>Send Email</button></li>';
             }
         }
 
@@ -232,8 +225,8 @@ function _generatePaymentsHtml(rows) {
             actMenu += '<li><button class="dropdown-item cancelPayment text-warning" data-payment-uid="' + uid + '" data-is-cn="' + (isCN ? '1':'0') + '" data-is-oa="' + (isOA ? '1':'0') + '"><i class="ph ph-x-circle me-2"></i>Cancel</button></li>'
                 + '<li><button class="dropdown-item deletePayment text-danger" data-payment-uid="' + uid + '" data-is-cn="' + (isCN ? '1':'0') + '" data-is-oa="' + (isOA ? '1':'0') + '"><i class="ph ph-trash me-2"></i>Delete</button></li>';
         } else {
-            actMenu += '<li><button class="dropdown-item cancelPaymentOut text-warning" data-payment-uid="' + uid + '" data-num="' + _pmtEsc(row.PaymentUniqueNumber || '') + '" data-amount="' + _pmtEsc(_pmtSmartDec(row.Amount)) + '" data-is-cn="' + (isCN ? '1':'0') + '" data-is-oa="' + (isOA ? '1':'0') + '"><i class="ph ph-x-circle me-2"></i>Cancel</button></li>'
-                + '<li><button class="dropdown-item deletePaymentOut text-danger" data-payment-uid="' + uid + '" data-amount="' + _pmtEsc(_pmtSmartDec(row.Amount)) + '" data-is-cn="' + (isCN ? '1':'0') + '" data-is-oa="' + (isOA ? '1':'0') + '"><i class="ph ph-trash me-2"></i>Delete</button></li>';
+            actMenu += '<li><button class="dropdown-item cancelPaymentOut text-warning" data-payment-uid="' + uid + '" data-num="' + _esc(row.PaymentUniqueNumber || '') + '" data-amount="' + _esc(_pmtSmartDec(row.Amount)) + '" data-is-cn="' + (isCN ? '1':'0') + '" data-is-oa="' + (isOA ? '1':'0') + '"><i class="ph ph-x-circle me-2"></i>Cancel</button></li>'
+                + '<li><button class="dropdown-item deletePaymentOut text-danger" data-payment-uid="' + uid + '" data-amount="' + _esc(_pmtSmartDec(row.Amount)) + '" data-is-cn="' + (isCN ? '1':'0') + '" data-is-oa="' + (isOA ? '1':'0') + '"><i class="ph ph-trash me-2"></i>Delete</button></li>';
         }
         actMenu += '</ul></div>';
 
@@ -241,56 +234,56 @@ function _generatePaymentsHtml(rows) {
 
         html += '<tr class="pmt-row"'
             + ' data-uid="'            + uid + '"'
-            + ' data-direction="'      + _pmtEsc(row.PaymentDirection     || 'In') + '"'
-            + ' data-unique-number="'  + _pmtEsc(row.PaymentUniqueNumber  || '')   + '"'
+            + ' data-direction="'      + _esc(row.PaymentDirection     || 'In') + '"'
+            + ' data-unique-number="'  + _esc(row.PaymentUniqueNumber  || '')   + '"'
             + ' data-trans-uid="'      + parseInt(row.TransUID  || 0, 10)          + '"'
             + ' data-trans-module="'   + transModule                               + '"'
             + ' data-trans-type="'     + transType                                 + '"'
-            + ' data-trans-number="'   + _pmtEsc(row.TransNumber          || '')   + '"'
-            + ' data-amount="'         + _pmtEsc(_pmtSmartDec(row.Amount))         + '"'
+            + ' data-trans-number="'   + _esc(row.TransNumber          || '')   + '"'
+            + ' data-amount="'         + _esc(_pmtSmartDec(row.Amount))         + '"'
             + ' data-raw-amount="'     + (parseFloat(row.Amount) || 0)             + '"'
-            + ' data-payment-date="'   + _pmtEsc(row.CreatedOn            || '')   + '"'
-            + ' data-payment-type="'   + _pmtEsc(row.PaymentTypeName      || '')   + '"'
+            + ' data-payment-date="'   + _esc(row.CreatedOn            || '')   + '"'
+            + ' data-payment-type="'   + _esc(row.PaymentTypeName      || '')   + '"'
             + ' data-is-cash="'        + (parseInt(row.IsCash || 0, 10) ? 1 : 0)   + '"'
             + ' data-party-uid="'      + parseInt(row.PartyUID || 0, 10)           + '"'
-            + ' data-party-type="'     + _pmtEsc(row.PartyType            || 'C')  + '"'
-            + ' data-party-name="'     + _pmtEsc(row.PartyName            || '')   + '"'
-            + ' data-party-mobile="'   + _pmtEsc(fullMobile)                       + '"'
-            + ' data-party-email="'    + _pmtEsc(partyEmail)                       + '"'
-            + ' data-reference="'      + _pmtEsc(row.ReferenceNo          || '')   + '"'
-            + ' data-created-by="'     + _pmtEsc(row.CreatedByName        || '')   + '"'
-            + ' data-notes="'          + _pmtEsc(row.Notes                || '')   + '"'
-            + ' data-bank-name="'      + _pmtEsc(row.BankName             || '')   + '"'
-            + ' data-account-name="'   + _pmtEsc(row.AccountName          || '')   + '"'
-            + ' data-account-number="' + _pmtEsc(row.AccountNumber        || '')   + '"'
-            + ' data-ifsc="'           + _pmtEsc(row.IFSC                 || '')   + '"'
-            + ' data-branch="'         + _pmtEsc(row.BranchName           || '')   + '">'
+            + ' data-party-type="'     + _esc(row.PartyType            || 'C')  + '"'
+            + ' data-party-name="'     + _esc(row.PartyName            || '')   + '"'
+            + ' data-party-mobile="'   + _esc(fullMobile)                       + '"'
+            + ' data-party-email="'    + _esc(partyEmail)                       + '"'
+            + ' data-reference="'      + _esc(row.ReferenceNo          || '')   + '"'
+            + ' data-created-by="'     + _esc(row.CreatedByName        || '')   + '"'
+            + ' data-notes="'          + _esc(row.Notes                || '')   + '"'
+            + ' data-bank-name="'      + _esc(row.BankName             || '')   + '"'
+            + ' data-account-name="'   + _esc(row.AccountName          || '')   + '"'
+            + ' data-account-number="' + _esc(row.AccountNumber        || '')   + '"'
+            + ' data-ifsc="'           + _esc(row.IFSC                 || '')   + '"'
+            + ' data-branch="'         + _esc(row.BranchName           || '')   + '">'
 
             // Date / Ref No
             + '<td class="ps-3">'
             + (row.PaymentUniqueNumber
-                ? '<a href="javascript:void(0);" class="trans-doc-number viewPaymentDetail">' + _pmtEsc(row.PaymentUniqueNumber) + '</a>'
-                : '<span class="text-muted" style="font-size:var(--r2k-text-md);">—</span>')
-            + '<div class="text-muted" style="font-size:var(--r2k-text-xs);">' + pmt.formatted + '</div>'
+                ? '<a href="javascript:void(0);" class="trans-doc-number viewPaymentDetail">' + _esc(row.PaymentUniqueNumber) + '</a>'
+                : '<span class="text-muted r2k-text-md">—</span>')
+            + '<div class="text-muted r2k-text-xs">' + pmt.formatted + '</div>'
             + '</td>'
 
             // Type badge
-            + '<td><span style="display:inline-flex;align-items:center;gap:2px;font-size:var(--r2k-text-xs);font-weight:700;padding:3px 7px;border-radius:10px;background:' + typeBg + ';color:' + typeColor + ';">'
-            + '<i class="' + typeIcon + '" style="font-size:var(--r2k-text-md);"></i> ' + typeLabel + '</span></td>'
+            + '<td><span class="r2k-text-xs" style="display:inline-flex;align-items:center;gap:2px;font-weight:700;padding:3px 7px;border-radius:10px;background:' + typeBg + ';color:' + typeColor + '">'
+            + '<i class="' + typeIcon + ' r2k-text-md"></i> ' + typeLabel + '</span></td>'
 
             // Amount
             + '<td>'
-            + '<div class="fw-semibold ' + amtClass + '">' + _pmtEsc(cur) + ' ' + _pmtSmartDec(row.Amount) + '</div>'
+            + '<div class="fw-semibold ' + amtClass + '">' + _esc(cur) + ' ' + _pmtSmartDec(row.Amount) + '</div>'
             + amtBadge
-            + (row.ReferenceNo ? '<div class="text-muted" style="font-size:var(--r2k-text-xs);font-family:monospace;">' + _pmtEsc(row.ReferenceNo) + '</div>' : '')
+            + (row.ReferenceNo ? '<div class="text-muted r2k-text-xs font-monospace">' + _esc(row.ReferenceNo) + '</div>' : '')
             + '</td>'
 
             // Mode + Bank
             + '<td>'
             + _pmtModeBadge(row.PaymentTypeName)
             + ((!parseInt(row.IsCash || 0, 10) && row.BankName)
-                ? '<div style="font-size:.76rem;font-weight:500;color:#444;margin-top:3px;">' + _pmtEsc(row.BankName) + '</div>'
-                  + (row.AccountNumber ? '<div class="text-muted" style="font-size:var(--r2k-text-xs);font-family:monospace;">' + _pmtEsc(row.AccountNumber) + '</div>' : '')
+                ? '<div class="r2k-text-75" style="font-weight:500;color:#444;margin-top:3px">' + _esc(row.BankName) + '</div>'
+                  + (row.AccountNumber ? '<div class="text-muted r2k-text-xs font-monospace">' + _esc(row.AccountNumber) + '</div>' : '')
                 : '')
             + '</td>'
 
@@ -299,10 +292,10 @@ function _generatePaymentsHtml(rows) {
             + '<div class="d-flex align-items-center gap-2">'
             + _pmtPartyAvatar(row.PartyName || '')
             + '<div>'
-            + '<div style="font-weight:600;">' + _pmtEsc(row.PartyName || '—') + '</div>'
-            + (hasParty ? '<span style="font-size:.62rem;font-weight:600;padding:1px 5px;border-radius:6px;background:' + partyTypeBg + ';color:' + partyTypeClr + ';">' + partyTypeTxt + '</span>' : '')
-            + (row.PartyArea ? '<div style="font-size:var(--r2k-text-xs);color:#888;margin-top:1px;"><i class="ph ph-map-pin" style="font-size:var(--r2k-text-70);"></i> ' + _pmtEsc(row.PartyArea) + '</div>' : '')
-            + (fullMobile ? '<div style="font-size:var(--r2k-text-xs);color:#666;">' + _pmtEsc(fullMobile) + '</div>' : '')
+            + '<div style="font-weight:600;">' + _esc(row.PartyName || '—') + '</div>'
+            + (hasParty ? '<span class="r2k-text-65" style="font-weight:600;padding:1px 5px;border-radius:6px;background:' + partyTypeBg + ';color:' + partyTypeClr + '">' + partyTypeTxt + '</span>' : '')
+            + (row.PartyArea ? '<div class="r2k-text-xs" style="color:#888;margin-top:1px"><i class="ph ph-map-pin r2k-text-70"></i> ' + _esc(row.PartyArea) + '</div>' : '')
+            + (fullMobile ? '<div class="r2k-text-xs" style="color:#666">' + _esc(fullMobile) + '</div>' : '')
             + '</div>'
             + '</div>'
             + contactIcons
@@ -313,8 +306,8 @@ function _generatePaymentsHtml(rows) {
 
             // Created By
             + '<td>'
-            + '<div style="font-weight:500;">' + _pmtEsc(row.CreatedByName || '—') + '</div>'
-            + (pmt.ago ? '<div style="font-size:var(--r2k-text-xs);color:#4f46e5;font-weight:500;">' + pmt.ago + '</div>' : '')
+            + '<div style="font-weight:500;">' + _esc(row.CreatedByName || '—') + '</div>'
+            + (pmt.ago ? '<div class="r2k-text-xs" style="color:#4f46e5;font-weight:500">' + pmt.ago + '</div>' : '')
             + '</td>'
 
             // Actions

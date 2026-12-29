@@ -22,13 +22,6 @@ var _incStatusIcon = {
 
 // ── HTML helpers ─────────────────────────────────────────────────────────────
 
-/**
- * @param {*} str
- * @returns {string}
- */
-function _incEsc(str) {
-    return $('<div>').text(str == null ? '' : String(str)).html();
-}
 
 /**
  * @param {*} str
@@ -39,26 +32,6 @@ function _incAttr(str) {
         .replace(/&/g, '&amp;').replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
-
-/**
- * Format a YYYY-MM-DD date string using the user's ListDateFormat.
- * @param {string|null} str
- * @returns {string}
- */
-function _incFmtDate(str) {
-    if (!str) return '—';
-    var parts = String(str).split('-');
-    if (parts.length < 3) return str;
-    var months     = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    var monthsFull = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-    var d   = parseInt(parts[2], 10);
-    var m   = parseInt(parts[1], 10) - 1;
-    var y   = parts[0];
-    var fmt = (typeof _transListDateFormat !== 'undefined' && _transListDateFormat) ? _transListDateFormat : 'd M Y';
-    var tokens = { 'd': String(d).padStart(2,'0'), 'j': String(d), 'm': String(m+1).padStart(2,'0'), 'n': String(m+1), 'Y': y, 'y': y.slice(-2), 'F': monthsFull[m], 'M': months[m] };
-    return fmt.replace(/[djmnYyFM]/g, function (tok) { return tokens[tok] !== undefined ? tokens[tok] : tok; });
-}
-
 
 // ── Pagination builder ───────────────────────────────────────────────────────
 
@@ -103,19 +76,19 @@ function _generateIncomeHtml(data, serialStart) {
         var pendingAmt = Math.max(0, Math.round((netAmt - paidAmt) * 100) / 100);
         var showPending = (status === 'Pending' || status === 'Partial') && netAmt > 0;
         var incNum     = r.IncomeNumber || '';
-        var incDate    = _incFmtDate(r.IncomeDate || '');
+        var incDate    = _fmtDate(r.IncomeDate || '');
         var dtObj      = r2kFormatDateTime(r.UpdatedOn || '');
         var amtFmt     = sym + ' ' + parseFloat(netAmt).toLocaleString('en-IN', { minimumFractionDigits: dec, maximumFractionDigits: dec });
         var rawAmtFmt  = sym + ' ' + parseFloat(r.Amount || 0).toLocaleString('en-IN', { minimumFractionDigits: dec, maximumFractionDigits: dec });
 
         var row = '<tr>';
         row += '<td style="width:36px"><div class="form-check mb-0"><input class="form-check-input table-chkbox incCheck" type="checkbox" value="' + uid + '"></div></td>';
-        row += '<td class="' + (showSerial ? '' : 'd-none') + ' table-serialno" style="width:44px"><span class="text-muted" style="font-size:var(--r2k-text-78);">' + sno + '</span></td>';
+        row += '<td class="' + (showSerial ? '' : 'd-none') + ' table-serialno" style="width:44px"><span class="text-muted r2k-text-78">' + sno + '</span></td>';
 
         // ── Income number + date ─────────────────────────────────────────────
         row += '<td>';
         if (!incNum) {
-            row += '<span class="trans-doc-draft"><i class="ph ph-note-pencil me-1" style="font-size:var(--r2k-text-md);"></i>—</span>';
+            row += '<span class="trans-doc-draft"><i class="ph ph-note-pencil me-1 r2k-text-md"></i>—</span>';
         } else {
             row += '<a href="javascript:void(0);" class="trans-doc-number fw-semibold incViewDetail"'
                  + ' data-uid="' + uid + '"'
@@ -125,10 +98,10 @@ function _generateIncomeHtml(data, serialStart) {
                  + ' data-status="' + _incAttr(status) + '"'
                  + ' data-badge="' + _incAttr(badge) + '"'
                  + ' data-icon="' + _incAttr(icon) + '">'
-                 + _incEsc(incNum) + '</a>';
+                 + _esc(incNum) + '</a>';
         }
         row += '<div class="d-flex align-items-center gap-2 mt-1">';
-        if (r.IncomeDate) row += '<div class="text-muted" style="font-size:var(--r2k-text-sm);">' + _incEsc(incDate) + '</div>';
+        if (r.IncomeDate) row += '<div class="text-muted r2k-text-sm">' + _esc(incDate) + '</div>';
         if (parseInt(r.AttachCount, 10) > 0) {
             row += '<button type="button" class="btn btn-link p-0 transAttachBtn"'
                  + ' data-uid="' + uid + '" data-num="' + _incAttr(incNum) + '"'
@@ -138,29 +111,29 @@ function _generateIncomeHtml(data, serialStart) {
         }
         row += '</div>';
         var createdBy = (r.CreatedByName || '').trim();
-        if (createdBy) row += '<div style="font-size:var(--r2k-text-xs);color:#bbb;">by ' + _incEsc(createdBy) + '</div>';
+        if (createdBy) row += '<div class="r2k-text-xs" style="color:#bbb">by ' + _esc(createdBy) + '</div>';
         row += '</td>';
 
         // ── Amount ───────────────────────────────────────────────────────────
         row += '<td>';
-        row += '<div class="trans-amount-main">' + _incEsc(amtFmt) + '</div>';
+        row += '<div class="trans-amount-main">' + _esc(amtFmt) + '</div>';
         if (status === 'Partial' && pendingAmt > 0) {
-            row += '<div style="font-size:var(--r2k-text-70);color:#dc3545;margin-top:2px;">Bal ' + sym + ' ' + pendingAmt.toLocaleString('en-IN', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + '</div>';
+            row += '<div class="r2k-text-70" style="color:#dc3545;margin-top:2px">Bal ' + sym + ' ' + pendingAmt.toLocaleString('en-IN', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + '</div>';
         }
         row += '</td>';
 
         // ── Category / Notes ─────────────────────────────────────────────────
         row += '<td>';
         if (r.CategoryName) {
-            row += '<span class="badge text-bg-light border" style="font-size:var(--r2k-text-sm);font-weight:500;">' + _incEsc(r.CategoryName) + '</span>';
+            row += '<span class="badge text-bg-light border r2k-text-sm" style="font-weight:500">' + _esc(r.CategoryName) + '</span>';
         } else {
             row += '<span class="text-muted">—</span>';
         }
-        if (r.Notes) row += '<div class="text-muted" style="font-size:var(--r2k-text-sm);margin-top:3px;">' + _incEsc(r.Notes) + '</div>';
+        if (r.Notes) row += '<div class="text-muted r2k-text-sm" style="margin-top:3px">' + _esc(r.Notes) + '</div>';
         row += '</td>';
 
         // ── Status badge ─────────────────────────────────────────────────────
-        row += '<td><span class="trans-badge ' + badge + '"><i class="' + icon + '" style="font-size:var(--r2k-text-md);"></i> ' + _incEsc(status) + '</span></td>';
+        row += '<td><span class="trans-badge ' + badge + '"><i class="' + icon + ' r2k-text-md"></i> ' + _esc(status) + '</span></td>';
 
         // ── Payment mode ─────────────────────────────────────────────────────
         var payCount     = parseInt(r.PaymentCount || 0, 10);
@@ -177,8 +150,8 @@ function _generateIncomeHtml(data, serialStart) {
             row += '<div class="pay-mode-cell' + (payCount > 1 ? ' pay-mode-clickable' : '') + '"'
                  + (payCount > 1 ? ' data-trans-uid="' + uid + '" data-trans-num="' + _incAttr(incNum) + '" style="cursor:pointer;"' : '') + '>';
             row += '<div class="d-flex align-items-center gap-1 flex-wrap">';
-            row += '<span class="badge bg-label-success" style="font-size:var(--r2k-text-xs);"><i class="ph ph-credit-card me-1"></i>' + _incEsc(firstMode) + '</span>';
-            if (extraCnt > 0) row += '<span class="badge bg-label-secondary" style="font-size:var(--r2k-text-xs);">+' + extraCnt + '</span>';
+            row += '<span class="badge bg-label-success r2k-text-xs"><i class="ph ph-credit-card me-1"></i>' + _esc(firstMode) + '</span>';
+            if (extraCnt > 0) row += '<span class="badge bg-label-secondary r2k-text-xs">+' + extraCnt + '</span>';
             if (hasPayAttach) {
                 row += '<button type="button" class="btn btn-link p-0 transPayAttachBtn"'
                      + ' data-uid="' + uid + '" data-num="' + _incAttr(incNum) + '"'
@@ -188,14 +161,14 @@ function _generateIncomeHtml(data, serialStart) {
             }
             row += '</div>';
             if (!isCashOnly && (bankName || accNum)) {
-                row += '<div style="font-size:var(--r2k-text-xs);color:#6c757d;margin-top:3px;line-height:1.4;">';
-                if (bankName) row += '<div><i class="ph ph-buildings me-1" style="font-size:var(--r2k-text-70);"></i>' + _incEsc(bankName) + '</div>';
-                if (accNum)   row += '<div style="font-family:monospace;letter-spacing:.03em;">' + _incEsc(accNum) + '</div>';
+                row += '<div class="r2k-text-xs" style="color:#6c757d;margin-top:3px;line-height:1.4">';
+                if (bankName) row += '<div><i class="ph ph-buildings me-1 r2k-text-70"></i>' + _esc(bankName) + '</div>';
+                if (accNum)   row += '<div class="font-monospace" style="letter-spacing:.03em">' + _esc(accNum) + '</div>';
                 row += '</div>';
             }
             row += '</div>';
         } else {
-            row += '<span class="text-muted" style="font-size:var(--r2k-text-78);">—</span>';
+            row += '<span class="text-muted r2k-text-78">—</span>';
         }
         row += '</td>';
 
@@ -203,7 +176,7 @@ function _generateIncomeHtml(data, serialStart) {
         row += '<td>';
         row += '<div class="r2k-col-date">' + dtObj.formatted + '</div>';
         if (dtObj.ago) row += '<div class="r2k-col-date-ago">' + dtObj.ago + '</div>';
-        row += '<div class="text-muted r2k-col-date-by">by ' + _incEsc(r.UpdatedBy || '—') + '</div>';
+        row += '<div class="text-muted r2k-col-date-by">by ' + _esc(r.UpdatedBy || '—') + '</div>';
         row += '</td>';
 
         // ── Actions ──────────────────────────────────────────────────────────
@@ -213,7 +186,7 @@ function _generateIncomeHtml(data, serialStart) {
                  + ' data-uid="' + uid + '" data-num="' + _incAttr(incNum) + '"'
                  + ' data-date="' + _incAttr(incDate) + '"'
                  + ' data-total="' + netAmt + '" data-paid="' + paidAmt + '" data-pending="' + pendingAmt + '"'
-                 + ' title="Record Payment">' + _incEsc(sym) + '</button>';
+                 + ' title="Record Payment">' + _esc(sym) + '</button>';
         }
         if (status !== 'Cancelled') {
             row += '<button class="btn btn-icon btn-sm text-warning incEdit" data-uid="' + uid + '" title="Edit"><i class="ph ph-note-pencil"></i></button>';
@@ -302,11 +275,10 @@ function getIncomeDetails(pageNo, rowLimit, filter) {
         '<tr><td colspan="9">' +
         '<div class="d-flex flex-column align-items-center justify-content-center py-5 gap-2">' +
         '<div class="spinner-border text-success" style="width:2rem;height:2rem;" role="status"><span class="visually-hidden">Loading…</span></div>' +
-        '<span class="text-muted" style="font-size:var(--r2k-text-sm);">Loading income records…</span>' +
+        '<span class="text-muted r2k-text-sm">Loading income records…</span>' +
         '</div></td></tr>'
     );
     $('#incPagination').addClass('d-none');
-    ajaxLoading(0);
 
     $.ajax({
         url    : global_services_url + 'api/indirectincome/getPageDetails',
@@ -321,7 +293,6 @@ function getIncomeDetails(pageNo, rowLimit, filter) {
             branchId : parseInt(JwtData.Org.BranchUID, 10) || 1,
         },
         success: function (resp) {
-            ajaxLoading(1);
             if (resp.Error) {
                 $(ModuleTable + ' tbody').html('');
                 $(ModulePag).html('<div class="alert alert-danger m-2"><strong>' + (resp.Message || 'Failed to load.') + '</strong></div>');
@@ -347,7 +318,6 @@ function getIncomeDetails(pageNo, rowLimit, filter) {
             $(window).trigger('scroll');
         },
         error: function () {
-            ajaxLoading(1);
             $(ModulePag).empty().addClass('r2k-pag-hidden');
         },
     });
@@ -377,7 +347,6 @@ function deleteMultipleIncomes() {
                 SelectedUIDs = [];
                 _incClearSelectAll();
                 hideUIBlock();
-                ajaxLoading(0);
                 getIncomeDetails(PageNo, RowLimit, Filter);
             }
         },

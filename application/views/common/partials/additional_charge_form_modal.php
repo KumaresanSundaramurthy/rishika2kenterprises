@@ -22,8 +22,8 @@ defined('BASEPATH') or exit('No direct script access allowed');
                                 <i class="ph ph-receipt" style="font-size:1.7rem;color:#0d6efd;display:block;"></i>
                             </div>
                             <div>
-                                <div id="acModalTitle" style="font-size:1.12rem;font-weight:800;color:#0d6efd;letter-spacing:.2px;line-height:1.2;">Additional Charge</div>
-                                <div id="acModalSubtitle" style="font-size:.77rem;color:#6c757d;margin-top:4px;">Define a charge type for use in transactions</div>
+                                <div class="r2k-text-lg" id="acModalTitle" style="font-weight:800;color:#0d6efd;letter-spacing:.2px;line-height:1.2">Additional Charge</div>
+                                <div class="r2k-text-78" id="acModalSubtitle" style="color:#6c757d;margin-top:4px">Define a charge type for use in transactions</div>
                             </div>
                         </div>
                         <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
@@ -84,7 +84,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
                             <div class="d-flex justify-content-between align-items-center p-2 rounded border">
                                 <div>
                                     <div class="fw-semibold small">Show by default in transactions</div>
-                                    <div class="text-muted" style="font-size:.73rem;">Automatically add this row when creating a new transaction.</div>
+                                    <div class="text-muted r2k-text-sm">Automatically add this row when creating a new transaction.</div>
                                 </div>
                                 <div class="form-check form-switch ms-3 mb-0">
                                     <input class="form-check-input" type="checkbox" id="acShowByDefault" role="switch">
@@ -102,7 +102,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
 
                 <!-- System charge notice (shown instead of user fields) -->
                 <div id="acSystemNotice" class="d-none">
-                    <div class="alert alert-info py-2 mb-0" style="font-size:var(--r2k-text-md);">
+                    <div class="alert alert-info py-2 mb-0 r2k-text-md">
                         <i class="ph ph-lock-simple me-1"></i>
                         This is a <strong>system charge</strong>. Only Description and Default Tax can be changed.
                     </div>

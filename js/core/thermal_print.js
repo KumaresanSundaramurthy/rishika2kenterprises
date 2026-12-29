@@ -214,11 +214,6 @@ function openThermalPrintByUID(transUID, moduleUID, afterCloseCb) {
     });
 }
 
-// ── Helpers ───────────────────────────────────────────────────────────────
-function _esc(v) {
-    if (v === null || v === undefined) return '';
-    return $('<span>').text(String(v)).html();
-}
 
 function _resolveLogoUrl(logo) {
     if (!logo) return '';

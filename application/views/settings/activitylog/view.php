@@ -10,20 +10,7 @@ $this->load->view('common/transactions/header'); ?>
             <div class="content-wrapper apex-content">
                 <?php $this->load->view('common/apex/page_header'); ?>
 
-                <style>
-                    .al-sticky-col {
-                        position: sticky;
-                        right: 0;
-                        z-index: 2;
-                        background: var(--bs-body-bg, #fff);
-                        box-shadow: -2px 0 6px rgba(0,0,0,.06);
-                        width: 56px;
-                        text-align: center;
-                    }
-                    [data-bs-theme="dark"] .al-sticky-col,
-                    :root[data-theme="dark"] .al-sticky-col { background: var(--bs-body-bg, #1e293b); }
-                    thead .al-sticky-col { z-index: 3; }
-                </style>
+
 
                 <!-- Filter Row -->
                 <div class="apex-filter-row">
@@ -163,7 +150,7 @@ $this->load->view('common/transactions/header'); ?>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body p-3" id="alDetailsBody">
-                <pre style="font-size:var(--r2k-text-md);background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:12px;overflow-x:auto;max-height:480px;"></pre>
+                <pre class="r2k-text-md" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:12px;overflow-x:auto;max-height:480px"></pre>
             </div>
         </div>
     </div>
@@ -172,8 +159,8 @@ $this->load->view('common/transactions/header'); ?>
 <!-- Entity History Panel (reusable — opened programmatically) -->
 <div id="alHistoryPanel" style="display:none;position:fixed;z-index:1055;min-width:320px;max-width:420px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;box-shadow:0 8px 32px rgba(0,0,0,.14);overflow:hidden;">
     <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #f1f5f9;background:#fafafa;">
-        <div style="font-size:.83rem;font-weight:700;color:#1e293b;" id="alHistoryPanelTitle">History</div>
-        <button type="button" id="alHistoryPanelClose" style="background:none;border:none;cursor:pointer;color:#94a3b8;font-size:1.1rem;padding:0;line-height:1;"><i class="ph ph-x"></i></button>
+        <div class="r2k-text-82" style="font-weight:700;color:#1e293b" id="alHistoryPanelTitle">History</div>
+        <button class="r2k-text-lg" type="button" id="alHistoryPanelClose" style="background:none;border:none;cursor:pointer;color:#94a3b8;padding:0;line-height:1"><i class="ph ph-x"></i></button>
     </div>
     <div style="max-height:360px;overflow-y:auto;padding:10px 14px;" id="alHistoryPanelBody">
         <div class="text-center py-3"><span class="spinner-border spinner-border-sm text-primary"></span></div>
@@ -289,30 +276,30 @@ $this->load->view('common/transactions/header'); ?>
             var summaryDisplay = summary.length > 60 ? summary.slice(0, 58) + '…' : summary;
 
             html += '<tr>';
-            html += '<td style="white-space:nowrap;"><div style="font-size:.82rem;font-weight:600;color:#1e293b;">' + _esc(createdOn) + '</div>';
-            if (createdAt) html += '<div style="font-size:.72rem;color:#94a3b8;">' + _esc(createdAt) + '</div>';
+            html += '<td style="white-space:nowrap;"><div class="r2k-text-82" style="font-weight:600;color:#1e293b">' + _esc(createdOn) + '</div>';
+            if (createdAt) html += '<div class="r2k-text-sm" style="color:#94a3b8">' + _esc(createdAt) + '</div>';
             html += '</td>';
-            html += '<td><div style="font-size:.83rem;font-weight:600;color:#374151;">' + _esc(log.UserName || '—') + '</div></td>';
-            html += '<td><span style="font-size:.76rem;font-weight:600;padding:2px 8px;border-radius:20px;' + badgeStyle + '">' + _esc(log.Module || log.EntityType || '—') + '</span></td>';
-            html += '<td><span style="font-size:.75rem;font-family:monospace;background:#f8fafc;border:1px solid #e2e8f0;padding:2px 6px;border-radius:4px;color:#475569;">' + _esc(log.Action || '—') + '</span></td>';
-            html += '<td style="font-size:.82rem;color:#374151;">' + _esc(log.EntityRef || '—') + '</td>';
-            html += '<td style="font-size:.8rem;color:#64748b;min-width:200px;">';
+            html += '<td><div class="r2k-text-82" style="font-weight:600;color:#374151">' + _esc(log.UserName || '—') + '</div></td>';
+            html += '<td><span class="r2k-text-75" style="font-weight:600;padding:2px 8px;border-radius:20px;' + badgeStyle + '">' + _esc(log.Module || log.EntityType || '—') + '</span></td>';
+            html += '<td><span class="r2k-text-75 font-monospace" style="background:#f8fafc;border:1px solid #e2e8f0;padding:2px 6px;border-radius:4px;color:#475569">' + _esc(log.Action || '—') + '</span></td>';
+            html += '<td class="r2k-text-82" style="color:#374151">' + _esc(log.EntityRef || '—') + '</td>';
+            html += '<td class="r2k-text-md" style="color:#64748b;min-width:200px">';
             if (summary) html += '<span title="' + _esc(summary) + '">' + _esc(summaryDisplay) + '</span>';
             html += '</td>';
-            html += '<td style="font-size:.78rem;color:#475569;white-space:nowrap;">' + _esc(log.AuditCategory || '—') + '</td>';
+            html += '<td class="r2k-text-78" style="color:#475569;white-space:nowrap">' + _esc(log.AuditCategory || '—') + '</td>';
             html += '<td style="white-space:nowrap;">';
-            if (result) html += '<span style="font-size:.72rem;font-weight:600;padding:2px 7px;border-radius:20px;' + resultStyle + '">' + _esc(result) + '</span>';
+            if (result) html += '<span class="r2k-text-sm" style="font-weight:600;padding:2px 7px;border-radius:20px;' + resultStyle + '">' + _esc(result) + '</span>';
             else html += '—';
             html += '</td>';
-            html += '<td style="font-size:.78rem;color:#475569;white-space:nowrap;">' + _esc(log.Source || '—') + '</td>';
-            html += '<td style="font-size:.78rem;color:#475569;white-space:nowrap;font-family:monospace;">' + _esc(log.IPAddress || '—') + '</td>';
-            html += '<td style="font-size:.78rem;color:#475569;white-space:nowrap;">' + _esc(log.DeviceType || '—') + '</td>';
+            html += '<td class="r2k-text-78" style="color:#475569;white-space:nowrap">' + _esc(log.Source || '—') + '</td>';
+            html += '<td class="r2k-text-78 font-monospace" style="color:#475569;white-space:nowrap">' + _esc(log.IPAddress || '—') + '</td>';
+            html += '<td class="r2k-text-78" style="color:#475569;white-space:nowrap">' + _esc(log.DeviceType || '—') + '</td>';
             html += '<td class="al-sticky-col" style="text-align:center;">';
             if (log.Details) {
                 html += '<button type="button" class="btn btn-sm btn-link p-0 alDetailsBtn"';
                 html += ' data-uid="' + parseInt(log.AuditUID, 10) + '"';
                 html += ' data-details=\'' + _esc(typeof log.Details === 'string' ? log.Details : JSON.stringify(log.Details)) + '\'';
-                html += ' title="View details"><i class="ph ph-code" style="font-size:1rem;color:#7c3aed;"></i></button>';
+                html += ' title="View details"><i class="ph ph-code r2k-text-md" style="color:#7c3aed"></i></button>';
             }
             html += '</td></tr>';
         });
@@ -363,16 +350,16 @@ $this->load->view('common/transactions/header'); ?>
             if (!sentBy || sentBy === ' ') sentBy = 'System';
 
             html += '<tr>';
-            html += '<td style="white-space:nowrap;"><div style="font-size:.82rem;font-weight:600;color:#1e293b;">' + _esc(sentOn) + '</div>';
-            if (sentAt) html += '<div style="font-size:.72rem;color:#94a3b8;">' + _esc(sentAt) + '</div>';
+            html += '<td style="white-space:nowrap;"><div class="r2k-text-82" style="font-weight:600;color:#1e293b">' + _esc(sentOn) + '</div>';
+            if (sentAt) html += '<div class="r2k-text-sm" style="color:#94a3b8">' + _esc(sentAt) + '</div>';
             html += '</td>';
-            html += '<td><span style="font-size:.74rem;font-weight:600;padding:2px 9px;border-radius:20px;' + ctCls + '">' + _esc(c.CommType || '—') + '</span></td>';
-            html += '<td><span style="font-size:.74rem;font-weight:600;padding:2px 9px;border-radius:20px;' + stCls + '">' + _esc(stLabel) + '</span></td>';
-            html += '<td style="font-size:.82rem;color:#374151;">' + _esc(c.EntityType || '—') + '</td>';
-            html += '<td style="font-size:.82rem;color:#374151;">' + _esc(c.RecipientContact || c.RecipientName || '—') + '</td>';
-            html += '<td style="font-size:.8rem;color:#64748b;">' + _esc(c.Subject || '—') + '</td>';
-            html += '<td><span style="font-size:.72rem;font-weight:600;padding:2px 7px;border-radius:20px;' + statusCls + '">' + _esc(c.Status || '—') + '</span></td>';
-            html += '<td style="font-size:.8rem;color:#64748b;">' + _esc(sentBy) + '</td>';
+            html += '<td><span class="r2k-text-74" style="font-weight:600;padding:2px 9px;border-radius:20px;' + ctCls + '">' + _esc(c.CommType || '—') + '</span></td>';
+            html += '<td><span class="r2k-text-74" style="font-weight:600;padding:2px 9px;border-radius:20px;' + stCls + '">' + _esc(stLabel) + '</span></td>';
+            html += '<td class="r2k-text-82" style="color:#374151">' + _esc(c.EntityType || '—') + '</td>';
+            html += '<td class="r2k-text-82" style="color:#374151">' + _esc(c.RecipientContact || c.RecipientName || '—') + '</td>';
+            html += '<td class="r2k-text-md" style="color:#64748b">' + _esc(c.Subject || '—') + '</td>';
+            html += '<td><span class="r2k-text-sm" style="font-weight:600;padding:2px 7px;border-radius:20px;' + statusCls + '">' + _esc(c.Status || '—') + '</span></td>';
+            html += '<td class="r2k-text-md" style="color:#64748b">' + _esc(sentBy) + '</td>';
             html += '</tr>';
         });
         return html;
@@ -658,7 +645,7 @@ $this->load->view('common/transactions/header'); ?>
             data:    { EntityType: entityType, EntityUID: entityUID, orgId: OrgId, userId: parseInt(JwtData.User.UserUID, 10) },
             success: function (resp) {
                 if (resp.Error || !resp.History || !resp.History.length) {
-                    $('#alHistoryPanelBody').html('<p class="text-muted mb-0" style="font-size:var(--r2k-text-md);">No history found.</p>');
+                    $('#alHistoryPanelBody').html('<p class="text-muted mb-0 r2k-text-md">No history found.</p>');
                     return;
                 }
                 var html = '';
@@ -675,9 +662,9 @@ $this->load->view('common/transactions/header'); ?>
                     html += '<div class="d-flex gap-2">';
                     html += '<div style="margin-top:3px;flex-shrink:0;width:8px;height:8px;border-radius:50%;background:' + dotClr + ';"></div>';
                     html += '<div style="min-width:0;flex:1;">';
-                    html += '<div style="font-size:var(--r2k-text-78);font-weight:600;color:#374151;">' + _esc(h.Action || '') + '</div>';
-                    if (h.Summary) html += '<div style="font-size:.74rem;color:#64748b;margin-top:1px;">' + _esc(h.Summary) + '</div>';
-                    html += '<div style="font-size:var(--r2k-text-70);color:#94a3b8;margin-top:2px;">';
+                    html += '<div class="r2k-text-78" style="font-weight:600;color:#374151">' + _esc(h.Action || '') + '</div>';
+                    if (h.Summary) html += '<div class="r2k-text-74" style="color:#64748b;margin-top:1px">' + _esc(h.Summary) + '</div>';
+                    html += '<div class="r2k-text-70" style="color:#94a3b8;margin-top:2px">';
                     if (h.UserName) html += _esc(h.UserName) + ' &middot; ';
                     if (dateStr)    html += _esc(dateStr);
                     html += '</div></div></div>';
@@ -685,7 +672,7 @@ $this->load->view('common/transactions/header'); ?>
                 $('#alHistoryPanelBody').html(html);
             },
             error: function () {
-                $('#alHistoryPanelBody').html('<p class="text-danger mb-0" style="font-size:var(--r2k-text-md);">Failed to load history.</p>');
+                $('#alHistoryPanelBody').html('<p class="text-danger mb-0 r2k-text-md">Failed to load history.</p>');
             }
         });
     };

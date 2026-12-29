@@ -500,15 +500,15 @@ function _attachRender(entityType) {
 
 // ── File icon for non-image files ─────────────────────────────────────────────
 function _attachFileIcon(mimeOrName) {
-    if (!mimeOrName) return '<i class="ph ph-file" style="font-size:1.4rem;color:#6b7280;"></i>';
+    if (!mimeOrName) return '<i class="ph ph-file r2k-text-kpi-val" style="color:#6b7280"></i>';
     var s = mimeOrName.toLowerCase();
     if (s.indexOf('pdf') !== -1)
-        return '<i class="ph ph-file-pdf" style="font-size:1.4rem;color:#ef4444;"></i>';
+        return '<i class="ph ph-file-pdf r2k-text-kpi-val" style="color:#ef4444"></i>';
     if (s.indexOf('word') !== -1 || s.indexOf('.doc') !== -1)
-        return '<i class="ph ph-file-text" style="font-size:1.4rem;color:#2563eb;"></i>';
+        return '<i class="ph ph-file-text r2k-text-kpi-val" style="color:#2563eb"></i>';
     if (s.indexOf('sheet') !== -1 || s.indexOf('.xls') !== -1)
-        return '<i class="ph ph-table" style="font-size:1.4rem;color:#16a34a;"></i>';
-    return '<i class="ph ph-file" style="font-size:1.4rem;color:#6b7280;"></i>';
+        return '<i class="ph ph-table r2k-text-kpi-val" style="color:#16a34a"></i>';
+    return '<i class="ph ph-file r2k-text-kpi-val" style="color:#6b7280"></i>';
 }
 
 // ── Soft-delete / undo helpers ────────────────────────────────────────────────

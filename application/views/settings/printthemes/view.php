@@ -290,8 +290,8 @@ function _buildLivePreview(forceReload) {
             + '<rect x="3" y="3" width="18" height="18" rx="2"/>'
             + '<path d="M9 8h6M9 12h6M9 16h4"/>'
             + '</svg>'
-            + '<p style="font-size:14px;font-weight:600;margin:0 0 6px;color:#6c757d;">No Preview Available</p>'
-            + '<p style="font-size:11px;margin:0;color:#adb5bd;">This template has no preview configured.</p>'
+            + '<p class="r2k-text-88" style="font-weight:600;margin:0 0 6px;color:#6c757d">No Preview Available</p>'
+            + '<p class="r2k-text-xs" style="margin:0;color:#adb5bd">This template has no preview configured.</p>'
             + '</div></body></html>';
     })();
     return;
@@ -509,13 +509,13 @@ function _renderThemeCardRows(themes) {
               + '<div title="Accent: ' + _esc(accent) + '" style="width:16px;height:16px;border-radius:50%;background:' + accent + ';border:1px solid rgba(0,0,0,.1);"></div>'
               + '</div></div>'
               + '<div class="d-flex flex-wrap gap-1 mb-1">';
-        if (row.ShowLogo == 1 || row.ShowLogo === true)         html += '<span class="badge bg-label-secondary" style="font-size:.62rem;">Logo</span>';
-        if (row.ShowOrgAddress == 1 || row.ShowOrgAddress === true)  html += '<span class="badge bg-label-secondary" style="font-size:.62rem;">Address</span>';
-        if (row.ShowGSTIN == 1 || row.ShowGSTIN === true)       html += '<span class="badge bg-label-secondary" style="font-size:.62rem;">GSTIN</span>';
-        if (row.ShowHSN == 1 || row.ShowHSN === true)           html += '<span class="badge bg-label-secondary" style="font-size:.62rem;">HSN</span>';
-        if (row.ShowTaxBreakdown == 1 || row.ShowTaxBreakdown === true) html += '<span class="badge bg-label-secondary" style="font-size:.62rem;">Tax</span>';
+        if (row.ShowLogo == 1 || row.ShowLogo === true)         html += '<span class="badge bg-label-secondary r2k-text-65">Logo</span>';
+        if (row.ShowOrgAddress == 1 || row.ShowOrgAddress === true)  html += '<span class="badge bg-label-secondary r2k-text-65">Address</span>';
+        if (row.ShowGSTIN == 1 || row.ShowGSTIN === true)       html += '<span class="badge bg-label-secondary r2k-text-65">GSTIN</span>';
+        if (row.ShowHSN == 1 || row.ShowHSN === true)           html += '<span class="badge bg-label-secondary r2k-text-65">HSN</span>';
+        if (row.ShowTaxBreakdown == 1 || row.ShowTaxBreakdown === true) html += '<span class="badge bg-label-secondary r2k-text-65">Tax</span>';
         html += '</div>'
-              + '<div class="text-muted" style="font-size:.67rem;">' + _esc(row.FontFamily || 'Arial') + ', ' + (row.FontSizePx || 11) + 'px &nbsp;·&nbsp;' + _esc(updatedOn) + '</div>'
+              + '<div class="text-muted r2k-text-xs">' + _esc(row.FontFamily || 'Arial') + ', ' + (row.FontSizePx || 11) + 'px &nbsp;·&nbsp;' + _esc(updatedOn) + '</div>'
               + '</div></div></div>';
     });
     return html;

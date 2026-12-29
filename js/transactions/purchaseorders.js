@@ -45,13 +45,6 @@ function _poPartyInitials(name) {
         : name.slice(0, 2).toUpperCase();
 }
 
-/**
- * @param {string} s
- * @returns {string}
- */
-function _poEsc(s) {
-    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
 
 
 /**
@@ -136,28 +129,28 @@ function _buildPoHtml(rows, offset) {
 
         /* Serial */
         html += '<td class="' + (showSerial ? '' : 'd-none') + ' table-serialno" style="width:50px">' +
-            '<span class="text-muted" style="font-size:var(--r2k-text-78);">' + serial + '</span></td>';
+            '<span class="text-muted r2k-text-78">' + serial + '</span></td>';
 
         /* PO Number */
         html += '<td>';
         if (isDraft || !r.UniqueNumber) {
-            html += '<span class="text-muted fst-italic" style="font-size:var(--r2k-text-82);">Draft</span>';
+            html += '<span class="text-muted fst-italic r2k-text-82">Draft</span>';
         } else {
             html += '<a href="javascript:void(0)" class="fw-semibold text-primary text-decoration-underline viewTransaction d-block lr-sm"' +
                 ' data-uid="' + parseInt(r.TransUID, 10) + '"' +
                 ' data-module="' + poModUID + '"' +
                 ' data-type="purcraseorder"' +
-                ' data-number="' + _poEsc(r.UniqueNumber) + '"' +
-                ' data-date="' + _poEsc(r.TransDate || '') + '"' +
-                ' data-status="' + _poEsc(status) + '">' +
-                _poEsc(r.UniqueNumber) + '</a>';
+                ' data-number="' + _esc(r.UniqueNumber) + '"' +
+                ' data-date="' + _esc(r.TransDate || '') + '"' +
+                ' data-status="' + _esc(status) + '">' +
+                _esc(r.UniqueNumber) + '</a>';
         }
         html += '<div class="d-flex align-items-center gap-2">';
-        html += '<div class="apex-doc-meta">' + _poEsc(transDateFmt) + '</div>';
+        html += '<div class="apex-doc-meta">' + _esc(transDateFmt) + '</div>';
         if (!isDraft && hasAttach) {
             html += '<button type="button" class="btn btn-link p-0 transAttachBtn"' +
                 ' data-uid="' + parseInt(r.TransUID, 10) + '"' +
-                ' data-num="' + _poEsc(r.UniqueNumber || '') + '"' +
+                ' data-num="' + _esc(r.UniqueNumber || '') + '"' +
                 ' data-url="/transactions/getAttachments"' +
                 ' data-module-uid="' + poModUID + '"' +
                 ' title="' + parseInt(r.AttachmentCount, 10) + ' attachment(s)"' +
@@ -166,7 +159,7 @@ function _buildPoHtml(rows, offset) {
         }
         html += '</div>';
         if (createdBy) {
-            html += '<div class="apex-doc-meta">by ' + _poEsc(createdBy) + '</div>';
+            html += '<div class="apex-doc-meta">by ' + _esc(createdBy) + '</div>';
         }
         html += '</td>';
 
@@ -175,7 +168,7 @@ function _buildPoHtml(rows, offset) {
         if (isDraft && netAmt === 0) {
             html += '<span class="text-muted">—</span>';
         } else {
-            html += '<div class="text-dark fw-semibold">' + _poEsc(amtStr) + '</div>';
+            html += '<div class="text-dark fw-semibold">' + _esc(amtStr) + '</div>';
         }
         html += '</td>';
 
@@ -185,32 +178,32 @@ function _buildPoHtml(rows, offset) {
             html += '<div class="dropdown">' +
                 '<span class="badge ' + badge + ' cursor-pointer" data-bs-toggle="dropdown"' +
                 ' data-uid="' + parseInt(r.TransUID, 10) + '"' +
-                ' data-current="' + _poEsc(status) + '">' +
-                _poEsc(status) + ' <i class="ph ph-caret-down" style="font-size:var(--r2k-text-70);vertical-align:middle"></i>' +
+                ' data-current="' + _esc(status) + '">' +
+                _esc(status) + ' <i class="ph ph-caret-down r2k-text-70" style="vertical-align:middle"></i>' +
                 '</span>' +
                 '<ul class="dropdown-menu dropdown-menu-end r2k-action-menu">';
             $.each(transitions, function (_, t) {
                 html += '<li><button class="dropdown-item po-status-update"' +
                     ' data-uid="' + parseInt(r.TransUID, 10) + '"' +
-                    ' data-num="' + _poEsc(r.UniqueNumber || '') + '"' +
-                    ' data-status="' + _poEsc(t.db) + '">' +
-                    _poEsc(t.label) + '</button></li>';
+                    ' data-num="' + _esc(r.UniqueNumber || '') + '"' +
+                    ' data-status="' + _esc(t.db) + '">' +
+                    _esc(t.label) + '</button></li>';
             });
             html += '</ul></div>';
         } else {
-            html += '<span class="badge ' + badge + '">' + _poEsc(status) + '</span>';
+            html += '<span class="badge ' + badge + '">' + _esc(status) + '</span>';
         }
         html += '</td>';
 
         /* Vendor */
         html += '<td class="inv-party-td"><div class="d-flex align-items-center gap-2">';
-        html += '<div class="trans-party-avatar" style="background:var(--r2k-avatar-bg);color:var(--r2k-avatar-fg);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:600;flex-shrink:0;">' + _poEsc(initials) + '</div>';
-        html += '<div><div class="trans-party-name">' + _poEsc(partyName) + '</div>';
+        html += '<div class="trans-party-avatar r2k-text-75" style="background:var(--r2k-avatar-bg);color:var(--r2k-avatar-fg);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0">' + _esc(initials) + '</div>';
+        html += '<div><div class="trans-party-name">' + _esc(partyName) + '</div>';
         if (area) {
-            html += '<div style="font-size:var(--r2k-text-70);color:#888;margin-top:1px;"><i class="ph ph-map-pin" style="font-size:var(--r2k-text-sm);"></i> ' + _poEsc(area) + '</div>';
+            html += '<div class="r2k-text-70" style="color:#888;margin-top:1px"><i class="ph ph-map-pin r2k-text-sm"></i> ' + _esc(area) + '</div>';
         }
         if (mobile) {
-            html += '<div class="trans-party-mobile" style="font-size:var(--r2k-text-sm);color:#666;margin-top:1px;">' + (cc ? _poEsc(cc) + ' ' : '') + _poEsc(mobile) + '</div>';
+            html += '<div class="trans-party-mobile r2k-text-sm" style="color:#666;margin-top:1px">' + (cc ? _esc(cc) + ' ' : '') + _esc(mobile) + '</div>';
         }
         html += '</div></div>';
         if (mobile || email) {
@@ -223,9 +216,9 @@ function _buildPoHtml(rows, offset) {
                 html += '<button class="comm-send-single sms d-none"' +
                     ' data-commtype="SMS" data-recipienttype="Vendor"' +
                     ' data-uid="' + parseInt(r.PartyUID, 10) + '"' +
-                    ' data-name="' + _poEsc(partyName) + '"' +
-                    ' data-mobile="' + _poEsc(mobile) + '"' +
-                    ' data-email="' + _poEsc(email) + '"' +
+                    ' data-name="' + _esc(partyName) + '"' +
+                    ' data-mobile="' + _esc(mobile) + '"' +
+                    ' data-email="' + _esc(email) + '"' +
                     ' data-module-uid="' + poModUID + '"' +
                     ' data-bs-toggle="tooltip" data-bs-trigger="hover" title="Send SMS">' +
                     '<i class="ph ph-chat-dots"></i></button>';
@@ -235,9 +228,9 @@ function _buildPoHtml(rows, offset) {
                     ' data-commtype="Email" data-recipienttype="Vendor"' +
                     ' data-uid="' + parseInt(r.PartyUID, 10) + '"' +
                     ' data-trans-uid="' + parseInt(r.TransUID, 10) + '"' +
-                    ' data-name="' + _poEsc(partyName) + '"' +
-                    ' data-mobile="' + _poEsc(mobile) + '"' +
-                    ' data-email="' + _poEsc(email) + '"' +
+                    ' data-name="' + _esc(partyName) + '"' +
+                    ' data-mobile="' + _esc(mobile) + '"' +
+                    ' data-email="' + _esc(email) + '"' +
                     ' data-module-uid="' + poModUID + '"' +
                     ' data-bs-toggle="tooltip" data-bs-trigger="hover" title="Send Email">' +
                     '<i class="ph ph-envelope"></i></button>';
@@ -247,12 +240,12 @@ function _buildPoHtml(rows, offset) {
         html += '</td>';
 
         /* PO Date */
-        html += '<td>' + _poEsc(transDateFmt) + '</td>';
+        html += '<td>' + _esc(transDateFmt) + '</td>';
 
         /* Expected Date */
         html += '<td>';
         if (!isDraft && r.ValidityDate) {
-            html += '<div style="font-size:var(--r2k-text-82);">' + _poEsc(validityFmt) + '</div>';
+            html += '<div class="r2k-text-82">' + _esc(validityFmt) + '</div>';
             if (edLabel) {
                 html += '<div class="apex-ed-label ' + edClass + '">' + edLabel + '</div>';
             }
@@ -262,9 +255,9 @@ function _buildPoHtml(rows, offset) {
         html += '</td>';
 
         /* Last Updated */
-        html += '<td><div class="r2k-col-date">' + _poEsc(upd.formatted) + '</div>';
-        if (upd.ago) { html += '<div class="r2k-col-date-ago">' + _poEsc(upd.ago) + '</div>'; }
-        html += '<div class="text-muted r2k-col-date-by">by ' + _poEsc(updatedBy) + '</div></td>';
+        html += '<td><div class="r2k-col-date">' + _esc(upd.formatted) + '</div>';
+        if (upd.ago) { html += '<div class="r2k-col-date-ago">' + _esc(upd.ago) + '</div>'; }
+        html += '<div class="text-muted r2k-col-date-by">by ' + _esc(updatedBy) + '</div></td>';
 
         /* Actions */
         html += '<td style="width:50px"><div class="d-flex align-items-center justify-content-center gap-1">';
@@ -288,14 +281,14 @@ function _buildPoHtml(rows, offset) {
             if (mobile) {
                 html += '<li><a class="dropdown-item inv-wa-link" href="javascript:void(0)" data-wa-url="https://wa.me/' + waNum + '" style="color:#25d366;"><i class="ph ph-whatsapp-logo me-2"></i>Share via WhatsApp</a></li>';
                 html += '<li class="d-none"><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="Vendor"' +
-                    ' data-uid="' + parseInt(r.PartyUID, 10) + '" data-name="' + _poEsc(partyName) + '"' +
-                    ' data-mobile="' + _poEsc(mobile) + '" data-email="' + _poEsc(email) + '" data-module-uid="' + poModUID + '"' +
+                    ' data-uid="' + parseInt(r.PartyUID, 10) + '" data-name="' + _esc(partyName) + '"' +
+                    ' data-mobile="' + _esc(mobile) + '" data-email="' + _esc(email) + '" data-module-uid="' + poModUID + '"' +
                     ' style="color:#0097a7;"><i class="ph ph-chat-dots me-2"></i>Send SMS</button></li>';
             }
             if (email) {
                 html += '<li><button class="dropdown-item comm-send-single" data-commtype="Email" data-recipienttype="Vendor"' +
                     ' data-uid="' + parseInt(r.PartyUID, 10) + '" data-trans-uid="' + parseInt(r.TransUID, 10) + '"' +
-                    ' data-name="' + _poEsc(partyName) + '" data-mobile="' + _poEsc(mobile) + '" data-email="' + _poEsc(email) + '"' +
+                    ' data-name="' + _esc(partyName) + '" data-mobile="' + _esc(mobile) + '" data-email="' + _esc(email) + '"' +
                     ' data-module-uid="' + poModUID + '" style="color:#1565c0;"><i class="ph ph-envelope me-2"></i>Send Email</button></li>';
             }
             hasPrinted = true;
@@ -306,12 +299,12 @@ function _buildPoHtml(rows, offset) {
             if (!isDraft) {
                 html += '<li><button class="dropdown-item text-warning po-status-update"' +
                     ' data-uid="' + parseInt(r.TransUID, 10) + '"' +
-                    ' data-num="' + _poEsc(r.UniqueNumber || '') + '"' +
+                    ' data-num="' + _esc(r.UniqueNumber || '') + '"' +
                     ' data-status="Cancelled"><i class="ph ph-x-circle me-2"></i>Cancel</button></li>';
             }
             html += '<li><button class="dropdown-item text-danger deletePO"' +
                 ' data-uid="' + parseInt(r.TransUID, 10) + '"' +
-                ' data-num="' + _poEsc(r.UniqueNumber || 'Draft') + '">' +
+                ' data-num="' + _esc(r.UniqueNumber || 'Draft') + '">' +
                 '<i class="ph ph-trash me-2"></i>Delete</button></li>';
         }
 
@@ -343,7 +336,6 @@ function getPurchaseOrdersDetails(pageNo, rowLimit, filter, afterLoad) {
     );
     $('#poPagination').addClass('d-none').empty();
     $('.po-status-tab .trans-tab-count').text('').addClass('d-none');
-    ajaxLoading(0);
     $.ajax({
         url    : global_services_url + 'api/transactions/getPageDetails/104/' + pageNo,
         method : 'GET',
@@ -353,11 +345,10 @@ function getPurchaseOrdersDetails(pageNo, rowLimit, filter, afterLoad) {
             branchId : parseInt(JwtData.Org.BranchUID, 10) || 1,
             RowLimit : rowLimit,
             PageNo   : pageNo,
-            Filter   : filter,
+            Filter   : JSON.stringify(filter),
         },
         success: function (resp) {
             if (reqSeq !== _poReqSeq) return;
-            ajaxLoading(1);
             if (resp.Error) {
                 $('#poTbody').html('');
                 $('#poPagination').html('<div class="alert alert-danger m-2"><strong>' + (resp.Message || 'Failed to load purchase orders.') + '</strong></div>').removeClass('d-none');
@@ -391,7 +382,6 @@ function getPurchaseOrdersDetails(pageNo, rowLimit, filter, afterLoad) {
         },
         error: function () {
             if (reqSeq !== _poReqSeq) return;
-            ajaxLoading(1);
             $('#poPagination').html('<div class="alert alert-danger m-2">Failed to load purchase orders.</div>').removeClass('r2k-pag-hidden');
         },
     });

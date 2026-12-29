@@ -1,5 +1,7 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
+
+
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -11,7 +13,7 @@
     overflow: hidden;
 }
 
-/* ── LEFT BRAND PANEL ──────────────────────────────────────── */
+/* â”€â”€ LEFT BRAND PANEL â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .lr-brand {
     position: relative; width: 55%;
     display: flex; align-items: center; justify-content: center;
@@ -98,7 +100,7 @@
 .lr-illus-text h4 { font-size:22px; font-weight:700; color:#f1f5f9; margin-bottom:8px; }
 .lr-illus-text p  { font-size:14px; color:#64748b; line-height:1.65; max-width:320px; }
 
-/* ── RIGHT FORM PANEL ──────────────────────────────────────── */
+/* â”€â”€ RIGHT FORM PANEL â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .lr-form-panel {
     width:45%; display:flex; align-items:center; justify-content:center;
     padding:40px 32px; background:#060e20;
@@ -231,8 +233,8 @@
     .lr-form-panel { padding:32px 20px; }
     .lr-form-head h3 { font-size:22px; }
 }
-</style>
 
+</style>
 <div class="lr-root">
 
     <!-- LEFT BRAND PANEL -->
@@ -330,7 +332,7 @@
 
             <button type="submit" class="lr-btn" id="saveBtn" disabled>
                 <span>
-                    <i class="ph ph-shield-check" style="font-size:18px"></i>
+                    <i class="ph ph-shield-check r2k-text-lg"></i>
                     Update Password
                 </span>
             </button>

@@ -93,7 +93,7 @@ $shortCode  = htmlspecialchars($shortCode ?? '', ENT_QUOTES);
 
         <!-- Alert -->
         <div class="ob-alert" id="obAlert">
-            <i class="ph ph-warning-circle" style="font-size:1.1rem;flex-shrink:0;margin-top:1px;"></i>
+            <i class="ph ph-warning-circle r2k-text-lg" style="flex-shrink:0;margin-top:1px"></i>
             <span id="obAlertText"></span>
         </div>
 

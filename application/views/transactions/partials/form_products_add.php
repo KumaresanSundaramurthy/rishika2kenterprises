@@ -46,7 +46,7 @@ $_showCompliment = !empty($transShowCompliment);
             <input class="form-check-input" type="checkbox" id="chkReverseOrder">
             <label class="form-check-label small" for="chkReverseOrder" style="cursor:pointer;"><?php echo 'Reverse Order'; ?></label>
         </div>
-        <button type="button" class="btn btn-sm btn-outline-danger d-none" id="btnClearCart" style="font-size:var(--r2k-text-75);">
+        <button type="button" class="btn btn-sm btn-outline-danger d-none r2k-text-75" id="btnClearCart">
             <i class="ph ph-trash me-1"></i>Clear All
         </button>
     </div>
@@ -159,7 +159,7 @@ $_showCompliment = !empty($transShowCompliment);
                     ?>
                     <tr data-id="<?php echo $prePid; ?>" data-sr-locked="<?php echo $preSrLocked; ?>">
                         <td class="drag-handle" style="width:20px;padding:4px 2px;vertical-align:middle;text-align:center;cursor:grab;" title="Drag to reorder">
-                            <i class="ph ph-dots-six-vertical" style="font-size:1.1rem;color:#c0c7cf;"></i>
+                            <i class="ph ph-dots-six-vertical r2k-text-lg" style="color:#c0c7cf"></i>
                         </td>
                         <td>
                             <div class="d-flex align-items-center justify-content-between">
@@ -176,7 +176,7 @@ $_showCompliment = !empty($transShowCompliment);
                                        data-bs-toggle="tooltip" data-bs-placement="top"
                                        title="<?php echo $preCompLocked ? 'Compliment locked (from invoice)' : 'Compliment'; ?>"
                                        style="font-size:1rem;color:#adb5bd;cursor:default;"></i>
-                                    <?php if ($preCompLocked): ?><i class="ph ph-lock-simple" style="font-size:var(--r2k-text-70);color:#adb5bd;"></i><?php endif; ?>
+                                    <?php if ($preCompLocked): ?><i class="ph ph-lock-simple r2k-text-70" style="color:#adb5bd"></i><?php endif; ?>
                                 </label>
                                 <?php endif; ?>
                             </div>
@@ -347,20 +347,20 @@ $_showCompliment = !empty($transShowCompliment);
                 <div class="d-flex align-items-center gap-2">
                     <span class="d-flex align-items-center justify-content-center rounded-2"
                           style="width:28px;height:28px;background:#ede9fe;">
-                        <i class="ph ph-paperclip" style="color:#6366f1;font-size:1rem;"></i>
+                        <i class="ph ph-paperclip r2k-text-md" style="color:#6366f1"></i>
                     </span>
-                    <span style="font-weight:600;font-size:.875rem;color:#374151;">Attach Files</span>
+                    <span class="r2k-text-88" style="font-weight:600;color:#374151">Attach Files</span>
                     <span id="transAttachBadge" class="badge rounded-pill d-none"
                           style="background:#ede9fe;color:#6366f1;font-size:var(--r2k-text-70);font-weight:600;"></span>
                 </div>
                 <!-- id="transAttachHint" is updated by _attachResetState on DOM ready -->
-                <span id="transAttachHint" style="font-size:var(--r2k-text-sm);color:#9ca3af;"></span>
+                <span class="r2k-text-sm" id="transAttachHint" style="color:#9ca3af"></span>
             </div>
             <div class="card-body px-3 pt-0 pb-3">
                 <div id="transAttachZone" class="prod-attach-zone" onclick="_attachZoneTrigger('Transaction', event)">
                     <div id="transAttachEmpty" class="prod-attach-empty">
-                        <i class="ph ph-upload-simple" id="transAttachIcon" style="font-size:1.4rem;color:#9ca3af;display:block;margin-bottom:3px;"></i>
-                        <div id="transAttachLabel" style="font-size:var(--r2k-text-78);font-weight:600;color:#6b7280;">Drag &amp; drop files here</div>
+                        <i class="ph ph-upload-simple r2k-text-kpi-val" id="transAttachIcon" style="color:#9ca3af;display:block;margin-bottom:3px"></i>
+                        <div class="r2k-text-78" id="transAttachLabel" style="font-weight:600;color:#6b7280">Drag &amp; drop files here</div>
                     </div>
                 </div>
                 <div id="transAttachList" class="prod-attach-list mt-2" style="display:none;"></div>
@@ -379,31 +379,31 @@ $_showCompliment = !empty($transShowCompliment);
 
                     <!-- Header strip -->
                     <div class="d-flex align-items-center gap-2 px-3 py-2" style="background:#0284c7;">
-                        <i class="ph ph-receipt" style="color:#fff;font-size:1rem;"></i>
-                        <span style="font-size:var(--r2k-text-78);font-weight:700;color:#fff;letter-spacing:.4px;text-transform:uppercase;">Tax Breakdown</span>
+                        <i class="ph ph-receipt r2k-text-md" style="color:#fff"></i>
+                        <span class="r2k-text-78" style="font-weight:700;color:#fff;letter-spacing:.4px;text-transform:uppercase">Tax Breakdown</span>
                     </div>
 
                     <!-- Items Tax metrics -->
                     <div style="background:#f0f9ff;padding:10px 12px 8px;">
-                        <div style="font-size:var(--r2k-text-65);font-weight:700;color:#0369a1;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;">
+                        <div class="r2k-text-65" style="font-weight:700;color:#0369a1;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">
                             Items Tax · <span class="taxBreakUpItemsCnt">0</span> items
                         </div>
                         <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;">
                             <div class="taxBreakUpItemsCgst" style="background:#fff;border-radius:6px;padding:6px 8px;border:1px solid #e0f2fe;">
-                                <div style="font-size:.6rem;color:#64748b;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px;">CGST</div>
-                                <div style="font-weight:600;font-size:var(--r2k-text-82);color:#0284c7;"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span class="taxBreakUpItemsCgstVal">0</span></div>
+                                <div class="r2k-text-65" style="color:#64748b;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px">CGST</div>
+                                <div class="r2k-text-82" style="font-weight:600;color:#0284c7"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span class="taxBreakUpItemsCgstVal">0</span></div>
                             </div>
                             <div class="taxBreakUpItemsSgst" style="background:#fff;border-radius:6px;padding:6px 8px;border:1px solid #e0f2fe;">
-                                <div style="font-size:.6rem;color:#64748b;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px;">SGST</div>
-                                <div style="font-weight:600;font-size:var(--r2k-text-82);color:#0284c7;"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span class="taxBreakUpItemsSgstVal">0</span></div>
+                                <div class="r2k-text-65" style="color:#64748b;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px">SGST</div>
+                                <div class="r2k-text-82" style="font-weight:600;color:#0284c7"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span class="taxBreakUpItemsSgstVal">0</span></div>
                             </div>
                             <div class="taxBreakUpItemsIgst d-none" style="background:#fff;border-radius:6px;padding:6px 8px;border:1px solid #e0f2fe;">
-                                <div style="font-size:.6rem;color:#64748b;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px;">IGST</div>
-                                <div style="font-weight:600;font-size:var(--r2k-text-82);color:#0284c7;"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span class="taxBreakUpItemsIgstVal">0</span></div>
+                                <div class="r2k-text-65" style="color:#64748b;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px">IGST</div>
+                                <div class="r2k-text-82" style="font-weight:600;color:#0284c7"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span class="taxBreakUpItemsIgstVal">0</span></div>
                             </div>
                             <div style="background:#fff;border-radius:6px;padding:6px 8px;border:1px solid #e0f2fe;">
-                                <div style="font-size:.6rem;color:#64748b;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px;">Total Tax</div>
-                                <div style="font-weight:700;font-size:var(--r2k-text-82);color:#0369a1;"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span class="taxBreakUpItemsTotAmt">0</span></div>
+                                <div class="r2k-text-65" style="color:#64748b;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px">Total Tax</div>
+                                <div class="r2k-text-82" style="font-weight:700;color:#0369a1"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span class="taxBreakUpItemsTotAmt">0</span></div>
                             </div>
                         </div>
                     </div>
@@ -411,23 +411,23 @@ $_showCompliment = !empty($transShowCompliment);
                     <?php if ($_chargesBd): ?>
                     <!-- Charges Tax -->
                     <div class="d-none" id="chargeBreakUpTaxDetails" style="background:#f0f9ff;padding:8px 12px;border-top:1px solid #bae6fd;">
-                        <div style="font-size:var(--r2k-text-65);font-weight:700;color:#0369a1;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;">Charges Tax</div>
+                        <div class="r2k-text-65" style="font-weight:700;color:#0369a1;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Charges Tax</div>
                         <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;">
                             <div class="taxBreakUpChargesCgst" style="background:#fff;border-radius:6px;padding:6px 8px;border:1px solid #e0f2fe;">
-                                <div style="font-size:.6rem;color:#64748b;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px;">CGST</div>
-                                <div style="font-weight:600;font-size:var(--r2k-text-82);color:#0284c7;"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span class="taxBreakUpChargesCgstVal">0</span></div>
+                                <div class="r2k-text-65" style="color:#64748b;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px">CGST</div>
+                                <div class="r2k-text-82" style="font-weight:600;color:#0284c7"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span class="taxBreakUpChargesCgstVal">0</span></div>
                             </div>
                             <div class="taxBreakUpChargesSgst" style="background:#fff;border-radius:6px;padding:6px 8px;border:1px solid #e0f2fe;">
-                                <div style="font-size:.6rem;color:#64748b;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px;">SGST</div>
-                                <div style="font-weight:600;font-size:var(--r2k-text-82);color:#0284c7;"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span class="taxBreakUpChargesSgstVal">0</span></div>
+                                <div class="r2k-text-65" style="color:#64748b;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px">SGST</div>
+                                <div class="r2k-text-82" style="font-weight:600;color:#0284c7"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span class="taxBreakUpChargesSgstVal">0</span></div>
                             </div>
                             <div class="taxBreakUpChargesIgst d-none" style="background:#fff;border-radius:6px;padding:6px 8px;border:1px solid #e0f2fe;">
-                                <div style="font-size:.6rem;color:#64748b;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px;">IGST</div>
-                                <div style="font-weight:600;font-size:var(--r2k-text-82);color:#0284c7;"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span class="taxBreakUpChargesIgstVal">0</span></div>
+                                <div class="r2k-text-65" style="color:#64748b;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px">IGST</div>
+                                <div class="r2k-text-82" style="font-weight:600;color:#0284c7"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span class="taxBreakUpChargesIgstVal">0</span></div>
                             </div>
                             <div style="background:#fff;border-radius:6px;padding:6px 8px;border:1px solid #e0f2fe;">
-                                <div style="font-size:.6rem;color:#64748b;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px;">Total</div>
-                                <div style="font-weight:700;font-size:var(--r2k-text-82);color:#0369a1;"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span id="chargeTaxTotal">0</span></div>
+                                <div class="r2k-text-65" style="color:#64748b;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px">Total</div>
+                                <div class="r2k-text-82" style="font-weight:700;color:#0369a1"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span id="chargeTaxTotal">0</span></div>
                             </div>
                         </div>
                     </div>
@@ -435,8 +435,8 @@ $_showCompliment = !empty($transShowCompliment);
 
                     <!-- Grand Tax Total footer -->
                     <div class="d-flex align-items-center justify-content-between px-3 py-2" style="background:#0284c7;">
-                        <span style="font-size:var(--r2k-text-75);font-weight:600;color:#e0f2fe;text-transform:uppercase;letter-spacing:.4px;">Grand Tax Total</span>
-                        <span style="font-size:.92rem;font-weight:800;color:#fff;"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span id="grandChargesTaxTotal">0</span></span>
+                        <span class="r2k-text-75" style="font-weight:600;color:#e0f2fe;text-transform:uppercase;letter-spacing:.4px">Grand Tax Total</span>
+                        <span class="r2k-text-90" style="font-weight:800;color:#fff"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span id="grandChargesTaxTotal">0</span></span>
                     </div>
 
                 </div>
@@ -531,14 +531,14 @@ $_showCompliment = !empty($transShowCompliment);
             <div class="modal-header py-3 pe-3" style="border-bottom:1px solid #e8e5ff;border-left:4px solid #7c3aed;background:linear-gradient(135deg,#faf8ff 0%,#fff 65%);">
                 <div class="d-flex align-items-center gap-3 flex-grow-1">
                     <div style="width:40px;height:40px;border-radius:10px;background:#f0edff;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                        <i class="ph ph-package" style="color:#7c3aed;font-size:1.2rem;"></i>
+                        <i class="ph ph-package r2k-text-lg" style="color:#7c3aed"></i>
                     </div>
                     <div>
                         <div class="d-flex align-items-center gap-2 flex-wrap">
-                            <span style="font-size:.6rem;font-weight:700;letter-spacing:.5px;padding:2px 7px;border-radius:4px;background:#f0edff;color:#7c3aed;border:1px solid #d9d0ff;">COMBO</span>
-                            <span id="comboBOMModalProductName" class="fw-bold" style="font-size:.94rem;color:#2d3748;"></span>
+                            <span class="r2k-text-65" style="font-weight:700;letter-spacing:.5px;padding:2px 7px;border-radius:4px;background:#f0edff;color:#7c3aed;border:1px solid #d9d0ff">COMBO</span>
+                            <span id="comboBOMModalProductName" class="fw-bold r2k-text-90" style="color:#2d3748"></span>
                         </div>
-                        <div style="font-size:var(--r2k-text-sm);color:#94a3b8;margin-top:2px;"><i class="ph ph-note-pencil me-1"></i>Edit component prices · totals update live</div>
+                        <div class="r2k-text-sm" style="color:#94a3b8;margin-top:2px"><i class="ph ph-note-pencil me-1"></i>Edit component prices · totals update live</div>
                     </div>
                 </div>
                 <button type="button" class="btn-close ms-2" data-bs-dismiss="modal"></button>
@@ -550,29 +550,29 @@ $_showCompliment = !empty($transShowCompliment);
                     <table class="table mb-0" id="comboBOMTable">
                         <thead>
                             <tr style="background:#f8f7ff;border-bottom:2px solid #e8e5ff;">
-                                <th class="ps-4 py-3" style="font-size:var(--r2k-text-xs);text-transform:uppercase;letter-spacing:.55px;color:#64748b;font-weight:600;">Component</th>
-                                <th class="text-center py-3" style="width:72px;font-size:var(--r2k-text-xs);text-transform:uppercase;letter-spacing:.55px;color:#64748b;font-weight:600;">Qty</th>
-                                <th class="text-end py-3" style="width:130px;font-size:var(--r2k-text-xs);text-transform:uppercase;letter-spacing:.55px;color:#64748b;font-weight:600;">Unit Price</th>
-                                <th class="py-3" style="width:190px;font-size:var(--r2k-text-xs);text-transform:uppercase;letter-spacing:.55px;color:#64748b;font-weight:600;">Selling Price</th>
-                                <th class="text-end pe-4 py-3" style="width:130px;font-size:var(--r2k-text-xs);letter-spacing:.55px;color:#64748b;font-weight:600;">
+                                <th class="ps-4 py-3 r2k-text-xs" style="text-transform:uppercase;letter-spacing:.55px;color:#64748b;font-weight:600">Component</th>
+                                <th class="text-center py-3 r2k-text-xs" style="width:72px;text-transform:uppercase;letter-spacing:.55px;color:#64748b;font-weight:600">Qty</th>
+                                <th class="text-end py-3 r2k-text-xs" style="width:130px;text-transform:uppercase;letter-spacing:.55px;color:#64748b;font-weight:600">Unit Price</th>
+                                <th class="py-3 r2k-text-xs" style="width:190px;text-transform:uppercase;letter-spacing:.55px;color:#64748b;font-weight:600">Selling Price</th>
+                                <th class="text-end pe-4 py-3 r2k-text-xs" style="width:130px;letter-spacing:.55px;color:#64748b;font-weight:600">
                                     <span style="text-transform:uppercase;">Amount</span><br>
-                                    <span style="font-size:.6rem;color:#94a3b8;font-weight:500;text-transform:none;letter-spacing:.3px;">incl. of tax</span>
+                                    <span class="r2k-text-65" style="color:#94a3b8;font-weight:500;text-transform:none;letter-spacing:.3px">incl. of tax</span>
                                 </th>
                             </tr>
                         </thead>
                         <tbody id="comboBOMRows"></tbody>
                         <tfoot>
                             <tr style="background:#f3f0ff;border-top:2px solid #d9d0ff;">
-                                <td colspan="4" class="ps-4 py-3" style="font-size:var(--r2k-text-88);font-weight:700;color:#7c3aed;">
+                                <td colspan="4" class="ps-4 py-3 r2k-text-88" style="font-weight:700;color:#7c3aed">
                                     <i class="ph ph-calculator me-1" style="vertical-align:middle;"></i>Combo Total
                                 </td>
-                                <td class="text-end pe-4 py-3" style="font-size:1rem;font-weight:700;color:#7c3aed;" id="comboBOMTotal">0.00</td>
+                                <td class="text-end pe-4 py-3 r2k-text-md" style="font-weight:700;color:#7c3aed" id="comboBOMTotal">0.00</td>
                             </tr>
                         </tfoot>
                     </table>
                 </div>
-                <div class="px-4 py-2 d-flex align-items-center gap-2" style="background:#fffbeb;border-top:1px solid #fde68a;font-size:.73rem;color:#92400e;">
-                    <i class="ph ph-lightbulb" style="font-size:0.9375rem;flex-shrink:0;color:#d97706;"></i>
+                <div class="px-4 py-2 d-flex align-items-center gap-2 r2k-text-sm" style="background:#fffbeb;border-top:1px solid #fde68a;color:#92400e">
+                    <i class="ph ph-lightbulb r2k-text-90" style="flex-shrink:0;color:#d97706"></i>
                     Change any component's selling price — the <strong>Combo Total</strong> updates instantly. Click <strong>Apply to Bill</strong> to save changes back to the bill row.
                 </div>
             </div>

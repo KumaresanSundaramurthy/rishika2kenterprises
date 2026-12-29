@@ -496,10 +496,10 @@
             $body.append(
                 '<tr class="' + rowClass + '">' +
                 '<td>' +
-                  '<div class="fw-semibold" style="font-size:var(--r2k-text-82);">' + esc(c.DisplayName || '') + '</div>' +
-                  (isSystem ? '<span class="badge bg-label-secondary mt-1" style="font-size:var(--r2k-text-65);">System</span>' : '') +
+                  '<div class="fw-semibold r2k-text-82">' + esc(c.DisplayName || '') + '</div>' +
+                  (isSystem ? '<span class="badge bg-label-secondary mt-1 r2k-text-65">System</span>' : '') +
                 '</td>' +
-                '<td style="font-size:var(--r2k-text-md);">' + taxLabel + '</td>' +
+                '<td class="r2k-text-md">' + taxLabel + '</td>' +
                 '<td class="text-center">' + defLabel + '</td>' +
                 '<td class="text-center">' + actionHtml + '</td>' +
               '</tr>'

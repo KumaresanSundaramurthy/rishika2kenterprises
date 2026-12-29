@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Payment Receipt — <?php echo htmlspecialchars($data->UniqueNumber ?? '', ENT_QUOTES, 'UTF-8'); ?></title>
+
+
+    <link rel="stylesheet" href="/assets/css/global-scrollbar.css?v=<?php echo file_exists(FCPATH . 'assets/css/global-scrollbar.css') ? filemtime(FCPATH . 'assets/css/global-scrollbar.css') : time(); ?>" />
+
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -32,7 +36,7 @@ body {
     to   { opacity: 1; transform: translateY(0); }
 }
 
-/* ── Org header banner ──────────────────────────────────────── */
+/* â”€â”€ Org header banner â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .rcpt-org-banner {
     background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 60%, #6d28d9 100%);
     padding: 1.75rem 1.75rem 1.5rem;
@@ -87,7 +91,7 @@ body {
     font-weight: 500;
 }
 
-/* ── Success badge ──────────────────────────────────────────── */
+/* â”€â”€ Success badge â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .rcpt-success-badge {
     display: inline-flex;
     align-items: center;
@@ -103,13 +107,13 @@ body {
     margin-top: 0.1rem;
 }
 
-/* ── Card body ──────────────────────────────────────────────── */
+/* â”€â”€ Card body â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .rcpt-body {
     background: #0f1a3a;
     padding: 1.75rem 1.75rem 2rem;
 }
 
-/* ── Amount hero ────────────────────────────────────────────── */
+/* â”€â”€ Amount hero â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .rcpt-amount-hero {
     text-align: center;
     padding: 1.25rem 1rem 1.5rem;
@@ -134,7 +138,7 @@ body {
     font-variant-numeric: tabular-nums;
 }
 
-/* ── Detail rows ────────────────────────────────────────────── */
+/* â”€â”€ Detail rows â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .rcpt-details { display: flex; flex-direction: column; gap: 0; }
 
 .rcpt-row {
@@ -170,7 +174,7 @@ body {
     color: #a5b4fc;
 }
 
-/* ── Action buttons ─────────────────────────────────────────── */
+/* â”€â”€ Action buttons â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .rcpt-actions {
     display: flex;
     flex-direction: column;
@@ -215,7 +219,7 @@ body {
     background: rgba(255,255,255,0.1);
 }
 
-/* ── Footer note ────────────────────────────────────────────── */
+/* â”€â”€ Footer note â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .rcpt-footer {
     margin-top: 1.25rem;
     text-align: center;
@@ -230,9 +234,8 @@ body {
     .rcpt-body { padding: 1.25rem 1.4rem 1.5rem; }
     .rcpt-amount-value { font-size: 2rem; }
 }
-</style>
 
-    <link rel="stylesheet" href="/assets/css/global-scrollbar.css?v=<?php echo file_exists(FCPATH . 'assets/css/global-scrollbar.css') ? filemtime(FCPATH . 'assets/css/global-scrollbar.css') : time(); ?>" />
+</style>
 </head>
 <body>
 

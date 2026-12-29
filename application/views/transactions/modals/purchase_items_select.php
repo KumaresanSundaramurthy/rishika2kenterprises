@@ -13,8 +13,8 @@
                             <i class="ph ph-arrow-counter-clockwise" style="font-size:1.7rem;color:var(--vtm-color);display:block;"></i>
                         </div>
                         <div>
-                            <div style="font-size:.95rem;font-weight:700;color:var(--vtm-color);" id="purchItemsModalTitle">Select Return Items</div>
-                            <div style="font-size:var(--r2k-text-75);color:#6c757d;margin-top:2px;" id="purchItemsModalSubtitle">Choose items to return from this purchase bill</div>
+                            <div class="r2k-text-90" style="font-weight:700;color:var(--vtm-color)" id="purchItemsModalTitle">Select Return Items</div>
+                            <div class="r2k-text-75" style="color:#6c757d;margin-top:2px" id="purchItemsModalSubtitle">Choose items to return from this purchase bill</div>
                         </div>
                     </div>
                     <div class="vtm-banner-right">

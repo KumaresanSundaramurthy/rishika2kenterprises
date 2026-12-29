@@ -67,15 +67,15 @@ $_addrLines = buildDispatchAddressLines($DispatchAddress ?? null);
                             <div class="d-flex align-items-center gap-3" id="transHeaderInfo">
                                 <?php $this->load->view('transactions/partials/form_back_button'); ?>
                                 <div class="trans-doc-icon" style="background:#ede9fe;">
-                                    <i class="ph ph-file" style="color:#7c3aed;font-size:1.1rem;"></i>
+                                    <i class="ph ph-file r2k-text-lg" style="color:#7c3aed"></i>
                                 </div>
                                 <div>
                                     <div class="d-flex align-items-center flex-wrap gap-2">
                                         <?php if (!$isEdit): ?>
-                                            <span class="fw-bold" style="font-size:.92rem;">Create Pro Forma Invoice</span>
+                                            <span class="fw-bold r2k-text-90">Create Pro Forma Invoice</span>
                                             <?php $this->load->view('transactions/partials/form_prefix_add'); ?>
                                         <?php else: ?>
-                                            <span class="fw-bold" style="font-size:.92rem;"><?php echo $isDraftEdit ? '' : 'Edit'; ?> Pro Forma Invoice</span>
+                                            <span class="fw-bold r2k-text-90"><?php echo $isDraftEdit ? '' : 'Edit'; ?> Pro Forma Invoice</span>
                                             <?php if (!$isDraftEdit && !empty($PFData->UniqueNumber)): ?>
                                                 <span class="trans-form-doc-number"><?php echo htmlspecialchars($PFData->UniqueNumber); ?></span>
                                                 <span class="badge bg-label-<?php echo $_pfStatusClr; ?>" style="font-size:var(--r2k-text-70);"><?php echo htmlspecialchars($_pfStatus); ?></span>
@@ -92,14 +92,14 @@ $_addrLines = buildDispatchAddressLines($DispatchAddress ?? null);
                                     <div class="d-flex align-items-center gap-3 mt-1">
                                         <?php if (!empty($PFData->TransDate)): ?>
                                         <div class="d-flex align-items-center gap-1">
-                                            <span style="font-size:var(--r2k-text-70);color:#8592a3;">Date</span>
-                                            <span style="font-size:var(--r2k-text-78);color:#566a7f;"><?php echo htmlspecialchars(format_datedisplay($PFData->TransDate)); ?></span>
+                                            <span class="r2k-text-70" style="color:#8592a3">Date</span>
+                                            <span class="r2k-text-78" style="color:#566a7f"><?php echo htmlspecialchars(format_datedisplay($PFData->TransDate)); ?></span>
                                         </div>
                                         <?php endif; ?>
                                         <?php if (!empty($PFData->PartyName)): ?>
                                         <div class="d-flex align-items-center gap-1">
-                                            <span style="font-size:var(--r2k-text-70);color:#8592a3;">Customer</span>
-                                            <span style="font-size:var(--r2k-text-78);color:#566a7f;"><?php echo htmlspecialchars($PFData->PartyName); ?></span>
+                                            <span class="r2k-text-70" style="color:#8592a3">Customer</span>
+                                            <span class="r2k-text-78" style="color:#566a7f"><?php echo htmlspecialchars($PFData->PartyName); ?></span>
                                         </div>
                                         <?php endif; ?>
                                     </div>
@@ -127,7 +127,7 @@ $_addrLines = buildDispatchAddressLines($DispatchAddress ?? null);
                                     <div class="d-flex align-items-center justify-content-between mb-1">
                                         <label for="customerSearch" class="trans-field-label mb-0">Select Customer <span class="text-danger">*</span></label>
                                         <?php if (!$isEdit): ?>
-                                        <button type="button" id="addTransCustomer" class="trans-add-btn btn btn-outline-primary btn-sm" style="font-size:var(--r2k-text-sm);white-space:nowrap;" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Create Customer'; ?>"><i class="ph ph-plus-circle me-1"></i><?php echo 'Add Customer'; ?></button>
+                                        <button type="button" id="addTransCustomer" class="trans-add-btn btn btn-outline-primary btn-sm r2k-text-sm" style="white-space:nowrap" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php echo 'Create Customer'; ?>"><i class="ph ph-plus-circle me-1"></i><?php echo 'Add Customer'; ?></button>
                                         <?php endif; ?>
                                     </div>
                                     <div class="input-group input-group-sm input-group-merge customer-search-group" id="customerGroup_customerSearch">

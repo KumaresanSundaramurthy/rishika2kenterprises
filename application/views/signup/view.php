@@ -311,8 +311,8 @@
                     <div id="suPlanCards" style="display:none;"></div>
 
                     <!-- Plan error -->
-                    <div id="suPlansError" style="display:none;text-align:center;padding:1.5rem 0;color:#B42318;font-size:0.84rem;">
-                        <i class="ph ph-warning-circle" style="font-size:1.3rem;display:block;margin-bottom:0.4rem;"></i>
+                    <div class="r2k-text-82" id="suPlansError" style="display:none;text-align:center;padding:1.5rem 0;color:#B42318">
+                        <i class="ph ph-warning-circle r2k-text-kpi-ico" style="display:block;margin-bottom:0.4rem"></i>
                         <span id="suPlansErrorText">Could not load plans. Please go back and try again.</span>
                     </div>
 

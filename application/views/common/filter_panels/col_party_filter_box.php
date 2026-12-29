@@ -28,18 +28,7 @@ var _custCacheKey     = '<?php echo addslashes($CustomerCacheKey ?? ''); ?>';
 var _vendorCacheKey   = '<?php echo addslashes($VendorCacheKey   ?? ''); ?>';
 </script>
 
-<style>
-.tpcf-box{padding:0!important;border-radius:12px!important;border:1px solid #c4c6f8!important;box-shadow:0 8px 32px rgba(105,108,255,.18);display:flex;flex-direction:column;overflow:hidden;}
-.tpcf-list{overflow-y:auto;flex:1;}
-.tpcf-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 14px;cursor:pointer;user-select:none;transition:background .12s;border-bottom:1px solid rgba(105,108,255,.06);}
-.tpcf-item:hover{background:rgba(105,108,255,.08);color:#4547c0;}
-.tpcf-item.tpcf-selected{background:rgba(105,108,255,.13);color:#696cff;font-weight:600;}
-.tpcf-name{font-size:.83rem;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.tpcf-area{font-size:var(--r2k-text-70);color:#999;flex-shrink:0;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.tpcf-item.tpcf-selected .tpcf-area{color:#9496ff;}
-.tpcf-empty{padding:24px 16px;text-align:center;font-size:var(--r2k-text-82);color:#999;}
-.tpcf-selected-label{font-size:var(--r2k-text-70);color:#fff;opacity:.85;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;text-align:right;padding-right:8px;}
-</style>
+
 
 <div id="<?php echo $boxId; ?>"
      class="card tpcf-box"
@@ -75,7 +64,7 @@ var _vendorCacheKey   = '<?php echo addslashes($VendorCacheKey   ?? ''); ?>';
         <button type="button" class="btn btn-outline-secondary btn-sm tpcf-clear-btn" style="display:none;">
             <i class="ph ph-x me-1"></i>Clear Filter
         </button>
-        <span class="tpcf-hint text-muted ms-auto" style="font-size:var(--r2k-text-sm);">Scroll to load more</span>
+        <span class="tpcf-hint text-muted ms-auto r2k-text-sm">Scroll to load more</span>
     </div>
 
 </div>

@@ -139,8 +139,8 @@ if (!empty($_JwtData->GenSettings->EnableStorage)) {
                     <div id="prodAttachZone" class="prod-attach-zone" onclick="prodAttachTrigger(event)">
                         <div id="prodAttachEmpty" class="prod-attach-empty">
                             <i class="ph ph-image-square-plus" id="prodAttachIcon" style="font-size:2rem;color:#9ca3af;display:block;margin-bottom:6px;"></i>
-                            <div id="prodAttachLabel" style="font-size:var(--r2k-text-78);font-weight:600;color:#6b7280;">Drag &amp; drop images</div>
-                            <div id="prodAttachHint" style="font-size:var(--r2k-text-70);color:#9ca3af;margin-top:3px;">JPG, GIF or PNG · Max 5 · 5 MB total</div>
+                            <div class="r2k-text-78" id="prodAttachLabel" style="font-weight:600;color:#6b7280">Drag &amp; drop images</div>
+                            <div class="r2k-text-70" id="prodAttachHint" style="color:#9ca3af;margin-top:3px">JPG, GIF or PNG · Max 5 · 5 MB total</div>
                         </div>
                     </div>
                     <!-- Preview list — outside the drop zone so thumbnail clicks don't trigger file input -->
@@ -329,7 +329,7 @@ if (!empty($_JwtData->GenSettings->EnableStorage)) {
                 </div>
                 <div class="mb-3 col-md-4">
                     <label for="IsRentable" class="form-label d-block">Is Rentable
-                        <span class="badge bg-label-warning ms-1" style="font-size:var(--r2k-text-xs);">Rental</span>
+                        <span class="badge bg-label-warning ms-1 r2k-text-xs">Rental</span>
                     </label>
                     <label class="switch switch-warning switch-lg">
                         <input type="checkbox" id="IsRentable" name="IsRentable" class="switch-input">

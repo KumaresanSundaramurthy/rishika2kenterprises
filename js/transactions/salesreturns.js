@@ -34,13 +34,6 @@ function _srPartyInitials(name) {
         : name.slice(0, 2).toUpperCase();
 }
 
-/**
- * @param {*} s
- * @returns {string}
- */
-function _srEsc(s) {
-    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
 
 
 /**
@@ -81,11 +74,11 @@ function _buildSrHtml(rows, offset) {
         var payBadge = '';
         if (!isDraft) {
             if (paidAmt <= 0) {
-                payBadge = '<span class="badge bg-label-warning" style="font-size:var(--r2k-text-xs);">Pending</span>';
+                payBadge = '<span class="badge bg-label-warning r2k-text-xs">Pending</span>';
             } else if (pendingAmt <= 0.01) {
-                payBadge = '<span class="badge bg-label-success" style="font-size:var(--r2k-text-xs);">Paid</span>';
+                payBadge = '<span class="badge bg-label-success r2k-text-xs">Paid</span>';
             } else {
-                payBadge = '<span class="badge bg-label-info" style="font-size:var(--r2k-text-xs);">Partially Paid</span>';
+                payBadge = '<span class="badge bg-label-info r2k-text-xs">Partially Paid</span>';
             }
         }
 
@@ -108,8 +101,8 @@ function _buildSrHtml(rows, offset) {
         var payModes     = payCount > 0 && r.PaymentModes ? r.PaymentModes.split(',') : [];
         var firstMode    = payModes.length ? payModes[0].trim() : '';
         var extraCnt     = Math.max(0, payCount - 1);
-        var payBankName  = _srEsc((r.PayBankName || '').trim());
-        var payAccNum    = _srEsc((r.PayAccountNumber || '').trim());
+        var payBankName  = _esc((r.PayBankName || '').trim());
+        var payAccNum    = _esc((r.PayAccountNumber || '').trim());
         var isCashOnly   = payCount > 0 && !payBankName;
         var hasPayAttach = parseInt(r.PaymentAttachmentCount || 0, 10) > 0;
 
@@ -125,28 +118,28 @@ function _buildSrHtml(rows, offset) {
 
         /* Serial */
         html += '<td class="' + (showSerial ? '' : 'd-none') + ' table-serialno" style="width:44px">' +
-            '<span class="text-muted" style="font-size:var(--r2k-text-78);">' + serial + '</span></td>';
+            '<span class="text-muted r2k-text-78">' + serial + '</span></td>';
 
         /* Return # */
         html += '<td>';
         if (isDraft || !r.UniqueNumber) {
-            html += '<span class="trans-doc-draft"><i class="ph ph-note-pencil me-1" style="font-size:var(--r2k-text-md);"></i>Draft</span>';
-            if (transDateFmt) { html += '<div class="text-muted" style="font-size:var(--r2k-text-sm);">' + _srEsc(transDateFmt) + '</div>'; }
+            html += '<span class="trans-doc-draft"><i class="ph ph-note-pencil me-1 r2k-text-md"></i>Draft</span>';
+            if (transDateFmt) { html += '<div class="text-muted r2k-text-sm">' + _esc(transDateFmt) + '</div>'; }
         } else {
             html += '<a href="javascript:void(0)" class="trans-doc-number viewTransaction"' +
                 ' data-uid="' + parseInt(r.TransUID, 10) + '"' +
                 ' data-module="' + srModUID + '"' +
                 ' data-type="salesreturn"' +
-                ' data-number="' + _srEsc(r.UniqueNumber) + '"' +
-                ' data-date="' + _srEsc(r.TransDate || '') + '"' +
-                ' data-status="' + _srEsc(status) + '">' +
-                _srEsc(r.UniqueNumber) + '</a>';
+                ' data-number="' + _esc(r.UniqueNumber) + '"' +
+                ' data-date="' + _esc(r.TransDate || '') + '"' +
+                ' data-status="' + _esc(status) + '">' +
+                _esc(r.UniqueNumber) + '</a>';
             html += '<div class="d-flex align-items-center gap-2 mt-1">';
-            html += '<div class="text-muted" style="font-size:var(--r2k-text-sm);">' + _srEsc(transDateFmt) + '</div>';
+            html += '<div class="text-muted r2k-text-sm">' + _esc(transDateFmt) + '</div>';
             if (hasAttach) {
                 html += '<button type="button" class="btn btn-link p-0 transAttachBtn"' +
                     ' data-uid="' + parseInt(r.TransUID, 10) + '"' +
-                    ' data-num="' + _srEsc(r.UniqueNumber || '') + '"' +
+                    ' data-num="' + _esc(r.UniqueNumber || '') + '"' +
                     ' data-url="/transactions/getAttachments"' +
                     ' data-module-uid="' + srModUID + '"' +
                     ' title="' + parseInt(r.AttachmentCount, 10) + ' attachment(s)"' +
@@ -155,7 +148,7 @@ function _buildSrHtml(rows, offset) {
             }
             html += '</div>';
             if (createdBy) {
-                html += '<div style="font-size:var(--r2k-text-xs);color:#bbb;">by ' + _srEsc(createdBy) + '</div>';
+                html += '<div class="r2k-text-xs" style="color:#bbb">by ' + _esc(createdBy) + '</div>';
             }
         }
         html += '</td>';
@@ -165,9 +158,9 @@ function _buildSrHtml(rows, offset) {
         if (isDraft && netAmt === 0) {
             html += '<span class="text-muted">—</span>';
         } else {
-            html += '<div class="trans-amount-main">' + _srEsc(cur + ' ' + netAmt.toFixed(dec)) + '</div>';
+            html += '<div class="trans-amount-main">' + _esc(cur + ' ' + netAmt.toFixed(dec)) + '</div>';
             if (showPending) {
-                html += '<div style="font-size:var(--r2k-text-xs);color:#d33;font-weight:500;">Bal ' + _srEsc(cur + ' ' + pendingAmt.toFixed(dec)) + '</div>';
+                html += '<div class="r2k-text-xs" style="color:#d33;font-weight:500">Bal ' + _esc(cur + ' ' + pendingAmt.toFixed(dec)) + '</div>';
             }
         }
         html += '</td>';
@@ -176,7 +169,7 @@ function _buildSrHtml(rows, offset) {
         html += '<td>' + payBadge;
         if (showPending) {
             var daysPending = Math.floor((Date.now() - new Date(r.TransDate).getTime()) / 86400000);
-            html += '<div style="font-size:var(--r2k-text-xs);color:#e67e22;font-weight:600;margin-top:3px;"><i class="ph ph-clock-countdown" style="font-size:var(--r2k-text-sm);"></i> since ' + daysPending + ' day' + (daysPending !== 1 ? 's' : '') + '</div>';
+            html += '<div class="r2k-text-xs" style="color:#e67e22;font-weight:600;margin-top:3px"><i class="ph ph-clock-countdown r2k-text-sm"></i> since ' + daysPending + ' day' + (daysPending !== 1 ? 's' : '') + '</div>';
         }
         html += '</td>';
 
@@ -184,39 +177,39 @@ function _buildSrHtml(rows, offset) {
         html += '<td>';
         if (payCount > 0 && firstMode) {
             html += '<div class="pay-mode-cell' + (payCount > 1 ? ' pay-mode-clickable' : '') + '"' +
-                (payCount > 1 ? ' data-trans-uid="' + parseInt(r.TransUID, 10) + '" data-trans-num="' + _srEsc(r.UniqueNumber || '') + '" style="cursor:pointer;"' : '') + '>';
+                (payCount > 1 ? ' data-trans-uid="' + parseInt(r.TransUID, 10) + '" data-trans-num="' + _esc(r.UniqueNumber || '') + '" style="cursor:pointer;"' : '') + '>';
             html += '<div class="d-flex align-items-center gap-1 flex-wrap">';
-            html += '<span class="badge bg-label-primary" style="font-size:var(--r2k-text-xs);"><i class="ph ph-credit-card me-1"></i>' + _srEsc(firstMode) + '</span>';
+            html += '<span class="badge bg-label-primary r2k-text-xs"><i class="ph ph-credit-card me-1"></i>' + _esc(firstMode) + '</span>';
             if (extraCnt > 0) {
-                html += '<span class="badge bg-label-secondary" style="font-size:var(--r2k-text-xs);">+' + extraCnt + '</span>';
+                html += '<span class="badge bg-label-secondary r2k-text-xs">+' + extraCnt + '</span>';
             }
             if (hasPayAttach) {
                 html += '<button type="button" class="btn btn-link p-0 transPayAttachBtn"' +
                     ' data-uid="' + parseInt(r.TransUID, 10) + '"' +
-                    ' data-num="' + _srEsc(r.UniqueNumber || '') + '"' +
+                    ' data-num="' + _esc(r.UniqueNumber || '') + '"' +
                     ' data-url="' + global_services_url + 'api/salesreturns/getPaymentAttachments"' +
                     ' title="' + parseInt(r.PaymentAttachmentCount, 10) + ' payment attachment(s)"' +
                     ' style="font-size:var(--r2k-text-82);line-height:1;color:#0d6efd;"><i class="ph ph-paperclip"></i></button>';
             }
             html += '</div>';
             if (!isCashOnly && (payBankName || payAccNum)) {
-                html += '<div style="font-size:var(--r2k-text-xs);color:#6c757d;margin-top:3px;line-height:1.4;">';
-                if (payBankName) { html += '<div><i class="ph ph-buildings me-1" style="font-size:var(--r2k-text-70);"></i>' + payBankName + '</div>'; }
-                if (payAccNum)   { html += '<div style="font-family:monospace;letter-spacing:.03em;">' + payAccNum + '</div>'; }
+                html += '<div class="r2k-text-xs" style="color:#6c757d;margin-top:3px;line-height:1.4">';
+                if (payBankName) { html += '<div><i class="ph ph-buildings me-1 r2k-text-70"></i>' + payBankName + '</div>'; }
+                if (payAccNum)   { html += '<div class="font-monospace" style="letter-spacing:.03em">' + payAccNum + '</div>'; }
                 html += '</div>';
             }
             html += '</div>';
         } else {
-            html += '<span class="text-muted" style="font-size:var(--r2k-text-78);">—</span>';
+            html += '<span class="text-muted r2k-text-78">—</span>';
         }
         html += '</td>';
 
         /* Customer */
         html += '<td class="inv-party-td"><div class="d-flex align-items-center gap-2">';
-        html += '<div class="trans-party-avatar" style="background:var(--r2k-avatar-bg);color:var(--r2k-avatar-fg);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:600;flex-shrink:0;">' + _srEsc(initials) + '</div>';
-        html += '<div><div class="trans-party-name">' + _srEsc(partyName) + '</div>';
-        if (area)   { html += '<div style="font-size:var(--r2k-text-70);color:#888;margin-top:1px;"><i class="ph ph-map-pin" style="font-size:var(--r2k-text-sm);"></i> ' + _srEsc(area) + '</div>'; }
-        if (mobile) { html += '<div class="trans-party-mobile" style="font-size:var(--r2k-text-sm);color:#666;margin-top:1px;">' + (cc ? _srEsc(cc) + ' ' : '') + _srEsc(mobile) + '</div>'; }
+        html += '<div class="trans-party-avatar r2k-text-75" style="background:var(--r2k-avatar-bg);color:var(--r2k-avatar-fg);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0">' + _esc(initials) + '</div>';
+        html += '<div><div class="trans-party-name">' + _esc(partyName) + '</div>';
+        if (area)   { html += '<div class="r2k-text-70" style="color:#888;margin-top:1px"><i class="ph ph-map-pin r2k-text-sm"></i> ' + _esc(area) + '</div>'; }
+        if (mobile) { html += '<div class="trans-party-mobile r2k-text-sm" style="color:#666;margin-top:1px">' + (cc ? _esc(cc) + ' ' : '') + _esc(mobile) + '</div>'; }
         html += '</div></div>';
         if (mobile || email) {
             html += '<div class="inv-contact-icons">';
@@ -228,9 +221,9 @@ function _buildSrHtml(rows, offset) {
                 html += '<button class="comm-send-single sms d-none"' +
                     ' data-commtype="SMS" data-recipienttype="Customer"' +
                     ' data-uid="' + parseInt(r.PartyUID, 10) + '"' +
-                    ' data-name="' + _srEsc(partyName) + '"' +
-                    ' data-mobile="' + _srEsc(mobile) + '"' +
-                    ' data-email="' + _srEsc(email) + '"' +
+                    ' data-name="' + _esc(partyName) + '"' +
+                    ' data-mobile="' + _esc(mobile) + '"' +
+                    ' data-email="' + _esc(email) + '"' +
                     ' data-module-uid="' + srModUID + '"' +
                     ' data-bs-toggle="tooltip" data-bs-trigger="hover" title="Send SMS">' +
                     '<i class="ph ph-chat-dots"></i></button>';
@@ -240,9 +233,9 @@ function _buildSrHtml(rows, offset) {
                     ' data-commtype="Email" data-recipienttype="Customer"' +
                     ' data-uid="' + parseInt(r.PartyUID, 10) + '"' +
                     ' data-trans-uid="' + parseInt(r.TransUID, 10) + '"' +
-                    ' data-name="' + _srEsc(partyName) + '"' +
-                    ' data-mobile="' + _srEsc(mobile) + '"' +
-                    ' data-email="' + _srEsc(email) + '"' +
+                    ' data-name="' + _esc(partyName) + '"' +
+                    ' data-mobile="' + _esc(mobile) + '"' +
+                    ' data-email="' + _esc(email) + '"' +
                     ' data-module-uid="' + srModUID + '"' +
                     ' data-bs-toggle="tooltip" data-bs-trigger="hover" title="Send Email">' +
                     '<i class="ph ph-envelope"></i></button>';
@@ -252,9 +245,9 @@ function _buildSrHtml(rows, offset) {
         html += '</td>';
 
         /* Last Updated */
-        html += '<td><div class="r2k-col-date">' + _srEsc(upd.formatted) + '</div>';
-        if (upd.ago) { html += '<div class="r2k-col-date-ago">' + _srEsc(upd.ago) + '</div>'; }
-        html += '<div class="text-muted r2k-col-date-by">by ' + _srEsc(updatedBy) + '</div></td>';
+        html += '<td><div class="r2k-col-date">' + _esc(upd.formatted) + '</div>';
+        if (upd.ago) { html += '<div class="r2k-col-date-ago">' + _esc(upd.ago) + '</div>'; }
+        html += '<div class="text-muted r2k-col-date-by">by ' + _esc(updatedBy) + '</div></td>';
 
         /* Actions */
         html += '<td style="width:110px"><div class="d-flex align-items-center justify-content-center gap-1">';
@@ -262,14 +255,14 @@ function _buildSrHtml(rows, offset) {
         if (showPending) {
             html += '<button type="button" class="btn inv-pay-quick-btn srReceivePayment"' +
                 ' data-uid="' + parseInt(r.TransUID, 10) + '"' +
-                ' data-num="' + _srEsc(r.UniqueNumber || '') + '"' +
-                ' data-date="' + _srEsc(transDateFmt) + '"' +
-                ' data-party="' + _srEsc(partyName) + '"' +
+                ' data-num="' + _esc(r.UniqueNumber || '') + '"' +
+                ' data-date="' + _esc(transDateFmt) + '"' +
+                ' data-party="' + _esc(partyName) + '"' +
                 ' data-total="' + netAmt + '"' +
                 ' data-paid="' + paidAmt + '"' +
                 ' data-pending="' + pendingAmt + '"' +
-                ' title="Refund Payment — ' + _srEsc(cur + ' ' + pendingAmt.toFixed(dec)) + ' pending">' +
-                _srEsc(cur) + '</button>';
+                ' title="Refund Payment — ' + _esc(cur + ' ' + pendingAmt.toFixed(dec)) + ' pending">' +
+                _esc(cur) + '</button>';
         }
 
         if (!isTerminal) {
@@ -294,17 +287,17 @@ function _buildSrHtml(rows, offset) {
             if (ddHasItems) { html += '<li><hr class="dropdown-divider my-1"></li>'; }
             html += '<li><button class="dropdown-item srReceivePayment"' +
                 ' data-uid="' + parseInt(r.TransUID, 10) + '"' +
-                ' data-num="' + _srEsc(r.UniqueNumber || '') + '"' +
-                ' data-date="' + _srEsc(transDateFmt) + '"' +
-                ' data-party="' + _srEsc(partyName) + '"' +
+                ' data-num="' + _esc(r.UniqueNumber || '') + '"' +
+                ' data-date="' + _esc(transDateFmt) + '"' +
+                ' data-party="' + _esc(partyName) + '"' +
                 ' data-total="' + netAmt + '"' +
                 ' data-paid="' + paidAmt + '"' +
                 ' data-pending="' + pendingAmt + '">' +
                 '<i class="ph ph-arrows-left-right me-2 text-success"></i>Refund Payment</button></li>';
             html += '<li><button class="dropdown-item srApplyCredit"' +
                 ' data-uid="' + parseInt(r.TransUID, 10) + '"' +
-                ' data-num="' + _srEsc(r.UniqueNumber || '') + '"' +
-                ' data-party="' + _srEsc(partyName) + '"' +
+                ' data-num="' + _esc(r.UniqueNumber || '') + '"' +
+                ' data-party="' + _esc(partyName) + '"' +
                 ' data-partyuid="' + parseInt(r.PartyUID, 10) + '"' +
                 ' data-balance="' + pendingAmt + '">' +
                 '<i class="ph ph-credit-card me-2 text-primary"></i>Apply Credit to Invoice</button></li>';
@@ -316,14 +309,14 @@ function _buildSrHtml(rows, offset) {
             if (mobile) {
                 html += '<li><a class="dropdown-item inv-wa-link" href="javascript:void(0)" data-wa-url="https://wa.me/' + waNum + '" style="color:#25d366;"><i class="ph ph-whatsapp-logo me-2"></i>Share via WhatsApp</a></li>';
                 html += '<li class="d-none"><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="Customer"' +
-                    ' data-uid="' + parseInt(r.PartyUID, 10) + '" data-name="' + _srEsc(partyName) + '"' +
-                    ' data-mobile="' + _srEsc(mobile) + '" data-email="' + _srEsc(email) + '"' +
+                    ' data-uid="' + parseInt(r.PartyUID, 10) + '" data-name="' + _esc(partyName) + '"' +
+                    ' data-mobile="' + _esc(mobile) + '" data-email="' + _esc(email) + '"' +
                     ' data-module-uid="' + srModUID + '" style="color:#0097a7;"><i class="ph ph-chat-dots me-2"></i>Send SMS</button></li>';
             }
             if (email) {
                 html += '<li><button class="dropdown-item comm-send-single" data-commtype="Email" data-recipienttype="Customer"' +
                     ' data-uid="' + parseInt(r.PartyUID, 10) + '" data-trans-uid="' + parseInt(r.TransUID, 10) + '"' +
-                    ' data-name="' + _srEsc(partyName) + '" data-mobile="' + _srEsc(mobile) + '" data-email="' + _srEsc(email) + '"' +
+                    ' data-name="' + _esc(partyName) + '" data-mobile="' + _esc(mobile) + '" data-email="' + _esc(email) + '"' +
                     ' data-module-uid="' + srModUID + '" style="color:#1565c0;"><i class="ph ph-envelope me-2"></i>Send Email</button></li>';
             }
             ddHasItems = true;
@@ -334,7 +327,7 @@ function _buildSrHtml(rows, offset) {
             if (!isDraft) {
                 html += '<li><button class="dropdown-item text-warning sr-status-update"' +
                     ' data-uid="' + parseInt(r.TransUID, 10) + '"' +
-                    ' data-num="' + _srEsc(r.UniqueNumber || '') + '"' +
+                    ' data-num="' + _esc(r.UniqueNumber || '') + '"' +
                     ' data-paid="' + paidAmt + '"' +
                     ' data-refund="' + cashRefunded + '"' +
                     ' data-credit-applied="' + creditApplied + '"' +
@@ -343,7 +336,7 @@ function _buildSrHtml(rows, offset) {
             }
             html += '<li><button class="dropdown-item text-danger deleteSalesReturn"' +
                 ' data-uid="' + parseInt(r.TransUID, 10) + '"' +
-                ' data-num="' + _srEsc(r.UniqueNumber || 'Draft') + '">' +
+                ' data-num="' + _esc(r.UniqueNumber || 'Draft') + '">' +
                 '<i class="ph ph-trash me-2"></i>Delete</button></li>';
         }
 
@@ -375,7 +368,6 @@ function getSalesReturnsDetails(pageNo, rowLimit, filter, afterLoad) {
     );
     $('#srPagination').addClass('d-none').empty();
     $('.sr-status-tab .trans-tab-count').text('').addClass('d-none');
-    ajaxLoading(0);
     $.ajax({
         url    : global_services_url + 'api/transactions/getPageDetails/106/' + pageNo,
         method : 'GET',
@@ -385,11 +377,10 @@ function getSalesReturnsDetails(pageNo, rowLimit, filter, afterLoad) {
             branchId : parseInt(JwtData.Org.BranchUID, 10) || 1,
             RowLimit : rowLimit,
             PageNo   : pageNo,
-            Filter   : filter,
+            Filter   : JSON.stringify(filter),
         },
         success: function (resp) {
             if (reqSeq !== _srReqSeq) return;
-            ajaxLoading(1);
             if (resp.Error) {
                 $('#srTbody').html('');
                 $('#srPagination').html('<div class="alert alert-danger m-2"><strong>' + (resp.Message || 'Failed to load sales returns.') + '</strong></div>').removeClass('r2k-pag-hidden');
@@ -423,7 +414,6 @@ function getSalesReturnsDetails(pageNo, rowLimit, filter, afterLoad) {
         },
         error: function () {
             if (reqSeq !== _srReqSeq) return;
-            ajaxLoading(1);
             $('#srPagination').html('<div class="alert alert-danger m-2">Failed to load sales returns.</div>').removeClass('d-none');
         },
     });

@@ -64,9 +64,9 @@ $this->load->view('common/header'); ?>
                                 <div class="card-body p-3 d-flex align-items-center gap-3">
                                     <div class="bva-sum-icon bva-icon-income"><i class="ph ph-trend-up fs-4"></i></div>
                                     <div>
-                                        <div class="text-muted" style="font-size:var(--r2k-text-75);">Budget Income</div>
-                                        <div class="fw-bold text-success" style="font-size:1rem;" id="bvaSumBudgetInc">—</div>
-                                        <div class="text-muted" style="font-size:var(--r2k-text-sm);">Actual: <span id="bvaSumActualInc">—</span></div>
+                                        <div class="text-muted r2k-text-75">Budget Income</div>
+                                        <div class="fw-bold text-success r2k-text-md" id="bvaSumBudgetInc">—</div>
+                                        <div class="text-muted r2k-text-sm">Actual: <span id="bvaSumActualInc">—</span></div>
                                     </div>
                                 </div>
                             </div>
@@ -76,9 +76,9 @@ $this->load->view('common/header'); ?>
                                 <div class="card-body p-3 d-flex align-items-center gap-3">
                                     <div class="bva-sum-icon bva-icon-expense"><i class="ph ph-trend-down fs-4"></i></div>
                                     <div>
-                                        <div class="text-muted" style="font-size:var(--r2k-text-75);">Budget Expense</div>
-                                        <div class="fw-bold text-danger" style="font-size:1rem;" id="bvaSumBudgetExp">—</div>
-                                        <div class="text-muted" style="font-size:var(--r2k-text-sm);">Actual: <span id="bvaSumActualExp">—</span></div>
+                                        <div class="text-muted r2k-text-75">Budget Expense</div>
+                                        <div class="fw-bold text-danger r2k-text-md" id="bvaSumBudgetExp">—</div>
+                                        <div class="text-muted r2k-text-sm">Actual: <span id="bvaSumActualExp">—</span></div>
                                     </div>
                                 </div>
                             </div>
@@ -88,9 +88,9 @@ $this->load->view('common/header'); ?>
                                 <div class="card-body p-3 d-flex align-items-center gap-3">
                                     <div class="bva-sum-icon bva-icon-net" id="bvaSumNetIcon"><i class="ph ph-money fs-4"></i></div>
                                     <div>
-                                        <div class="text-muted" style="font-size:var(--r2k-text-75);">Budget Net Profit</div>
-                                        <div class="fw-bold" style="font-size:1rem;" id="bvaSumBudgetNet">—</div>
-                                        <div class="text-muted" style="font-size:var(--r2k-text-sm);">Actual: <span id="bvaSumActualNet">—</span></div>
+                                        <div class="text-muted r2k-text-75">Budget Net Profit</div>
+                                        <div class="fw-bold r2k-text-md" id="bvaSumBudgetNet">—</div>
+                                        <div class="text-muted r2k-text-sm">Actual: <span id="bvaSumActualNet">—</span></div>
                                     </div>
                                 </div>
                             </div>
@@ -100,9 +100,9 @@ $this->load->view('common/header'); ?>
                                 <div class="card-body p-3 d-flex align-items-center gap-3">
                                     <div class="bva-sum-icon bva-icon-var" id="bvaSumVarIcon"><i class="ph ph-arrows-left-right fs-4"></i></div>
                                     <div>
-                                        <div class="text-muted" style="font-size:var(--r2k-text-75);">Net Variance</div>
-                                        <div class="fw-bold" style="font-size:1rem;" id="bvaSumNetVar">—</div>
-                                        <div class="text-muted" style="font-size:var(--r2k-text-sm);" id="bvaSumVarLabel">vs Budget</div>
+                                        <div class="text-muted r2k-text-75">Net Variance</div>
+                                        <div class="fw-bold r2k-text-md" id="bvaSumNetVar">—</div>
+                                        <div class="text-muted r2k-text-sm" id="bvaSumVarLabel">vs Budget</div>
                                     </div>
                                 </div>
                             </div>
@@ -114,7 +114,7 @@ $this->load->view('common/header'); ?>
                         <div class="card-body p-0" id="bvaReportArea">
                             <div class="d-flex flex-column align-items-center py-5 text-muted" id="bvaEmptyState">
                                 <i class="ph ph-chart-bar fs-1 mb-2" style="color:#ccc;"></i>
-                                <span style="font-size:var(--r2k-text-90);">Select FY and dates, then click Load Report</span>
+                                <span class="r2k-text-90">Select FY and dates, then click Load Report</span>
                             </div>
                         </div>
                     </div>
@@ -180,7 +180,7 @@ $this->load->view('common/header'); ?>
      * @returns {string}
      */
     function _bvaPctBadge(pct, type) {
-        if (pct === null || pct === undefined) return '<span class="text-muted" style="font-size:var(--r2k-text-sm);">—</span>';
+        if (pct === null || pct === undefined) return '<span class="text-muted r2k-text-sm">—</span>';
         var cls;
         if (type === 'income') {
             cls = pct >= 100 ? 'bg-success' : (pct >= 75 ? 'bg-primary' : 'bg-warning');
@@ -214,7 +214,7 @@ $this->load->view('common/header'); ?>
      */
     function _bvaRows(rows, fy, type) {
         if (!rows || !rows.length) {
-            return '<tr><td colspan="6" class="text-center text-muted py-3" style="font-size:var(--r2k-text-82);">No accounts</td></tr>';
+            return '<tr><td colspan="6" class="text-center text-muted py-3 r2k-text-82">No accounts</td></tr>';
         }
         var html = '';
         $.each(rows, function (i, r) {
@@ -232,15 +232,15 @@ $this->load->view('common/header'); ?>
                 : '<span class="' + varCls + ' fw-semibold">' + varSign + _cur + ' ' + Math.abs(varV).toLocaleString('en-IN', { minimumFractionDigits: _dec, maximumFractionDigits: _dec }) + '</span>';
 
             html += '<tr>'
-                + '<td style="font-size:var(--r2k-text-82);">' + _esc(r.LedgerName)
-                + (r.LedgerCode ? '<code style="font-size:var(--r2k-text-70);color:#7c3aed;display:block;">' + _esc(r.LedgerCode) + '</code>' : '')
+                + '<td class="r2k-text-82">' + _esc(r.LedgerName)
+                + (r.LedgerCode ? '<code class="r2k-text-70" style="color:#7c3aed;display:block">' + _esc(r.LedgerCode) + '</code>' : '')
                 + '</td>'
-                + '<td class="text-end bva-budget-cell" style="font-size:var(--r2k-text-82);cursor:pointer;" data-ledger="' + parseInt(r.LedgerUID || 0, 10) + '" data-fy="' + fy + '" data-value="' + bud.toFixed(_dec) + '" title="Click to set budget">'
+                + '<td class="text-end bva-budget-cell r2k-text-82" style="cursor:pointer" data-ledger="' + parseInt(r.LedgerUID || 0, 10) + '" data-fy="' + fy + '" data-value="' + bud.toFixed(_dec) + '" title="Click to set budget">'
                 + (Math.abs(bud) > 0.005 ? _bvaFmt(bud) : '<span class="text-muted">— Set —</span>')
                 + '</td>'
-                + '<td class="text-end fw-semibold ' + (isIncome ? 'text-success' : 'text-danger') + '" style="font-size:var(--r2k-text-82);">' + _bvaFmt(act) + '</td>'
-                + '<td class="text-end" style="font-size:var(--r2k-text-82);">' + varHtml + '</td>'
-                + '<td class="text-center" style="font-size:var(--r2k-text-82);">' + _bvaPctBadge(r.Pct !== undefined ? r.Pct : null, type) + '</td>'
+                + '<td class="text-end fw-semibold ' + (isIncome ? 'text-success' : 'text-danger') + ' r2k-text-82">' + _bvaFmt(act) + '</td>'
+                + '<td class="text-end r2k-text-82">' + varHtml + '</td>'
+                + '<td class="text-center r2k-text-82">' + _bvaPctBadge(r.Pct !== undefined ? r.Pct : null, type) + '</td>'
                 + '<td>' + (r.Pct !== null && r.Pct !== undefined ? _bvaBar(r.Pct, type) : '') + '</td>'
                 + '</tr>';
         });
@@ -277,16 +277,16 @@ $this->load->view('common/header'); ?>
 
         var html = '<div id="bvaReport">'
             + '<div class="text-center mb-3 pl-print-header">'
-            + '<div class="fw-bold" style="font-size:1rem;">' + orgName + '</div>'
-            + '<div class="fw-semibold" style="font-size:.92rem;">Budget vs Actual</div>'
-            + '<div class="text-muted" style="font-size:var(--r2k-text-md);">FY ' + fy + '–' + (fy + 1) + ' &nbsp;·&nbsp; Actuals: ' + _esc(d.DateFrom || '') + ' to ' + _esc(d.DateTo || '') + '</div>'
+            + '<div class="fw-bold r2k-text-md">' + orgName + '</div>'
+            + '<div class="fw-semibold r2k-text-90">Budget vs Actual</div>'
+            + '<div class="text-muted r2k-text-md">FY ' + fy + '–' + (fy + 1) + ' &nbsp;·&nbsp; Actuals: ' + _esc(d.DateFrom || '') + ' to ' + _esc(d.DateTo || '') + '</div>'
             + '</div>';
 
         /* ── INCOME table ── */
         html += '<table class="table table-sm table-bordered align-middle bva-tbl mb-3">'
             + '<thead><tr class="bva-section-head bva-income-head"><th colspan="6">INCOME</th></tr>'
             + '<tr class="bva-col-head"><th>Account</th>'
-            + '<th class="text-end bva-col-budget" style="width:140px;">Budget (FY ' + fy + ')<div class="text-muted fw-normal" style="font-size:var(--r2k-text-65);">Click to edit</div></th>'
+            + '<th class="text-end bva-col-budget" style="width:140px;">Budget (FY ' + fy + ')<div class="text-muted fw-normal r2k-text-65">Click to edit</div></th>'
             + '<th class="text-end" style="width:130px;">Actual</th><th class="text-end" style="width:120px;">Variance</th><th class="text-center" style="width:80px;">%</th><th style="width:100px;"></th></tr></thead>'
             + '<tbody>' + _bvaRows(d.Income || [], fy, 'income') + '</tbody>'
             + '<tfoot><tr class="bva-tfoot bva-income-tfoot">'
@@ -301,7 +301,7 @@ $this->load->view('common/header'); ?>
         html += '<table class="table table-sm table-bordered align-middle bva-tbl mb-3">'
             + '<thead><tr class="bva-section-head bva-expense-head"><th colspan="6">EXPENSES</th></tr>'
             + '<tr class="bva-col-head"><th>Account</th>'
-            + '<th class="text-end bva-col-budget" style="width:140px;">Budget (FY ' + fy + ')<div class="text-muted fw-normal" style="font-size:var(--r2k-text-65);">Click to edit</div></th>'
+            + '<th class="text-end bva-col-budget" style="width:140px;">Budget (FY ' + fy + ')<div class="text-muted fw-normal r2k-text-65">Click to edit</div></th>'
             + '<th class="text-end" style="width:130px;">Actual</th><th class="text-end" style="width:120px;">Variance</th><th class="text-center" style="width:80px;">%</th><th style="width:100px;"></th></tr></thead>'
             + '<tbody>' + _bvaRows(d.Expense || [], fy, 'expense') + '</tbody>'
             + '<tfoot><tr class="bva-tfoot bva-expense-tfoot">'
@@ -315,10 +315,10 @@ $this->load->view('common/header'); ?>
         /* ── NET row ── */
         html += '<table class="table table-sm table-bordered align-middle bva-tbl mb-0"><tbody>'
             + '<tr class="bva-net-row ' + (netIsLoss ? 'bva-net-loss' : 'bva-net-profit') + '">'
-            + '<td class="fw-bold" style="font-size:var(--r2k-text-90);">' + (netIsLoss ? 'NET DEFICIT (Budget: ' + (netBudLoss ? 'Deficit' : 'Profit') + ')' : 'NET SURPLUS (Profit)') + '</td>'
-            + '<td class="text-end fw-bold" style="font-size:var(--r2k-text-88);width:140px;color:' + (netBudLoss ? '#dc2626' : '#16a34a') + ';">' + _bvaFmt(budNet) + '</td>'
-            + '<td class="text-end fw-bold" style="font-size:var(--r2k-text-88);width:130px;color:' + (netIsLoss ? '#dc2626' : '#16a34a') + ';">' + _bvaFmt(actNet) + '</td>'
-            + '<td class="text-end fw-bold ' + (netIsPos ? 'text-success' : 'text-danger') + '" style="font-size:var(--r2k-text-88);width:120px;">'
+            + '<td class="fw-bold r2k-text-90">' + (netIsLoss ? 'NET DEFICIT (Budget: ' + (netBudLoss ? 'Deficit' : 'Profit') + ')' : 'NET SURPLUS (Profit)') + '</td>'
+            + '<td class="text-end fw-bold r2k-text-88" style="width:140px;color:' + (netBudLoss ? '#dc2626' : '#16a34a') + '">' + _bvaFmt(budNet) + '</td>'
+            + '<td class="text-end fw-bold r2k-text-88" style="width:130px;color:' + (netIsLoss ? '#dc2626' : '#16a34a') + '">' + _bvaFmt(actNet) + '</td>'
+            + '<td class="text-end fw-bold ' + (netIsPos ? 'text-success' : 'text-danger') + ' r2k-text-88" style="width:120px">'
             + (Math.abs(netVar) > 0.005 ? (netIsPos ? '+' : '−') + _cur + ' ' + Math.abs(netVar).toLocaleString('en-IN', { minimumFractionDigits: _dec, maximumFractionDigits: _dec }) : '—') + '</td>'
             + '<td colspan="2"></td></tr></tbody></table></div>';
 

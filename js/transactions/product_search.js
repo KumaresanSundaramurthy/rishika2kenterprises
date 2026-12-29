@@ -200,7 +200,7 @@
         $('#prodSearchResults').html(
             '<tr><td colspan="6" class="text-center py-5 text-muted">' +
             '<i class="ph ph-package fs-3 d-block mb-2"></i>' +
-            '<div style="font-size:var(--r2k-text-88);">No products found</div>' +
+            '<div class="r2k-text-88">No products found</div>' +
             '</td></tr>'
         );
     }
@@ -209,18 +209,11 @@
         $('#prodSearchResults').html(
             '<tr><td colspan="6" class="text-center py-5 text-danger">' +
             '<i class="ph ph-warning-circle fs-3 d-block mb-2"></i>' +
-            '<div style="font-size:var(--r2k-text-88);">' + _esc(msg) + '</div>' +
+            '<div class="r2k-text-88">' + _esc(msg) + '</div>' +
             '</td></tr>'
         );
     }
 
-    function _esc(s) {
-        return String(s || '')
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;');
-    }
 
     function _fmt(n) {
         return parseFloat(n || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');

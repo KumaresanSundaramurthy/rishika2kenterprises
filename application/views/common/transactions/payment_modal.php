@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 /*
  * Shared Record Payment Modal
  *
@@ -219,11 +219,11 @@ $rpBtnLabel    = $rpBtnLabel    ?? 'Record Payment';
                             <div id="payAttachZone" class="prod-attach-zone" onclick="_attachZoneTrigger('Payment', event)">
                                 <div id="payAttachEmpty" class="prod-attach-empty">
                                     <i class="ph ph-upload-simple r2k-text-kpi-val" id="payAttachIcon" style="color:#9ca3af;display:block;margin-bottom:3px"></i>
-                                    <div class="r2k-text-78" id="payAttachLabel" style="font-weight:600;color:#6b7280">Drag &amp; drop files here</div>
+                                    <div class="r2k-text-md" id="payAttachLabel" style="font-weight:600;color:#6b7280">Drag &amp; drop files here</div>
                                 </div>
                             </div>
                             <div id="payAttachList" class="prod-attach-list mt-2" style="display:none;"></div>
-                            <div class="r2k-text-70" id="payAttachHint" style="color:#9ca3af;margin-top:4px"></div>
+                            <div class="r2k-text-sm" id="payAttachHint" style="color:#9ca3af;margin-top:4px"></div>
                             <input type="file" id="payAttachInput" multiple style="display:none;">
                         </div>
 

@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $this->load->view('common/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -50,7 +50,7 @@ $this->load->view('common/header'); ?>
                                         <i class="ph ph-buildings fs-4" style="color:#1d4ed8;"></i>
                                     </div>
                                     <div>
-                                        <div class="text-muted r2k-text-75">Total Assets</div>
+                                        <div class="text-muted r2k-text-sm">Total Assets</div>
                                         <div class="fw-bold r2k-text-lg" style="color:#1d4ed8" id="bsSumAssets">—</div>
                                     </div>
                                 </div>
@@ -63,7 +63,7 @@ $this->load->view('common/header'); ?>
                                         <i class="ph ph-receipt fs-4" style="color:#9a3412;"></i>
                                     </div>
                                     <div>
-                                        <div class="text-muted r2k-text-75">Total Liabilities</div>
+                                        <div class="text-muted r2k-text-sm">Total Liabilities</div>
                                         <div class="fw-bold r2k-text-lg" style="color:#9a3412" id="bsSumLiab">—</div>
                                     </div>
                                 </div>
@@ -76,13 +76,13 @@ $this->load->view('common/header'); ?>
                                         <i class="ph ph-money fs-4" id="bsSumNetIco" style="color:#16a34a;"></i>
                                     </div>
                                     <div>
-                                        <div class="text-muted r2k-text-75" id="bsSumNetLabel">Net Profit</div>
+                                        <div class="text-muted r2k-text-sm" id="bsSumNetLabel">Net Profit</div>
                                         <div class="fw-bold r2k-text-lg" id="bsSumNet">—</div>
                                         <div class="d-none" id="bsBalancedBadge">
-                                            <span class="badge bg-success r2k-text-65">Balanced âœ“</span>
+                                            <span class="badge bg-success r2k-text-xs">Balanced âœ“</span>
                                         </div>
                                         <div class="d-none" id="bsUnbalancedBadge">
-                                            <span class="badge bg-danger r2k-text-65">Unbalanced âœ—</span>
+                                            <span class="badge bg-danger r2k-text-xs">Unbalanced âœ—</span>
                                         </div>
                                     </div>
                                 </div>
@@ -145,7 +145,7 @@ $this->load->view('common/header'); ?>
      * @returns {string}
      */
     function _bsFmt(n) {
-        if (Math.abs(n) < 0.005) return '<span class="text-muted r2k-text-78">—</span>';
+        if (Math.abs(n) < 0.005) return '<span class="text-muted r2k-text-md">—</span>';
         return _cur + ' ' + Math.abs(n).toLocaleString('en-IN', { minimumFractionDigits: _dec, maximumFractionDigits: _dec });
     }
 
@@ -161,7 +161,7 @@ $this->load->view('common/header'); ?>
         var groupColor = side === 'asset' ? '#1d4ed8' : '#9a3412';
         $.each(grps, function (k, grp) {
             if (!grp.items || !grp.items.length) return;
-            html += '<tr class="bs-group-head"><td class="r2k-text-78" colspan="3" style="padding:5px 12px;font-weight:600;background:' + groupBg + ';color:' + groupColor + '">'
+            html += '<tr class="bs-group-head"><td class="r2k-text-md" colspan="3" style="padding:5px 12px;font-weight:600;background:' + groupBg + ';color:' + groupColor + '">'
                 + _esc(grp.label) + '</td></tr>';
             $.each(grp.items, function (i, r) {
                 var cb     = parseFloat(r.ClosingBalance || 0);
@@ -171,18 +171,18 @@ $this->load->view('common/header'); ?>
                 var muted  = Math.abs(cb) < 0.005;
                 html += '<tr' + (muted ? ' class="text-muted"' : '') + '>'
                     + '<td style="width:16px;padding-left:20px;border-left:3px solid ' + borderCol + ';"></td>'
-                    + '<td class="r2k-text-82">' + _esc(r.LedgerName);
+                    + '<td class="r2k-text-md">' + _esc(r.LedgerName);
                 if (side === 'asset' && !isDr && Math.abs(cb) > 0.005) {
-                    html += '<span class="badge bg-label-danger ms-1 r2k-text-65" title="Credit balance — unusual for asset">Cr</span>';
+                    html += '<span class="badge bg-label-danger ms-1 r2k-text-xs" title="Credit balance — unusual for asset">Cr</span>';
                 }
                 if (side === 'liab' && !isCr && Math.abs(cb) > 0.005) {
-                    html += '<span class="badge bg-label-info ms-1 r2k-text-65" title="Debit balance — unusual for liability">Dr</span>';
+                    html += '<span class="badge bg-label-info ms-1 r2k-text-xs" title="Debit balance — unusual for liability">Dr</span>';
                 }
-                html += '</td><td class="text-end fw-semibold" style="font-size:var(--r2k-text-82);white-space:nowrap;width:130px;'
+                html += '</td><td class="text-end fw-semibold" style="font-size:var(--r2k-text-md);white-space:nowrap;width:130px;'
                     + (side === 'asset' && !isDr && Math.abs(cb) > 0.005 ? 'color:#dc2626;' : '') + '">'
                     + _bsFmt(cb) + '</td></tr>';
             });
-            html += '<tr class="bs-group-subtotal"><td class="r2k-text-78" colspan="2" style="font-weight:600;padding-left:20px">Subtotal — ' + _esc(grp.label) + '</td>'
+            html += '<tr class="bs-group-subtotal"><td class="r2k-text-md" colspan="2" style="font-weight:600;padding-left:20px">Subtotal — ' + _esc(grp.label) + '</td>'
                 + '<td class="text-end fw-bold r2k-text-md" style="white-space:nowrap;' + (grp.total < 0 ? 'color:#dc2626;' : 'color:' + groupColor + ';') + '">'
                 + _bsFmt(grp.total) + '</td></tr>';
         });
@@ -228,12 +228,12 @@ $this->load->view('common/header'); ?>
         /* Net profit row */
         html += '<tr style="background:#f0fdf4;">'
             + '<td style="width:16px;border-left:3px solid #86efac;"></td>'
-            + '<td class="r2k-text-82" style="font-weight:600;color:' + (isLoss ? '#dc2626' : '#16a34a') + '">'
+            + '<td class="r2k-text-md" style="font-weight:600;color:' + (isLoss ? '#dc2626' : '#16a34a') + '">'
             + (isLoss ? 'Net Loss for Period' : 'Net Profit for Period')
-            + '<div class="text-muted fw-normal r2k-text-70">' + _esc(d.PnlFrom || '') + ' to ' + _esc(d.AsOfDate || '') + '</div>'
+            + '<div class="text-muted fw-normal r2k-text-sm">' + _esc(d.PnlFrom || '') + ' to ' + _esc(d.AsOfDate || '') + '</div>'
             + '</td>'
-            + '<td class="text-end fw-bold r2k-text-82" style="white-space:nowrap;color:' + (isLoss ? '#dc2626' : '#16a34a') + '">'
-            + _bsFmt(netProfit) + (isLoss ? '<div class="r2k-text-70">(Loss)</div>' : '')
+            + '<td class="text-end fw-bold r2k-text-md" style="white-space:nowrap;color:' + (isLoss ? '#dc2626' : '#16a34a') + '">'
+            + _bsFmt(netProfit) + (isLoss ? '<div class="r2k-text-sm">(Loss)</div>' : '')
             + '</td></tr>';
 
         html += '</tbody><tfoot><tr style="background:#7c2d12;color:#fff;font-weight:700;">'

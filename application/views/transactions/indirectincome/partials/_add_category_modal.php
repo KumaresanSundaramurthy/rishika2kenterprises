@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <!-- Add / Edit Category Modal (shared by income form and category manager) -->
 <div class="modal fade" id="addIncomeCategoryModal" tabindex="-1" aria-hidden="true"
@@ -25,7 +25,7 @@
                 <input type="hidden" id="incCatModalUID" value="0">
                 <input type="text" class="form-control" id="newIncomeCategoryName"
                        placeholder="Category name" maxlength="100" autocomplete="off">
-                <div id="incCatSaveError" class="text-danger mt-1 r2k-text-78" style="display:none"></div>
+                <div id="incCatSaveError" class="text-danger mt-1 r2k-text-md" style="display:none"></div>
             </div>
         </div>
     </div>

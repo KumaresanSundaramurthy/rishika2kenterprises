@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <div class="d-flex mt-2 mt-md-0">
     <a href="javascript: void(0);" class="btn PageRefresh p-2 me-0" data-toggle="tooltip" data-bs-placement="top" title="Refresh Page"><i class="ph ph-arrows-clockwise fs-4"></i></a>
@@ -29,7 +29,7 @@
                 <a class="dropdown-item" href="javascript: void(0);">
                     <i class="ph ph-export me-1"></i> Export
                 </a>
-                <ul class="dropdown-menu shadow r2k-text-82" style="min-width:260px">
+                <ul class="dropdown-menu shadow r2k-text-md" style="min-width:260px">
                     <li>
                         <a class="dropdown-item" href="javascript: void(0);" id="btnExportPrint">
                             <i class="ph ph-printer me-2 text-secondary"></i>Print<small class="text-muted ms-1">(Preview before printing)</small>

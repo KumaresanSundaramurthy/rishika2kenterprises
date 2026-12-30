@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $this->load->view('common/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -21,7 +21,7 @@ $this->load->view('common/header'); ?>
                                         </div>
                                         <div>
                                             <div class="fw-semibold r2k-text-md" id="plStatusTitle">Loading...</div>
-                                            <div class="text-muted r2k-text-82" id="plStatusDesc"></div>
+                                            <div class="text-muted r2k-text-md" id="plStatusDesc"></div>
                                         </div>
                                     </div>
                                     <div class="mt-3 pt-3 border-top d-flex align-items-center justify-content-between d-none r2k-text-md" id="plLockMeta">
@@ -42,14 +42,14 @@ $this->load->view('common/header'); ?>
                                     </h6>
                                 </div>
                                 <div class="card-body p-4">
-                                    <p class="text-muted mb-3 r2k-text-82">
+                                    <p class="text-muted mb-3 r2k-text-md">
                                         Select the last date of the period you want to lock.
                                         All journal entries dated on or before this date will be blocked from new postings.
                                     </p>
 
                                     <div class="d-flex gap-2 align-items-end">
                                         <div class="flex-grow-1">
-                                            <label class="form-label fw-semibold r2k-text-82">Lock All Periods Up To</label>
+                                            <label class="form-label fw-semibold r2k-text-md">Lock All Periods Up To</label>
                                             <input type="text" id="plLockDate" class="form-control" readonly placeholder="Select date">
                                         </div>
                                         <button type="button" class="btn btn-warning" id="plSaveBtn">
@@ -57,7 +57,7 @@ $this->load->view('common/header'); ?>
                                         </button>
                                     </div>
 
-                                    <div class="mt-3 p-3 rounded r2k-text-78" style="background:#fef9ee;border:1px solid #fde68a" id="plWarningBox">
+                                    <div class="mt-3 p-3 rounded r2k-text-md" style="background:#fef9ee;border:1px solid #fde68a" id="plWarningBox">
                                         <i class="ph ph-info me-1 text-warning"></i>
                                         <strong>Important:</strong> Once a period is locked, no journal can be posted or reversed
                                         within that period — including invoices, payments, expenses, and manual entries.
@@ -67,7 +67,7 @@ $this->load->view('common/header'); ?>
                             </div>
 
                             <!-- ── Lock History Note ───────────────────────── -->
-                            <div class="d-none mt-3 text-center text-muted r2k-text-75" id="plLockHistoryNote"></div>
+                            <div class="d-none mt-3 text-center text-muted r2k-text-sm" id="plLockHistoryNote"></div>
 
                         </div>
                     </div>

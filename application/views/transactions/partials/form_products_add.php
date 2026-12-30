@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 // Shared product section (search bar, bill table, notes/terms, summary) for all transaction forms.
 // Required (from controller pageData): $JwtData
 // Optional variables (pass via load->view second arg):
@@ -46,7 +46,7 @@ $_showCompliment = !empty($transShowCompliment);
             <input class="form-check-input" type="checkbox" id="chkReverseOrder">
             <label class="form-check-label small" for="chkReverseOrder" style="cursor:pointer;"><?php echo 'Reverse Order'; ?></label>
         </div>
-        <button type="button" class="btn btn-sm btn-outline-danger d-none r2k-text-75" id="btnClearCart">
+        <button type="button" class="btn btn-sm btn-outline-danger d-none r2k-text-sm" id="btnClearCart">
             <i class="ph ph-trash me-1"></i>Clear All
         </button>
     </div>
@@ -176,7 +176,7 @@ $_showCompliment = !empty($transShowCompliment);
                                        data-bs-toggle="tooltip" data-bs-placement="top"
                                        title="<?php echo $preCompLocked ? 'Compliment locked (from invoice)' : 'Compliment'; ?>"
                                        style="font-size:1rem;color:#adb5bd;cursor:default;"></i>
-                                    <?php if ($preCompLocked): ?><i class="ph ph-lock-simple r2k-text-70" style="color:#adb5bd"></i><?php endif; ?>
+                                    <?php if ($preCompLocked): ?><i class="ph ph-lock-simple r2k-text-sm" style="color:#adb5bd"></i><?php endif; ?>
                                 </label>
                                 <?php endif; ?>
                             </div>
@@ -351,7 +351,7 @@ $_showCompliment = !empty($transShowCompliment);
                     </span>
                     <span class="r2k-text-88" style="font-weight:600;color:#374151">Attach Files</span>
                     <span id="transAttachBadge" class="badge rounded-pill d-none"
-                          style="background:#ede9fe;color:#6366f1;font-size:var(--r2k-text-70);font-weight:600;"></span>
+                          style="background:#ede9fe;color:#6366f1;font-size:var(--r2k-text-sm);font-weight:600;"></span>
                 </div>
                 <!-- id="transAttachHint" is updated by _attachResetState on DOM ready -->
                 <span class="r2k-text-sm" id="transAttachHint" style="color:#9ca3af"></span>
@@ -360,7 +360,7 @@ $_showCompliment = !empty($transShowCompliment);
                 <div id="transAttachZone" class="prod-attach-zone" onclick="_attachZoneTrigger('Transaction', event)">
                     <div id="transAttachEmpty" class="prod-attach-empty">
                         <i class="ph ph-upload-simple r2k-text-kpi-val" id="transAttachIcon" style="color:#9ca3af;display:block;margin-bottom:3px"></i>
-                        <div class="r2k-text-78" id="transAttachLabel" style="font-weight:600;color:#6b7280">Drag &amp; drop files here</div>
+                        <div class="r2k-text-md" id="transAttachLabel" style="font-weight:600;color:#6b7280">Drag &amp; drop files here</div>
                     </div>
                 </div>
                 <div id="transAttachList" class="prod-attach-list mt-2" style="display:none;"></div>
@@ -380,30 +380,30 @@ $_showCompliment = !empty($transShowCompliment);
                     <!-- Header strip -->
                     <div class="d-flex align-items-center gap-2 px-3 py-2" style="background:#0284c7;">
                         <i class="ph ph-receipt r2k-text-md" style="color:#fff"></i>
-                        <span class="r2k-text-78" style="font-weight:700;color:#fff;letter-spacing:.4px;text-transform:uppercase">Tax Breakdown</span>
+                        <span class="r2k-text-md" style="font-weight:700;color:#fff;letter-spacing:.4px;text-transform:uppercase">Tax Breakdown</span>
                     </div>
 
                     <!-- Items Tax metrics -->
                     <div style="background:#f0f9ff;padding:10px 12px 8px;">
-                        <div class="r2k-text-65" style="font-weight:700;color:#0369a1;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">
+                        <div class="r2k-text-xs" style="font-weight:700;color:#0369a1;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">
                             Items Tax · <span class="taxBreakUpItemsCnt">0</span> items
                         </div>
                         <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;">
                             <div class="taxBreakUpItemsCgst" style="background:#fff;border-radius:6px;padding:6px 8px;border:1px solid #e0f2fe;">
-                                <div class="r2k-text-65" style="color:#64748b;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px">CGST</div>
-                                <div class="r2k-text-82" style="font-weight:600;color:#0284c7"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span class="taxBreakUpItemsCgstVal">0</span></div>
+                                <div class="r2k-text-xs" style="color:#64748b;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px">CGST</div>
+                                <div class="r2k-text-md" style="font-weight:600;color:#0284c7"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span class="taxBreakUpItemsCgstVal">0</span></div>
                             </div>
                             <div class="taxBreakUpItemsSgst" style="background:#fff;border-radius:6px;padding:6px 8px;border:1px solid #e0f2fe;">
-                                <div class="r2k-text-65" style="color:#64748b;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px">SGST</div>
-                                <div class="r2k-text-82" style="font-weight:600;color:#0284c7"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span class="taxBreakUpItemsSgstVal">0</span></div>
+                                <div class="r2k-text-xs" style="color:#64748b;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px">SGST</div>
+                                <div class="r2k-text-md" style="font-weight:600;color:#0284c7"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span class="taxBreakUpItemsSgstVal">0</span></div>
                             </div>
                             <div class="taxBreakUpItemsIgst d-none" style="background:#fff;border-radius:6px;padding:6px 8px;border:1px solid #e0f2fe;">
-                                <div class="r2k-text-65" style="color:#64748b;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px">IGST</div>
-                                <div class="r2k-text-82" style="font-weight:600;color:#0284c7"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span class="taxBreakUpItemsIgstVal">0</span></div>
+                                <div class="r2k-text-xs" style="color:#64748b;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px">IGST</div>
+                                <div class="r2k-text-md" style="font-weight:600;color:#0284c7"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span class="taxBreakUpItemsIgstVal">0</span></div>
                             </div>
                             <div style="background:#fff;border-radius:6px;padding:6px 8px;border:1px solid #e0f2fe;">
-                                <div class="r2k-text-65" style="color:#64748b;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px">Total Tax</div>
-                                <div class="r2k-text-82" style="font-weight:700;color:#0369a1"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span class="taxBreakUpItemsTotAmt">0</span></div>
+                                <div class="r2k-text-xs" style="color:#64748b;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px">Total Tax</div>
+                                <div class="r2k-text-md" style="font-weight:700;color:#0369a1"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span class="taxBreakUpItemsTotAmt">0</span></div>
                             </div>
                         </div>
                     </div>
@@ -411,23 +411,23 @@ $_showCompliment = !empty($transShowCompliment);
                     <?php if ($_chargesBd): ?>
                     <!-- Charges Tax -->
                     <div class="d-none" id="chargeBreakUpTaxDetails" style="background:#f0f9ff;padding:8px 12px;border-top:1px solid #bae6fd;">
-                        <div class="r2k-text-65" style="font-weight:700;color:#0369a1;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Charges Tax</div>
+                        <div class="r2k-text-xs" style="font-weight:700;color:#0369a1;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Charges Tax</div>
                         <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;">
                             <div class="taxBreakUpChargesCgst" style="background:#fff;border-radius:6px;padding:6px 8px;border:1px solid #e0f2fe;">
-                                <div class="r2k-text-65" style="color:#64748b;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px">CGST</div>
-                                <div class="r2k-text-82" style="font-weight:600;color:#0284c7"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span class="taxBreakUpChargesCgstVal">0</span></div>
+                                <div class="r2k-text-xs" style="color:#64748b;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px">CGST</div>
+                                <div class="r2k-text-md" style="font-weight:600;color:#0284c7"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span class="taxBreakUpChargesCgstVal">0</span></div>
                             </div>
                             <div class="taxBreakUpChargesSgst" style="background:#fff;border-radius:6px;padding:6px 8px;border:1px solid #e0f2fe;">
-                                <div class="r2k-text-65" style="color:#64748b;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px">SGST</div>
-                                <div class="r2k-text-82" style="font-weight:600;color:#0284c7"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span class="taxBreakUpChargesSgstVal">0</span></div>
+                                <div class="r2k-text-xs" style="color:#64748b;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px">SGST</div>
+                                <div class="r2k-text-md" style="font-weight:600;color:#0284c7"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span class="taxBreakUpChargesSgstVal">0</span></div>
                             </div>
                             <div class="taxBreakUpChargesIgst d-none" style="background:#fff;border-radius:6px;padding:6px 8px;border:1px solid #e0f2fe;">
-                                <div class="r2k-text-65" style="color:#64748b;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px">IGST</div>
-                                <div class="r2k-text-82" style="font-weight:600;color:#0284c7"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span class="taxBreakUpChargesIgstVal">0</span></div>
+                                <div class="r2k-text-xs" style="color:#64748b;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px">IGST</div>
+                                <div class="r2k-text-md" style="font-weight:600;color:#0284c7"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span class="taxBreakUpChargesIgstVal">0</span></div>
                             </div>
                             <div style="background:#fff;border-radius:6px;padding:6px 8px;border:1px solid #e0f2fe;">
-                                <div class="r2k-text-65" style="color:#64748b;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px">Total</div>
-                                <div class="r2k-text-82" style="font-weight:700;color:#0369a1"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span id="chargeTaxTotal">0</span></div>
+                                <div class="r2k-text-xs" style="color:#64748b;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px">Total</div>
+                                <div class="r2k-text-md" style="font-weight:700;color:#0369a1"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span id="chargeTaxTotal">0</span></div>
                             </div>
                         </div>
                     </div>
@@ -435,7 +435,7 @@ $_showCompliment = !empty($transShowCompliment);
 
                     <!-- Grand Tax Total footer -->
                     <div class="d-flex align-items-center justify-content-between px-3 py-2" style="background:#0284c7;">
-                        <span class="r2k-text-75" style="font-weight:600;color:#e0f2fe;text-transform:uppercase;letter-spacing:.4px">Grand Tax Total</span>
+                        <span class="r2k-text-sm" style="font-weight:600;color:#e0f2fe;text-transform:uppercase;letter-spacing:.4px">Grand Tax Total</span>
                         <span class="r2k-text-90" style="font-weight:800;color:#fff"><?php echo $JwtData->GenSettings->CurrenySymbol; ?> <span id="grandChargesTaxTotal">0</span></span>
                     </div>
 
@@ -535,7 +535,7 @@ $_showCompliment = !empty($transShowCompliment);
                     </div>
                     <div>
                         <div class="d-flex align-items-center gap-2 flex-wrap">
-                            <span class="r2k-text-65" style="font-weight:700;letter-spacing:.5px;padding:2px 7px;border-radius:4px;background:#f0edff;color:#7c3aed;border:1px solid #d9d0ff">COMBO</span>
+                            <span class="r2k-text-xs" style="font-weight:700;letter-spacing:.5px;padding:2px 7px;border-radius:4px;background:#f0edff;color:#7c3aed;border:1px solid #d9d0ff">COMBO</span>
                             <span id="comboBOMModalProductName" class="fw-bold r2k-text-90" style="color:#2d3748"></span>
                         </div>
                         <div class="r2k-text-sm" style="color:#94a3b8;margin-top:2px"><i class="ph ph-note-pencil me-1"></i>Edit component prices · totals update live</div>
@@ -556,7 +556,7 @@ $_showCompliment = !empty($transShowCompliment);
                                 <th class="py-3 r2k-text-xs" style="width:190px;text-transform:uppercase;letter-spacing:.55px;color:#64748b;font-weight:600">Selling Price</th>
                                 <th class="text-end pe-4 py-3 r2k-text-xs" style="width:130px;letter-spacing:.55px;color:#64748b;font-weight:600">
                                     <span style="text-transform:uppercase;">Amount</span><br>
-                                    <span class="r2k-text-65" style="color:#94a3b8;font-weight:500;text-transform:none;letter-spacing:.3px">incl. of tax</span>
+                                    <span class="r2k-text-xs" style="color:#94a3b8;font-weight:500;text-transform:none;letter-spacing:.3px">incl. of tax</span>
                                 </th>
                             </tr>
                         </thead>

@@ -1,4 +1,4 @@
-// ── Purchase Returns list — module-specific JS ────────────────────────────────
+﻿// ── Purchase Returns list — module-specific JS ────────────────────────────────
 
 var _prSelectAllMode = false;
 var _prTotalRecords  = 0;
@@ -152,7 +152,7 @@ function _buildPrHtml(rows, offset) {
 
         /* Serial */
         html += '<td class="' + (showSerial ? '' : 'd-none') + ' table-serialno" style="width:44px">' +
-            '<span class="text-muted r2k-text-78">' + serial + '</span></td>';
+            '<span class="text-muted r2k-text-md">' + serial + '</span></td>';
 
         /* Return Number */
         html += '<td>';
@@ -177,12 +177,12 @@ function _buildPrHtml(rows, offset) {
                     ' data-url="/transactions/getAttachments"' +
                     ' data-module-uid="' + prModUID + '"' +
                     ' title="'           + parseInt(r.AttachmentCount, 10) + ' attachment(s)"' +
-                    ' style="font-size:var(--r2k-text-82);line-height:1;color:#6f42c1;">' +
+                    ' style="font-size:var(--r2k-text-md);line-height:1;color:#6f42c1;">' +
                     '<i class="ph ph-paperclip"></i></button>';
             }
             html += '</div>';
             if (createdBy) {
-                html += '<div class="r2k-text-xs" style="color:#bbb">by ' + _esc(createdBy) + '</div>';
+                html += '<div class="r2k-text-xs trans-by-label">by ' + _esc(createdBy) + '</div>';
             }
         }
         html += '</td>';
@@ -194,7 +194,7 @@ function _buildPrHtml(rows, offset) {
         } else {
             html += '<div class="trans-amount-main">' + _esc(cur + ' ' + netAmt.toFixed(dec)) + '</div>';
             if (showPending) {
-                html += '<div class="r2k-text-xs" style="color:#d33;font-weight:500">Bal ' + _esc(cur + ' ' + pendingAmt.toFixed(dec)) + '</div>';
+                html += '<div class="r2k-text-xs trans-bal-due">Bal ' + _esc(cur + ' ' + pendingAmt.toFixed(dec)) + '</div>';
             }
         }
         html += '</td>';
@@ -207,10 +207,10 @@ function _buildPrHtml(rows, offset) {
 
         /* Vendor */
         html += '<td><div class="d-flex align-items-center gap-2">';
-        html += '<div class="trans-party-avatar r2k-text-75" style="background:var(--r2k-avatar-bg);color:var(--r2k-avatar-fg);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0">' + _esc(initials) + '</div>';
+        html += '<div class="trans-party-avatar rounded-circle bg-label-secondary r2k-text-sm">' + _esc(initials) + '</div>';
         html += '<div><div class="trans-party-name">' + _esc(partyName) + '</div>';
-        if (area) { html += '<div class="r2k-text-70" style="color:#888;margin-top:1px"><i class="ph ph-map-pin r2k-text-sm"></i> ' + _esc(area) + '</div>'; }
-        if (mobile) { html += '<div class="trans-party-mobile r2k-text-sm" style="color:#666;margin-top:1px">' + (cc ? _esc(cc) + ' ' : '') + _esc(mobile) + '</div>'; }
+        if (area) { html += '<div class="trans-party-loc r2k-text-sm"><i class="ph ph-map-pin r2k-text-sm"></i> ' + _esc(area) + '</div>'; }
+        if (mobile) { html += '<div class="trans-party-mobile r2k-text-sm">' + (cc ? _esc(cc) + ' ' : '') + _esc(mobile) + '</div>'; }
         html += '</div></div></td>';
 
         /* Date */

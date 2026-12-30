@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') OR exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') OR exit('No direct script access allowed'); ?>
 <?php $this->load->view('common/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -99,7 +99,7 @@
                                 </span>
                             </div>
                             <div id="ppPagination" class="d-flex align-items-center gap-3">
-                                <span class="text-muted r2k-text-78">Total: <strong id="ppTotalCount">0</strong></span>
+                                <span class="text-muted r2k-text-md">Total: <strong id="ppTotalCount">0</strong></span>
                             </div>
                         </div>
 
@@ -126,7 +126,7 @@
                     </div>
                     <div class="flex-grow-1">
                         <div class="fw-bold text-dark r2k-text-md" id="pdUniqueNumber">—</div>
-                        <div class="text-muted r2k-text-78" id="pdDateLabel">—</div>
+                        <div class="text-muted r2k-text-md" id="pdDateLabel">—</div>
                     </div>
                     <div class="text-end">
                         <div class="fw-bold r2k-text-lg" style="color:#f57c00" id="pdAmount">—</div>
@@ -138,42 +138,42 @@
                 <div style="background:#f8f9fa;border-radius:8px;padding:12px 14px;margin-bottom:12px;">
                     <div class="row g-2">
                         <div class="col-6">
-                            <div class="text-muted r2k-text-70" style="text-transform:uppercase;letter-spacing:.05em;font-weight:600">Vendor</div>
+                            <div class="text-muted r2k-text-sm" style="text-transform:uppercase;letter-spacing:.05em;font-weight:600">Vendor</div>
                             <div class="fw-semibold r2k-text-85" id="pdParty">—</div>
                             <div class="text-muted r2k-text-sm" id="pdPartyMobile"></div>
                         </div>
                         <div class="col-6">
-                            <div class="text-muted r2k-text-70" style="text-transform:uppercase;letter-spacing:.05em;font-weight:600">Linked Bill</div>
+                            <div class="text-muted r2k-text-sm" style="text-transform:uppercase;letter-spacing:.05em;font-weight:600">Linked Bill</div>
                             <div class="fw-semibold text-primary r2k-text-85" id="pdTransNumber">—</div>
                         </div>
                     </div>
                 </div>
                 <div id="pdBankSection" style="display:none;background:#f8f9fa;border-radius:8px;padding:12px 14px;margin-bottom:12px;">
-                    <div class="text-muted mb-2 r2k-text-70" style="text-transform:uppercase;letter-spacing:.05em;font-weight:600">
+                    <div class="text-muted mb-2 r2k-text-sm" style="text-transform:uppercase;letter-spacing:.05em;font-weight:600">
                         <i class="ph ph-bank me-1"></i>Bank Details
                     </div>
                     <div class="row g-2">
                         <div class="col-7">
-                            <div class="text-muted r2k-text-70">Bank / Account Name</div>
-                            <div class="fw-semibold r2k-text-82" id="pdBankName">—</div>
+                            <div class="text-muted r2k-text-sm">Bank / Account Name</div>
+                            <div class="fw-semibold r2k-text-md" id="pdBankName">—</div>
                         </div>
                         <div class="col-5">
-                            <div class="text-muted r2k-text-70">Account Number</div>
-                            <div class="fw-semibold r2k-text-82 font-monospace" id="pdAccountNumber">—</div>
+                            <div class="text-muted r2k-text-sm">Account Number</div>
+                            <div class="fw-semibold r2k-text-md font-monospace" id="pdAccountNumber">—</div>
                         </div>
                     </div>
                 </div>
                 <div class="row g-3">
                     <div class="col-6">
-                        <div class="text-muted r2k-text-70" style="text-transform:uppercase;letter-spacing:.05em;font-weight:600">Reference No</div>
+                        <div class="text-muted r2k-text-sm" style="text-transform:uppercase;letter-spacing:.05em;font-weight:600">Reference No</div>
                         <div class="r2k-text-85" id="pdReference">—</div>
                     </div>
                     <div class="col-6">
-                        <div class="text-muted r2k-text-70" style="text-transform:uppercase;letter-spacing:.05em;font-weight:600">Recorded By</div>
+                        <div class="text-muted r2k-text-sm" style="text-transform:uppercase;letter-spacing:.05em;font-weight:600">Recorded By</div>
                         <div class="r2k-text-85" id="pdCreatedBy">—</div>
                     </div>
                     <div class="col-12" id="pdNotesWrap" style="display:none;">
-                        <div class="text-muted r2k-text-70" style="text-transform:uppercase;letter-spacing:.05em;font-weight:600">Notes</div>
+                        <div class="text-muted r2k-text-sm" style="text-transform:uppercase;letter-spacing:.05em;font-weight:600">Notes</div>
                         <div class="r2k-text-85" style="color:#444" id="pdNotes"></div>
                     </div>
                 </div>
@@ -233,7 +233,7 @@ function _buildPpRows(rows) {
             (r.PaymentTypeName || '—') + '</span>';
         var bankLine = '';
         if (r.BankName && !r.IsCash) {
-            bankLine = '<div class="text-muted r2k-text-70" style="margin-top:2px">' +
+            bankLine = '<div class="text-muted r2k-text-sm" style="margin-top:2px">' +
                 r.BankName + (r.AccountNumber ? ' · ' + r.AccountNumber : '') + '</div>';
         }
 

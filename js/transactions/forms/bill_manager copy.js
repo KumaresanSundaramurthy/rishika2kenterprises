@@ -1,4 +1,4 @@
-// Keyed by product row id; updated each time a valid (≥ purchase price) selling price is blurred
+﻿// Keyed by product row id; updated each time a valid (≥ purchase price) selling price is blurred
 var _lastValidSellingPrices  = {};
 var _lastValidUnitPrices     = {};
 // Selling price at the moment the compliment checkbox was ticked, keyed by row id
@@ -2984,11 +2984,11 @@ function searchCustomers(key) {
             var nameHtml   = d.name + (d.mobile ? ' <span class="r2k-text-85" style="color:#6c757d;font-weight:400">(' + d.mobile + ')</span>' : '');
             var balHtml    = _custBalanceHtml(d.balance, d.balanceType);
             var line2Parts = [];
-            if (d.area)    line2Parts.push('<span class="r2k-text-78" style="color:#8a8d93;font-style:italic">'         + d.area                  + '</span>');
-            if (d.company) line2Parts.push('<span class="r2k-text-78" style="color:#696cff;font-style:italic">(' + d.company + ')</span>');
+            if (d.area)    line2Parts.push('<span class="r2k-text-md" style="color:#8a8d93;font-style:italic">'         + d.area                  + '</span>');
+            if (d.company) line2Parts.push('<span class="r2k-text-md" style="color:#696cff;font-style:italic">(' + d.company + ')</span>');
             var line2Html  = line2Parts.length
                 ? line2Parts.join(' ')
-                : '<span class="r2k-text-78">&nbsp;</span>';
+                : '<span class="r2k-text-md">&nbsp;</span>';
             return $(
                 '<div style="display:flex;align-items:flex-start;gap:6px;">' +
                     '<div style="flex:1;min-width:0;">' +
@@ -3650,7 +3650,7 @@ function searchProductInfo() {
                         <div class="text-start">
                             <div class="d-flex align-items-center gap-2">
                                 <span class="fw-semibold" style="color:#696cff;">${data.text}</span>
-                                <span class="r2k-text-65" style="font-weight:700;letter-spacing:.4px;padding:1px 6px;border-radius:4px;background:#f0edff;color:#7c3aed;border:1px solid #d9d0ff">COMBO</span>
+                                <span class="r2k-text-xs" style="font-weight:700;letter-spacing:.4px;padding:1px 6px;border-radius:4px;background:#f0edff;color:#7c3aed;border:1px solid #d9d0ff">COMBO</span>
                             </div>
                             <div class="transtext-small mt-1" style="color:#7c3aed;">
                                 <i class="ph ph-package me-1"></i>${count} item${count !== 1 ? 's' : ''} bundled in this combo
@@ -4945,7 +4945,7 @@ function updateDescriptionInTable(itemId, newDescription) {
 function showBelowPurchaseToast(purchasePrice, enteredPrice, currency) {
     var dec = (genSettings && genSettings.DecimalPoints) ? genSettings.DecimalPoints : 2;
     var msg = '<strong>Price below purchase cost</strong>'
-        + '<br><span class="r2k-text-78" style="font-weight:400;opacity:.9">'
+        + '<br><span class="r2k-text-md" style="font-weight:400;opacity:.9">'
         + 'Purchase: <strong>' + currency + '&nbsp;' + smartDecimal(purchasePrice, dec) + '</strong>'
         + '&nbsp;&nbsp;·&nbsp;&nbsp;'
         + 'You entered: <strong>' + currency + '&nbsp;' + smartDecimal(enteredPrice, dec) + '</strong>'
@@ -4990,8 +4990,8 @@ function _renderBOMModal(item) {
         total += amt;
         var rowBg   = i % 2 === 0 ? '' : 'background:#fdfcff;';
         var taxBadge = taxPct > 0
-            ? '<div class="r2k-text-65" style="color:#7c3aed;margin-top:3px;padding-left:2px">' + taxPct + '% GST incl.</div>'
-            : '<div class="r2k-text-65" style="color:#94a3b8;margin-top:3px;padding-left:2px">Tax exempt</div>';
+            ? '<div class="r2k-text-xs" style="color:#7c3aed;margin-top:3px;padding-left:2px">' + taxPct + '% GST incl.</div>'
+            : '<div class="r2k-text-xs" style="color:#94a3b8;margin-top:3px;padding-left:2px">Tax exempt</div>';
         return '<tr style="' + rowBg + 'border-bottom:1px solid #f1eeff;">' +
             '<td class="ps-4 align-middle py-3 r2k-text-85" style="color:#374151;font-weight:500">' + _esc(c.itemName) + '</td>' +
             '<td class="text-center align-middle py-3 r2k-text-85" style="color:#64748b;font-weight:600">' + smartDecimal(qty) + '</td>' +

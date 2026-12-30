@@ -1,4 +1,4 @@
-// ── Select-all (Pattern 3) state ─────────────────────────────────────────
+﻿// ── Select-all (Pattern 3) state ─────────────────────────────────────────
 var _vendSelectAllMode = false;
 var _vendTotalRecords  = 0;
 var _vendPageCount     = 0;
@@ -365,8 +365,8 @@ function generateVendorsHtml(data, serialStart) {
         if (list.MobileNumber) {
             var fullMobile = (list.CountryCode ? list.CountryCode + ' ' : '') + list.MobileNumber;
             var waNum = ((list.CountryCode || '') + list.MobileNumber).replace(/[^0-9]/g, '');
-            mobileHtml = '<div class="d-flex align-items-center gap-1"><span class="copy-mobile cursor-pointer r2k-text-82" data-mobile="' + _escHtmlAttr(list.MobileNumber) + '" data-bs-toggle="tooltip" data-bs-placement="top" title="Click to copy mobile number">' + _esc(fullMobile) + '</span></div>'
-                       + '<a href="https://wa.me/' + _escHtmlAttr(waNum) + '?text=Hi" target="_blank" class="text-success r2k-text-75"><i class="ph ph-whatsapp-logo me-1"></i>WhatsApp</a>';
+            mobileHtml = '<div class="d-flex align-items-center gap-1"><span class="copy-mobile cursor-pointer r2k-text-md" data-mobile="' + _escHtmlAttr(list.MobileNumber) + '" data-bs-toggle="tooltip" data-bs-placement="top" title="Click to copy mobile number">' + _esc(fullMobile) + '</span></div>'
+                       + '<a href="https://wa.me/' + _escHtmlAttr(waNum) + '?text=Hi" target="_blank" class="text-success r2k-text-sm"><i class="ph ph-whatsapp-logo me-1"></i>WhatsApp</a>';
         } else {
             mobileHtml = '<span class="text-muted">—</span>';
         }
@@ -382,8 +382,8 @@ function generateVendorsHtml(data, serialStart) {
         }
 
         var gstinHtml = '';
-        if (list.GSTIN)       { gstinHtml += '<div class="vend-gstin-value r2k-text-82 font-monospace">' + _esc(list.GSTIN) + '</div>'; }
-        if (list.CompanyName) { gstinHtml += '<div class="vend-gstin-company-repeat text-muted r2k-text-75">' + _esc(list.CompanyName) + '</div>'; }
+        if (list.GSTIN)       { gstinHtml += '<div class="vend-gstin-value r2k-text-md font-monospace">' + _esc(list.GSTIN) + '</div>'; }
+        if (list.CompanyName) { gstinHtml += '<div class="vend-gstin-company-repeat text-muted r2k-text-sm">' + _esc(list.CompanyName) + '</div>'; }
         if (!gstinHtml)       { gstinHtml  = '<span class="text-muted">—</span>'; }
 
         /* Credit = To Pay (danger), Debit = To Collect (success) */
@@ -392,7 +392,7 @@ function generateVendorsHtml(data, serialStart) {
         var balClass = bal === 0 ? 'text-muted' : (balType === 'Credit' ? 'text-danger' : 'text-success');
         var balLabel = bal === 0 ? '' : (balType === 'Credit' ? 'To Pay' : 'To Collect');
         var balHtml  = '<div class="fw-semibold ' + balClass + '">' + sym + ' ' + (typeof smartDecimal === 'function' ? smartDecimal(bal) : bal) + '</div>'
-                     + '<div class="r2k-text-sm" style="color:#aaa">' + balLabel + '</div>';
+                     + '<div class="r2k-text-sm cust-bal-label">' + balLabel + '</div>';
 
         var dtObj    = r2kFormatDateTime(list.UpdatedOn);
         var dateHtml = '<div class="r2k-col-date">' + dtObj.formatted + '</div>'
@@ -412,18 +412,18 @@ function generateVendorsHtml(data, serialStart) {
 
         html += '<tr>'
             + '<td><div class="form-check mb-0"><input class="form-check-input table-chkbox vendorsCheck" type="checkbox" value="' + uid + '"></div></td>'
-            + '<td class="' + (showSerial ? '' : 'd-none') + ' table-serialno"><span class="text-muted r2k-text-78">' + sno + '</span></td>'
+            + '<td class="' + (showSerial ? '' : 'd-none') + ' table-serialno"><span class="text-muted r2k-text-md">' + sno + '</span></td>'
             + '<td class="vend-name-cell"><div class="d-flex align-items-center gap-2">'
             +   '<div class="avatar avatar-sm me-1">' + avatarHtml + '</div>'
             +   '<div class="vend-name-content">'
             +     '<a href="javascript:void(0);" class="vend-profile-link r2k-profile-link fw-semibold text-body text-decoration-none" data-uid="' + uid + '" title="View Profile">' + name + '</a>'
             +     (list.CompanyName ? '<div class="vend-company-sub">' + _esc(list.CompanyName) + '</div>' : '')
             +     (mobileContactHtml ? '<div class="vend-mobile-contact-row">' + mobileContactHtml + '</div>' : '')
-            +     '<div class="mt-1"><div class="dropdown d-inline-block vend-status-dropdown"><span class="badge ' + badgeClass + ' cursor-pointer r2k-text-xs" data-bs-toggle="dropdown">' + badgeText + ' <i class="ph ph-caret-down r2k-text-65"></i></span>'
+            +     '<div class="mt-1"><div class="dropdown d-inline-block vend-status-dropdown"><span class="badge ' + badgeClass + ' cursor-pointer r2k-text-xs" data-bs-toggle="dropdown">' + badgeText + ' <i class="ph ph-caret-down r2k-text-xs"></i></span>'
             +     '<ul class="dropdown-menu r2k-action-menu"><li><button class="dropdown-item vend-status-toggle" data-uid="' + uid + '" data-newstatus="' + toggleSt + '">' + toggleIcon + '</button></li></ul></div></div>'
             +   '</div>'
             + '</div></td>'
-            + '<td>' + (list.Area ? '<span class="r2k-text-82">' + _esc(list.Area) + '</span>' : '<span class="text-muted">—</span>') + '</td>'
+            + '<td>' + (list.Area ? '<span class="r2k-text-md">' + _esc(list.Area) + '</span>' : '<span class="text-muted">—</span>') + '</td>'
             + '<td>' + mobileHtml + '</td>'
             + '<td class="vend-gstin-cell' + (list.GSTIN ? '' : ' vend-gstin-no-value') + '">' + gstinHtml + '</td>'
             + '<td>' + balHtml + '</td>'
@@ -464,7 +464,7 @@ function generateVendorsPagination(totalCount, pageNo, rowLimit) {
 function generateVendorGroupsHtml(data) {
     if (!Array.isArray(data) || !data.length) {
         return '<tr class="vgrp-list-empty"><td colspan="9"><div class="d-flex flex-column align-items-center justify-content-center py-5 text-muted">'
-             + '<i class="ph ph-stack mb-2" style="font-size:3rem;color:#e2e8f0;"></i>'
+             + '<i class="ph ph-stack mb-2 vnd-empty-icon"></i>'
              + '<div class="r2k-text-90">No vendor groups found.</div>'
              + '<button type="button" class="btn btn-sm btn-primary mt-2 vbtn-new-group"><i class="ph ph-plus me-1"></i>Create First Group</button>'
              + '</div></td></tr>';
@@ -494,15 +494,15 @@ function generateVendorGroupsHtml(data) {
 
         var outstandingHtml;
         if (payable > 0) {
-            outstandingHtml = '<div class="r2k-text-82" style="font-weight:600;color:#dc3545">' + sym + ' ' + (typeof smartDecimal === 'function' ? smartDecimal(payable) : payable) + '</div><div class="text-muted r2k-text-70">Payable</div>';
+            outstandingHtml = '<div class="r2k-text-md cust-outstanding-neg">' + sym + ' ' + (typeof smartDecimal === 'function' ? smartDecimal(payable) : payable) + '</div><div class="text-muted r2k-text-sm">Payable</div>';
         } else if (receivable > 0) {
-            outstandingHtml = '<div class="r2k-text-82" style="font-weight:600;color:#28a745">' + sym + ' ' + (typeof smartDecimal === 'function' ? smartDecimal(receivable) : receivable) + '</div><div class="text-muted r2k-text-70">Receivable</div>';
+            outstandingHtml = '<div class="r2k-text-md cust-outstanding-pos">' + sym + ' ' + (typeof smartDecimal === 'function' ? smartDecimal(receivable) : receivable) + '</div><div class="text-muted r2k-text-sm">Receivable</div>';
         } else {
             outstandingHtml = '<span class="text-muted r2k-text-md">Settled</span>';
         }
 
         var contactHtml = '';
-        if (row.ContactPerson) contactHtml += '<div class="r2k-text-82">' + _esc(row.ContactPerson) + '</div>';
+        if (row.ContactPerson) contactHtml += '<div class="r2k-text-md">' + _esc(row.ContactPerson) + '</div>';
         if (row.Mobile)        contactHtml += '<div class="text-muted r2k-text-74">' + _esc(row.Mobile) + '</div>';
         if (!contactHtml)      contactHtml  = '<span class="text-muted">—</span>';
 
@@ -510,17 +510,17 @@ function generateVendorGroupsHtml(data) {
             '<tr class="vgrp-list-row">' +
             '<td><div class="form-check mb-0"><input class="form-check-input table-chkbox vgrpCheck" type="checkbox" value="' + uid + '"></div></td>' +
             '<td><div class="fw-semibold"><button type="button" class="btn btn-link p-0 text-body fw-semibold vgrp-view-btn" data-uid="' + uid + '" style="text-decoration:none;font-size:inherit;">' + name + '</button></div>' +
-                (primary ? '<div class="text-muted r2k-text-74"><i class="ph ph-star r2k-text-sm" style="color:#f59e0b"></i> ' + primary + '</div>' : '') +
+                (primary ? '<div class="text-muted r2k-text-74"><i class="ph ph-star r2k-text-sm r2k-star"></i> ' + primary + '</div>' : '') +
             '</td>' +
             '<td>' + (code ? '<span class="r2k-text-md font-monospace">' + code + '</span>' : '<span class="text-muted">—</span>') + '</td>' +
-            '<td><span class="badge r2k-text-sm" style="background:' + tc.bg + ';color:' + tc.c + ';font-weight:600">' + groupType + '</span></td>' +
-            '<td class="text-center"><span class="badge bg-label-primary r2k-text-78">' + members + '</span></td>' +
+            '<td><span class="badge r2k-text-sm fw-semibold" style="background:' + tc.bg + ';color:' + tc.c + '">' + groupType + '</span></td>' +
+            '<td class="text-center"><span class="badge bg-label-primary r2k-text-md">' + members + '</span></td>' +
             '<td>' + contactHtml + '</td>' +
             '<td class="text-end">' + outstandingHtml + '</td>' +
             '<td><div class="dropdown d-inline-block">' +
                 '<span class="badge ' + (isActive ? 'bg-label-success' : 'bg-label-danger') + ' cursor-pointer r2k-text-xs" data-bs-toggle="dropdown">' +
-                    (isActive ? 'Active' : 'Inactive') + ' <i class="ph ph-caret-down r2k-text-65"></i></span>' +
-                '<ul class="dropdown-menu shadow-sm r2k-text-82" style="min-width:150px">' +
+                    (isActive ? 'Active' : 'Inactive') + ' <i class="ph ph-caret-down r2k-text-xs"></i></span>' +
+                '<ul class="dropdown-menu shadow-sm r2k-text-md" style="min-width:150px">' +
                     '<li><button class="dropdown-item vgrp-status-toggle" data-uid="' + uid + '" data-newstatus="' + (isActive ? 0 : 1) + '">' +
                         (isActive ? '<i class="ph ph-x-circle me-2 text-danger"></i>Mark Inactive' : '<i class="ph ph-check-circle me-2 text-success"></i>Mark Active') +
                     '</button></li></ul></div></td>' +
@@ -528,7 +528,7 @@ function generateVendorGroupsHtml(data) {
                  '<button type="button" class="btn btn-icon btn-sm text-info vgrp-view-btn" data-uid="' + uid + '" title="View Detail"><i class="ph ph-eye"></i></button>' +
                  '<button type="button" class="btn btn-icon btn-sm text-warning vgrp-edit-btn" data-uid="' + uid + '" title="Edit"><i class="ph ph-note-pencil"></i></button>' +
                  '<div class="dropdown"><button type="button" class="btn btn-icon btn-sm text-secondary" data-bs-toggle="dropdown" aria-expanded="false" title="More options"><i class="ph ph-dots-three-vertical"></i></button>' +
-                 '<ul class="dropdown-menu dropdown-menu-end shadow-sm r2k-action-menu r2k-text-82" style="min-width:140px">' +
+                 '<ul class="dropdown-menu dropdown-menu-end shadow-sm r2k-action-menu r2k-text-md" style="min-width:140px">' +
                      '<li class="vgrp-mobile-edit-li"><button class="dropdown-item vgrp-edit-btn" data-uid="' + uid + '"><i class="ph ph-note-pencil me-2 text-warning"></i>Edit</button></li>' +
                      '<li class="vgrp-mobile-edit-sep"><hr class="dropdown-divider my-1"></li>' +
                      '<li><button class="dropdown-item text-danger vgrp-delete-btn" data-uid="' + uid + '"><i class="ph ph-trash me-2"></i>Delete</button></li>' +

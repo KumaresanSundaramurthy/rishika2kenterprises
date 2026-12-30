@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <!-- Product Search Modal — included via common_form.php — available on all transaction pages -->
 <div class="modal fade" id="productSearchModal" tabindex="-1" aria-hidden="true">
@@ -14,7 +14,7 @@
                         </div>
                         <div>
                             <div class="r2k-text-90" style="font-weight:700;color:var(--vtm-color)">Search Products</div>
-                            <div class="r2k-text-75" style="color:#6c757d;margin-top:2px">Click a row to add to bill (qty 1)</div>
+                            <div class="r2k-text-sm" style="color:#6c757d;margin-top:2px">Click a row to add to bill (qty 1)</div>
                         </div>
                     </div>
                     <div class="vtm-banner-right">

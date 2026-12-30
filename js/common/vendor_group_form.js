@@ -1,4 +1,4 @@
-/**
+﻿/**
  * VendorGroupForm — modal for add / edit Vendor Groups.
  *
  * Usage:
@@ -377,7 +377,7 @@
                     'display:flex;align-items:center;justify-content:center;font-size:var(--r2k-text-sm);font-weight:700;flex-shrink:0;">' +
                     _esc(init) + '</div>' +
                     '<div><div class="fw-semibold">' + _esc(v.Name) + '</div>' +
-                    (v.MobileNumber ? '<div class="text-muted r2k-text-78">' + _esc(v.MobileNumber) + '</div>' : '') +
+                    (v.MobileNumber ? '<div class="text-muted r2k-text-md">' + _esc(v.MobileNumber) + '</div>' : '') +
                     '</div></div>';
             }).join('');
 
@@ -469,7 +469,7 @@
         $('#VG_MembersBox').html(
             '<div class="table-responsive">' +
             '<table class="table table-sm align-middle mb-0">' +
-            '<thead style="background:#f8f9fa;"><tr class="r2k-text-75" style="text-transform:uppercase;color:#566a7f">' +
+            '<thead style="background:#f8f9fa;"><tr class="r2k-text-sm" style="text-transform:uppercase;color:#566a7f">' +
             '<th>Vendor</th>' +
             '<th style="width:120px;">Area</th><th style="width:130px;">Mobile</th>' +
             '<th style="width:130px;text-align:right;">Balance</th>' +

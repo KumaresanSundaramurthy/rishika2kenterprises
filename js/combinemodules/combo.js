@@ -1,4 +1,4 @@
-// ──────────────────────────────────────────────────
+﻿// ──────────────────────────────────────────────────
 // Combo item search — via ProductAppend (Upstash → AJAX fallback)
 // ──────────────────────────────────────────────────
 var _comboItemsCache    = null; // null = not loaded yet
@@ -245,10 +245,10 @@ $(document).ready(function () {
                 var sym   = (typeof currencySymbol !== 'undefined') ? currencySymbol : '';
                 var count = response.Components.length;
                 var html  = '<div style="padding:10px 16px 6px 16px;">'
-                          + '<div class="d-flex align-items-center gap-2 mb-1 r2k-text-78">'
+                          + '<div class="d-flex align-items-center gap-2 mb-1 r2k-text-md">'
                           + '<i class="ph ph-package text-warning fs-6"></i>'
                           + '<span class="fw-semibold text-warning">Combo Components</span>'
-                          + '<span class="badge bg-label-warning r2k-text-70">' + count + ' item' + (count !== 1 ? 's' : '') + '</span>'
+                          + '<span class="badge bg-label-warning r2k-text-sm">' + count + ' item' + (count !== 1 ? 's' : '') + '</span>'
                           + '</div>'
                           + '<div style="border-top:1px solid rgba(0,0,0,0.07); margin-top:6px;">';
 
@@ -258,7 +258,7 @@ $(document).ready(function () {
                     var purchase = parseFloat(comp.PurchasePrice) || 0;
                     var name     = $('<span>').text(comp.ItemName).html();
 
-                    html += '<div class="d-flex align-items-center gap-3 py-2 r2k-text-82" style="border-bottom:1px solid rgba(0,0,0,0.05)">'
+                    html += '<div class="d-flex align-items-center gap-3 py-2 r2k-text-md" style="border-bottom:1px solid rgba(0,0,0,0.05)">'
 
                           // Serial number
                           + '<span class="text-muted fw-normal" style="min-width:20px; text-align:right;">' + (i + 1) + '</span>'
@@ -288,7 +288,7 @@ $(document).ready(function () {
                           + '</div>'
 
                           // Qty badge
-                          + '<span class="badge bg-label-secondary flex-shrink-0 r2k-text-78" style="min-width:36px">×' + smartDecimal(comp.Quantity) + '</span>'
+                          + '<span class="badge bg-label-secondary flex-shrink-0 r2k-text-md" style="min-width:36px">×' + smartDecimal(comp.Quantity) + '</span>'
 
                           + '</div>';
                 });

@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <?php $this->load->view('common/header'); ?>
 
@@ -29,7 +29,7 @@
 
                         <!-- Info Note -->
                         <div class="px-3 pt-3 pb-2">
-                            <div class="alert alert-warning d-flex gap-2 mb-0 py-2 px-3 r2k-text-82" style="border-left:3px solid #f59e0b;background:#fffbeb;border-radius:6px">
+                            <div class="alert alert-warning d-flex gap-2 mb-0 py-2 px-3 r2k-text-md" style="border-left:3px solid #f59e0b;background:#fffbeb;border-radius:6px">
                                 <i class="ph ph-info mt-1 flex-shrink-0 r2k-text-md" style="color:#d97706"></i>
                                 <div>
                                     <div class="fw-semibold mb-1" style="color:#92400e;">Before you edit a bank account, please read this:</div>
@@ -122,7 +122,7 @@
                                         <small class="text-muted fw-semibold text-uppercase px-2" style="white-space:nowrap;">UPI Details <span class="badge bg-label-secondary ms-1">Optional</span></small>
                                         <hr class="flex-grow-1 mb-0">
                                     </div>
-                                    <p class="text-muted mt-1 mb-0 r2k-text-78">Link a UPI ID to generate dynamic QR codes on invoices and bills.</p>
+                                    <p class="text-muted mt-1 mb-0 r2k-text-md">Link a UPI ID to generate dynamic QR codes on invoices and bills.</p>
                                 </div>
 
                                 <div class="col-md-6">
@@ -302,19 +302,19 @@ window.addEventListener('load', function() {
                                     '</div>' +
                                     '<span class="fw-bold r2k-text-md">Cash</span>' +
                                 '</div>' +
-                                (isDefault ? '<span class="badge bg-label-success r2k-text-70"><i class="ph ph-check-circle me-1"></i>Default</span>' : '') +
+                                (isDefault ? '<span class="badge bg-label-success r2k-text-sm"><i class="ph ph-check-circle me-1"></i>Default</span>' : '') +
                             '</div>' +
-                            '<p class="text-muted mb-0 r2k-text-78">Cash payments collected directly from customers or paid to vendors.</p>' +
+                            '<p class="text-muted mb-0 r2k-text-md">Cash payments collected directly from customers or paid to vendors.</p>' +
                         '</div>' +
                         '<div class="px-3 pb-2">' +
                             '<div class="bank-balance-row d-flex align-items-center justify-content-between py-1 px-2 rounded" style="background:#fffbf0;border:1px dashed #f59e0b;cursor:pointer;" data-uid="' + uid + '" title="Click to reveal balance">' +
-                                '<span class="text-muted r2k-text-75"><i class="ph ph-wallet me-1" style="color:#f59e0b;"></i>Current Balance</span>' +
-                                '<span class="bank-balance-val r2k-text-82" style="font-weight:600;text-decoration:line-through;color:#aaa">' + sym + ' ••••••</span>' +
+                                '<span class="text-muted r2k-text-sm"><i class="ph ph-wallet me-1" style="color:#f59e0b;"></i>Current Balance</span>' +
+                                '<span class="bank-balance-val r2k-text-md" style="font-weight:600;text-decoration:line-through;color:#aaa">' + sym + ' ••••••</span>' +
                             '</div>' +
                         '</div>' +
                         '<div class="card-footer bg-transparent py-2 px-3">' +
                             (!isDefault
-                                ? '<button class="btn btn-sm btn-link text-muted p-0 setDefaultBankBtn" data-uid="' + uid + '" title="Set as default"><i class="ph ph-circle me-1"></i><span class="r2k-text-78">Set as Default</span></button>'
+                                ? '<button class="btn btn-sm btn-link text-muted p-0 setDefaultBankBtn" data-uid="' + uid + '" title="Set as default"><i class="ph ph-circle me-1"></i><span class="r2k-text-md">Set as Default</span></button>'
                                 : '<span class="text-success small"><i class="ph ph-check-circle me-1"></i>Default</span>'
                             ) +
                         '</div>' +
@@ -330,10 +330,10 @@ window.addEventListener('load', function() {
                                     '</div>' +
                                     '<div>' +
                                         '<div class="fw-bold text-dark r2k-text-90">' + e(bank.BankName) + '</div>' +
-                                        (bank.BranchName ? '<div class="text-muted r2k-text-75">' + e(bank.BranchName) + '</div>' : '') +
+                                        (bank.BranchName ? '<div class="text-muted r2k-text-sm">' + e(bank.BranchName) + '</div>' : '') +
                                     '</div>' +
                                 '</div>' +
-                                (isDefault ? '<span class="badge bg-label-primary r2k-text-70"><i class="ph ph-check-circle me-1"></i>Default</span>' : '') +
+                                (isDefault ? '<span class="badge bg-label-primary r2k-text-sm"><i class="ph ph-check-circle me-1"></i>Default</span>' : '') +
                             '</div>' +
                             '<div class="mb-2"><div class="text-muted small">Account Holder</div><div class="fw-semibold r2k-text-88">' + e(bank.AccountName) + '</div></div>' +
                             '<div class="mb-2"><div class="text-muted small">Account Number</div><div class="fw-semibold font-monospace r2k-text-88" style="letter-spacing:0.05em">' + e(masked) + '</div></div>' +
@@ -342,15 +342,15 @@ window.addEventListener('load', function() {
                         '</div>' +
                         '<div class="px-3 pb-2">' +
                             '<div class="bank-balance-row d-flex align-items-center justify-content-between py-1 px-2 rounded" style="background:#f0f4ff;border:1px dashed #696cff;cursor:pointer;" data-uid="' + uid + '" title="Click to reveal balance">' +
-                                '<span class="text-muted r2k-text-75"><i class="ph ph-wallet me-1" style="color:#696cff;"></i>Current Balance</span>' +
-                                '<span class="bank-balance-val r2k-text-82" style="font-weight:600;text-decoration:line-through;color:#aaa">' + sym + ' ••••••</span>' +
+                                '<span class="text-muted r2k-text-sm"><i class="ph ph-wallet me-1" style="color:#696cff;"></i>Current Balance</span>' +
+                                '<span class="bank-balance-val r2k-text-md" style="font-weight:600;text-decoration:line-through;color:#aaa">' + sym + ' ••••••</span>' +
                             '</div>' +
                         '</div>' +
                         '<div class="card-footer bg-transparent py-2 px-3">' +
                             '<div class="d-flex align-items-center justify-content-between">' +
                                 '<div>' +
                                     (!isDefault
-                                        ? '<button class="btn btn-sm btn-link text-muted p-0 setDefaultBankBtn" data-uid="' + uid + '" title="Set as default"><i class="ph ph-circle me-1"></i><span class="r2k-text-78">Set as Default</span></button>'
+                                        ? '<button class="btn btn-sm btn-link text-muted p-0 setDefaultBankBtn" data-uid="' + uid + '" title="Set as default"><i class="ph ph-circle me-1"></i><span class="r2k-text-md">Set as Default</span></button>'
                                         : '<span class="text-primary small"><i class="ph ph-check-circle me-1"></i>Default</span>'
                                     ) +
                                 '</div>' +

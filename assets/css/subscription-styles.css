@@ -1,4 +1,4 @@
-/* ======================================================================
+﻿/* ======================================================================
    subscription-styles.css — in-app subscription UI (Bootstrap pages)
    Covers: subscription/dashboard.php, subscription/plans.php
    NOTE: No global resets — Bootstrap handles spacing and box-model here
@@ -26,7 +26,7 @@
 .sdb-plan-name { font-size: 1.15rem; font-weight: 800; line-height: 1.2; }
 .sdb-status-pill {
     display: inline-flex; align-items: center;
-    font-size: var(--r2k-text-70); font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+    font-size: var(--r2k-text-sm); font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
     padding: .2rem .65rem; border-radius: 99px;
 }
 .sdb-plan-sub { font-size: var(--r2k-text-md); color: var(--bs-secondary-color, #6c757d); margin-top: .2rem; }
@@ -37,12 +37,12 @@
     border: 1px solid var(--bs-border-color, #e8e8e8);
     border-radius: 10px; padding: .7rem 1rem;
 }
-.sdb-metric-label { font-size: var(--r2k-text-70); text-transform: uppercase; letter-spacing: .07em; color: var(--bs-secondary-color, #888); font-weight: 600; margin-bottom: .2rem; }
+.sdb-metric-label { font-size: var(--r2k-text-sm); text-transform: uppercase; letter-spacing: .07em; color: var(--bs-secondary-color, #888); font-weight: 600; margin-bottom: .2rem; }
 .sdb-metric-value { font-size: .95rem; font-weight: 700; }
 .sdb-metric-value.danger { color: #dc2626; }
 .sdb-progress-wrap { margin-top: 1.25rem; }
 .sdb-progress-labels { display: flex; justify-content: space-between; margin-bottom: .4rem; }
-.sdb-progress-labels span { font-size: var(--r2k-text-75); color: var(--bs-secondary-color, #888); }
+.sdb-progress-labels span { font-size: var(--r2k-text-sm); color: var(--bs-secondary-color, #888); }
 .sdb-progress-track { height: 8px; border-radius: 99px; background: var(--bs-border-color, #e8e8e8); overflow: hidden; }
 .sdb-progress-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #22c55e, #16a34a); width: 0%; transition: width .6s ease; }
 .sdb-action-row { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1.5px solid var(--bs-border-color, #e8e8e8); }
@@ -203,7 +203,7 @@
 .spl-hero-nav {
     display: flex; align-items: center; gap: .4rem;
     margin-bottom: .9rem;
-    font-size:var(--r2k-text-78);
+    font-size:var(--r2k-text-md);
 }
 .spl-hero-back {
     display: inline-flex; align-items: center; gap: .2rem;
@@ -236,7 +236,7 @@
     padding: .2rem .65rem; border-radius: 99px;
     font-size:var(--r2k-text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
 }
-.spl-hero-meta { font-size:var(--r2k-text-78); color: var(--bs-secondary-color,#6c757d); }
+.spl-hero-meta { font-size:var(--r2k-text-md); color: var(--bs-secondary-color,#6c757d); }
 .spl-hero-right {
     display: flex; align-items: center; gap: .85rem; flex-wrap: wrap;
 }
@@ -254,7 +254,7 @@
 .spl-hero-days {
     display: inline-flex; align-items: center; gap: .35rem;
     padding: .35rem .85rem; border-radius: 99px;
-    font-size:var(--r2k-text-82); font-weight: 700;
+    font-size:var(--r2k-text-md); font-weight: 700;
     white-space: nowrap;
 }
 .spl-hero-progress {
@@ -294,7 +294,7 @@
     background: #dcfce7; color: #16a34a;
     border-radius: 100px;
     padding: .28rem .85rem;
-    font-size:var(--r2k-text-75); font-weight: 700;
+    font-size:var(--r2k-text-sm); font-weight: 700;
     border: 1.5px solid #bbf7d0;
     white-space: nowrap;
 }
@@ -364,7 +364,7 @@
     color: #a855f7;
 }
 .spl-card-name { font-size: 1rem; font-weight: 800; margin-bottom: .2rem; }
-.spl-card-desc { font-size:var(--r2k-text-75); color: var(--bs-secondary-color, #6c757d); }
+.spl-card-desc { font-size:var(--r2k-text-sm); color: var(--bs-secondary-color, #6c757d); }
 
 /* Price block */
 .spl-price-block { padding: 1.1rem 1.4rem .9rem; }
@@ -374,7 +374,7 @@
 }
 .spl-price-cur  { font-size: 1rem; font-weight: 700; color: #696cff; line-height: 1; }
 .spl-price-amt  { font-size: 2.6rem; font-weight: 900; line-height: 1; letter-spacing: -.04em; }
-.spl-price-per  { font-size:var(--r2k-text-75); color: var(--bs-secondary-color, #6c757d); margin-left: .1rem; align-self: flex-end; padding-bottom: .2rem; }
+.spl-price-per  { font-size:var(--r2k-text-sm); color: var(--bs-secondary-color, #6c757d); margin-left: .1rem; align-self: flex-end; padding-bottom: .2rem; }
 .spl-price-free { font-size: 2.2rem; font-weight: 900; color: #22c55e; line-height: 1; }
 .spl-price-sub  { font-size: .73rem; color: var(--bs-secondary-color, #6c757d); margin-top: .2rem; min-height: 1.2em; }
 .spl-savings-tag {
@@ -401,7 +401,7 @@
     display: inline-flex; align-items: center;
     border-radius: 100px;
     padding: .3rem .85rem;
-    font-size:var(--r2k-text-75); font-weight: 800;
+    font-size:var(--r2k-text-sm); font-weight: 800;
     letter-spacing: .04em;
     white-space: nowrap;
 }
@@ -412,7 +412,7 @@
     display: flex; align-items: center; gap: .65rem;
     padding: .55rem 0;
     border-bottom: 1px solid var(--bs-border-color, #f3f3f3);
-    font-size:var(--r2k-text-82);
+    font-size:var(--r2k-text-md);
 }
 .spl-feat-row:last-child { border-bottom: none; }
 .spl-feat-icon {
@@ -637,7 +637,7 @@
 .pcm-sub-option.selected { border-color: #696cff; background: rgba(105,108,255,.04); }
 .pcm-module-pill {
     display: inline-block;
-    font-size:var(--r2k-text-70); font-weight: 600; padding: .15rem .55rem;
+    font-size:var(--r2k-text-sm); font-weight: 600; padding: .15rem .55rem;
     border-radius: 99px; margin: .15rem .1rem;
 }
 .pcm-module-added   { background: #dcfce7; color: #15803d; }

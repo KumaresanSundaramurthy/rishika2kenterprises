@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') OR exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') OR exit('No direct script access allowed');
 /**
  * Payment Section Partial — Swipe-style layout
  * Variables expected:
@@ -143,11 +143,11 @@ $currSymbol       = $JwtData->GenSettings->CurrenySymbol ?? '₹';
                         <thead>
                             <tr style="background:#f0f7f1;border-bottom:2px solid #b8d4ba;">
                                 <th style="width:44px;padding:10px 16px;"></th>
-                                <th class="fw-semibold text-secondary r2k-text-78" style="letter-spacing:.04em;padding:10px 12px">CREDIT NOTE #</th>
-                                <th class="fw-semibold text-secondary r2k-text-78" style="letter-spacing:.04em;padding:10px 12px">TYPE</th>
-                                <th class="fw-semibold text-secondary r2k-text-78" style="letter-spacing:.04em;padding:10px 12px">SOURCE INVOICE</th>
-                                <th class="fw-semibold text-secondary text-end r2k-text-78" style="letter-spacing:.04em;padding:10px 12px">AMOUNT</th>
-                                <th class="fw-semibold text-secondary r2k-text-78" style="letter-spacing:.04em;padding:10px 12px">DATE</th>
+                                <th class="fw-semibold text-secondary r2k-text-md" style="letter-spacing:.04em;padding:10px 12px">CREDIT NOTE #</th>
+                                <th class="fw-semibold text-secondary r2k-text-md" style="letter-spacing:.04em;padding:10px 12px">TYPE</th>
+                                <th class="fw-semibold text-secondary r2k-text-md" style="letter-spacing:.04em;padding:10px 12px">SOURCE INVOICE</th>
+                                <th class="fw-semibold text-secondary text-end r2k-text-md" style="letter-spacing:.04em;padding:10px 12px">AMOUNT</th>
+                                <th class="fw-semibold text-secondary r2k-text-md" style="letter-spacing:.04em;padding:10px 12px">DATE</th>
                             </tr>
                         </thead>
                         <tbody id="cnModalTableBody">
@@ -161,7 +161,7 @@ $currSymbol       = $JwtData->GenSettings->CurrenySymbol ?? '₹';
             <div class="modal-footer px-4 py-3 d-flex align-items-center gap-2" style="background:#f8fdf9;border-top:1px solid #d4e9d7;">
                 <div class="d-flex align-items-center gap-1 me-auto">
                     <i class="ph ph-info text-muted r2k-text-90"></i>
-                    <span class="text-muted r2k-text-78">Credit notes exceeding the invoice total are disabled.</span>
+                    <span class="text-muted r2k-text-md">Credit notes exceeding the invoice total are disabled.</span>
                 </div>
                 <button type="button" class="btn btn-sm px-3" style="border:1px solid #dee2e6;color:#6c757d;background:#fff;border-radius:6px;" data-bs-dismiss="modal">Cancel</button>
                 <button type="button" class="btn btn-success btn-sm px-4" id="cnApplyBtn" disabled style="border-radius:6px;">

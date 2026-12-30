@@ -1,4 +1,4 @@
-(function () {
+﻿(function () {
     'use strict';
 
     var _customerUID   = 0;
@@ -24,7 +24,7 @@
         var chipCls = info[0] ? 'cl-type-chip ' + info[0] : '';
         return chipCls
             ? '<span class="' + chipCls + '"><i class="ph ' + info[1] + '"></i>' + _esc(info[2]) + '</span>'
-            : '<span class="r2k-text-78" style="color:#64748b">' + _esc(info[2]) + '</span>';
+            : '<span class="r2k-text-md" style="color:#64748b">' + _esc(info[2]) + '</span>';
     }
 
     /**
@@ -60,7 +60,7 @@
 
         if (!rows || rows.length === 0) {
             if (rowNum === 0) {
-                $tbody.html('<tr><td colspan="7"><div class="rpt-empty"><i class="ph ph-info"></i><div class="rpt-empty-title">No transactions found</div><div class="r2k-text-82">Try a different date range</div></div></td></tr>');
+                $tbody.html('<tr><td colspan="7"><div class="rpt-empty"><i class="ph ph-info"></i><div class="rpt-empty-title">No transactions found</div><div class="r2k-text-md">Try a different date range</div></div></td></tr>');
                 $tfoot.addClass('d-none');
                 $footer.addClass('d-none');
                 $statsRow[0].style.setProperty('display', 'none', 'important');

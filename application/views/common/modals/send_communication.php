@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 
 
@@ -16,7 +16,7 @@
                         </div>
                         <div>
                             <div class="r2k-text-90" style="font-weight:700;color:var(--vtm-color)" id="SendCommModalTitle">Send Email</div>
-                            <div class="r2k-text-75" style="color:#6c757d;margin-top:2px">Compose and send your message</div>
+                            <div class="r2k-text-sm" style="color:#6c757d;margin-top:2px">Compose and send your message</div>
                         </div>
                     </div>
                     <div class="vtm-banner-right">
@@ -126,11 +126,11 @@
                         <div id="commAttachZone" class="prod-attach-zone" onclick="_attachZoneTrigger('CommAttach', event)">
                             <div id="commAttachEmpty" class="prod-attach-empty">
                                 <i class="ph ph-upload-simple r2k-text-kpi-val" id="commAttachIcon" style="color:#9ca3af;display:block;margin-bottom:3px"></i>
-                                <div class="r2k-text-78" id="commAttachLabel" style="font-weight:600;color:#6b7280">Drag &amp; drop files here</div>
+                                <div class="r2k-text-md" id="commAttachLabel" style="font-weight:600;color:#6b7280">Drag &amp; drop files here</div>
                             </div>
                         </div>
                         <div id="commAttachList" class="prod-attach-list mt-2" style="display:none;"></div>
-                        <div class="r2k-text-70" id="commAttachHint" style="color:#9ca3af;margin-top:4px"></div>
+                        <div class="r2k-text-sm" id="commAttachHint" style="color:#9ca3af;margin-top:4px"></div>
                         <input type="file" id="commAttachInput" multiple style="display:none;">
                     </div>
                 </div>

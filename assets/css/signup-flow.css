@@ -1,4 +1,4 @@
-/* ======================================================================
+﻿/* ======================================================================
    signup-flow.css — dark-theme full-page flows (no Bootstrap)
    Covers: signup/view, signup/subscribe, signup/payment,
            billingcheckout/index, subscription/renew, subscription/renew_error
@@ -890,7 +890,7 @@ html, body { margin: 0; padding: 0; background: #040b18; min-height: 100%; }
     border: 1px solid rgba(105, 108, 255, 0.2);
     border-radius: 100px;
     padding: 0.35rem 0.85rem;
-    font-size:var(--r2k-text-78);
+    font-size:var(--r2k-text-md);
     color: rgba(160, 165, 255, 0.9);
 }
 .sub-org-pill i { font-size:var(--r2k-text-85); }
@@ -899,7 +899,7 @@ html, body { margin: 0; padding: 0; background: #040b18; min-height: 100%; }
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    font-size:var(--r2k-text-78);
+    font-size:var(--r2k-text-md);
     color: rgba(220, 100, 100, 0.75);
     text-decoration: none;
     border: 1px solid rgba(220, 100, 100, 0.25);
@@ -971,7 +971,7 @@ html, body { margin: 0; padding: 0; background: #040b18; min-height: 100%; }
 
 /* ── Plan cards ───────────────────────────────────────────────────── */
 .sub-plans-wrap h2 {
-    font-size:var(--r2k-text-75);
+    font-size:var(--r2k-text-sm);
     font-weight: 700;
     color: rgba(160, 190, 215, 0.45);
     letter-spacing: 0.1em;
@@ -1056,7 +1056,7 @@ html, body { margin: 0; padding: 0; background: #040b18; min-height: 100%; }
 }
 
 .sub-plan-badge {
-    font-size:var(--r2k-text-65);
+    font-size:var(--r2k-text-xs);
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -1115,7 +1115,7 @@ html, body { margin: 0; padding: 0; background: #040b18; min-height: 100%; }
     color: rgba(160, 190, 215, 0.55);
     letter-spacing: 0.02em;
 }
-.sub-plan-features span i { font-size:var(--r2k-text-82); color: rgba(105, 108, 255, 0.6); }
+.sub-plan-features span i { font-size:var(--r2k-text-md); color: rgba(105, 108, 255, 0.6); }
 
 /* ── Payment panel ────────────────────────────────────────────────── */
 .sub-pay-panel {
@@ -1129,7 +1129,7 @@ html, body { margin: 0; padding: 0; background: #040b18; min-height: 100%; }
 }
 
 .sub-pay-panel h2 {
-    font-size:var(--r2k-text-75);
+    font-size:var(--r2k-text-sm);
     font-weight: 700;
     color: rgba(160, 190, 215, 0.45);
     letter-spacing: 0.1em;
@@ -1154,7 +1154,7 @@ html, body { margin: 0; padding: 0; background: #040b18; min-height: 100%; }
 }
 
 .sub-summary-cycle {
-    font-size:var(--r2k-text-75);
+    font-size:var(--r2k-text-sm);
     color: rgba(160, 190, 215, 0.45);
     text-transform: uppercase;
     letter-spacing: 0.07em;
@@ -1182,7 +1182,7 @@ html, body { margin: 0; padding: 0; background: #040b18; min-height: 100%; }
     display: flex;
     align-items: center;
     gap: 0.45rem;
-    font-size:var(--r2k-text-75);
+    font-size:var(--r2k-text-sm);
     color: rgba(160, 190, 215, 0.4);
     margin-bottom: 1.25rem;
 }
@@ -1231,7 +1231,7 @@ html, body { margin: 0; padding: 0; background: #040b18; min-height: 100%; }
     border: 1px solid rgba(239, 68, 68, 0.3);
     border-radius: 8px;
     color: rgba(252, 165, 165, 0.9);
-    font-size:var(--r2k-text-82);
+    font-size:var(--r2k-text-md);
     padding: 0.65rem 0.85rem;
     margin-bottom: 0.85rem;
     display: none;
@@ -1265,7 +1265,7 @@ html, body { margin: 0; padding: 0; background: #040b18; min-height: 100%; }
 /* ── Session countdown timer — inline topbar pill ─────── */
 .sub-session-timer {
     display: inline-flex; align-items: center; gap: 7px;
-    font-size: var(--r2k-text-78);
+    font-size: var(--r2k-text-md);
     border: 1px solid rgba(94,234,212,0.28);
     border-radius: 100px; padding: 0.35rem 0.9rem 0.35rem 0.7rem;
     background: rgba(94,234,212,0.05);
@@ -1275,7 +1275,7 @@ html, body { margin: 0; padding: 0; background: #040b18; min-height: 100%; }
 .sub-timer-icon { font-size: var(--r2k-text-85); color: #5eead4; transition: color 0.6s ease; }
 .sub-timer-body { display: flex; flex-direction: column; gap: 1px; line-height: 1.1; }
 .sub-timer-label { font-size: 9px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(94,234,212,0.55); transition: color 0.6s ease; }
-.sub-timer-count { font-size: var(--r2k-text-78); font-weight: 700; color: #5eead4; font-variant-numeric: tabular-nums; letter-spacing: 0.03em; transition: color 0.6s ease; }
+.sub-timer-count { font-size: var(--r2k-text-md); font-weight: 700; color: #5eead4; font-variant-numeric: tabular-nums; letter-spacing: 0.03em; transition: color 0.6s ease; }
 .sub-session-timer.state-warn { border-color: rgba(251,191,36,0.35); background: rgba(245,158,11,0.07); }
 .sub-session-timer.state-warn .sub-timer-icon,
 .sub-session-timer.state-warn .sub-timer-count { color: #fbbf24; }
@@ -1326,12 +1326,12 @@ html, body { margin: 0; padding: 0; background: #040b18; min-height: 100%; }
     display: flex; align-items: center; gap: 0.5rem;
     background: rgba(105, 108, 255, 0.1); border: 1px solid rgba(105, 108, 255, 0.2);
     border-radius: 100px; padding: 0.35rem 0.85rem;
-    font-size:var(--r2k-text-78); color: rgba(160, 165, 255, 0.9);
+    font-size:var(--r2k-text-md); color: rgba(160, 165, 255, 0.9);
 }
 .spay-org-pill i { font-size:var(--r2k-text-85); }
 .spay-logout-link {
     display: inline-flex; align-items: center; gap: 0.4rem;
-    font-size:var(--r2k-text-78); color: rgba(220, 100, 100, 0.75); text-decoration: none;
+    font-size:var(--r2k-text-md); color: rgba(220, 100, 100, 0.75); text-decoration: none;
     border: 1px solid rgba(220, 100, 100, 0.25); border-radius: 100px; padding: 0.35rem 0.85rem;
     transition: color 0.2s, border-color 0.2s, background 0.2s;
 }
@@ -1349,7 +1349,7 @@ html, body { margin: 0; padding: 0; background: #040b18; min-height: 100%; }
 }
 .spay-back a {
     display: inline-flex; align-items: center; gap: 0.4rem;
-    font-size:var(--r2k-text-82); color: rgba(160, 190, 215, 0.5);
+    font-size:var(--r2k-text-md); color: rgba(160, 190, 215, 0.5);
     text-decoration: none;
     transition: color 0.2s;
 }
@@ -1368,7 +1368,7 @@ html, body { margin: 0; padding: 0; background: #040b18; min-height: 100%; }
 .spay-change-link {
     display: inline-flex; align-items: center; gap: 0.35rem;
     flex-shrink: 0; margin-top: 0.1rem;
-    font-size:var(--r2k-text-75); font-weight: 600;
+    font-size:var(--r2k-text-sm); font-weight: 600;
     color: rgba(105, 108, 255, 0.85); text-decoration: none;
     border: 1px solid rgba(105, 108, 255, 0.28); border-radius: 6px;
     padding: 0.35rem 0.7rem; white-space: nowrap;
@@ -1380,14 +1380,14 @@ html, body { margin: 0; padding: 0; background: #040b18; min-height: 100%; }
 /* .spay-eyebrow — billingcheckout version (flex with icon) */
 .spay-eyebrow {
     display: inline-flex; align-items: center; gap: 0.4rem;
-    font-size:var(--r2k-text-70); font-weight: 700; letter-spacing: 0.12em;
+    font-size:var(--r2k-text-sm); font-weight: 700; letter-spacing: 0.12em;
     text-transform: uppercase; color: rgba(140, 143, 255, 0.9); margin-bottom: 0.65rem;
 }
 .spay-eyebrow i { font-size:var(--r2k-text-md); }
 
 /* .spay-card-eyebrow — signup/payment.php version (simpler) */
 .spay-card-eyebrow {
-    font-size:var(--r2k-text-70); font-weight: 700; letter-spacing: 0.12em;
+    font-size:var(--r2k-text-sm); font-weight: 700; letter-spacing: 0.12em;
     text-transform: uppercase; color: rgba(140, 143, 255, 0.9);
     margin-bottom: 0.6rem;
 }
@@ -1410,7 +1410,7 @@ html, body { margin: 0; padding: 0; background: #040b18; min-height: 100%; }
 .spay-total-amount sup { font-size: 1rem; font-weight: 600; color: rgba(160, 190, 215, 0.6); vertical-align: super; letter-spacing: 0; }
 
 /* ── Trust row ─────────────────────────────────────────────────────── */
-.spay-trust { display: flex; align-items: center; gap: 0.45rem; font-size:var(--r2k-text-75); color: rgba(160, 190, 215, 0.38); margin-bottom: 1.35rem; }
+.spay-trust { display: flex; align-items: center; gap: 0.45rem; font-size:var(--r2k-text-sm); color: rgba(160, 190, 215, 0.38); margin-bottom: 1.35rem; }
 .spay-trust i { font-size:var(--r2k-text-88); color: rgba(105, 108, 255, 0.5); }
 
 /* ── Pay button ────────────────────────────────────────────────────── */
@@ -1428,7 +1428,7 @@ html, body { margin: 0; padding: 0; background: #040b18; min-height: 100%; }
 /* ── Alert ─────────────────────────────────────────────────────────── */
 .spay-alert {
     background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3);
-    border-radius: 8px; color: rgba(252, 165, 165, 0.9); font-size:var(--r2k-text-82);
+    border-radius: 8px; color: rgba(252, 165, 165, 0.9); font-size:var(--r2k-text-md);
     padding: 0.7rem 0.9rem; margin-bottom: 1rem;
     display: none; align-items: flex-start; gap: 0.5rem; line-height: 1.45;
 }
@@ -1455,7 +1455,7 @@ html, body { margin: 0; padding: 0; background: #040b18; min-height: 100%; }
 
 /* ── Return later link ─────────────────────────────────────────────── */
 .spay-return-link {
-    display: block; text-align: center; font-size:var(--r2k-text-78);
+    display: block; text-align: center; font-size:var(--r2k-text-md);
     color: rgba(160, 190, 215, 0.35); text-decoration: none; transition: color 0.2s;
 }
 .spay-return-link:hover { color: rgba(160, 190, 215, 0.7); }
@@ -1482,7 +1482,7 @@ html, body { margin: 0; padding: 0; background: #040b18; min-height: 100%; }
 /* ── Session countdown timer — inline topbar pill ─────── */
 .spay-session-timer {
     display: inline-flex; align-items: center; gap: 7px;
-    font-size: var(--r2k-text-78);
+    font-size: var(--r2k-text-md);
     border: 1px solid rgba(94,234,212,0.28);
     border-radius: 100px; padding: 0.35rem 0.9rem 0.35rem 0.7rem;
     background: rgba(94,234,212,0.05);
@@ -1492,7 +1492,7 @@ html, body { margin: 0; padding: 0; background: #040b18; min-height: 100%; }
 .spay-timer-icon { font-size: var(--r2k-text-85); color: #5eead4; transition: color 0.6s ease; }
 .spay-timer-body { display: flex; flex-direction: column; gap: 1px; line-height: 1.1; }
 .spay-timer-label { font-size: 9px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(94,234,212,0.55); transition: color 0.6s ease; }
-.spay-timer-count { font-size: var(--r2k-text-78); font-weight: 700; color: #5eead4; font-variant-numeric: tabular-nums; letter-spacing: 0.03em; transition: color 0.6s ease; }
+.spay-timer-count { font-size: var(--r2k-text-md); font-weight: 700; color: #5eead4; font-variant-numeric: tabular-nums; letter-spacing: 0.03em; transition: color 0.6s ease; }
 .spay-session-timer.state-warn { border-color: rgba(251,191,36,0.35); background: rgba(245,158,11,0.07); }
 .spay-session-timer.state-warn .spay-timer-icon,
 .spay-session-timer.state-warn .spay-timer-count { color: #fbbf24; }
@@ -1855,7 +1855,7 @@ html, body { margin: 0; padding: 0; background: #040b18; min-height: 100%; }
 }
 .sr-price-sym  { font-size: 1.15rem; font-weight: 700; color: var(--tc, #94a3b8); align-self: flex-start; margin-top: 7px; }
 .sr-price-amt  { font-size: 2.4rem; font-weight: 800; color: #f1f5f9; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.sr-price-cycle{ font-size:var(--r2k-text-78); color: rgba(148,163,184,0.6); margin-left: 2px; }
+.sr-price-cycle{ font-size:var(--r2k-text-md); color: rgba(148,163,184,0.6); margin-left: 2px; }
 .sr-price-gst  { font-size:var(--r2k-text-sm); color: rgba(148,163,184,0.5); letter-spacing: 0.01em; }
 
 /* ── Stat tiles ──────────────────────────────────────── */

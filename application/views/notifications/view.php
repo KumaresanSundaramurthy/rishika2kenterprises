@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <div class="layout-wrapper layout-content-navbar">
     <div class="layout-container">
@@ -16,7 +16,7 @@
                                 <span class="badge bg-label-primary" id="notifPageTotal" style="display:none;"></span>
                                 <div class="ms-auto d-flex align-items-center gap-2">
                                     <?php if (!empty($IsSuperAdmin) && !empty($OrgUsers)): ?>
-                                    <select id="notifUserFilter" class="form-select form-select-sm r2k-text-78" style="min-width:170px">
+                                    <select id="notifUserFilter" class="form-select form-select-sm r2k-text-md" style="min-width:170px">
                                         <option value="">All users</option>
                                         <?php foreach ($OrgUsers as $u): ?>
                                         <option value="<?php echo (int)$u->UserUID; ?>"><?php echo htmlspecialchars($u->FullName ?? ''); ?></option>

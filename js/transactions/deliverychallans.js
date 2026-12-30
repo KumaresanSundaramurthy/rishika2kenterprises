@@ -1,4 +1,4 @@
-// ── Delivery Challans list — module-specific JS ───────────────────────────────
+﻿// ── Delivery Challans list — module-specific JS ───────────────────────────────
 // Shared utilities (loadTransactionList, debounce, initTooltips) are in common.js
 
 // ── Select-all (Pattern 3) state ────────────────────────────────────────────
@@ -84,7 +84,7 @@ function _dcPartyAvatar(name, imagePath) {
     var initials = (name || '?').split(/\s+/).map(function (w) { return w.charAt(0).toUpperCase(); }).slice(0, 2).join('');
     var clrs = ['#696cff','#71dd37','#ff3e1d','#03c3ec','#ffab00','#2b2c40'];
     var bg   = clrs[(name ? name.charCodeAt(0) : 0) % clrs.length];
-    return '<div class="r2k-text-75" style="background:' + bg + ';color:#fff;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0">' + initials + '</div>';
+    return '<div class="r2k-text-sm" style="background:' + bg + ';color:#fff;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0">' + initials + '</div>';
 }
 
 /**
@@ -178,7 +178,7 @@ function _buildDCRows(rows, offset) {
                     ' data-uid="' + (r.TransUID | 0) + '" data-num="' + _esc(r.UniqueNumber || '') + '"' +
                     ' data-url="/transactions/getAttachments" data-module-uid="' + (r.ModuleUID | 0) + '"' +
                     ' title="' + parseInt(r.AttachmentCount) + ' attachment(s)"' +
-                    ' style="font-size:var(--r2k-text-82);line-height:1;color:#0d6efd;"><i class="ph ph-paperclip"></i></button>';
+                    ' style="font-size:var(--r2k-text-md);line-height:1;color:#0d6efd;"><i class="ph ph-paperclip"></i></button>';
             }
             numHtml += '</div>';
             if (r.CreatedBy) { numHtml += '<div class="r2k-text-xs" style="color:#bbb">by ' + _esc(r.CreatedBy) + '</div>'; }
@@ -208,7 +208,7 @@ function _buildDCRows(rows, offset) {
         // Customer column
         var custHtml = '<div class="d-flex align-items-center gap-2">' + _dcPartyAvatar(partyName, r.PartyImage) + '<div>';
         custHtml += '<div class="trans-party-name">' + _esc(partyName) + '</div>';
-        if (r.PartyArea)  { custHtml += '<div class="r2k-text-70" style="color:#888;margin-top:1px"><i class="ph ph-map-pin r2k-text-sm"></i> ' + _esc(r.PartyArea) + '</div>'; }
+        if (r.PartyArea)  { custHtml += '<div class="r2k-text-sm" style="color:#888;margin-top:1px"><i class="ph ph-map-pin r2k-text-sm"></i> ' + _esc(r.PartyArea) + '</div>'; }
         if (hasMobile)    { custHtml += '<div class="trans-party-mobile r2k-text-sm" style="color:#666;margin-top:1px">' + (countryCode ? _esc(countryCode) + ' ' : '') + _esc(mobileNum) + '</div>'; }
         custHtml += '</div></div>';
         if (hasMobile || hasEmail) {
@@ -275,7 +275,7 @@ function _buildDCRows(rows, offset) {
 
         html += '<tr class="' + rowClass + '">';
         html += '<td style="width:36px"><div class="form-check mb-0"><input class="form-check-input table-chkbox dcCheck" type="checkbox" value="' + (r.TransUID | 0) + '"></div></td>';
-        html += '<td class="' + (showSerial ? '' : 'd-none') + ' table-serialno" style="width:44px"><span class="text-muted r2k-text-78">' + serialNo + '</span></td>';
+        html += '<td class="' + (showSerial ? '' : 'd-none') + ' table-serialno" style="width:44px"><span class="text-muted r2k-text-md">' + serialNo + '</span></td>';
         html += '<td>' + numHtml + '</td>';
         html += '<td>' + amtHtml + '</td>';
         html += '<td><span class="trans-badge ' + badgeCls + '"><i class="' + ico + ' r2k-text-md"></i> ' + _esc(status) + '</span></td>';

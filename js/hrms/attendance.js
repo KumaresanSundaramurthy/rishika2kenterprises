@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 (function () {
 
   var currentPage    = 1;
@@ -49,11 +49,11 @@
       html += '<tr data-emp-uid="' + empUID + '" data-att-uid="' + uid + '">';
       html += '<td class="text-muted r2k-text-md">' + sno + '</td>';
       html += '<td><div class="d-flex align-items-center gap-2">';
-      html += '<div class="avatar avatar-sm flex-shrink-0"><span class="avatar-initial rounded-circle r2k-text-75" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff">' + initial + '</span></div>';
+      html += '<div class="avatar avatar-sm flex-shrink-0"><span class="avatar-initial rounded-circle r2k-text-sm hrms-att-avatar">' + initial + '</span></div>';
       html += '<div><div class="fw-semibold r2k-text-88">' + _esc(row.EmployeeName || '') + '</div>';
-      html += '<div class="text-muted r2k-text-75">' + _esc(row.EmployeeCode || '') + '</div></div>';
+      html += '<div class="text-muted r2k-text-sm">' + _esc(row.EmployeeCode || '') + '</div></div>';
       html += '</div></td>';
-      html += '<td class="text-muted r2k-text-82">' + _esc(row.DepartmentName || '—') + '</td>';
+      html += '<td class="text-muted r2k-text-md">' + _esc(row.DepartmentName || '—') + '</td>';
       html += '<td><select class="form-select form-select-sm att-status-select" data-emp-uid="' + empUID + '" style="width:110px;">' + opts + '</select></td>';
       html += '<td><input type="time" class="form-control form-control-sm att-checkin" data-emp-uid="' + empUID + '" value="' + checkIn + '" style="width:100px;"></td>';
       html += '<td><input type="time" class="form-control form-control-sm att-checkout" data-emp-uid="' + empUID + '" value="' + checkOut + '" style="width:100px;"></td>';

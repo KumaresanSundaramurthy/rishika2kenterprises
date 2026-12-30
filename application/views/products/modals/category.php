@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <!-- Product Category Form -->
 <div class="modal fade" id="categoryModal" tabindex="-1" aria-labelledby="categoryModal" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true" aria-modal="true" role="dialog">
@@ -42,13 +42,13 @@
                             <textarea class="form-control" rows="3" name="CategoryDescription" id="CategoryDescription" placeholder="Description"></textarea>
                         </div>
                         <div class="mb-3 col-12">
-                            <label class="form-label r2k-text-82" style="font-weight:600;color:#374151">Images <span class="text-muted fw-normal">(max 3 · 3 MB total)</span></label>
+                            <label class="form-label r2k-text-md" style="font-weight:600;color:#374151">Images <span class="text-muted fw-normal">(max 3 · 3 MB total)</span></label>
                             <!-- Drop zone — always visible, click or drag to add images -->
                             <div id="catgAttachZone" class="prod-attach-zone" onclick="catgAttachTrigger(event)">
                                 <div id="catgAttachEmpty" class="prod-attach-empty">
                                     <i class="ph ph-image-square-plus" id="catgAttachIcon" style="font-size:2rem;color:#9ca3af;display:block;margin-bottom:6px;"></i>
-                                    <div class="r2k-text-78" id="catgAttachLabel" style="font-weight:600;color:#6b7280">Drag &amp; drop images</div>
-                                    <div class="r2k-text-70" id="catgAttachHint" style="color:#9ca3af;margin-top:3px">JPG, GIF or PNG · Max 3 · 3 MB total</div>
+                                    <div class="r2k-text-md" id="catgAttachLabel" style="font-weight:600;color:#6b7280">Drag &amp; drop images</div>
+                                    <div class="r2k-text-sm" id="catgAttachHint" style="color:#9ca3af;margin-top:3px">JPG, GIF or PNG · Max 3 · 3 MB total</div>
                                 </div>
                             </div>
                             <!-- Preview list — outside drop zone so thumbnail clicks don't trigger file input -->

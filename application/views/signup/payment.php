@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <link rel="stylesheet" href="/assets/css/signup-flow.css">
 
 
@@ -78,7 +78,7 @@ $_sectorPlanUID = (int)($sub->SectorPlanUID ?? 0);
                     <span id="spayPaySpinner" style="display:none;"><span class="spay-spinner"></span></span>
                 </button>
 
-                <a href="<?= site_url('subscribe') ?>" style="display:block;text-align:center;font-size:var(--r2k-text-78);color:rgba(160,190,215,.35);text-decoration:none;transition:color .2s;"
+                <a href="<?= site_url('subscribe') ?>" style="display:block;text-align:center;font-size:var(--r2k-text-md);color:rgba(160,190,215,.35);text-decoration:none;transition:color .2s;"
                    onmouseover="this.style.color='rgba(160,190,215,.7)'" onmouseout="this.style.color='rgba(160,190,215,.35)'">
                     Return later &amp; pay when ready
                 </a>

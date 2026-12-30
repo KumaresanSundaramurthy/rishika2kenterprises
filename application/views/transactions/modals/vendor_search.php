@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <!-- Vendor Search Modal -->
 <div class="modal fade" id="vendorSearchModal" tabindex="-1" aria-hidden="true">
@@ -14,7 +14,7 @@
                         </div>
                         <div>
                             <div class="r2k-text-90" style="font-weight:700;color:var(--vtm-color)">Search Vendors</div>
-                            <div class="r2k-text-75" style="color:#6c757d;margin-top:2px">Select a vendor to apply</div>
+                            <div class="r2k-text-sm" style="color:#6c757d;margin-top:2px">Select a vendor to apply</div>
                         </div>
                     </div>
                     <div class="vtm-banner-right">

@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php
 $_initTopTab    = $InitTopTab    ?? 'general';
 $_initSubPaneId = $InitSubPaneId ?? 'tab-general';
@@ -239,7 +239,7 @@ $gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
                                                 <!-- ══════════════════════════════════════════════════
                                                      SECTION 1 — Regional & Currency
                                                 ══════════════════════════════════════════════════ -->
-                                                <p class="text-muted fw-semibold mb-2 r2k-text-75" style="text-transform:uppercase;letter-spacing:.5px">Regional &amp; Currency</p>
+                                                <p class="text-muted fw-semibold mb-2 r2k-text-sm" style="text-transform:uppercase;letter-spacing:.5px">Regional &amp; Currency</p>
                                                 <div class="row g-3 mb-3">
                                                     <div class="col-md-6">
                                                         <label class="form-label">Currency Symbol <span class="text-danger">*</span></label>
@@ -260,7 +260,7 @@ $gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
                                                         <span class="fw-bold r2k-text-90">Financial Year</span>
                                                         <span class="badge bg-label-warning ms-1 r2k-text-xs" style="letter-spacing:.3px">Critical Setting</span>
                                                     </div>
-                                                    <p class="text-muted mb-3 r2k-text-78">
+                                                    <p class="text-muted mb-3 r2k-text-md">
                                                         The month from which your financial year begins. Transaction sequence numbers (INV-001, PO-001 etc.)
                                                         reset to 1 when the new FY starts. <strong>Change this with caution</strong> — it affects
                                                         reporting, invoice numbering, and accounting period boundaries across the entire application.
@@ -276,7 +276,7 @@ $gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
                                                         </div>
                                                         <div class="col-md-7">
                                                             <div class="p-3 rounded border" style="background:rgba(255,255,255,.55);">
-                                                                <div class="text-muted mb-1 r2k-text-70" style="font-weight:600;text-transform:uppercase;letter-spacing:.4px">Current Financial Year</div>
+                                                                <div class="text-muted mb-1 r2k-text-sm" style="font-weight:600;text-transform:uppercase;letter-spacing:.4px">Current Financial Year</div>
                                                                 <div class="fw-bold r2k-text-90" style="color:#b45309">
                                                                     <?php echo $fyStartDate; ?> &nbsp;&rarr;&nbsp; <?php echo $fyEndDate; ?>
                                                                 </div>
@@ -290,7 +290,7 @@ $gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
                                                 <!-- ══════════════════════════════════════════════════
                                                      SECTION 3 — Display Preferences
                                                 ══════════════════════════════════════════════════ -->
-                                                <p class="text-muted fw-semibold mb-2 r2k-text-75" style="text-transform:uppercase;letter-spacing:.5px">Display Preferences</p>
+                                                <p class="text-muted fw-semibold mb-2 r2k-text-sm" style="text-transform:uppercase;letter-spacing:.5px">Display Preferences</p>
                                                 <div class="row g-3 mb-3">
                                                     <div class="col-md-6">
                                                         <label class="form-label">Rows Per Page</label>
@@ -409,7 +409,7 @@ $gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
                                                 <!-- ══════════════════════════════════════════════════
                                                      SECTION 6 — Input Limits
                                                 ══════════════════════════════════════════════════ -->
-                                                <p class="text-muted fw-semibold mb-2 r2k-text-75" style="text-transform:uppercase;letter-spacing:.5px">Input Limits</p>
+                                                <p class="text-muted fw-semibold mb-2 r2k-text-sm" style="text-transform:uppercase;letter-spacing:.5px">Input Limits</p>
                                                 <div class="row g-3 mb-3">
                                                     <div class="col-md-4">
                                                         <label class="form-label">Quantity Max Length</label>
@@ -431,11 +431,11 @@ $gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
                                                 <!-- ══════════════════════════════════════════════════
                                                      SECTION 7 — Features
                                                 ══════════════════════════════════════════════════ -->
-                                                <p class="text-muted fw-semibold mb-3 r2k-text-75" style="text-transform:uppercase;letter-spacing:.5px">Features</p>
+                                                <p class="text-muted fw-semibold mb-3 r2k-text-sm" style="text-transform:uppercase;letter-spacing:.5px">Features</p>
 
                                                 <!-- Storage sub-group -->
                                                 <div class="border rounded p-3 mb-3">
-                                                    <div class="fw-semibold mb-3 r2k-text-82">Storage &amp; Warehouse</div>
+                                                    <div class="fw-semibold mb-3 r2k-text-md">Storage &amp; Warehouse</div>
                                                     <div class="row g-3">
                                                         <div class="col-md-6">
                                                             <div class="form-check form-switch">
@@ -460,7 +460,7 @@ $gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
 
                                                 <!-- Stats Panel sub-group -->
                                                 <div class="border rounded p-3 mb-3">
-                                                    <div class="fw-semibold mb-3 r2k-text-82">Stats Panel</div>
+                                                    <div class="fw-semibold mb-3 r2k-text-md">Stats Panel</div>
                                                     <div class="row g-3">
                                                         <div class="col-md-6">
                                                             <div class="form-check form-switch">
@@ -485,7 +485,7 @@ $gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
 
                                                 <!-- AI Assistant -->
                                                 <div class="border rounded p-3 mb-3">
-                                                    <div class="fw-semibold mb-3 r2k-text-82">AI Assistant</div>
+                                                    <div class="fw-semibold mb-3 r2k-text-md">AI Assistant</div>
                                                     <div class="row g-3">
                                                         <div class="col-md-6">
                                                             <div class="form-check form-switch">
@@ -504,7 +504,7 @@ $gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
                                                 <div class="border rounded p-3 mb-3">
                                                     <div class="d-flex align-items-center gap-2 mb-3">
                                                         <i class="ph ph-shield-check text-primary r2k-text-md"></i>
-                                                        <span class="fw-semibold r2k-text-82">Login Security</span>
+                                                        <span class="fw-semibold r2k-text-md">Login Security</span>
                                                     </div>
                                                     <div class="row g-3">
                                                         <div class="col-md-6">
@@ -524,14 +524,14 @@ $gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
                                                 <!-- ══════════════════════════════════════════════════
                                                      SECTION 8 — HRMS
                                                 ══════════════════════════════════════════════════ -->
-                                                <p class="text-muted fw-semibold mb-2 r2k-text-75" style="text-transform:uppercase;letter-spacing:.5px">HRMS</p>
+                                                <p class="text-muted fw-semibold mb-2 r2k-text-sm" style="text-transform:uppercase;letter-spacing:.5px">HRMS</p>
 
                                                 <div class="border rounded p-3 mb-4">
                                                     <div class="d-flex align-items-center gap-2 mb-1">
                                                         <i class="ph ph-identification-card text-primary r2k-text-md"></i>
                                                         <span class="fw-semibold r2k-text-88">Employee Code Format</span>
                                                     </div>
-                                                    <p class="text-muted mb-3 r2k-text-78">Define how auto-generated employee codes are structured. The code is built as <strong>Prefix + Separator + Number</strong>.</p>
+                                                    <p class="text-muted mb-3 r2k-text-md">Define how auto-generated employee codes are structured. The code is built as <strong>Prefix + Separator + Number</strong>.</p>
 
                                                     <div class="row g-3">
                                                         <div class="col-md-4">
@@ -563,8 +563,8 @@ $gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
                                                     </div>
 
                                                     <div class="mt-3 d-flex align-items-center gap-2">
-                                                        <span class="text-muted r2k-text-78">Preview:</span>
-                                                        <span id="empCodePreview" class="badge bg-label-primary fw-semibold px-3 py-2 r2k-text-82 font-monospace" style="letter-spacing:.5px"><?php
+                                                        <span class="text-muted r2k-text-md">Preview:</span>
+                                                        <span id="empCodePreview" class="badge bg-label-primary fw-semibold px-3 py-2 r2k-text-md font-monospace" style="letter-spacing:.5px"><?php
                                                             $sep = $gsEmpSeparator === 'none' ? '' : $gsEmpSeparator;
                                                             echo $gsEmpPrefix . $sep . str_pad('1', $gsEmpDigits, '0', STR_PAD_LEFT);
                                                         ?></span>
@@ -1413,7 +1413,7 @@ $gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
                                                                         <label class="fw-semibold mb-0" for="cpd_ratio" style="cursor:pointer;">Proportional (Ratio-based)</label>
                                                                     </div>
                                                                     <p class="text-muted small mb-1">Each component absorbs the price difference in proportion to its original value. A higher-priced component gets a larger share. Preserves the relative cost of each item and is more accurate for margin and tax reporting.</p>
-                                                                    <p class="text-muted mb-0 r2k-text-75"><em>E.g. Items ₹10 + ₹8 = ₹18 sum, combo ₹20 → stored as ₹11.11 + ₹8.89</em></p>
+                                                                    <p class="text-muted mb-0 r2k-text-sm"><em>E.g. Items ₹10 + ₹8 = ₹18 sum, combo ₹20 → stored as ₹11.11 + ₹8.89</em></p>
                                                                 </div>
                                                             </div>
                                                             <div class="col-md-6">
@@ -1423,7 +1423,7 @@ $gsIsCustomHex = (bool)preg_match('/^#[0-9a-fA-F]{6}$/', $gsAppAccent);
                                                                         <label class="fw-semibold mb-0" for="cpd_average" style="cursor:pointer;">Equal Split (Average)</label>
                                                                     </div>
                                                                     <p class="text-muted small mb-1">The price difference is divided equally across all component items regardless of their individual prices. Simple and predictable — each component gets the same adjustment.</p>
-                                                                    <p class="text-muted mb-0 r2k-text-75"><em>E.g. Items ₹10 + ₹8 = ₹18 sum, combo ₹20 → stored as ₹11 + ₹9</em></p>
+                                                                    <p class="text-muted mb-0 r2k-text-sm"><em>E.g. Items ₹10 + ₹8 = ₹18 sum, combo ₹20 → stored as ₹11 + ₹9</em></p>
                                                                 </div>
                                                             </div>
                                                         </div>

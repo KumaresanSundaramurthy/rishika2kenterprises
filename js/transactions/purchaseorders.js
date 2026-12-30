@@ -1,4 +1,4 @@
-// ── Purchase Orders list — module-specific JS ─────────────────────────────────
+﻿// ── Purchase Orders list — module-specific JS ─────────────────────────────────
 
 var _poSelectAllMode = false;
 var _poTotalRecords  = 0;
@@ -129,12 +129,12 @@ function _buildPoHtml(rows, offset) {
 
         /* Serial */
         html += '<td class="' + (showSerial ? '' : 'd-none') + ' table-serialno" style="width:50px">' +
-            '<span class="text-muted r2k-text-78">' + serial + '</span></td>';
+            '<span class="text-muted r2k-text-md">' + serial + '</span></td>';
 
         /* PO Number */
         html += '<td>';
         if (isDraft || !r.UniqueNumber) {
-            html += '<span class="text-muted fst-italic r2k-text-82">Draft</span>';
+            html += '<span class="text-muted fst-italic r2k-text-md">Draft</span>';
         } else {
             html += '<a href="javascript:void(0)" class="fw-semibold text-primary text-decoration-underline viewTransaction d-block lr-sm"' +
                 ' data-uid="' + parseInt(r.TransUID, 10) + '"' +
@@ -154,7 +154,7 @@ function _buildPoHtml(rows, offset) {
                 ' data-url="/transactions/getAttachments"' +
                 ' data-module-uid="' + poModUID + '"' +
                 ' title="' + parseInt(r.AttachmentCount, 10) + ' attachment(s)"' +
-                ' style="font-size:var(--r2k-text-82);line-height:1;color:#0d6efd;">' +
+                ' style="font-size:var(--r2k-text-md);line-height:1;color:#0d6efd;">' +
                 '<i class="ph ph-paperclip"></i></button>';
         }
         html += '</div>';
@@ -179,7 +179,7 @@ function _buildPoHtml(rows, offset) {
                 '<span class="badge ' + badge + ' cursor-pointer" data-bs-toggle="dropdown"' +
                 ' data-uid="' + parseInt(r.TransUID, 10) + '"' +
                 ' data-current="' + _esc(status) + '">' +
-                _esc(status) + ' <i class="ph ph-caret-down r2k-text-70" style="vertical-align:middle"></i>' +
+                _esc(status) + ' <i class="ph ph-caret-down r2k-text-sm align-middle"></i>' +
                 '</span>' +
                 '<ul class="dropdown-menu dropdown-menu-end r2k-action-menu">';
             $.each(transitions, function (_, t) {
@@ -197,13 +197,13 @@ function _buildPoHtml(rows, offset) {
 
         /* Vendor */
         html += '<td class="inv-party-td"><div class="d-flex align-items-center gap-2">';
-        html += '<div class="trans-party-avatar r2k-text-75" style="background:var(--r2k-avatar-bg);color:var(--r2k-avatar-fg);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0">' + _esc(initials) + '</div>';
+        html += '<div class="trans-party-avatar rounded-circle bg-label-secondary r2k-text-sm">' + _esc(initials) + '</div>';
         html += '<div><div class="trans-party-name">' + _esc(partyName) + '</div>';
         if (area) {
-            html += '<div class="r2k-text-70" style="color:#888;margin-top:1px"><i class="ph ph-map-pin r2k-text-sm"></i> ' + _esc(area) + '</div>';
+            html += '<div class="trans-party-loc r2k-text-sm"><i class="ph ph-map-pin r2k-text-sm"></i> ' + _esc(area) + '</div>';
         }
         if (mobile) {
-            html += '<div class="trans-party-mobile r2k-text-sm" style="color:#666;margin-top:1px">' + (cc ? _esc(cc) + ' ' : '') + _esc(mobile) + '</div>';
+            html += '<div class="trans-party-mobile r2k-text-sm">' + (cc ? _esc(cc) + ' ' : '') + _esc(mobile) + '</div>';
         }
         html += '</div></div>';
         if (mobile || email) {
@@ -245,7 +245,7 @@ function _buildPoHtml(rows, offset) {
         /* Expected Date */
         html += '<td>';
         if (!isDraft && r.ValidityDate) {
-            html += '<div class="r2k-text-82">' + _esc(validityFmt) + '</div>';
+            html += '<div class="r2k-text-md">' + _esc(validityFmt) + '</div>';
             if (edLabel) {
                 html += '<div class="apex-ed-label ' + edClass + '">' + edLabel + '</div>';
             }
@@ -279,17 +279,17 @@ function _buildPoHtml(rows, offset) {
         if (!isDraft && (mobile || email)) {
             if (hasPrinted) { html += '<li><hr class="dropdown-divider my-1"></li>'; }
             if (mobile) {
-                html += '<li><a class="dropdown-item inv-wa-link" href="javascript:void(0)" data-wa-url="https://wa.me/' + waNum + '" style="color:#25d366;"><i class="ph ph-whatsapp-logo me-2"></i>Share via WhatsApp</a></li>';
-                html += '<li class="d-none"><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="Vendor"' +
+                html += '<li><a class="dropdown-item inv-wa-link dd-wa" href="javascript:void(0)" data-wa-url="https://wa.me/' + waNum + '"><i class="ph ph-whatsapp-logo me-2"></i>Share via WhatsApp</a></li>';
+                html += '<li class="d-none"><button class="dropdown-item comm-send-single dd-sms" data-commtype="SMS" data-recipienttype="Vendor"' +
                     ' data-uid="' + parseInt(r.PartyUID, 10) + '" data-name="' + _esc(partyName) + '"' +
                     ' data-mobile="' + _esc(mobile) + '" data-email="' + _esc(email) + '" data-module-uid="' + poModUID + '"' +
-                    ' style="color:#0097a7;"><i class="ph ph-chat-dots me-2"></i>Send SMS</button></li>';
+                    '><i class="ph ph-chat-dots me-2"></i>Send SMS</button></li>';
             }
             if (email) {
-                html += '<li><button class="dropdown-item comm-send-single" data-commtype="Email" data-recipienttype="Vendor"' +
+                html += '<li><button class="dropdown-item comm-send-single dd-email" data-commtype="Email" data-recipienttype="Vendor"' +
                     ' data-uid="' + parseInt(r.PartyUID, 10) + '" data-trans-uid="' + parseInt(r.TransUID, 10) + '"' +
                     ' data-name="' + _esc(partyName) + '" data-mobile="' + _esc(mobile) + '" data-email="' + _esc(email) + '"' +
-                    ' data-module-uid="' + poModUID + '" style="color:#1565c0;"><i class="ph ph-envelope me-2"></i>Send Email</button></li>';
+                    ' data-module-uid="' + poModUID + '"><i class="ph ph-envelope me-2"></i>Send Email</button></li>';
             }
             hasPrinted = true;
         }

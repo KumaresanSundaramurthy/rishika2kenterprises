@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $this->load->view('common/transactions/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -25,7 +25,7 @@ $this->load->view('common/transactions/header'); ?>
                             <?php if (!empty($IsAdmin) && !empty($OrgUsers)): ?>
                             <div class="d-flex align-items-center gap-1" style="flex-shrink:0;">
                                 <i class="ph ph-user r2k-text-90" style="color:#64748b"></i>
-                                <select id="driveUserPicker" class="form-select form-select-sm r2k-text-78" style="min-width:155px">
+                                <select id="driveUserPicker" class="form-select form-select-sm r2k-text-md" style="min-width:155px">
                                     <?php foreach ($OrgUsers as $u): ?>
                                     <option value="<?php echo (int)$u->UserUID; ?>"
                                         <?php echo (int)$u->UserUID === (int)($CurrentUserUID ?? 0) ? 'selected' : ''; ?>>
@@ -156,10 +156,10 @@ $this->load->view('common/transactions/header'); ?>
             </div>
             <div class="modal-body px-0 py-0">
                 <div style="padding:7px 14px;border-bottom:1px solid var(--bs-border-color,#e2e8f0);display:flex;align-items:center;gap:8px;min-height:36px;">
-                    <button class="btn btn-sm btn-link p-0 text-primary r2k-text-78" id="moveFolderBackBtn" style="display:none">
+                    <button class="btn btn-sm btn-link p-0 text-primary r2k-text-md" id="moveFolderBackBtn" style="display:none">
                         <i class="ph ph-arrow-left me-1"></i>Back
                     </button>
-                    <span class="r2k-text-75" style="color:#64748b" id="moveBcLabel">My Drive (root)</span>
+                    <span class="r2k-text-sm" style="color:#64748b" id="moveBcLabel">My Drive (root)</span>
                 </div>
                 <div style="max-height:270px;overflow-y:auto;padding:4px 0;" id="moveFolderList">
                     <div class="text-center py-3"><span class="spinner-border spinner-border-sm text-primary"></span></div>

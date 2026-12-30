@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $this->load->view('common/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -54,7 +54,7 @@ $this->load->view('common/header'); ?>
                             <span class="badge bg-label-danger r2k-text-md">
                                 <i class="ph ph-trend-down me-1"></i>Total Cr: <strong id="dbSumCr">—</strong>
                             </span>
-                            <span class="text-muted r2k-text-78" id="dbDayCount"></span>
+                            <span class="text-muted r2k-text-md" id="dbDayCount"></span>
                         </div>
                     </div>
 
@@ -181,26 +181,26 @@ $this->load->view('common/header'); ?>
 
                         if (k === 0) {
                             html += '<td rowspan="' + rowspan + '" class="db-journal-cell">'
-                                + '<span class="fw-semibold r2k-text-78">' + _esc(journal.JournalNo || '') + '</span>'
+                                + '<span class="fw-semibold r2k-text-md">' + _esc(journal.JournalNo || '') + '</span>'
                                 + '<div class="mt-1"><span class="badge ' + badge[0] + ' db-ref-badge"><i class="' + badge[1] + ' me-1"></i>' + _esc(refType) + '</span></div>'
-                                + (journal.ReferenceNo ? '<div class="text-muted mt-1 r2k-text-70">' + _esc(journal.ReferenceNo) + '</div>' : '')
+                                + (journal.ReferenceNo ? '<div class="text-muted mt-1 r2k-text-sm">' + _esc(journal.ReferenceNo) + '</div>' : '')
                                 + '</td>';
                         }
 
-                        html += '<td class="r2k-text-78"></td>'
-                            + '<td><span class="r2k-text-82">' + _esc(entry.LedgerName || '') + '</span>'
-                            + '<span class="badge bg-label-secondary ms-1 r2k-text-65">' + _esc(entry.LedgerType || '') + '</span></td>'
-                            + '<td class="r2k-text-78" style="color:#6c757d">' + _esc(narr) + '</td>'
-                            + '<td class="text-end fw-semibold text-success db-amt r2k-text-82">' + (isDr ? _dbFmt(parseFloat(entry.Amount || 0)) : '') + '</td>'
-                            + '<td class="text-end fw-semibold text-danger db-amt r2k-text-82">' + (!isDr ? _dbFmt(parseFloat(entry.Amount || 0)) : '') + '</td>'
+                        html += '<td class="r2k-text-md"></td>'
+                            + '<td><span class="r2k-text-md">' + _esc(entry.LedgerName || '') + '</span>'
+                            + '<span class="badge bg-label-secondary ms-1 r2k-text-xs">' + _esc(entry.LedgerType || '') + '</span></td>'
+                            + '<td class="r2k-text-md" style="color:#6c757d">' + _esc(narr) + '</td>'
+                            + '<td class="text-end fw-semibold text-success db-amt r2k-text-md">' + (isDr ? _dbFmt(parseFloat(entry.Amount || 0)) : '') + '</td>'
+                            + '<td class="text-end fw-semibold text-danger db-amt r2k-text-md">' + (!isDr ? _dbFmt(parseFloat(entry.Amount || 0)) : '') + '</td>'
                             + '</tr>';
                     });
                 });
 
                 html += '</tbody><tfoot><tr class="db-daily-total">'
-                    + '<td colspan="4" class="text-end fw-bold r2k-text-78">Day Total</td>'
-                    + '<td class="text-end fw-bold text-success r2k-text-82">' + _dbFmt(dailyDr) + '</td>'
-                    + '<td class="text-end fw-bold text-danger r2k-text-82">' + _dbFmt(dailyCr) + '</td>'
+                    + '<td colspan="4" class="text-end fw-bold r2k-text-md">Day Total</td>'
+                    + '<td class="text-end fw-bold text-success r2k-text-md">' + _dbFmt(dailyDr) + '</td>'
+                    + '<td class="text-end fw-bold text-danger r2k-text-md">' + _dbFmt(dailyCr) + '</td>'
                     + '</tr></tfoot></table></div></div>';
             });
 

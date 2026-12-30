@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php $this->load->view('common/transactions/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -509,11 +509,11 @@ function _renderThemeCardRows(themes) {
               + '<div title="Accent: ' + _esc(accent) + '" style="width:16px;height:16px;border-radius:50%;background:' + accent + ';border:1px solid rgba(0,0,0,.1);"></div>'
               + '</div></div>'
               + '<div class="d-flex flex-wrap gap-1 mb-1">';
-        if (row.ShowLogo == 1 || row.ShowLogo === true)         html += '<span class="badge bg-label-secondary r2k-text-65">Logo</span>';
-        if (row.ShowOrgAddress == 1 || row.ShowOrgAddress === true)  html += '<span class="badge bg-label-secondary r2k-text-65">Address</span>';
-        if (row.ShowGSTIN == 1 || row.ShowGSTIN === true)       html += '<span class="badge bg-label-secondary r2k-text-65">GSTIN</span>';
-        if (row.ShowHSN == 1 || row.ShowHSN === true)           html += '<span class="badge bg-label-secondary r2k-text-65">HSN</span>';
-        if (row.ShowTaxBreakdown == 1 || row.ShowTaxBreakdown === true) html += '<span class="badge bg-label-secondary r2k-text-65">Tax</span>';
+        if (row.ShowLogo == 1 || row.ShowLogo === true)         html += '<span class="badge bg-label-secondary r2k-text-xs">Logo</span>';
+        if (row.ShowOrgAddress == 1 || row.ShowOrgAddress === true)  html += '<span class="badge bg-label-secondary r2k-text-xs">Address</span>';
+        if (row.ShowGSTIN == 1 || row.ShowGSTIN === true)       html += '<span class="badge bg-label-secondary r2k-text-xs">GSTIN</span>';
+        if (row.ShowHSN == 1 || row.ShowHSN === true)           html += '<span class="badge bg-label-secondary r2k-text-xs">HSN</span>';
+        if (row.ShowTaxBreakdown == 1 || row.ShowTaxBreakdown === true) html += '<span class="badge bg-label-secondary r2k-text-xs">Tax</span>';
         html += '</div>'
               + '<div class="text-muted r2k-text-xs">' + _esc(row.FontFamily || 'Arial') + ', ' + (row.FontSizePx || 11) + 'px &nbsp;·&nbsp;' + _esc(updatedOn) + '</div>'
               + '</div></div></div>';
@@ -629,7 +629,7 @@ function _renderCarousel(selUID){
             ? '<img src="'+tpl.PreviewImage+'" style="width:100%;height:100%;object-fit:cover;" alt="'+tpl.TemplateName+'">'
             : '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#f0f0f0;font-size:7pt;color:#888;text-align:center;padding:4px;">'+tpl.TemplateName+'</div>';
         var lb = document.createElement('div');
-        lb.style.cssText = 'background:#fff;padding:3px 6px;border-top:1px solid #eee;font-size:var(--r2k-text-70);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
+        lb.style.cssText = 'background:#fff;padding:3px 6px;border-top:1px solid #eee;font-size:var(--r2k-text-sm);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
         lb.textContent = tpl.TemplateName;
         item.appendChild(iw); item.appendChild(lb);
         track.appendChild(item);

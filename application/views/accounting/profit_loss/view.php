@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $this->load->view('common/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -47,7 +47,7 @@ $this->load->view('common/header'); ?>
                                         <i class="ph ph-trend-up fs-4" style="color:#16a34a;"></i>
                                     </div>
                                     <div>
-                                        <div class="text-muted r2k-text-75">Total Income</div>
+                                        <div class="text-muted r2k-text-sm">Total Income</div>
                                         <div class="fw-bold text-success r2k-text-lg" id="plSumIncome">—</div>
                                     </div>
                                 </div>
@@ -60,7 +60,7 @@ $this->load->view('common/header'); ?>
                                         <i class="ph ph-trend-down fs-4" style="color:#dc2626;"></i>
                                     </div>
                                     <div>
-                                        <div class="text-muted r2k-text-75">Total Expenses</div>
+                                        <div class="text-muted r2k-text-sm">Total Expenses</div>
                                         <div class="fw-bold text-danger r2k-text-lg" id="plSumExpense">—</div>
                                     </div>
                                 </div>
@@ -73,7 +73,7 @@ $this->load->view('common/header'); ?>
                                         <i class="ph ph-money fs-4" id="plSumNetIco" style="color:#16a34a;"></i>
                                     </div>
                                     <div>
-                                        <div class="text-muted r2k-text-75" id="plSumNetLabel">Net Profit</div>
+                                        <div class="text-muted r2k-text-sm" id="plSumNetLabel">Net Profit</div>
                                         <div class="fw-bold r2k-text-lg" id="plSumNet">—</div>
                                     </div>
                                 </div>
@@ -169,14 +169,14 @@ $this->load->view('common/header'); ?>
                 var net = parseFloat(r.NetAmount || 0);
                 var muted = Math.abs(net) < 0.005;
                 html += '<tr' + (muted ? ' class="text-muted"' : '') + '>'
-                    + '<td><code class="r2k-text-75" style="color:#7c3aed">' + _esc(r.LedgerCode || '') + '</code></td>'
+                    + '<td><code class="r2k-text-sm" style="color:#7c3aed">' + _esc(r.LedgerCode || '') + '</code></td>'
                     + '<td>' + _esc(r.LedgerName) + '</td>'
                     + '<td class="text-end fw-semibold ' + (net < 0 ? 'text-danger' : 'text-success') + '">'
-                    + _plFmt(net) + (net < 0 ? '<small class="ms-1 r2k-text-70">(Dr)</small>' : '')
+                    + _plFmt(net) + (net < 0 ? '<small class="ms-1 r2k-text-sm">(Dr)</small>' : '')
                     + '</td></tr>';
             });
         } else {
-            html += '<tr><td colspan="3" class="text-center text-muted py-3 r2k-text-82">No income accounts found</td></tr>';
+            html += '<tr><td colspan="3" class="text-center text-muted py-3 r2k-text-md">No income accounts found</td></tr>';
         }
         var totalIncome = parseFloat(d.TotalIncome || 0);
         html += '</tbody><tfoot><tr class="pl-subtotal income-subtotal">'
@@ -193,14 +193,14 @@ $this->load->view('common/header'); ?>
                 var net = parseFloat(r.NetAmount || 0);
                 var muted = Math.abs(net) < 0.005;
                 html += '<tr' + (muted ? ' class="text-muted"' : '') + '>'
-                    + '<td><code class="r2k-text-75" style="color:#7c3aed">' + _esc(r.LedgerCode || '') + '</code></td>'
+                    + '<td><code class="r2k-text-sm" style="color:#7c3aed">' + _esc(r.LedgerCode || '') + '</code></td>'
                     + '<td>' + _esc(r.LedgerName) + '</td>'
                     + '<td class="text-end fw-semibold ' + (net < 0 ? 'text-success' : 'text-danger') + '">'
-                    + _plFmt(net) + (net < 0 ? '<small class="ms-1 r2k-text-70">(Cr)</small>' : '')
+                    + _plFmt(net) + (net < 0 ? '<small class="ms-1 r2k-text-sm">(Cr)</small>' : '')
                     + '</td></tr>';
             });
         } else {
-            html += '<tr><td colspan="3" class="text-center text-muted py-3 r2k-text-82">No expense accounts found</td></tr>';
+            html += '<tr><td colspan="3" class="text-center text-muted py-3 r2k-text-md">No expense accounts found</td></tr>';
         }
         var totalExpense = parseFloat(d.TotalExpense || 0);
         html += '</tbody><tfoot><tr class="pl-subtotal expense-subtotal">'

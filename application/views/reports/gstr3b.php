@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') OR exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') OR exit('No direct script access allowed');
 $_month = $this->pageData['_gstrMonth'] ?? (int)date('n');
 $_year  = $this->pageData['_gstrYear']  ?? (int)date('Y');
 $this->load->view('common/transactions/header'); ?>
@@ -55,9 +55,9 @@ $this->load->view('common/transactions/header'); ?>
                                 <table class="g3b-table">
                                     <tbody>
                                         <tr><td>Sales Invoices</td><td class="g3b-count" id="g3SalesCount">—</td><td class="g3b-amt" id="g3SalesTaxable">—</td><td class="g3b-tax" id="g3SalesTax">—</td></tr>
-                                        <tr class="g3b-row-light"><td class="ps-4 text-muted r2k-text-78">↳ CGST</td><td></td><td></td><td class="g3b-tax" id="g3SalesCgst">—</td></tr>
-                                        <tr class="g3b-row-light"><td class="ps-4 text-muted r2k-text-78">↳ SGST</td><td></td><td></td><td class="g3b-tax" id="g3SalesSgst">—</td></tr>
-                                        <tr class="g3b-row-light"><td class="ps-4 text-muted r2k-text-78">↳ IGST</td><td></td><td></td><td class="g3b-tax" id="g3SalesIgst">—</td></tr>
+                                        <tr class="g3b-row-light"><td class="ps-4 text-muted r2k-text-md">↳ CGST</td><td></td><td></td><td class="g3b-tax" id="g3SalesCgst">—</td></tr>
+                                        <tr class="g3b-row-light"><td class="ps-4 text-muted r2k-text-md">↳ SGST</td><td></td><td></td><td class="g3b-tax" id="g3SalesSgst">—</td></tr>
+                                        <tr class="g3b-row-light"><td class="ps-4 text-muted r2k-text-md">↳ IGST</td><td></td><td></td><td class="g3b-tax" id="g3SalesIgst">—</td></tr>
                                         <tr class="g3b-row-return"><td>Less: Sales Returns (Credit Notes)</td><td class="g3b-count" id="g3ReturnCount">—</td><td class="g3b-amt" id="g3ReturnTaxable">—</td><td class="g3b-tax" id="g3ReturnTax">—</td></tr>
                                         <tr class="g3b-row-net"><td><strong>Net Outward (3.1)</strong></td><td></td><td class="g3b-amt"><strong id="g3NetTaxable">—</strong></td><td class="g3b-tax"><strong id="g3NetTax">—</strong></td></tr>
                                     </tbody>
@@ -73,9 +73,9 @@ $this->load->view('common/transactions/header'); ?>
                                 <table class="g3b-table">
                                     <tbody>
                                         <tr><td>Purchase Bills (GSTIN Suppliers)</td><td class="g3b-count" id="g3PurchaseCount">—</td><td class="g3b-amt" id="g3PurchaseTaxable">—</td><td class="g3b-tax" id="g3PurchaseTax">—</td></tr>
-                                        <tr class="g3b-row-light"><td class="ps-4 text-muted r2k-text-78">↳ CGST ITC</td><td></td><td></td><td class="g3b-tax" id="g3PurchaseCgst">—</td></tr>
-                                        <tr class="g3b-row-light"><td class="ps-4 text-muted r2k-text-78">↳ SGST ITC</td><td></td><td></td><td class="g3b-tax" id="g3PurchaseSgst">—</td></tr>
-                                        <tr class="g3b-row-light"><td class="ps-4 text-muted r2k-text-78">↳ IGST ITC</td><td></td><td></td><td class="g3b-tax" id="g3PurchaseIgst">—</td></tr>
+                                        <tr class="g3b-row-light"><td class="ps-4 text-muted r2k-text-md">↳ CGST ITC</td><td></td><td></td><td class="g3b-tax" id="g3PurchaseCgst">—</td></tr>
+                                        <tr class="g3b-row-light"><td class="ps-4 text-muted r2k-text-md">↳ SGST ITC</td><td></td><td></td><td class="g3b-tax" id="g3PurchaseSgst">—</td></tr>
+                                        <tr class="g3b-row-light"><td class="ps-4 text-muted r2k-text-md">↳ IGST ITC</td><td></td><td></td><td class="g3b-tax" id="g3PurchaseIgst">—</td></tr>
                                         <tr class="g3b-row-return"><td>Less: Purchase Returns (Debit Notes)</td><td></td><td></td><td class="g3b-tax" id="g3PurchaseReturnTax">—</td></tr>
                                         <tr class="g3b-row-net"><td><strong>Net ITC (4)</strong></td><td></td><td class="g3b-amt"><strong id="g3ItcTaxable">—</strong></td><td class="g3b-tax"><strong id="g3ItcNet">—</strong></td></tr>
                                     </tbody>

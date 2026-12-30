@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <!-- ── Thermal Receipt Print Modal ──────────────────────────────────────── -->
 <div class="modal fade" id="thermalPrintModal" tabindex="-1" aria-hidden="true">
@@ -13,7 +13,7 @@
                         </div>
                         <div>
                             <div class="r2k-text-90" style="font-weight:700;color:var(--vtm-color)" id="thermalPrintHeaderTitle">Thermal Receipt Preview</div>
-                            <div class="r2k-text-75" style="color:#6c757d;margin-top:2px" id="thermalPrintHeaderMeta"></div>
+                            <div class="r2k-text-sm" style="color:#6c757d;margin-top:2px" id="thermalPrintHeaderMeta"></div>
                         </div>
                     </div>
                     <div class="vtm-banner-right">
@@ -75,9 +75,9 @@
                 <div class="d-flex align-items-center gap-2 flex-shrink-0">
                     <div class="btn-group btn-group-sm" role="group">
                         <input type="radio" class="btn-check" name="a4PaperSize" id="psA4" value="A4" checked>
-                        <label class="btn btn-outline-secondary px-3 r2k-text-78" for="psA4">A4</label>
+                        <label class="btn btn-outline-secondary px-3 r2k-text-md" for="psA4">A4</label>
                         <input type="radio" class="btn-check" name="a4PaperSize" id="psA5" value="A5">
-                        <label class="btn btn-outline-secondary px-3 r2k-text-78" for="psA5">A5</label>
+                        <label class="btn btn-outline-secondary px-3 r2k-text-md" for="psA5">A5</label>
                     </div>
                     <button type="button" class="btn btn-sm btn-outline-success" id="a4EmailBtn" title="Send Email">
                         <i class="ph ph-envelope"></i>
@@ -138,7 +138,7 @@
                         </div>
                         <div>
                             <div class="r2k-text-md" style="font-weight:800" id="transAttachModalTitle">Attachments</div>
-                            <div class="r2k-text-78" style="color:#6c757d;margin-top:3px">Click any file to preview</div>
+                            <div class="r2k-text-md" style="color:#6c757d;margin-top:3px">Click any file to preview</div>
                         </div>
                     </div>
                 </div>

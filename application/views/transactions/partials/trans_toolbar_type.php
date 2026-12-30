@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 /**
  * Toolbar: doc-type select/chip + optional dispatch-from + optional credits indicator.
  *
@@ -35,7 +35,7 @@ $_tbCCName      = $_tbCostCenterName  ?? '';
 ?>
 <div class="d-flex align-items-center flex-wrap gap-3 mb-3 pb-2 border-bottom">
     <div class="d-flex align-items-center gap-2">
-        <span class="text-muted r2k-text-78" style="white-space:nowrap">Type</span>
+        <span class="text-muted r2k-text-md" style="white-space:nowrap">Type</span>
         <?php if ($_tbReadonly): ?>
         <span class="trans-type-readonly"><?php echo $_tbType === 'Without_GST' ? 'Without GST' : 'Regular'; ?></span>
         <input type="hidden" id="<?php echo $_tbId; ?>" name="<?php echo $_tbName; ?>" value="<?php echo htmlspecialchars($_tbType); ?>" />
@@ -49,7 +49,7 @@ $_tbCCName      = $_tbCostCenterName  ?? '';
     </div>
     <?php if ($_tbCC): ?>
     <div class="d-flex align-items-center gap-2">
-        <span class="text-muted r2k-text-78" style="white-space:nowrap">Cost Center</span>
+        <span class="text-muted r2k-text-md" style="white-space:nowrap">Cost Center</span>
         <select class="form-select form-select-sm border-0 bg-transparent" name="costCenterUID" id="transCostCenter" style="min-width:140px;cursor:pointer;">
             <option value="">— None —</option>
             <?php if ($_tbCCUID > 0 && $_tbCCName !== ''): ?>
@@ -60,7 +60,7 @@ $_tbCCName      = $_tbCostCenterName  ?? '';
     <?php endif; ?>
     <?php if (!empty($DispatchAddresses) && $_tbDispLabel): ?>
     <div class="d-flex align-items-center gap-2 dispatch-from-grp" style="max-width:360px;">
-        <span class="text-muted r2k-text-78" style="white-space:nowrap"><?php echo htmlspecialchars($_tbDispLabel); ?></span>
+        <span class="text-muted r2k-text-md" style="white-space:nowrap"><?php echo htmlspecialchars($_tbDispLabel); ?></span>
         <?php $this->load->view('common/transactions/_dispatch_from'); ?>
     </div>
     <?php endif; ?>

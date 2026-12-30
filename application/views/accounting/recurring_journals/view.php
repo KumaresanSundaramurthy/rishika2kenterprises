@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $this->load->view('common/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -145,7 +145,7 @@ $this->load->view('common/header'); ?>
                     </button>
                 </div>
                 <div class="table-responsive mb-3">
-                    <table class="table table-sm table-bordered mb-0 r2k-text-82">
+                    <table class="table table-sm table-bordered mb-0 r2k-text-md">
                         <thead class="table-light">
                             <tr>
                                 <th style="width:32px;">#</th>
@@ -246,20 +246,20 @@ $this->load->view('common/header'); ?>
             var freqCls = _rjFreqBadge[freq] || 'bg-label-secondary';
 
             html += '<tr class="' + (isDue ? 'rj-row-due' : '') + '">';
-            html += '<td class="text-muted r2k-text-78">' + (offset + i + 1) + '</td>';
+            html += '<td class="text-muted r2k-text-md">' + (offset + i + 1) + '</td>';
             html += '<td><div class="fw-semibold r2k-text-85">' + _esc(row.Title || '—') + '</div>';
-            if (row.Narration) html += '<div class="text-muted r2k-text-78">' + _esc(row.Narration) + '</div>';
+            if (row.Narration) html += '<div class="text-muted r2k-text-md">' + _esc(row.Narration) + '</div>';
             html += '</td>';
-            html += '<td><span class="badge ' + freqCls + ' r2k-text-70">' + _esc(freq) + '</span></td>';
-            html += '<td class="r2k-text-82" style="white-space:nowrap">' + _esc(row.StartDate || '—') + '<span class="text-muted"> → </span>';
+            html += '<td><span class="badge ' + freqCls + ' r2k-text-sm">' + _esc(freq) + '</span></td>';
+            html += '<td class="r2k-text-md" style="white-space:nowrap">' + _esc(row.StartDate || '—') + '<span class="text-muted"> → </span>';
             html += endDate ? _esc(endDate) : '<em class="text-muted">Ongoing</em>';
             html += '</td>';
-            html += '<td class="r2k-text-82" style="white-space:nowrap">';
+            html += '<td class="r2k-text-md" style="white-space:nowrap">';
             if (isDue && status === 'Overdue') html += '<span class="text-danger fw-semibold">' + _esc(nextRun || '—') + '</span>';
             else html += _esc(nextRun || '—');
             html += '</td>';
-            html += '<td class="r2k-text-82" style="color:#64748b">' + _esc(row.LastRunDate || '—') + '</td>';
-            html += '<td><span class="badge ' + sCls + ' r2k-text-70">' + status + '</span></td>';
+            html += '<td class="r2k-text-md" style="color:#64748b">' + _esc(row.LastRunDate || '—') + '</td>';
+            html += '<td><span class="badge ' + sCls + ' r2k-text-sm">' + status + '</span></td>';
             html += '<td class="text-center"><div class="d-flex align-items-center justify-content-center gap-1">';
             if (isDue) {
                 html += '<button class="btn btn-icon btn-sm text-warning rj-post-btn" data-uid="' + uid + '" data-title="' + _esc(row.Title || '') + '" title="Post Now"><i class="ph ph-play-circle"></i></button>';
@@ -286,7 +286,7 @@ $this->load->view('common/header'); ?>
         if (totalPages <= 1) return '';
         var from = (page - 1) * RowLimit + 1;
         var to   = Math.min(page * RowLimit, total);
-        var html = '<div class="col-auto text-muted r2k-text-82">Showing ' + from + '–' + to + ' of ' + total + '</div>';
+        var html = '<div class="col-auto text-muted r2k-text-md">Showing ' + from + '–' + to + ' of ' + total + '</div>';
         html += '<nav class="col-auto"><ul class="pagination pagination-sm mb-0 gap-1">';
         html += '<li class="page-item' + (page <= 1 ? ' disabled' : '') + '"><a class="page-link" href="#" data-page="' + (page - 1) + '">&laquo;</a></li>';
         var start = Math.max(1, page - 2), end = Math.min(totalPages, start + 4);

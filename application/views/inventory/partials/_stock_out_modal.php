@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <div class="modal fade" id="stockOutModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" style="max-width:540px;">
@@ -33,7 +33,7 @@
                     </div>
                     <div class="row g-3">
                         <div class="col-7">
-                            <label class="form-label fw-semibold r2k-text-82">
+                            <label class="form-label fw-semibold r2k-text-md">
                                 <span class="text-danger me-1">*</span>Quantity
                             </label>
                             <div class="input-group input-group-sm">
@@ -43,13 +43,13 @@
                             </div>
                         </div>
                         <div class="col-5">
-                            <label class="form-label fw-semibold r2k-text-82">Record Date</label>
+                            <label class="form-label fw-semibold r2k-text-md">Record Date</label>
                             <input type="text" class="form-control form-control-sm" id="soRecordDate"
                                    placeholder="Select date" readonly>
                         </div>
                     </div>
                     <div class="mt-3">
-                        <label class="form-label fw-semibold r2k-text-82">Category (Reason)</label>
+                        <label class="form-label fw-semibold r2k-text-md">Category (Reason)</label>
                         <select class="form-select form-select-sm" id="soCategory">
                             <option value="Miscellaneous" selected>Miscellaneous</option>
                             <option value="Damaged">Damaged</option>
@@ -70,7 +70,7 @@
                         <div class="fw-semibold r2k-text-md" style="color:#475569;text-transform:uppercase;letter-spacing:.04em">
                             Price Details
                         </div>
-                        <span class="badge text-bg-secondary r2k-text-65">OPTIONAL</span>
+                        <span class="badge text-bg-secondary r2k-text-xs">OPTIONAL</span>
                     </div>
                     <div class="row g-2">
                         <div class="col-5">

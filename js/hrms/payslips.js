@@ -1,4 +1,4 @@
-/* global $, global_base_url, global_services_url, JwtData, RowLimit, currencySymbol, decimalPlaces, ajaxLoading */
+﻿/* global $, global_base_url, global_services_url, JwtData, RowLimit, currencySymbol, decimalPlaces, ajaxLoading */
 'use strict';
 (function () {
 
@@ -29,7 +29,7 @@
       html += '<tr>'
         + '<td class="text-muted">' + (offset + i + 1) + '</td>'
         + '<td><div class="fw-semibold">' + _esc(row.EmployeeName || '') + '</div>'
-        + '<div class="text-muted r2k-text-75">' + _esc(row.EmployeeCode || '') + '</div></td>'
+        + '<div class="text-muted r2k-text-sm">' + _esc(row.EmployeeCode || '') + '</div></td>'
         + '<td class="fw-semibold">' + period + '</td>'
         + '<td>' + fmt(row.GrossSalary) + '</td>'
         + '<td class="text-danger">' + fmt(row.TotalDeductions) + '</td>'

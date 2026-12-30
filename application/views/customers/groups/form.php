@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $isEdit   = ($FormMode === 'edit');
 $d        = $FormData;
 $members  = $Members ?? [];
@@ -151,7 +151,7 @@ $pageHead = $isEdit ? 'Edit Customer Group' : 'Create Customer Group';
                                     <div class="table-responsive">
                                         <table class="table table-sm align-middle mb-0" id="cgMembersTable">
                                             <thead style="background:#f8f9fa;">
-                                                <tr class="r2k-text-75" style="text-transform:uppercase;color:#566a7f">
+                                                <tr class="r2k-text-sm" style="text-transform:uppercase;color:#566a7f">
                                                     <th style="width:36px;"></th>
                                                     <th>Customer</th>
                                                     <th style="width:120px;">Area</th>
@@ -287,7 +287,7 @@ $pageHead = $isEdit ? 'Edit Customer Group' : 'Create Customer Group';
                 '<td><button type="button" class="btn btn-sm btn-icon btn-outline-danger cg-remove-member" data-uid="' + m.uid + '" title="Remove"><i class="ph ph-x"></i></button></td>' +
             '</tr>';
         }).join('');
-        $('#cgMembersBox').html('<div class="table-responsive"><table class="table table-sm align-middle mb-0"><thead style="background:#f8f9fa;"><tr class="r2k-text-75" style="text-transform:uppercase;color:#566a7f"><th style="width:36px;"></th><th>Customer</th><th style="width:120px;">Area</th><th style="width:130px;">Mobile</th><th style="width:130px;text-align:right;">Balance</th><th style="width:90px;text-align:center;">Primary</th><th style="width:50px;"></th></tr></thead><tbody>' + rows + '</tbody></table></div>');
+        $('#cgMembersBox').html('<div class="table-responsive"><table class="table table-sm align-middle mb-0"><thead style="background:#f8f9fa;"><tr class="r2k-text-sm" style="text-transform:uppercase;color:#566a7f"><th style="width:36px;"></th><th>Customer</th><th style="width:120px;">Area</th><th style="width:130px;">Mobile</th><th style="width:130px;text-align:right;">Balance</th><th style="width:90px;text-align:center;">Primary</th><th style="width:50px;"></th></tr></thead><tbody>' + rows + '</tbody></table></div>');
         var inputs = _members.map(function (m) { return '<input type="hidden" name="MemberUIDs[]" value="' + m.uid + '">'; }).join('');
         inputs += '<input type="hidden" name="PrimaryUID" id="primaryUIDInput" value="' + (_primaryUID || '') + '">';
         $('#memberInputsContainer').html(inputs);

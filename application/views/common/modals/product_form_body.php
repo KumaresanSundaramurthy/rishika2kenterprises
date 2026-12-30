@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php
 $CI =& get_instance();
 $_orgUID          = (int)($CI->pageData['JwtData']->Org->OrgUID ?? 0);
@@ -139,8 +139,8 @@ if (!empty($_JwtData->GenSettings->EnableStorage)) {
                     <div id="prodAttachZone" class="prod-attach-zone" onclick="prodAttachTrigger(event)">
                         <div id="prodAttachEmpty" class="prod-attach-empty">
                             <i class="ph ph-image-square-plus" id="prodAttachIcon" style="font-size:2rem;color:#9ca3af;display:block;margin-bottom:6px;"></i>
-                            <div class="r2k-text-78" id="prodAttachLabel" style="font-weight:600;color:#6b7280">Drag &amp; drop images</div>
-                            <div class="r2k-text-70" id="prodAttachHint" style="color:#9ca3af;margin-top:3px">JPG, GIF or PNG · Max 5 · 5 MB total</div>
+                            <div class="r2k-text-md" id="prodAttachLabel" style="font-weight:600;color:#6b7280">Drag &amp; drop images</div>
+                            <div class="r2k-text-sm" id="prodAttachHint" style="color:#9ca3af;margin-top:3px">JPG, GIF or PNG · Max 5 · 5 MB total</div>
                         </div>
                     </div>
                     <!-- Preview list — outside the drop zone so thumbnail clicks don't trigger file input -->

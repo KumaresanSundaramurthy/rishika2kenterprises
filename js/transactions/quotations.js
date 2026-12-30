@@ -1,4 +1,4 @@
-// ── Quotations list — module-specific JS ─────────────────────────────────────
+﻿// ── Quotations list — module-specific JS ─────────────────────────────────────
 // Shared utilities (loadTransactionList, debounce, initTooltips) are in common.js
 // Date helpers (getDateRange, formatDate) are in /js/common/datefilter.js
 
@@ -161,23 +161,23 @@ function _buildQuotHtml(rows, offset) {
             var dueTs    = new Date(r.ValidityDate).getTime();
             var todayTs  = new Date(new Date().toDateString()).getTime();
             var diffDays = Math.round((dueTs - todayTs) / 86400000);
-            validityHtml += '<div class="r2k-text-xs" style="color:#6c757d">Due: ' + _esc(formatDateDisplay(r.ValidityDate)) + '</div>';
+            validityHtml += '<div class="text-muted r2k-text-xs">Due: ' + _esc(formatDateDisplay(r.ValidityDate)) + '</div>';
             if (diffDays < 0) {
                 dueClass      = 'trans-due-overdue';
                 var absDays   = Math.abs(diffDays);
-                validityHtml += '<div class="r2k-text-xs" style="color:#e67e22;font-weight:600;margin-top:3px"><i class="ph ph-clock-countdown r2k-text-sm"></i> since ' + absDays + ' day' + (absDays !== 1 ? 's' : '') + '</div>';
-                validityHtml += '<div style="margin-top:2px;"><span class="badge bg-label-danger r2k-text-65">Expired</span></div>';
+                validityHtml += '<div class="r2k-text-xs trans-overdue-since"><i class="ph ph-clock-countdown r2k-text-sm"></i> since ' + absDays + ' day' + (absDays !== 1 ? 's' : '') + '</div>';
+                validityHtml += '<div class="mt-1"><span class="badge bg-label-danger r2k-text-xs">Expired</span></div>';
             } else if (diffDays === 0) {
                 dueClass      = 'trans-due-soon';
-                validityHtml += '<div class="r2k-text-xs" style="color:#e67e22;font-weight:600;margin-top:3px"><i class="ph ph-clock-countdown r2k-text-sm"></i> expires today</div>';
+                validityHtml += '<div class="r2k-text-xs trans-overdue-since"><i class="ph ph-clock-countdown r2k-text-sm"></i> expires today</div>';
             } else if (diffDays <= 7) {
                 dueClass      = 'trans-due-soon';
-                validityHtml += '<div class="r2k-text-xs" style="color:#e67e22;font-weight:600;margin-top:3px"><i class="ph ph-clock-countdown r2k-text-sm"></i> in ' + diffDays + ' day' + (diffDays !== 1 ? 's' : '') + '</div>';
+                validityHtml += '<div class="r2k-text-xs trans-overdue-since"><i class="ph ph-clock-countdown r2k-text-sm"></i> in ' + diffDays + ' day' + (diffDays !== 1 ? 's' : '') + '</div>';
             } else {
-                validityHtml += '<div class="r2k-text-xs" style="color:#6c757d;margin-top:3px"><i class="ph ph-clock-countdown r2k-text-sm"></i> in ' + diffDays + ' days</div>';
+                validityHtml += '<div class="r2k-text-xs trans-due-safe"><i class="ph ph-clock-countdown r2k-text-sm"></i> in ' + diffDays + ' days</div>';
             }
         } else if (!isDraft && r.ValidityDate) {
-            validityHtml = '<div class="r2k-text-xs" style="color:#6c757d">Due: ' + _esc(formatDateDisplay(r.ValidityDate)) + '</div>';
+            validityHtml = '<div class="text-muted r2k-text-xs">Due: ' + _esc(formatDateDisplay(r.ValidityDate)) + '</div>';
         }
         var isOverdue = dueClass === 'trans-due-overdue';
 
@@ -214,7 +214,7 @@ function _buildQuotHtml(rows, offset) {
 
         /* Serial */
         html += '<td class="' + (showSerial ? '' : 'd-none') + ' table-serialno" style="width:44px">' +
-            '<span class="text-muted r2k-text-78">' + serial + '</span></td>';
+            '<span class="text-muted r2k-text-md">' + serial + '</span></td>';
 
         /* Quotation # */
         html += '<td>';
@@ -239,11 +239,11 @@ function _buildQuotHtml(rows, offset) {
                     ' data-url="/transactions/getAttachments"' +
                     ' data-module-uid="' + quotModUID + '"' +
                     ' title="' + parseInt(r.AttachmentCount, 10) + ' attachment(s)"' +
-                    ' style="font-size:var(--r2k-text-82);line-height:1;color:#0d6efd;">' +
+                    ' style="font-size:var(--r2k-text-md);line-height:1;color:#0d6efd;">' +
                     '<i class="ph ph-paperclip"></i></button>';
             }
             html += '</div>';
-            if (createdBy) { html += '<div class="r2k-text-xs" style="color:#bbb">by ' + _esc(createdBy) + '</div>'; }
+            if (createdBy) { html += '<div class="r2k-text-xs trans-by-label">by ' + _esc(createdBy) + '</div>'; }
         }
         html += '</td>';
 
@@ -263,10 +263,10 @@ function _buildQuotHtml(rows, offset) {
 
         /* Customer */
         html += '<td class="inv-party-td"><div class="d-flex align-items-center gap-2">';
-        html += '<div class="trans-party-avatar r2k-text-75" style="background:var(--r2k-avatar-bg);color:var(--r2k-avatar-fg);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0">' + _esc(initials) + '</div>';
+        html += '<div class="trans-party-avatar rounded-circle bg-label-secondary r2k-text-sm">' + _esc(initials) + '</div>';
         html += '<div><div class="trans-party-name">' + _esc(partyName) + '</div>';
-        if (area)   { html += '<div class="r2k-text-70" style="color:#888;margin-top:1px"><i class="ph ph-map-pin r2k-text-sm"></i> ' + _esc(area) + '</div>'; }
-        if (mobile) { html += '<div class="trans-party-mobile r2k-text-sm" style="color:#666;margin-top:1px">' + (cc ? _esc(cc) + ' ' : '') + _esc(mobile) + '</div>'; }
+        if (area)   { html += '<div class="trans-party-loc r2k-text-sm"><i class="ph ph-map-pin r2k-text-sm"></i> ' + _esc(area) + '</div>'; }
+        if (mobile) { html += '<div class="trans-party-mobile r2k-text-sm">' + (cc ? _esc(cc) + ' ' : '') + _esc(mobile) + '</div>'; }
         html += '</div></div>';
         if (mobile || email) {
             html += '<div class="inv-contact-icons">';
@@ -343,11 +343,11 @@ function _buildQuotHtml(rows, offset) {
         if (!isDraft && (mobile || email)) {
             if (hasSep) { html += '<li><hr class="dropdown-divider my-1"></li>'; }
             if (mobile) {
-                html += '<li><a class="dropdown-item inv-wa-link" href="javascript:void(0)" data-wa-url="https://wa.me/' + waNum + '" style="color:#25d366;"><i class="ph ph-whatsapp-logo me-2"></i>Share via WhatsApp</a></li>';
-                html += '<li class="d-none"><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="Customer" data-uid="' + parseInt(r.PartyUID, 10) + '" data-name="' + _esc(partyName) + '" data-mobile="' + _esc(mobile) + '" data-email="' + _esc(email) + '" data-module-uid="' + quotModUID + '" style="color:#0097a7;"><i class="ph ph-chat-dots me-2"></i>Send SMS</button></li>';
+                html += '<li><a class="dropdown-item inv-wa-link dd-wa" href="javascript:void(0)" data-wa-url="https://wa.me/' + waNum + '"><i class="ph ph-whatsapp-logo me-2"></i>Share via WhatsApp</a></li>';
+                html += '<li class="d-none"><button class="dropdown-item comm-send-single dd-sms" data-commtype="SMS" data-recipienttype="Customer" data-uid="' + parseInt(r.PartyUID, 10) + '" data-name="' + _esc(partyName) + '" data-mobile="' + _esc(mobile) + '" data-email="' + _esc(email) + '" data-module-uid="' + quotModUID + '"><i class="ph ph-chat-dots me-2"></i>Send SMS</button></li>';
             }
             if (email) {
-                html += '<li><button class="dropdown-item comm-send-single" data-commtype="Email" data-recipienttype="Customer" data-uid="' + parseInt(r.PartyUID, 10) + '" data-trans-uid="' + parseInt(r.TransUID, 10) + '" data-name="' + _esc(partyName) + '" data-mobile="' + _esc(mobile) + '" data-email="' + _esc(email) + '" data-module-uid="' + quotModUID + '" style="color:#1565c0;"><i class="ph ph-envelope me-2"></i>Send Email</button></li>';
+                html += '<li><button class="dropdown-item comm-send-single dd-email" data-commtype="Email" data-recipienttype="Customer" data-uid="' + parseInt(r.PartyUID, 10) + '" data-trans-uid="' + parseInt(r.TransUID, 10) + '" data-name="' + _esc(partyName) + '" data-mobile="' + _esc(mobile) + '" data-email="' + _esc(email) + '" data-module-uid="' + quotModUID + '"><i class="ph ph-envelope me-2"></i>Send Email</button></li>';
             }
             hasSep = true;
         }
@@ -355,8 +355,8 @@ function _buildQuotHtml(rows, offset) {
         if (!isTerminal && !isDraft) {
             if (hasSep) { html += '<li><hr class="dropdown-divider my-1"></li>'; }
             if (status === 'Accepted') {
-                html += '<li><button class="dropdown-item quot-status-update" data-uid="' + parseInt(r.TransUID, 10) + '" data-status="Converted" data-target="Invoice" style="color:#0891b2;"><i class="ph ph-arrows-left-right me-2"></i>Convert to Invoice</button></li>';
-                html += '<li><button class="dropdown-item quot-status-update" data-uid="' + parseInt(r.TransUID, 10) + '" data-status="Converted" data-target="SalesOrder" style="color:#7c3aed;"><i class="ph ph-arrows-left-right me-2"></i>Convert to Sales Order</button></li>';
+                html += '<li><button class="dropdown-item quot-status-update dd-convert" data-uid="' + parseInt(r.TransUID, 10) + '" data-status="Converted" data-target="Invoice"><i class="ph ph-arrows-left-right me-2"></i>Convert to Invoice</button></li>';
+                html += '<li><button class="dropdown-item quot-status-update dd-convert-so" data-uid="' + parseInt(r.TransUID, 10) + '" data-status="Converted" data-target="SalesOrder"><i class="ph ph-arrows-left-right me-2"></i>Convert to Sales Order</button></li>';
                 html += '<li><hr class="dropdown-divider my-1"></li>';
             }
             html += '<li><button class="dropdown-item text-warning quot-status-update" data-uid="' + parseInt(r.TransUID, 10) + '" data-status="Cancelled" data-num="' + _esc(r.UniqueNumber || '') + '"><i class="ph ph-x-circle me-2"></i>Cancel Quotation</button></li>';

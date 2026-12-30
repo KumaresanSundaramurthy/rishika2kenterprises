@@ -1,4 +1,4 @@
-// ── Payments Page — services migration ───────────────────────────────────────
+﻿// ── Payments Page — services migration ───────────────────────────────────────
 
 /* ── Module-level helpers ─────────────────────────────────────────────────── */
 
@@ -140,16 +140,16 @@ function _generatePaymentsHtml(rows) {
         var amtBadge = '';
         if (oaSrc && oaAppliedUID > 0) {
             var appliedNum = _esc(row.OnAccountAppliedTransNum || '');
-            amtBadge = '<span class="r2k-text-65" title="Applied to ' + appliedNum + '" style="font-weight:600;padding:1px 6px;border-radius:8px;background:#d1e7dd;color:#0a3622;border:1px solid #a3cfbb;cursor:default">Applied' + (appliedNum ? ' &#8594; ' + appliedNum : '') + '</span>';
+            amtBadge = '<span class="r2k-text-xs" title="Applied to ' + appliedNum + '" style="font-weight:600;padding:1px 6px;border-radius:8px;background:#d1e7dd;color:#0a3622;border:1px solid #a3cfbb;cursor:default">Applied' + (appliedNum ? ' &#8594; ' + appliedNum : '') + '</span>';
         } else if (oaSrc) {
-            amtBadge = '<span class="r2k-text-65" style="font-weight:600;padding:1px 6px;border-radius:8px;background:#fff3cd;color:#856404;border:1px solid #ffc107">On Account</span>';
+            amtBadge = '<span class="r2k-text-xs" style="font-weight:600;padding:1px 6px;border-radius:8px;background:#fff3cd;color:#856404;border:1px solid #ffc107">On Account</span>';
         } else if (isFromOA) {
             var srcNum = _esc(row.OnAccountSourcePaymentNum || '');
-            amtBadge = '<span class="r2k-text-65" title="Credit from ' + srcNum + '" style="font-weight:600;padding:1px 6px;border-radius:8px;background:#cfe2ff;color:#084298;border:1px solid #9ec5fe;cursor:default">On-Account' + (srcNum ? ' &#8592; ' + srcNum : '') + '</span>';
+            amtBadge = '<span class="r2k-text-xs" title="Credit from ' + srcNum + '" style="font-weight:600;padding:1px 6px;border-radius:8px;background:#cfe2ff;color:#084298;border:1px solid #9ec5fe;cursor:default">On-Account' + (srcNum ? ' &#8592; ' + srcNum : '') + '</span>';
         } else if ((row.SourceType || '') === 'CreditNote') {
-            amtBadge = '<span class="r2k-text-65" style="font-weight:600;padding:1px 6px;border-radius:8px;background:#f3e8ff;color:#6b21a8;border:1px solid #d8b4fe">Credit Note</span>';
+            amtBadge = '<span class="r2k-text-xs" style="font-weight:600;padding:1px 6px;border-radius:8px;background:#f3e8ff;color:#6b21a8;border:1px solid #d8b4fe">Credit Note</span>';
         } else if (parseFloat(row.ExcessAmount || 0) > 0) {
-            amtBadge = '<div class="r2k-text-70" style="color:#f59e0b">Excess: ' + _esc(cur) + ' ' + _pmtSmartDec(row.ExcessAmount) + '</div>';
+            amtBadge = '<div class="r2k-text-sm" style="color:#f59e0b">Excess: ' + _esc(cur) + ' ' + _pmtSmartDec(row.ExcessAmount) + '</div>';
         }
 
         // Linked doc
@@ -162,7 +162,7 @@ function _generatePaymentsHtml(rows) {
                 + ' data-number="' + _esc(row.TransNumber) + '"'
                 + ' data-date="" data-status="">'
                 + _esc(row.TransNumber) + '</a>'
-                + '<div class="text-muted r2k-text-70">' + (partyIsCust ? 'Invoice' : 'Purchase') + '</div>';
+                + '<div class="text-muted r2k-text-sm">' + (partyIsCust ? 'Invoice' : 'Purchase') + '</div>';
         } else {
             linkedDoc = '<span class="text-muted">—</span>';
         }
@@ -282,7 +282,7 @@ function _generatePaymentsHtml(rows) {
             + '<td>'
             + _pmtModeBadge(row.PaymentTypeName)
             + ((!parseInt(row.IsCash || 0, 10) && row.BankName)
-                ? '<div class="r2k-text-75" style="font-weight:500;color:#444;margin-top:3px">' + _esc(row.BankName) + '</div>'
+                ? '<div class="r2k-text-sm" style="font-weight:500;color:#444;margin-top:3px">' + _esc(row.BankName) + '</div>'
                   + (row.AccountNumber ? '<div class="text-muted r2k-text-xs font-monospace">' + _esc(row.AccountNumber) + '</div>' : '')
                 : '')
             + '</td>'
@@ -293,8 +293,8 @@ function _generatePaymentsHtml(rows) {
             + _pmtPartyAvatar(row.PartyName || '')
             + '<div>'
             + '<div style="font-weight:600;">' + _esc(row.PartyName || '—') + '</div>'
-            + (hasParty ? '<span class="r2k-text-65" style="font-weight:600;padding:1px 5px;border-radius:6px;background:' + partyTypeBg + ';color:' + partyTypeClr + '">' + partyTypeTxt + '</span>' : '')
-            + (row.PartyArea ? '<div class="r2k-text-xs" style="color:#888;margin-top:1px"><i class="ph ph-map-pin r2k-text-70"></i> ' + _esc(row.PartyArea) + '</div>' : '')
+            + (hasParty ? '<span class="r2k-text-xs" style="font-weight:600;padding:1px 5px;border-radius:6px;background:' + partyTypeBg + ';color:' + partyTypeClr + '">' + partyTypeTxt + '</span>' : '')
+            + (row.PartyArea ? '<div class="r2k-text-xs" style="color:#888;margin-top:1px"><i class="ph ph-map-pin r2k-text-sm"></i> ' + _esc(row.PartyArea) + '</div>' : '')
             + (fullMobile ? '<div class="r2k-text-xs" style="color:#666">' + _esc(fullMobile) + '</div>' : '')
             + '</div>'
             + '</div>'

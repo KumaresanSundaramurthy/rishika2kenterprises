@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 /**
  * Shared Add / Edit Additional Charge Modal
  * Opened by js/common/additional_charge_form.js via $(document).trigger('acFormOpen', [opts])
@@ -23,7 +23,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
                             </div>
                             <div>
                                 <div class="r2k-text-lg" id="acModalTitle" style="font-weight:800;color:#0d6efd;letter-spacing:.2px;line-height:1.2">Additional Charge</div>
-                                <div class="r2k-text-78" id="acModalSubtitle" style="color:#6c757d;margin-top:4px">Define a charge type for use in transactions</div>
+                                <div class="r2k-text-md" id="acModalSubtitle" style="color:#6c757d;margin-top:4px">Define a charge type for use in transactions</div>
                             </div>
                         </div>
                         <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">

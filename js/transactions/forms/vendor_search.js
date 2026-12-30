@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Vendor Search — shared across all purchase-side transaction pages.
  *
  * searchVendors(key)  — initialises the vendor Select2 dropdown on the element
@@ -86,11 +86,11 @@ function searchVendors(key) {
             var nameHtml   = d.name + (d.mobile ? ' <span class="r2k-text-85" style="color:#6c757d;font-weight:400">(' + d.mobile + ')</span>' : '');
             var balHtml    = _custBalanceHtml(d.balance, d.balanceType);
             var line2Parts = [];
-            if (d.area)    line2Parts.push('<span class="r2k-text-78" style="color:#8a8d93;font-style:italic">'         + d.area        + '</span>');
-            if (d.company) line2Parts.push('<span class="r2k-text-78" style="color:#696cff;font-style:italic">(' + d.company + ')</span>');
+            if (d.area)    line2Parts.push('<span class="r2k-text-md" style="color:#8a8d93;font-style:italic">'         + d.area        + '</span>');
+            if (d.company) line2Parts.push('<span class="r2k-text-md" style="color:#696cff;font-style:italic">(' + d.company + ')</span>');
             var line2Html  = line2Parts.length
                 ? line2Parts.join(' ')
-                : '<span class="r2k-text-78">&nbsp;</span>';
+                : '<span class="r2k-text-md">&nbsp;</span>';
             return $(
                 '<div style="display:flex;align-items:flex-start;gap:6px;">' +
                     '<div style="flex:1;min-width:0;">' +

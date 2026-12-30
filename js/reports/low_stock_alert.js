@@ -1,4 +1,4 @@
-(function () {
+﻿(function () {
     'use strict';
 
 
@@ -37,7 +37,7 @@
         var $footer = $('#lsTblFooter');
 
         if (!rows || rows.length === 0) {
-            $tbody.html('<tr><td colspan="9"><div class="rpt-empty"><i class="ph ph-check-circle" style="color:#16a34a"></i><div class="rpt-empty-title">All products are well stocked</div><div class="r2k-text-82">No items below their minimum threshold</div></div></td></tr>');
+            $tbody.html('<tr><td colspan="9"><div class="rpt-empty"><i class="ph ph-check-circle" style="color:#16a34a"></i><div class="rpt-empty-title">All products are well stocked</div><div class="r2k-text-md">No items below their minimum threshold</div></div></td></tr>');
             $footer.addClass('d-none');
             _updateStats(0, 0, 0, 0);
             return;

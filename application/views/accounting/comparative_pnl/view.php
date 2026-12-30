@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $this->load->view('common/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -70,7 +70,7 @@ $this->load->view('common/header'); ?>
                                 <div class="card-body p-3 d-flex align-items-center gap-3">
                                     <div class="comp-sum-icon comp-icon-inc"><i class="ph ph-trend-up fs-4"></i></div>
                                     <div>
-                                        <div class="text-muted r2k-text-75">Income Variance</div>
+                                        <div class="text-muted r2k-text-sm">Income Variance</div>
                                         <div class="fw-bold r2k-text-md" id="cmpSumIncVar">—</div>
                                         <div class="text-muted r2k-text-sm" id="cmpSumIncPct">—</div>
                                     </div>
@@ -82,7 +82,7 @@ $this->load->view('common/header'); ?>
                                 <div class="card-body p-3 d-flex align-items-center gap-3">
                                     <div class="comp-sum-icon comp-icon-exp"><i class="ph ph-trend-down fs-4"></i></div>
                                     <div>
-                                        <div class="text-muted r2k-text-75">Expense Variance</div>
+                                        <div class="text-muted r2k-text-sm">Expense Variance</div>
                                         <div class="fw-bold r2k-text-md" id="cmpSumExpVar">—</div>
                                         <div class="text-muted r2k-text-sm" id="cmpSumExpPct">—</div>
                                     </div>
@@ -94,7 +94,7 @@ $this->load->view('common/header'); ?>
                                 <div class="card-body p-3 d-flex align-items-center gap-3">
                                     <div class="comp-sum-icon comp-icon-net" id="cmpSumNetIcon"><i class="ph ph-money fs-4"></i></div>
                                     <div>
-                                        <div class="text-muted r2k-text-75">Period 1 Net</div>
+                                        <div class="text-muted r2k-text-sm">Period 1 Net</div>
                                         <div class="fw-bold r2k-text-md" id="cmpSumNet1">—</div>
                                         <div class="text-muted r2k-text-sm">P2: <span id="cmpSumNet2">—</span></div>
                                     </div>
@@ -106,7 +106,7 @@ $this->load->view('common/header'); ?>
                                 <div class="card-body p-3 d-flex align-items-center gap-3">
                                     <div class="comp-sum-icon comp-icon-var" id="cmpSumVarIcon"><i class="ph ph-arrows-left-right fs-4"></i></div>
                                     <div>
-                                        <div class="text-muted r2k-text-75">Net Variance</div>
+                                        <div class="text-muted r2k-text-sm">Net Variance</div>
                                         <div class="fw-bold r2k-text-md" id="cmpSumNetVar">—</div>
                                         <div class="text-muted r2k-text-sm" id="cmpSumNetPct">—</div>
                                     </div>
@@ -228,18 +228,18 @@ $this->load->view('common/header'); ?>
      */
     function _cmpRows(rows, p1Label, p2Label, higherIsBetter) {
         if (!rows || !rows.length) {
-            return '<tr><td colspan="5" class="text-center text-muted py-3 r2k-text-82">No accounts</td></tr>';
+            return '<tr><td colspan="5" class="text-center text-muted py-3 r2k-text-md">No accounts</td></tr>';
         }
         var html = '';
         $.each(rows, function (i, r) {
             html += '<tr class="comp-row">'
-                + '<td class="r2k-text-82">' + _esc(r.LedgerName)
-                + (r.LedgerCode ? '<code class="r2k-text-70" style="color:#7c3aed;display:block">' + _esc(r.LedgerCode) + '</code>' : '')
+                + '<td class="r2k-text-md">' + _esc(r.LedgerName)
+                + (r.LedgerCode ? '<code class="r2k-text-sm" style="color:#7c3aed;display:block">' + _esc(r.LedgerCode) + '</code>' : '')
                 + '</td>'
-                + '<td class="text-end fw-semibold comp-p1-val r2k-text-82">' + _cmpFmt(r.Net1) + '</td>'
-                + '<td class="text-end comp-p2-val r2k-text-82">' + _cmpFmt(r.Net2) + '</td>'
-                + '<td class="text-end r2k-text-82">' + _cmpVar(r.Variance, higherIsBetter) + '</td>'
-                + '<td class="text-center r2k-text-82">' + _cmpPct(r.PctChange, higherIsBetter) + '</td>'
+                + '<td class="text-end fw-semibold comp-p1-val r2k-text-md">' + _cmpFmt(r.Net1) + '</td>'
+                + '<td class="text-end comp-p2-val r2k-text-md">' + _cmpFmt(r.Net2) + '</td>'
+                + '<td class="text-end r2k-text-md">' + _cmpVar(r.Variance, higherIsBetter) + '</td>'
+                + '<td class="text-center r2k-text-md">' + _cmpPct(r.PctChange, higherIsBetter) + '</td>'
                 + '</tr>';
         });
         return html;
@@ -261,7 +261,7 @@ $this->load->view('common/header'); ?>
             + '<div class="text-center mb-3 pl-print-header">'
             + '<div class="fw-bold r2k-text-md">' + orgName + '</div>'
             + '<div class="fw-semibold r2k-text-90">Comparative Profit &amp; Loss Statement</div>'
-            + '<div class="text-muted r2k-text-78">' + p1Label + ': ' + _esc(d.P1From || '') + ' – ' + _esc(d.P1To || '') + ' &nbsp;|&nbsp; ' + p2Label + ': ' + _esc(d.P2From || '') + ' – ' + _esc(d.P2To || '') + '</div>'
+            + '<div class="text-muted r2k-text-md">' + p1Label + ': ' + _esc(d.P1From || '') + ' – ' + _esc(d.P1To || '') + ' &nbsp;|&nbsp; ' + p2Label + ': ' + _esc(d.P2From || '') + ' – ' + _esc(d.P2To || '') + '</div>'
             + '</div>';
 
         /* ── INCOME table ── */

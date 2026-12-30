@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 
 var _tlFilter      = {};
 var _tlProdCache   = null;
@@ -64,13 +64,13 @@ function _generateTimelineHtml(rows) {
         // Item cell
         var itemHtml = '<div class="fw-semibold">' + escHtml(row.ItemName) + '</div>';
         if (row.SnapItemName && row.SnapItemName !== row.ItemName) {
-            itemHtml += '<div class="text-muted r2k-text-xs"><i class="ph ph-clock-counter-clockwise me-1" style="color:#94a3b8;"></i>At movement: ' + escHtml(row.SnapItemName) + '</div>';
+            itemHtml += '<div class="text-muted r2k-text-xs"><i class="ph ph-clock-counter-clockwise me-1 inv-tl-clock"></i>At movement: ' + escHtml(row.SnapItemName) + '</div>';
         }
-        if (row.PartNumber) itemHtml += '<div class="text-muted r2k-text-70">Part# ' + escHtml(row.PartNumber) + '</div>';
+        if (row.PartNumber) itemHtml += '<div class="text-muted r2k-text-sm">Part# ' + escHtml(row.PartNumber) + '</div>';
         itemHtml += '<div class="d-flex align-items-center flex-wrap gap-1 mt-1 r2k-text-sm">';
         itemHtml += row.ProductType === 'Service'
-            ? '<span class="badge bg-label-info r2k-text-65">Service</span>'
-            : '<span class="badge bg-label-primary r2k-text-65">Product</span>';
+            ? '<span class="badge bg-label-info r2k-text-xs">Service</span>'
+            : '<span class="badge bg-label-primary r2k-text-xs">Product</span>';
         if (row.HSNSACCode) itemHtml += '<span class="text-muted r2k-text-xs"><strong>HSN:</strong> ' + escHtml(row.HSNSACCode) + '</span>';
         if (row.PartNumber) {
             itemHtml += '<span title="Barcode — ' + escHtml(row.PartNumber) + '" style="cursor:default;line-height:1;"><i class="ph ph-barcode text-primary r2k-text-lg" style="vertical-align:middle"></i></span>'
@@ -86,43 +86,43 @@ function _generateTimelineHtml(rows) {
 
         // In / Out / Price
         var inHtml = isIN
-            ? '<span class="fw-bold" style="color:#16a34a;">' + invSmartQty(qty) + '</span> <span class="r2k-text-78" style="color:#6c757d">' + escHtml(row.UnitName || 'PCS') + '</span>'
+            ? '<span class="fw-bold inv-qty-in">' + invSmartQty(qty) + '</span> <span class="r2k-text-md inv-tl-unit">' + escHtml(row.UnitName || 'PCS') + '</span>'
             : '<span class="text-muted">—</span>';
         var outHtml = !isIN
-            ? '<span class="fw-bold" style="color:#dc2626;">' + invSmartQty(qty) + '</span> <span class="r2k-text-78" style="color:#6c757d">' + escHtml(row.UnitName || 'PCS') + '</span>'
+            ? '<span class="fw-bold inv-qty-out">' + invSmartQty(qty) + '</span> <span class="r2k-text-md inv-tl-unit">' + escHtml(row.UnitName || 'PCS') + '</span>'
             : '<span class="text-muted">—</span>';
         var priceHtml = cost > 0
-            ? '<span style="font-weight:600;">' + TlCurrency + ' ' + parseFloat(cost).toFixed(TlDecimals) + '</span>'
+            ? '<span class="fw-semibold">' + TlCurrency + ' ' + parseFloat(cost).toFixed(TlDecimals) + '</span>'
             : '<span class="text-muted">—</span>';
 
         // Source
         var sourceHtml;
         if (refNum && canView) {
-            sourceHtml = '<a href="javascript:void(0);" class="viewTransaction"'
+            sourceHtml = '<a href="javascript:void(0);" class="viewTransaction fw-semibold text-decoration-none"'
                 + ' data-uid="' + txUID + '" data-module="' + moduleUID + '" data-type="' + txType + '"'
                 + ' data-number="' + escHtml(refNum) + '" data-date="' + escHtml(row.TransDate || '') + '"'
                 + ' data-status="' + escHtml(row.DocStatus || '') + '"'
-                + ' style="font-weight:600;color:' + modMeta.color + ';text-decoration:none;" title="Click to view details"'
+                + ' style="color:' + modMeta.color + ';" title="Click to view details"'
                 + ' onmouseover="this.style.textDecoration=\'underline\'" onmouseout="this.style.textDecoration=\'none\'">'
                 + escHtml(refNum) + '</a>';
         } else if (refNum) {
-            sourceHtml = '<div style="font-weight:600;color:' + modMeta.color + ';">' + escHtml(refNum) + '</div>';
+            sourceHtml = '<div class="fw-semibold" style="color:' + modMeta.color + ';">' + escHtml(refNum) + '</div>';
         } else {
-            sourceHtml = '<div style="font-weight:600;color:' + modMeta.color + ';">' + escHtml(modMeta.label) + '</div>';
+            sourceHtml = '<div class="fw-semibold" style="color:' + modMeta.color + ';">' + escHtml(modMeta.label) + '</div>';
         }
-        sourceHtml += '<div class="r2k-text-sm" style="color:#6c757d">' + escHtml(modMeta.label) + '</div>';
+        sourceHtml += '<div class="r2k-text-sm text-muted">' + escHtml(modMeta.label) + '</div>';
 
         // Category / Remarks / Date
         var catHtml = row.CategoryName
-            ? '<span class="badge text-bg-light border r2k-text-70" style="font-weight:500">' + escHtml(row.CategoryName) + '</span>'
+            ? '<span class="badge text-bg-light border r2k-text-sm fw-medium">' + escHtml(row.CategoryName) + '</span>'
             : '<span class="text-muted">—</span>';
         var remarks = row.Remarks || '';
         var remarksHtml = remarks
-            ? '<div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="' + escHtml(remarks) + '">' + escHtml(remarks) + '</div>'
+            ? '<div class="inv-tl-remarks" title="' + escHtml(remarks) + '">' + escHtml(remarks) + '</div>'
             : '<span class="text-muted">—</span>';
         var byName  = (row.CreatedByName || '').trim();
         var dateHtml = '<div>' + effDate + '</div>'
-            + (byName ? '<div class="r2k-text-70" style="color:#6c757d">by ' + escHtml(byName) + '</div>' : '');
+            + (byName ? '<div class="r2k-text-sm text-muted">by ' + escHtml(byName) + '</div>' : '');
 
         // Actions
         var actHtml = '<button class="btn btn-icon btn-sm tlEditAdjBtn"'
@@ -134,9 +134,9 @@ function _generateTimelineHtml(rows) {
 
         html += '<tr>'
             + '<td>' + itemHtml + '</td>'
-            + '<td style="text-align:right;">' + inHtml + '</td>'
-            + '<td style="text-align:right;">' + outHtml + '</td>'
-            + '<td style="text-align:right;">' + priceHtml + '</td>'
+            + '<td class="text-end">' + inHtml + '</td>'
+            + '<td class="text-end">' + outHtml + '</td>'
+            + '<td class="text-end">' + priceHtml + '</td>'
             + '<td>' + sourceHtml + '</td>'
             + '<td>' + catHtml + '</td>'
             + '<td style="max-width:160px;">' + remarksHtml + '</td>'
@@ -152,7 +152,7 @@ function tlLoadPage(pageNo) {
     var $wrap = $('#tlTableBody');
     $wrap.html('<tr><td colspan="9"><div class="d-flex flex-column align-items-center justify-content-center py-5 gap-2">'
         + '<div class="spinner-border text-primary" style="width:2rem;height:2rem;" role="status"></div>'
-        + '<span class="text-muted r2k-text-82">Loading movements…</span>'
+        + '<span class="text-muted r2k-text-md">Loading movements…</span>'
         + '</div></td></tr>');
     $('#tlPagination').addClass('r2k-pag-hidden');
     ajaxLoading(0);

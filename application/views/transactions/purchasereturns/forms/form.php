@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php
 $isEdit      = isset($PRData);
 $isDraftEdit = $isEdit && ($PRData->DocStatus === 'Draft');
@@ -79,25 +79,25 @@ if ($isEdit) {
                                     <?php if ($isEdit && !$isDraftEdit): ?>
                                     <div class="d-flex align-items-center gap-3 mt-1">
                                         <div class="d-flex align-items-center gap-1">
-                                            <span class="r2k-text-70" style="color:#8592a3">Return Amount</span>
-                                            <span class="r2k-text-82" style="font-weight:600"><?php echo $hCurrency . ' ' . smartDecimal($hNetAmt, $hDecimals, true); ?></span>
+                                            <span class="r2k-text-sm" style="color:#8592a3">Return Amount</span>
+                                            <span class="r2k-text-md" style="font-weight:600"><?php echo $hCurrency . ' ' . smartDecimal($hNetAmt, $hDecimals, true); ?></span>
                                         </div>
                                         <?php if ($hPaidAmt > 0): ?>
                                         <div class="d-flex align-items-center gap-1">
-                                            <span class="r2k-text-70" style="color:#8592a3">Received</span>
-                                            <span class="r2k-text-82" style="font-weight:600;color:#28a745"><?php echo $hCurrency . ' ' . smartDecimal($hPaidAmt, $hDecimals, true); ?></span>
+                                            <span class="r2k-text-sm" style="color:#8592a3">Received</span>
+                                            <span class="r2k-text-md" style="font-weight:600;color:#28a745"><?php echo $hCurrency . ' ' . smartDecimal($hPaidAmt, $hDecimals, true); ?></span>
                                         </div>
                                         <?php endif; ?>
                                         <?php if ($hBalAmt > 0.009): ?>
                                         <div class="d-flex align-items-center gap-1">
-                                            <span class="r2k-text-70" style="color:#8592a3">Balance</span>
-                                            <span class="r2k-text-82" style="font-weight:600;color:#dc3545"><?php echo $hCurrency . ' ' . smartDecimal($hBalAmt, $hDecimals, true); ?></span>
+                                            <span class="r2k-text-sm" style="color:#8592a3">Balance</span>
+                                            <span class="r2k-text-md" style="font-weight:600;color:#dc3545"><?php echo $hCurrency . ' ' . smartDecimal($hBalAmt, $hDecimals, true); ?></span>
                                         </div>
                                         <?php endif; ?>
                                         <?php if (!empty($PRData->TransDate)): ?>
                                         <div class="d-flex align-items-center gap-1">
-                                            <span class="r2k-text-70" style="color:#8592a3">Date</span>
-                                            <span class="r2k-text-78" style="color:#566a7f"><?php echo htmlspecialchars(format_datedisplay($PRData->TransDate)); ?></span>
+                                            <span class="r2k-text-sm" style="color:#8592a3">Date</span>
+                                            <span class="r2k-text-md" style="color:#566a7f"><?php echo htmlspecialchars(format_datedisplay($PRData->TransDate)); ?></span>
                                         </div>
                                         <?php endif; ?>
                                     </div>

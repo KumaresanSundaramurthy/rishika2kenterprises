@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 /**
  * Reusable filter bar partial for transaction list pages.
  *
@@ -57,7 +57,7 @@ $partyLabel = ($partyType === 'vendor') ? 'Vendor' : 'Customer';
             <i class="ph ph-x tfb-clear-x d-none r2k-text-md" style="margin-left:2px"></i>
             <i class="ph ph-caret-down r2k-text-sm"></i>
         </button>
-        <ul class="dropdown-menu shadow r2k-text-82" style="min-width:160px">
+        <ul class="dropdown-menu shadow r2k-text-md" style="min-width:160px">
             <li><a class="dropdown-item tfb-status-item" href="javascript:void(0);" data-val="Pending">
                 <span class="badge me-1" style="background:#fff3e0;color:#e65100;border:1px solid #ffcc80;font-weight:500;">●</span> Pending
             </a></li>
@@ -83,7 +83,7 @@ $partyLabel = ($partyType === 'vendor') ? 'Vendor' : 'Customer';
             <i class="ph ph-x tfb-clear-x d-none r2k-text-md" style="margin-left:2px"></i>
             <i class="ph ph-caret-down r2k-text-sm"></i>
         </button>
-        <ul class="dropdown-menu shadow r2k-text-82" style="min-width:160px">
+        <ul class="dropdown-menu shadow r2k-text-md" style="min-width:160px">
             <?php foreach ($paymentTypes as $pt): ?>
             <li><a class="dropdown-item tfb-mode-item" href="javascript:void(0);"
                    data-val="<?php echo htmlspecialchars($pt->Name, ENT_QUOTES); ?>">
@@ -108,7 +108,7 @@ $partyLabel = ($partyType === 'vendor') ? 'Vendor' : 'Customer';
             <i class="ph ph-x tfb-clear-x d-none r2k-text-md" style="margin-left:2px"></i>
             <i class="ph ph-caret-down r2k-text-sm"></i>
         </button>
-        <div class="dropdown-menu shadow tfb-party-dropdown p-0 r2k-text-82" style="min-width:230px">
+        <div class="dropdown-menu shadow tfb-party-dropdown p-0 r2k-text-md" style="min-width:230px">
             <div class="p-2 border-bottom">
                 <input type="text" id="tfbPartySearch" class="form-control form-control-sm"
                        placeholder="Search <?php echo strtolower($partyLabel); ?>…" autocomplete="off">
@@ -133,7 +133,7 @@ $partyLabel = ($partyType === 'vendor') ? 'Vendor' : 'Customer';
             <i class="ph ph-x tfb-clear-x d-none r2k-text-md" style="margin-left:2px"></i>
             <i class="ph ph-caret-down r2k-text-sm"></i>
         </button>
-        <ul class="dropdown-menu shadow r2k-text-82" style="min-width:180px;max-height:220px;overflow-y:auto">
+        <ul class="dropdown-menu shadow r2k-text-md" style="min-width:180px;max-height:220px;overflow-y:auto">
             <?php foreach ($orgUsers as $u): ?>
             <li><a class="dropdown-item tfb-user-item" href="javascript:void(0);"
                    data-uid="<?php echo (int)($u->UserUID ?? 0); ?>"

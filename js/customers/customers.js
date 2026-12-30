@@ -1,4 +1,4 @@
-// ── Select-all (Pattern 3) state ──────────────────────────────────────────
+﻿// ── Select-all (Pattern 3) state ──────────────────────────────────────────
 var _custSelectAllMode = false;
 var _custTotalRecords  = 0;
 var _custPageCount     = 0;
@@ -290,9 +290,9 @@ function generateCustomersHtml(data, serialStart) {
             var fullMobile = (list.CountryCode ? list.CountryCode + ' ' : '') + list.MobileNumber;
             var waNum = (list.CountryCode + list.MobileNumber).replace(/[^0-9]/g, '');
             mobileHtml = '<div class="d-flex align-items-center gap-1">'
-                + '<span class="copy-mobile cursor-pointer r2k-text-82" data-mobile="' + _escHtmlAttr(list.MobileNumber) + '" data-bs-toggle="tooltip" data-bs-placement="top" title="Click to copy mobile number">'
+                + '<span class="copy-mobile cursor-pointer r2k-text-md" data-mobile="' + _escHtmlAttr(list.MobileNumber) + '" data-bs-toggle="tooltip" data-bs-placement="top" title="Click to copy mobile number">'
                 + _esc(fullMobile) + '</span></div>'
-                + '<a href="https://wa.me/' + _escHtmlAttr(waNum) + '?text=Hi" target="_blank" class="text-success r2k-text-75"><i class="ph ph-whatsapp-logo me-1"></i>WhatsApp</a>';
+                + '<a href="https://wa.me/' + _escHtmlAttr(waNum) + '?text=Hi" target="_blank" class="text-success r2k-text-sm"><i class="ph ph-whatsapp-logo me-1"></i>WhatsApp</a>';
         } else {
             mobileHtml = '<span class="text-muted">—</span>';
         }
@@ -300,10 +300,10 @@ function generateCustomersHtml(data, serialStart) {
         /* GSTIN / Company */
         var gstinHtml = '';
         if (list.GSTIN) {
-            gstinHtml += '<div class="r2k-text-82 font-monospace">' + _esc(list.GSTIN) + '</div>';
+            gstinHtml += '<div class="r2k-text-md font-monospace">' + _esc(list.GSTIN) + '</div>';
         }
         if (list.CompanyName) {
-            gstinHtml += '<div class="text-muted r2k-text-75">' + _esc(list.CompanyName) + '</div>';
+            gstinHtml += '<div class="text-muted r2k-text-sm">' + _esc(list.CompanyName) + '</div>';
         } else if (!list.GSTIN) {
             gstinHtml = '<span class="text-muted">—</span>';
         }
@@ -314,7 +314,7 @@ function generateCustomersHtml(data, serialStart) {
         var balClass = bal === 0 ? 'text-muted' : (balType === 'Debit' ? 'text-success' : 'text-danger');
         var balLabel = bal === 0 ? '' : (balType === 'Debit' ? 'To Collect' : 'To Pay');
         var balHtml  = '<div class="fw-semibold ' + balClass + '">' + sym + ' ' + (typeof smartDecimal === 'function' ? smartDecimal(bal) : bal) + '</div>'
-                     + '<div class="r2k-text-sm" style="color:#aaa">' + balLabel + '</div>';
+                     + '<div class="r2k-text-sm cust-bal-label">' + balLabel + '</div>';
 
         /* Updated On */
         var dtObj    = r2kFormatDateTime(list.UpdatedOn);
@@ -345,7 +345,7 @@ function generateCustomersHtml(data, serialStart) {
 
         html += '<tr>'
             + '<td><div class="form-check mb-0"><input class="form-check-input table-chkbox customerCheck" type="checkbox" value="' + uid + '"></div></td>'
-            + '<td class="' + (showSerial ? '' : 'd-none') + ' table-serialno"><span class="text-muted r2k-text-78">' + sno + '</span></td>'
+            + '<td class="' + (showSerial ? '' : 'd-none') + ' table-serialno"><span class="text-muted r2k-text-md">' + sno + '</span></td>'
             + '<td>'
             +   '<div class="d-flex align-items-center gap-2">'
             +     '<div class="avatar avatar-sm me-1">' + avatarHtml + '</div>'
@@ -359,13 +359,13 @@ function generateCustomersHtml(data, serialStart) {
             +           '</div>'
                     ) : '')
             +       '<div class="mt-1"><div class="dropdown d-inline-block">'
-            +         '<span class="badge ' + badgeClass + ' cursor-pointer r2k-text-xs" data-bs-toggle="dropdown">' + badgeText + ' <i class="ph ph-caret-down r2k-text-65"></i></span>'
+            +         '<span class="badge ' + badgeClass + ' cursor-pointer r2k-text-xs" data-bs-toggle="dropdown">' + badgeText + ' <i class="ph ph-caret-down r2k-text-xs"></i></span>'
             +         '<ul class="dropdown-menu r2k-action-menu"><li><button class="dropdown-item cust-status-toggle" data-uid="' + uid + '" data-newstatus="' + toggleSt + '">' + toggleIcon + '</button></li></ul>'
             +       '</div></div>'
             +     '</div>'
             +   '</div>'
             + '</td>'
-            + '<td>' + (list.Area ? '<span class="r2k-text-82">' + _esc(list.Area) + '</span>' : '<span class="text-muted">—</span>') + '</td>'
+            + '<td>' + (list.Area ? '<span class="r2k-text-md">' + _esc(list.Area) + '</span>' : '<span class="text-muted">—</span>') + '</td>'
             + '<td>' + mobileHtml + '</td>'
             + '<td>' + gstinHtml + '</td>'
             + '<td>' + balHtml + '</td>'
@@ -450,13 +450,13 @@ function generateGroupsHtml(data, serialStart) {
         /* Outstanding cell */
         var outstandingHtml;
         if (receivable > 0) {
-            outstandingHtml = '<div class="grp-balance-value text-success r2k-text-82" style="font-weight:600;color:#28a745">' +
+            outstandingHtml = '<div class="grp-balance-value cust-outstanding-pos r2k-text-md">' +
                               currencySymbol + ' ' + smartDecimal(receivable) + '</div>' +
-                              '<div class="grp-balance-type r2k-text-70">Receivable</div>';
+                              '<div class="grp-balance-type r2k-text-sm">Receivable</div>';
         } else if (payable > 0) {
-            outstandingHtml = '<div class="grp-balance-value text-danger r2k-text-82" style="font-weight:600;color:#dc3545">' +
+            outstandingHtml = '<div class="grp-balance-value cust-outstanding-neg r2k-text-md">' +
                               currencySymbol + ' ' + smartDecimal(payable) + '</div>' +
-                              '<div class="grp-balance-type r2k-text-70">Payable</div>';
+                              '<div class="grp-balance-type r2k-text-sm">Payable</div>';
         } else {
             outstandingHtml = '<span class="text-muted grp-balance-settled r2k-text-md">Settled</span>';
         }
@@ -465,7 +465,7 @@ function generateGroupsHtml(data, serialStart) {
         var contactHtml;
         if (row.ContactPerson || row.Mobile) {
             contactHtml = '';
-            if (row.ContactPerson) contactHtml += '<div class="r2k-text-82">' + _esc(row.ContactPerson) + '</div>';
+            if (row.ContactPerson) contactHtml += '<div class="r2k-text-md">' + _esc(row.ContactPerson) + '</div>';
             if (row.Mobile)        contactHtml += '<div class="text-muted r2k-text-74">' + _esc(row.Mobile) + '</div>';
         } else {
             contactHtml = '<span class="text-muted">—</span>';
@@ -478,17 +478,17 @@ function generateGroupsHtml(data, serialStart) {
                 '<div class="fw-semibold">' +
                     '<button type="button" class="btn btn-link p-0 text-body fw-semibold grp-view-btn" data-uid="' + uid + '" title="View group details" aria-label="View group details: ' + name + '" style="text-decoration:none;font-size:inherit;">' + name + '</button>' +
                 '</div>' +
-                (primary ? '<div class="text-muted r2k-text-74"><i class="ph ph-star r2k-text-sm" style="color:#f59e0b"></i> ' + primary + '</div>' : '') +
+                (primary ? '<div class="text-muted r2k-text-74"><i class="ph ph-star r2k-text-sm r2k-star"></i> ' + primary + '</div>' : '') +
             '</td>' +
             '<td>' + (code ? '<span class="r2k-text-md font-monospace">' + code + '</span>' : '<span class="text-muted">—</span>') + '</td>' +
-            '<td><span class="badge r2k-text-sm" style="background:' + tc.bg + ';color:' + tc.c + ';font-weight:600">' + groupType + '</span></td>' +
-            '<td class="text-center"><span class="badge bg-label-primary r2k-text-78">' + members + '</span></td>' +
+            '<td><span class="badge r2k-text-sm fw-semibold" style="background:' + tc.bg + ';color:' + tc.c + '">' + groupType + '</span></td>' +
+            '<td class="text-center"><span class="badge bg-label-primary r2k-text-md">' + members + '</span></td>' +
             '<td>' + contactHtml + '</td>' +
             '<td class="text-end">' + outstandingHtml + '</td>' +
             '<td>' +
                 '<div class="dropdown d-inline-block">' +
                     '<span class="badge ' + (isActive ? 'bg-label-success' : 'bg-label-danger') + ' cursor-pointer r2k-text-xs" data-bs-toggle="dropdown">' +
-                        (isActive ? 'Active' : 'Inactive') + ' <i class="ph ph-caret-down r2k-text-65"></i>' +
+                        (isActive ? 'Active' : 'Inactive') + ' <i class="ph ph-caret-down r2k-text-xs"></i>' +
                     '</span>' +
                     '<ul class="dropdown-menu r2k-action-menu">' +
                         '<li><button class="dropdown-item grp-status-toggle" data-uid="' + uid + '" data-newstatus="' + (isActive ? 0 : 1) + '">' +

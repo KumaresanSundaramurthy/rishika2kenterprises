@@ -1,4 +1,4 @@
-// ── Transaction pages — shared utilities ──────────────────────────────────────
+﻿// ── Transaction pages — shared utilities ──────────────────────────────────────
 // Requires: jQuery, Bootstrap, datefilter.js (getDateRange, formatDate),
 //           and page globals: PageNo, RowLimit, Filter, ModuleId,
 //           ModuleTable, ModulePag, CsrfName, CsrfToken
@@ -334,8 +334,8 @@ function _buildPaymentPanelHtml(payments, accentHex) {
         }
         html += '<div class="d-flex justify-content-between align-items-start gap-2">';
         html += '  <div style="min-width:0;">';
-        html += '    <div class="r2k-text-82" style="font-weight:600;color:' + accentHex + '">&#8377;' + amt + '</div>';
-        html += '    <div class="r2k-text-75" style="color:#566a7f">' + mode + '</div>';
+        html += '    <div class="r2k-text-md" style="font-weight:600;color:' + accentHex + '">&#8377;' + amt + '</div>';
+        html += '    <div class="r2k-text-sm" style="color:#566a7f">' + mode + '</div>';
         if (date || ref) {
             html += '  <div class="r2k-text-sm" style="color:#aaa;margin-top:1px">';
             if (date) html += date;

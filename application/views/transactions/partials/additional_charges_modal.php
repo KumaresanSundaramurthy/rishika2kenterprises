@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 /**
  * "View All Charges" modal + Add/Edit Charge modal — shared across all transaction forms.
  * Uses the JS global _transAdditionalCharges (already loaded from Upstash).
@@ -23,7 +23,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
                             </div>
                             <div>
                                 <div class="r2k-text-md" style="font-weight:800;color:#0d6efd">All Additional Charges</div>
-                                <div class="r2k-text-75" style="color:#6c757d;margin-top:3px">
+                                <div class="r2k-text-sm" style="color:#6c757d;margin-top:3px">
                                     Highlighted rows are already in this transaction
                                 </div>
                             </div>

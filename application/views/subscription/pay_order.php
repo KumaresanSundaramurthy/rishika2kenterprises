@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') OR exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') OR exit('No direct script access allowed'); ?>
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
     <div class="layout-container">
         <?php $this->load->view('common/menu_view'); ?>
@@ -77,7 +77,7 @@
                                         <span class="spinner-border spinner-border-sm d-none ms-1" id="paySpinner"></span>
                                     </button>
 
-                                    <p class="text-center text-muted mt-3 r2k-text-75">
+                                    <p class="text-center text-muted mt-3 r2k-text-sm">
                                         <i class="ph ph-lock me-1"></i>Secured by Razorpay &mdash; your payment details are never stored here.
                                     </p>
 
@@ -85,7 +85,7 @@
                             </div>
 
                             <div class="text-center">
-                                <a href="<?= htmlspecialchars($backUrl) ?>" class="text-muted" style="font-size:var(--r2k-text-82);">
+                                <a href="<?= htmlspecialchars($backUrl) ?>" class="text-muted" style="font-size:var(--r2k-text-md);">
                                     <i class="ph ph-arrow-left me-1"></i>Back
                                 </a>
                             </div>

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Cost Center Report
  * Shows Income, Expenditure and Net P&L per cost center for a date range.
  */
@@ -27,7 +27,7 @@
         if (!rows.length) {
             $tbody.html('<tr><td colspan="6"><div class="cc-empty"><i class="ph ph-buildings"></i>'
                 + '<div class="r2k-text-90" style="font-weight:600;color:#64748b;margin-bottom:4px">No transactions found</div>'
-                + '<div class="r2k-text-82">No cost centers have activity in this period.</div></div></td></tr>');
+                + '<div class="r2k-text-md">No cost centers have activity in this period.</div></div></td></tr>');
             $tfoot.addClass('d-none');
             $footer.addClass('d-none');
             _updateStats(0, 0, 0, 0);

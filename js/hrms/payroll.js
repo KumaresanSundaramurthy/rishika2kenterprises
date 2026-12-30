@@ -1,4 +1,4 @@
-/* global $, global_base_url, global_services_url, JwtData, JwtToken, RowLimit, currencySymbol, decimalPlaces, ajaxLoading */
+﻿/* global $, global_base_url, global_services_url, JwtData, JwtToken, RowLimit, currencySymbol, decimalPlaces, ajaxLoading */
 'use strict';
 (function () {
 
@@ -47,7 +47,7 @@
       html += '<tr>'
         + '<td class="text-muted">' + (offset + i + 1) + '</td>'
         + '<td><div class="fw-semibold">' + period + '</div>'
-        + '<div class="text-muted r2k-text-75">' + processedOn + '</div></td>'
+        + '<div class="text-muted r2k-text-sm">' + processedOn + '</div></td>'
         + '<td class="text-center fw-semibold">' + parseInt(row.EmployeeCount || 0, 10) + '</td>'
         + '<td>' + fmt(row.TotalGross) + '</td>'
         + '<td class="text-danger">' + fmt(row.TotalDeductions) + '</td>'
@@ -192,7 +192,7 @@
       totalNet   += parseFloat(ln.NetPayable || 0);
       html += '<tr data-idx="' + i + '">'
         + '<td><div class="fw-semibold">' + (ln.EmployeeName || '') + '</div>'
-        + '<div class="text-muted r2k-text-75">' + (ln.EmployeeCode || '') + '</div></td>'
+        + '<div class="text-muted r2k-text-sm">' + (ln.EmployeeCode || '') + '</div></td>'
         + '<td><span class="badge bg-label-secondary">' + (ln.SalaryType || '') + '</span></td>'
         + '<td>' + parseFloat(ln.WorkingDays || 0).toFixed(0) + '</td>'
         + '<td>' + parseFloat(ln.PresentDays || 0).toFixed(1) + '</td>'

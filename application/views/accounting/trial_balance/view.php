@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $this->load->view('common/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -69,7 +69,7 @@ $this->load->view('common/header'); ?>
                     <div class="card d-none" id="tbResultCard">
                         <div class="card-header d-flex align-items-center justify-content-between py-2">
                             <span class="fw-semibold r2k-text-88" id="tbCardTitle">Trial Balance</span>
-                            <span class="text-muted r2k-text-75" id="tbCardPeriod"></span>
+                            <span class="text-muted r2k-text-sm" id="tbCardPeriod"></span>
                         </div>
                         <div class="table-responsive" id="tbTableWrap"></div>
                     </div>
@@ -144,7 +144,7 @@ $this->load->view('common/header'); ?>
         $.each(_typeOrder, function (i, t) { if (grouped[t]) ordered.push(t); });
         $.each(Object.keys(grouped), function (i, t) { if (ordered.indexOf(t) < 0) ordered.push(t); });
 
-        var html = '<table class="table table-sm table-bordered align-middle mb-0 r2k-text-82" id="tbPrintTable">'
+        var html = '<table class="table table-sm table-bordered align-middle mb-0 r2k-text-md" id="tbPrintTable">'
             + '<thead class="r2k-thead"><tr>'
             + '<th style="width:44px;">#</th>'
             + '<th style="width:120px;">Code</th>'
@@ -182,10 +182,10 @@ $this->load->view('common/header'); ?>
                 var isSys = (r.LedgerCode || '').indexOf('SYS-') === 0;
                 var noAct = (dr + cr + ob) < 0.005;
                 html += '<tr' + (noAct ? ' class="text-muted"' : '') + '>'
-                    + '<td class="r2k-text-75" style="color:#a4afc5">' + serial + '</td>'
-                    + '<td><code class="r2k-text-75" style="color:#7c3aed">' + _esc(r.LedgerCode || '') + '</code></td>'
+                    + '<td class="r2k-text-sm" style="color:#a4afc5">' + serial + '</td>'
+                    + '<td><code class="r2k-text-sm" style="color:#7c3aed">' + _esc(r.LedgerCode || '') + '</code></td>'
                     + '<td><span class="fw-semibold">' + _esc(r.LedgerName || '') + '</span>'
-                    + (isSys ? '<span class="badge bg-label-secondary ms-1 r2k-text-65">System</span>' : '')
+                    + (isSys ? '<span class="badge bg-label-secondary ms-1 r2k-text-xs">System</span>' : '')
                     + '</td>'
                     + '<td><span class="badge ' + badge + ' r2k-text-xs">' + _esc(type) + '</span></td>'
                     + '<td class="text-end text-success">' + _tbFmt(obDr) + '</td>'
@@ -199,7 +199,7 @@ $this->load->view('common/header'); ?>
         });
 
         html += '</tbody><tfoot>'
-            + '<tr class="r2k-text-82" style="background:#ede9ff;font-weight:700">'
+            + '<tr class="r2k-text-md" style="background:#ede9ff;font-weight:700">'
             + '<td colspan="4" class="text-end" style="color:#7c3aed;">Grand Totals</td>'
             + '<td class="text-end text-success">' + _tbFmtAlways(d.TotalObDr)   + '</td>'
             + '<td class="text-end text-danger">'  + _tbFmtAlways(d.TotalObCr)   + '</td>'
@@ -210,7 +210,7 @@ $this->load->view('common/header'); ?>
         var diff = Math.abs((parseFloat(d.GrandDebit) || 0) - (parseFloat(d.GrandCredit) || 0));
         var isBalanced = diff < 0.01;
         html += '<tr class="' + (isBalanced ? 'table-success' : 'table-danger') + '">'
-            + '<td colspan="10" class="text-center py-2 r2k-text-82" style="font-weight:600">';
+            + '<td colspan="10" class="text-center py-2 r2k-text-md" style="font-weight:600">';
         html += isBalanced
             ? '<i class="ph ph-check-circle me-1 text-success"></i>Trial Balance is <strong>BALANCED</strong> — Total Debit equals Total Credit'
             : '<i class="ph ph-warning me-1 text-danger"></i>Trial Balance is <strong>UNBALANCED</strong> — Difference: ' + _tbFmtAlways(diff);

@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $this->load->view('common/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -77,7 +77,7 @@ $this->load->view('common/header'); ?>
                     <div class="card" id="glResultCard" style="display:none;">
                         <div class="card-header d-flex align-items-center justify-content-between py-2">
                             <span class="fw-semibold r2k-text-88" id="glCardTitle">Ledger Statement</span>
-                            <span class="text-muted r2k-text-75" id="glCardPeriod"></span>
+                            <span class="text-muted r2k-text-sm" id="glCardPeriod"></span>
                         </div>
                         <div class="table-responsive" id="glStatementWrap">
                         </div>
@@ -163,7 +163,7 @@ $this->load->view('common/header'); ?>
      */
     function _glBuildHtml(d) {
         var lines = d.Lines || [];
-        var html = '<table class="table table-sm table-bordered align-middle mb-0 r2k-text-82">'
+        var html = '<table class="table table-sm table-bordered align-middle mb-0 r2k-text-md">'
             + '<thead class="r2k-thead"><tr>'
             + '<th style="width:100px;">Date</th>'
             + '<th style="width:120px;">Journal #</th>'
@@ -177,7 +177,7 @@ $this->load->view('common/header'); ?>
         // Opening balance row
         html += '<tr style="background:#f8f5ff;">'
             + '<td colspan="4" class="fw-semibold" style="color:#7c3aed;">Opening Balance'
-            + (d.DateFrom ? ' <span class="text-muted fw-normal r2k-text-75">as of ' + _esc(d.DateFrom) + '</span>' : '')
+            + (d.DateFrom ? ' <span class="text-muted fw-normal r2k-text-sm">as of ' + _esc(d.DateFrom) + '</span>' : '')
             + '</td>'
             + '<td class="text-end">—</td>'
             + '<td class="text-end">—</td>'
@@ -195,8 +195,8 @@ $this->load->view('common/header'); ?>
                 var showNarr    = ln.Narration && ln.Narration !== ln.Particulars;
                 html += '<tr>'
                     + '<td style="white-space:nowrap;">' + _esc(ln.JournalDate || '') + '</td>'
-                    + '<td><code class="r2k-text-75" style="color:#7c3aed">' + _esc(ln.JournalNo || '') + '</code></td>'
-                    + '<td class="text-muted r2k-text-75">' + _esc(ln.ReferenceType || '')
+                    + '<td><code class="r2k-text-sm" style="color:#7c3aed">' + _esc(ln.JournalNo || '') + '</code></td>'
+                    + '<td class="text-muted r2k-text-sm">' + _esc(ln.ReferenceType || '')
                     + (ln.ReferenceNo ? '<span class="d-block">' + _esc(ln.ReferenceNo) + '</span>' : '') + '</td>'
                     + '<td><div>' + _esc(particulars) + '</div>'
                     + (showNarr ? '<div class="text-muted r2k-text-sm">' + _esc(ln.Narration) + '</div>' : '')

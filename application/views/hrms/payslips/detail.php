@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $cur  = htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹');
 $s    = $Slip ?? new stdClass();
 $org  = $OrgInfo ?? new stdClass();
@@ -27,7 +27,7 @@ $period = ($montrs[(int)($s->PayrollMontr ?? 0)] ?? '—') . ' ' . ($s->PayrollY
               <div class="d-flex justify-content-between align-items-start mb-4">
                 <div>
                   <r5 class="fw-bold mb-0"><?php echo htmlspecialchars($org->OrgName ?? 'Organisation'); ?></r5>
-                  <div class="text-muted r2k-text-82"><?php echo htmlspecialchars($org->Address ?? ''); ?></div>
+                  <div class="text-muted r2k-text-md"><?php echo htmlspecialchars($org->Address ?? ''); ?></div>
                 </div>
                 <div class="text-end">
                   <div class="text-muted r2k-text-md"><?php echo strtoupper('Salary Slip'); ?></div>

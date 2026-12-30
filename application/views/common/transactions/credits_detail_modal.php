@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') OR exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') OR exit('No direct script access allowed'); ?>
 <!-- Credits Detail Modal — informational; JS populates via AJAX on badge click -->
 <div class="modal fade" id="creditsDetailModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-scrollable" style="margin-top:60px;">
@@ -33,11 +33,11 @@
                     <div class="px-3 pt-3 pb-2">
                         <div class="d-flex align-items-center gap-2 mb-2">
                             <i class="ph ph-wallet r2k-text-90" style="color:#856404"></i>
-                            <span class="fw-semibold r2k-text-82" style="color:#856404">On Account Credits</span>
+                            <span class="fw-semibold r2k-text-md" style="color:#856404">On Account Credits</span>
                             <span class="badge ms-1" style="background:#fff3cd;color:#856404;border:1px solid #ffc107;font-weight:700;" id="credOaTotal">— 0.00</span>
                         </div>
                         <div class="table-responsive">
-                            <table class="table table-sm table-hover mb-0 r2k-text-82">
+                            <table class="table table-sm table-hover mb-0 r2k-text-md">
                                 <thead style="background:#fff3cd;">
                                     <tr>
                                         <th class="r2k-text-sm" style="color:#856404;font-weight:700;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap">Invoice No</th>
@@ -56,11 +56,11 @@
                     <div class="px-3 pt-2 pb-3">
                         <div class="d-flex align-items-center gap-2 mb-2">
                             <i class="ph ph-coins r2k-text-90" style="color:#856404"></i>
-                            <span class="fw-semibold r2k-text-82" style="color:#856404">Advance Payments</span>
+                            <span class="fw-semibold r2k-text-md" style="color:#856404">Advance Payments</span>
                             <span class="badge ms-1" style="background:#fff3cd;color:#856404;border:1px solid #ffc107;font-weight:700;" id="credAdvTotal">— 0.00</span>
                         </div>
                         <div class="table-responsive">
-                            <table class="table table-sm table-hover mb-0 r2k-text-82">
+                            <table class="table table-sm table-hover mb-0 r2k-text-md">
                                 <thead style="background:#fff3cd;">
                                     <tr>
                                         <th class="r2k-text-sm" style="color:#856404;font-weight:700;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap">Invoice No</th>
@@ -78,7 +78,7 @@
             </div>
 
             <div class="modal-footer py-2 justify-content-between border-top" style="border-color:#ffc107 !important;background:#fffdf0;">
-                <div class="r2k-text-82" style="color:#856404" id="credDetailSummary"></div>
+                <div class="r2k-text-md" style="color:#856404" id="credDetailSummary"></div>
                 <button type="button" class="btn btn-sm btn-outline-warning fw-semibold" data-bs-dismiss="modal">Close</button>
             </div>
 

@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 
 $_listFmt    = $JwtData->GenSettings->ListDateFormat ?? 'd M Y';
 $_fyStart    = (int)($JwtData->GenSettings->FYStartMonth ?? 4);
@@ -125,7 +125,7 @@ $this->load->view('common/transactions/header'); ?>
                                         <div class="cl-placeholder">
                                             <i class="ph ph-user-circle"></i>
                                             <div class="cl-placeholder-title">Select a customer to view ledger</div>
-                                            <div class="r2k-text-82">Choose a customer and date range, then click Apply</div>
+                                            <div class="r2k-text-md">Choose a customer and date range, then click Apply</div>
                                         </div>
                                     </td></tr>
                                 </tbody>

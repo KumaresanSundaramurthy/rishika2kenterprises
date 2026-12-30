@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 
 (function () {
 
@@ -113,14 +113,14 @@
             /* Name + HQ badge + description */
             html += '<td><div class="d-flex align-items-center gap-2">'
                   + '<span class="fw-semibold">' + _esc(r.Name) + '</span>'
-                  + (isHQ ? '<span class="badge bg-label-primary r2k-text-70">HQ</span>' : '')
+                  + (isHQ ? '<span class="badge bg-label-primary r2k-text-sm">HQ</span>' : '')
                   + '</div>'
                   + (r.ShortDescription ? '<div class="text-muted r2k-text-md">' + _esc(r.ShortDescription) + '</div>' : '')
                   + '</td>';
 
             /* Code + type */
             html += '<td><span class="badge bg-label-secondary">' + _esc(r.BranchCode || '—') + '</span>'
-                  + (r.BranchTypeName ? '<div class="text-muted mt-1 r2k-text-75">' + _esc(r.BranchTypeName) + '</div>' : '')
+                  + (r.BranchTypeName ? '<div class="text-muted mt-1 r2k-text-sm">' + _esc(r.BranchTypeName) + '</div>' : '')
                   + '</td>';
 
             /* Contact */
@@ -421,7 +421,7 @@
      * @returns {void}
      */
     function _patchHQInDOM(newHqUid) {
-        var hqBadge = '<span class="badge bg-label-primary ms-1 r2k-text-70">HQ</span>';
+        var hqBadge = '<span class="badge bg-label-primary ms-1 r2k-text-sm">HQ</span>';
         $('#BranchTableBody tr[data-uid]').each(function () {
             var rowUid = parseInt($(this).data('uid'), 10);
             var isNew  = rowUid === newHqUid;

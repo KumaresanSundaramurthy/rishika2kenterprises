@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $this->load->view('common/transactions/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -572,12 +572,12 @@ $(function () {
                     var unitSpan   = unit ? '<span class="text-muted ms-1 r2k-text-sm" style="font-weight:400">' + unit + '</span>' : '';
                     var stillColor = stillOut > 0 ? '#0f766e' : '#6c757d';
                     rows += '<tr class="' + rowClass + '">' +
-                        '<td class="px-3 r2k-text-82">' +
+                        '<td class="px-3 r2k-text-md">' +
                             '<div class="fw-semibold">' + $('<span>').text(item.ProductName).html() + '</div>' +
                         '</td>' +
-                        '<td class="text-center r2k-text-82">' + item.DispatchedQty + unitSpan + '</td>' +
-                        '<td class="text-center r2k-text-82">' + item.ReturnedQty + unitSpan + '</td>' +
-                        '<td class="text-center fw-semibold r2k-text-82" style="color:' + stillColor + '">' + stillOut + unitSpan + '</td>' +
+                        '<td class="text-center r2k-text-md">' + item.DispatchedQty + unitSpan + '</td>' +
+                        '<td class="text-center r2k-text-md">' + item.ReturnedQty + unitSpan + '</td>' +
+                        '<td class="text-center fw-semibold r2k-text-md" style="color:' + stillColor + '">' + stillOut + unitSpan + '</td>' +
                         '<td class="text-center">' +
                             '<div class="d-flex align-items-center justify-content-center gap-1">' +
                                 '<input type="number" class="form-control form-control-sm text-center dc-pr-qty" ' +

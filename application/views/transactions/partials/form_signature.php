@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 /**
  * Reusable signature picker partial — included in form_products_add.php.
  *
@@ -28,7 +28,7 @@ $_sigFromJwt    = isset($transSignatures) ? $transSignatures : null; // null = u
         </div>
         <a href="<?= site_url('settings/profile') ?>" target="_blank"
            class="d-flex align-items-center gap-1 text-decoration-none"
-           style="font-size:var(--r2k-text-75);color:#696cff;font-weight:600;">
+           style="font-size:var(--r2k-text-sm);color:#696cff;font-weight:600;">
             <i class="ph ph-gear r2k-text-90"></i>Manage Signatures
         </a>
     </div>
@@ -77,10 +77,10 @@ $_sigFromJwt    = isset($transSignatures) ? $transSignatures : null; // null = u
                 <!-- Header bar of preview -->
                 <div class="px-3 py-2 d-flex align-items-center justify-content-between"
                      style="background:#f0ebff;border-bottom:1px solid #e0d9ff;">
-                    <span class="r2k-text-65" style="font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#7c3aed">
+                    <span class="r2k-text-xs" style="font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#7c3aed">
                         <i class="ph ph-file me-1"></i>Document Preview
                     </span>
-                    <span class="r2k-text-70" id="transSigPreviewLabel" style="color:#9ca3af;font-style:italic"></span>
+                    <span class="r2k-text-sm" id="transSigPreviewLabel" style="color:#9ca3af;font-style:italic"></span>
                 </div>
 
                 <!-- Signature display area -->
@@ -90,7 +90,7 @@ $_sigFromJwt    = isset($transSignatures) ? $transSignatures : null; // null = u
                     <!-- Placeholder -->
                     <div id="transSigPlaceholder" class="text-center">
                         <i class="ph ph-image d-block mb-1" style="font-size:1.8rem;color:#d1d5db;"></i>
-                        <span class="text-muted r2k-text-75">Select a signature to preview</span>
+                        <span class="text-muted r2k-text-sm">Select a signature to preview</span>
                     </div>
 
                     <!-- Actual preview (hidden until signature selected) -->
@@ -104,7 +104,7 @@ $_sigFromJwt    = isset($transSignatures) ? $transSignatures : null; // null = u
                                 <div style="border-top:1.5px solid #374151;margin-top:6px;padding-top:5px;">
                                     <div id="transSigPreviewName"
                                          style="font-size:var(--r2k-text-sm);font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#1f2937;text-align:right;"></div>
-                                    <div class="r2k-text-65" style="color:#6b7280;letter-spacing:.5px;text-align:right">
+                                    <div class="r2k-text-xs" style="color:#6b7280;letter-spacing:.5px;text-align:right">
                                         AUTHORIZED SIGNATORY
                                     </div>
                                 </div>

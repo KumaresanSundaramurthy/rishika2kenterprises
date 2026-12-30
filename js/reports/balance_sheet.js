@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Balance Sheet Report
  * Computes closing balance per ledger (opening + all movements up to asOf).
  * Groups ledgers into Assets, Liabilities, and Equity (net of Income−Expense).
@@ -67,7 +67,7 @@
             });
             if (g.showSubtotal) {
                 html += '<div class="fin-total-row" style="margin-top:2px;">'
-                    + '<span class="fin-total-label r2k-text-78" style="font-weight:600">'
+                    + '<span class="fin-total-label r2k-text-md" style="font-weight:600">'
                     + (g.subtotalLabel || 'Subtotal') + '</span>'
                     + '<span class="fin-total-val ' + valCls + '">' + _fmt(g.subtotal) + '</span></div>';
             }

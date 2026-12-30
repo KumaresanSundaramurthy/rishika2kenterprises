@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 
 
@@ -133,7 +133,7 @@
                                 </span>
                                 <input type="text" class="form-control form-control-sm font-monospace" id="BrandColor"
                                        value="#1a3c6e" maxlength="7" placeholder="#rrggbb" style="max-width:110px;">
-                                <span class="text-muted r2k-text-70">Custom</span>
+                                <span class="text-muted r2k-text-sm">Custom</span>
                             </div>
                         </div>
 
@@ -161,7 +161,7 @@
                                                id="<?php echo $id; ?>" checked>
                                         <label class="form-check-label mb-0" for="<?php echo $id; ?>">
                                             <span class="fw-semibold small d-block"><?php echo $label; ?></span>
-                                            <span class="text-muted d-block r2k-text-70"><?php echo $desc; ?></span>
+                                            <span class="text-muted d-block r2k-text-sm"><?php echo $desc; ?></span>
                                         </label>
                                     </div>
                                     <?php endforeach; ?>

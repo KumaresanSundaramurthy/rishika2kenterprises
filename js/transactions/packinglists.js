@@ -1,4 +1,4 @@
-// Packing Lists module JS
+﻿// Packing Lists module JS
 // Shared utilities (debounce, initTooltips, generatePagination, timeAgo) are in common/core files
 
 var _plReqSeq = 0;
@@ -40,7 +40,7 @@ function _buildPlHtml(rows, offset) {
         html += '<tr>';
 
         /* Serial */
-        html += '<td class="text-center text-muted r2k-text-78">' + serial + '</td>';
+        html += '<td class="text-center text-muted r2k-text-md">' + serial + '</td>';
 
         /* PL Number */
         html += '<td><a href="/packing-list/' + transUID + '" class="trans-doc-number fw-semibold">' + uniqueNum + '</a>' +
@@ -49,19 +49,19 @@ function _buildPlHtml(rows, offset) {
 
         /* Source Document */
         html += '<td><span class="badge ' + srcBadge + ' r2k-text-xs">' + srcLabel + '</span>' +
-            ' <span class="r2k-text-82">' + transNum + '</span></td>';
+            ' <span class="r2k-text-md">' + transNum + '</span></td>';
 
         /* Party */
         html += '<td class="r2k-text-85">' + partyName + '</td>';
 
         /* PL Date */
-        html += '<td class="r2k-text-82" style="white-space:nowrap">' + plDate + '</td>';
+        html += '<td class="r2k-text-md" style="white-space:nowrap">' + plDate + '</td>';
 
         /* Transporter */
-        html += '<td class="r2k-text-82">' + transporter + '</td>';
+        html += '<td class="r2k-text-md">' + transporter + '</td>';
 
         /* Vehicle */
-        html += '<td class="r2k-text-82">' + vehicle + '</td>';
+        html += '<td class="r2k-text-md">' + vehicle + '</td>';
 
         /* Actions */
         html += '<td class="text-center"><div class="d-flex gap-1 justify-content-center">' +

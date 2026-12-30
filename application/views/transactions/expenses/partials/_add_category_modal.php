@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <!-- Add / Rename Category Modal (shared by expense form and category manager) -->
 <div class="modal fade" id="addCategoryModal" tabindex="-1" aria-hidden="true"
@@ -25,7 +25,7 @@
                 <input type="hidden" id="catModalUID" value="0">
                 <input type="text" class="form-control" id="newCategoryName"
                        placeholder="Category name" maxlength="100" autocomplete="off">
-                <div id="catSaveError" class="text-danger mt-1 r2k-text-78" style="display:none"></div>
+                <div id="catSaveError" class="text-danger mt-1 r2k-text-md" style="display:none"></div>
             </div>
         </div>
     </div>

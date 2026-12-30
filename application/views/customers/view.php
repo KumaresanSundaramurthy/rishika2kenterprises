@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <?php $this->load->view('common/header'); ?>
 <link rel="stylesheet" href="<?php echo _assetV('/assets/css/mobile-responsive.css'); ?>">
@@ -686,9 +686,9 @@ $(function () {
 
         var badges = '';
         if (g.GroupCode) {
-            badges += '<span class="badge bg-label-secondary r2k-text-70 font-monospace">' + _esc(g.GroupCode) + '</span>';
+            badges += '<span class="badge bg-label-secondary r2k-text-sm font-monospace">' + _esc(g.GroupCode) + '</span>';
         }
-        badges += '<span class="badge r2k-text-70" style="background:' + tc.bg + ';color:' + tc.c + ';font-weight:600">' + _esc(g.GroupType || '') + '</span>';
+        badges += '<span class="badge r2k-text-sm" style="background:' + tc.bg + ';color:' + tc.c + ';font-weight:600">' + _esc(g.GroupType || '') + '</span>';
         badges += '<span class="badge ' + (g.IsActive ? 'bg-label-success' : 'bg-label-danger') + ' r2k-text-xs">' + (g.IsActive ? 'Active' : 'Inactive') + '</span>';
         $('#grpDetailBadges').html(badges);
 
@@ -743,14 +743,14 @@ $(function () {
                     '<td class="text-muted text-center" style="width:36px;">' + (i + 1) + '</td>' +
                     '<td>' +
                         '<div class="fw-semibold">' + _esc(m.Name) +
-                            (isPri ? ' <span class="badge bg-label-warning ms-1 r2k-text-65">Primary</span>' : '') +
+                            (isPri ? ' <span class="badge bg-label-warning ms-1 r2k-text-xs">Primary</span>' : '') +
                         '</div>' +
                         (m.Area ? '<div class="text-muted r2k-text-74">' + _esc(m.Area) + '</div>' : '') +
                     '</td>' +
-                    '<td class="text-muted r2k-text-82">' + _esc(m.MobileNumber || '—') + '</td>' +
+                    '<td class="text-muted r2k-text-md">' + _esc(m.MobileNumber || '—') + '</td>' +
                     '<td class="text-end" style="font-weight:600;color:' + balColor + ';">' +
                         _currency + ' ' + bal.toFixed(_dec) +
-                        '<div class="text-muted fw-normal r2k-text-70">' + (balType === 'Credit' ? 'Payable' : 'Receivable') + '</div>' +
+                        '<div class="text-muted fw-normal r2k-text-sm">' + (balType === 'Credit' ? 'Payable' : 'Receivable') + '</div>' +
                     '</td>' +
                 '</tr>';
             }).join('');
@@ -2020,7 +2020,7 @@ $(function () {
         if (c.Area         || c.area)         contactRows += _cpField('Area',            _cpEsc(c.Area         || c.area), false);
         if (c.ContactPerson|| c.contactPerson)contactRows += _cpField('Contact Person',  _cpEsc(c.ContactPerson|| c.contactPerson), false);
         if (c.DateOfBirth  || c.dateOfBirth)  contactRows += _cpField('Date of Birth',   _cpFmtDate(c.DateOfBirth || c.dateOfBirth), false);
-        html += _cpCard('ph ph-user', 'text-primary', 'CONTACT INFORMATION', '<div class="row g-2 r2k-text-82">' + contactRows + '</div>');
+        html += _cpCard('ph ph-user', 'text-primary', 'CONTACT INFORMATION', '<div class="row g-2 r2k-text-md">' + contactRows + '</div>');
 
         /* GST & financial card */
         var finRows = '';
@@ -2038,9 +2038,9 @@ $(function () {
             var obCls = obType === 'Debit' ? 'text-success' : 'text-danger';
             var obLbl = obType === 'Debit' ? 'To Collect' : 'To Pay';
             finRows += _cpField('Opening Balance',
-                '<div class="' + obCls + '">' + _cpFmt(obVal) + ' <span class="badge bg-label-secondary ms-1 r2k-text-65">' + obLbl + '</span></div>', true);
+                '<div class="' + obCls + '">' + _cpFmt(obVal) + ' <span class="badge bg-label-secondary ms-1 r2k-text-xs">' + obLbl + '</span></div>', true);
         }
-        html += _cpCard('ph ph-buildings', 'text-warning', 'GST & FINANCIAL', '<div class="row g-2 r2k-text-82">' + finRows + '</div>');
+        html += _cpCard('ph ph-buildings', 'text-warning', 'GST & FINANCIAL', '<div class="row g-2 r2k-text-md">' + finRows + '</div>');
 
         /* address card */
         if (billing || shipping) {
@@ -2057,7 +2057,7 @@ $(function () {
                           shipping.Pincode || shipping.pincode].filter(Boolean).join(', ');
                 addrRows += _cpField('Shipping Address', _cpEsc(sp), false);
             }
-            html += _cpCard('ph ph-map-pin', 'text-danger', 'ADDRESS', '<div class="row g-3 r2k-text-82">' + addrRows + '</div>');
+            html += _cpCard('ph ph-map-pin', 'text-danger', 'ADDRESS', '<div class="row g-3 r2k-text-md">' + addrRows + '</div>');
         }
 
         /* tags / type / group */
@@ -2069,7 +2069,7 @@ $(function () {
 
         /* notes blurb */
         if (c.Notes || c.notes) {
-            html += '<div class="mt-3 p-3 rounded r2k-text-82" style="background:#fffbe6;border:1px solid #ffe58f">'
+            html += '<div class="mt-3 p-3 rounded r2k-text-md" style="background:#fffbe6;border:1px solid #ffe58f">'
                  +  '<i class="ph ph-info text-warning me-1"></i>' + _cpEsc(c.Notes || c.notes) + '</div>';
         }
         html += '</div>'; /* end left col */
@@ -2093,7 +2093,7 @@ $(function () {
                  +  '<div class="avatar avatar-xs"><span class="avatar-initial rounded bg-label-' + k.color + '"><i class="' + k.icon + ' r2k-text-90"></i></span></div>'
                  +  '<span class="text-muted r2k-text-sm">' + k.label + '</span></div>'
                  +  '<div class="fw-bold text-' + k.color + ' r2k-text-90">' + k.value + '</div>'
-                 +  '<div class="text-muted r2k-text-70">' + k.sub + '</div>'
+                 +  '<div class="text-muted r2k-text-sm">' + k.sub + '</div>'
                  +  '</div></div></div>';
         });
         html += '</div>';
@@ -2108,22 +2108,22 @@ $(function () {
             html += '<div class="card border shadow-none mb-3">'
                  +  '<div class="card-header py-2 px-3 bg-light d-flex align-items-center gap-2">'
                  +  '<i class="ph ph-trend-up text-success"></i>'
-                 +  '<span class="fw-semibold r2k-text-82">PROFITABILITY</span>'
-                 +  '<span class="badge bg-label-' + mrgColor + ' ms-auto r2k-text-70">' + pMargin + '% margin</span>'
+                 +  '<span class="fw-semibold r2k-text-md">PROFITABILITY</span>'
+                 +  '<span class="badge bg-label-' + mrgColor + ' ms-auto r2k-text-sm">' + pMargin + '% margin</span>'
                  +  '</div><div class="card-body p-3"><div class="row g-2 text-center r2k-text-md">'
-                 +  '<div class="col-4"><div class="text-muted mb-1 r2k-text-xs">Revenue</div><div class="fw-bold text-primary r2k-text-82">' + _cpFmt(pRev) + '</div></div>'
-                 +  '<div class="col-4"><div class="text-muted mb-1 r2k-text-xs">Est. COGS</div><div class="fw-bold text-danger r2k-text-82">' + _cpFmt(pCogs) + '</div></div>'
-                 +  '<div class="col-4"><div class="text-muted mb-1 r2k-text-xs">Gross Profit</div><div class="fw-bold text-' + (pProfit >= 0 ? 'success' : 'danger') + '" style="font-size:var(--r2k-text-82);">' + _cpFmt(Math.abs(pProfit)) + '</div></div>'
+                 +  '<div class="col-4"><div class="text-muted mb-1 r2k-text-xs">Revenue</div><div class="fw-bold text-primary r2k-text-md">' + _cpFmt(pRev) + '</div></div>'
+                 +  '<div class="col-4"><div class="text-muted mb-1 r2k-text-xs">Est. COGS</div><div class="fw-bold text-danger r2k-text-md">' + _cpFmt(pCogs) + '</div></div>'
+                 +  '<div class="col-4"><div class="text-muted mb-1 r2k-text-xs">Gross Profit</div><div class="fw-bold text-' + (pProfit >= 0 ? 'success' : 'danger') + '" style="font-size:var(--r2k-text-md);">' + _cpFmt(Math.abs(pProfit)) + '</div></div>'
                  +  '</div></div></div>';
         }
 
         /* monthly sales bar chart */
         html += '<div class="card border shadow-none"><div class="card-header py-2 px-3 bg-light d-flex align-items-center gap-2">'
              +  '<i class="ph ph-chart-bar text-primary"></i>'
-             +  '<span class="fw-semibold r2k-text-82">SALES — LAST 6 MONTHS</span>'
+             +  '<span class="fw-semibold r2k-text-md">SALES — LAST 6 MONTHS</span>'
              +  '</div><div class="card-body p-3">';
         if (!monthly.length) {
-            html += '<div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted r2k-text-82">'
+            html += '<div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted r2k-text-md">'
                  +  '<i class="ph ph-chart-bar fs-3 mb-1"></i>No invoice data in this period</div>';
         } else {
             var maxVal = Math.max.apply(null, monthly.map(function(r){ return parseFloat(r.Total || r.total || 0); })) || 1;
@@ -2133,7 +2133,7 @@ $(function () {
                 var pct = Math.min(100, Math.round((tot / maxVal) * 100));
                 var lbl = (row.MonthLabel || row.monthLabel || '').substring(0, 3);
                 html += '<div class="d-flex flex-column align-items-center gap-1 flex-grow-1">'
-                     +  '<div class="text-muted r2k-text-65" title="' + cur + ' ' + smartDecimal(tot) + '">'
+                     +  '<div class="text-muted r2k-text-xs" title="' + cur + ' ' + smartDecimal(tot) + '">'
                      +  cur + (tot / 1000).toFixed(1) + 'k</div>'
                      +  '<div class="w-100 rounded-top" style="height:' + Math.max(4, pct) + 'px;background:#696cff;opacity:.8;min-width:20px;"></div>'
                      +  '<div class="text-muted r2k-text-xs">' + _cpEsc(lbl) + '</div>'
@@ -2159,13 +2159,13 @@ $(function () {
             html += '<div class="card border shadow-none mt-3">'
                  +  '<div class="card-header py-2 px-3 bg-light d-flex align-items-center gap-2">'
                  +  '<i class="ph ph-clock-countdown text-danger"></i>'
-                 +  '<span class="fw-semibold r2k-text-82">OUTSTANDING AGEING</span>'
-                 +  '<span class="text-muted ms-auto r2k-text-70">Total: ' + _cpFmt(ageingTotal) + '</span>'
+                 +  '<span class="fw-semibold r2k-text-md">OUTSTANDING AGEING</span>'
+                 +  '<span class="text-muted ms-auto r2k-text-sm">Total: ' + _cpFmt(ageingTotal) + '</span>'
                  +  '</div><div class="card-body p-2"><div class="row g-1 text-center r2k-text-74">';
             buckets.forEach(function(b){
                 html += '<div class="col-3"><div class="p-2 rounded bg-label-' + b.color + '">'
-                     +  '<div class="text-muted mb-1 r2k-text-65">' + b.label + '</div>'
-                     +  '<div class="fw-bold r2k-text-75">' + (b.val > 0 ? _cpFmt(b.val) : '—') + '</div>'
+                     +  '<div class="text-muted mb-1 r2k-text-xs">' + b.label + '</div>'
+                     +  '<div class="fw-bold r2k-text-sm">' + (b.val > 0 ? _cpFmt(b.val) : '—') + '</div>'
                      +  '</div></div>';
             });
             html += '</div></div></div>';
@@ -2218,10 +2218,10 @@ $(function () {
             html += '<div id="' + cId + '" class="accordion-collapse collapse ' + (isOpen ? 'show' : '') + '">';
             html += '<div class="accordion-body p-0">';
             if (!rows.length) {
-                html += '<div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted r2k-text-82">'
+                html += '<div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted r2k-text-md">'
                      +  '<i class="ph ph-file fs-2 mb-1 opacity-50"></i>No ' + _cpEsc((mod.label || mod.Label || '').toLowerCase()) + ' found for this customer.</div>';
             } else {
-                html += '<div class="table-responsive"><table class="table table-sm table-hover mb-0 r2k-text-82">'
+                html += '<div class="table-responsive"><table class="table table-sm table-hover mb-0 r2k-text-md">'
                      +  '<thead class="table-light"><tr><th class="px-3">Ref No</th><th>Date</th><th class="text-end">Amount</th><th class="text-end">Balance</th><th>Status</th></tr></thead><tbody>';
                 rows.forEach(function(r) {
                     var status   = r.DocStatus || r.docStatus || '—';
@@ -2238,7 +2238,7 @@ $(function () {
                 html += '</tbody></table></div>';
                 if (moduleRoutes[mUID]) {
                     html += '<div class="px-3 py-2 border-top text-end">'
-                         +  '<a href="' + moduleRoutes[mUID] + '?party=' + custUID + '" class="text-primary r2k-text-78" target="_blank">'
+                         +  '<a href="' + moduleRoutes[mUID] + '?party=' + custUID + '" class="text-primary r2k-text-md" target="_blank">'
                          +  'View all ' + _cpEsc((mod.label || mod.Label || '').toLowerCase()) + ' <i class="ph ph-arrow-square-out ms-1"></i></a></div>';
                 }
             }
@@ -2263,7 +2263,7 @@ $(function () {
                  + '<button type="button" class="btn btn-sm btn-primary cp-stmt-btn" id="cpStmtApplyBtn"><i class="ph ph-funnel me-1"></i>Apply</button>'
                  + '<div class="dropdown ms-auto">'
                  + '<button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle cp-stmt-btn" data-bs-toggle="dropdown" data-bs-auto-close="true" aria-expanded="false" title="Export"><i class="ph ph-export me-1"></i>Export</button>'
-                 + '<ul class="dropdown-menu dropdown-menu-end r2k-export-menu r2k-text-82" style="min-width:260px">'
+                 + '<ul class="dropdown-menu dropdown-menu-end r2k-export-menu r2k-text-md" style="min-width:260px">'
                  + '<li><a class="dropdown-item" id="cpStmtPrintBtn" href="javascript:void(0);"><i class="ph ph-printer me-2 text-secondary"></i>Print Preview<small class="text-muted ms-1">(Preview before printing)</small></a></li>'
                  + '<li><hr class="dropdown-divider my-1"></li>'
                  + '<li><a class="dropdown-item" id="cpStmtCsvBtn" href="javascript:void(0);"><i class="ph ph-file-csv me-2 text-success"></i>CSV<small class="text-muted ms-1">(Comma Separated, opens in any spreadsheet)</small></a></li>'
@@ -2447,7 +2447,7 @@ $(function () {
         return '<div class="card border shadow-none mb-3">'
              + '<div class="card-header py-2 px-3 bg-light d-flex align-items-center gap-2">'
              + '<i class="' + icon + ' ' + iconCls + '"></i>'
-             + '<span class="fw-semibold r2k-text-82">' + heading + '</span>'
+             + '<span class="fw-semibold r2k-text-md">' + heading + '</span>'
              + '</div><div class="card-body p-3">' + bodyHtml + '</div></div>';
     }
 

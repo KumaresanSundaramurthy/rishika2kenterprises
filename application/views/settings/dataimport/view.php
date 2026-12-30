@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $initModule = $this->pageData['InitModule'] ?? '';
 ?>
 <link rel="stylesheet" href="<?php echo _assetV('/assets/css/settings/dataimport.css'); ?>" />
@@ -17,7 +17,7 @@ $initModule = $this->pageData['InitModule'] ?? '';
                         <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown" data-bs-auto-close="true" aria-expanded="false">
                             <i class="ph ph-download-simple me-1"></i>Download Template
                         </button>
-                        <ul class="dropdown-menu dropdown-menu-end r2k-export-menu r2k-text-82" style="min-width:260px">
+                        <ul class="dropdown-menu dropdown-menu-end r2k-export-menu r2k-text-md" style="min-width:260px">
                             <li><a class="dropdown-item" href="<?php echo site_url('settings/dataimport/template/customers'); ?>"><i class="ph ph-users-three me-2 text-primary"></i>Customers <small class="text-muted ms-1">(Sample CSV for customer import)</small></a></li>
                             <li><a class="dropdown-item" href="<?php echo site_url('settings/dataimport/template/vendors'); ?>"><i class="ph ph-storefront me-2 text-warning"></i>Vendors <small class="text-muted ms-1">(Sample CSV for vendor import)</small></a></li>
                             <li><a class="dropdown-item" href="<?php echo site_url('settings/dataimport/template/products'); ?>"><i class="ph ph-package me-2 text-success"></i>Products <small class="text-muted ms-1">(Sample CSV for product import)</small></a></li>

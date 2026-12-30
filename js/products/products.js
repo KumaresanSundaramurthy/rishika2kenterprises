@@ -1,4 +1,4 @@
-window._r2kSimpleOverlay = true;
+﻿window._r2kSimpleOverlay = true;
 
 var _prodPageRefreshing = false;
 
@@ -345,7 +345,7 @@ function updateProductStats(stats) {
     // Stock Value
     $('.stat-paid .trans-stat-count').text(currencySymbol + ' ' + parseFloat(s.TotalStockValue || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
     // Added
-    $('.stat-active .trans-stat-count').html(Number(s.AddedThisMonth || 0).toLocaleString() + ' <span class="r2k-text-70 fw-normal">this month</span>');
+    $('.stat-active .trans-stat-count').html(Number(s.AddedThisMonth || 0).toLocaleString() + ' <span class="r2k-text-sm fw-normal">this month</span>');
     $('.stat-active .trans-stat-amount').html(Number(s.AddedThisFY || 0).toLocaleString() + ' this FY &nbsp;|&nbsp; ' + Number(s.RecentlyUpdated || 0).toLocaleString() + ' updated (7d)');
     // Low Stock
     $('.stat-draft .trans-stat-count').text(Number(s.LowStockItems || 0).toLocaleString());
@@ -638,7 +638,7 @@ function executeCatgPagnFunc(response, tableinfo = false) {
     if (tableinfo) {
         var total = response.TotalCount || 0;
         var showingHtml = total > 0
-            ? '<div class="col-auto text-muted r2k-text-82">Showing <strong>1</strong> – <strong>' + Math.min(RowLimit, total) + '</strong> of <strong>' + total + '</strong> Results</div>'
+            ? '<div class="col-auto text-muted r2k-text-md">Showing <strong>1</strong> – <strong>' + Math.min(RowLimit, total) + '</strong> of <strong>' + total + '</strong> Results</div>'
             : '';
         $(CatgPag).html(showingHtml + '<div class="col-auto">' + response.Pagination + '</div>');
         $(CatgPag).toggleClass('r2k-pag-hidden', total === 0);
@@ -871,7 +871,7 @@ function executeBrandPagnFunc(response, tableinfo = false) {
     if (tableinfo) {
         var total = response.TotalCount || 0;
         var showingHtml = total > 0
-            ? '<div class="col-auto text-muted r2k-text-82">Showing <strong>1</strong> – <strong>' + Math.min(RowLimit, total) + '</strong> of <strong>' + total + '</strong> Results</div>'
+            ? '<div class="col-auto text-muted r2k-text-md">Showing <strong>1</strong> – <strong>' + Math.min(RowLimit, total) + '</strong> of <strong>' + total + '</strong> Results</div>'
             : '';
         $(BrandPag).html(showingHtml + '<div class="col-auto">' + response.Pagination + '</div>');
         $(BrandPag).toggleClass('r2k-pag-hidden', total === 0);
@@ -1077,7 +1077,7 @@ function executeSizePagnFunc(response, tableinfo) {
     if (tableinfo) {
         var total = response.TotalCount || 0;
         var showingHtml = total > 0
-            ? '<div class="col-auto text-muted r2k-text-82">Showing <strong>1</strong> – <strong>' + Math.min(RowLimit, total) + '</strong> of <strong>' + total + '</strong> Results</div>'
+            ? '<div class="col-auto text-muted r2k-text-md">Showing <strong>1</strong> – <strong>' + Math.min(RowLimit, total) + '</strong> of <strong>' + total + '</strong> Results</div>'
             : '';
         $(SizePag).html(showingHtml + '<div class="col-auto">' + response.Pagination + '</div>');
         $(SizePag).toggleClass('r2k-pag-hidden', total === 0);
@@ -1656,7 +1656,7 @@ function generateProductsHtml(data, serialStart, isGroup) {
 
         html += '<tr id="product-row-' + uid + '"' + (isCombo ? ' class="combo-parent-row"' : '') + '>'
             + '<td><div class="form-check form-check-inline"><input class="form-check-input table-chkbox productsCheck" type="checkbox" value="' + uid + '"></div></td>'
-            + '<td class="' + (showSno ? '' : 'd-none') + '"><span class="text-muted r2k-text-78">' + sno + '</span></td>'
+            + '<td class="' + (showSno ? '' : 'd-none') + '"><span class="text-muted r2k-text-md">' + sno + '</span></td>'
             + '<td><div class="d-flex align-items-center gap-2">'
             + (isCombo ? '<button type="button" class="btn btn-icon btn-sm text-warning ComboExpandBtn p-0 me-1" data-uid="' + uid + '" data-loaded="0" title="View Components"><i class="ph ph-caret-right fs-5"></i></button>' : '<span style="display:inline-block;"></span>')
             + '<div class="avatar avatar-sm me-2">' + avatarHtml + '</div>'
@@ -1666,7 +1666,7 @@ function generateProductsHtml(data, serialStart, isGroup) {
             + (!isGroup ? typeBadge : '') + (r.HSNSACCode ? '<span class="prod-hsn-code">' + hsn + '</span>' : '')
             + (!isCombo && r.PartNumber ? '<button type="button" class="btn p-0 border-0 bg-transparent BarcodeOnlyBtn" ' + bcAttrs + ' title="Print Barcode — ' + pn + '"><i class="ph ph-barcode text-primary prod-barcode-ico"></i></button><button type="button" class="btn p-0 border-0 bg-transparent QROnlyBtn" ' + bcAttrs + ' title="Print QR Code — ' + pn + '"><i class="ph ph-qr-code text-info prod-qr-ico"></i></button>' : '')
             + '</div></div></div></td>'
-            + '<td><div class="dropdown d-inline-block"><span class="badge ' + (isActive ? 'bg-label-success' : 'bg-label-danger') + ' cursor-pointer r2k-text-xs" data-bs-toggle="dropdown">' + (isActive ? 'Active' : 'In-Active') + '<i class="ph ph-caret-down r2k-text-65"></i></span><ul class="dropdown-menu r2k-action-menu"><li><button class="dropdown-item prod-status-toggle" data-uid="' + uid + '" data-newstatus="' + (isActive ? 0 : 1) + '">' + (isActive ? '<i class="ph ph-x-circle me-2 text-danger"></i>Mark In-Active' : '<i class="ph ph-check-circle me-2 text-success"></i>Mark Active') + '</button></li></ul></div></td>'
+            + '<td><div class="dropdown d-inline-block"><span class="badge ' + (isActive ? 'bg-label-success' : 'bg-label-danger') + ' cursor-pointer r2k-text-xs" data-bs-toggle="dropdown">' + (isActive ? 'Active' : 'In-Active') + '<i class="ph ph-caret-down r2k-text-xs"></i></span><ul class="dropdown-menu r2k-action-menu"><li><button class="dropdown-item prod-status-toggle" data-uid="' + uid + '" data-newstatus="' + (isActive ? 0 : 1) + '">' + (isActive ? '<i class="ph ph-x-circle me-2 text-danger"></i>Mark In-Active' : '<i class="ph ph-check-circle me-2 text-success"></i>Mark Active') + '</button></li></ul></div></td>'
             + '<td>' + (isGroup ? _esc(r.PUShortName || '—') : _esc(r.CategoryName || '—')) + '</td>'
             + (!isGroup ? '<td>' + qtyHtml + '</td>' : '')
             + '<td>' + (r.MRP && parseFloat(r.MRP) > 0 ? '<div class="text-muted r2k-text-md">' + sym + ' ' + _prodFmtNum(r.MRP) + '</div>' : '<span class="text-muted">—</span>') + '</td>'
@@ -1674,7 +1674,7 @@ function generateProductsHtml(data, serialStart, isGroup) {
             + (!isGroup ? '<td>' + (isCombo ? '<span class="text-muted">—</span>' : '<div class="text-dark fw-semibold">' + sym + ' ' + _prodFmtNum(r.PurchasePrice) + '</div>' + purTaxStr) + '</td>' : '')
             + '<td>' + _prodDateCell(r.UpdatedOn, r.UpdatedBy) + '</td>'
             + '<td><div class="d-flex align-items-center justify-content-center gap-1"><a href="javascript:void(0);" class="btn btn-icon btn-sm text-warning EditProduct" data-uid="' + uid + '" data-iscomposite="' + (isCombo ? 1 : 0) + '" title="Edit"><i class="ph ph-note-pencil"></i></a><div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-dots-three-vertical fs-5"></i></button><ul class="dropdown-menu dropdown-menu-end r2k-action-menu">'
-            + (!isCombo && r.PartNumber ? '<li><span class="dropdown-header text-uppercase r2k-text-xs" style="letter-spacing:.4px;color:#adb5bd;padding:4px 12px 2px">Print Label</span></li><li><button class="dropdown-item BarcodeOnlyBtn" ' + bcAttrs + '><i class="ph ph-barcode me-2 text-primary"></i>Print Barcode</button></li><li><button class="dropdown-item QROnlyBtn" ' + bcAttrs + '><i class="ph ph-qr-code me-2 text-info"></i>Print QR Code</button></li><li><hr class="dropdown-divider my-1"></li>' : '')
+            + (!isCombo && r.PartNumber ? '<li><span class="dropdown-header text-uppercase r2k-text-xs prod-dd-header">Print Label</span></li><li><button class="dropdown-item BarcodeOnlyBtn" ' + bcAttrs + '><i class="ph ph-barcode me-2 text-primary"></i>Print Barcode</button></li><li><button class="dropdown-item QROnlyBtn" ' + bcAttrs + '><i class="ph ph-qr-code me-2 text-info"></i>Print QR Code</button></li><li><hr class="dropdown-divider my-1"></li>' : '')
             + '<li><button class="dropdown-item CloneProduct" data-uid="' + uid + '"><i class="ph ph-copy me-2 text-secondary"></i>Clone</button></li><li><hr class="dropdown-divider my-1"></li><li><button class="dropdown-item text-danger DeleteProduct" data-productuid="' + uid + '"><i class="ph ph-trash me-2"></i>Delete</button></li></ul></div></div></td>'
             + '</tr>';
 
@@ -1723,7 +1723,7 @@ function generateCategoriesHtml(data, serialStart) {
             + '<td>' + _prodDateCell(r.UpdatedOn, r.UpdatedBy) + '</td>'
             + '<td class="text-center align-middle"><div class="d-flex align-items-center justify-content-center gap-1">'
             + '<a href="javascript:void(0);" class="btn btn-icon btn-sm text-warning editCategory" data-uid="' + uid + '" data-name="' + nameB64 + '" data-description="' + descB64 + '" data-attachments="' + _esc(r.AttachmentsJson || '[]') + '" title="Edit"><i class="ph ph-note-pencil"></i></a>'
-            + '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-dots-three-vertical fs-5"></i></button><ul class="dropdown-menu dropdown-menu-end shadow-sm r2k-action-menu r2k-text-82" style="min-width:160px"><li><button class="dropdown-item text-danger DeleteCategory" data-categoryuid="' + uid + '" data-productcount="' + prodCount + '" data-categoryname="' + _esc(r.Name) + '"><i class="ph ph-trash me-2"></i>Delete</button></li></ul></div></div></td>'
+            + '<div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-dots-three-vertical fs-5"></i></button><ul class="dropdown-menu dropdown-menu-end shadow-sm r2k-action-menu r2k-text-md" style="min-width:160px"><li><button class="dropdown-item text-danger DeleteCategory" data-categoryuid="' + uid + '" data-productcount="' + prodCount + '" data-categoryname="' + _esc(r.Name) + '"><i class="ph ph-trash me-2"></i>Delete</button></li></ul></div></div></td>'
             + '</tr>';
     });
     return html;
@@ -1868,8 +1868,8 @@ function generatePriceListHtml(data, serialStart) {
             + '<td><div class="fw-medium">' + _esc(r.Name) + '</div><div class="text-muted r2k-text-74">Priority: ' + (parseInt(r.Priority,10)||1) + '</div></td>'
             + '<td><span class="badge r2k-text-74 ' + (_aColors[at]||'bg-label-secondary') + '">' + (_aLabels[at]||at) + '</span></td>'
             + '<td><span class="badge r2k-text-74 ' + (_sColors[sc]||'bg-label-secondary') + '">' + (_sLabels[sc]||sc) + '</span>' + (sc === 'All' ? '<div class="text-muted apex-stat-sub-label">' + (_bLabels[r.GlobalBasedOn||'SellingPrice']||'') + '</div>' : '') + '</td>'
-            + '<td class="text-nowrap r2k-text-82">' + (r.ValidFrom ? _fmtDate(r.ValidFrom) : '<span class="text-muted">Permanent</span>') + '</td>'
-            + '<td class="text-nowrap r2k-text-82">' + (r.ValidTo   ? _fmtDate(r.ValidTo)   : '<span class="text-muted">No expiry</span>')   + '</td>'
+            + '<td class="text-nowrap r2k-text-md">' + (r.ValidFrom ? _fmtDate(r.ValidFrom) : '<span class="text-muted">Permanent</span>') + '</td>'
+            + '<td class="text-nowrap r2k-text-md">' + (r.ValidTo   ? _fmtDate(r.ValidTo)   : '<span class="text-muted">No expiry</span>')   + '</td>'
             + '<td>' + (parseInt(r.Status,10) === 1 ? '<span class="badge bg-label-success r2k-text-74">Active</span>' : '<span class="badge bg-label-danger r2k-text-74">In-Active</span>') + '</td>'
             + '<td><div class="r2k-col-date">' + _esc(ts.formatted) + '</div>' + (ts.ago ? '<div class="r2k-col-date-ago">' + _esc(ts.ago) + '</div>' : '') + '<div class="text-muted r2k-col-date-by">by ' + _esc(r.UpdatedByName || r.UpdatedBy || '—') + '</div></td>'
             + '<td class="text-center align-middle"><div class="d-flex align-items-center justify-content-center gap-1"><a href="javascript:void(0);" class="btn btn-icon btn-sm text-warning editPriceList" data-uid="' + uid + '" title="Edit"><i class="ph ph-note-pencil"></i></a><div class="dropdown"><button class="trans-actions-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ph ph-dots-three-vertical fs-5"></i></button><ul class="dropdown-menu dropdown-menu-end shadow-sm r2k-action-menu pl-actions-menu"><li><button class="dropdown-item text-danger deletePriceList" data-uid="' + uid + '" data-name="' + _esc(r.Name) + '"><i class="ph ph-trash me-2"></i>Delete</button></li></ul></div></div></td>'

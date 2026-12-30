@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <!-- ── Common Image Gallery Preview Modal ────────────────────────────────────
      Usage (JS):  openImageGallery(images, startIndex)
@@ -18,7 +18,7 @@
             <div class="d-flex align-items-center gap-2 px-3 flex-shrink-0" style="background:rgba(0,0,0,.55);height:46px;">
                 <i class="ph ph-image text-white r2k-text-md" style="flex-shrink:0"></i>
                 <span class="r2k-text-88" id="imgPreviewTitle" style="font-weight:600;color:#e2e8f0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0">Image Preview</span>
-                <span class="r2k-text-78" id="imgPreviewCounter" style="color:#94a3b8;flex-shrink:0;white-space:nowrap"></span>
+                <span class="r2k-text-md" id="imgPreviewCounter" style="color:#94a3b8;flex-shrink:0;white-space:nowrap"></span>
                 <button type="button" data-bs-dismiss="modal" aria-label="Close"
                     style="flex-shrink:0;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:6px;color:#fff;width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;">
                     <i class="ph ph-x r2k-text-kpi-ico" style="line-height:1"></i>

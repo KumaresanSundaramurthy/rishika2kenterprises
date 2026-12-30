@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $this->load->view('common/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -262,16 +262,16 @@ $this->load->view('common/header'); ?>
             var dr    = parseFloat(row.TotalDebit  || 0).toFixed(dec);
             var cr    = parseFloat(row.TotalCredit || 0).toFixed(dec);
             html += '<tr>';
-            html += '<td class="text-muted r2k-text-78">' + (offset + i + 1) + '</td>';
-            html += '<td class="r2k-text-82" style="white-space:nowrap">' + _esc(row.JournalDate || '') + '</td>';
-            html += '<td><code class="r2k-text-78" style="color:#7c3aed">' + _esc(row.JournalNo || '') + '</code></td>';
-            html += '<td><span class="badge ' + badge[0] + ' r2k-text-70"><i class="' + badge[1] + ' me-1"></i>' + _esc(ref) + '</span>';
+            html += '<td class="text-muted r2k-text-md">' + (offset + i + 1) + '</td>';
+            html += '<td class="r2k-text-md" style="white-space:nowrap">' + _esc(row.JournalDate || '') + '</td>';
+            html += '<td><code class="r2k-text-md" style="color:#7c3aed">' + _esc(row.JournalNo || '') + '</code></td>';
+            html += '<td><span class="badge ' + badge[0] + ' r2k-text-sm"><i class="' + badge[1] + ' me-1"></i>' + _esc(ref) + '</span>';
             if (row.ReferenceNo) html += '<div class="text-muted r2k-text-sm" style="margin-top:2px">' + _esc(row.ReferenceNo) + '</div>';
             html += '</td>';
             html += '<td class="text-muted r2k-text-md">' + _esc(row.Narration || '—') + '</td>';
-            html += '<td class="text-end fw-semibold text-success r2k-text-82">' + cur + ' ' + dr + '</td>';
-            html += '<td class="text-end fw-semibold text-danger r2k-text-82">' + cur + ' ' + cr + '</td>';
-            html += '<td class="text-center"><span class="badge bg-label-secondary r2k-text-70">' + (row.LineCount || 0) + '</span></td>';
+            html += '<td class="text-end fw-semibold text-success r2k-text-md">' + cur + ' ' + dr + '</td>';
+            html += '<td class="text-end fw-semibold text-danger r2k-text-md">' + cur + ' ' + cr + '</td>';
+            html += '<td class="text-center"><span class="badge bg-label-secondary r2k-text-sm">' + (row.LineCount || 0) + '</span></td>';
             html += '<td class="text-center">';
             html += '<button class="btn btn-icon btn-sm text-warning jl-view-btn" data-uid="' + uid + '" title="' + 'View Details' + '"><i class="ph ph-eye"></i></button>';
             if (ref === 'Manual') {
@@ -292,7 +292,7 @@ $this->load->view('common/header'); ?>
         if (totalPages <= 1) return '';
         var from = (page - 1) * RowLimit + 1;
         var to   = Math.min(page * RowLimit, total);
-        var html = '<div class="col-auto text-muted r2k-text-82">Showing ' + from + '–' + to + ' of ' + total + '</div>';
+        var html = '<div class="col-auto text-muted r2k-text-md">Showing ' + from + '–' + to + ' of ' + total + '</div>';
         html += '<nav class="col-auto"><ul class="pagination pagination-sm mb-0 gap-1">';
         html += '<li class="page-item' + (page <= 1 ? ' disabled' : '') + '"><a class="page-link" href="#" data-page="' + (page - 1) + '">&laquo;</a></li>';
         var start = Math.max(1, page - 2);
@@ -454,10 +454,10 @@ $this->load->view('common/header'); ?>
             + '<div class="fw-semibold">' + _esc(journal.ReferenceNo || '—') + '</div></div>';
         if (journal.Narration) {
             html += '<div class="col-12"><div class="text-muted r2k-text-sm" style="text-transform:uppercase;letter-spacing:.3px">Narration</div>'
-                + '<div class="r2k-text-82">' + _esc(journal.Narration) + '</div></div>';
+                + '<div class="r2k-text-md">' + _esc(journal.Narration) + '</div></div>';
         }
         html += '</div><hr class="my-3"><div class="table-responsive">'
-            + '<table class="table table-sm table-bordered align-middle mb-0 r2k-text-82">'
+            + '<table class="table table-sm table-bordered align-middle mb-0 r2k-text-md">'
             + '<thead class="r2k-thead"><tr>'
             + '<th>Account</th><th style="width:90px;">Type</th><th>Particulars</th>'
             + '<th class="text-end" style="width:120px;">Debit (Dr)</th>'
@@ -471,8 +471,8 @@ $this->load->view('common/header'); ?>
             html += '<tr>'
                 + '<td><div class="fw-semibold">' + _esc(ln.LedgerName || '') + '</div>'
                 + '<code class="r2k-text-sm" style="color:#7c3aed">' + _esc(ln.LedgerCode || '') + '</code>'
-                + '<span class="text-muted r2k-text-70"> · ' + _esc(ln.LedgerType || '') + '</span></td>'
-                + '<td><span class="badge ' + (isDr ? 'bg-label-success' : 'bg-label-danger') + ' r2k-text-70">'
+                + '<span class="text-muted r2k-text-sm"> · ' + _esc(ln.LedgerType || '') + '</span></td>'
+                + '<td><span class="badge ' + (isDr ? 'bg-label-success' : 'bg-label-danger') + ' r2k-text-sm">'
                 + _esc(ln.TransactionType || '') + '</span></td>'
                 + '<td class="text-muted">' + _esc(ln.Particulars || '') + '</td>'
                 + '<td class="text-end fw-semibold text-success">' + (isDr ? _fmtAmt(amt) : '—') + '</td>'
@@ -553,7 +553,7 @@ $this->load->view('common/header'); ?>
     /** @returns {string} */
     function _mjRowHtml(idx) {
         return '<tr id="mjRow' + idx + '">' +
-            '<td class="text-muted r2k-text-78" style="width:32px">' + (idx + 1) + '</td>' +
+            '<td class="text-muted r2k-text-md" style="width:32px">' + (idx + 1) + '</td>' +
             '<td><select class="form-select form-select-sm mj-ledger-sel" style="min-width:220px;" data-row="' + idx + '"></select></td>' +
             '<td><input type="number" class="form-control form-control-sm text-end mj-dr" data-row="' + idx + '" min="0" step="0.01" placeholder="0.00"></td>' +
             '<td><input type="number" class="form-control form-control-sm text-end mj-cr" data-row="' + idx + '" min="0" step="0.01" placeholder="0.00"></td>' +

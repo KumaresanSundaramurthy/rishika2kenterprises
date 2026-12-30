@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Trial Balance Report
  * Displays all ledger accounts with opening balance, period movements, and closing balance.
  * Closing balance = Opening ± (Debit − Credit) based on OpeningBalanceType.
@@ -106,7 +106,7 @@
             var chipCls = TYPE_CHIPS[r.LedgerType] || 'tb-type-asset';
 
             html += '<tr>'
-                + '<td class="r2k-text-75" style="color:#64748b">' + (r.LedgerCode || '—') + '</td>'
+                + '<td class="r2k-text-sm" style="color:#64748b">' + (r.LedgerCode || '—') + '</td>'
                 + '<td>' + (r.LedgerName || '—') + '</td>'
                 + '<td><span class="tb-type-chip ' + chipCls + '">' + r.LedgerType + '</span></td>'
                 + _amtCell(ob, obT, 'Debit')

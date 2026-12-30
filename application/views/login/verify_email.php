@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -77,7 +77,7 @@ body {
 .resend-form { margin-top: 0.25rem; }
 .resend-label {
     display: block;
-    font-size:var(--r2k-text-82);
+    font-size:var(--r2k-text-md);
     color: rgba(180,210,230,0.6);
     margin-bottom: 0.6rem;
 }

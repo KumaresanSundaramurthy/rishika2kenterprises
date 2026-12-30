@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $cur    = htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹');
 $months = ['','January','February','March','April','May','June','July','August','September','October','November','December'];
 $existingUID    = (int)($ExistingPayroll->PayrollUID ?? 0);
@@ -73,7 +73,7 @@ $existingStatus = $ExistingPayroll->PayrollStatus ?? '';
               </div>
             </div>
             <div class="table-responsive">
-              <table class="table trans-table mb-0 r2k-text-82">
+              <table class="table trans-table mb-0 r2k-text-md">
                 <thead class="r2k-thead">
                   <tr>
                     <th><?php echo 'Employee'; ?></th><th><?php echo 'Type'; ?></th><th><?php echo 'Working Days'; ?></th><th><?php echo 'Present'; ?></th><th><?php echo 'Absent'; ?></th><th><?php echo 'Gross'; ?></th><th><?php echo 'Advance Rec.'; ?></th><th><?php echo 'Other Ded.'; ?></th><th class="text-success"><?php echo 'Net Payable'; ?></th><th><?php echo 'Adjust'; ?></th>

@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $cur = htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? 'â‚¹');
 $this->load->view('common/header'); ?>
 
@@ -43,7 +43,7 @@ $this->load->view('common/header'); ?>
                                         <i class="ph ph-currency-dollar fs-4"></i>
                                     </div>
                                     <div>
-                                        <div class="text-muted r2k-text-75">Total Outstanding</div>
+                                        <div class="text-muted r2k-text-sm">Total Outstanding</div>
                                         <div class="fw-bold r2k-text-md" style="color:#92400e" id="apSumTotal">—</div>
                                     </div>
                                 </div>
@@ -56,7 +56,7 @@ $this->load->view('common/header'); ?>
                                         <i class="ph ph-clock fs-4"></i>
                                     </div>
                                     <div>
-                                        <div class="text-muted r2k-text-75">Current (0â€“30 days)</div>
+                                        <div class="text-muted r2k-text-sm">Current (0â€“30 days)</div>
                                         <div class="fw-bold aged-val-current r2k-text-md" id="apSum0to30">—</div>
                                     </div>
                                 </div>
@@ -69,7 +69,7 @@ $this->load->view('common/header'); ?>
                                         <i class="ph ph-warning fs-4"></i>
                                     </div>
                                     <div>
-                                        <div class="text-muted r2k-text-75">31â€“90 days</div>
+                                        <div class="text-muted r2k-text-sm">31â€“90 days</div>
                                         <div class="fw-bold aged-val-warn r2k-text-md" id="apSumMid">—</div>
                                     </div>
                                 </div>
@@ -82,7 +82,7 @@ $this->load->view('common/header'); ?>
                                         <i class="ph ph-warning-circle fs-4"></i>
                                     </div>
                                     <div>
-                                        <div class="text-muted r2k-text-75">90+ days overdue</div>
+                                        <div class="text-muted r2k-text-sm">90+ days overdue</div>
                                         <div class="fw-bold aged-val-overdue r2k-text-md" id="apSum90plus">—</div>
                                     </div>
                                 </div>

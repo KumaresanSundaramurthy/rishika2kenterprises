@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 /** @var array $Rows */   $Rows    = $Rows    ?? [];
 /** @var array $Totals */ $Totals  = $Totals  ?? [];
 $cur     = htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹');
@@ -74,24 +74,24 @@ function _arFmt(float $n, string $cur): string {
         <?php foreach ($Rows as $r): ?>
         <tr>
             <td>
-                <span class="r2k-text-82"><?php echo htmlspecialchars($r->LedgerName); ?></span>
+                <span class="r2k-text-md"><?php echo htmlspecialchars($r->LedgerName); ?></span>
                 <?php if (!empty($r->LedgerCode)): ?>
-                <code class="r2k-text-70" style="color:#7c3aed;display:block"><?php echo htmlspecialchars($r->LedgerCode); ?></code>
+                <code class="r2k-text-sm" style="color:#7c3aed;display:block"><?php echo htmlspecialchars($r->LedgerCode); ?></code>
                 <?php endif; ?>
             </td>
-            <td class="text-end fw-semibold r2k-text-82" style="color:#1d4ed8">
+            <td class="text-end fw-semibold r2k-text-md" style="color:#1d4ed8">
                 <?php echo _arFmt((float)$r->NetOutstanding, $cur); ?>
             </td>
-            <td class="text-end aged-col-current r2k-text-82">
+            <td class="text-end aged-col-current r2k-text-md">
                 <?php echo _arFmt((float)$r->Band0to30, $cur); ?>
             </td>
-            <td class="text-end aged-col-warn1 r2k-text-82">
+            <td class="text-end aged-col-warn1 r2k-text-md">
                 <?php echo _arFmt((float)$r->Band31to60, $cur); ?>
             </td>
-            <td class="text-end aged-col-warn2 r2k-text-82">
+            <td class="text-end aged-col-warn2 r2k-text-md">
                 <?php echo _arFmt((float)$r->Band61to90, $cur); ?>
             </td>
-            <td class="text-end aged-col-overdue fw-semibold r2k-text-82">
+            <td class="text-end aged-col-overdue fw-semibold r2k-text-md">
                 <?php echo _arFmt((float)$r->Band90plus, $cur); ?>
             </td>
         </tr>

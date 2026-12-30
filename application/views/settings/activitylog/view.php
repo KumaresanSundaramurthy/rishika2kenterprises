@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $this->load->view('common/transactions/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -159,7 +159,7 @@ $this->load->view('common/transactions/header'); ?>
 <!-- Entity History Panel (reusable — opened programmatically) -->
 <div id="alHistoryPanel" style="display:none;position:fixed;z-index:1055;min-width:320px;max-width:420px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;box-shadow:0 8px 32px rgba(0,0,0,.14);overflow:hidden;">
     <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #f1f5f9;background:#fafafa;">
-        <div class="r2k-text-82" style="font-weight:700;color:#1e293b" id="alHistoryPanelTitle">History</div>
+        <div class="r2k-text-md" style="font-weight:700;color:#1e293b" id="alHistoryPanelTitle">History</div>
         <button class="r2k-text-lg" type="button" id="alHistoryPanelClose" style="background:none;border:none;cursor:pointer;color:#94a3b8;padding:0;line-height:1"><i class="ph ph-x"></i></button>
     </div>
     <div style="max-height:360px;overflow-y:auto;padding:10px 14px;" id="alHistoryPanelBody">
@@ -276,24 +276,24 @@ $this->load->view('common/transactions/header'); ?>
             var summaryDisplay = summary.length > 60 ? summary.slice(0, 58) + '…' : summary;
 
             html += '<tr>';
-            html += '<td style="white-space:nowrap;"><div class="r2k-text-82" style="font-weight:600;color:#1e293b">' + _esc(createdOn) + '</div>';
+            html += '<td style="white-space:nowrap;"><div class="r2k-text-md" style="font-weight:600;color:#1e293b">' + _esc(createdOn) + '</div>';
             if (createdAt) html += '<div class="r2k-text-sm" style="color:#94a3b8">' + _esc(createdAt) + '</div>';
             html += '</td>';
-            html += '<td><div class="r2k-text-82" style="font-weight:600;color:#374151">' + _esc(log.UserName || '—') + '</div></td>';
-            html += '<td><span class="r2k-text-75" style="font-weight:600;padding:2px 8px;border-radius:20px;' + badgeStyle + '">' + _esc(log.Module || log.EntityType || '—') + '</span></td>';
-            html += '<td><span class="r2k-text-75 font-monospace" style="background:#f8fafc;border:1px solid #e2e8f0;padding:2px 6px;border-radius:4px;color:#475569">' + _esc(log.Action || '—') + '</span></td>';
-            html += '<td class="r2k-text-82" style="color:#374151">' + _esc(log.EntityRef || '—') + '</td>';
+            html += '<td><div class="r2k-text-md" style="font-weight:600;color:#374151">' + _esc(log.UserName || '—') + '</div></td>';
+            html += '<td><span class="r2k-text-sm" style="font-weight:600;padding:2px 8px;border-radius:20px;' + badgeStyle + '">' + _esc(log.Module || log.EntityType || '—') + '</span></td>';
+            html += '<td><span class="r2k-text-sm font-monospace" style="background:#f8fafc;border:1px solid #e2e8f0;padding:2px 6px;border-radius:4px;color:#475569">' + _esc(log.Action || '—') + '</span></td>';
+            html += '<td class="r2k-text-md" style="color:#374151">' + _esc(log.EntityRef || '—') + '</td>';
             html += '<td class="r2k-text-md" style="color:#64748b;min-width:200px">';
             if (summary) html += '<span title="' + _esc(summary) + '">' + _esc(summaryDisplay) + '</span>';
             html += '</td>';
-            html += '<td class="r2k-text-78" style="color:#475569;white-space:nowrap">' + _esc(log.AuditCategory || '—') + '</td>';
+            html += '<td class="r2k-text-md" style="color:#475569;white-space:nowrap">' + _esc(log.AuditCategory || '—') + '</td>';
             html += '<td style="white-space:nowrap;">';
             if (result) html += '<span class="r2k-text-sm" style="font-weight:600;padding:2px 7px;border-radius:20px;' + resultStyle + '">' + _esc(result) + '</span>';
             else html += '—';
             html += '</td>';
-            html += '<td class="r2k-text-78" style="color:#475569;white-space:nowrap">' + _esc(log.Source || '—') + '</td>';
-            html += '<td class="r2k-text-78 font-monospace" style="color:#475569;white-space:nowrap">' + _esc(log.IPAddress || '—') + '</td>';
-            html += '<td class="r2k-text-78" style="color:#475569;white-space:nowrap">' + _esc(log.DeviceType || '—') + '</td>';
+            html += '<td class="r2k-text-md" style="color:#475569;white-space:nowrap">' + _esc(log.Source || '—') + '</td>';
+            html += '<td class="r2k-text-md font-monospace" style="color:#475569;white-space:nowrap">' + _esc(log.IPAddress || '—') + '</td>';
+            html += '<td class="r2k-text-md" style="color:#475569;white-space:nowrap">' + _esc(log.DeviceType || '—') + '</td>';
             html += '<td class="al-sticky-col" style="text-align:center;">';
             if (log.Details) {
                 html += '<button type="button" class="btn btn-sm btn-link p-0 alDetailsBtn"';
@@ -350,13 +350,13 @@ $this->load->view('common/transactions/header'); ?>
             if (!sentBy || sentBy === ' ') sentBy = 'System';
 
             html += '<tr>';
-            html += '<td style="white-space:nowrap;"><div class="r2k-text-82" style="font-weight:600;color:#1e293b">' + _esc(sentOn) + '</div>';
+            html += '<td style="white-space:nowrap;"><div class="r2k-text-md" style="font-weight:600;color:#1e293b">' + _esc(sentOn) + '</div>';
             if (sentAt) html += '<div class="r2k-text-sm" style="color:#94a3b8">' + _esc(sentAt) + '</div>';
             html += '</td>';
             html += '<td><span class="r2k-text-74" style="font-weight:600;padding:2px 9px;border-radius:20px;' + ctCls + '">' + _esc(c.CommType || '—') + '</span></td>';
             html += '<td><span class="r2k-text-74" style="font-weight:600;padding:2px 9px;border-radius:20px;' + stCls + '">' + _esc(stLabel) + '</span></td>';
-            html += '<td class="r2k-text-82" style="color:#374151">' + _esc(c.EntityType || '—') + '</td>';
-            html += '<td class="r2k-text-82" style="color:#374151">' + _esc(c.RecipientContact || c.RecipientName || '—') + '</td>';
+            html += '<td class="r2k-text-md" style="color:#374151">' + _esc(c.EntityType || '—') + '</td>';
+            html += '<td class="r2k-text-md" style="color:#374151">' + _esc(c.RecipientContact || c.RecipientName || '—') + '</td>';
             html += '<td class="r2k-text-md" style="color:#64748b">' + _esc(c.Subject || '—') + '</td>';
             html += '<td><span class="r2k-text-sm" style="font-weight:600;padding:2px 7px;border-radius:20px;' + statusCls + '">' + _esc(c.Status || '—') + '</span></td>';
             html += '<td class="r2k-text-md" style="color:#64748b">' + _esc(sentBy) + '</td>';
@@ -662,9 +662,9 @@ $this->load->view('common/transactions/header'); ?>
                     html += '<div class="d-flex gap-2">';
                     html += '<div style="margin-top:3px;flex-shrink:0;width:8px;height:8px;border-radius:50%;background:' + dotClr + ';"></div>';
                     html += '<div style="min-width:0;flex:1;">';
-                    html += '<div class="r2k-text-78" style="font-weight:600;color:#374151">' + _esc(h.Action || '') + '</div>';
+                    html += '<div class="r2k-text-md" style="font-weight:600;color:#374151">' + _esc(h.Action || '') + '</div>';
                     if (h.Summary) html += '<div class="r2k-text-74" style="color:#64748b;margin-top:1px">' + _esc(h.Summary) + '</div>';
-                    html += '<div class="r2k-text-70" style="color:#94a3b8;margin-top:2px">';
+                    html += '<div class="r2k-text-sm" style="color:#94a3b8;margin-top:2px">';
                     if (h.UserName) html += _esc(h.UserName) + ' &middot; ';
                     if (dateStr)    html += _esc(dateStr);
                     html += '</div></div></div>';

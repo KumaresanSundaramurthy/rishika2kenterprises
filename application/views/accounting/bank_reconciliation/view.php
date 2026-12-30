@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $this->load->view('common/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -53,31 +53,31 @@ $this->load->view('common/header'); ?>
                         <div class="row g-3">
                             <div class="col-6 col-md-3">
                                 <div class="card text-center py-3 h-100">
-                                    <div class="text-muted r2k-text-70" style="text-transform:uppercase;letter-spacing:.3px"><?php echo 'Opening Balance'; ?></div>
+                                    <div class="text-muted r2k-text-sm" style="text-transform:uppercase;letter-spacing:.3px"><?php echo 'Opening Balance'; ?></div>
                                     <div class="fw-bold mt-1 r2k-text-md" id="brStatOpening">—</div>
                                 </div>
                             </div>
                             <div class="col-6 col-md-3">
                                 <div class="card text-center py-3 h-100">
-                                    <div class="text-muted r2k-text-70" style="text-transform:uppercase;letter-spacing:.3px"><?php echo 'Book Closing Balance'; ?></div>
+                                    <div class="text-muted r2k-text-sm" style="text-transform:uppercase;letter-spacing:.3px"><?php echo 'Book Closing Balance'; ?></div>
                                     <div class="fw-bold mt-1 r2k-text-md" id="brStatBook" style="color:#7c3aed">—</div>
                                 </div>
                             </div>
                             <div class="col-6 col-md-3">
                                 <div class="card text-center py-3 h-100">
-                                    <div class="text-muted r2k-text-70" style="text-transform:uppercase;letter-spacing:.3px"><?php echo 'Cleared Balance'; ?></div>
+                                    <div class="text-muted r2k-text-sm" style="text-transform:uppercase;letter-spacing:.3px"><?php echo 'Cleared Balance'; ?></div>
                                     <div class="fw-bold mt-1 text-success r2k-text-md" id="brStatCleared">—</div>
                                 </div>
                             </div>
                             <div class="col-6 col-md-3">
                                 <div class="card py-3 h-100">
-                                    <div class="text-muted text-center r2k-text-70" style="text-transform:uppercase;letter-spacing:.3px"><?php echo 'Bank Statement Balance'; ?></div>
+                                    <div class="text-muted text-center r2k-text-sm" style="text-transform:uppercase;letter-spacing:.3px"><?php echo 'Bank Statement Balance'; ?></div>
                                     <div class="d-flex align-items-center justify-content-center gap-2 mt-1 px-3">
                                         <span class="text-muted fw-semibold r2k-text-85" id="brCurSpan">₹</span>
                                         <input type="number" id="brStmtBalance" class="form-control form-control-sm text-end" step="0.01" placeholder="0.00" style="max-width:130px;">
                                     </div>
                                     <div class="text-center mt-1" id="brDiffWrap" style="display:none;">
-                                        <span id="brDiffBadge" class="badge r2k-text-75"></span>
+                                        <span id="brDiffBadge" class="badge r2k-text-sm"></span>
                                     </div>
                                 </div>
                             </div>
@@ -91,7 +91,7 @@ $this->load->view('common/header'); ?>
                                 <span class="fw-semibold r2k-text-88" id="brCardTitle">Transactions</span>
                                 <span class="badge bg-label-secondary" id="brEntryCount"></span>
                             </div>
-                            <div class="d-flex align-items-center gap-3 r2k-text-78">
+                            <div class="d-flex align-items-center gap-3 r2k-text-md">
                                 <label class="d-flex align-items-center gap-1 mb-0">
                                     <input type="checkbox" id="brSelectAll" class="form-check-input">
                                     <span><?php echo 'Select All'; ?></span>
@@ -318,16 +318,16 @@ $this->load->view('common/header'); ?>
                 + '<td class="text-center" style="width:44px;">'
                 + '<input type="checkbox" class="recon-chk form-check-input" value="' + uid + '"' + (cleared ? ' checked' : '') + '>'
                 + '</td>'
-                + '<td class="r2k-text-82" style="white-space:nowrap">' + _esc(en.JournalDate || '') + '</td>'
-                + '<td><code class="r2k-text-78" style="color:#7c3aed">' + _esc(en.JournalNo || '') + '</code></td>'
+                + '<td class="r2k-text-md" style="white-space:nowrap">' + _esc(en.JournalDate || '') + '</td>'
+                + '<td><code class="r2k-text-md" style="color:#7c3aed">' + _esc(en.JournalNo || '') + '</code></td>'
                 + '<td><span class="badge ' + bCls + ' r2k-text-xs">' + _esc(ref) + '</span>'
-                + (en.ReferenceNo ? '<div class="text-muted r2k-text-70">' + _esc(en.ReferenceNo) + '</div>' : '')
+                + (en.ReferenceNo ? '<div class="text-muted r2k-text-sm">' + _esc(en.ReferenceNo) + '</div>' : '')
                 + '</td>'
                 + '<td class="text-muted r2k-text-md" style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="' + _esc(en.Narration || '') + '">'
                 + desc + '</td>'
-                + '<td class="text-end fw-semibold text-success r2k-text-82" style="white-space:nowrap">'
+                + '<td class="text-end fw-semibold text-success r2k-text-md" style="white-space:nowrap">'
                 + (isDr ? (_cur + ' ' + amt.toLocaleString('en-IN', { minimumFractionDigits: _dec, maximumFractionDigits: _dec })) : '—') + '</td>'
-                + '<td class="text-end fw-semibold text-danger r2k-text-82" style="white-space:nowrap">'
+                + '<td class="text-end fw-semibold text-danger r2k-text-md" style="white-space:nowrap">'
                 + (!isDr ? (_cur + ' ' + amt.toLocaleString('en-IN', { minimumFractionDigits: _dec, maximumFractionDigits: _dec })) : '—') + '</td>'
                 + '</tr>';
         });

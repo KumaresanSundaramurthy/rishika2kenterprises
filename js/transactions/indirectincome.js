@@ -1,4 +1,4 @@
-// ── Indirect Income list — module-specific JS ──────────────────────────────────
+﻿// ── Indirect Income list — module-specific JS ──────────────────────────────────
 // Shared utilities (debounce, initTooltips, ajaxLoading) are in common.js
 
 // ── Select-all (Pattern 3) state ────────────────────────────────────────────
@@ -83,7 +83,7 @@ function _generateIncomeHtml(data, serialStart) {
 
         var row = '<tr>';
         row += '<td style="width:36px"><div class="form-check mb-0"><input class="form-check-input table-chkbox incCheck" type="checkbox" value="' + uid + '"></div></td>';
-        row += '<td class="' + (showSerial ? '' : 'd-none') + ' table-serialno" style="width:44px"><span class="text-muted r2k-text-78">' + sno + '</span></td>';
+        row += '<td class="' + (showSerial ? '' : 'd-none') + ' table-serialno" style="width:44px"><span class="text-muted r2k-text-md">' + sno + '</span></td>';
 
         // ── Income number + date ─────────────────────────────────────────────
         row += '<td>';
@@ -107,29 +107,29 @@ function _generateIncomeHtml(data, serialStart) {
                  + ' data-uid="' + uid + '" data-num="' + _incAttr(incNum) + '"'
                  + ' data-module-uid="115" data-color="#059669"'
                  + ' title="' + parseInt(r.AttachCount, 10) + ' attachment(s)"'
-                 + ' style="font-size:var(--r2k-text-82);line-height:1;color:#059669;"><i class="ph ph-paperclip"></i></button>';
+                 + ' style="font-size:var(--r2k-text-md);line-height:1;color:#059669;"><i class="ph ph-paperclip"></i></button>';
         }
         row += '</div>';
         var createdBy = (r.CreatedByName || '').trim();
-        if (createdBy) row += '<div class="r2k-text-xs" style="color:#bbb">by ' + _esc(createdBy) + '</div>';
+        if (createdBy) row += '<div class="r2k-text-xs trans-by-label">by ' + _esc(createdBy) + '</div>';
         row += '</td>';
 
         // ── Amount ───────────────────────────────────────────────────────────
         row += '<td>';
         row += '<div class="trans-amount-main">' + _esc(amtFmt) + '</div>';
         if (status === 'Partial' && pendingAmt > 0) {
-            row += '<div class="r2k-text-70" style="color:#dc3545;margin-top:2px">Bal ' + sym + ' ' + pendingAmt.toLocaleString('en-IN', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + '</div>';
+            row += '<div class="trans-bal-exp r2k-text-sm">Bal ' + sym + ' ' + pendingAmt.toLocaleString('en-IN', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + '</div>';
         }
         row += '</td>';
 
         // ── Category / Notes ─────────────────────────────────────────────────
         row += '<td>';
         if (r.CategoryName) {
-            row += '<span class="badge text-bg-light border r2k-text-sm" style="font-weight:500">' + _esc(r.CategoryName) + '</span>';
+            row += '<span class="badge text-bg-light border r2k-text-sm fw-medium">' + _esc(r.CategoryName) + '</span>';
         } else {
             row += '<span class="text-muted">—</span>';
         }
-        if (r.Notes) row += '<div class="text-muted r2k-text-sm" style="margin-top:3px">' + _esc(r.Notes) + '</div>';
+        if (r.Notes) row += '<div class="text-muted r2k-text-sm trans-notes-sub">' + _esc(r.Notes) + '</div>';
         row += '</td>';
 
         // ── Status badge ─────────────────────────────────────────────────────
@@ -157,18 +157,18 @@ function _generateIncomeHtml(data, serialStart) {
                      + ' data-uid="' + uid + '" data-num="' + _incAttr(incNum) + '"'
                      + ' data-url="' + global_services_url + 'api/indirectincome/getPaymentAttachments"'
                      + ' title="' + parseInt(r.PaymentAttachmentCount, 10) + ' payment attachment(s)"'
-                     + ' style="font-size:var(--r2k-text-82);line-height:1;color:#059669;"><i class="ph ph-paperclip"></i></button>';
+                     + ' style="font-size:var(--r2k-text-md);line-height:1;color:#059669;"><i class="ph ph-paperclip"></i></button>';
             }
             row += '</div>';
             if (!isCashOnly && (bankName || accNum)) {
-                row += '<div class="r2k-text-xs" style="color:#6c757d;margin-top:3px;line-height:1.4">';
-                if (bankName) row += '<div><i class="ph ph-buildings me-1 r2k-text-70"></i>' + _esc(bankName) + '</div>';
-                if (accNum)   row += '<div class="font-monospace" style="letter-spacing:.03em">' + _esc(accNum) + '</div>';
+                row += '<div class="r2k-text-xs trans-pay-sub">';
+                if (bankName) row += '<div><i class="ph ph-buildings me-1 r2k-text-sm"></i>' + _esc(bankName) + '</div>';
+                if (accNum)   row += '<div class="font-monospace trans-acc-num">' + _esc(accNum) + '</div>';
                 row += '</div>';
             }
             row += '</div>';
         } else {
-            row += '<span class="text-muted r2k-text-78">—</span>';
+            row += '<span class="text-muted r2k-text-md">—</span>';
         }
         row += '</td>';
 

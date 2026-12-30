@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $cur    = htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹');
 $p      = $Payroll ?? new stdClass();
 $lines  = $PayrollLines ?? [];
@@ -44,7 +44,7 @@ $badge = $statusColors[$p->PayrollStatus ?? 'Draft'] ?? 'secondary';
               <a href="<?= site_url('payslips') ?>?payroll=<?php echo (int)$p->PayrollUID; ?>" class="btn btn-sm btn-outline-primary"><i class="ph ph-file me-1"></i><?php echo 'View Payslips'; ?></a>
             </div>
             <div class="table-responsive">
-              <table class="table trans-table mb-0 r2k-text-82">
+              <table class="table trans-table mb-0 r2k-text-md">
                 <thead class="r2k-thead">
                   <tr><th><?php echo '#'; ?></th><th><?php echo 'Employee'; ?></th><th><?php echo 'Type'; ?></th><th><?php echo 'Present'; ?></th><th><?php echo 'Absent'; ?></th><th><?php echo 'Gross'; ?></th><th><?php echo 'Adv. Rec.'; ?></th><th><?php echo 'Deductions'; ?></th><th class="text-success"><?php echo 'Net'; ?></th><th><?php echo 'Payslip'; ?></th></tr>
                 </thead>
@@ -54,7 +54,7 @@ $badge = $statusColors[$p->PayrollStatus ?? 'Draft'] ?? 'secondary';
                     <td class="text-muted"><?php echo $sn; ?></td>
                     <td>
                       <div class="fw-semibold"><?php echo htmlspecialchars($ln->EmployeeName ?? ''); ?></div>
-                      <div class="text-muted r2k-text-75"><?php echo htmlspecialchars($ln->EmployeeCode ?? ''); ?></div>
+                      <div class="text-muted r2k-text-sm"><?php echo htmlspecialchars($ln->EmployeeCode ?? ''); ?></div>
                     </td>
                     <td><span class="badge bg-label-secondary"><?php echo $ln->SalaryType ?? '—'; ?></span></td>
                     <td><?php echo number_format((float)($ln->PresentDays ?? 0), 1); ?></td>

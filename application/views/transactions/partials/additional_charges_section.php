@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 defined('BASEPATH') or exit('No direct script access allowed');
 
 $isEdit       = !empty($IsEditMode);
@@ -26,7 +26,7 @@ $hasRows = !empty($initialRows);
 
     <button type="button" id="btnToggleCharges"
         class="btn btn-sm btn-outline-secondary px-3 mt-2"
-        style="font-size:var(--r2k-text-82);">
+        style="font-size:var(--r2k-text-md);">
         <i class="ph ph-receipt me-1"></i>Additional Charges
         <i class="<?php echo $sectionOpen ? 'ph-caret-up' : 'ph-caret-down'; ?> ms-1" id="acToggleChevron"></i>
     </button>
@@ -121,12 +121,12 @@ $hasRows = !empty($initialRows);
         <div class="d-flex align-items-center gap-2">
             <button type="button" id="btnViewAllCharges"
                 class="btn btn-sm btn-outline-secondary px-3"
-                style="font-size:var(--r2k-text-78);">
+                style="font-size:var(--r2k-text-md);">
                 <i class="ph ph-list me-1"></i>View All
             </button>
             <button type="button" id="btnAddCharge"
                 class="btn btn-sm btn-outline-primary px-3"
-                style="font-size:var(--r2k-text-78);">
+                style="font-size:var(--r2k-text-md);">
                 <i class="ph ph-plus me-1"></i>Add Charge
             </button>
         </div>

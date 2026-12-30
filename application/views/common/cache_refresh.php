@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -48,7 +48,7 @@
             border: 1px solid #e2e8f0;
             border-radius: 6px;
             padding: 10px 16px;
-            font-size:var(--r2k-text-78);
+            font-size:var(--r2k-text-md);
             color: #475569;
             font-family: monospace;
             margin: 12px 0 28px;

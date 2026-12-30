@@ -1,4 +1,4 @@
-(function () {
+﻿(function () {
     'use strict';
 
 
@@ -22,7 +22,7 @@
         var $footer = $('#vsTblFooter');
 
         if (!rows || rows.length === 0) {
-            $tbody.html('<tr><td colspan="9"><div class="rpt-empty"><i class="ph ph-git-branch"></i><div class="rpt-empty-title">No variants found</div><div class="r2k-text-82">Add brand &amp; size variants to products first</div></div></td></tr>');
+            $tbody.html('<tr><td colspan="9"><div class="rpt-empty"><i class="ph ph-git-branch"></i><div class="rpt-empty-title">No variants found</div><div class="r2k-text-md">Add brand &amp; size variants to products first</div></div></td></tr>');
             $tfoot.addClass('d-none');
             $footer.addClass('d-none');
             _updateStats(0, 0, 0, 0);

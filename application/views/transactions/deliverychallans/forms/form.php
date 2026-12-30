@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 /** @var object|null $DCData */      $DCData      = $DCData      ?? null;
 /** @var object      $JwtData */
 /** @var array       $DCItems */     $DCItems      = $DCItems      ?? [];
@@ -261,7 +261,7 @@ $_addrLines = buildDispatchAddressLines($DispatchAddress ?? null);
                                     <div id="custTypeIndicator" class="d-none"></div>
                                     <div id="plChipWrap" class="d-none"></div>
                                     <div id="onAccountIndicator" class="d-none d-flex align-items-center gap-1"
-                                         style="font-size:var(--r2k-text-78);color:#856404;background:#fff8e1;border:1px solid #ffc107;padding:3px 12px;border-radius:20px;white-space:nowrap;">
+                                         style="font-size:var(--r2k-text-md);color:#856404;background:#fff8e1;border:1px solid #ffc107;padding:3px 12px;border-radius:20px;white-space:nowrap;">
                                         <i class="ph ph-wallet r2k-text-88"></i>
                                         On Account: <strong id="onAccountTotal" style="margin-left:3px;"></strong>
                                     </div>

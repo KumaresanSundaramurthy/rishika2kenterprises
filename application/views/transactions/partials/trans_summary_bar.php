@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 /**
  * Shared inline / sticky summary bar for all 9 transaction form pages.
  *
@@ -115,7 +115,7 @@ $_bShowPrintBtn = ($_bShowPrint === 'create_only') ? !$_bIsEdit : (!$_bIsEdit ||
                     data-bs-toggle="dropdown" aria-expanded="false">
                 <i class="ph ph-printer me-1"></i><?php echo 'Save &amp; Print'; ?>
             </button>
-            <ul class="dropdown-menu dropdown-menu-end shadow dropup r2k-text-82" style="min-width:175px">
+            <ul class="dropdown-menu dropdown-menu-end shadow dropup r2k-text-md" style="min-width:175px">
                 <li><button type="button" class="dropdown-item py-1" <?php echo $_bAction; ?>="save_a4"><i class="ph ph-file text-primary me-2"></i><?php echo 'Save & Print A4'; ?></button></li>
                 <li><button type="button" class="dropdown-item py-1" <?php echo $_bAction; ?>="save_a5"><i class="ph ph-file text-info me-2"></i><?php echo 'Save & Print A5'; ?></button></li>
                 <li><button type="button" class="dropdown-item py-1" <?php echo $_bAction; ?>="save_thermal"><i class="ph ph-receipt text-success me-2"></i><?php echo 'Save & Print Thermal'; ?></button></li>
@@ -144,8 +144,8 @@ $_bShowPrintBtn = ($_bShowPrint === 'create_only') ? !$_bIsEdit : (!$_bIsEdit ||
                     data-bs-toggle="dropdown" aria-expanded="false">
                 <span class="visually-hidden">Save options</span>
             </button>
-            <ul class="dropdown-menu dropdown-menu-end shadow dropup<?php echo $_bDcCls ? ' dc-save-menu' : ''; ?>"<?php if (!$_bDcCls): ?> style="min-width:195px;font-size:var(--r2k-text-82);"<?php endif; ?>>
-                <li><span class="dropdown-header py-1"<?php if (!$_bDcCls): ?> style="font-size:var(--r2k-text-65);letter-spacing:.4px;"<?php endif; ?>>SAVE &amp; PRINT</span></li>
+            <ul class="dropdown-menu dropdown-menu-end shadow dropup<?php echo $_bDcCls ? ' dc-save-menu' : ''; ?>"<?php if (!$_bDcCls): ?> style="min-width:195px;font-size:var(--r2k-text-md);"<?php endif; ?>>
+                <li><span class="dropdown-header py-1"<?php if (!$_bDcCls): ?> style="font-size:var(--r2k-text-xs);letter-spacing:.4px;"<?php endif; ?>>SAVE &amp; PRINT</span></li>
                 <li><button type="button" class="dropdown-item py-1" <?php echo $_bAction; ?>="save_a4"><i class="ph ph-file text-primary me-2"></i><?php echo 'Save & Print A4'; ?></button></li>
                 <li><button type="button" class="dropdown-item py-1" <?php echo $_bAction; ?>="save_a5"><i class="ph ph-file text-info me-2"></i><?php echo 'Save & Print A5'; ?></button></li>
                 <li><button type="button" class="dropdown-item py-1" <?php echo $_bAction; ?>="save_thermal"><i class="ph ph-receipt text-success me-2"></i><?php echo 'Save & Print Thermal'; ?></button></li>

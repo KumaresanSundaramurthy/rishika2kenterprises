@@ -1,4 +1,4 @@
-// ── Sales Orders list — module-specific JS ───────────────────────────────────
+﻿// ── Sales Orders list — module-specific JS ───────────────────────────────────
 // Shared utilities (debounce, initTooltips) are in common.js
 // Date helpers (formatDateDisplay) are in /js/common/datefilter.js
 
@@ -127,7 +127,7 @@ function _buildSoHtml(rows, offset) {
 
         /* Serial */
         html += '<td class="' + (showSerial ? '' : 'd-none') + ' table-serialno" style="width:44px">' +
-            '<span class="text-muted r2k-text-78">' + serial + '</span></td>';
+            '<span class="text-muted r2k-text-md">' + serial + '</span></td>';
 
         /* Order # */
         html += '<td>';
@@ -152,7 +152,7 @@ function _buildSoHtml(rows, offset) {
                     ' data-url="/transactions/getAttachments"' +
                     ' data-module-uid="' + soModUID + '"' +
                     ' title="' + parseInt(r.AttachmentCount, 10) + ' attachment(s)"' +
-                    ' style="font-size:var(--r2k-text-82);line-height:1;color:#0d6efd;">' +
+                    ' style="font-size:var(--r2k-text-md);line-height:1;color:#0d6efd;">' +
                     '<i class="ph ph-paperclip"></i></button>';
             }
             html += '</div>';
@@ -175,10 +175,10 @@ function _buildSoHtml(rows, offset) {
 
         /* Customer */
         html += '<td class="inv-party-td"><div class="d-flex align-items-center gap-2">';
-        html += '<div class="trans-party-avatar r2k-text-75" style="background:var(--r2k-avatar-bg);color:var(--r2k-avatar-fg);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0">' + _esc(initials) + '</div>';
+        html += '<div class="trans-party-avatar rounded-circle bg-label-secondary r2k-text-sm">' + _esc(initials) + '</div>';
         html += '<div><div class="trans-party-name">' + _esc(partyName) + '</div>';
-        if (area) { html += '<div class="r2k-text-70" style="color:#888;margin-top:1px"><i class="ph ph-map-pin r2k-text-sm"></i> ' + _esc(area) + '</div>'; }
-        if (mobile) { html += '<div class="trans-party-mobile r2k-text-sm" style="color:#666;margin-top:1px">' + (cc ? _esc(cc) + ' ' : '') + _esc(mobile) + '</div>'; }
+        if (area) { html += '<div class="trans-party-loc r2k-text-sm"><i class="ph ph-map-pin r2k-text-sm"></i> ' + _esc(area) + '</div>'; }
+        if (mobile) { html += '<div class="trans-party-mobile r2k-text-sm">' + (cc ? _esc(cc) + ' ' : '') + _esc(mobile) + '</div>'; }
         html += '</div></div>';
         if (mobile || email) {
             html += '<div class="inv-contact-icons">';
@@ -255,11 +255,11 @@ function _buildSoHtml(rows, offset) {
         if (!isDraft && (mobile || email)) {
             if (hasPrinted) { html += '<li><hr class="dropdown-divider my-1"></li>'; }
             if (mobile) {
-                html += '<li><a class="dropdown-item inv-wa-link" href="javascript:void(0)" data-wa-url="https://wa.me/' + waNum + '" style="color:#25d366;"><i class="ph ph-whatsapp-logo me-2"></i>Share via WhatsApp</a></li>';
-                html += '<li class="d-none"><button class="dropdown-item comm-send-single" data-commtype="SMS" data-recipienttype="Customer" data-uid="' + parseInt(r.PartyUID, 10) + '" data-name="' + _esc(partyName) + '" data-mobile="' + _esc(mobile) + '" data-email="' + _esc(email) + '" data-module-uid="' + soModUID + '" style="color:#0097a7;"><i class="ph ph-chat-dots me-2"></i>Send SMS</button></li>';
+                html += '<li><a class="dropdown-item inv-wa-link dd-wa" href="javascript:void(0)" data-wa-url="https://wa.me/' + waNum + '"><i class="ph ph-whatsapp-logo me-2"></i>Share via WhatsApp</a></li>';
+                html += '<li class="d-none"><button class="dropdown-item comm-send-single dd-sms" data-commtype="SMS" data-recipienttype="Customer" data-uid="' + parseInt(r.PartyUID, 10) + '" data-name="' + _esc(partyName) + '" data-mobile="' + _esc(mobile) + '" data-email="' + _esc(email) + '" data-module-uid="' + soModUID + '"><i class="ph ph-chat-dots me-2"></i>Send SMS</button></li>';
             }
             if (email) {
-                html += '<li><button class="dropdown-item comm-send-single" data-commtype="Email" data-recipienttype="Customer" data-uid="' + parseInt(r.PartyUID, 10) + '" data-trans-uid="' + parseInt(r.TransUID, 10) + '" data-name="' + _esc(partyName) + '" data-mobile="' + _esc(mobile) + '" data-email="' + _esc(email) + '" data-module-uid="' + soModUID + '" style="color:#1565c0;"><i class="ph ph-envelope me-2"></i>Send Email</button></li>';
+                html += '<li><button class="dropdown-item comm-send-single dd-email" data-commtype="Email" data-recipienttype="Customer" data-uid="' + parseInt(r.PartyUID, 10) + '" data-trans-uid="' + parseInt(r.TransUID, 10) + '" data-name="' + _esc(partyName) + '" data-mobile="' + _esc(mobile) + '" data-email="' + _esc(email) + '" data-module-uid="' + soModUID + '"><i class="ph ph-envelope me-2"></i>Send Email</button></li>';
             }
             hasPrinted = true;
         }

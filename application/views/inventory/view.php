@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 
 $this->load->view('common/transactions/header'); ?>
 
@@ -101,7 +101,7 @@ $this->load->view('common/transactions/header'); ?>
                                 title="Export">
                             <i class="ph ph-export me-1"></i>Export
                         </button>
-                        <ul class="dropdown-menu dropdown-menu-end r2k-export-menu r2k-text-82" style="min-width:260px">
+                        <ul class="dropdown-menu dropdown-menu-end r2k-export-menu r2k-text-md" style="min-width:260px">
                             <li>
                                 <a class="dropdown-item" href="javascript:void(0);" onclick="invExport('Print')">
                                     <i class="ph ph-printer me-2 text-secondary"></i>Print Preview
@@ -267,7 +267,7 @@ $this->load->view('inventory/partials/_timeline_modal');
                 </div>
                 <button type="button" class="btn-close btn-sm" data-bs-dismiss="modal"></button>
             </div>
-            <div class="modal-body py-3 px-3 r2k-text-82" id="invDescModalBody" style="line-height:1.65;color:#374151;max-height:340px;overflow-y:auto"></div>
+            <div class="modal-body py-3 px-3 r2k-text-md" id="invDescModalBody" style="line-height:1.65;color:#374151;max-height:340px;overflow-y:auto"></div>
         </div>
     </div>
 </div>

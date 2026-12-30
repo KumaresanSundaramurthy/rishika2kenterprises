@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <div class="modal fade" id="priceListModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true" aria-modal="true" role="dialog">
     <div class="modal-dialog modal-dialog-full-height modal-xl">
@@ -172,13 +172,13 @@
                             </div>
                         </div>
                         <!-- Loading state -->
-                        <div id="PLGlobalLoading" class="text-center text-muted py-3 r2k-text-82">
+                        <div id="PLGlobalLoading" class="text-center text-muted py-3 r2k-text-md">
                             <i class="ph ph-spinner-gap ph-spin me-1"></i>Loading customer types…
                         </div>
                         <!-- Discount table — built by JS -->
                         <div class="table-responsive d-none" id="PLGlobalTableWrap">
                             <table class="table table-sm table-bordered align-middle mb-2">
-                                <thead class="r2k-thead r2k-text-75">
+                                <thead class="r2k-thead r2k-text-sm">
                                     <tr>
                                         <th>Customer Type</th>
                                         <th style="width:180px;">Discount Type</th>
@@ -212,7 +212,7 @@
                             All price fields are required.
                         </div>
                         <!-- Loading state -->
-                        <div id="PLRulesLoading" class="text-center text-muted py-3 d-none r2k-text-82">
+                        <div id="PLRulesLoading" class="text-center text-muted py-3 d-none r2k-text-md">
                             <i class="ph ph-spinner-gap ph-spin me-1"></i>Loading customer types…
                         </div>
                         <!-- Tax-inclusive notice -->
@@ -253,7 +253,7 @@
 
                         <!-- Product block cards — one card per product, each has qty tier sub-table -->
                         <div id="PLProductBlocksWrap" class="mb-2"></div>
-                        <div id="PLRulesEmpty" class="text-center text-muted py-4 mb-2 d-none r2k-text-82">
+                        <div id="PLRulesEmpty" class="text-center text-muted py-4 mb-2 d-none r2k-text-md">
                             <i class="ph ph-info me-1"></i>
                             No product rules yet. Click <strong>+ Add Product</strong> to define prices.
                         </div>

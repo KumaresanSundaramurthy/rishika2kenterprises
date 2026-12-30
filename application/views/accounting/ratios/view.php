@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $this->load->view('common/header'); ?>
 
 <div class="layout-wrapper layout-horizontal layout-content-navbar">
@@ -151,7 +151,7 @@ $this->load->view('common/header'); ?>
             + '<div class="text-center mb-4 pl-print-header">'
             + '<div class="fw-bold r2k-text-md">' + orgName + '</div>'
             + '<div class="fw-semibold r2k-text-90">Financial Ratios Dashboard</div>'
-            + '<div class="text-muted r2k-text-78">Balance Sheet: ' + asOf + ' &nbsp;·&nbsp; P&amp;L: ' + pnlFrom + ' – ' + pnlTo + '</div>'
+            + '<div class="text-muted r2k-text-md">Balance Sheet: ' + asOf + ' &nbsp;·&nbsp; P&amp;L: ' + pnlFrom + ' – ' + pnlTo + '</div>'
             + '</div>'
             + '<div class="row g-3 mb-4"><div class="col-12"><div class="row g-2">';
 

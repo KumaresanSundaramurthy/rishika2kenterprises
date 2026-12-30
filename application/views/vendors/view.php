@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <?php $this->load->view('common/header'); ?>
 <link rel="stylesheet" href="<?php echo _assetV('/assets/css/mobile-responsive.css'); ?>">
@@ -504,9 +504,9 @@ $(function () {
 
         var badges = '';
         if (g.GroupCode) {
-            badges += '<span class="badge bg-label-secondary r2k-text-70 font-monospace">' + _vesc(g.GroupCode) + '</span>';
+            badges += '<span class="badge bg-label-secondary r2k-text-sm font-monospace">' + _vesc(g.GroupCode) + '</span>';
         }
-        badges += '<span class="badge r2k-text-70" style="background:' + tc.bg + ';color:' + tc.c + ';font-weight:600">' + _vesc(g.GroupType || '') + '</span>';
+        badges += '<span class="badge r2k-text-sm" style="background:' + tc.bg + ';color:' + tc.c + ';font-weight:600">' + _vesc(g.GroupType || '') + '</span>';
         badges += '<span class="badge ' + (g.IsActive ? 'bg-label-success' : 'bg-label-danger') + ' r2k-text-xs">' + (g.IsActive ? 'Active' : 'Inactive') + '</span>';
         $('#vgrpDetailBadges').html(badges);
 
@@ -561,14 +561,14 @@ $(function () {
                     '<td class="text-muted text-center" style="width:36px;">' + (i + 1) + '</td>' +
                     '<td>' +
                         '<div class="fw-semibold">' + _vesc(m.Name) +
-                            (isPri ? ' <span class="badge bg-label-warning ms-1 r2k-text-65">Primary</span>' : '') +
+                            (isPri ? ' <span class="badge bg-label-warning ms-1 r2k-text-xs">Primary</span>' : '') +
                         '</div>' +
                         (m.Area ? '<div class="text-muted r2k-text-74">' + _vesc(m.Area) + '</div>' : '') +
                     '</td>' +
-                    '<td class="text-muted r2k-text-82">' + _vesc(m.MobileNumber || '-') + '</td>' +
+                    '<td class="text-muted r2k-text-md">' + _vesc(m.MobileNumber || '-') + '</td>' +
                     '<td class="text-end" style="font-weight:600;color:' + balColor + ';width:150px;">' +
                         _currency + ' ' + bal.toFixed(_dec) +
-                        '<div class="text-muted fw-normal r2k-text-70">' + (balType === 'Credit' ? 'Payable' : 'Receivable') + '</div>' +
+                        '<div class="text-muted fw-normal r2k-text-sm">' + (balType === 'Credit' ? 'Payable' : 'Receivable') + '</div>' +
                     '</td>' +
                 '</tr>';
             }).join('');
@@ -1683,8 +1683,8 @@ $(function() {
         if (vend.Area)          { cRows += '<div class="col-sm-6"><div class="text-muted mb-1 r2k-text-sm">Area</div><div>' + _vpEsc(vend.Area) + '</div></div>'; }
         if (vend.ContactPerson) { cRows += '<div class="col-sm-6"><div class="text-muted mb-1 r2k-text-sm">Contact Person</div><div>' + _vpEsc(vend.ContactPerson) + '</div></div>'; }
         html += '<div class="card border shadow-none mb-3"><div class="card-header py-2 px-3 bg-light d-flex align-items-center gap-2">'
-             + '<i class="ph ph-storefront text-warning"></i><span class="fw-semibold r2k-text-82">CONTACT INFORMATION</span></div>'
-             + '<div class="card-body p-3"><div class="row g-2 r2k-text-82">' + cRows + '</div></div></div>';
+             + '<i class="ph ph-storefront text-warning"></i><span class="fw-semibold r2k-text-md">CONTACT INFORMATION</span></div>'
+             + '<div class="card-body p-3"><div class="row g-2 r2k-text-md">' + cRows + '</div></div></div>';
 
         /* GST & Financial card */
         var gRows = '';
@@ -1694,11 +1694,11 @@ $(function() {
             gRows += '<div class="col-sm-6"><div class="text-muted mb-1 r2k-text-sm">Opening Balance</div>'
                 + '<div class="' + (obType === 'Credit' ? 'text-danger' : 'text-success') + '">'
                 + cur + ' ' + _vpFmtNum(obVal)
-                + ' <span class="badge bg-label-secondary ms-1 r2k-text-65">' + (obType === 'Credit' ? 'To Pay' : 'Advance') + '</span></div></div>';
+                + ' <span class="badge bg-label-secondary ms-1 r2k-text-xs">' + (obType === 'Credit' ? 'To Pay' : 'Advance') + '</span></div></div>';
         }
         html += '<div class="card border shadow-none mb-3"><div class="card-header py-2 px-3 bg-light d-flex align-items-center gap-2">'
-             + '<i class="ph ph-buildings text-warning"></i><span class="fw-semibold r2k-text-82">GST & FINANCIAL</span></div>'
-             + '<div class="card-body p-3"><div class="row g-2 r2k-text-82">' + gRows + '</div></div></div>';
+             + '<i class="ph ph-buildings text-warning"></i><span class="fw-semibold r2k-text-md">GST & FINANCIAL</span></div>'
+             + '<div class="card-body p-3"><div class="row g-2 r2k-text-md">' + gRows + '</div></div></div>';
 
         /* Address card */
         if (billing || ship) {
@@ -1706,8 +1706,8 @@ $(function() {
             if (billing) { var bp = [billing.Line1,billing.Line2,billing.CityText,billing.StateText,billing.Pincode].filter(Boolean); aRows += '<div class="col-sm-6"><div class="text-muted mb-1 r2k-text-sm">Billing Address</div><div>' + _vpEsc(bp.join(', ')) + '</div></div>'; }
             if (ship)    { var sp = [ship.Line1,ship.Line2,ship.CityText,ship.StateText,ship.Pincode].filter(Boolean); aRows += '<div class="col-sm-6"><div class="text-muted mb-1 r2k-text-sm">Shipping Address</div><div>' + _vpEsc(sp.join(', ')) + '</div></div>'; }
             html += '<div class="card border shadow-none mb-3"><div class="card-header py-2 px-3 bg-light d-flex align-items-center gap-2">'
-                 + '<i class="ph ph-map-pin text-danger"></i><span class="fw-semibold r2k-text-82">ADDRESS</span></div>'
-                 + '<div class="card-body p-3"><div class="row g-3 r2k-text-82">' + aRows + '</div></div></div>';
+                 + '<i class="ph ph-map-pin text-danger"></i><span class="fw-semibold r2k-text-md">ADDRESS</span></div>'
+                 + '<div class="card-body p-3"><div class="row g-3 r2k-text-md">' + aRows + '</div></div></div>';
         }
 
         /* Tags, type, group badges */
@@ -1716,7 +1716,7 @@ $(function() {
         if (grp && grp.GroupName)      { bdgs += '<span class="badge bg-label-info"><i class="ph ph-users-three me-1"></i>' + _vpEsc(grp.GroupName) + '</span>'; }
         tags.forEach(function(t) { bdgs += '<span class="badge bg-label-secondary">' + _vpEsc(t) + '</span>'; });
         if (bdgs) { html += '<div class="d-flex flex-wrap gap-2 align-items-center">' + bdgs + '</div>'; }
-        if (vend.Notes) { html += '<div class="mt-3 p-3 rounded r2k-text-82" style="background:#fffbe6;border:1px solid #ffe58f"><i class="ph ph-info text-warning me-1"></i>' + _vpEsc(vend.Notes).replace(/\n/g,'<br>') + '</div>'; }
+        if (vend.Notes) { html += '<div class="mt-3 p-3 rounded r2k-text-md" style="background:#fffbe6;border:1px solid #ffe58f"><i class="ph ph-info text-warning me-1"></i>' + _vpEsc(vend.Notes).replace(/\n/g,'<br>') + '</div>'; }
 
         html += '</div>'; /* col-md-7 */
 
@@ -1737,17 +1737,17 @@ $(function() {
                 + '<div class="d-flex align-items-center gap-2 mb-1"><div class="avatar avatar-xs"><span class="avatar-initial rounded bg-label-' + k.color + '"><i class="' + k.icon + ' r2k-text-90"></i></span></div>'
                 + '<span class="text-muted r2k-text-sm">' + k.label + '</span></div>'
                 + '<div class="fw-bold text-' + k.color + ' r2k-text-90">' + k.value + '</div>'
-                + '<div class="text-muted r2k-text-70">' + k.sub + '</div></div></div></div>';
+                + '<div class="text-muted r2k-text-sm">' + k.sub + '</div></div></div></div>';
         });
         html += '</div>';
 
         /* 6-month chart */
         html += '<div class="card border shadow-none"><div class="card-header py-2 px-3 bg-light d-flex align-items-center gap-2">'
              + '<i class="ph ph-chart-bar text-warning"></i>'
-             + '<span class="fw-semibold r2k-text-82">PURCHASES — LAST 6 MONTHS</span>'
+             + '<span class="fw-semibold r2k-text-md">PURCHASES — LAST 6 MONTHS</span>'
              + '</div><div class="card-body p-3">';
         if (!monthly.length) {
-            html += '<div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted r2k-text-82"><i class="ph ph-chart-bar fs-3 mb-1"></i>No purchase data in this period</div>';
+            html += '<div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted r2k-text-md"><i class="ph ph-chart-bar fs-3 mb-1"></i>No purchase data in this period</div>';
         } else {
             var maxV = Math.max.apply(null, monthly.map(function(r){ return parseFloat(r.Total || 0); })) || 1;
             html += '<div class="d-flex align-items-flex-end gap-1 justify-content-between" style="height:100px;">';
@@ -1756,7 +1756,7 @@ $(function() {
                 var lbl  = (row.MonthLabel || '').substr(0, 3);
                 var valK = cur + (parseFloat(row.Total || 0) / 1000).toFixed(1) + 'k';
                 html += '<div class="d-flex flex-column align-items-center gap-1 flex-grow-1">'
-                    + '<div class="text-muted r2k-text-65" title="' + cur + ' ' + _vpFmtNum(parseFloat(row.Total || 0)) + '">' + valK + '</div>'
+                    + '<div class="text-muted r2k-text-xs" title="' + cur + ' ' + _vpFmtNum(parseFloat(row.Total || 0)) + '">' + valK + '</div>'
                     + '<div class="w-100 rounded-top" style="height:' + Math.max(4, pct) + 'px;background:#f59e0b;opacity:.8;min-width:20px;"></div>'
                     + '<div class="text-muted r2k-text-xs">' + _vpEsc(lbl) + '</div></div>';
             });
@@ -1799,9 +1799,9 @@ $(function() {
             html += '</div>';
             html += '<div id="' + cid + '" class="accordion-collapse collapse ' + (isOpen ? 'show' : '') + '"><div class="accordion-body p-0">';
             if (!rows.length) {
-                html += '<div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted r2k-text-82"><i class="ph ph-package fs-2 mb-1 opacity-50"></i>No ' + _vpEsc((mod.label || '').toLowerCase()) + ' found for this vendor.</div>';
+                html += '<div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted r2k-text-md"><i class="ph ph-package fs-2 mb-1 opacity-50"></i>No ' + _vpEsc((mod.label || '').toLowerCase()) + ' found for this vendor.</div>';
             } else {
-                html += '<div class="table-responsive"><table class="table table-sm table-hover mb-0 r2k-text-82">'
+                html += '<div class="table-responsive"><table class="table table-sm table-hover mb-0 r2k-text-md">'
                     + '<thead class="table-light"><tr><th class="px-3">Ref No</th><th>Date</th><th class="text-end">Amount</th><th class="text-end">Balance</th><th>Status</th></tr></thead><tbody>';
                 rows.forEach(function(r) {
                     var st  = r.DocStatus || '—';
@@ -1814,7 +1814,7 @@ $(function() {
                         + '<td><span class="badge bg-label-' + bc + '">' + _vpEsc(st) + '</span></td></tr>';
                 });
                 html += '</tbody></table></div>';
-                if (modRoutes[mUID]) { html += '<div class="px-3 py-2 border-top text-end"><a href="' + global_base_url + modRoutes[mUID] + '?party=' + vendUID + '" class="text-warning r2k-text-78" target="_blank">View all ' + _vpEsc((mod.label || '').toLowerCase()) + ' <i class="ph ph-arrow-square-out ms-1"></i></a></div>'; }
+                if (modRoutes[mUID]) { html += '<div class="px-3 py-2 border-top text-end"><a href="' + global_base_url + modRoutes[mUID] + '?party=' + vendUID + '" class="text-warning r2k-text-md" target="_blank">View all ' + _vpEsc((mod.label || '').toLowerCase()) + ' <i class="ph ph-arrow-square-out ms-1"></i></a></div>'; }
             }
             html += '</div></div></div>';
         });

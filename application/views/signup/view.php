@@ -311,7 +311,7 @@
                     <div id="suPlanCards" style="display:none;"></div>
 
                     <!-- Plan error -->
-                    <div class="r2k-text-82" id="suPlansError" style="display:none;text-align:center;padding:1.5rem 0;color:#B42318">
+                    <div class="r2k-text-md" id="suPlansError" style="display:none;text-align:center;padding:1.5rem 0;color:#B42318">
                         <i class="ph ph-warning-circle r2k-text-kpi-ico" style="display:block;margin-bottom:0.4rem"></i>
                         <span id="suPlansErrorText">Could not load plans. Please go back and try again.</span>
                     </div>

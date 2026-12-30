@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 /*
  * Partial view — vendors modal form body.
  * Variables: $FormMode ('add'|'edit'|'clone'), $FormData (object|null),
@@ -138,8 +138,8 @@ $d       = $FormData;
                 <div id="vendAttachZone" class="prod-attach-zone" onclick="_attachZoneTrigger('Vendor', event)">
                     <div id="vendAttachEmpty" class="prod-attach-empty">
                         <i class="ph ph-image-square-plus" id="vendAttachIcon" style="font-size:2rem;color:#9ca3af;display:block;margin-bottom:6px;"></i>
-                        <div class="r2k-text-78" id="vendAttachLabel" style="font-weight:600;color:#6b7280">Drag &amp; drop images</div>
-                        <div class="r2k-text-70" id="vendAttachHint" style="color:#9ca3af;margin-top:3px">JPG, GIF or PNG · Max 3 · 3 MB total</div>
+                        <div class="r2k-text-md" id="vendAttachLabel" style="font-weight:600;color:#6b7280">Drag &amp; drop images</div>
+                        <div class="r2k-text-sm" id="vendAttachHint" style="color:#9ca3af;margin-top:3px">JPG, GIF or PNG · Max 3 · 3 MB total</div>
                     </div>
                 </div>
                 <div id="vendAttachList" class="prod-attach-list mt-2" style="display:none;"></div>

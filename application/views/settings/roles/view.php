@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <?php $this->load->view('common/header'); ?>
 
@@ -25,10 +25,10 @@
                                     <div class="d-flex align-items-center gap-2">
                                         <button class="btn btn-outline-secondary btn-sm px-2 py-1" id="btnRefreshTokens"
                                             title="Refresh the Tokens" data-bs-toggle="tooltip" data-bs-placement="top"
-                                            style="font-size:var(--r2k-text-75);">
+                                            style="font-size:var(--r2k-text-sm);">
                                             <i class="ph ph-arrows-clockwise"></i>
                                         </button>
-                                        <button class="btn btn-primary btn-sm px-2 py-1 r2k-text-75" id="btnAddRole">
+                                        <button class="btn btn-primary btn-sm px-2 py-1 r2k-text-sm" id="btnAddRole">
                                             <i class="ph ph-plus me-1"></i>Add Role
                                         </button>
                                     </div>
@@ -52,7 +52,7 @@
                                         Select a role to configure permissions
                                     </span>
                                     <div class="d-flex align-items-center gap-2">
-                                        <button class="btn btn-success btn-sm px-3 py-1 d-none r2k-text-75" id="btnSavePermissions">
+                                        <button class="btn btn-success btn-sm px-3 py-1 d-none r2k-text-sm" id="btnSavePermissions">
                                             <span class="spinner-border spinner-border-sm me-1 d-none" id="savePrmSpinner"></span>
                                             <i class="ph ph-floppy-disk me-1"></i>Save Permissions
                                         </button>
@@ -62,7 +62,7 @@
                                     <!-- Empty state -->
                                     <div class="text-center text-muted py-5" id="permMatrixEmpty">
                                         <i class="ph ph-shield-slash" style="font-size:2.5rem;opacity:.3;"></i>
-                                        <p class="mt-2 r2k-text-82">Select a role from the left to view and edit its permissions.</p>
+                                        <p class="mt-2 r2k-text-md">Select a role from the left to view and edit its permissions.</p>
                                     </div>
                                     <div id="permMatrixBody" class="d-none"></div>
                                 </div>
@@ -114,7 +114,7 @@
                         <i class="ph ph-list-checks r2k-text-kpi-ico" style="color:#fff"></i>
                     </div>
                     <div class="flex-grow-1" style="min-width:0;">
-                        <div class="r2k-text-70" style="color:rgba(255,255,255,.7);letter-spacing:.04em;text-transform:uppercase;font-weight:600">Module Actions</div>
+                        <div class="r2k-text-sm" style="color:rgba(255,255,255,.7);letter-spacing:.04em;text-transform:uppercase;font-weight:600">Module Actions</div>
                         <div class="r2k-text-md" id="actModalModuleName" style="font-weight:700;color:#fff;line-height:1.3"></div>
                     </div>
                     <button type="button" data-bs-dismiss="modal" aria-label="Close"
@@ -167,7 +167,7 @@
                         <i class="ph ph-columns r2k-text-kpi-ico" style="color:#fff"></i>
                     </div>
                     <div class="flex-grow-1" style="min-width:0;">
-                        <div class="r2k-text-70" style="color:rgba(255,255,255,.7);letter-spacing:.04em;text-transform:uppercase;font-weight:600">Tab Visibility</div>
+                        <div class="r2k-text-sm" style="color:rgba(255,255,255,.7);letter-spacing:.04em;text-transform:uppercase;font-weight:600">Tab Visibility</div>
                         <div class="r2k-text-md" id="tabModalModuleName" style="font-weight:700;color:#fff;line-height:1.3"></div>
                     </div>
                     <button type="button" data-bs-dismiss="modal" aria-label="Close"
@@ -308,8 +308,8 @@ function _buildMatrix(mainPerms, subPerms) {
                 <td>
                     <i class="${mm.Icon || 'ph ph-list'} me-1 r2k-text-90" style="color:#696cff"></i>
                     <strong>${mm.Name}</strong>
-                    <span class="badge ms-1 r2k-text-65" style="background:#ede9ff;color:#696cff">
-                        <i class="ph ph-arrow-square-out r2k-text-65"></i> Direct
+                    <span class="badge ms-1 r2k-text-xs" style="background:#ede9ff;color:#696cff">
+                        <i class="ph ph-arrow-square-out r2k-text-xs"></i> Direct
                     </span>
                 </td>
                 <td class="text-center td-mm-enable">
@@ -319,7 +319,7 @@ function _buildMatrix(mainPerms, subPerms) {
                     </div>
                 </td>
                 <td class="text-center" style="background:#e8f5e9;">
-                    <span class="badge bg-label-success r2k-text-65" style="padding:2px 6px">
+                    <span class="badge bg-label-success r2k-text-xs" style="padding:2px 6px">
                         <i class="ph ph-link me-1"></i>Direct
                     </span>
                 </td>
@@ -341,7 +341,7 @@ function _buildMatrix(mainPerms, subPerms) {
                 <td>
                     <i class="${mm.Icon || 'ph ph-list'} me-1 r2k-text-90" style="color:#696cff"></i>
                     <strong>${mm.Name}</strong>
-                    <span class="badge ms-1 r2k-text-65" style="background:#e0e3ff;color:#696cff">${topSubs.length}</span>
+                    <span class="badge ms-1 r2k-text-xs" style="background:#e0e3ff;color:#696cff">${topSubs.length}</span>
                 </td>
                 <td class="text-center td-mm-enable">
                     <div class="form-check form-switch d-flex justify-content-center m-0">
@@ -351,8 +351,8 @@ function _buildMatrix(mainPerms, subPerms) {
                 </td>
                 <td colspan="3" class="mm-access-note ps-2">
                     ${mmOn
-                        ? '<span class="badge bg-label-primary r2k-text-65"><i class="ph ph-check me-1"></i>Menu enabled — configure page access below</span>'
-                        : '<span class="text-muted r2k-text-70">Enable menu to configure pages</span>'
+                        ? '<span class="badge bg-label-primary r2k-text-xs"><i class="ph ph-check me-1"></i>Menu enabled — configure page access below</span>'
+                        : '<span class="text-muted r2k-text-sm">Enable menu to configure pages</span>'
                     }
                 </td>
             </tr>`;
@@ -407,7 +407,7 @@ function _openTabsModal(moduleUID, moduleName) {
                 $('#tabModalBody').html(
                     '<div class="text-center text-muted py-5">'
                     + '<i class="ph ph-info" style="font-size:2rem;opacity:.3;display:block;"></i>'
-                    + '<span class="r2k-text-82">No tabs configured for this module.</span>'
+                    + '<span class="r2k-text-md">No tabs configured for this module.</span>'
                     + '</div>'
                 );
                 return;
@@ -419,7 +419,7 @@ function _openTabsModal(moduleUID, moduleName) {
                 var name = $('<span>').text(t.TabName).html();
                 var border = i === tabs.length - 1 ? 'none' : '1px solid #e1f5fe';
                 html += '<div class="tab-modal-row d-flex align-items-center justify-content-between px-4 py-3" style="border-bottom:' + border + ';transition:background .15s;">'
-                      + '<div class="r2k-text-82" style="font-weight:500;color:#2c2c3e">' + name + '</div>'
+                      + '<div class="r2k-text-md" style="font-weight:500;color:#2c2c3e">' + name + '</div>'
                       + '<div class="form-check form-switch m-0">'
                       + '<input class="form-check-input tab-modal-toggle" type="checkbox" role="switch"'
                       + ' data-moduleuid="' + t.ModuleUID + '"'
@@ -482,7 +482,7 @@ function _openActionsModal(moduleUID, moduleName) {
                 $('#actModalBody').html(
                     '<div class="text-center text-muted py-5">'
                     + '<i class="ph ph-info" style="font-size:2rem;opacity:.3;display:block;"></i>'
-                    + '<span class="r2k-text-82">No actions configured for this module.</span>'
+                    + '<span class="r2k-text-md">No actions configured for this module.</span>'
                     + '</div>'
                 );
                 return;
@@ -496,7 +496,7 @@ function _openActionsModal(moduleUID, moduleName) {
                 var border = i === actions.length - 1 ? 'none' : '1px solid #f3eaff';
                 html += '<div class="act-modal-row d-flex align-items-center justify-content-between px-4 py-3" style="border-bottom:' + border + ';transition:background .15s;">'
                       + '<div>'
-                      + '<div class="r2k-text-82" style="font-weight:500;color:#2c2c3e">' + lbl + '</div>'
+                      + '<div class="r2k-text-md" style="font-weight:500;color:#2c2c3e">' + lbl + '</div>'
                       + '<span class="r2k-text-xs font-monospace" style="background:#f3eaff;color:#7b1fa2;border-radius:4px;padding:1px 7px;font-weight:600">' + code + '</span>'
                       + '</div>'
                       + '<div class="form-check form-switch m-0">'
@@ -569,10 +569,10 @@ function _bindMatrixEvents() {
             const $subRows    = $(`.sm-row[data-mmuid="${mmUID}"]`);
             const $accessNote = $mmRow.find('.mm-access-note');
             if (enabled) {
-                $accessNote.html('<span class="badge bg-label-primary r2k-text-65"><i class="ph ph-check me-1"></i>Menu enabled — configure page access below</span>');
+                $accessNote.html('<span class="badge bg-label-primary r2k-text-xs"><i class="ph ph-check me-1"></i>Menu enabled — configure page access below</span>');
                 $subRows.removeClass('sm-hidden');
             } else {
-                $accessNote.html('<span class="text-muted r2k-text-70">Enable menu to configure pages</span>');
+                $accessNote.html('<span class="text-muted r2k-text-sm">Enable menu to configure pages</span>');
                 $subRows.addClass('sm-hidden');
                 $subRows.find('.sm-enable-toggle').prop('checked', false);
                 $subRows.removeClass('sm-enabled');
@@ -634,18 +634,18 @@ function _renderRoleItem(role) {
         ? '<i class="ph ph-lock text-warning r2k-text-85" style="flex-shrink:0" title="Default role — cannot be edited or deleted"></i>'
         : '<i class="ph ph-user-circle text-secondary r2k-text-85" style="flex-shrink:0"></i>';
     var actions   = isDefault
-        ? '<span class="ms-2 flex-shrink-0 r2k-text-65" title="System default" style="color:#bbb"><i class="ph ph-shield r2k-text-85"></i></span>'
+        ? '<span class="ms-2 flex-shrink-0 r2k-text-xs" title="System default" style="color:#bbb"><i class="ph ph-shield r2k-text-85"></i></span>'
         : '<span class="d-flex gap-1 ms-2 flex-shrink-0">' +
               '<button class="btn btn-sm p-0 text-primary edit-role-btn" data-roleuid="' + uid + '" data-rolename="' + name + '" style="line-height:1;" title="Rename"><i class="ph ph-note-pencil r2k-text-90"></i></button>' +
               '<button class="btn btn-sm p-0 text-danger delete-role-btn" data-roleuid="' + uid + '" style="line-height:1;" title="Delete"><i class="ph ph-trash r2k-text-90"></i></button>' +
           '</span>';
     return '<li class="list-group-item list-group-item-action d-flex align-items-center justify-content-between px-3 py-2 role-item"' +
                ' data-roleuid="' + uid + '" data-rolename="' + name + '" data-isdefault="' + (isDefault ? 1 : 0) + '"' +
-               ' style="cursor:pointer;font-size:var(--r2k-text-82);">' +
+               ' style="cursor:pointer;font-size:var(--r2k-text-md);">' +
                '<span class="d-flex align-items-center gap-1 text-truncate" style="min-width:0;">' +
                    icon +
                    '<span class="text-truncate">' + name + '</span>' +
-                   '<span class="badge bg-label-secondary ms-1 r2k-text-65" style="flex-shrink:0">' + (role.UserCount || 0) + '</span>' +
+                   '<span class="badge bg-label-secondary ms-1 r2k-text-xs" style="flex-shrink:0">' + (role.UserCount || 0) + '</span>' +
                '</span>' +
                actions +
            '</li>';
@@ -668,7 +668,7 @@ function loadPageData() {
             _allSubMenus  = res.AllSubMenus  || [];
             var html = '';
             $.each(res.RolesList || [], function(i, role) { html += _renderRoleItem(role); });
-            $('#roleListUL').html(html || '<li class="list-group-item text-muted text-center py-3 r2k-text-82">No roles found.</li>');
+            $('#roleListUL').html(html || '<li class="list-group-item text-muted text-center py-3 r2k-text-md">No roles found.</li>');
         },
         error: function() { showToastNotification('Failed to load page data.', 'error'); }
     });

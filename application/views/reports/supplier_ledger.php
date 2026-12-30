@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 
 $_from    = $this->input->get('from') ?: date('Y-m-01');
 $_to      = $this->input->get('to') ?: date('Y-m-d');
@@ -110,7 +110,7 @@ $this->load->view('common/transactions/header'); ?>
                                         <div class="sl-placeholder">
                                             <i class="ph ph-storefront"></i>
                                             <div class="sl-placeholder-title">Select a supplier to view ledger</div>
-                                            <div class="r2k-text-82">Choose a supplier and date range, then click Apply</div>
+                                            <div class="r2k-text-md">Choose a supplier and date range, then click Apply</div>
                                         </div>
                                     </td></tr>
                                 </tbody>

@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <!-- Remove from Cart confirmation modal — populated by transactions.js -->
 <div class="modal fade" id="removeCartModal" tabindex="-1" aria-hidden="true">
@@ -14,10 +14,10 @@
                         </span>
                         <div>
                             <div class="r2k-text-90" style="font-weight:700;color:#111827">Remove from Cart</div>
-                            <div class="r2k-text-75" style="color:#9ca3af">This action cannot be undone.</div>
+                            <div class="r2k-text-sm" style="color:#9ca3af">This action cannot be undone.</div>
                         </div>
                     </div>
-                    <!-- <button type="button" class="btn-close r2k-text-70" data-bs-dismiss="modal"></button> -->
+                    <!-- <button type="button" class="btn-close r2k-text-sm" data-bs-dismiss="modal"></button> -->
                 </div>
 
                 <!-- Product info card -->
@@ -25,15 +25,15 @@
                     <div class="r2k-text-md" id="rcm-name" style="font-weight:700;color:#111827;margin-bottom:12px"></div>
                     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
                         <div>
-                            <div class="r2k-text-65" style="color:#9ca3af;text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px">Qty</div>
+                            <div class="r2k-text-xs" style="color:#9ca3af;text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px">Qty</div>
                             <div class="r2k-text-88" id="rcm-qty" style="font-weight:600;color:#374151"></div>
                         </div>
                         <div>
-                            <div class="r2k-text-65" style="color:#9ca3af;text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px">Unit Price</div>
+                            <div class="r2k-text-xs" style="color:#9ca3af;text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px">Unit Price</div>
                             <div class="r2k-text-88" id="rcm-price" style="font-weight:600;color:#374151"></div>
                         </div>
                         <div>
-                            <div class="r2k-text-65" style="color:#9ca3af;text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px">Tax</div>
+                            <div class="r2k-text-xs" style="color:#9ca3af;text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px">Tax</div>
                             <div class="r2k-text-88" id="rcm-tax" style="font-weight:600;color:#374151"></div>
                         </div>
                     </div>

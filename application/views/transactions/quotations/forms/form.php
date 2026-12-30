@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php
 $isEdit      = isset($QuotData);
 $isDraftEdit = $isEdit && ($QuotData->DocStatus === 'Draft');
@@ -69,7 +69,7 @@ if ($isEdit && !empty($QuotData->AdditionalChargesJson)) {
                                         <?php if (!$isEdit): ?>
                                             <span class="fw-bold r2k-text-90">Create Quotation</span>
                                             <?php if (!empty($CloneData)): ?>
-                                                <span class="badge text-bg-warning r2k-text-65"><i class="ph ph-copy me-1"></i>Cloned from: <?php echo htmlspecialchars($CloneData->UniqueNumber ?? 'Draft'); ?></span>
+                                                <span class="badge text-bg-warning r2k-text-xs"><i class="ph ph-copy me-1"></i>Cloned from: <?php echo htmlspecialchars($CloneData->UniqueNumber ?? 'Draft'); ?></span>
                                             <?php endif; ?>
                                             <?php $this->load->view('transactions/partials/form_prefix_add'); ?>
                                         <?php else: ?>
@@ -87,8 +87,8 @@ if ($isEdit && !empty($QuotData->AdditionalChargesJson)) {
                                     </div>
                                     <?php if ($isEdit && !$isDraftEdit && !empty($QuotData->TransDate)): ?>
                                     <div class="d-flex align-items-center gap-2 mt-1">
-                                        <span class="r2k-text-70" style="color:#8592a3">Quotation Date</span>
-                                        <span class="r2k-text-78" style="color:#566a7f"><?php echo htmlspecialchars(format_datedisplay($QuotData->TransDate)); ?></span>
+                                        <span class="r2k-text-sm" style="color:#8592a3">Quotation Date</span>
+                                        <span class="r2k-text-md" style="color:#566a7f"><?php echo htmlspecialchars(format_datedisplay($QuotData->TransDate)); ?></span>
                                     </div>
                                     <?php endif; ?>
                                 </div>

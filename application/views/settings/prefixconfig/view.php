@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <?php $this->load->view('common/header'); ?>
 
@@ -14,11 +14,11 @@
                 <!-- Filter row -->
                 <div class="apex-filter-row">
                     <div class="d-flex align-items-center gap-2 flex-wrap">
-                        <span class="badge bg-label-secondary d-inline-flex align-items-center gap-1 r2k-text-78" style="font-weight:500">
+                        <span class="badge bg-label-secondary d-inline-flex align-items-center gap-1 r2k-text-md" style="font-weight:500">
                             <i class="ph ph-info"></i>
                             Prefixes define how your transaction numbers are formatted
                         </span>
-                        <span class="badge bg-label-primary d-inline-flex align-items-center gap-1 r2k-text-78" style="font-weight:500" id="pcModuleCountBadge">
+                        <span class="badge bg-label-primary d-inline-flex align-items-center gap-1 r2k-text-md" style="font-weight:500" id="pcModuleCountBadge">
                             — modules support prefix numbering
                         </span>
                     </div>
@@ -538,10 +538,10 @@ window.addEventListener('load', function () {
             html += '<tr>'
                   + '<td class="text-center align-middle" style="width:50px">' + (i + 1) + '</td>'
                   + '<td class="align-middle">'
-                  + (row.ModuleName ? '<span class="badge bg-label-primary r2k-text-75">' + modName + '</span>' : '<span class="text-muted small">—</span>')
+                  + (row.ModuleName ? '<span class="badge bg-label-primary r2k-text-sm">' + modName + '</span>' : '<span class="text-muted small">—</span>')
                   + '</td>'
                   + '<td class="align-middle"><code class="fw-bold text-primary r2k-text-90">' + preview + '</code>'
-                  + (isDefault ? '<span class="badge bg-success ms-1 r2k-text-65">Default</span>' : '')
+                  + (isDefault ? '<span class="badge bg-success ms-1 r2k-text-xs">Default</span>' : '')
                   + '</td>'
                   + '<td class="align-middle fw-semibold">' + escHtml(row.Name || '') + '</td>'
                   + '<td class="align-middle" style="white-space:normal;max-width:240px;">' + cfgBadges + '</td>'

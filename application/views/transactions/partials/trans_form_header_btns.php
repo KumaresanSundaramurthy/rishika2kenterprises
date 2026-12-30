@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 /**
  * Card-header action button panel for transaction forms.
  *
@@ -22,7 +22,7 @@ $_hCloseUrl = $_hCloseUrl     ?? '#';
 $_hHideNav = (int)($JwtData->TransSettings->HideNavOnTransForm ?? 0);
 $_hMenuCls = 'dropdown-menu dropdown-menu-end shadow r2k-export-menu' . ($_hDcMenu ? ' dc-save-menu' : '');
 $_hMenuSty = $_hDcMenu ? '' : 'min-width:260px;font-size:.83rem;';
-$_hHdrSty  = $_hDcMenu ? '' : 'font-size:var(--r2k-text-65);letter-spacing:.4px;';
+$_hHdrSty  = $_hDcMenu ? '' : 'font-size:var(--r2k-text-xs);letter-spacing:.4px;';
 ?>
 <div class="d-flex align-items-center gap-2">
 
@@ -54,8 +54,8 @@ $_hHdrSty  = $_hDcMenu ? '' : 'font-size:var(--r2k-text-65);letter-spacing:.4px;
         <button type="button" class="btn btn-sm btn-outline-primary dropdown-toggle r2k-save-print-toggle" data-bs-toggle="dropdown" aria-expanded="false">
             <i class="ph ph-printer me-1"></i><?php echo 'Save &amp; Print'; ?>
         </button>
-        <ul class="dropdown-menu dropdown-menu-end shadow r2k-export-menu r2k-text-82" style="min-width:260px">
-            <li><span class="dropdown-header py-1 r2k-text-65" style="letter-spacing:.4px">SAVE &amp; PRINT</span></li>
+        <ul class="dropdown-menu dropdown-menu-end shadow r2k-export-menu r2k-text-md" style="min-width:260px">
+            <li><span class="dropdown-header py-1 r2k-text-xs" style="letter-spacing:.4px">SAVE &amp; PRINT</span></li>
             <li><button type="submit" class="dropdown-item py-1" name="action" value="save_a4"><i class="ph ph-file text-primary me-2"></i>A4 <small class="text-muted ms-1">(Standard, most printers)</small></button></li>
             <li><button type="submit" class="dropdown-item py-1" name="action" value="save_a5"><i class="ph ph-file text-info me-2"></i>A5 <small class="text-muted ms-1">(Half-page, compact)</small></button></li>
             <li><button type="submit" class="dropdown-item py-1" name="action" value="save_thermal"><i class="ph ph-receipt text-success me-2"></i>Thermal <small class="text-muted ms-1">(POS / receipt printer)</small></button></li>
@@ -78,8 +78,8 @@ $_hHdrSty  = $_hDcMenu ? '' : 'font-size:var(--r2k-text-65);letter-spacing:.4px;
         <button type="button" class="btn btn-sm btn-primary dropdown-toggle dropdown-toggle-split ps-2 pe-2 r2k-save-print-toggle" data-bs-toggle="dropdown" aria-expanded="false">
             <span class="visually-hidden">Save options</span>
         </button>
-        <ul class="dropdown-menu dropdown-menu-end shadow r2k-export-menu r2k-text-82" style="min-width:260px">
-            <li><span class="dropdown-header py-1 r2k-text-65" style="letter-spacing:.4px">SAVE &amp; PRINT</span></li>
+        <ul class="dropdown-menu dropdown-menu-end shadow r2k-export-menu r2k-text-md" style="min-width:260px">
+            <li><span class="dropdown-header py-1 r2k-text-xs" style="letter-spacing:.4px">SAVE &amp; PRINT</span></li>
             <li><button type="submit" class="dropdown-item py-1" name="action" value="save_a4"><i class="ph ph-file text-primary me-2"></i>A4 <small class="text-muted ms-1">(Standard, most printers)</small></button></li>
             <li><button type="submit" class="dropdown-item py-1" name="action" value="save_a5"><i class="ph ph-file text-info me-2"></i>A5 <small class="text-muted ms-1">(Half-page, compact)</small></button></li>
             <li><button type="submit" class="dropdown-item py-1" name="action" value="save_thermal"><i class="ph ph-receipt text-success me-2"></i>Thermal <small class="text-muted ms-1">(POS / receipt printer)</small></button></li>

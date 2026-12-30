@@ -1,4 +1,4 @@
-function t(key, fallback) {
+﻿function t(key, fallback) {
     var dict = window._appLang || {};
     var val  = dict[key];
     return (val !== undefined && val !== '') ? val : ((fallback !== undefined && fallback !== '') ? fallback : key);
@@ -1730,7 +1730,7 @@ function reinitDropzoneOne(selector) {
                 <div class="dz-filename r2k-text-sm" style="font-weight:600;color:#374151;width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:2px;text-align:center">
                     <span data-dz-name></span>
                 </div>
-                <div class="dz-size r2k-text-70" style="color:#9ca3af;margin-bottom:6px;text-align:center">
+                <div class="dz-size r2k-text-sm" style="color:#9ca3af;margin-bottom:6px;text-align:center">
                     <span data-dz-size></span>
                 </div>
                 <div class="dz-error-message r2k-text-xs" style="color:#ef4444;text-align:center;margin-bottom:4px"><span data-dz-errormessage></span></div>

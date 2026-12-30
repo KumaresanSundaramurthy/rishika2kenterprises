@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 /**
  * Customer Profile Modal — Transactions Tab
  *
@@ -86,13 +86,13 @@ $statusColors = [
         <div id="<?php echo $collapseId; ?>" class="accordion-collapse collapse <?php echo $isOpen ? 'show' : ''; ?>">
             <div class="accordion-body p-0">
                 <?php if (empty($rows)): ?>
-                <div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted r2k-text-82">
+                <div class="d-flex flex-column align-items-center justify-content-center py-4 text-muted r2k-text-md">
                     <i class="ph ph-file fs-2 mb-1 opacity-50"></i>
                     No <?php echo strtolower(htmlspecialchars($module['label'])); ?> found for this customer.
                 </div>
                 <?php else: ?>
                 <div class="table-responsive">
-                    <table class="table table-sm table-hover mb-0 r2k-text-82">
+                    <table class="table table-sm table-hover mb-0 r2k-text-md">
                         <thead class="table-light">
                             <tr>
                                 <th class="px-3">Ref No</th>
@@ -124,7 +124,7 @@ $statusColors = [
                 <?php if (isset($moduleRoutes[$mUID])): ?>
                 <div class="px-3 py-2 border-top text-end">
                     <a href="<?php echo base_url($moduleRoutes[$mUID]); ?>?party=<?php echo $CustomerUID; ?>"
-                       class="text-primary" style="font-size:var(--r2k-text-78);" target="_blank">
+                       class="text-primary" style="font-size:var(--r2k-text-md);" target="_blank">
                         View all <?php echo strtolower(htmlspecialchars($module['label'])); ?>
                         <i class="ph ph-arrow-square-out ms-1"></i>
                     </a>

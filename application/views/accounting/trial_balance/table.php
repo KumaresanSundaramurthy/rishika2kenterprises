@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 /** @var array  $Rows */
 /** @var float  $GrandDebit */
 /** @var float  $GrandCredit */
@@ -30,7 +30,7 @@ foreach (array_keys($grouped) as $t) {
     if (!in_array($t, $typeOrder)) $typeOrder[] = $t;
 }
 ?>
-<table class="table table-sm table-bordered align-middle mb-0 r2k-text-82" id="tbPrintTable">
+<table class="table table-sm table-bordered align-middle mb-0 r2k-text-md" id="tbPrintTable">
     <thead class="r2k-thead">
         <tr>
             <th style="width:44px;">#</th>
@@ -72,12 +72,12 @@ foreach (array_keys($grouped) as $t) {
             $hasActivity = ($dr + $cr + $ob) > 0;
         ?>
         <tr <?php echo !$hasActivity ? 'class="text-muted"' : ''; ?>>
-            <td class="r2k-text-75" style="color:#a4afc5"><?php echo $serial; ?></td>
-            <td><code class="r2k-text-75" style="color:#7c3aed"><?php echo htmlspecialchars($r->LedgerCode ?? ''); ?></code></td>
+            <td class="r2k-text-sm" style="color:#a4afc5"><?php echo $serial; ?></td>
+            <td><code class="r2k-text-sm" style="color:#7c3aed"><?php echo htmlspecialchars($r->LedgerCode ?? ''); ?></code></td>
             <td>
                 <span class="fw-semibold"><?php echo htmlspecialchars($r->LedgerName ?? ''); ?></span>
                 <?php if (strpos($r->LedgerCode ?? '', 'SYS-') === 0): ?>
-                <span class="badge bg-label-secondary ms-1 r2k-text-65">System</span>
+                <span class="badge bg-label-secondary ms-1 r2k-text-xs">System</span>
                 <?php endif; ?>
             </td>
             <td><span class="badge <?php echo $badge; ?>" style="font-size:var(--r2k-text-xs);"><?php echo htmlspecialchars($type); ?></span></td>
@@ -93,7 +93,7 @@ foreach (array_keys($grouped) as $t) {
     </tbody>
     <tfoot>
         <!-- Grand Totals -->
-        <tr class="r2k-text-82" style="background:#ede9ff;font-weight:700">
+        <tr class="r2k-text-md" style="background:#ede9ff;font-weight:700">
             <td colspan="4" class="text-end" style="color:#7c3aed;">Grand Totals</td>
             <td class="text-end text-success"><?php echo $cur . ' ' . smartDecimal($TotalObDr); ?></td>
             <td class="text-end text-danger"> <?php echo $cur . ' ' . smartDecimal($TotalObCr); ?></td>
@@ -104,7 +104,7 @@ foreach (array_keys($grouped) as $t) {
         <!-- Balance Check -->
         <?php $diff = abs($GrandDebit - $GrandCredit); $isBalanced = $diff < 0.01; ?>
         <tr class="<?php echo $isBalanced ? 'table-success' : 'table-danger'; ?>">
-            <td colspan="10" class="text-center py-2 r2k-text-82" style="font-weight:600">
+            <td colspan="10" class="text-center py-2 r2k-text-md" style="font-weight:600">
                 <?php if ($isBalanced): ?>
                     <i class="ph ph-check-circle me-1 text-success"></i>
                     Trial Balance is <strong>BALANCED</strong> — Total Debit equals Total Credit

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * pricelist_trans.js — Price List Transaction Integration
  *
  * Handles price list resolution, application, chip UI, and auto-discount
@@ -437,8 +437,8 @@ function _plShowSelectModal(matches, custData) {
 
         // badges
         var badges = '';
-        if (isTop)      badges += '<span class="badge bg-primary ms-2 r2k-text-65" style="font-weight:600;vertical-align:middle">Top Priority</span>';
-        if (isSelected) badges += '<span class="badge ms-2 r2k-text-65" style="font-weight:600;vertical-align:middle;background:#16a34a">Currently Applied</span>';
+        if (isTop)      badges += '<span class="badge bg-primary ms-2 r2k-text-xs" style="font-weight:600;vertical-align:middle">Top Priority</span>';
+        if (isSelected) badges += '<span class="badge ms-2 r2k-text-xs" style="font-weight:600;vertical-align:middle;background:#16a34a">Currently Applied</span>';
 
         var priLabel = '<span class="r2k-text-sm" style="font-weight:700;color:' + accentColor + ';background:#fff;border:1.5px solid ' + accentColor + ';border-radius:20px;padding:2px 10px;white-space:nowrap">Priority ' + pl.Priority + '</span>';
 
@@ -567,19 +567,19 @@ function _plShowSelectModal(matches, custData) {
                     // scope
                     h += '<div>';
                         h += '<div class="vtm-card-label"><i class="ph ' + scopeIcon + ' me-1"></i>Scope</div>';
-                        h += '<div class="r2k-text-82" style="font-weight:600;color:' + scopeColor + '">' + _esc(scopeText) + '</div>';
+                        h += '<div class="r2k-text-md" style="font-weight:600;color:' + scopeColor + '">' + _esc(scopeText) + '</div>';
                     h += '</div>';
 
                     // based on
                     h += '<div>';
                         h += '<div class="vtm-card-label"><i class="ph ph-calculator me-1"></i>Based On</div>';
-                        h += '<div class="r2k-text-82" style="color:#212529">' + _esc(basedOnText) + '</div>';
+                        h += '<div class="r2k-text-md" style="color:#212529">' + _esc(basedOnText) + '</div>';
                     h += '</div>';
 
                     // assigned to
                     h += '<div>';
                         h += '<div class="vtm-card-label"><i class="ph ' + assignIcon + ' me-1"></i>Assigned To</div>';
-                        h += '<div class="r2k-text-82" style="color:#212529">' + _esc(assignText) + '</div>';
+                        h += '<div class="r2k-text-md" style="color:#212529">' + _esc(assignText) + '</div>';
                     h += '</div>';
 
                     // validity
@@ -595,7 +595,7 @@ function _plShowSelectModal(matches, custData) {
                     h += '<i class="ph ' + hlIcon + ' r2k-text-lg" style="color:' + hlIconColor + ';flex-shrink:0"></i>';
                     h += '<div>';
                         h += '<div class="r2k-text-xs" style="font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:' + hlIconColor + ';margin-bottom:1px">' + hlTitle + '</div>';
-                        h += '<div class="r2k-text-82" style="font-weight:600;color:#212529">' + hlBody + '</div>';
+                        h += '<div class="r2k-text-md" style="font-weight:600;color:#212529">' + hlBody + '</div>';
                     h += '</div>';
                 h += '</div>';
 
@@ -665,7 +665,7 @@ function _plShowChip(pl) {
         h += '<span class="pl-active-chip pl-chip-locked" title="Price list is locked during edit" onclick="_plLockedChipClick()">';
         h += '<i class="ph ph-tag"></i>';
         h += '<span>' + pl.Name + '</span>';
-        h += '<i class="ph ph-lock-simple r2k-text-75" style="opacity:.55;margin-left:2px"></i>';
+        h += '<i class="ph ph-lock-simple r2k-text-sm" style="opacity:.55;margin-left:2px"></i>';
         h += '</span>';
     } else {
         h += '<span class="pl-active-chip" title="Click to change price list" onclick="_plChangeChipClick()">';

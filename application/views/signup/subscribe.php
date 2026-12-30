@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <link rel="stylesheet" href="/assets/css/signup-flow.css">
 
 
@@ -56,7 +56,7 @@
                 <div id="subPlansList">
                     <div id="subPlansLoader" style="text-align:center;padding:2.5rem 0;color:#94a3b8;">
                         <i class="ph ph-spinner-gap ph-spin" style="font-size:1.6rem;"></i>
-                        <div class="r2k-text-82" style="margin-top:.5rem">Loading plans…</div>
+                        <div class="r2k-text-md" style="margin-top:.5rem">Loading plans…</div>
                     </div>
                 </div>
             </div>
@@ -114,7 +114,7 @@
                         <span id="subPaySpinner" style="display:none;"><span class="sub-spinner"></span></span>
                     </button>
 
-                    <a href="<?= site_url('logout') ?>" style="display:block;text-align:center;font-size:var(--r2k-text-78);color:rgba(160,190,215,.35);text-decoration:none;transition:color .2s;"
+                    <a href="<?= site_url('logout') ?>" style="display:block;text-align:center;font-size:var(--r2k-text-md);color:rgba(160,190,215,.35);text-decoration:none;transition:color .2s;"
                        onmouseover="this.style.color='rgba(160,190,215,.7)'" onmouseout="this.style.color='rgba(160,190,215,.35)'">
                         Return later &amp; pay when ready
                     </a>

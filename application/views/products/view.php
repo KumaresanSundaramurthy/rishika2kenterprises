@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <?php $this->load->view('common/header'); ?>
 <link rel="stylesheet" href="<?php echo _assetV('/assets/css/mobile-responsive.css'); ?>">
@@ -2393,7 +2393,7 @@ function _buildGlobalTable(types, isSpecific) {
 
     if (isSpecific || !types || !types.length) {
         html = '<tr data-ctuid="0">'
-            + '<td class="text-muted r2k-text-82">All Selected Customers</td>'
+            + '<td class="text-muted r2k-text-md">All Selected Customers</td>'
             + '<td><select class="form-select form-select-sm pl-global-type">' + typeOpts + '</select></td>'
             + '<td><div class="input-group input-group-sm">'
             +   '<span class="input-group-text pl-global-sym">%</span>'
@@ -2443,7 +2443,7 @@ function _buildTierHead(types, isSpecific) {
         $.each(types, function (_, t) {
             th += '<th style="min-width:100px;">'
                 + $('<span>').text(t.TypeName).html()
-                + '<br><small class="r2k-text-70" style="font-weight:400">price (' + curSym + ')</small>'
+                + '<br><small class="r2k-text-sm" style="font-weight:400">price (' + curSym + ')</small>'
                 + '</th>';
         });
     }
@@ -2878,14 +2878,14 @@ function _renderPLSearchResults(term) {
         var p        = filtered[_ri];
         var varCount = (p.variants && p.variants.length) ? p.variants.length : 0;
         var varBadge = varCount > 0
-            ? ' <span class="badge bg-label-info r2k-text-65">' + varCount + ' variant' + (varCount > 1 ? 's' : '') + '</span>'
+            ? ' <span class="badge bg-label-info r2k-text-xs">' + varCount + ' variant' + (varCount > 1 ? 's' : '') + '</span>'
             : '';
         rows += '<tr class="pl-prod-search-row" data-uid="' + p.id + '">'
             + '<td>'
-            +   '<div class="fw-semibold r2k-text-82">' + $('<span>').text(p.text).html() + varBadge + '</div>'
+            +   '<div class="fw-semibold r2k-text-md">' + $('<span>').text(p.text).html() + varBadge + '</div>'
             +   (p.categoryName ? '<div class="text-muted r2k-text-sm">' + $('<span>').text(p.categoryName).html() + '</div>' : '')
             + '</td>'
-            + '<td class="text-muted r2k-text-78">' + $('<span>').text(p.primaryUnit || '').html() + '</td>'
+            + '<td class="text-muted r2k-text-md">' + $('<span>').text(p.primaryUnit || '').html() + '</td>'
             + '</tr>';
     }
     if (filtered.length > limit) {
@@ -3622,7 +3622,7 @@ $(document).on('click', '.catg-prod-count-btn', function () {
         + '<i class="ph ph-stack" style="font-size:1.7rem;color:#0d6efd;display:block;"></i></div>'
         + '<div>'
         + '<div class="r2k-text-md" style="font-weight:800;color:#0d6efd">' + $('<span>').text(catgName).html() + '</div>'
-        + '<div class="r2k-text-78" style="color:#6c757d;margin-top:3px">'
+        + '<div class="r2k-text-md" style="color:#6c757d;margin-top:3px">'
         + '<i class="ph ph-package me-1"></i>' + prodCount + ' active product' + (prodCount !== 1 ? 's' : '')
         + '</div></div></div></div>'
         // skeleton summary cards
@@ -3659,7 +3659,7 @@ $(document).on('click', '.catg-prod-count-btn', function () {
             function _secHdr(icon, label, color) {
                 return '<div class="d-flex align-items-center gap-2" style="padding:4px 0 10px;">'
                     + '<i class="' + icon + ' r2k-text-md" style="color:' + color + '"></i>'
-                    + '<span class="r2k-text-70" style="font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:' + color + '">' + label + '</span></div>';
+                    + '<span class="r2k-text-sm" style="font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:' + color + '">' + label + '</span></div>';
             }
 
             // Banner always stays — update product count with real value
@@ -3670,7 +3670,7 @@ $(document).on('click', '.catg-prod-count-btn', function () {
                 + '<i class="ph ph-stack" style="font-size:1.7rem;color:#0d6efd;display:block;"></i></div>'
                 + '<div>'
                 + '<div class="r2k-text-md" style="font-weight:800;color:#0d6efd">' + _esc(catgName) + '</div>'
-                + '<div class="r2k-text-78" style="color:#6c757d;margin-top:3px">'
+                + '<div class="r2k-text-md" style="color:#6c757d;margin-top:3px">'
                 + '<i class="ph ph-package me-1"></i>' + realCount + ' active product' + (realCount !== 1 ? 's' : '')
                 + '</div></div></div></div>';
 
@@ -3707,7 +3707,7 @@ $(document).on('click', '.catg-prod-count-btn', function () {
                     ? '<span style="color:#198754;font-weight:600;">' + qty + '</span>'
                     : (qty === 0
                         ? '<span style="color:#dc3545;font-weight:600;">0</span>'
-                        : '<span style="color:#dc3545;font-weight:600;">' + qty + '</span><span class="badge bg-label-danger ms-1 r2k-text-65">Out</span>');
+                        : '<span style="color:#dc3545;font-weight:600;">' + qty + '</span><span class="badge bg-label-danger ms-1 r2k-text-xs">Out</span>');
                 var mrp = parseFloat(p.MRP || 0);
                 rows += '<tr>'
                     + '<td class="text-muted text-center" style="width:32px;">' + (i + 1) + '</td>'
@@ -3721,7 +3721,7 @@ $(document).on('click', '.catg-prod-count-btn', function () {
             html += '<div style="padding:14px 20px;">'
                 + _secHdr('ph ph-package', 'Product List', '#fd7e14')
                 + '<div class="table-responsive">'
-                + '<table class="table table-sm table-hover mb-0 r2k-text-82">'
+                + '<table class="table table-sm table-hover mb-0 r2k-text-md">'
                 + '<thead><tr style="background:#fff3e0;">'
                 + '<th class="text-center">#</th><th>Item Name</th>'
                 + '<th class="text-end">Selling Price</th><th class="text-end">MRP</th>'

@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed');
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed');
 $this->load->view('common/transactions/header'); ?>
 
 <div class="layout-wrapper layout-horizontal basic-form-page transactionPage layout-content-navbar">
@@ -41,7 +41,7 @@ $this->load->view('common/transactions/header'); ?>
                                 title="Export">
                             <i class="ph ph-export me-1"></i>Export
                         </button>
-                        <ul class="dropdown-menu dropdown-menu-end r2k-export-menu r2k-text-82" style="min-width:260px">
+                        <ul class="dropdown-menu dropdown-menu-end r2k-export-menu r2k-text-md" style="min-width:260px">
                             <li>
                                 <a class="dropdown-item" href="javascript:void(0);" onclick="invExportTimeline('Print')">
                                     <i class="ph ph-printer me-2 text-secondary"></i>Print Preview

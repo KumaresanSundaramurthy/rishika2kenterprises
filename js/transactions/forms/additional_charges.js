@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Transaction Additional Charges — shared across all transaction form pages.
  *
  * Globals injected by the transaction form view:
@@ -496,8 +496,8 @@
             $body.append(
                 '<tr class="' + rowClass + '">' +
                 '<td>' +
-                  '<div class="fw-semibold r2k-text-82">' + esc(c.DisplayName || '') + '</div>' +
-                  (isSystem ? '<span class="badge bg-label-secondary mt-1 r2k-text-65">System</span>' : '') +
+                  '<div class="fw-semibold r2k-text-md">' + esc(c.DisplayName || '') + '</div>' +
+                  (isSystem ? '<span class="badge bg-label-secondary mt-1 r2k-text-xs">System</span>' : '') +
                 '</td>' +
                 '<td class="r2k-text-md">' + taxLabel + '</td>' +
                 '<td class="text-center">' + defLabel + '</td>' +

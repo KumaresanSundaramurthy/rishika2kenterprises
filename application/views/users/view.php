@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php
 if (!isset($ModAllCount))  { $ModAllCount  = 0; }
 if (!isset($ModRowData))   { $ModRowData   = ''; }
@@ -209,7 +209,7 @@ function _generateUsersHtml(data, serialStart) {
         /* Checkbox */
         html += '<td style="width:36px"><div class="form-check mb-0"><input class="form-check-input table-chkbox staffCheck" type="checkbox" value="' + uid + '"></div></td>';
         /* Serial */
-        html += '<td class="table-serialno' + (showSerial ? '' : ' d-none') + '" style="width:44px"><span class="text-muted r2k-text-78">' + sno + '</span></td>';
+        html += '<td class="table-serialno' + (showSerial ? '' : ' d-none') + '" style="width:44px"><span class="text-muted r2k-text-md">' + sno + '</span></td>';
         /* Staff member */
         html += '<td><div class="d-flex align-items-center gap-2">' +
                 '<div class="avatar avatar-sm flex-shrink-0"><span class="avatar-initial rounded-circle bg-label-primary r2k-text-sm">' + initials + '</span></div>' +
@@ -218,7 +218,7 @@ function _generateUsersHtml(data, serialStart) {
                 '</div></div></td>';
         /* Department / Designation */
         html += '<td>';
-        if (r.DepartmentName)  html += '<div class="r2k-text-82">' + _esc(r.DepartmentName) + '</div>';
+        if (r.DepartmentName)  html += '<div class="r2k-text-md">' + _esc(r.DepartmentName) + '</div>';
         if (r.DesignationName) html += '<div class="text-muted r2k-text-sm">' + _esc(r.DesignationName) + '</div>';
         else if (!r.DepartmentName) html += '<span class="text-muted">—</span>';
         html += '</td>';
@@ -235,22 +235,22 @@ function _generateUsersHtml(data, serialStart) {
         } else {
             html += '<div class="dropdown d-inline-block">' +
                     '<span class="badge ' + badgeCls + ' cursor-pointer r2k-text-sm" data-bs-toggle="dropdown">' +
-                    empLabel + ' <i class="ph ph-caret-down r2k-text-65"></i></span>' +
-                    '<ul class="dropdown-menu shadow-sm r2k-text-82" style="min-width:150px">' +
+                    empLabel + ' <i class="ph ph-caret-down r2k-text-xs"></i></span>' +
+                    '<ul class="dropdown-menu shadow-sm r2k-text-md" style="min-width:150px">' +
                     '<li><button class="dropdown-item staff-status-toggle" data-uid="' + uid + '" data-newstatus="' + (isActive ? 0 : 1) + '">' +
                     (isActive ? '<i class="ph ph-x-circle me-2 text-danger"></i>Mark Inactive' : '<i class="ph ph-check-circle me-2 text-success"></i>Mark Active') +
                     '</button></li></ul></div>';
         }
         html += '</td>';
         /* Joining Date */
-        html += '<td>' + (r.DateOfJoining ? '<div class="r2k-text-82">' + _fmtDate(r.DateOfJoining) + '</div>' : '<span class="text-muted">—</span>') + '</td>';
+        html += '<td>' + (r.DateOfJoining ? '<div class="r2k-text-md">' + _fmtDate(r.DateOfJoining) + '</div>' : '<span class="text-muted">—</span>') + '</td>';
         /* Login Access */
         html += '<td>';
         if (hasLogin) {
-            html += '<span class="badge bg-label-primary r2k-text-70" title="@' + _escA(r.UserName || '') + '"><i class="ph ph-sign-in me-1"></i>Login</span>';
-            if (r.RoleName) html += '<div class="text-muted r2k-text-70">' + _esc(r.RoleName) + '</div>';
+            html += '<span class="badge bg-label-primary r2k-text-sm" title="@' + _escA(r.UserName || '') + '"><i class="ph ph-sign-in me-1"></i>Login</span>';
+            if (r.RoleName) html += '<div class="text-muted r2k-text-sm">' + _esc(r.RoleName) + '</div>';
         } else {
-            html += '<span class="badge bg-label-secondary r2k-text-70">Staff Only</span>';
+            html += '<span class="badge bg-label-secondary r2k-text-sm">Staff Only</span>';
         }
         html += '</td>';
         /* Actions */
@@ -800,7 +800,7 @@ $(function () {
             var $item = $('<div>', {
                 'class'    : 'd-flex align-items-center gap-2 border rounded px-3 py-2 mb-2 bg-light user-attach-item',
                 'data-uid' : uid,
-                'style'    : 'font-size:var(--r2k-text-82);'
+                'style'    : 'font-size:var(--r2k-text-md);'
             }).append(
                 $('<i>', { 'class': iconCls, 'style': 'font-size:1.2rem;flex-shrink:0;cursor:pointer;' })
                     .on('click', function () { _openUserAttachPreview(encUrl, ftype, name); }),

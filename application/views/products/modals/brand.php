@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <!-- Brand Form Modal -->
 <div class="modal fade" id="brandModal" tabindex="-1" aria-labelledby="brandModal" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true" aria-modal="true" role="dialog">
@@ -45,12 +45,12 @@
                             <textarea class="form-control" rows="3" name="Description" id="BrandDescription" placeholder="Description"></textarea>
                         </div>
                         <div class="mb-3 col-12">
-                            <label class="form-label r2k-text-82" style="font-weight:600;color:#374151">Images <span class="text-muted fw-normal">(max 3 · 3 MB total)</span></label>
+                            <label class="form-label r2k-text-md" style="font-weight:600;color:#374151">Images <span class="text-muted fw-normal">(max 3 · 3 MB total)</span></label>
                             <div id="brandAttachZone" class="prod-attach-zone" onclick="brandAttachTrigger(event)">
                                 <div id="brandAttachEmpty" class="prod-attach-empty">
                                     <i class="ph ph-image-square-plus" id="brandAttachIcon" style="font-size:2rem;color:#9ca3af;display:block;margin-bottom:6px;"></i>
-                                    <div class="r2k-text-78" id="brandAttachLabel" style="font-weight:600;color:#6b7280">Drag &amp; drop images</div>
-                                    <div class="r2k-text-70" id="brandAttachHint" style="color:#9ca3af;margin-top:3px">JPG, GIF or PNG · Max 3 · 3 MB total</div>
+                                    <div class="r2k-text-md" id="brandAttachLabel" style="font-weight:600;color:#6b7280">Drag &amp; drop images</div>
+                                    <div class="r2k-text-sm" id="brandAttachHint" style="color:#9ca3af;margin-top:3px">JPG, GIF or PNG · Max 3 · 3 MB total</div>
                                 </div>
                             </div>
                             <div id="brandAttachList" class="prod-attach-list mt-2" style="display:none;"></div>

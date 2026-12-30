@@ -1,4 +1,4 @@
-(function () {
+﻿(function () {
     'use strict';
 
 
@@ -12,7 +12,7 @@
         var $footer = $('#coTblFooter');
 
         if (!rows || rows.length === 0) {
-            $tbody.html('<tr><td colspan="8"><div class="rpt-empty"><i class="ph ph-info"></i><div class="rpt-empty-title">No outstanding invoices</div><div class="r2k-text-82">All customers are fully paid</div></div></td></tr>');
+            $tbody.html('<tr><td colspan="8"><div class="rpt-empty"><i class="ph ph-info"></i><div class="rpt-empty-title">No outstanding invoices</div><div class="r2k-text-md">All customers are fully paid</div></div></td></tr>');
             $tfoot.addClass('d-none');
             $footer.addClass('d-none');
             _updateStats(0, 0, 0, 0);

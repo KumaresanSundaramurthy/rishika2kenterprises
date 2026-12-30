@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Payment Section — Split Payment UI
  * Loaded after jQuery. Reads data from embedded <script type="application/json"> tags
  * and the global window._paymentCurrSymbol set by payment_section.php partial.
@@ -657,7 +657,7 @@ $(function() {
                     '<td>' + type + '</td>' +
                     '<td class="text-muted small">' + srcNum + '</td>' +
                     '<td class="text-end fw-semibold">' + _currSymbol + ' ' + amt.toFixed(_dec) +
-                        (tooLarge ? ' <span class="badge bg-label-danger ms-1 r2k-text-65">Exceeds invoice</span>' : '') +
+                        (tooLarge ? ' <span class="badge bg-label-danger ms-1 r2k-text-xs">Exceeds invoice</span>' : '') +
                     '</td>' +
                     '<td class="text-muted small">' + esc(date) + '</td>' +
                 '</tr>';

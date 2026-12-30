@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 
 // ── Flatpickr instances ───────────────────────────────────────────────────────
 var _rntFpStart  = null;
@@ -67,7 +67,7 @@ function _buildRntRows(rows, offset) {
             $.each(machines, function (mi, m) {
                 var isReturned = m.ItemStatus === 'Returned';
                 machHtml += '<div class="d-flex align-items-center gap-1 mb-1">'
-                    + '<span class="r2k-text-82">' + _esc(m.ItemName || '') + ' &times;' + (m.Qty || 1) + '</span>';
+                    + '<span class="r2k-text-md">' + _esc(m.ItemName || '') + ' &times;' + (m.Qty || 1) + '</span>';
                 if (!isClosed && !isReturned) {
                     machHtml += '<button type="button" class="btn btn-icon btn-sm rntReturnBtn"'
                         + ' data-uid="' + rentalUID + '" data-num="' + rentalNum + '"'
@@ -77,7 +77,7 @@ function _buildRntRows(rows, offset) {
                         + ' title="Process Return" style="padding:0 4px;">'
                         + '<i class="ph ph-arrow-counter-clockwise text-primary r2k-text-md"></i></button>';
                 } else if (isReturned) {
-                    machHtml += '<span class="badge bg-label-secondary ms-1 r2k-text-70">Returned</span>';
+                    machHtml += '<span class="badge bg-label-secondary ms-1 r2k-text-sm">Returned</span>';
                 }
                 machHtml += '</div>';
             });
@@ -104,16 +104,16 @@ function _buildRntRows(rows, offset) {
         html += '<tr>'
             + '<td><div class="form-check mb-0"><input class="form-check-input" type="checkbox"></div></td>'
             + '<td class="' + (showSerial ? '' : 'd-none') + ' table-serialno">' + serial + '</td>'
-            + '<td><div class="r2k-text-90" style="font-weight:600">' + rentalNum + '</div>'
+            + '<td><div class="r2k-text-90 fw-semibold">' + rentalNum + '</div>'
             +     '<div class="text-muted r2k-text-80">' + startDate + '</div></td>'
             + '<td>' + custName + '</td>'
             + '<td style="min-width:160px;">' + machHtml + '</td>'
-            + '<td><div class="r2k-text-82">' + startDate + '</div>'
+            + '<td><div class="r2k-text-md">' + startDate + '</div>'
             +     '<div class="text-muted r2k-text-80">Due: ' + returnDue + '</div></td>'
             + '<td>' + (statusBadge[rstatus] || '<span class="badge bg-label-secondary">' + _esc(rstatus) + '</span>') + '</td>'
             + '<td class="text-end"><span class="r2k-text-90">' + fmt(grandTotal) + '</span></td>'
             + '<td class="text-end"><span class="r2k-text-90">' + fmt(totalPaid) + '</span></td>'
-            + '<td class="text-end"><span style="font-size:var(--r2k-text-90);color:' + (balance > 0 ? '#d97706' : 'inherit') + ';">' + fmt(balance) + '</span></td>'
+            + '<td class="text-end"><span class="r2k-text-90" style="color:' + (balance > 0 ? '#d97706' : 'inherit') + ';">' + fmt(balance) + '</span></td>'
             + '<td class="text-center">' + actHtml + '</td>'
             + '</tr>';
     });
@@ -132,7 +132,7 @@ function _buildRntPagination(total, page, limit) {
     var pages = Math.ceil(total / limit);
     var from  = (page - 1) * limit + 1;
     var to    = Math.min(page * limit, total);
-    var html  = '<div class="col-auto text-muted r2k-text-82">' + from + '–' + to + ' of ' + total + '</div>'
+    var html  = '<div class="col-auto text-muted r2k-text-md">' + from + '–' + to + ' of ' + total + '</div>'
               + '<div class="col-auto"><ul class="pagination pagination-sm mb-0">';
     html += page > 1
         ? '<li class="page-item"><a class="page-link" href="#" data-page="' + (page - 1) + '">&laquo;</a></li>'
@@ -333,8 +333,8 @@ function rntAddMachineRow(product) {
 
     var html = '<tr id="rntRow_' + idx + '" data-idx="' + idx + '">'
         + '<td style="padding:.4rem .75rem;">'
-        +   '<div class="r2k-text-82" style="font-weight:500">' + _esc(product.ItemName) + '</div>'
-        +   (product.PartNumber ? '<div class="text-muted r2k-text-70">P/N: ' + _esc(product.PartNumber) + '</div>' : '')
+        +   '<div class="r2k-text-md fw-medium">' + _esc(product.ItemName) + '</div>'
+        +   (product.PartNumber ? '<div class="text-muted r2k-text-sm">P/N: ' + _esc(product.PartNumber) + '</div>' : '')
         + '</td>'
         + '<td style="padding:.4rem .5rem;">'
         +   '<input type="number" class="form-control form-control-sm rntMachineQty" data-idx="' + idx + '" value="1" min="1" step="1" style="width:60px;">'
@@ -348,12 +348,12 @@ function rntAddMachineRow(product) {
         +   '</select>'
         + '</td>'
         + '<td style="padding:.4rem .5rem;text-align:right;">'
-        +   '<span class="rntMachineRate r2k-text-82" data-idx="' + idx + '" style="font-weight:500">'
+        +   '<span class="rntMachineRate r2k-text-md fw-medium" data-idx="' + idx + '">'
         +   RntCurrency + ' ' + rate.toFixed(RntDecimals)
         +   '</span>'
         + '</td>'
         + '<td style="padding:.4rem .5rem;text-align:right;">'
-        +   '<span class="rntMachineCharge r2k-text-82" data-idx="' + idx + '" style="font-weight:600;color:#7c3aed">'
+        +   '<span class="rntMachineCharge r2k-text-md rnt-charge" data-idx="' + idx + '">'
         +   RntCurrency + ' ' + rate.toFixed(RntDecimals)
         +   '</span>'
         + '</td>'

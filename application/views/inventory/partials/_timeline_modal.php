@@ -1,4 +1,4 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+﻿<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
 <div class="modal fade" id="timelineModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-top modal-xl" style="max-width:1140px;">
@@ -28,7 +28,7 @@
                 <!-- Loading state -->
                 <div id="tlLoading" class="text-center py-5">
                     <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
-                    <div class="text-muted mt-2 r2k-text-82">Loading history...</div>
+                    <div class="text-muted mt-2 r2k-text-md">Loading history...</div>
                 </div>
 
                 <!-- Empty state -->
@@ -40,7 +40,7 @@
                 <!-- Timeline table -->
                 <div id="tlTableWrap" class="d-none">
                     <div class="table-responsive">
-                        <table class="table table-sm mb-0 r2k-text-82">
+                        <table class="table table-sm mb-0 r2k-text-md">
                             <thead style="background:#f1f5f9;position:sticky;top:0;">
                                 <tr>
                                     <th style="padding:.6rem .75rem;">Date</th>

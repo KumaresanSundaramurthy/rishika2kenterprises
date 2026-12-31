@@ -165,7 +165,8 @@
         foreach ($topItems as $item):
             $_smIconClass = $item->SubMenuPhosphorIcon ?? '';
             $icon = !empty($_smIconClass) ? '<i class="menu-icon tf-icons ' . htmlspecialchars($_smIconClass) . '"></i>' : '';
-            if (!empty($item->IsParent)):
+            $hasChildren = !empty(array_filter($SubMenuData, fn($sm) => $sm->ParentSubMenuUID == $item->SubMenuUID));
+            if (!empty($item->IsParent) && $hasChildren):
                 $isAnyChildActive = $this->globalservice->hasActiveDescendant($SubMenuData, $item->SubMenuUID, $ControllerName, $currentPathFull);
                 $liClass = $isAnyChildActive ? 'menu-item open active' : 'menu-item';
     ?>

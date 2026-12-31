@@ -899,6 +899,16 @@ html[data-app-font-size] #layout-menu .app-brand .app-brand-text.ms-2 {
     block-size: 2.25rem;        /* was 2.6845rem */
 }
 
+/* Force expand arrow visible for main menu parent items (non-direct-link modules with sub-menus).
+   Vendor CSS hides the arrow in collapsed-desktop mode; apex-theme restores it on mobile.
+   This rule ensures it also shows on desktop expanded sidebar. */
+html:not(.layout-menu-collapsed) #layout-menu #ModulesMenuBar .menu-item > .menu-link.menu-toggle::after,
+html.layout-menu-collapsed.layout-menu-hover #layout-menu #ModulesMenuBar .menu-item > .menu-link.menu-toggle::after {
+    display: block !important;
+    content: "" !important;
+    opacity: 1 !important;
+}
+
 /* Section headers (PROFILE, ACCOUNT, CAREER â€¦) â€” tighter vertical rhythm */
 .menu-vertical .menu-header {
     margin-block: 0.625rem 0.1875rem;   /* was 1rem 0.5rem */
@@ -5917,3 +5927,205 @@ html[data-app-theme] {
 /* Moved from application/views/transactions/quotations/view.php */
 #quotTable.quot-draft-mode .quot-col-status,
                             #quotTable.quot-draft-mode .quot-col-valid-until { display: none; }
+
+/* ==========================================================================
+   Shared UI fixes (common CSS only):
+   1) Filter-row Export dropdown alignment (neutralize UTF-8 BOM text node)
+   2) Copyright footer fixed to the viewport bottom
+   3) Normalize spacing between pagination / content / footer
+   ========================================================================== */
+
+/* 1) Export dropdown alignment in filter rows.
+   application/views/common/partials/export_btn.php begins with a UTF-8 BOM.
+   When loaded inside a plain wrapper div, that BOM renders as a stray inline
+   text node that creates an extra line box above the dropdown. Making the
+   wrapper a centered flex container keeps the export button aligned with its
+   sibling filter controls without touching any module markup. */
+.apex-filter-row > div:has(> .dropdown),
+.apex-filter-row > div:has(> .dropdown-toggle),
+.rpt-filter-bar > div:has(> .dropdown),
+.rpt-filter-bar > div:has(> .dropdown-toggle) {
+    display: flex;
+    align-items: center;
+    align-self: center;
+}
+
+/* 2) Copyright footer stays in normal document flow at the end of the page,
+   below the content/pagination (transaction form pages are unchanged). */
+.layout-wrapper:not(.transactionPage) .layout-page {
+    /* Collapse stray BOM text nodes between direct children of the flex column
+       so they cannot add an extra 1-line gap before the footer. */
+    line-height: 0;
+}
+.layout-wrapper:not(.transactionPage) .layout-page > * {
+    line-height: var(--bs-body-line-height, 1.375);
+}
+/* Stray BOM text nodes can also sit directly under <body> after the layout
+   wrapper and add a 1-line gap below the layout in the document flow. */
+body:has(> .layout-wrapper:not(.transactionPage)) {
+    line-height: 0;
+    /* Collapse the content-area height of stray BOM/inline text nodes at the
+       body level; otherwise they extend the document ~7px below the footer. */
+    font-size: 0;
+}
+body:has(> .layout-wrapper:not(.transactionPage)) > * {
+    line-height: var(--bs-body-line-height, 1.375);
+}
+/* Restore the normal body font-size on direct children without out-ranking
+   component-specific font-size rules. */
+:where(body:has(> .layout-wrapper:not(.transactionPage))) > :where(*) {
+    font-size: var(--bs-body-font-size, 13px);
+}
+/* BOM text nodes between blocks inside .content-wrapper add an extra line box
+   below the main card, which used to inflate the gap before the footer. */
+.layout-wrapper:not(.transactionPage) .layout-page > .content-wrapper {
+    line-height: 0;
+}
+.layout-wrapper:not(.transactionPage) .layout-page > .content-wrapper > * {
+    line-height: var(--bs-body-line-height, 1.375);
+}
+/* The main content container can also receive BOM text nodes from included
+   partials sitting between the page card and the container edge. */
+.layout-wrapper:not(.transactionPage) .layout-page > .content-wrapper > .container-xxl {
+    line-height: 0;
+    padding-bottom: 0 !important;
+}
+.layout-wrapper:not(.transactionPage) .layout-page > .content-wrapper > .container-xxl > * {
+    line-height: var(--bs-body-line-height, 1.375);
+}
+/* Keep the gap below the main list card consistent before the footer. */
+.layout-wrapper:not(.transactionPage) .layout-page > .content-wrapper > .container-xxl > .apex-main-card {
+    margin-bottom: 8px !important;
+}
+/* Footer inner wrapper: remove the Bootstrap mb-2 on small screens so the
+   footer keeps the same compact height on every viewport. */
+.layout-wrapper:not(.transactionPage) .layout-page > .card[style*="border-radius"] {
+    box-sizing: border-box !important;
+}
+.layout-wrapper:not(.transactionPage) .layout-page > .card[style*="border-radius"] .container-xxl {
+    width: 100%;
+    max-width: none !important;
+    min-height: calc(var(--r2k-footer-h, 34px) - 1px);
+    margin: 0 !important;
+    padding: 6px 16px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center !important;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: .01em;
+    color: var(--r2k-pag-muted, #33463c);
+    text-align: center;
+    box-sizing: border-box !important;
+}
+.layout-wrapper:not(.transactionPage) .layout-page > .card[style*="border-radius"] .container-xxl > div {
+    margin: 0 !important;
+}
+/* Place the copyright footer after the rendered table content.
+   On the first UI paint (before the AJAX rows arrive), the content area expands
+   to the viewport height so the footer stays at the bottom instead of appearing
+   halfway down the screen. Once the table generates its height, the footer sits
+   directly below it with the normal pagination-to-footer spacing. */
+.layout-wrapper:not(.transactionPage) .layout-container {
+    min-block-size: 100vh;
+    min-block-size: 100dvh;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+.layout-wrapper:not(.transactionPage) .layout-container > .layout-page {
+    min-block-size: 100vh;
+    min-block-size: 100dvh;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+.layout-wrapper:not(.transactionPage) .layout-page > .content-wrapper.apex-content {
+    flex: 1 1 auto !important;
+}
+/* While the main table is still rendering its initial AJAX spinner, pin the
+   copyright to the viewport bottom instead of leaving it below the spinner.
+   This applies only when the loading row is the table's sole row. */
+.layout-wrapper:not(.transactionPage) .layout-page:has(.apex-main-card table tbody > tr:only-child > td .spinner-border) > .card[style*="border-radius"] {
+    position: sticky !important;
+    bottom: 0;
+    z-index: 1020;
+}
+.layout-wrapper:not(.transactionPage) .layout-page:has(.apex-main-card table tbody > tr:only-child > td .spinner-border) > .content-wrapper {
+    padding-bottom: calc(var(--r2k-footer-h, 34px) + 8px) !important;
+}
+
+/* ── Warm-cream treatment for pagination and copyright surfaces ─────────────
+   Gives the static/floating pagination, in-table pagination, and copyright a
+   cohesive light background while keeping the page content surface neutral.
+   Dark application themes retain their own theme-aware surfaces. */
+html:not([data-theme-mode="dark"]) .layout-wrapper:not(.transactionPage) .apex-pag-sticky,
+html:not([data-theme-mode="dark"]) .layout-wrapper:not(.transactionPage) .r2k-float-pag,
+html:not([data-theme-mode="dark"]) .layout-wrapper:not(.transactionPage) .cust-float-pag {
+    background: linear-gradient(180deg, #FFFCF8 0%, #F4EEE5 100%) !important;
+    border-top: 1px solid #D8CDBD !important;
+    box-shadow: 0 -6px 18px rgba(84, 67, 43, .07) !important;
+}
+html:not([data-theme-mode="dark"]) .layout-wrapper:not(.transactionPage) .apex-pag-sticky .r2k-pag-info,
+html:not([data-theme-mode="dark"]) .layout-wrapper:not(.transactionPage) .r2k-float-pag .r2k-pag-info,
+html:not([data-theme-mode="dark"]) .layout-wrapper:not(.transactionPage) .cust-float-pag .r2k-pag-info {
+    color: #393025 !important;
+}
+html:not([data-theme-mode="dark"]) .layout-wrapper:not(.transactionPage) .apex-pag-sticky .r2k-pag-btn:not(.active):not(.disabled),
+html:not([data-theme-mode="dark"]) .layout-wrapper:not(.transactionPage) .r2k-float-pag .r2k-pag-btn:not(.active):not(.disabled),
+html:not([data-theme-mode="dark"]) .layout-wrapper:not(.transactionPage) .cust-float-pag .r2k-pag-btn:not(.active):not(.disabled),
+html:not([data-theme-mode="dark"]) .layout-wrapper:not(.transactionPage) .apex-pag-sticky .page-link,
+html:not([data-theme-mode="dark"]) .layout-wrapper:not(.transactionPage) .r2k-float-pag .page-link,
+html:not([data-theme-mode="dark"]) .layout-wrapper:not(.transactionPage) .cust-float-pag .page-link {
+    background-color: #FFFDF8 !important;
+    border-color: #D5C8B5 !important;
+    color: #332B22 !important;
+    font-weight: 700;
+}
+html:not([data-theme-mode="dark"]) .layout-wrapper:not(.transactionPage) .apex-pag-sticky .r2k-pag-btn:not(.active):not(.disabled):hover,
+html:not([data-theme-mode="dark"]) .layout-wrapper:not(.transactionPage) .r2k-float-pag .r2k-pag-btn:not(.active):not(.disabled):hover,
+html:not([data-theme-mode="dark"]) .layout-wrapper:not(.transactionPage) .cust-float-pag .r2k-pag-btn:not(.active):not(.disabled):hover {
+    background-color: #F5E9D4 !important;
+    border-color: #AD9A7F !important;
+    color: #1F1913 !important;
+}
+html:not([data-theme-mode="dark"]) .layout-wrapper:not(.transactionPage) .apex-pag-sticky .r2k-pag-btn.active,
+html:not([data-theme-mode="dark"]) .layout-wrapper:not(.transactionPage) .r2k-float-pag .r2k-pag-btn.active,
+html:not([data-theme-mode="dark"]) .layout-wrapper:not(.transactionPage) .cust-float-pag .r2k-pag-btn.active,
+html:not([data-theme-mode="dark"]) .layout-wrapper:not(.transactionPage) .apex-pag-sticky .page-item.active .page-link,
+html:not([data-theme-mode="dark"]) .layout-wrapper:not(.transactionPage) .r2k-float-pag .page-item.active .page-link,
+html:not([data-theme-mode="dark"]) .layout-wrapper:not(.transactionPage) .cust-float-pag .page-item.active .page-link {
+    background: linear-gradient(180deg, #24543B 0%, #153423 100%) !important;
+    border-color: #2E6A49 !important;
+    color: #FFF7DE !important;
+    font-weight: 900 !important;
+    box-shadow: 0 2px 8px rgba(21, 52, 35, .22), inset 0 1px 0 rgba(255, 255, 255, .12) !important;
+}
+html:not([data-theme-mode="dark"]) .layout-wrapper:not(.transactionPage) .apex-pag-sticky .r2k-pag-btn.disabled,
+html:not([data-theme-mode="dark"]) .layout-wrapper:not(.transactionPage) .r2k-float-pag .r2k-pag-btn.disabled,
+html:not([data-theme-mode="dark"]) .layout-wrapper:not(.transactionPage) .cust-float-pag .r2k-pag-btn.disabled,
+html:not([data-theme-mode="dark"]) .layout-wrapper:not(.transactionPage) .apex-pag-sticky .page-item.disabled .page-link,
+html:not([data-theme-mode="dark"]) .layout-wrapper:not(.transactionPage) .r2k-float-pag .page-item.disabled .page-link,
+html:not([data-theme-mode="dark"]) .layout-wrapper:not(.transactionPage) .cust-float-pag .page-item.disabled .page-link {
+    background-color: #F4EFE6 !important;
+    border-color: #DCD1C1 !important;
+    color: #998F81 !important;
+}
+/* Customers pages use .cust-pag-bar as the in-table pagination surface.
+   Style it directly, but let the floating parent provide the cream backdrop. */
+html:not([data-theme-mode="dark"]) .layout-wrapper:not(.transactionPage) .cust-pag-bar:not(.cust-float-pag__bar) {
+    background: linear-gradient(180deg, #FFFCF8 0%, #F4EEE5 100%) !important;
+    border-top: 1px solid #D8CDBD !important;
+    box-shadow: none !important;
+}
+html:not([data-theme-mode="dark"]) .layout-wrapper:not(.transactionPage) .cust-float-pag .cust-pag-bar {
+    background: transparent !important;
+    border-top: 0 !important;
+    box-shadow: none !important;
+}
+html:not([data-theme-mode="dark"]) .layout-wrapper:not(.transactionPage) .layout-page > .card[style*="border-radius"] {
+    background: linear-gradient(180deg, #F9F4EC 0%, #EFE7DB 100%) !important;
+    border-top: 1px solid #D8CDBD !important;
+}
+html:not([data-theme-mode="dark"]) .layout-wrapper:not(.transactionPage) .layout-page > .card[style*="border-radius"] .container-xxl {
+    color: #5A4C3C !important;
+}

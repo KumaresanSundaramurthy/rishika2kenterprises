@@ -79,7 +79,7 @@
                             </div>
                         </div>
 
-                        <?php if (($JwtData->GenSettings->ShowStats ?? 1) && ($JwtData->TransSettings->ShowTransactionStats ?? 1)): ?>
+                        <?php if ((int)($JwtData->GenSettings->ShowStats ?? 1) === 1): ?>
                         <!-- ── Stats Strip ───────────────────────────────────────────── -->
                         <div class="apex-stats-strip<?php echo ($ActiveTabData == 'group' || $ActiveTabData == 'pricelist' || $ActiveTabData == 'size') ? ' d-none' : ''; ?>" id="ProductStatsRow">
                             <div class="apex-stat-item apex-stat-static" style="--stat-color:#059669;--stat-bg:#ecfdf5">
@@ -2085,7 +2085,7 @@ $(function() {
     };
 
     showProductPageDetails();
-    loadProductStats();
+    if (_prodShowStats) { loadProductStats(); }
 
 });
 
@@ -2099,6 +2099,7 @@ var _plProductCache   = null; // null = not yet loaded; Array = full product lis
 var _plTierHeadHtml   = '';   // cached thead HTML for tier sub-tables inside product blocks
 var _plCurSym              = '<?php echo htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹'); ?>';
 var _plBelowPurchaseAction = '<?php echo addslashes($JwtData->TransSettings->BelowPurchasePriceAction ?? 'warn'); ?>';
+var _prodShowStats         = <?php echo (int)(($JwtData->GenSettings->ShowStats ?? 1) == 1); ?>;
 var _ppListDateFormat      = '<?php echo addslashes($JwtData->GenSettings->ListDateFormat ?? 'd M Y'); ?>';
 var _ppCurSym              = '<?php echo htmlspecialchars($JwtData->GenSettings->CurrenySymbol ?? '₹'); ?>';
 var _ppDecPlaces           = <?php echo (int)($JwtData->GenSettings->DecimalPlaces ?? 2); ?>;

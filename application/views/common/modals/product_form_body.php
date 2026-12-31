@@ -11,8 +11,8 @@ $_defTaxDetailUID = (int)($_ps->DefaultTaxDetailUID    ?? 0);
 
 $_fltStorageData = [];
 if (!empty($_JwtData->GenSettings->EnableStorage)) {
-    $CI->load->model('storage_model');
-    $_fltStorageData = $CI->storage_model->getStorageDetails([]) ?? [];
+    $_resp = services_get('api/storage/getAllStorage?orgId=' . $_orgUID, withJwt: true);
+    $_fltStorageData = (!$_resp || $_resp->Error) ? [] : ($_resp->Data ?? []);
 }
 ?>
 
